@@ -37,6 +37,10 @@
 # and it stops when the claimed amount reaches 0.00 (the dollar that reaches 0.00 is not counted).
 # The line 99 gate below governs it as it does the rest of the provincial part. Nova Scotia's basic
 # personal amount is not income-tested from 2025, so it has no slope here.
+# The age tax credit (NS428 line 98, $1,000 under $24,000 of taxable income) is a one-time step in
+# the tax, not a slope, so it has no term here: the rate is the slope of the band the salary is in.
+# Under $24,000 the credit takes the whole tax and the line 99 gate below reads the tax after it (the
+# rate is the contributions alone); from $24,000.00 the credit is gone and the gate is open.
 #
 # The low-income tax reduction (NS428 lines 65 to 85) is in the rate, because it changes line 99 and
 # so T1 line 43500: while NS428 line 81 (the income over the base amount) and line 84 (the
@@ -205,7 +209,7 @@ capabilities:
         - ca-ns/marginal_nova_scotia_age_credit_rate
     produces:
       output: ca-ns/marginal_nova_scotia_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-ns/exact_rounding

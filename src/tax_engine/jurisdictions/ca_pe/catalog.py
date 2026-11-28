@@ -740,8 +740,8 @@ MARGINAL_PRINCE_EDWARD_ISLAND_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_prince_edward_island_rate_after_credits", non_negative=True
 )
 """Prince Edward Island rate on a further dollar of salary after the CPP base and EI credits,
-before the age amount fall and the low-income tax reduction. An exact difference, not printed on
-the form."""
+before the age amount fall and the low-income tax reduction. An exact difference, floored at
+zero, not printed on the form."""
 
 MARGINAL_AGE_INCOME_OVER_THRESHOLD = AmountKind.declare(
     CATALOG, "marginal_age_income_over_threshold", non_negative=True

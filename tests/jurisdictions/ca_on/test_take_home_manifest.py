@@ -276,7 +276,7 @@ def test_the_age_credit_rate_is_added_to_the_bracket_rate_before_the_contributio
         {"output": "ca-on/marginal_ontario_rate_before_credits"},
     ) in steps
     assert (
-        "core/subtract",
+        "core/subtract_not_below_zero",
         {"rounding": "ca-on/exact_rounding"},
         {
             "amount": "ca-on/marginal_ontario_rate_before_credits",

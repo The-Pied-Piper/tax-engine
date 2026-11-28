@@ -514,7 +514,7 @@ MARGINAL_NEW_BRUNSWICK_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_new_brunswick_rate_after_credits", non_negative=True
 )
 """New Brunswick rate on a further dollar of salary after the CPP base and EI credits, before the
-low-income tax reduction. An exact difference, not printed on the form."""
+low-income tax reduction. An exact difference, floored at zero, not printed on the form."""
 
 INCOME_OVER_BASE_AMOUNT_RETURN = AmountKind.declare(
     CATALOG, "income_over_base_amount_return", non_negative=True

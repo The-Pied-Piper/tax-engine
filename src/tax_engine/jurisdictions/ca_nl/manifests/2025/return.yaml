@@ -229,7 +229,7 @@ capabilities:
         - ca-nl/marginal_newfoundland_and_labrador_age_credit_rate
     produces:
       output: ca-nl/marginal_newfoundland_and_labrador_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-nl/exact_rounding

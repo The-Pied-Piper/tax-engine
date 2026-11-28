@@ -980,8 +980,8 @@ MARGINAL_ONTARIO_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_ontario_rate_after_credits", non_negative=True
 )
 """Ontario rate on a further dollar of salary after the CPP base and EI credits, before the
-surtax: the rate before the credits less the credit on the contributions. An exact difference, not
-printed on the form."""
+surtax: the rate before the credits less the credit on the contributions. An exact difference,
+floored at zero, not printed on the form."""
 
 MARGINAL_ONTARIO_RATE_WITH_SURTAX = AmountKind.declare(
     CATALOG, "marginal_ontario_rate_with_surtax", non_negative=True
