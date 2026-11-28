@@ -106,7 +106,7 @@ def test_the_marginal_rate_is_the_sum_of_the_rates_that_apply_rounded_to_four_de
 # line 16, 42,090 in 2025, 42,955 in 2026) and line 32 is line 30 (the age amount of line 22, 3,906
 # in 2025 and 3,986 in 2026 for a filer 65 or over, plus the living-alone amount of line 20, 0 here)
 # less line 31, the printed 18.75% of line 18. The amount falls by 18.75% of each dollar over the
-# threshold while line 34 (line 32 less the spouse's line 33, 0 here) is still above 0 (the dollar
+# threshold while line 32 is still above 0 (the dollar
 # that reaches 0.00 is not counted), and each
 # dollar of that fall is Quebec tax at the TP-1 line 377.1 rate of 14%:
 #
@@ -139,7 +139,7 @@ def test_the_marginal_rate_is_the_sum_of_the_rates_that_apply_rounded_to_four_de
 # - 2025, $50,000: age term only, Quebec 0.1386 + 0.0259875 = 0.1645875.
 # - 2025, $58,469.70 and $58,469.71: net income reaches 56,500.01, the career term starts: Quebec
 #   0.1881 + 0.0259875 = 0.2140875, then + 0.0693 = 0.2833875.
-# - 2025, $64,956.54 and $64,956.55: line 34 reaches 0.00 (18.75% x 20,831.98 = 3,905.99 less than
+# - 2025, $64,956.54 and $64,956.55: line 32 reaches 0.00 (18.75% x 20,831.98 = 3,905.99 less than
 # the
 #   3,906 age amount), the age term stops: 0.2833875, then 0.1881 + 0.0693 = 0.2574.
 # - 2025, $75,000 (N = 0.96): 0.19 x 0.96 + 0.07 x 0.96 = 0.2496.
@@ -277,17 +277,13 @@ def test_a_filer_born_in_1980_or_with_no_year_has_both_terms_at_0(
     assert _value(summary, BEFORE_GATE) == _value(summary, BRACKET_TERM)
 
 
-@pytest.mark.parametrize(
-    ("spouse_line_33", "age_term"),
-    [("0", "0.0259875"), ("2776.30", "0.0259875"), ("2776.31", "0"), ("5000", "0")],
-)
-def test_the_age_term_follows_line_34_so_the_spouses_line_33_can_shut_it_off(
-    spouse_line_33: str, age_term: str
-) -> None:
+@pytest.mark.parametrize("spouse_line_33", ["0", "1000", "2776.31", "5000"])
+def test_the_spouses_line_33_does_not_change_the_age_term(spouse_line_33: str) -> None:
     # Born 1955, $50,000 in 2025: net income 48,115 less the 42,090 threshold is 6,025 over, so line
-    # 31 is 18.75% x 6,025 = 1,129.69 and line 32 is 3,906 - 1,129.69 = 2,776.31. The spouse's line
-    # 33 comes off line 32 to give line 34, which has no floor: the fall stops once line 34 is 0 or
-    # less (the dollar that reaches 0.00 is not counted).
+    # 31 is 18.75% x 6,025 = 1,129.69 and line 32 is 3,906 - 1,129.69 = 2,776.31. TP-1 line 361
+    # carries line 34 (line 32 less the spouse's line 33) with no floor, so each dollar of net
+    # income still takes 18.75% off the credit while line 32 is above 0, whatever line 33 is; the
+    # age term is the same with or without the spouse's amount.
     summary = _summary(2025, "50000", 1955, spouse_line_33)
 
-    assert _value(summary, AGE_TERM) == D(age_term)
+    assert _value(summary, AGE_TERM) == D("0.0259875")
