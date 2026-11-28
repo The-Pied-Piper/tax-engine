@@ -318,7 +318,7 @@ MARGINAL_FEDERAL_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_federal_rate_after_credits", non_negative=True
 )
 """Federal rate on a further dollar of salary after the CPP base and EI credits, before the
-federal gate. An exact difference, not printed on the form."""
+federal gate. An exact difference, floored at zero, not printed on the form."""
 
 MARGINAL_FEDERAL_RATE = AmountKind.declare(CATALOG, "marginal_federal_rate", non_negative=True)
 """Federal marginal rate on the take-home basis: the federal rate on a further dollar of salary

@@ -987,7 +987,7 @@ MARGINAL_BRITISH_COLUMBIA_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_british_columbia_rate_after_credits", non_negative=True
 )
 """British Columbia rate on a further dollar of salary after the CPP base and EI credits, before
-the tax reduction. An exact difference, not printed on the form."""
+the tax reduction. An exact difference, floored at zero, not printed on the form."""
 
 MARGINAL_BRITISH_COLUMBIA_AGE_RATE = AmountKind.declare(
     CATALOG, "marginal_british_columbia_age_rate", non_negative=True

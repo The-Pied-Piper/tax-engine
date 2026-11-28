@@ -729,7 +729,7 @@ MARGINAL_NOVA_SCOTIA_RATE_AFTER_CREDITS = AmountKind.declare(
 )
 """Nova Scotia rate on a further dollar of salary after the CPP base and EI credits,
 before the low-income tax reduction: the rate before credits less the credit rate on the
-contributions. An exact difference, not printed on the form."""
+contributions. An exact difference, floored at zero, not printed on the form."""
 
 INCOME_OVER_LOW_INCOME_THRESHOLD_RETURN = AmountKind.declare(
     CATALOG, "income_over_low_income_threshold_return", non_negative=True

@@ -1161,7 +1161,7 @@ MARGINAL_MANITOBA_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_manitoba_rate_after_credits", non_negative=True
 )
 """Manitoba rate on a further dollar of salary after the CPP base and EI credits, before the
-gate. An exact difference, not printed on the form."""
+gate. An exact difference, floored at zero, not printed on the form."""
 
 FAMILY_TAX_BENEFIT_RETURN = AmountKind.declare(
     CATALOG, "family_tax_benefit_return", non_negative=True

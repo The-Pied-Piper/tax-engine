@@ -697,7 +697,7 @@ MARGINAL_ALBERTA_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_alberta_rate_after_credits", non_negative=True
 )
 """Alberta rate on a further dollar of salary after the CPP base and EI credits, before the gate.
-An exact difference, not printed on the form."""
+An exact difference, floored at zero, not printed on the form."""
 
 ALBERTA_MARGINAL_RATE = AmountKind.declare(CATALOG, "alberta_marginal_rate", non_negative=True)
 """Alberta marginal rate on the take-home basis: the Alberta rate on a further dollar of salary

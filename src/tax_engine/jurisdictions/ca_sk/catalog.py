@@ -659,8 +659,8 @@ MARGINAL_SASKATCHEWAN_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_saskatchewan_rate_after_credits", non_negative=True
 )
 """Saskatchewan rate on a further dollar of salary after the CPP base and EI credits, before the
-gate: the rate before the credits less the contributions' credit rate. An exact difference, not
-printed on the form."""
+gate: the rate before the credits less the contributions' credit rate. An exact difference,
+floored at zero, not printed on the form."""
 
 SASKATCHEWAN_MARGINAL_RATE = AmountKind.declare(
     CATALOG, "saskatchewan_marginal_rate", non_negative=True

@@ -254,7 +254,7 @@ capabilities:
         - ca-on/marginal_ontario_age_credit_rate
     produces:
       output: ca-on/marginal_ontario_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-on/exact_rounding

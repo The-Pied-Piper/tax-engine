@@ -209,7 +209,7 @@ capabilities:
         - ca-ns/marginal_nova_scotia_age_credit_rate
     produces:
       output: ca-ns/marginal_nova_scotia_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-ns/exact_rounding

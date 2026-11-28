@@ -1094,7 +1094,8 @@ MARGINAL_NEWFOUNDLAND_AND_LABRADOR_RATE_AFTER_CREDITS = AmountKind.declare(
     CATALOG, "marginal_newfoundland_and_labrador_rate_after_credits", non_negative=True
 )
 """Newfoundland and Labrador rate on a further dollar of salary after the CPP base and EI credits,
-before the low-income tax reduction. An exact difference, not printed on the form."""
+before the low-income tax reduction. An exact difference, floored at zero, not printed on
+the form."""
 
 INCOME_OVER_LOW_INCOME_THRESHOLD_RETURN = AmountKind.declare(
     CATALOG, "income_over_low_income_threshold_return", non_negative=True

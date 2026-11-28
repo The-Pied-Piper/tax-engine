@@ -237,7 +237,7 @@ capabilities:
         - ca-ab/marginal_alberta_age_credit_rate
     produces:
       output: ca-ab/marginal_alberta_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-ab/exact_rounding

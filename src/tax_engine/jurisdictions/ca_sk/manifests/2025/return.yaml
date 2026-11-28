@@ -225,7 +225,7 @@ capabilities:
         - ca-sk/marginal_saskatchewan_age_credit_rate
     produces:
       output: ca-sk/marginal_saskatchewan_rate_before_credits
-  - name: core/subtract
+  - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-sk/exact_rounding
