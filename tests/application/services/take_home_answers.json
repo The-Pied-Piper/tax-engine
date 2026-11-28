@@ -139,14 +139,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-on/return",
-    "lines": 34
+    "lines": 44
    }
   ],
-  "trace_sha256": "2df6964254009064bddb311acf99285a617c14da813a8fb4d5f8f621d3eeae03"
+  "trace_sha256": "5ccf3a9eb01d578c7fd983eefedd708b7d3fe33e407215bd58a06645253fb52e"
  },
  {
   "jurisdiction": "CA-ON",
@@ -333,14 +333,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-on/return",
-    "lines": 34
+    "lines": 44
    }
   ],
-  "trace_sha256": "e767b516bda2b10f58b347483bb43cd736ac341b0d7fc24b2c68b8fabbbdae8b"
+  "trace_sha256": "1359602dcdc3064f77594bf93887df2beb457568119ed4a5f4f5e5e449914ceb"
  },
  {
   "jurisdiction": "CA-ON",
@@ -531,14 +531,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-ab/return",
-    "lines": 18
+    "lines": 28
    }
   ],
-  "trace_sha256": "e63a564b26936dd41bfb3d619899165a38592253b1405fcce0e4b16e63a2e798"
+  "trace_sha256": "60270b81645987fa37318bc43eec0db039e5b0b37c4df5de65734c12adf97277"
  },
  {
   "jurisdiction": "CA-AB",
@@ -729,14 +729,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-ab/return",
-    "lines": 18
+    "lines": 28
    }
   ],
-  "trace_sha256": "0b0ab140853fb68f594bb47e402a533d7210175912a7915545ae5f4ef45e6d37"
+  "trace_sha256": "d648e986aca5edea3e993312ebba56c8ce233f4b7f8da71b7a6432113d05cd8b"
  },
  {
   "jurisdiction": "CA-AB",
@@ -919,14 +919,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-bc/return",
-    "lines": 25
+    "lines": 34
    }
   ],
-  "trace_sha256": "04bf39b95f1969d9c12a2d2be4639525df5cf01d87123d71a5da4e4542cbabbb"
+  "trace_sha256": "da22a8c15a0ebe6e6530afa635cadeb1ea40d71a796b8c99dd0354039deebf82"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1109,14 +1109,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-bc/return",
-    "lines": 25
+    "lines": 34
    }
   ],
-  "trace_sha256": "627228cc525a99be444187b63411472b222f6fc48262bde74a59da53a41d4c3d"
+  "trace_sha256": "2ab8172a97c1b6004b4ea063b8d76a803d96bff09f0687fa46687dc923f1493d"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1319,14 +1319,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-mb/return",
-    "lines": 32
+    "lines": 41
    }
   ],
-  "trace_sha256": "81bc7a23ae0920dea35cf9c09a7b174a98ac99d51822767a368af93df78b6a66"
+  "trace_sha256": "b3f584c453e416ad5452e063caec96d48682b74d92cbe57891d668bb64e1c078"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1529,14 +1529,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-mb/return",
-    "lines": 32
+    "lines": 41
    }
   ],
-  "trace_sha256": "7929805bc83071382d6211f9fbd88c02201a4c1eb7c4d8864233f63a569177e2"
+  "trace_sha256": "af6c73b1ac6d25d5032792d49d20e9a1cc16e980820f8f4e60bdc429b190cb05"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1723,14 +1723,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-sk/return",
-    "lines": 15
+    "lines": 25
    }
   ],
-  "trace_sha256": "56d659ae81a9b1fd1f628f15826b462c1de1d2cb7359da16af45bfc10aa3d730"
+  "trace_sha256": "9438966b0095125fdc6abd4f9feec6ef7b57a04b53eb97b43efcac76183e53aa"
  },
  {
   "jurisdiction": "CA-SK",
@@ -1917,14 +1917,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-sk/return",
-    "lines": 15
+    "lines": 25
    }
   ],
-  "trace_sha256": "645461c5672f6bcf59882b15555f78e41bfcc4a0d3582829efc14a5cda278b1f"
+  "trace_sha256": "5739f9a726a68ea82464bb5a862029ba522b15127a6fb57ca216004ebd8f2b34"
  },
  {
   "jurisdiction": "CA-SK",
@@ -2115,14 +2115,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-nl/return",
-    "lines": 27
+    "lines": 37
    }
   ],
-  "trace_sha256": "1db28735bf1c588a3fc82b10c6b1163baf7172b322b94637d20aafdc4df994e0"
+  "trace_sha256": "5df87d3149652d70522e9df94b3b852ec541b5600c5ae7b0228e83dc5817076f"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2313,14 +2313,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-nl/return",
-    "lines": 27
+    "lines": 37
    }
   ],
-  "trace_sha256": "1ee45720b4fd96608c054d32dd2db5af16faabc4a285017aba07c1f0e47f3421"
+  "trace_sha256": "179632118c465c28ec66d35d962dc670586b0cef70e99864ebd647b729744747"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2503,14 +2503,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-ns/return",
-    "lines": 24
+    "lines": 34
    }
   ],
-  "trace_sha256": "9c3fd3f3ea84ca90c18a16419637296709f18ac2392dd0629715fbe42622b6d1"
+  "trace_sha256": "aee101a20ada46ce30b1dda07c880ef2b32fe98fd2e79eddece3f8622e89eb70"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2693,14 +2693,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-ns/return",
-    "lines": 24
+    "lines": 34
    }
   ],
-  "trace_sha256": "029c91687f757f781508868331e5ab7242c86988df5cf14d274d67c32c7c295b"
+  "trace_sha256": "a282ba3a1a0967c880d383097a8ef6b0d974680c82fdd2d08063450463d9bec4"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2883,14 +2883,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-pe/return",
-    "lines": 24
+    "lines": 33
    }
   ],
-  "trace_sha256": "6466e135682b5fa4dc4859b31ded3272003294bf483896e98ceebe53597f5c18"
+  "trace_sha256": "b98f7b07f6dc7198b011e2ee35390c234e2d9f99d7f8b0f732803d884cf4b1a4"
  },
  {
   "jurisdiction": "CA-PE",
@@ -3073,14 +3073,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-pe/return",
-    "lines": 24
+    "lines": 33
    }
   ],
-  "trace_sha256": "e384543380e34a63c80c5a0cf98ed6d39c13055250ba0fdcbb068106ad821e54"
+  "trace_sha256": "aa076b850ae91ab41b3c1f80ffb3645ca48696aad1bf23a6e74e391b2ee7c05f"
  },
  {
   "jurisdiction": "CA-PE",
@@ -3263,14 +3263,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-nb/return",
-    "lines": 24
+    "lines": 33
    }
   ],
-  "trace_sha256": "20559ff90773f1109aa8f887595e74a2d4ecac7d75c199c3c46dbc154ca0ebea"
+  "trace_sha256": "b2478a70a3f7c0e804ba03bcdef3a9b2fd1baa9b500b3e436b87e3de7c8b0015"
  },
  {
   "jurisdiction": "CA-NB",
@@ -3453,14 +3453,14 @@
    },
    {
     "form": "ca/take_home_marginal_rates",
-    "lines": 42
+    "lines": 51
    },
    {
     "form": "ca-nb/return",
-    "lines": 24
+    "lines": 33
    }
   ],
-  "trace_sha256": "3c3ae80c7627b71b9d2f3c0cefe83dbd7937fb549f90de6c250c4a16b95ebea0"
+  "trace_sha256": "0d17e60292d2f5b97e8649bc1143fd1e1ad02f17f931d0ae5b6f0f77acac892f"
  },
  {
   "jurisdiction": "CA-NB",
