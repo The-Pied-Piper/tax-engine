@@ -61,6 +61,22 @@ cases for a filer born in 1955 are:
 - 2026, 16.67% bracket, over the EI maximum of 68,900 (no contribution): 0.1667, plus 0.013185:
   0.179885.
 
+The age tax credit (NS428 line 98, "Claim $1,000" if born in 1960 or earlier and the taxable income
+is less than $24,000) is a one-time step in the tax, not a slope: the tax is 0 under $24,000 (the
+credit takes the whole of it) and from $24,000.00 it is the full tax before the credit (2026,
+$24,000: $514.29). The marginal rate is the extra take-home deductions on a further dollar, so it is
+the rate of the band the salary is in and the step itself is not in it. The rate is already right
+on each side: under the step the Nova Scotia part is 0 (the line 99 gate reads the tax after the
+credit), and from the step it is the bracket rate less the credit on the contributions. The cases
+(the next dollar from each side of the step, the outside calculator agreeing on the tax and on the
+rate at $23,999 and $24,000 in both years):
+
+- 2026, born 1955, salary 23,999.99 (taxable income under 24,000, no tax): EI 0.0163 alone.
+- 2026, born 1955, salary 24,000 (taxable income not less than 24,000): 8.79% - 8.79% x 0.0163 =
+  0.08646723, plus EI 0.0163 = 0.10276723.
+- 2025, born 1950 (no CPP), salary 23,999.99: EI 0.0164 alone; salary 24,000: 8.79% - 8.79% x 0.0164
+  = 0.08645556, plus EI 0.0164 = 0.10285556.
+
 The engine rounds the marginal rate half-up to 0.0001 like the average rate
 (`ca/take_home_average_rate_rounding`), so the expected values in the parametrization are the exact
 sums derived above rounded half-up to four places (e.g. 0.29112289 is 0.2911).
@@ -221,3 +237,28 @@ def test_the_total_marginal_rate_below_the_federal_age_threshold(
     year: int, salary: str, born: int, marginal: str
 ) -> None:
     assert _age_value(_age_summary(year, salary, born), "ca-ns/marginal_tax_rate") == D(marginal)
+
+
+@pytest.mark.parametrize(
+    ("year", "salary", "born", "line_98", "marginal"),
+    [
+        (2026, "23999.99", 1955, "1000", "0.0163"),  # EI only: the credit takes the whole tax
+        (2026, "24000", 1955, "0", "0.1028"),  # 0.0163 + 0.08646723
+        (2025, "23999.99", 1950, "1000", "0.0164"),  # EI only: the credit takes the whole tax
+        (2025, "24000", 1950, "0", "0.1029"),  # 0.0164 + 0.08645556
+    ],
+)
+def test_the_age_tax_credit_step_at_24000_is_not_a_slope(
+    year: int, salary: str, born: int, line_98: str, marginal: str
+) -> None:
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            NOVA_SCOTIA,
+            year,
+            (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(BIRTH_YEAR, born)),
+        )
+    )
+    (ns428,) = worksheets["ca-ns/ns428"]
+    (summary,) = worksheets["ca-ns/return"]
+    assert _age_value(ns428, "ca-ns/ns428_age_tax_credit_line_98") == D(line_98)
+    assert _age_value(summary, "ca-ns/marginal_tax_rate") == D(marginal)
