@@ -1,0 +1,20 @@
+# Form NT428 (CRA 5012-C) line 24: "Line 24: Line 18 plus line 23". Line 18 is the personal amounts
+# (nt428_credits_line_18.yaml) and line 23 the CPP and EI amounts (nt428_credits_line_23.yaml), both
+# always figures, so nothing is blank. Line 25 is "Amount from line 24 of the previous page", a
+# copy of this figure with no step of its own; the line that reads it reads line 24 directly (same
+# as ca-nu/nu428_credits line 25, nu428_credits_line_25.yaml, whose line 26 is the copy). The form
+# prints no label for line 24, so the step has no title.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "24"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_subtotal_line_18
+        - ca-nt/nt428_cpp_ei_and_other_line_23
+    produces:
+      output: ca-nt/nt428_credits_subtotal_line_24

@@ -1,10 +1,10 @@
 # T1 (2025) lines 58 to 67, the lines that line 68 and line 25700 add ("Add lines 58 to 67."): lines 24400 to
 # 25600, the deductions from net income. A salary-only caller has none of them, so each is an optional input
-# left blank, read as 0 by the line 25700 step (t1_taxable_income_line_25700.yaml). Several name another form
+# left blank, read as 0 by the line 25700 step (t1_deductions_from_net_income_line_25700.yaml). Several name another form
 # (T657, T2222 and so on); each stays an input of this form. They are in a part of their own, so each
 # line's test loads only the inputs its step reads.
 form:
-  name: ca/t1_taxable_income
+  name: ca/t1_deductions_from_net_income
 inputs:
   - name: ca/t1_line_24400
     reference: "24400"
