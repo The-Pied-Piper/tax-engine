@@ -1,0 +1,16 @@
+# Form YT428 (CRA 5011-C) line 40: "Line 40: Line 35 minus line 39 (if negative, enter "0") = ^". Line 35 is the amount from line 33099 of your return (yt428_credits_line_35.yaml), a linked record total, 0 for a salary-only
+# filer, so line 40 is 0.00 for them.
+# One core/subtract_not_below_zero step, rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "40"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_medical_expenses_line_35
+      less: ca-yt/yt428_medical_expenses_limited_amount_line_39
+    produces:
+      output: ca-yt/yt428_medical_expenses_over_limit_line_40

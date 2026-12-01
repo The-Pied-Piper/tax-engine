@@ -1,0 +1,16 @@
+# Form YT428 (CRA 5011-C) line 48: "Line 48 and line 58969: Line 46 plus line 47 = ^". Each line is a step of its own and never blank (a blank Schedule 9 amount gives 0.00 there), so the step has no blank
+# rule.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "48"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_donations_credit_at_rate_line_46
+        - ca-yt/yt428_donations_credit_at_rate_line_47
+    produces:
+      output: ca-yt/yt428_donations_and_gifts_credit_line_48

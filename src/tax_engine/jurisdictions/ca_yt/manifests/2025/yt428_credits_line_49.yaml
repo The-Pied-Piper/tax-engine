@@ -1,0 +1,18 @@
+# Form YT428 (CRA 5011-C) line 49: "Line 49 and line 61500: Line 45 plus line 48 Enter this amount on line 53. Yukon non-refundable tax credits = ^". Line 45 is the credits at the credit rate (yt428_credits_line_45.yaml) and line 48 the donations and gifts credit
+# (yt428_credits_line_48.yaml), always figures (0.00 for a salary-only filer). The form exports the result for line 53
+# (`ca-yt/yt428`).
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    title: "Yukon non-refundable tax credits"
+    reference: "49"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_credits_at_rate_line_45
+        - ca-yt/yt428_donations_and_gifts_credit_line_48
+    produces:
+      output: ca-yt/yt428_non_refundable_credits_line_49
