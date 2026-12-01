@@ -6,7 +6,7 @@ form:
   name: ca-yt/yt428_credits
 capabilities:
   - name: core/record_total
-    title: "Basic personal amount"
+    title: "Basic personal amount (amount from line 30000 of your return) (maximum $16,129)"
     reference: "9"
     unit: ca/cad
     consumes:
