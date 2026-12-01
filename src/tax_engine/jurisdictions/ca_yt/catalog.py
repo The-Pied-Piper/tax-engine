@@ -442,3 +442,8 @@ YT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_58 = AmountKind.declare(
 """Yukon additional tax for minimum tax purposes, YT428 line 58 "Amount from line 14 of Part 7 of
 Form T691 multiplied by 43.9% =": calculated, the Form T691 amount multiplied by 43.9%."""
 
+
+YT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "yt428_tax_line_59", non_negative=True)
+"""Yukon tax with the additional minimum tax, YT428 line 59 "Line 59: Line 57 plus line 58 =": line
+57 plus the additional tax for minimum tax purposes."""
+
