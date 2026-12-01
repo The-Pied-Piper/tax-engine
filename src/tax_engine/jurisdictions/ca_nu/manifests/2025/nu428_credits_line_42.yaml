@@ -1,0 +1,15 @@
+# Form NU428 (CRA 5014-C) line 42: "Line 42: Enter whichever is less: $2,834 or the amount on line 41. ^" The $2,834 is the printed ceiling, the `ca-nu/medical_expenses_maximum` dataset, and has no step of its own.
+# Line 42 is the lesser of that ceiling and line 41, one core/capped_amount step (as ca-ns/ns428 line 42), rounded
+# half-up to the cent by the dataset's rule. Line 41 is always a figure, so nothing is blank.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/capped_amount
+    reference: "42"
+    unit: ca/cad
+    params:
+      cap: ca-nu/medical_expenses_maximum
+    consumes:
+      base: ca-nu/nu428_medical_expenses_rate_amount_line_41
+    produces:
+      output: ca-nu/nu428_medical_expenses_limited_amount_line_42

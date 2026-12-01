@@ -18,6 +18,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_nu
 from tax_engine.domain.kinds import AmountKind
+from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import FEDERAL_PARTS, HEADER, compute, value
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
@@ -27,6 +28,7 @@ D = Decimal
 NU_PARTS = Path(tax_engine.jurisdictions.ca_nu.__file__).parent / "manifests" / "2025"
 PART = NU_PARTS / "nu428_credits.yaml"
 LINE_25 = "ca-nu/nu428_credits_subtotal_line_25"
+LINE_52 = "ca-nu/nu428_non_refundable_credits_line_52"
 LINE_PARTS = (
     "nu428_credits_line_9.yaml",
     "nu428_credits_line_10_input.yaml",
@@ -41,6 +43,32 @@ LINE_PARTS = (
     "nu428_credits_line_23.yaml",
     "nu428_credits_line_24.yaml",
     "nu428_credits_line_25.yaml",
+    "nu428_credits_line_27_input.yaml",
+    "nu428_credits_line_27.yaml",
+    "nu428_credits_line_28_input.yaml",
+    "nu428_credits_line_29.yaml",
+    "nu428_credits_line_30_input.yaml",
+    "nu428_credits_line_30.yaml",
+    "nu428_credits_line_31_input.yaml",
+    "nu428_credits_line_32.yaml",
+    "nu428_credits_line_33.yaml",
+    "nu428_credits_line_34_input.yaml",
+    "nu428_credits_line_35_input.yaml",
+    "nu428_credits_line_36_input.yaml",
+    "nu428_credits_line_37.yaml",
+    "nu428_credits_line_38.yaml",
+    "nu428_credits_line_39.yaml",
+    "nu428_credits_line_41.yaml",
+    "nu428_credits_line_42.yaml",
+    "nu428_credits_line_43.yaml",
+    "nu428_credits_line_44.yaml",
+    "nu428_credits_line_45.yaml",
+    "nu428_credits_line_46.yaml",
+    "nu428_credits_line_48.yaml",
+    "nu428_credits_line_49.yaml",
+    "nu428_credits_line_50.yaml",
+    "nu428_credits_line_51.yaml",
+    "nu428_credits_line_52.yaml",
 )
 
 
@@ -58,10 +86,10 @@ def test_the_form_is_named_titled_as_printed_and_required() -> None:
     assert form["required"] is True
 
 
-def test_the_form_exports_line_25_and_declares_no_capabilities() -> None:
+def test_the_form_exports_lines_25_and_52_and_declares_no_capabilities() -> None:
     part = _part()
 
-    assert part["form"]["exports"] == [LINE_25]
+    assert part["form"]["exports"] == [LINE_25, LINE_52]
     assert list(part["form"]) == ["name", "title", "required", "exports"]
     assert list(part) == ["form", "capabilities"]
     assert part["capabilities"] == []
@@ -84,7 +112,29 @@ def test_the_real_form_part_and_the_line_parts_compose_to_line_25(
     take_home_service: TakeHomeService, salary: str, line_25: str
 ) -> None:
     service = take_home_service(
-        HEADER, PART.read_text(encoding="utf-8"), *FEDERAL_PARTS, *LINE_PARTS
+        HEADER,
+        PART.read_text(encoding="utf-8"),
+        *FEDERAL_PARTS,
+        *form_part_names("schedule_9"),
+        *LINE_PARTS,
     )
 
     assert value(compute(service, salary), LINE_25) == D(line_25)
+
+
+@pytest.mark.parametrize(
+    ("salary", "line_52"),
+    [("20000", "816.75"), ("30000", "843.11"), ("70000", "945.73"), ("200000", "948.30")],
+)
+def test_the_real_form_part_and_the_line_parts_compose_to_line_52(
+    take_home_service: TakeHomeService, salary: str, line_52: str
+) -> None:
+    service = take_home_service(
+        HEADER,
+        PART.read_text(encoding="utf-8"),
+        *FEDERAL_PARTS,
+        *form_part_names("schedule_9"),
+        *LINE_PARTS,
+    )
+
+    assert value(compute(service, salary), LINE_52) == D(line_52)

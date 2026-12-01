@@ -1,0 +1,14 @@
+# NU428 (2025) input a salary-only caller does not give.
+# Line 35 and line 58600: Tuition, education, and textbook amounts transferred from a child or grandchild (Form NU428, CRA 5014-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+form:
+  name: ca-nu/nu428_credits
+inputs:
+  - name: ca-nu/nu428_tuition_education_and_textbook_amounts_transferred_line_35
+    title: "Tuition, education, and textbook amounts transferred from a child or grandchild"
+    reference: "35"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 35 and line 58600: Tuition, education, and textbook amounts transferred from a child or grandchild"
