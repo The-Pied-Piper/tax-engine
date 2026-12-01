@@ -1,0 +1,13 @@
+# Form NU428 Nunavut Tax 2025 (CRA 5014-C), Part B, the credits, lines 9 to 26 so far. This part names
+# the form and its exports; line parts carry capabilities. The Nunavut tax lines (1 to 8 and 53 to 66)
+# are `ca-nu/nu428`, so no form reads another in a loop. The one export so far is line 25
+# (`ca-nu/nu428_credits_subtotal_line_25`), the figure line 26 copies and the lines after it read;
+# the ticket that adds the total credits declares the export the tax lines read (line 52).
+# The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax".
+form:
+  name: ca-nu/nu428_credits
+  title: "Form NU428: Nunavut Tax"
+  required: true
+  exports:
+    - ca-nu/nu428_credits_subtotal_line_25
+capabilities: []
