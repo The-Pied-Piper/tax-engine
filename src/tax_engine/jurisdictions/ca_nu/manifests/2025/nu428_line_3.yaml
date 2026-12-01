@@ -1,0 +1,19 @@
+# Form NU428 (Nunavut Tax, CRA 5014-C) Part A, line 3. Each of the four columns prints "Line 3:"
+# with its lower bound: 0.00, 54,707.00, 109,413.00 and 177,881.00, under "Column 1: Line 1 is
+# $54,707 or less", "Column 2: Line 1 is more than $54,707 but not more than $109,413", "Column 3:
+# Line 1 is more than $109,413 but not more than $177,881" and "Column 4: Line 1 is more than
+# $177,881". Line 3 is the printed lower bound of the column that line 1 falls in.
+#
+# Line 2 is a copy of line 1 and has no step of its own: line 3 reads line 1 directly.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/bracket_column_lower_bound
+    reference: "3"
+    unit: ca/cad
+    params:
+      schedule: ca-nu/brackets
+    consumes:
+      base: ca-nu/nu428_taxable_income_line_1
+    produces:
+      output: ca-nu/nu428_bracket_lower_bound_line_3
