@@ -256,3 +256,9 @@ NU428_MEDICAL_EXPENSES_ALLOWABLE_LINE_45 = AmountKind.declare(
 )
 """Allowable medical expenses, NU428 line 45 and line 58769 "Line 43 plus line 44 = ^": line 43
 plus line 44."""
+
+NU428_CREDITS_TOTAL_LINE_46 = AmountKind.declare(
+    CATALOG, "nu428_credits_total_line_46", non_negative=True
+)
+"""Credits total, NU428 line 46 and line 58800 "Line 37 plus line 45 = ^": the credits subtotal
+plus the allowable medical expenses."""
