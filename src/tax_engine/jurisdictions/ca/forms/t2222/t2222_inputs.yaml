@@ -5,7 +5,9 @@
 # this amount for the days you used to calculate your basic residency amount if you maintained and
 # lived in a dwelling in the prescribed zone during that time and you are the only person claiming
 # the basic residency amount for living in that same dwelling for that period". Both are days, left
-# out as 0, so a return that gives none deducts nothing. The engine takes the days of line 2 as the
+# out as 365 (Umar, 1 Dec 2026: "take it as input and if it is blank take it as 365"): a full-year
+# resident living alone in their own dwelling, with no trips, which is what a salary-only caller from
+# a territory is. The engine takes the days of line 2 as the
 # filer gives them: the form prints no limit on them, so none is added.
 # Line 4 and line 67507: "If you worked at a special work site, enter the amount from box 31 of your
 # T4 slip or box 124 of your T4A slip that represents the non-taxable benefits for board and lodging
@@ -17,6 +19,8 @@
 # "Line 15: Enter the total from box B. Line 67560 multiplied by 50%". Line 15 itself is computed
 # (t2222_line_15.yaml) from the box B total. Lines 4 and 14 and the box B total are left blank, read as
 # 0 by the parts that use them.
+# TODO: when we build out this part of the full tax return, blank must go back to meaning 0 for lines
+# 1 and 2 (change both defaults below to "0"; the 365 is only for the salary-only take-home).
 form:
   name: ca/t2222
 inputs:
@@ -24,13 +28,13 @@ inputs:
     title: "Enter the number of days you lived in a prescribed northern zone in 2025."
     reference: "1"
     required: false
-    default: "0"
+    default: "365"
     basis: "Line 1: Enter the number of days you lived in a prescribed northern zone in 2025. multiplied by $11.00"
   - name: ca/t2222_line_2_days
     title: "Enter the number of days you qualify for the additional residency amount in 2025."
     reference: "2"
     required: false
-    default: "0"
+    default: "365"
     basis: "Line 2: Enter the number of days you qualify for the additional residency amount in 2025. multiplied by $11.00. Additional residency amount: Claim this amount for the days you used to calculate your basic residency amount if you maintained and lived in a dwelling in the prescribed zone during that time and you are the only person claiming the basic residency amount for living in that same dwelling for that period"
   - name: ca/t2222_line_4
     title: "If you worked at a special work site, enter the amount from box 31 of your T4 slip or box 124 of your T4A slip that represents the non-taxable benefits for board and lodging at the special work site. The special work site must be located within 30 kilometres from the nearest point on the boundary of any population centre that has a population of at least 40,000 individuals."

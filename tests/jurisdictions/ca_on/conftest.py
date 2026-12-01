@@ -30,7 +30,7 @@ class TakeHomeFolders:
 
     def rglob(self, pattern: str) -> Iterator[Path]:
         yield from ONTARIO_PARTS.rglob(pattern)
-        yield from FEDERAL_FORMS.rglob(pattern)
+        yield from (part for part in FEDERAL_FORMS.rglob(pattern) if part.parent.name != "t2222")
 
     def glob(self, pattern: str) -> Iterator[Path]:
         yield from ONTARIO_PARTS.glob(pattern)

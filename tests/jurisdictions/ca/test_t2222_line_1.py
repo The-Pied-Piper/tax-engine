@@ -38,8 +38,8 @@ def test_line_1_is_11_dollars_a_day(tmp_path: Path, typed: int, expected: str) -
     assert figure(sheet, "ca/t2222_line_1") == D(expected)
 
 
-def test_line_1_with_the_days_left_out_is_0(tmp_path: Path) -> None:
+def test_line_1_with_the_days_left_out_is_365_days(tmp_path: Path) -> None:
     sheet = t2222(worksheets(tmp_path, "70000"))
 
-    assert figure(sheet, "ca/t2222_line_1") == D("0.00")
-    assert figure(sheet, "ca/t2222_line_13") == D("0.00")
+    assert figure(sheet, "ca/t2222_line_1") == D("4015.00")
+    assert figure(sheet, "ca/t2222_line_13") == D("8030.00")
