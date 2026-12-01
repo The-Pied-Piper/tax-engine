@@ -23,6 +23,7 @@ from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
+PARTS = CHAIN_53
 PART_NAME = "yt428_line_53.yaml"
 OUTPUTS = ["ca-yt/yt428_tax_line_52", "ca-yt/yt428_non_refundable_credits_line_53"]
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
@@ -30,15 +31,13 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     ("30000", {}, {"ca-yt/yt428_non_refundable_credits_line_53": "1241.84"}),
     ("70000", {}, {"ca-yt/yt428_non_refundable_credits_line_53": "1406.03"}),
 ]
-KINDS: list[tuple[str, AmountKind]] = [
-    ("ca-yt/yt428_non_refundable_credits_line_53", YT428_NON_REFUNDABLE_CREDITS_LINE_53),
-]
+OUTPUT = "ca-yt/yt428_non_refundable_credits_line_53"
 
 
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_53)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
     return compute(service, salary, given)
 
 
@@ -55,31 +54,31 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_part_is_what_the_form_prints() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "capabilities": [
-            {
-                "name": "core/record_total",
-                "title": "Yukon non-refundable tax credits from line 49",
-                "reference": "53",
-                "unit": "ca/cad",
-                "consumes": {"records": "ca-yt/yt428_credits.yt428_non_refundable_credits_line_49"},
-                "produces": {"output": "ca-yt/yt428_non_refundable_credits_line_53"},
-            }
-        ],
-    }
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-yt/yt428"}
+    return part
 
 
-@pytest.mark.parametrize(("identifier", "constant"), KINDS)
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(
-    identifier: str, constant: AmountKind
-) -> None:
-    kind = yukon_kinds().kind(identifier)
+def test_the_part_is_the_step_the_form_prints() -> None:
+    assert _part()["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Yukon non-refundable tax credits from line 49",
+            "reference": "53",
+            "unit": "ca/cad",
+            "consumes": {"records": "ca-yt/yt428_credits.yt428_non_refundable_credits_line_49"},
+            "produces": {"output": "ca-yt/yt428_non_refundable_credits_line_53"},
+        }
+    ]
 
-    assert kind is constant
+
+def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
+    kind = yukon_kinds().kind(OUTPUT)
+
+    assert kind is YT428_NON_REFUNDABLE_CREDITS_LINE_53
     assert isinstance(kind, AmountKind)
     assert kind.value_type is Decimal
     assert non_negative(kind)

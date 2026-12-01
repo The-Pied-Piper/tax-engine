@@ -29,6 +29,7 @@ from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
+PARTS = CHAIN_55
 PART_NAME = "yt428_line_55.yaml"
 OUTPUTS = [
     "ca-yt/yt428_tax_line_52",
@@ -76,7 +77,7 @@ KINDS: list[tuple[str, AmountKind]] = [
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_55)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
     return compute(service, salary, given)
 
 
@@ -93,33 +94,36 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_part_is_what_the_form_prints() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-yt/yt428"}
+    return part
 
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "capabilities": [
-            {
-                "name": "core/record_total",
-                "title": "Amount from line 40427 of your return",
-                "reference": "55 box A",
-                "unit": "ca/cad",
-                "consumes": {
-                    "records": "ca/t1_lines_copied_by_provinces.minimum_tax_carryover_line_40427"
-                },
-                "produces": {"output": "ca-yt/yt428_minimum_tax_carryover_amount_line_55"},
+
+def test_the_part_is_the_step_the_form_prints() -> None:
+    assert _part()["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Amount from line 40427 of your return",
+            "reference": "55 box A",
+            "unit": "ca/cad",
+            "consumes": {
+                "records": "ca/t1_lines_copied_by_provinces.minimum_tax_carryover_line_40427"
             },
-            {
-                "name": "core/apply_rate",
-                "title": "Yukon minimum tax carryover",
-                "reference": "55",
-                "unit": "ca/cad",
-                "params": {"rate": "ca-yt/minimum_tax_carryover_rate"},
-                "consumes": {"base": "ca-yt/yt428_minimum_tax_carryover_amount_line_55"},
-                "produces": {"output": "ca-yt/yt428_minimum_tax_carryover_line_55"},
-            },
-        ],
-    }
+            "produces": {"output": "ca-yt/yt428_minimum_tax_carryover_amount_line_55"},
+        },
+        {
+            "name": "core/apply_rate",
+            "title": "Yukon minimum tax carryover",
+            "reference": "55",
+            "unit": "ca/cad",
+            "params": {"rate": "ca-yt/minimum_tax_carryover_rate"},
+            "consumes": {"base": "ca-yt/yt428_minimum_tax_carryover_amount_line_55"},
+            "produces": {"output": "ca-yt/yt428_minimum_tax_carryover_line_55"},
+        },
+    ]
 
 
 @pytest.mark.parametrize(("identifier", "constant"), KINDS)

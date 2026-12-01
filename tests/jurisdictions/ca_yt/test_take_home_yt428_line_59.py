@@ -25,6 +25,7 @@ from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
+PARTS = CHAIN_59
 PART_NAME = "yt428_line_59.yaml"
 OUTPUTS = ["ca-yt/yt428_tax_line_59"]
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
@@ -34,15 +35,13 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     ("20000", {"ca/t691_minimum_amount": "1000.00"}, {"ca-yt/yt428_tax_line_59": "439.00"}),
     ("30000", {"ca/t691_minimum_amount": "1000.00"}, {"ca-yt/yt428_tax_line_59": "719.59"}),
 ]
-KINDS: list[tuple[str, AmountKind]] = [
-    ("ca-yt/yt428_tax_line_59", YT428_TAX_LINE_59),
-]
+OUTPUT = "ca-yt/yt428_tax_line_59"
 
 
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_59)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
     return compute(service, salary, given)
 
 
@@ -77,36 +76,36 @@ def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
     assert line.total == D("280.59")
 
 
-def test_the_part_is_what_the_form_prints() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "capabilities": [
-            {
-                "name": "core/sum",
-                "reference": "59",
-                "unit": "ca/cad",
-                "params": {"rounding": "ca-yt/cent_rounding"},
-                "consumes": {
-                    "parts": [
-                        "ca-yt/yt428_tax_line_57",
-                        "ca-yt/yt428_additional_tax_minimum_tax_line_58",
-                    ]
-                },
-                "produces": {"output": "ca-yt/yt428_tax_line_59"},
-            }
-        ],
-    }
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-yt/yt428"}
+    return part
 
 
-@pytest.mark.parametrize(("identifier", "constant"), KINDS)
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(
-    identifier: str, constant: AmountKind
-) -> None:
-    kind = yukon_kinds().kind(identifier)
+def test_the_part_is_the_step_the_form_prints() -> None:
+    assert _part()["capabilities"] == [
+        {
+            "name": "core/sum",
+            "reference": "59",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-yt/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-yt/yt428_tax_line_57",
+                    "ca-yt/yt428_additional_tax_minimum_tax_line_58",
+                ]
+            },
+            "produces": {"output": "ca-yt/yt428_tax_line_59"},
+        }
+    ]
 
-    assert kind is constant
+
+def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
+    kind = yukon_kinds().kind(OUTPUT)
+
+    assert kind is YT428_TAX_LINE_59
     assert isinstance(kind, AmountKind)
     assert kind.value_type is Decimal
     assert non_negative(kind)

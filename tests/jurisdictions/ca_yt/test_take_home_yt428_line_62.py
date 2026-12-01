@@ -28,6 +28,7 @@ from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
+PARTS = CHAIN_62
 PART_NAME = "yt428_line_62.yaml"
 OUTPUTS = ["ca-yt/yt428_tax_line_62"]
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
@@ -58,15 +59,13 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
         {"ca-yt/yt428_tax_line_62": "619.59"},
     ),
 ]
-KINDS: list[tuple[str, AmountKind]] = [
-    ("ca-yt/yt428_tax_line_62", YT428_TAX_LINE_62),
-]
+OUTPUT = "ca-yt/yt428_tax_line_62"
 
 
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_62)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
     return compute(service, salary, given)
 
 
@@ -100,35 +99,35 @@ def test_the_trace_is_one_floored_subtraction(take_home_service: TakeHomeService
     assert line.result == D("280.59")
 
 
-def test_the_part_is_what_the_form_prints() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "capabilities": [
-            {
-                "name": "core/subtract_not_below_zero",
-                "reference": "62",
-                "unit": "ca/cad",
-                "params": {"rounding": "ca-yt/cent_rounding"},
-                "consumes": {
-                    "amount": "ca-yt/yt428_tax_line_59",
-                    "less": "ca-yt/yt428_territorial_foreign_tax_credit_line_61",
-                },
-                "blank": {"less": "0"},
-                "produces": {"output": "ca-yt/yt428_tax_line_62"},
-            }
-        ],
-    }
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-yt/yt428"}
+    return part
 
 
-@pytest.mark.parametrize(("identifier", "constant"), KINDS)
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(
-    identifier: str, constant: AmountKind
-) -> None:
-    kind = yukon_kinds().kind(identifier)
+def test_the_part_is_the_step_the_form_prints() -> None:
+    assert _part()["capabilities"] == [
+        {
+            "name": "core/subtract_not_below_zero",
+            "reference": "62",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-yt/cent_rounding"},
+            "consumes": {
+                "amount": "ca-yt/yt428_tax_line_59",
+                "less": "ca-yt/yt428_territorial_foreign_tax_credit_line_61",
+            },
+            "blank": {"less": "0"},
+            "produces": {"output": "ca-yt/yt428_tax_line_62"},
+        }
+    ]
 
-    assert kind is constant
+
+def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
+    kind = yukon_kinds().kind(OUTPUT)
+
+    assert kind is YT428_TAX_LINE_62
     assert isinstance(kind, AmountKind)
     assert kind.value_type is Decimal
     assert non_negative(kind)

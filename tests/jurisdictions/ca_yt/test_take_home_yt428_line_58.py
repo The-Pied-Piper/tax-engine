@@ -29,6 +29,7 @@ from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
+PARTS = CHAIN_58
 PART_NAME = "yt428_line_58.yaml"
 OUTPUTS = ["ca-yt/yt428_tax_line_57", "ca-yt/yt428_additional_tax_minimum_tax_line_58"]
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
@@ -69,7 +70,7 @@ KINDS: list[tuple[str, AmountKind]] = [
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_58)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
     return compute(service, salary, given)
 
 
@@ -86,33 +87,36 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_part_is_what_the_form_prints() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-yt/yt428"}
+    return part
 
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "capabilities": [
-            {
-                "name": "core/record_total",
-                "title": "Amount from line 14 of Part 7 of Form T691",
-                "reference": "58 box A",
-                "unit": "ca/cad",
-                "consumes": {
-                    "records": "ca/t691.t691_additional_taxes_for_minimum_tax_carryover_line_14"
-                },
-                "produces": {"output": "ca-yt/yt428_t691_amount_line_58"},
+
+def test_the_part_is_the_step_the_form_prints() -> None:
+    assert _part()["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Amount from line 14 of Part 7 of Form T691",
+            "reference": "58 box A",
+            "unit": "ca/cad",
+            "consumes": {
+                "records": "ca/t691.t691_additional_taxes_for_minimum_tax_carryover_line_14"
             },
-            {
-                "name": "core/apply_rate",
-                "title": "Yukon additional tax for minimum tax purposes",
-                "reference": "58",
-                "unit": "ca/cad",
-                "params": {"rate": "ca-yt/additional_minimum_tax_rate"},
-                "consumes": {"base": "ca-yt/yt428_t691_amount_line_58"},
-                "produces": {"output": "ca-yt/yt428_additional_tax_minimum_tax_line_58"},
-            },
-        ],
-    }
+            "produces": {"output": "ca-yt/yt428_t691_amount_line_58"},
+        },
+        {
+            "name": "core/apply_rate",
+            "title": "Yukon additional tax for minimum tax purposes",
+            "reference": "58",
+            "unit": "ca/cad",
+            "params": {"rate": "ca-yt/additional_minimum_tax_rate"},
+            "consumes": {"base": "ca-yt/yt428_t691_amount_line_58"},
+            "produces": {"output": "ca-yt/yt428_additional_tax_minimum_tax_line_58"},
+        },
+    ]
 
 
 @pytest.mark.parametrize(("identifier", "constant"), KINDS)
