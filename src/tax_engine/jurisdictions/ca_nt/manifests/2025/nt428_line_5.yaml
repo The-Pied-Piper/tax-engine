@@ -1,0 +1,17 @@
+# Form NT428 (Northwest Territories Tax, CRA 5012-C) Part A, line 5. Each of the four columns prints "Line 5:"
+# with its rate: "Line 5: Rate 5.9%", "Line 5: Rate 8.6%", "Line 5: Rate 12.2%" and "Line 5: Rate 14.05%".
+# Line 5 is the printed rate of the column that line 1 falls in, and a line 1 exactly at a column's
+# upper bound falls in the lower column. Line 1 is read from its producing part
+# (nt428_line_1.yaml), so this part does not produce it again.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/bracket_column_rate
+    title: "Rate"
+    reference: "5"
+    params:
+      schedule: ca-nt/brackets
+    consumes:
+      base: ca-nt/nt428_taxable_income_line_1
+    produces:
+      output: ca-nt/nt428_bracket_rate_line_5

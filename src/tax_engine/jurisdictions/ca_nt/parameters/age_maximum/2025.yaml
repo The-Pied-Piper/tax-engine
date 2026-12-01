@@ -1,0 +1,8 @@
+# Age amount, maximum, 2025 (Worksheet NT428, CRA 5012-D): "Line 58080 - Age amount", line 1 "Maximum amount 8,727.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/age_maximum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "8727.00"
