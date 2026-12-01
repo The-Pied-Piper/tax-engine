@@ -1,7 +1,7 @@
 """The 2026 NT428 age amount worksheet limit, derived from the 2026 age figures.
 
 The worksheet's "or more, enter 0" figure is not a dataset: it follows from the threshold, the
-maximum and the rate. The 2025 form prints 103,702; the unconfirmed 2026 figures give 105,779
+maximum and the rate. The 2025 form prints 103,702; the 2026 figures give 105,779
 (the figure TD1NT 2026 prints), the 2025 relation carried forward.
 """
 

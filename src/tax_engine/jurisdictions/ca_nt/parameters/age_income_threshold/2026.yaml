@@ -1,6 +1,6 @@
 # Provisional: taken from TD1NT 2026 (the 2026 Northwest Territories Personal Tax Credits Return); to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: figure as printed on TD1NT 2026 line 2 ("net income ... $46,432 or less"; partial amount up to $105,779); equals the 2025 threshold 45,522 x 1.02 = 46,432.44, nearest dollar half up, and the federal 2026 threshold. The 2026 NT428 worksheet is not yet published.
-# Age amount income threshold, 2026 (Worksheet NT428, CRA 5012-D): "Line 58080 - Age amount", line 3 "Income threshold 45,522.00". Claimed whole: the credit kind.
+# Age amount income threshold, 2026 (2025 Worksheet NT428 text, CRA 5012-D): "Line 58080 - Age amount", line 3 "Income threshold 45,522.00". Claimed whole: the credit kind.
 family: ca-nt/age_income_threshold
 tax_year: 2026
 kind: credit
