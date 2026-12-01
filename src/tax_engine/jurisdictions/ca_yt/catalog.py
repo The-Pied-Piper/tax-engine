@@ -153,3 +153,11 @@ YT428_PENSION_INCOME_AMOUNT_LINE_25 = AmountKind.declare(
 """Pension income amount (amount from line 31400 of your return) (maximum $2,000), YT428 line 25
 "Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum
 $2,000)": the amount as the filer gives it, an optional input; a blank input is read as blank."""
+
+
+YT428_DISABILITY_AMOUNT_FOR_SELF_LINE_26 = AmountKind.declare(
+    CATALOG, "yt428_disability_amount_for_self_line_26", non_negative=True
+)
+"""Disability amount for self (amount from line 31600 of your return), YT428 line 26 "Line 26 and
+line 58440: Disability amount for self (amount from line 31600 of your return)": the amount as the
+filer gives it, an optional input; a blank input is read as blank."""
