@@ -68,7 +68,6 @@ def test_the_part_is_a_yes_or_no_count_a_credit_amount_and_a_times_count_step() 
 
     assert claim == {
         "name": "ca/yes_or_no_count",
-        "title": "Disability amount for self claimed",
         "consumes": {"count": CLAIMED},
         "blank": {"count": "0"},
         "produces": {"output": CHECKED},
@@ -80,7 +79,10 @@ def test_the_part_is_a_yes_or_no_count_a_credit_amount_and_a_times_count_step() 
     }
     assert line == {
         "name": "core/times_count",
-        "title": "Disability amount for self",
+        "title": (
+            "Disability amount for self (claim $14,469, or if you were under 18 years of age, "
+            "use Worksheet NT428)"
+        ),
         "reference": "29",
         "unit": "ca/cad",
         "params": {"rounding": "ca-nt/cent_rounding"},

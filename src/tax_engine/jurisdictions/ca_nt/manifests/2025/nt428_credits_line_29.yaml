@@ -9,7 +9,6 @@ form:
   name: ca-nt/nt428_credits
 capabilities:
   - name: ca/yes_or_no_count
-    title: "Disability amount for self claimed"
     consumes:
       count: ca-nt/nt428_disability_amount_for_self_claimed_line_29
     blank:
@@ -22,7 +21,7 @@ capabilities:
     produces:
       output: ca-nt/disability_amount_self
   - name: core/times_count
-    title: "Disability amount for self"
+    title: "Disability amount for self (claim $14,469, or if you were under 18 years of age, use Worksheet NT428)"
     reference: "29"
     unit: ca/cad
     params:
