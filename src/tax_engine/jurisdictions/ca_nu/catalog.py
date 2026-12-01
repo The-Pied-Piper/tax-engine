@@ -390,3 +390,10 @@ blank input is read as blank, and the sum that reads it reads it as 0."""
 NU428_TAX_LINE_62 = AmountKind.declare(CATALOG, "nu428_tax_line_62", non_negative=True)
 """Nunavut tax with the additional minimum tax, NU428 line 62 "Line 62: Line 60 plus line 61 =":
 line 60 plus the additional tax for minimum tax purposes."""
+
+NU428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_63 = AmountKind.declare(
+    CATALOG, "nu428_territorial_foreign_tax_credit_line_63", non_negative=True
+)
+"""Territorial foreign tax credit, NU428 line 63 "Line 63: Territorial foreign tax credit (complete
+Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
+and the subtraction that reads it reads it as 0."""
