@@ -145,3 +145,11 @@ YT428_CREDITS_SUBTOTAL_LINE_24 = AmountKind.declare(
 )
 """YT428 line 24 "Add lines 17 to 23. =": the sum of lines 17 to 23, the blank lines 22 and 23
 read as 0."""
+
+
+YT428_PENSION_INCOME_AMOUNT_LINE_25 = AmountKind.declare(
+    CATALOG, "yt428_pension_income_amount_line_25", non_negative=True
+)
+"""Pension income amount (amount from line 31400 of your return) (maximum $2,000), YT428 line 25
+"Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum
+$2,000)": the amount as the filer gives it, an optional input; a blank input is read as blank."""

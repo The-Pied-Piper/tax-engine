@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 25: "Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000)" (Form YT428, CRA 5011-C). The line is the amount a filer claims on the T1 or
+# on a schedule the take-home scope never completes, so it is taken as one optional input. A request
+# that leaves the line out is read as blank. Lines 16, 24 and 28 (later parts) read it.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_pension_income_amount_line_25
+    title: "Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
+    reference: "25"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000)'
