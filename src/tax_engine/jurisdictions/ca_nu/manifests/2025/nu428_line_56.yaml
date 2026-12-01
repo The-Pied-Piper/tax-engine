@@ -1,0 +1,15 @@
+# Form NU428 (CRA 5014-C) line 56: "Line 56: Nunavut non-refundable tax credits from line 52". Line
+# 56 is a copy of line 52, which sits on the other form `ca-nu/nu428_credits` (lines 9 to 52), so
+# the one step is core/record_total over that form's line 52 export, read as a record list; there is
+# one record, so there is no blank (as `ca-nl/nl428_line_66`). Line 59 reads this line.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/record_total
+    title: "Nunavut non-refundable tax credits from line 52"
+    reference: "56"
+    unit: ca/cad
+    consumes:
+      records: ca-nu/nu428_credits.nu428_non_refundable_credits_line_52
+    produces:
+      output: ca-nu/nu428_non_refundable_credits_line_56

@@ -348,3 +348,10 @@ input is read as blank, and the sum that reads it reads it as 0."""
 NU428_TAX_LINE_55 = AmountKind.declare(CATALOG, "nu428_tax_line_55", non_negative=True)
 """Nunavut tax before credits, NU428 line 55 "Line 55: Line 53 plus line 54 =": the tax on taxable
 income (line 53, a copy of line 8) plus the tax on split income."""
+
+NU428_NON_REFUNDABLE_CREDITS_LINE_56 = AmountKind.declare(
+    CATALOG, "nu428_non_refundable_credits_line_56", non_negative=True
+)
+"""Nunavut non-refundable tax credits from line 52, NU428 line 56 "Line 56: Nunavut non-refundable
+tax credits from line 52": a copy of line 52, read across the forms as the total of the credits
+form's line 52 export."""
