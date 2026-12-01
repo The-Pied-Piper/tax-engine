@@ -29,7 +29,7 @@ PART_NAME = "yt428_credits_line_16.yaml"
 PARTS = (
     *FEDERAL_PARTS,
     "yt428_credits_line_9.yaml",
-    "yt428_credits_line_10_input.yaml",
+    "yt428_credits_line_10.yaml",
     "yt428_credits_line_11_input.yaml",
     "yt428_credits_line_12_input.yaml",
     "yt428_credits_line_13_input.yaml",
@@ -57,7 +57,11 @@ def test_line_16_at_a_salary(
 
 
 def test_line_16_adds_an_optional_line_when_it_is_given(take_home_service: TakeHomeService) -> None:
-    sheet = _sheet(take_home_service, "20000", {"ca-yt/yt428_age_amount_line_10": "1000.10"})
+    sheet = _sheet(
+        take_home_service,
+        "20000",
+        {"ca-yt/yt428_spouse_or_common_law_partner_amount_line_11": "1000.10"},
+    )
 
     assert value(sheet, IDENTIFIER) == D("17129.10")
 
@@ -90,7 +94,6 @@ def test_the_part_is_one_step_exactly_as_the_form_prints_it() -> None:
             ]
         },
         "blank": {
-            "ca-yt/yt428_age_amount_line_10": "0",
             "ca-yt/yt428_spouse_or_common_law_partner_amount_line_11": "0",
             "ca-yt/yt428_eligible_dependant_amount_line_12": "0",
             "ca-yt/yt428_caregiver_spouse_or_eligible_dependant_amount_line_13": "0",

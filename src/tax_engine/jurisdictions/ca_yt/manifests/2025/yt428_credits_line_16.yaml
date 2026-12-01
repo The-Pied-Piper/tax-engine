@@ -18,7 +18,6 @@ capabilities:
         - ca-yt/yt428_caregiver_infirm_dependants_amount_line_14
         - ca-yt/yt428_caregiver_infirm_children_amount_line_15
     blank:
-      ca-yt/yt428_age_amount_line_10: "0"
       ca-yt/yt428_spouse_or_common_law_partner_amount_line_11: "0"
       ca-yt/yt428_eligible_dependant_amount_line_12: "0"
       ca-yt/yt428_caregiver_spouse_or_eligible_dependant_amount_line_13: "0"

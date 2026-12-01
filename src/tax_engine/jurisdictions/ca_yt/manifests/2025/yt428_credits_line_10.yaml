@@ -1,0 +1,15 @@
+# Form YT428 (CRA 5011-C) line 10 and line 58080: "Age amount (amount from line 30100 of your return) (maximum $9,028)". A copy of T1 line 30100, which
+# `ca/t1_personal_amounts_copied_by_provinces` builds and exports, so the one step is core/record_total
+# over those records (a form reads another form's export only as a record list), as line 9 does. The
+# printed maximum is part of the printed title: the T1 line it copies checks it, so this line does not.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Age amount (amount from line 30100 of your return) (maximum $9,028)"
+    reference: "10"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_personal_amounts_copied_by_provinces.age_amount
+    produces:
+      output: ca-yt/yt428_age_amount_line_10

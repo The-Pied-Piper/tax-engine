@@ -2,11 +2,12 @@
 (`ca/birth_year`, the T1's input, entered once).
 
 Form text (T1 5006-R): "Line 78 and line 30100: Age amount (if you were born in 1960 or earlier)
-(use Federal Worksheet) (maximum $9,028)". Federal Worksheet 5000-D1 (CRA 5000-D1-25E), "Line 30100
-- Age amount": line 1 maximum 9,028.00; line 2 amount from line 23600; line 3 income threshold
-45,522.00; line 4 line 2 minus line 3 (if negative, enter "0"); line 5 rate 15%; line 6 line 4 times
-line 5; line 7 line 1 minus line 6 (if negative, enter "0"). A request that leaves the year out is
-not born in 1960 or earlier: line 78 is 0.00 and line 84 is unchanged.
+(use Federal Worksheet) (maximum $9,028)". The T1 personal amounts copied by provinces form builds
+line 30100 and the T1 copies it into line 78. Federal Worksheet 5000-D1 (CRA 5000-D1-25E),
+"Line 30100 - Age amount": line 1 maximum 9,028.00; line 2 amount from line 23600; line 3
+income threshold 45,522.00; line 4 line 2 minus line 3 (if negative, enter "0"); line 5 rate
+15%; line 6 line 4 times line 5; line 7 line 1 minus line 6
+(if negative, enter "0"). A request that leaves the year out is not born in 1960 or earlier: line 78 is 0.00 and line 84 is unchanged.
 """
 
 from __future__ import annotations
@@ -29,8 +30,9 @@ from tests.kinds import bundled_kinds
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/t1_tax_and_credits"
+AGE_FORM = "ca/t1_personal_amounts_copied_by_provinces"
 LINE_2 = "ca/age_net_income"
-LINE_78 = "ca/age_amount"
+LINE_78 = "ca/age_amount_line_78"
 LINE_84 = "ca/credit_amounts_line_84"
 LINE_30000 = "ca/basic_personal_amount_line_77"
 PARTS = (
@@ -38,9 +40,6 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
-    "t1_tax_and_credits_line_78_worksheet_lines_1_to_3.yaml",
-    "t1_tax_and_credits_line_78_worksheet_lines_4_to_7.yaml",
-    "t1_tax_and_credits_line_78.yaml",
     "t1_tax_and_credits_line_84.yaml",
 )
 HEADER = dedent("""\
@@ -61,13 +60,20 @@ T1_TAX_AND_CREDITS = dedent(f"""\
 BORN = (Artifact(BIRTH_YEAR, 1960),)
 
 
+def _worksheets(
+    service: TakeHomeService, salary: str, given: tuple[Artifact[int], ...], year: int = 2025
+) -> dict[str, tuple[Worksheet, ...]]:
+    return dict(
+        service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
+            TaxCalculationRequest(ONTARIO, year, (Artifact(EMPLOYMENT_INCOME, D(salary)), *given))
+        )
+    )
+
+
 def _sheet(
     service: TakeHomeService, salary: str, given: tuple[Artifact[int], ...], year: int = 2025
 ) -> Worksheet:
-    worksheets = service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
-        TaxCalculationRequest(ONTARIO, year, (Artifact(EMPLOYMENT_INCOME, D(salary)), *given))
-    )
-    (sheet,) = worksheets[FORM]
+    (sheet,) = _worksheets(service, salary, given, year)[FORM]
     return sheet
 
 
@@ -93,11 +99,14 @@ def test_line_78_at_or_below_the_threshold_is_the_maximum_and_far_above_it_is_ze
 def test_line_78_in_the_reduction_range_is_the_worksheet_arithmetic(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "70000", BORN)
-    net_income = _value(sheet, LINE_2)
+    worksheets = _worksheets(take_home_service, "70000", BORN)
+    (sheet,) = worksheets[FORM]
+    (age_sheet,) = worksheets[AGE_FORM]
+    net_income = _value(age_sheet, LINE_2)
 
     assert D("45522") < net_income < D("105709")
     assert _value(sheet, LINE_78) == _cent(D("9028") - D("0.15") * (net_income - D("45522")))
+    assert _value(age_sheet, "ca/age_amount") == _value(sheet, LINE_78)
 
 
 def test_line_84_adds_line_78_to_line_30000(take_home_service: TakeHomeService) -> None:
