@@ -421,3 +421,8 @@ YT428_CREDITS_TOTAL_LINE_56 = AmountKind.declare(
 """Yukon credits total, YT428 line 56 "Line 56: Add lines 53 to 55. =": the non-refundable credits
 (line 53) plus the dividend tax credit and the minimum tax carryover."""
 
+
+YT428_TAX_LINE_57 = AmountKind.declare(CATALOG, "yt428_tax_line_57", non_negative=True)
+"""Yukon tax after the credits, YT428 line 57 "Line 57: Line 52 minus line 56 (if negative, enter
+"0") =": the tax before credits less the credits, not below 0."""
+
