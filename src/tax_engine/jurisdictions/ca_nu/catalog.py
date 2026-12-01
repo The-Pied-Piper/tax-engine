@@ -205,3 +205,9 @@ NU428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_36 = AmountKind.declare(
 """Amounts transferred from your spouse or common-law partner, NU428 line 36 and line 58640
 "(attach Schedule NU(S2))": the amount as the filer gives it, an optional input; a blank input
 is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_37 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_37", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 37 "Line 37: Add lines 32 to 36. = ^": line 32 plus the
+student loan interest and the optional lines 34 to 36 read as 0 when blank."""
