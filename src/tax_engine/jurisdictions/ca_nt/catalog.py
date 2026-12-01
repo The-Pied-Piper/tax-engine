@@ -421,3 +421,7 @@ NT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_60 = AmountKind.declare(
 """Northwest Territories additional tax for minimum tax purposes, NT428 line 60 "Line 60: Amount
 from Line 14 of Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an
 optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_TAX_LINE_61 = AmountKind.declare(CATALOG, "nt428_tax_line_61", non_negative=True)
+"""Northwest Territories tax with the additional minimum tax, NT428 line 61 "Line 61: Line 59 plus
+line 60 =": line 59 plus the additional tax for minimum tax purposes."""
