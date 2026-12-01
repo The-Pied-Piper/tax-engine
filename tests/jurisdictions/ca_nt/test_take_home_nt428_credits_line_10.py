@@ -46,6 +46,9 @@ THRESHOLD = D("45522")
 UPPER_LIMIT = D("103702")
 IDENTIFIER = "ca-nt/nt428_age_amount_line_10"
 LINE_2 = "ca-nt/worksheet_nt428_age_amount_net_income_line_2"
+LINE_4 = "ca-nt/worksheet_nt428_age_amount_line_4"
+LINE_6 = "ca-nt/worksheet_nt428_age_amount_line_6"
+LINE_7 = "ca-nt/worksheet_nt428_age_amount_line_7"
 FEDERAL_FORM_NAMES = (
     "schedule_8",
     "t2204",
@@ -110,11 +113,6 @@ def _sheet(tmp_path: Path, salary: str, year: int | None = None) -> Any:
 
 def _value(sheet: Any, identifier: str) -> Decimal:
     return D(sheet.get(northwest_territories_kinds().kind(identifier)).value)
-
-
-LINE_4 = "ca-nt/worksheet_nt428_age_amount_line_4"
-LINE_6 = "ca-nt/worksheet_nt428_age_amount_line_6"
-LINE_7 = "ca-nt/worksheet_nt428_age_amount_line_7"
 
 
 @pytest.mark.parametrize(
@@ -187,3 +185,11 @@ def test_line_10_is_zero_at_and_just_below_the_upper_limit(tmp_path: Path) -> No
     assert _value(at, IDENTIFIER) == D("0.00")
     assert _value(below, LINE_4) == D("58179.00")
     assert _value(below, IDENTIFIER) == D("0.15")
+
+
+def test_line_10_is_zero_far_above_the_upper_limit(tmp_path: Path) -> None:
+    sheet = _sheet(tmp_path, "150000", 1950)
+
+    assert _value(sheet, LINE_4) == D("104478.00")
+    assert _value(sheet, LINE_7) == D("0.00")
+    assert _value(sheet, IDENTIFIER) == D("0.00")
