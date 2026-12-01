@@ -62,3 +62,12 @@ YT428_CAREGIVER_INFIRM_DEPENDANTS_AMOUNT_LINE_14 = AmountKind.declare(
 YT428 line 14 "Line 14 and line 58180: Caregiver amount for infirm dependants age 18 or older
 (amount from line 30450 of your return)": the amount as the filer gives it, an optional input; a
 blank input is read as blank."""
+
+
+YT428_CAREGIVER_INFIRM_CHILDREN_AMOUNT_LINE_15 = AmountKind.declare(
+    CATALOG, "yt428_caregiver_infirm_children_amount_line_15", non_negative=True
+)
+"""Caregiver amount for infirm children under 18 years of age (amount from line 30500 of your
+return), YT428 line 15 "Line 15 and line 58189: Caregiver amount for infirm children under 18
+years of age (amount from line 30500 of your return)": the amount as the filer gives it, an
+optional input; a blank input is read as blank."""
