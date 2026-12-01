@@ -1,9 +1,9 @@
 """YT428 (2025) line 54's input, as the Yukon take-home manifest part declares it.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 54 and line 61520: Yukon dividend tax credit (use Worksheet YT428)". A salary-only caller has none, so a request that leaves the line out is read
-as blank. The real part is loaded under a test-local header and form, as the take-home header is
-another part.
-"""
+Form text (Form YT428, CRA 5011-c-25e.txt): "Line 54 and line 61520: Yukon dividend tax credit
+(use Worksheet YT428)". A salary-only caller has none, so a request that leaves the line out is
+read as blank. The real part is loaded under a test-local header and form, as the take-home header
+is another part."""
 
 from __future__ import annotations
 
