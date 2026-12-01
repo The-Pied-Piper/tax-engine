@@ -1,0 +1,20 @@
+# Form NU428 (CRA 5014-C) line 32: "Line 32: Add lines 29 to 31. = ^". Line 29 is the running subtotal (nu428_credits_line_29.yaml); lines 30 and 31 are optional inputs a salary-only
+# filer leaves blank, read as 0.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/sum
+    reference: "32"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts:
+        - ca-nu/nu428_credits_subtotal_line_29
+        - ca-nu/nu428_disability_amount_for_self_line_30
+        - ca-nu/nu428_disability_amount_transferred_line_31
+    blank:
+      ca-nu/nu428_disability_amount_for_self_line_30: "0"
+      ca-nu/nu428_disability_amount_transferred_line_31: "0"
+    produces:
+      output: ca-nu/nu428_credits_subtotal_line_32

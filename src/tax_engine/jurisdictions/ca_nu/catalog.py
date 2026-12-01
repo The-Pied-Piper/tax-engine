@@ -171,3 +171,9 @@ NU428_DISABILITY_AMOUNT_TRANSFERRED_LINE_31 = AmountKind.declare(
 """Disability amount transferred from a dependant, NU428 line 31 and line 58480 "Disability
 amount transferred from a dependant (use Worksheet NU428)": the amount as the filer gives it,
 an optional input; a blank input is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_32 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_32", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 32 "Line 32: Add lines 29 to 31. = ^": line 29 plus the
+optional lines 30 and 31 read as 0 when blank."""
