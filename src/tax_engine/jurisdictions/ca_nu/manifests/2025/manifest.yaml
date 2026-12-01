@@ -3,8 +3,8 @@
 # part file; the federal forms are imported by name below, their parts in the `ca` package
 # (`ca/forms/<name>/`).
 #
-# This is the package scaffold: it has no forms, exports or take-home figures yet. The Nunavut
-# Schedule 6 (5014-S6, with its own figures) is imported by its own ticket, and
+# This is the package scaffold: it has no exports or take-home figures yet. The Nunavut Schedule 6
+# (5014-S6, with its own figures) is imported below, and
 # `ca/t1_tax_and_credits`, `ca/take_home_average_rate` and `ca/take_home_marginal_rates` are
 # imported by the return summary ticket, which also lists Nunavut in `registrations.JURISDICTIONS`:
 # the manifest is complete only when the later tickets merge.
@@ -22,6 +22,17 @@ imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income
   - ca/t1_lines_copied_by_provinces
+  # Nunavut prints its own Schedule 6 (5014-S6): the shared form reads the Nunavut figures of lines
+  # 17, 19, 21, 24 and 26 (no eligible spouse or dependant) instead of the federal ones. The built
+  # form ends at line 28; the disability supplement (lines 29 to 42, with their own Nunavut figures)
+  # is not modelled.
+  - form: ca/schedule_6
+    datasets:
+      ca/cwb_base_amount: ca-nu/cwb_base_amount
+      ca/cwb_rate: ca-nu/cwb_rate
+      ca/cwb_maximum: ca-nu/cwb_maximum
+      ca/cwb_reduction_threshold: ca-nu/cwb_reduction_threshold
+      ca/cwb_reduction_rate: ca-nu/cwb_reduction_rate
   - ca/schedule_8
   - ca/schedule_9
   - ca/t2204
