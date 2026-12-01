@@ -294,3 +294,9 @@ NU428_DONATIONS_CREDIT_AT_RATE_LINE_50 = AmountKind.declare(
 )
 """Donations credit at 11.5%, NU428 line 50 box B "Amount from line 14 of your federal Schedule 9
 multiplied by 11.5% = ^": the Schedule 9 amount times 11.5%; a blank amount is read as 0."""
+
+NU428_DONATIONS_AND_GIFTS_CREDIT_LINE_51 = AmountKind.declare(
+    CATALOG, "nu428_donations_and_gifts_credit_line_51", non_negative=True
+)
+"""Donations and gifts credit, NU428 line 51 and line 58969 "Line 49 plus line 50 = ^": line 49
+plus line 50."""
