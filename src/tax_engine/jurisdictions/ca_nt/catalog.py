@@ -432,3 +432,8 @@ NT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_62 = AmountKind.declare(
 """Territorial foreign tax credit, NT428 line 62 "Line 62: Territorial foreign tax credit (complete
 Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
 and the subtraction that reads it reads it as 0."""
+
+NT428_TAX_LINE_63 = AmountKind.declare(CATALOG, "nt428_tax_line_63", non_negative=True)
+"""Northwest Territories tax after the territorial foreign tax credit, NT428 line 63 "Line 63: Line
+61 minus line 62 (if negative, enter "0") =": line 61 less the territorial foreign tax credit, not
+below 0."""
