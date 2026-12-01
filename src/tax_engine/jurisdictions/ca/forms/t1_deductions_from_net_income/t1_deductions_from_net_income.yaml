@@ -1,0 +1,22 @@
+# T1 General 2025 (form 5006-R), the deductions from net income and taxable income, lines 24400 to 26000
+# (printed lines 58 to 69, 5006-R pages 4 and 5). This part names the form and its exports; each line's
+# capability goes in a part of its own with the same `form.name`.
+#
+# The T1's taxable income part is split in two so that Form T2222 can sit between them: T2222 line 12 reads
+# net income (line 23600, the `ca/t1_taxable_income` form) and line 25500 reads T2222 line 19 (Northern
+# residents deductions), so the lines from 25700 on belong to a later form. Composition orders whole forms, and
+# a form that reads another and is read by it is a cycle. Both forms are parts of the one printed T1 and share
+# its title.
+# Exports: what the take-home forms read from this one.
+#   - Line 25700 (`ca/deductions_from_net_income`, "Add lines 58 to 67") is read by line 26000 here.
+#   - Line 26000 (`ca/taxable_income`, net income less the deductions, floored at "0") is read by T1 line 70
+#     and the provincial tax form.
+# It reads net income (`ca/net_income`, line 23600) from `ca/t1_taxable_income`.
+form:
+  name: ca/t1_deductions_from_net_income
+  title: "T1 Income Tax and Benefit Return"
+  required: true
+  exports:
+    - ca/deductions_from_net_income
+    - ca/taxable_income
+capabilities: []

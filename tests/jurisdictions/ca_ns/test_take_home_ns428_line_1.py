@@ -3,7 +3,8 @@
 Form text (Form NS428, CRA 5003-C, confirmed 2026-11-26 from the PDF 5003-c-25e): "Enter your
 taxable income from line 26000 of your return." Line 1 is a calculation, not an input: its one
 step is a core/record_total over the T1 export that gives taxable income
-(`ca/t1_taxable_income.taxable_income`), as Saskatchewan's line 1 is. The form prints no label for
+(`ca/t1_deductions_from_net_income.taxable_income`), as Saskatchewan's line 1 is. The form prints
+no label for
 the line, so the step has no title. Line 2 in each column is a copy of line 1 and has no step.
 
 The expected figures are computed in `ns428_support` (the salary less the enhanced CPP deduction,
@@ -60,7 +61,7 @@ def test_the_part_is_one_untitled_record_total_step_over_the_t1_taxable_income()
         "name": "core/record_total",
         "reference": "1",
         "unit": "ca/cad",
-        "consumes": {"records": "ca/t1_taxable_income.taxable_income"},
+        "consumes": {"records": "ca/t1_deductions_from_net_income.taxable_income"},
         "produces": {"output": s.LINE_1},
     }
 

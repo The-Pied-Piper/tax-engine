@@ -7,7 +7,7 @@
 #
 # Line 1, "Enter your taxable income from line 26000 of your return.", is the T1 taxable income. The
 # T1 form exports it as `ca/taxable_income`, and another form reads an export only as a record list
-# (`ca/t1_taxable_income.taxable_income`), so line 1 is core/record_total over those records. Line 2
+# (`ca/t1_deductions_from_net_income.taxable_income`), so line 1 is core/record_total over those records. Line 2
 # is a copy of line 1 and has no step of its own: line 3 reads line 1 directly.
 form:
   name: ca-on/on428
@@ -16,7 +16,7 @@ capabilities:
     reference: "1"
     unit: ca/cad
     consumes:
-      records: ca/t1_taxable_income.taxable_income
+      records: ca/t1_deductions_from_net_income.taxable_income
     produces:
       output: ca-on/on428_taxable_income_line_1
   - name: core/bracket_column_lower_bound

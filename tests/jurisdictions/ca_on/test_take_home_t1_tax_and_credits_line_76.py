@@ -12,7 +12,8 @@ The take-home filer has the amount from line 26000 as the one figure of Part A, 
 part of the form, `t1_tax_and_credits_line_76.yaml`, with one capability per printed line:
 
 - line 70: `core/record_total` over the T1 taxable-income record list
-  `ca/t1_taxable_income.taxable_income` (the engine lets one form read another form's exports only
+  `ca/t1_deductions_from_net_income.taxable_income` (the engine lets one form read another form's
+  exports only
   as record lists);
 - line 71: `core/bracket_column_lower_bound` over the `ca/brackets` 2025 dataset;
 - line 72: `core/subtract_not_below_zero`, line 70 less line 71, rounded by `ca/cent_rounding`;
@@ -65,7 +66,7 @@ from tests.kinds import bundled_kinds, non_negative
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/t1_tax_and_credits"
-T1_FORM = "ca/t1_taxable_income"
+T1_FORM = "ca/t1_deductions_from_net_income"
 LINE_70 = "ca/federal_tax_taxable_income_line_70"
 LINE_71 = "ca/federal_bracket_lower_bound_line_71"
 LINE_72 = "ca/federal_taxable_income_over_lower_bound_line_72"
@@ -111,7 +112,8 @@ CENT = D("0.01")
 
 
 def _sheets(take_home_service: TakeHomeService, salary: str) -> tuple[Worksheet, Worksheet]:
-    """The T1 taxable-income sheet (line 26000 is read from it) and the tax and credits sheet."""
+    """The T1 deductions-from-net-income sheet (line 26000 is read from it) and the tax and credits
+    sheet."""
     worksheets = take_home_service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
         TaxCalculationRequest(ONTARIO, 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),))
     )

@@ -19,9 +19,15 @@ DEDUCTIONS_FROM_NET_INCOME = AmountKind.declare(
     CATALOG, "deductions_from_net_income", non_negative=True
 )
 """Deductions from net income, T1 line 68 and line 25700 "Add lines 58 to 67.": the sum of the ten
-printed lines 24400 to 25600 (`t1_taxable_income_line_25700.yaml`), each an optional input of
-`t1_taxable_income_line_25700_inputs.yaml` read as 0 when blank. Line 26000 takes it off net income.
+printed lines 24400 to 25600 (`t1_deductions_from_net_income_line_25700.yaml`), each an optional
+input of
+`t1_deductions_from_net_income_line_25700_inputs.yaml` read as 0 when blank. Line 26000 takes it
+off net income.
 """
+
+NET_INCOME_LINE_57 = AmountKind.declare(CATALOG, "net_income_line_57", non_negative=True)
+"""T1 line 57 "Enter the amount from line 56 of the previous page": net income read from the T1 net
+income export (line 23600) into the deductions from net income and taxable income part."""
 
 T1_LINES_24400_TO_25200_SUBTOTAL = AmountKind.declare(
     CATALOG, "t1_lines_24400_to_25200_subtotal", non_negative=True

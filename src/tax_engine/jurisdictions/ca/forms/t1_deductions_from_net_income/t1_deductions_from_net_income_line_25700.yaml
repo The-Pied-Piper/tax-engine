@@ -1,10 +1,10 @@
 # T1 (2025) line 68 and line 25700: "Add lines 58 to 67." The ten printed lines, 24400 to 25600 (the optional
-# inputs of t1_taxable_income_line_25700_inputs.yaml), are each read as 0 when left blank. The sentence of a
+# inputs of t1_deductions_from_net_income_line_25700_inputs.yaml), are each read as 0 when left blank. The sentence of a
 # numbered line stays at 40 words or fewer (tests/jurisdictions/test_trace_english_printed_names.py), so the
 # parts are added in two unprinted subtotals (no reference, unrounded: `ca/exact_rounding`, round only where
 # the form says), and the printed line adds the two, rounded half-up to the cent. Line 26000 takes it off net income.
 form:
-  name: ca/t1_taxable_income
+  name: ca/t1_deductions_from_net_income
 capabilities:
   - name: core/sum
     title: "Lines 24400 to 25200 added up"

@@ -1,0 +1,15 @@
+# T1 (2025, 5006-R page 5) line 57: "Enter the amount from line 56 of the previous page", a copy of line 23600
+# (net income). Net income is another form's export (`ca/t1_taxable_income.net_income`), read only as a record
+# list, so the copy is a step of its own: core/record_total totals the one amount, as T1 line 70 does for
+# line 26000 (`t1_tax_and_credits_line_76.yaml`). Line 26000 (t1_deductions_from_net_income_line_26000.yaml) reads it.
+form:
+  name: ca/t1_deductions_from_net_income
+capabilities:
+  - name: core/record_total
+    title: "Net income"
+    reference: "57"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income
+    produces:
+      output: ca/net_income_line_57

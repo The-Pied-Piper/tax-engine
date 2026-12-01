@@ -32,7 +32,10 @@ from tests.jurisdictions.ca_on.conftest import TAKE_HOME, TakeHomeService
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
-PARTS = ("t1_taxable_income_line_25700_inputs.yaml", "t1_taxable_income_line_25700.yaml")
+PARTS = (
+    "t1_deductions_from_net_income_line_25700_inputs.yaml",
+    "t1_deductions_from_net_income_line_25700.yaml",
+)
 HEADER = """\
 jurisdiction: CA-ON
 version: 1
@@ -42,7 +45,7 @@ capabilities: []
 """
 FORM = """\
 form:
-  name: ca/t1_taxable_income
+  name: ca/t1_deductions_from_net_income
   required: true
   exports:
     - ca/deductions_from_net_income
@@ -52,7 +55,7 @@ form:
 def line_25700(take_home_service: TakeHomeService, *given: Artifact[Decimal]) -> Decimal:
     service = take_home_service(HEADER, FORM, *PARTS)
     (worksheet,) = service.compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))[
-        "ca/t1_taxable_income"
+        "ca/t1_deductions_from_net_income"
     ]
     return worksheet.get(DEDUCTIONS_FROM_NET_INCOME).value
 
@@ -109,11 +112,11 @@ def _subtotal(title: str, parts: list[str], output: str) -> dict[str, object]:
 
 
 def test_the_part_is_two_subtotals_and_a_sum_with_the_lines_read_as_zero() -> None:
-    path = next(TAKE_HOME.rglob("t1_taxable_income_line_25700.yaml"))
+    path = next(TAKE_HOME.rglob("t1_deductions_from_net_income_line_25700.yaml"))
     part: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca/t1_taxable_income"}
+    assert part["form"] == {"name": "ca/t1_deductions_from_net_income"}
     first, last, step = part["capabilities"]
     # Two unprinted subtotals keep the sentence of the numbered line short; the line adds them.
     assert first == _subtotal(
