@@ -404,3 +404,9 @@ NT428_MINIMUM_TAX_CARRYOVER_LINE_57 = AmountKind.declare(
 """Northwest Territories minimum tax carryover, NT428 line 57 and line 61540 "Line 57 and line
 61540: Amount from line 40427 of your return multiplied by 45% =": the amount as the filer gives it,
 an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_CREDITS_TOTAL_LINE_58 = AmountKind.declare(
+    CATALOG, "nt428_credits_total_line_58", non_negative=True
+)
+"""Northwest Territories credits total, NT428 line 58 "Line 58: Add lines 55 to 57. =": the
+non-refundable credits (line 55) plus the dividend tax credit and the minimum tax carryover."""
