@@ -67,7 +67,7 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
             (folder / f"{number:02d}_{part}").write_text(
                 found.read_text(encoding="utf-8"), encoding="utf-8"
             )
-        roots = {**northwest_territories_packages().roots(), Namespace("ca-nu"): tmp_path}
+        roots = {**northwest_territories_packages().roots(), Namespace("ca-nt"): tmp_path}
         return TaxComputationService(
             YamlJurisdictionSource(
                 roots, northwest_territories_kinds(), northwest_territories_units()
