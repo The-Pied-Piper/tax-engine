@@ -1,7 +1,7 @@
 """NT428 (2025) line 29's input, as the Northwest Territories take-home manifest part declares it.
 
 Form text (Form NT428, CRA 5012-c-25e.txt): "Line 29 and line 58440: Disability amount for self
-(claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)". The input is the
+(claim $14,469, or if you were under 18 years of age, use Worksheet NT428)". The input is the
 eligibility claim, a count: 1 when the disability tax credit is approved, 0 or blank when not. A
 request that leaves the line out is read as blank. The real part is loaded under a test-local
 header and form.
@@ -28,7 +28,7 @@ from tests.manifest_support import input_named, inputs_of
 
 IDENTIFIER = "ca-nt/nt428_disability_amount_for_self_claimed_line_29"
 PRINTED_BASIS = (
-    "Line 29 and line 58440: Disability amount for self (claim $14,469 or, if you were "
+    "Line 29 and line 58440: Disability amount for self (claim $14,469, or if you were "
     "under 18 years of age, use Worksheet NT428)"
 )
 PART = (

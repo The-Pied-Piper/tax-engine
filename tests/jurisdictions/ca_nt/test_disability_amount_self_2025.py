@@ -1,7 +1,7 @@
 """The 2025 `ca-nt/disability_amount_self` dataset, Form NT428 (5012-C).
 
 Form NT428 (CRA 5012-c-25e.txt): "Line 29 and line 58440: Disability amount for self (claim $14,469
-or, if you were under 18 years of age, use Worksheet NT428)". The amount is claimed whole by a filer
+or if you were under 18 years of age, use Worksheet NT428)". The amount is claimed whole by a filer
 18 or older, so it is a `credit` dataset. It rounds half-up to the cent, the project's choice, as
 the form states no rounding rule.
 """

@@ -1,7 +1,7 @@
 """NT428 (2025) line 29, the disability amount for self, from the salary alone, real parts.
 
 Form text (Form NT428, CRA 5012-c-25e.txt): "Line 29 and line 58440: Disability amount for self
-(claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)". Three steps, as
+(claim $14,469, or if you were under 18 years of age, use Worksheet NT428)". Three steps, as
 Newfoundland and Labrador's line 40 for a filer 18 or older: the claim checked (a blank read as 0,
 refused above 1), the printed $14,469 from the `ca-nt/disability_amount_self` dataset, and the
 amount times the claim. The under-18 alternative, Worksheet NT428, is not built.

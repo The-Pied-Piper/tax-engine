@@ -35,7 +35,7 @@ PARTS = (
     "nt428_credits_line_40.yaml",
     "nt428_credits_line_41.yaml",
     "nt428_credits_line_42.yaml",
-    "nt428_credits_line_43.yaml",
+    "nt428_credits_line_43_input.yaml",
     PART_NAME,
 )
 
@@ -64,7 +64,7 @@ def test_line_44_at_a_salary(
 
 
 def test_line_44_adds_the_parts_given_together(take_home_service: TakeHomeService) -> None:
-    given: dict[str, str] = {"ca/other_dependants_medical_expenses": "321.09"}
+    given: dict[str, str] = {"ca-nt/nt428_other_dependants_medical_expenses_line_43": "321.09"}
     sheet = _sheet(take_home_service, "20000", given)
 
     assert value(sheet, IDENTIFIER) == D("321.09")
@@ -83,7 +83,7 @@ def test_a_medical_amount_above_line_41_flows_through_line_42_into_line_44(
 def test_the_trace_is_one_sum_of_the_parts_in_form_order(
     take_home_service: TakeHomeService,
 ) -> None:
-    given: dict[str, str] = {"ca/other_dependants_medical_expenses": "321.09"}
+    given: dict[str, str] = {"ca-nt/nt428_other_dependants_medical_expenses_line_43": "321.09"}
     sheet = _sheet(take_home_service, "20000", given)
     kinds = northwest_territories_kinds()
 
@@ -105,16 +105,17 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_one_untitled_sum_step_over_the_parts() -> None:
+def test_the_part_is_one_untitled_sum_step_over_the_parts_blank_read_as_0() -> None:
     (step,) = _part()["capabilities"]
 
-    assert list(step) == ["name", "reference", "unit", "params", "consumes", "produces"]
+    assert list(step) == ["name", "reference", "unit", "params", "consumes", "blank", "produces"]
     assert step == {
         "name": "core/sum",
         "reference": "44",
         "unit": "ca/cad",
         "params": {"rounding": "ca-nt/cent_rounding"},
         "consumes": {"parts": LINES},
+        "blank": {LINES[1]: "0"},
         "produces": {"output": IDENTIFIER},
     }
 

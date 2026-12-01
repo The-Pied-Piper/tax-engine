@@ -1,4 +1,4 @@
-# Form NT428 (CRA 5012-C) line 29: "Line 29 and line 58440: Disability amount for self (claim $14,469 or, if you
+# Form NT428 (CRA 5012-C) line 29: "Line 29 and line 58440: Disability amount for self (claim $14,469, or if you
 # were under 18 years of age, use Worksheet NT428)". Step 1 reads the optional claim (1 when the disability tax credit is
 # approved), a blank read as 0, and refuses a count above 1 through ca/yes_or_no_count. Step 2 produces the printed
 # $14,469 from the `ca-nt/disability_amount_self` dataset through core/credit_amount. Step 3 multiplies it by the checked

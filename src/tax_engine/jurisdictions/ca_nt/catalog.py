@@ -210,7 +210,7 @@ NT428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_29 = CountKind.declare(
     CATALOG, "nt428_disability_amount_for_self_claimed_line_29", non_negative=True
 )
 """Disability amount for self claimed, NT428 line 29 and line 58440 "Disability amount for self
-(claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)": the eligibility claim,
+(claim $14,469, or if you were under 18 years of age, use Worksheet NT428)": the eligibility claim,
 1 when the disability tax credit is approved and the amount is claimed, read as blank when left
 out."""
 
@@ -221,7 +221,7 @@ NT428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_CHECKED_LINE_29 = CountKind.declare(
 refused above 1 so the amount cannot be claimed twice."""
 
 DISABILITY_AMOUNT_SELF = AmountKind.declare(CATALOG, "disability_amount_self", non_negative=True)
-"""Disability amount for self, NT428 line 29 "Disability amount for self (claim $14,469 or, if you
+"""Disability amount for self, NT428 line 29 "Disability amount for self (claim $14,469, or if you
 were under 18 years of age, use Worksheet NT428)": the printed $14,469, the amount claimed when the
 disability tax credit is approved."""
 
@@ -254,8 +254,8 @@ student loans (amount from line 31900 of your return)": a record total of the T1
 NT428_TUITION_AND_EDUCATION_AMOUNTS_LINE_33 = AmountKind.declare(
     CATALOG, "nt428_tuition_and_education_amounts_line_33", non_negative=True
 )
-"""Tuition and education amounts, NT428 line 33 and line 58560 "Your tuition,
-education, and textbook amounts (attach Schedule NT(S11))": the amount as the filer gives it,
+"""Tuition and education amounts, NT428 line 33 and line 58560 "Your tuition and
+education amounts (attach Schedule NT(S11))": the amount as the filer gives it,
 an optional input; a blank input is read as blank."""
 
 NT428_TUITION_AND_EDUCATION_AMOUNTS_TRANSFERRED_LINE_34 = AmountKind.declare(
@@ -314,9 +314,8 @@ NT428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_43 = AmountKind.declare(
     CATALOG, "nt428_other_dependants_medical_expenses_line_43", non_negative=True
 )
 """Allowable medical expenses for other dependants, NT428 line 43 and line 58729 "Allowable
-amount of medical expenses for other dependants from line 33199 of your return": a record
-total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
-only caller."""
+amount of medical expenses for other dependants (use Worksheet NT428)": the amount as
+the filer gives it, an optional input; a blank input is read as blank."""
 
 NT428_MEDICAL_EXPENSES_ALLOWABLE_LINE_44 = AmountKind.declare(
     CATALOG, "nt428_medical_expenses_allowable_line_44", non_negative=True

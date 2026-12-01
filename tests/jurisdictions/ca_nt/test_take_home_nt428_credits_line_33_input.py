@@ -1,7 +1,7 @@
 """NT428 (2025) line 33's input, as the Northwest Territories take-home manifest part declares it.
 
-Form text (Form NT428, CRA 5012-c-25e.txt): "Line 33 and line 58560: Your tuition, education, and
-textbook amounts (attach Schedule NT(S11))". A salary-only caller has none, so a request that
+Form text (Form NT428, CRA 5012-c-25e.txt): "Line 33 and line 58560: Your tuition and education
+amounts (attach Schedule NT(S11))". A salary-only caller has none, so a request that
 leaves the line out is read as blank. The real part is loaded under a test-local header and form,
 as the take-home header is another part.
 """
