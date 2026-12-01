@@ -1,7 +1,7 @@
 """The Nunavut package list and the registries built over it.
 
 Nunavut's tests build their own package list (core, federal, Nunavut) here and take their kinds
-and parameter parsers from it; Nunavut is not yet listed in
+and capabilities from it; Nunavut is not yet listed in
 `tax_engine.registrations.JURISDICTIONS`. Each registry is built once per test process; never
 register into one.
 """
@@ -14,6 +14,7 @@ import tax_engine.jurisdictions.core
 from tax_engine.adapters.outbound.jurisdiction_packages import JurisdictionPackages
 from tax_engine.adapters.outbound.parameter_parser import ParameterParserRegistry
 from tax_engine.domain.artifact import ArtifactRegistry
+from tax_engine.domain.capability import CapabilityRegistry
 from tax_engine.domain.unit import UnitRegistry
 
 
@@ -42,6 +43,14 @@ def nunavut_units() -> UnitRegistry:
     """The units of the Nunavut package list; never register into it."""
     registry = UnitRegistry()
     nunavut_packages().register_units(registry)
+    return registry
+
+
+@cache
+def nunavut_capabilities() -> CapabilityRegistry:
+    """The capabilities of the Nunavut package list; never register into it."""
+    registry = CapabilityRegistry()
+    nunavut_packages().register_capabilities(registry)
     return registry
 
 
