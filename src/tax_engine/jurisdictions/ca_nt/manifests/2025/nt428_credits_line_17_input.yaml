@@ -1,0 +1,15 @@
+# NT428 (2025) input a salary-only caller does not give.
+# Line 17: "Amount for infirm dependants age 18 or older (use Worksheet NT428)" (Form NT428, CRA 5012-C).
+# The Worksheet NT428 section behind this line exists only to compute a claim a salary-only filer
+# leaves empty, so that block is not built and the line is taken as one optional input. A request
+# that leaves the line out is read as blank. Line 18 (a later part) reads it.
+form:
+  name: ca-nt/nt428_credits
+inputs:
+  - name: ca-nt/nt428_infirm_dependants_amount_line_17
+    title: "Amount for infirm dependants age 18 or older (use Worksheet NT428)"
+    reference: "17"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 17 and line 58200: Amount for infirm dependants age 18 or older (use Worksheet NT428)'

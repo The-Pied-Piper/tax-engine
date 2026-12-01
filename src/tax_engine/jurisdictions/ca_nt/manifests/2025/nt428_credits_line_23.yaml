@@ -1,0 +1,21 @@
+# Form NT428 (CRA 5012-C) line 23: "Line 23: Add lines 19 to 22." Lines 19 and 21 are the amounts
+# from lines 30800 and 31200 of the return; lines 20 and 22 are the amounts from lines 31000 and
+# 31217, record totals that are 0 for a salary-only caller. The one step adds the four with
+# core/sum, as ca-nl/nl428_credits line 35 does (nl428_credits_line_35.yaml). The form prints no
+# label for line 23, so the step has no title.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "23"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_cpp_contributions_line_19
+        - ca-nt/nt428_qpp_contributions_line_20
+        - ca-nt/nt428_ei_premiums_line_21
+        - ca-nt/nt428_ei_premiums_line_22
+    produces:
+      output: ca-nt/nt428_cpp_ei_and_other_line_23

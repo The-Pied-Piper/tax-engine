@@ -1,0 +1,15 @@
+# Form NT428 (CRA 5012-C) line 9 and line 58040, the basic personal amount. "Basic personal amount
+# Claim $17,842". The $17,842 is the `ca-nt/basic_personal_amount` dataset, claimed whole through
+# core/credit_amount, so it is the same at every salary (same as ca-pe/pe428 line 9,
+# pe428_line_9.yaml, and ca-sk/sk428_credits line 9).
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Basic personal amount"
+    reference: "9"
+    unit: ca/cad
+    params:
+      amount: ca-nt/basic_personal_amount
+    produces:
+      output: ca-nt/basic_personal_amount
