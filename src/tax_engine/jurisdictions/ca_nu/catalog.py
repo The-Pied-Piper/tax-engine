@@ -250,3 +250,9 @@ NU428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_44 = AmountKind.declare(
 amount of medical expenses for other dependants from line 33199 of your return": a record
 total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
 only caller."""
+
+NU428_MEDICAL_EXPENSES_ALLOWABLE_LINE_45 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_allowable_line_45", non_negative=True
+)
+"""Allowable medical expenses, NU428 line 45 and line 58769 "Line 43 plus line 44 = ^": line 43
+plus line 44."""
