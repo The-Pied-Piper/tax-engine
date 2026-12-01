@@ -262,3 +262,9 @@ NU428_CREDITS_TOTAL_LINE_46 = AmountKind.declare(
 )
 """Credits total, NU428 line 46 and line 58800 "Line 37 plus line 45 = ^": the credits subtotal
 plus the allowable medical expenses."""
+
+NU428_CREDITS_AT_RATE_LINE_48 = AmountKind.declare(
+    CATALOG, "nu428_credits_at_rate_line_48", non_negative=True
+)
+"""Credits at 4%, NU428 line 48 and line 58840 "Line 46 multiplied by the percentage from line 47
+= ^": line 46 times the printed line 47 rate, rounded half-up to the cent."""
