@@ -198,3 +198,10 @@ NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_TRANSFERRED_LINE_35 = AmountKind.de
 """Tuition, education, and textbook amounts transferred from a child or grandchild, NU428 line 35
 and line 58600: the amount as the filer gives it, an optional input; a blank input is read as
 blank."""
+
+NU428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_36 = AmountKind.declare(
+    CATALOG, "nu428_amounts_transferred_from_spouse_or_partner_line_36", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, NU428 line 36 and line 58640
+"(attach Schedule NU(S2))": the amount as the filer gives it, an optional input; a blank input
+is read as blank."""
