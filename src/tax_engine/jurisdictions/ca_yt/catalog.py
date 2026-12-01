@@ -27,3 +27,11 @@ YT428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """Age amount (amount from line 30100 of your return) (maximum $9,028), YT428 line 10 "Line 10 and
 line 58080: Age amount (amount from line 30100 of your return) (maximum $9,028)": the amount as
 the filer gives it, an optional input; a blank input is read as blank."""
+
+
+YT428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_11 = AmountKind.declare(
+    CATALOG, "yt428_spouse_or_common_law_partner_amount_line_11", non_negative=True
+)
+"""Spouse or common-law partner amount (amount from line 30300 of your return), YT428 line 11 "Line
+11 and line 58120: Spouse or common-law partner amount (amount from line 30300 of your return)":
+the amount as the filer gives it, an optional input; a blank input is read as blank."""
