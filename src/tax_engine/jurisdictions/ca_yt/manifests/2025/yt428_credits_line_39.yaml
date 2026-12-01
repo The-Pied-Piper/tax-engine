@@ -1,0 +1,15 @@
+# Form YT428 (CRA 5011-C) line 39: "Line 39: Enter whichever is less: $2,834 or the amount on line 38. ^" The $2,834 is the printed ceiling, the `ca-yt/medical_expenses_maximum` dataset, and has no step of its own.
+# Line 39 is the lesser of that ceiling and line 38, one core/capped_amount step (as ca-ns/ns428 line 42), rounded
+# half-up to the cent by the dataset's rule. Line 38 is always a figure, so nothing is blank.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/capped_amount
+    reference: "39"
+    unit: ca/cad
+    params:
+      cap: ca-yt/medical_expenses_maximum
+    consumes:
+      base: ca-yt/yt428_medical_expenses_rate_amount_line_38
+    produces:
+      output: ca-yt/yt428_medical_expenses_limited_amount_line_39

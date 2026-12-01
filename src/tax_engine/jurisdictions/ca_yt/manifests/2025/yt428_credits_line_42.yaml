@@ -1,0 +1,16 @@
+# Form YT428 (CRA 5011-C) line 42: "Line 42 and line 58769: Line 40 plus line 41 = ^". Line 40 is the medical expenses over the limit (yt428_credits_line_40.yaml) and line 41 a linked record total
+# (yt428_credits_line_41.yaml); neither is ever blank, so the step has no blank rule.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "42"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_medical_expenses_over_limit_line_40
+        - ca-yt/yt428_other_dependants_medical_expenses_line_41
+    produces:
+      output: ca-yt/yt428_medical_expenses_allowable_line_42

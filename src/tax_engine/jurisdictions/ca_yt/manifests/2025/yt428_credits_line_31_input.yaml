@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 31 and line 58560: Your tuition, education, and textbook amounts (attach Schedule YT(S11)) (Form YT428, CRA 5011-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_tuition_education_and_textbook_amounts_line_31
+    title: "Your tuition, education, and textbook amounts (attach Schedule YT(S11))"
+    reference: "31"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 31 and line 58560: Your tuition, education, and textbook amounts (attach Schedule YT(S11))"
