@@ -337,3 +337,10 @@ NU428_NON_REFUNDABLE_CREDITS_LINE_52 = AmountKind.declare(
 )
 """Nunavut non-refundable tax credits, NU428 line 52 and line 61500 "Line 48 plus line 51 Enter
 this amount on line 56": line 48 plus line 51, exported for line 56."""
+
+NU428_TAX_ON_SPLIT_INCOME_LINE_54 = AmountKind.declare(
+    CATALOG, "nu428_tax_on_split_income_line_54", non_negative=True
+)
+"""Nunavut tax on split income, NU428 line 54 and line 61510 "Line 54 and line 61510: Nunavut tax on
+split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
