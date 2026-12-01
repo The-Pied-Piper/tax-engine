@@ -1,9 +1,12 @@
 """The Ontario take-home manifest's T1 taxable income inputs a salary-only caller does not give:
-lines 24400 to 25600, the ten lines that line 68 and line 25700 add.
+lines 24400 to 25600 except 25500, the nine lines that are inputs among the ten that line 68 and
+line 25700 add.
 
 T1 lines 58 to 67 (5006-R page 5): line 24400, 24900, 25000, 25100, 25200, 25300, 25395, 25400,
 25500 and 25600. A salary-only caller has none of them, so each is an optional input left blank,
-and the line 25700 part reads a blank as 0.
+and the line 25700 part reads a blank as 0. Line 25500 (line 66, Northern residents deductions) is
+not an input: it is computed from Form T2222's line 19
+(`t1_deductions_from_net_income_line_25500.yaml`).
 
 The real part is loaded under a test-local header, as the take-home header is another part's.
 """
@@ -45,7 +48,6 @@ LINES = {
         "conversions (complete Form T2048)",
     ),
     "25400": ("65", "Capital gains deduction (complete Form T657)"),
-    "25500": ("66", "Northern residents deductions (complete Form T2222)"),
     "25600": ("67", "Additional deductions (specify):"),
 }
 NAMES = {line: f"ca/t1_line_{line}" for line in LINES}
@@ -70,7 +72,7 @@ def _manifest(take_home_service: TakeHomeService, tmp_path: Path) -> Manifest:
     return YamlJurisdictionSource(JURISDICTIONS.roots(), artifact_kinds(), units()).load(folder)
 
 
-def test_the_part_declares_exactly_the_ten_lines(
+def test_the_part_declares_exactly_the_nine_input_lines(
     take_home_service: TakeHomeService, tmp_path: Path
 ) -> None:
     inputs = inputs_of(_manifest(take_home_service, tmp_path))

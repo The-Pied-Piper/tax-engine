@@ -1,0 +1,22 @@
+# T1 General 2025 (CRA 5006-R-25E), line 66 and line 25500: "Northern residents deductions (complete
+# Form T2222)". Form T2222 prints "Line 17 plus line 18 Enter this amount on line 25500 of your
+# return", and its form supplies that line as the export `ca/t2222.t2222_line_19`. The read is
+# optional, and declares the kind it is a list of (`ca/t2222_line_19`): a return that imports no T2222
+# has no such figure, and line 25500 is then blank, the `pass_on` of the blank rule below, read as 0 by
+# the line 25700 step. core/record_total totals the one amount into line 25500, with no step of its own
+# for the pure copy.
+form:
+  name: ca/t1_deductions_from_net_income
+capabilities:
+  - name: core/record_total
+    title: "Northern residents deductions"
+    reference: "25500"
+    unit: ca/cad
+    consumes:
+      records: ca/t2222.t2222_line_19
+    optional:
+      records: ca/t2222_line_19
+    blank:
+      records: pass_on
+    produces:
+      output: ca/t1_line_25500

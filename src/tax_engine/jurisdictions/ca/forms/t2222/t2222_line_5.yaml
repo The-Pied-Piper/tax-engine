@@ -1,0 +1,19 @@
+# T2222 (2025) line 5: "Line 3 minus line 4 (if negative, enter "0")." A blank line 4 (no special
+# work site) is read as 0. Zone B (lines 6 to 10) is not built, so line 11 ("Line 5 plus line 10") is
+# this line and line 13 reads it.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Line 3 minus line 4"
+    reference: "5"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/t2222_line_3
+      less: ca/t2222_line_4
+    blank:
+      less: "0"
+    produces:
+      output: ca/t2222_line_5
