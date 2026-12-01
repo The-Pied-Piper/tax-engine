@@ -18,3 +18,10 @@ NU428_TAXABLE_INCOME_LINE_1 = AmountKind.declare(
 )
 """Taxable income, Form NU428 Line 1 "Enter your taxable income from line 26000 of your return": the
 T1 taxable income, read directly by lines 3, 4, 5 and 7."""
+
+NU428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
+    CATALOG, "nu428_bracket_lower_bound_line_3", non_negative=True
+)
+"""Lower bound of the column, Form NU428 line 3 "Column 1: Line 1 is $54,707 or less / Line 3:
+0.00" (54,707.00; 109,413.00; 177,881.00): the printed lower bound of the column of lines 2 to 8
+that line 1 falls in."""
