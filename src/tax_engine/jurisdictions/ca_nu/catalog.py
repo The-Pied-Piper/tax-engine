@@ -355,3 +355,10 @@ NU428_NON_REFUNDABLE_CREDITS_LINE_56 = AmountKind.declare(
 """Nunavut non-refundable tax credits from line 52, NU428 line 56 "Line 56: Nunavut non-refundable
 tax credits from line 52": a copy of line 52, read across the forms as the total of the credits
 form's line 52 export."""
+
+NU428_DIVIDEND_TAX_CREDIT_LINE_57 = AmountKind.declare(
+    CATALOG, "nu428_dividend_tax_credit_line_57", non_negative=True
+)
+"""Nunavut dividend tax credit, NU428 line 57 and line 61520 "Line 57 and line 61520: Nunavut
+dividend tax credit (use Worksheet NU428)": the amount as the filer gives it, an optional input; a
+blank input is read as blank, and the sum that reads it reads it as 0."""
