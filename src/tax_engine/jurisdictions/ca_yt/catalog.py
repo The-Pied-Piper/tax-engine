@@ -97,3 +97,11 @@ YT428_QPP_CONTRIBUTIONS_LINE_18 = AmountKind.declare(
 as the total of the records
 `ca/t1_lines_copied_by_provinces.self_employment_cpp_qpp_contributions_line_31000` (0 for a
 salary-only caller)."""
+
+
+YT428_EI_PREMIUMS_LINE_19 = AmountKind.declare(
+    CATALOG, "yt428_ei_premiums_line_19", non_negative=True
+)
+"""Amount from line 31200 of your return, YT428 line 19 and line 58300: a copy of T1 line
+31200, read
+as the total of the records `ca/t2204.t2204_line_16` (the amount on the return)."""
