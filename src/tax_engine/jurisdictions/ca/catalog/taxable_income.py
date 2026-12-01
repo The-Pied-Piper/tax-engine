@@ -75,8 +75,10 @@ T1_LINE_25400 = AmountKind.declare(CATALOG, "t1_line_25400", non_negative=True)
 it; a blank is read as 0 by the line 25700 step."""
 
 T1_LINE_25500 = AmountKind.declare(CATALOG, "t1_line_25500", non_negative=True)
-"""Northern residents deductions, T1 line 66 and line 25500: an optional input, taken as the
-form takes it; a blank is read as 0 by the line 25700 step."""
+"""Northern residents deductions, T1 line 66 and line 25500: the amount of Form T2222 line 19
+("Enter this amount on line 25500 of your return"), copied by
+`t1_deductions_from_net_income_line_25500.yaml`; blank when the return has no T2222, and then read
+as 0 by the line 25700 step."""
 
 T1_LINE_25600 = AmountKind.declare(CATALOG, "t1_line_25600", non_negative=True)
 """Additional deductions, T1 line 67 and line 25600: an optional input, taken as the form takes

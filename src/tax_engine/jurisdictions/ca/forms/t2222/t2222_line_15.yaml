@@ -1,0 +1,18 @@
+# T2222 (2025) line 15: "Enter the total from box B. Line 67560 multiplied by 50%". The box B total
+# (Chart B, not built) is the input `ca/t2222_box_b_total`; the 50% is the dataset
+# `ca/northern_travel_rate`. A blank total (no trips) is read as 0.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/apply_rate
+    title: "Total from box B multiplied by 50%"
+    reference: "15"
+    unit: ca/cad
+    params:
+      rate: ca/northern_travel_rate
+    consumes:
+      base: ca/t2222_box_b_total
+    blank:
+      base: "0"
+    produces:
+      output: ca/t2222_line_15

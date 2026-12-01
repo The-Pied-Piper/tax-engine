@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 15: "Line 15 and line 58189: Caregiver amount for infirm children under 18 years of age (amount from line 30500 of your return)" (Form YT428, CRA 5011-C). The line is the amount a filer claims on the T1 or
+# on a schedule the take-home scope never completes, so it is taken as one optional input. A request
+# that leaves the line out is read as blank. Lines 16, 24 and 28 (later parts) read it.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_caregiver_infirm_children_amount_line_15
+    title: "Caregiver amount for infirm children under 18 years of age (amount from line 30500 of your return)"
+    reference: "15"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 15 and line 58189: Caregiver amount for infirm children under 18 years of age (amount from line 30500 of your return)'

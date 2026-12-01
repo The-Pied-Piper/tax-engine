@@ -1,0 +1,15 @@
+# Form YT428 (CRA 5011-C) line 21 and line 58310: "Canada employment amount". A copy of T1 line 31260, which
+# `ca/t1_personal_amounts_copied_by_provinces` owns and exports, so the one step is core/record_total
+# over those records (a form reads another form's export only as a record list), as lines 17 to 20
+# do.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Canada employment amount"
+    reference: "21"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_personal_amounts_copied_by_provinces.canada_employment_amount
+    produces:
+      output: ca-yt/yt428_canada_employment_amount_line_21

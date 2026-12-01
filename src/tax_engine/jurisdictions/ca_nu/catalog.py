@@ -337,3 +337,82 @@ NU428_NON_REFUNDABLE_CREDITS_LINE_52 = AmountKind.declare(
 )
 """Nunavut non-refundable tax credits, NU428 line 52 and line 61500 "Line 48 plus line 51 Enter
 this amount on line 56": line 48 plus line 51, exported for line 56."""
+
+NU428_TAX_ON_SPLIT_INCOME_LINE_54 = AmountKind.declare(
+    CATALOG, "nu428_tax_on_split_income_line_54", non_negative=True
+)
+"""Nunavut tax on split income, NU428 line 54 and line 61510 "Line 54 and line 61510: Nunavut tax on
+split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_TAX_LINE_55 = AmountKind.declare(CATALOG, "nu428_tax_line_55", non_negative=True)
+"""Nunavut tax before credits, NU428 line 55 "Line 55: Line 53 plus line 54 =": the tax on taxable
+income (line 53, a copy of line 8) plus the tax on split income."""
+
+NU428_NON_REFUNDABLE_CREDITS_LINE_56 = AmountKind.declare(
+    CATALOG, "nu428_non_refundable_credits_line_56", non_negative=True
+)
+"""Nunavut non-refundable tax credits from line 52, NU428 line 56 "Line 56: Nunavut non-refundable
+tax credits from line 52": a copy of line 52, read across the forms as the total of the credits
+form's line 52 export."""
+
+NU428_DIVIDEND_TAX_CREDIT_LINE_57 = AmountKind.declare(
+    CATALOG, "nu428_dividend_tax_credit_line_57", non_negative=True
+)
+"""Nunavut dividend tax credit, NU428 line 57 and line 61520 "Line 57 and line 61520: Nunavut
+dividend tax credit (use Worksheet NU428)": the amount as the filer gives it, an optional input; a
+blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_MINIMUM_TAX_CARRYOVER_LINE_58 = AmountKind.declare(
+    CATALOG, "nu428_minimum_tax_carryover_line_58", non_negative=True
+)
+"""Nunavut minimum tax carryover, NU428 line 58 and line 61540 "Line 58 and line 61540: Amount from
+line 40427 of your return multiplied by 45% =": the amount as the filer gives it, an optional input;
+a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_CREDITS_TOTAL_LINE_59 = AmountKind.declare(
+    CATALOG, "nu428_credits_total_line_59", non_negative=True
+)
+"""Nunavut credits total, NU428 line 59 "Line 59: Add lines 56 to 58. =": the non-refundable credits
+(line 56) plus the dividend tax credit and the minimum tax carryover."""
+
+NU428_TAX_LINE_60 = AmountKind.declare(CATALOG, "nu428_tax_line_60", non_negative=True)
+"""Nunavut tax after the credits, NU428 line 60 "Line 60: Line 55 minus line 59 (if negative, enter
+"0") =": the tax before credits less the credits, not below 0."""
+
+NU428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_61 = AmountKind.declare(
+    CATALOG, "nu428_additional_tax_minimum_tax_line_61", non_negative=True
+)
+"""Nunavut additional tax for minimum tax purposes, NU428 line 61 "Line 61: Amount from line 14 of
+Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an optional input; a
+blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_TAX_LINE_62 = AmountKind.declare(CATALOG, "nu428_tax_line_62", non_negative=True)
+"""Nunavut tax with the additional minimum tax, NU428 line 62 "Line 62: Line 60 plus line 61 =":
+line 60 plus the additional tax for minimum tax purposes."""
+
+NU428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_63 = AmountKind.declare(
+    CATALOG, "nu428_territorial_foreign_tax_credit_line_63", non_negative=True
+)
+"""Territorial foreign tax credit, NU428 line 63 "Line 63: Territorial foreign tax credit (complete
+Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
+and the subtraction that reads it reads it as 0."""
+
+NU428_TAX_LINE_64 = AmountKind.declare(CATALOG, "nu428_tax_line_64", non_negative=True)
+"""Nunavut tax after the territorial foreign tax credit, NU428 line 64 "Line 64: Line 62 minus line
+63 (if negative, enter "0") =": line 62 less the territorial foreign tax credit, not below 0."""
+
+NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65 = AmountKind.declare(
+    CATALOG, "nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65", non_negative=True
+)
+"""Volunteer firefighters and search and rescue volunteers credit, NU428 line 65 and line 62290
+"Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers
+Claim $722": the claim as the filer gives it, an optional input; a blank input is read as blank, and
+the subtraction that reads it reads it as 0."""
+
+NU428_NUNAVUT_TAX_LINE_66 = AmountKind.declare(
+    CATALOG, "nu428_nunavut_tax_line_66", non_negative=True
+)
+"""Nunavut tax, NU428 line 66 "Line 66: Line 64 minus line 65 (if negative, enter "0") Enter this
+amount on line 42800 of your return. Nunavut tax =": line 64 less the volunteer credit, not below 0;
+the tax entered on T1 line 42800."""

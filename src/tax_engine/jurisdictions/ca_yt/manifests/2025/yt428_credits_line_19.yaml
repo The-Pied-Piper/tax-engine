@@ -1,0 +1,15 @@
+# Form YT428 (CRA 5011-C) line 19 and line 58300: "Amount from line 31200 of your return". A copy of T1 line 31200, which another
+# form owns and exports, so the one step is core/record_total over those records (a form reads
+# another form's export only as a record list), as ca-nu/nu428_credits does for its copies of the
+# same T1 lines.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 31200 of your return"
+    reference: "19"
+    unit: ca/cad
+    consumes:
+      records: ca/t2204.t2204_line_16
+    produces:
+      output: ca-yt/yt428_ei_premiums_line_19

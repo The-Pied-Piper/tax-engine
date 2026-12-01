@@ -1,0 +1,26 @@
+# Form YT428 (CRA 5011-C) line 25: "Line 25 and line 58360: Pension income amount (amount from line 31400 of your
+# return) (maximum $2,000)". No arithmetic is printed, so line 25 is an entry line in two steps, as
+# ca-nl/nl428_credits line 37 is. The first, core/credit_amount, supplies the printed maximum from the
+# `ca-yt/pension_income_amount_maximum` dataset; it is not a line of the form, so it has no title and no reference.
+# The second, core/at_most, is line 25: the entered amount (yt428_credits_line_25_input.yaml) passed on unchanged. An
+# entry above the printed maximum is refused, not capped. A blank entry passes on as blank.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-yt/pension_income_amount_maximum
+    produces:
+      output: ca-yt/yt428_pension_income_amount_maximum
+  - name: core/at_most
+    title: "Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
+    reference: "25"
+    unit: ca/cad
+    consumes:
+      amount: ca-yt/yt428_pension_income_amount_claimed_line_25
+      bound: ca-yt/yt428_pension_income_amount_maximum
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-yt/yt428_pension_income_amount_line_25

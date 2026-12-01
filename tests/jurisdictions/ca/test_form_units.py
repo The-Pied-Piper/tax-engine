@@ -81,11 +81,18 @@ EXCEPTIONS: dict[str, str | None] = {
 }
 
 
+# Form T2222 is imported by no return yet (the territory returns import it), so no manifest
+# declares its figures; its own tests pin their units.
+NOT_YET_IMPORTED = ("t2222",)
+
+
 def declared() -> dict[str, str | None]:
     """The unit expected of each figure the ca form manifests declare, in or out."""
     kinds = registrations.artifact_kinds()
     found: dict[str, str | None] = {}
     for path in sorted(FEDERAL_FORMS.rglob("*.yaml")):
+        if path.parent.name in NOT_YET_IMPORTED:
+            continue
         body = yaml.safe_load(path.read_text(encoding="utf-8"))
         names = [item["name"] for item in body.get("inputs") or []]
         for selection in body.get("capabilities") or []:

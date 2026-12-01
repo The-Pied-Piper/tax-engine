@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 22: "Line 22 and line 58326: Children's arts amount" (Form YT428, CRA 5011-C). The line is the amount a filer claims on the T1 or
+# on a schedule the take-home scope never completes, so it is taken as one optional input. A request
+# that leaves the line out is read as blank. Lines 16, 24 and 28 (later parts) read it.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_childrens_arts_amount_line_22
+    title: "Children's arts amount"
+    reference: "22"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 22 and line 58326: Children''s arts amount'
