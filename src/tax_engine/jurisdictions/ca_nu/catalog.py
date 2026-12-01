@@ -218,3 +218,9 @@ NU428_MEDICAL_EXPENSES_LINE_38 = AmountKind.declare(
 """Medical expenses, NU428 line 38 and line 58689 "Amount from line 33099 of your return": a
 record total of the T1's export (`ca/medical_expenses_line_33099`), 0 for a salary-only
 caller."""
+
+NU428_NET_INCOME_LINE_39 = AmountKind.declare(
+    CATALOG, "nu428_net_income_line_39", non_negative=True
+)
+"""Net income, NU428 line 39 "Amount from line 23600 of your return": a record total of the T1's
+net income (`ca/t1_taxable_income.net_income`, floored at 0)."""
