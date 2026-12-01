@@ -1,5 +1,5 @@
 # YT428 (2025) input a salary-only caller does not give.
-# Line 27 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000) (Form YT428, CRA 5011-C).
+# Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000) (Form YT428, CRA 5011-C).
 # The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
 # that leaves the line out is read as blank, and line 25 (yt428_credits_line_25.yaml) checks it against the printed maximum and passes a blank on.
 form:
@@ -11,4 +11,4 @@ inputs:
     unit: ca/cad
     required: false
     default: null
-    basis: "Line 27 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
+    basis: "Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
