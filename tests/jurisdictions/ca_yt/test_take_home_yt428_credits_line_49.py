@@ -1,7 +1,7 @@
 """YT428 (2025) line 49, from the salary alone, real parts.
 
 Form text (Form YT428, CRA 5011-c-25e.txt): "Line 49 and line 61500: Line 45 plus line 48 Enter
-this amount on line 56. Yukon non-refundable tax credits =". One core/sum over
+this amount on line 53. Yukon non-refundable tax credits =". One core/sum over
 `yt428_credits_at_rate_line_45`, `yt428_donations_and_gifts_credit_line_48`.
 """
 

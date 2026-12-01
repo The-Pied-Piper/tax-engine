@@ -51,7 +51,7 @@ def test_line_39_at_a_salary(
     assert value(_sheet(take_home_service, salary), IDENTIFIER) == D(expected)
 
 
-def test_line_39_is_line_41_when_it_is_just_under_the_cap(
+def test_line_39_is_line_38_when_it_is_just_under_the_cap(
     take_home_service: TakeHomeService,
 ) -> None:
     # Net income 94,466 gives line 38 = 2,833.98, under the cap.
@@ -62,7 +62,7 @@ def test_line_39_is_line_41_when_it_is_just_under_the_cap(
     assert value(sheet, IDENTIFIER) == D("2833.98")
 
 
-def test_line_39_is_the_cap_when_line_41_is_just_over_it(
+def test_line_39_is_the_cap_when_line_38_is_just_over_it(
     take_home_service: TakeHomeService,
 ) -> None:
     # Net income 94,467 gives line 38 = 2,834.01, over the cap.
@@ -81,7 +81,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_one_capped_amount_step_over_line_41() -> None:
+def test_the_part_is_one_capped_amount_step_over_line_38() -> None:
     (step,) = _part()["capabilities"]
 
     assert step == {

@@ -53,7 +53,7 @@ def test_line_40_at_a_salary(
     assert value(_sheet(take_home_service, salary), IDENTIFIER) == D(expected)
 
 
-def test_line_40_is_line_38_less_line_42_when_line_38_is_larger(
+def test_line_40_is_line_35_less_line_39_when_line_35_is_larger(
     take_home_service: TakeHomeService,
 ) -> None:
     # Net income 19,835 gives line 39 = 595.05; line 35 is 1,000.00, so line 40 is 404.95.
@@ -64,7 +64,7 @@ def test_line_40_is_line_38_less_line_42_when_line_38_is_larger(
     assert value(sheet, IDENTIFIER) == D("404.95")
 
 
-def test_line_40_is_0_when_line_38_is_less_than_line_42(
+def test_line_40_is_0_when_line_35_is_less_than_line_39(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "20000", {"ca/medical_expenses": "100.00"})
