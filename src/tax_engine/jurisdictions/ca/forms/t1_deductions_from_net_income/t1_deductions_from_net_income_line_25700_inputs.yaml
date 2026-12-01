@@ -1,8 +1,9 @@
 # T1 (2025) lines 58 to 67, the lines that line 68 and line 25700 add ("Add lines 58 to 67."): lines 24400 to
-# 25600, the deductions from net income. A salary-only caller has none of them, so each is an optional input
+# 25600 except 25500, the deductions from net income. A salary-only caller has none of them, so each is an optional input
 # left blank, read as 0 by the line 25700 step (t1_deductions_from_net_income_line_25700.yaml). Several name another form
-# (T657, T2222 and so on); each stays an input of this form. They are in a part of their own, so each
-# line's test loads only the inputs its step reads.
+# (T657 and so on); each stays an input of this form. They are in a part of their own, so each
+# line's test loads only the inputs its step reads. Line 25500 (Northern residents deductions) is not an input: it is
+# computed from Form T2222's line 19 (t1_deductions_from_net_income_line_25500.yaml).
 form:
   name: ca/t1_deductions_from_net_income
 inputs:
@@ -54,12 +55,6 @@ inputs:
     required: false
     default: null
     basis: "Line 65 and line 25400: Capital gains deduction (complete Form T657)"
-  - name: ca/t1_line_25500
-    reference: "25500"
-    unit: ca/cad
-    required: false
-    default: null
-    basis: "Line 66 and line 25500: Northern residents deductions (complete Form T2222)"
   - name: ca/t1_line_25600
     reference: "25600"
     unit: ca/cad

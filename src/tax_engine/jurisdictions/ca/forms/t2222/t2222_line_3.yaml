@@ -1,0 +1,16 @@
+# T2222 (2025) line 3 (and line 67490): "Line 1 plus line 2."
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/sum
+    title: "Line 1 plus line 2"
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/t2222_line_1
+        - ca/t2222_line_2
+    produces:
+      output: ca/t2222_line_3
