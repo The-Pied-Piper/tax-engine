@@ -386,3 +386,7 @@ NU428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_61 = AmountKind.declare(
 """Nunavut additional tax for minimum tax purposes, NU428 line 61 "Line 61: Amount from line 14 of
 Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an optional input; a
 blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_TAX_LINE_62 = AmountKind.declare(CATALOG, "nu428_tax_line_62", non_negative=True)
+"""Nunavut tax with the additional minimum tax, NU428 line 62 "Line 62: Line 60 plus line 61 =":
+line 60 plus the additional tax for minimum tax purposes."""
