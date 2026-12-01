@@ -60,3 +60,8 @@ line 23600, read by line 12."""
 T2222_LINE_12 = AmountKind.declare(CATALOG, "t2222_line_12", non_negative=True)
 """Line 12 of Form T2222, "Enter your net income from line 23600 of your return multiplied by 20%":
 net income times 20%, the most the residency deduction can be."""
+
+T2222_LINE_13 = AmountKind.declare(CATALOG, "t2222_line_13", non_negative=True)
+"""Residency deduction, T2222 line 13 "Enter whichever is less: amount from line 11 or line 12.":
+the lesser of line 11 (line 5, as Zone B is not built) and line 12. Line 17 ("Enter the amount from
+line 13 in Step 2") is this amount."""
