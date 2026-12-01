@@ -21,8 +21,11 @@ starting count, left out as 0."""
 
 T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
 """Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount
-from box 31 of your T4 slip ... (non-taxable benefits for board and lodging)": the amount the filer
-enters, a starting amount, left blank and read as 0 by line 5."""
+from box 31 of your T4 slip or box 124 of your T4A slip that represents the non-taxable benefits for
+board and lodging at the special work site. The special work site must be located within 30
+kilometres from the nearest point on the boundary of any population centre that has a population of
+at least 40,000 individuals.": the amount the filer enters, a starting amount, left blank and read
+as 0 by line 5."""
 
 T2222_LINE_14 = AmountKind.declare(CATALOG, "t2222_line_14", non_negative=True)
 """Travel, T2222 line 14 "Amount A of Chart B": the amount the filer enters, a starting amount (the
