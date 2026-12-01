@@ -1,0 +1,23 @@
+# Form NT428 (CRA 5012-C) line 36: "Line 36: Add lines 31 to 35. = ^". Line 31 is the running subtotal (nt428_credits_line_31.yaml); line 32 is a linked record total
+# (nt428_credits_line_32.yaml, never blank); lines 33 to 35 are optional inputs a salary-only filer leaves blank, read as 0.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "36"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_subtotal_line_31
+        - ca-nt/nt428_student_loan_interest_line_32
+        - ca-nt/nt428_tuition_and_education_amounts_line_33
+        - ca-nt/nt428_tuition_and_education_amounts_transferred_line_34
+        - ca-nt/nt428_amounts_transferred_from_spouse_or_partner_line_35
+    blank:
+      ca-nt/nt428_tuition_and_education_amounts_line_33: "0"
+      ca-nt/nt428_tuition_and_education_amounts_transferred_line_34: "0"
+      ca-nt/nt428_amounts_transferred_from_spouse_or_partner_line_35: "0"
+    produces:
+      output: ca-nt/nt428_credits_subtotal_line_36

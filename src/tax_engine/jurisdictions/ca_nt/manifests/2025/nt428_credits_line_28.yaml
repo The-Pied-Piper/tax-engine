@@ -1,0 +1,20 @@
+# Form NT428 (CRA 5012-C) line 28: "Line 28: Add lines 25 to 27. = ^". Line 25 is "Amount from line 24 of the previous page", a copy of line 24 with no step of its own, so the sum reads line 24
+# (nt428_credits_line_24.yaml) directly. Lines 26 and 27 are optional inputs a salary-only filer leaves blank, read as 0.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "28"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_subtotal_line_24
+        - ca-nt/nt428_pension_income_amount_line_26
+        - ca-nt/nt428_caregiver_amount_line_27
+    blank:
+      ca-nt/nt428_pension_income_amount_line_26: "0"
+      ca-nt/nt428_caregiver_amount_line_27: "0"
+    produces:
+      output: ca-nt/nt428_credits_subtotal_line_28

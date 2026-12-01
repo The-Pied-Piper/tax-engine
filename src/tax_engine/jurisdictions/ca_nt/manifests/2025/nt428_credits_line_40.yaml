@@ -1,0 +1,14 @@
+# Form NT428 (CRA 5012-C) lines 39 and 40: "Line 39: Applicable rate 3% / Line 40: Line 38 multiplied by the percentage from line 39 = ^". Line 39 is the printed 3%, the `ca-nt/medical_expense_rate` dataset, and has no step of its own. Line 40 applies
+# that rate to line 38, rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/apply_rate
+    reference: "40"
+    unit: ca/cad
+    params:
+      rate: ca-nt/medical_expense_rate
+    consumes:
+      base: ca-nt/nt428_net_income_line_38
+    produces:
+      output: ca-nt/nt428_medical_expenses_rate_amount_line_40

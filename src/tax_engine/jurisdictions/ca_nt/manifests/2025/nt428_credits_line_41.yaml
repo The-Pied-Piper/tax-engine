@@ -1,0 +1,15 @@
+# Form NT428 (CRA 5012-C) line 41: "Line 41: Enter whichever is less: $2,834 or the amount on line 40. ^" The $2,834 is the printed ceiling, the `ca-nt/medical_expenses_maximum` dataset, and has no step of its own.
+# Line 41 is the lesser of that ceiling and line 40, one core/capped_amount step (as ca-ns/ns428 line 42), rounded
+# half-up to the cent by the dataset's rule. Line 40 is always a figure, so nothing is blank.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/capped_amount
+    reference: "41"
+    unit: ca/cad
+    params:
+      cap: ca-nt/medical_expenses_maximum
+    consumes:
+      base: ca-nt/nt428_medical_expenses_rate_amount_line_40
+    produces:
+      output: ca-nt/nt428_medical_expenses_limited_amount_line_41
