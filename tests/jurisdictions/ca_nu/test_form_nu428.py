@@ -36,7 +36,7 @@ def test_the_form_is_named_titled_as_printed_and_required() -> None:
     form = _part()["form"]
 
     assert form["name"] == s.FORM_NAME
-    assert form["title"] == "Form NU428: Nunavut Tax and Credits"
+    assert form["title"] == "Form NU428: Nunavut Tax"
     assert form["required"] is True
 
 

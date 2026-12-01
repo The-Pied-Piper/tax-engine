@@ -3,10 +3,10 @@
 # Nunavut tax on taxable income, is exported until line 53 (a copy of line 8, which has no step)
 # and the lines after it read it. The tax lines after line 8 are added to this form by their own
 # tickets; the credit lines (9 to 52) are in `ca-nu/nu428_credits`.
-# The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax and Credits".
+# The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax".
 form:
   name: ca-nu/nu428
-  title: "Form NU428: Nunavut Tax and Credits"
+  title: "Form NU428: Nunavut Tax"
   required: true
   exports:
     - ca-nu/nu428_tax_on_taxable_income_line_8

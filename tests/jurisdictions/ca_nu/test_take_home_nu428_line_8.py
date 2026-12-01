@@ -2,7 +2,7 @@
 
 Form text (Form NU428, CRA 5014-C, confirmed 2026-12-01 from the text version, compared with the PDF
 5014-c-25e): "Line 6 plus line 7 Nunavut tax on taxable income" and "Enter the amount from line 8 on
-line 55". Line 8 is a `core/sum` over lines 6 and 7 with `ca-nu/cent_rounding`, titled "Nunavut tax
+line 53". Line 8 is a `core/sum` over lines 6 and 7 with `ca-nu/cent_rounding`, titled "Nunavut tax
 on taxable income". Line 55 is a copy of line 8 and has no step: the later lines read line 8
 directly (as Saskatchewan's line 58 does).
 
@@ -68,6 +68,9 @@ BOUNDS = [
     ("110487.01", "6017.70"),
     ("178955", "12179.82"),
     ("178955.01", "12179.82"),
+    ("55225.25", "2188.35"),
+    ("110488", "6017.79"),
+    ("178956", "12179.94"),
 ]
 
 

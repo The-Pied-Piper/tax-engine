@@ -46,7 +46,6 @@ LINE_5 = "ca-nu/nu428_bracket_rate_line_5"
 LINE_6 = "ca-nu/nu428_tax_on_excess_line_6"
 LINE_7 = "ca-nu/nu428_bracket_tax_at_start_line_7"
 LINE_8 = "ca-nu/nu428_tax_on_taxable_income_line_8"
-LINE_54 = "ca-nu/nu428_non_refundable_credits_line_54"
 # The real federal parts the T1 taxable-income form needs, beside the salary and line 1.
 T1_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -90,6 +89,10 @@ EDGES = [
     ("110487.01", "109413.01"),
     ("178955", "177881.00"),
     ("178955.01", "177881.01"),
+    # One dollar above each bound.
+    ("55225.25", "54708.00"),
+    ("110488", "109414.00"),
+    ("178956", "177882.00"),
 ]
 ABOVE_TOP = ["500000", "5000000"]
 
