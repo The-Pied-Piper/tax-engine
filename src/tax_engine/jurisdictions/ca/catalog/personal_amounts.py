@@ -130,8 +130,16 @@ the basic personal amount.
 BASIC_PERSONAL_AMOUNT_LINE_77 = AmountKind.declare(
     CATALOG, "basic_personal_amount_line_77", non_negative=True
 )
-"""T1 line 77 "Basic personal amount" (line 30000): a copy of line 30000, read from the T1 lines
-copied by provinces export (`ca/basic_personal_amount`) into Step 5 Part B, line 84.
+"""T1 line 77 "Basic personal amount" (line 30000): a copy of line 30000, read from the T1 personal
+amounts copied by provinces export (`ca/basic_personal_amount`) into Step 5 Part B, line 84.
+"""
+
+CANADA_EMPLOYMENT_AMOUNT_LINE_92 = AmountKind.declare(
+    CATALOG, "canada_employment_amount_line_92", non_negative=True
+)
+"""T1 line 92 "Canada employment amount" (line 31260): a copy of line 31260, read from the T1
+personal amounts copied by provinces export (`ca/canada_employment_amount`) into Step 5 Part B,
+line 96.
 """
 
 BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non_negative=True)
