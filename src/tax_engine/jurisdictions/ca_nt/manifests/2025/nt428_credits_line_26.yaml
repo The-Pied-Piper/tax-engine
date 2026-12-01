@@ -1,0 +1,25 @@
+# Form NT428 (CRA 5012-C) line 26: "Line 26 and line 58360: Pension income amount (maximum $1,000)". No arithmetic is printed, so line 26 is an entry line in two steps, as
+# ca-nl/nl428_credits line 37 is. The first, core/credit_amount, supplies the printed maximum from the
+# `ca-nt/pension_income_amount_maximum` dataset; it is not a line of the form, so it has no title and no reference.
+# The second, core/at_most, is line 26: the entered amount (nt428_credits_line_26_input.yaml) passed on unchanged. An
+# entry above the printed maximum is refused, not capped. A blank entry passes on as blank.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-nt/pension_income_amount_maximum
+    produces:
+      output: ca-nt/nt428_pension_income_amount_maximum
+  - name: core/at_most
+    title: "Pension income amount (maximum $1,000)"
+    reference: "26"
+    unit: ca/cad
+    consumes:
+      amount: ca-nt/nt428_pension_income_amount_claimed_line_26
+      bound: ca-nt/nt428_pension_income_amount_maximum
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-nt/nt428_pension_income_amount_line_26

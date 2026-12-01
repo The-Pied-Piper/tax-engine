@@ -1,0 +1,18 @@
+# Form NT428 (CRA 5012-C) line 51: "Line 51 and line 61500: Line 47 plus line 50 Enter this amount on line 55. Northwest Territories non-refundable tax credits = ^". Line 47 is the credits at the credit rate (nt428_credits_line_47.yaml) and line 50 the donations and gifts credit
+# (nt428_credits_line_50.yaml), always figures (0.00 for a salary-only filer). The form exports the result for line 55
+# (`ca-nt/nt428`).
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    title: "Northwest Territories non-refundable tax credits"
+    reference: "51"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_at_rate_line_47
+        - ca-nt/nt428_donations_and_gifts_credit_line_50
+    produces:
+      output: ca-nt/nt428_non_refundable_credits_line_51

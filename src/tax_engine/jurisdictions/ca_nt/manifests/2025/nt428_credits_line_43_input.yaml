@@ -1,0 +1,14 @@
+# NT428 (2025) input a salary-only caller does not give.
+# Line 43 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet NT428) (Form NT428, CRA 5012-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+form:
+  name: ca-nt/nt428_credits
+inputs:
+  - name: ca-nt/nt428_other_dependants_medical_expenses_line_43
+    title: "Allowable amount of medical expenses for other dependants (use Worksheet NT428)"
+    reference: "43"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 43 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet NT428)"

@@ -1,0 +1,16 @@
+# Form NT428 (CRA 5012-C) line 45: "Line 45 and line 58800: Line 36 plus line 44 = ^". Line 36 is the running subtotal (nt428_credits_line_36.yaml) and line 44 the allowable medical expenses
+# (nt428_credits_line_44.yaml); neither is ever blank, so the step has no blank rule.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "45"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_subtotal_line_36
+        - ca-nt/nt428_medical_expenses_allowable_line_44
+    produces:
+      output: ca-nt/nt428_credits_total_line_45
