@@ -1,4 +1,4 @@
-"""Test support for the YT428 credit lines (Form YT428, CRA 5011-C, lines 9 to 26).
+"""Test support for the YT428 credit lines (Form YT428, CRA 5011-C, lines 9 to 28).
 
 Every line test builds the engine over the real part of its line under a test-local header and a
 test-local form declaration that exports the line it reads, because the shared scaffold owns the
