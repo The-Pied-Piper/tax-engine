@@ -50,3 +50,9 @@ NU428_BRACKET_TAX_AT_START_LINE_7 = AmountKind.declare(
 """Tax at the start of the column of lines 2 to 8 (the engine's description; the form prints no
 title for line 7), Form NU428 line 7 "Column 1: Line 1 is $54,707 or less / Line 7: 0.00" (2,188.28;
 6,017.70; 12,179.82): the figure printed on line 7 of the column that line 1 falls in."""
+
+NU428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "nu428_tax_on_taxable_income_line_8", non_negative=True
+)
+"""Nunavut tax on taxable income, NU428 line 8 "Line 8: Line 6 plus line 7 Nunavut tax on taxable
+income": line 6 plus line 7, copied to line 53 and read by the lines after it."""
