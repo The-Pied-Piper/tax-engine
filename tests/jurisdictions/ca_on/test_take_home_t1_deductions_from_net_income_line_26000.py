@@ -12,6 +12,7 @@ result is floored at zero: a deduction above net income gives 0, not a negative 
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -27,6 +28,7 @@ from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
 ONTARIO = JurisdictionCode("CA-ON")
 PARTS = (
+    "t1_deductions_from_net_income_line_25500.yaml",
     "t1_deductions_from_net_income_line_25700_inputs.yaml",
     "t1_deductions_from_net_income_line_25700.yaml",
     "t1_deductions_from_net_income_line_26000.yaml",
@@ -47,12 +49,34 @@ inputs:
   - name: ca/net_income_line_57
     required: true
 """
+T2222_FORM = """\
+form:
+  name: ca/t2222
+  required: true
+  exports:
+    - ca/t2222_line_19
+"""
+T2222_INPUTS = """\
+form:
+  name: ca/t2222
+inputs:
+  - name: ca/t2222_line_19
+    required: false
+    default: "0"
+    basis: "Line 19: Line 17 plus line 18"
+"""
 
 
 def line_26000(
-    take_home_service: TakeHomeService, net_income: str, deductions: str | None = None
+    take_home_service: TakeHomeService,
+    tmp_path: Path,
+    net_income: str,
+    deductions: str | None = None,
 ) -> Decimal:
     service = take_home_service(HEADER, FORM, *PARTS)
+    folder = tmp_path / "manifests" / "2025"
+    (folder / "98_t2222.yaml").write_text(T2222_FORM, encoding="utf-8")
+    (folder / "99_t2222_inputs.yaml").write_text(T2222_INPUTS, encoding="utf-8")
     artifacts = [Artifact(NET_INCOME_LINE_57, Decimal(net_income))]
     if deductions is not None:
         artifacts.append(Artifact(T1_LINE_25400, Decimal(deductions)))
@@ -74,6 +98,10 @@ def line_26000(
     ],
 )
 def test_line_26000_is_line_57_less_line_68_floored_at_zero(
-    take_home_service: TakeHomeService, net_income: str, deductions: str | None, expected: str
+    take_home_service: TakeHomeService,
+    tmp_path: Path,
+    net_income: str,
+    deductions: str | None,
+    expected: str,
 ) -> None:
-    assert line_26000(take_home_service, net_income, deductions) == Decimal(expected)
+    assert line_26000(take_home_service, tmp_path, net_income, deductions) == Decimal(expected)
