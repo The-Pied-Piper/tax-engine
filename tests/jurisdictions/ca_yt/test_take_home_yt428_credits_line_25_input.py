@@ -1,9 +1,10 @@
 """YT428 (2025) line 25's input, as the Yukon take-home manifest part declares it.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 25 and line 58360: Pension income amount (amount
+Form text (Form YT428, CRA 5011-c-25e.txt): "Line 27 and line 58360: Pension income amount (amount
 from line 31400 of your return) (maximum $2,000)". A salary-only caller has none, so a request
 that leaves the line out is read as blank. The real part is loaded under a test-local header and
-form."""
+form, as the take-home header is another part.
+"""
 
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import tax_engine.jurisdictions.ca_yt
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_yt.catalog import YT428_PENSION_INCOME_AMOUNT_LINE_25
+from tax_engine.jurisdictions.ca_yt.catalog import YT428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_25
 from tests.jurisdictions.ca_yt.credits_support import HEADER
 from tests.jurisdictions.ca_yt.support import (
     yukon_kinds,
@@ -24,10 +25,10 @@ from tests.jurisdictions.ca_yt.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-yt/yt428_pension_income_amount_line_25"
+IDENTIFIER = "ca-yt/yt428_pension_income_amount_claimed_line_25"
 PRINTED_BASIS = (
-    "Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) "
-    "(maximum $2,000)"
+    "Line 27 and line 58360: Pension income amount (amount from line 31400 "
+    "of your return) (maximum $2,000)"
 )
 PART = (
     Path(tax_engine.jurisdictions.ca_yt.__file__).parent
@@ -66,8 +67,9 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     declaration = input_named(manifest, IDENTIFIER)
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
-    assert declaration.title == (
-        "Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
+    assert (
+        declaration.title
+        == "Pension income amount (amount from line 31400 of your return) (maximum $2,000)"
     )
     assert declaration.reference == "25"
     assert declaration.unit == "ca/cad"
@@ -83,6 +85,6 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     kind = yukon_kinds().kind(IDENTIFIER)
 
-    assert kind is YT428_PENSION_INCOME_AMOUNT_LINE_25
+    assert kind is YT428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_25
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)

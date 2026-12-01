@@ -147,14 +147,6 @@ YT428_CREDITS_SUBTOTAL_LINE_24 = AmountKind.declare(
 read as 0."""
 
 
-YT428_PENSION_INCOME_AMOUNT_LINE_25 = AmountKind.declare(
-    CATALOG, "yt428_pension_income_amount_line_25", non_negative=True
-)
-"""Pension income amount (amount from line 31400 of your return) (maximum $2,000), YT428 line 25
-"Line 25 and line 58360: Pension income amount (amount from line 31400 of your return) (maximum
-$2,000)": the amount as the filer gives it, an optional input; a blank input is read as blank."""
-
-
 YT428_DISABILITY_AMOUNT_FOR_SELF_LINE_26 = AmountKind.declare(
     CATALOG, "yt428_disability_amount_for_self_line_26", non_negative=True
 )
@@ -178,3 +170,23 @@ YT428_CREDITS_SUBTOTAL_LINE_28 = AmountKind.declare(
 )
 """YT428 line 28 "Add lines 16, and 24 to 27. =": the sum of lines 16, 24 and the optional lines
 25 to 27, each blank read as 0; the figure line 29 copies."""
+
+YT428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_25 = AmountKind.declare(
+    CATALOG, "yt428_pension_income_amount_claimed_line_25", non_negative=True
+)
+"""Pension income amount claimed, YT428 line 25 and line 58360 "Pension income amount (amount from
+line 31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
+a blank input is read as blank, and the line 25 step checks it against the printed maximum."""
+
+YT428_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "yt428_pension_income_amount_maximum", non_negative=True
+)
+"""Pension income amount maximum, printed on YT428 line 25 "(maximum $2,000)": the printed maximum,
+from the `ca-yt/pension_income_amount_maximum` dataset; the bound line 25 cannot pass."""
+
+YT428_PENSION_INCOME_AMOUNT_LINE_25 = AmountKind.declare(
+    CATALOG, "yt428_pension_income_amount_line_25", non_negative=True
+)
+"""Pension income amount, YT428 line 25 and line 58360 "Pension income amount (amount from line
+31400 of your return) (maximum $2,000)": the entered amount, passed on unchanged when it is at most
+the printed maximum, blank when left out; above the maximum it is refused, not capped."""
