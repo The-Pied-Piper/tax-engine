@@ -1,0 +1,24 @@
+# Form YT428 (CRA 5011-C) line 24: "Add lines 17 to 23. =". The form prints no label for line 24, so the step has no
+# title. The optional lines are blank for a salary-only caller, so the sum reads each blank as 0.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "24"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_cpp_contributions_line_17
+        - ca-yt/yt428_qpp_contributions_line_18
+        - ca-yt/yt428_ei_premiums_line_19
+        - ca-yt/yt428_ei_premiums_on_self_employment_line_20
+        - ca-yt/yt428_canada_employment_amount_line_21
+        - ca-yt/yt428_childrens_arts_amount_line_22
+        - ca-yt/yt428_adoption_expenses_line_23
+    blank:
+      ca-yt/yt428_childrens_arts_amount_line_22: "0"
+      ca-yt/yt428_adoption_expenses_line_23: "0"
+    produces:
+      output: ca-yt/yt428_credits_subtotal_line_24

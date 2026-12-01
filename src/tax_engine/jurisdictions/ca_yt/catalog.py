@@ -138,3 +138,10 @@ YT428_ADOPTION_EXPENSES_LINE_23 = AmountKind.declare(
 )
 """Adoption expenses, YT428 line 23 "Line 23 and line 58330: Adoption expenses": the amount as the
 filer gives it, an optional input; a blank input is read as blank."""
+
+
+YT428_CREDITS_SUBTOTAL_LINE_24 = AmountKind.declare(
+    CATALOG, "yt428_credits_subtotal_line_24", non_negative=True
+)
+"""YT428 line 24 "Add lines 17 to 23. =": the sum of lines 17 to 23, the blank lines 22 and 23
+read as 0."""
