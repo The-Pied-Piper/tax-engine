@@ -414,3 +414,10 @@ YT428_MINIMUM_TAX_CARRYOVER_LINE_55 = AmountKind.declare(
 """Yukon minimum tax carryover, YT428 line 55 and line 61540 "Amount from line 40427 of your return
 multiplied by 44.14% =": calculated, the amount from line 40427 multiplied by 44.14%."""
 
+
+YT428_CREDITS_TOTAL_LINE_56 = AmountKind.declare(
+    CATALOG, "yt428_credits_total_line_56", non_negative=True
+)
+"""Yukon credits total, YT428 line 56 "Line 56: Add lines 53 to 55. =": the non-refundable credits
+(line 53) plus the dividend tax credit and the minimum tax carryover."""
+
