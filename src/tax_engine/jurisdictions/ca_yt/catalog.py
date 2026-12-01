@@ -71,3 +71,10 @@ YT428_CAREGIVER_INFIRM_CHILDREN_AMOUNT_LINE_15 = AmountKind.declare(
 return), YT428 line 15 "Line 15 and line 58189: Caregiver amount for infirm children under 18
 years of age (amount from line 30500 of your return)": the amount as the filer gives it, an
 optional input; a blank input is read as blank."""
+
+
+YT428_CREDITS_SUBTOTAL_LINE_16 = AmountKind.declare(
+    CATALOG, "yt428_credits_subtotal_line_16", non_negative=True
+)
+"""YT428 line 16 "Add lines 9 to 15. =": the sum of the basic personal amount and the optional
+lines 10 to 15, each blank read as 0."""
