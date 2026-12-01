@@ -164,3 +164,10 @@ NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30 = AmountKind.declare(
 """Disability amount for self, NU428 line 30 and line 58440 "Disability amount for self (claim
 $16,405 or, if you were under 18 years of age, use Worksheet NU428)": the amount as the filer
 gives it, an optional input; a blank input is read as blank."""
+
+NU428_DISABILITY_AMOUNT_TRANSFERRED_LINE_31 = AmountKind.declare(
+    CATALOG, "nu428_disability_amount_transferred_line_31", non_negative=True
+)
+"""Disability amount transferred from a dependant, NU428 line 31 and line 58480 "Disability
+amount transferred from a dependant (use Worksheet NU428)": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
