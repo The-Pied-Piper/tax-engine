@@ -369,3 +369,9 @@ NU428_MINIMUM_TAX_CARRYOVER_LINE_58 = AmountKind.declare(
 """Nunavut minimum tax carryover, NU428 line 58 and line 61540 "Line 58 and line 61540: Amount from
 line 40427 of your return multiplied by 45% =": the amount as the filer gives it, an optional input;
 a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_CREDITS_TOTAL_LINE_59 = AmountKind.declare(
+    CATALOG, "nu428_credits_total_line_59", non_negative=True
+)
+"""Nunavut credits total, NU428 line 59 "Line 59: Add lines 56 to 58. =": the non-refundable credits
+(line 56) plus the dividend tax credit and the minimum tax carryover."""

@@ -1,0 +1,23 @@
+# Form NU428 (CRA 5014-C) line 59: "Line 59: Add lines 56 to 58. =". Line 56 is `ca-
+# nu/nu428_non_refundable_credits_line_56`, the copy of line 52 read across the forms. Lines 57 and
+# 58 are the optional inputs `ca-nu/nu428_dividend_tax_credit_line_57` and `ca-
+# nu/nu428_minimum_tax_carryover_line_58`, which a salary-only caller leaves out, read as blank and
+# then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/sum
+    reference: "59"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts:
+        - ca-nu/nu428_non_refundable_credits_line_56
+        - ca-nu/nu428_dividend_tax_credit_line_57
+        - ca-nu/nu428_minimum_tax_carryover_line_58
+    blank:
+      ca-nu/nu428_dividend_tax_credit_line_57: "0"
+      ca-nu/nu428_minimum_tax_carryover_line_58: "0"
+    produces:
+      output: ca-nu/nu428_credits_total_line_59
