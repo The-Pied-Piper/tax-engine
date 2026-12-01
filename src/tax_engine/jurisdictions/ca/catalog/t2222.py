@@ -32,3 +32,7 @@ T2222_LINE_15 = AmountKind.declare(CATALOG, "t2222_line_15", non_negative=True)
 """Travel, T2222 line 15 "Enter the total from box B. Line 67560 multiplied by 50%": the amount the
 filer enters, a starting amount (the trip charts are not built), left blank and read as 0 by line
 16."""
+
+T2222_LINE_1 = AmountKind.declare(CATALOG, "t2222_line_1", non_negative=True)
+"""Basic residency amount, T2222 line 1 "Enter the number of days you lived in a prescribed northern
+zone in 2025 multiplied by $11.00.": the days of line 1 times the amount per day."""
