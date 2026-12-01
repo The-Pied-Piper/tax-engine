@@ -1,0 +1,20 @@
+# Form NU428 (CRA 5014-C) line 64: "Line 64: Line 62 minus line 63 (if negative, enter "0") =". Line
+# 62 is `ca-nu/nu428_tax_line_62` and line 63 is the optional input `ca-
+# nu/nu428_territorial_foreign_tax_credit_line_63`, which a salary-only caller leaves out, read as
+# blank and then as 0 by the blank rule. The form prints no title for the line, so the step has
+# none.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "64"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu428_tax_line_62
+      less: ca-nu/nu428_territorial_foreign_tax_credit_line_63
+    blank:
+      less: "0"
+    produces:
+      output: ca-nu/nu428_tax_line_64

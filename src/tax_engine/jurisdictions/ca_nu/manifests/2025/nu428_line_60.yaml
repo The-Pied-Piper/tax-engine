@@ -1,0 +1,16 @@
+# Form NU428 (CRA 5014-C) line 60: "Line 60: Line 55 minus line 59 (if negative, enter "0") =". Line
+# 55 is `ca-nu/nu428_tax_line_55` and line 59 is `ca-nu/nu428_credits_total_line_59`. Both are
+# always figures, so nothing is blank. The form prints no title for the line, so the step has none.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "60"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu428_tax_line_55
+      less: ca-nu/nu428_credits_total_line_59
+    produces:
+      output: ca-nu/nu428_tax_line_60

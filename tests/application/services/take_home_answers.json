@@ -107,7 +107,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-on/on428_a",
@@ -116,6 +116,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -131,7 +139,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -146,7 +154,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "5ccf3a9eb01d578c7fd983eefedd708b7d3fe33e407215bd58a06645253fb52e"
+  "trace_sha256": "ee64bdee330d3e3d31cbdeaaacc2eb51d9e2abdde3a6943a57677bcd5cad7880"
  },
  {
   "jurisdiction": "CA-ON",
@@ -301,7 +309,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-on/on428_a",
@@ -310,6 +318,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -325,7 +341,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -340,7 +356,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "58e314c02da82b13f3f84b896bc6979b1f492f7171da4963711b4ee82b757cc1"
+  "trace_sha256": "c6eff60747e9b3993c4ad9d51d42185ccc1853ce61ca9811949d7f855b97850c"
  },
  {
   "jurisdiction": "CA-ON",
@@ -495,11 +511,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -523,7 +547,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -538,7 +562,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "60270b81645987fa37318bc43eec0db039e5b0b37c4df5de65734c12adf97277"
+  "trace_sha256": "7e86775891cd2a3dc7120036a3d9c0b84e5dea7c811a6be7380982651f2b897e"
  },
  {
   "jurisdiction": "CA-AB",
@@ -693,11 +717,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -721,7 +753,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -736,7 +768,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "0de5e9a9ac32711a425d3b118c9fdfbb1549f70209da913d23be8b9478e97e99"
+  "trace_sha256": "add288871e28967943ac31ad12fe2dcc0597bef271b787d6a74607bcd43cbd26"
  },
  {
   "jurisdiction": "CA-AB",
@@ -887,7 +919,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-bc/bc479",
@@ -896,6 +928,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -911,7 +951,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 63
+    "lines": 59
    },
    {
     "form": "ca/take_home_average_rate",
@@ -926,7 +966,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "da22a8c15a0ebe6e6530afa635cadeb1ea40d71a796b8c99dd0354039deebf82"
+  "trace_sha256": "73e298b3c22413b4ebca9603909cc17ff186ada72bdc6fd71e8296857999e8ba"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1077,7 +1117,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-bc/bc479",
@@ -1086,6 +1126,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -1101,7 +1149,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 63
+    "lines": 59
    },
    {
     "form": "ca/take_home_average_rate",
@@ -1116,7 +1164,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "77a593f02b6df7be1dc680384a17529264760bfd8d63bc375e9ad8c6fd02f369"
+  "trace_sha256": "7e504988ea12cc11ac216ff8c0c5800d52a936ce9c07e03546247d05cb62ce4b"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1275,7 +1323,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-mb/mb428_a",
@@ -1292,6 +1340,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -1311,7 +1367,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 63
+    "lines": 59
    },
    {
     "form": "ca/take_home_average_rate",
@@ -1326,7 +1382,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "b3f584c453e416ad5452e063caec96d48682b74d92cbe57891d668bb64e1c078"
+  "trace_sha256": "bb077d99a17820f369b46380d69c43eeaac1c3807f68213add679d6666206308"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1485,7 +1541,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-mb/mb428_a",
@@ -1502,6 +1558,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -1521,7 +1585,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 63
+    "lines": 59
    },
    {
     "form": "ca/take_home_average_rate",
@@ -1536,7 +1600,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "ad209df2850d7a483a95366b315c4abaa69d0298f61499c6cfd3a7edc25aba4d"
+  "trace_sha256": "d8a077556a15d12ea774cc69ecabf0603024edf01f227c1936404eb41713a643"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1691,11 +1755,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -1715,7 +1787,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -1730,7 +1802,7 @@
     "lines": 25
    }
   ],
-  "trace_sha256": "9438966b0095125fdc6abd4f9feec6ef7b57a04b53eb97b43efcac76183e53aa"
+  "trace_sha256": "135e017485f57711286330f3e5b08e42db19d15b3f0076a02f9fcf6ab40ccf06"
  },
  {
   "jurisdiction": "CA-SK",
@@ -1885,11 +1957,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -1909,7 +1989,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -1924,7 +2004,7 @@
     "lines": 25
    }
   ],
-  "trace_sha256": "aa8d9d7b160b9c3552b254d8e7405d702e8276bcfcfe7d6bd3c8ff77f5ec8b85"
+  "trace_sha256": "4395cfa4b7c1e806a30443234b634926f17fc26cd0ffdfc9cbbca3d370717bb9"
  },
  {
   "jurisdiction": "CA-SK",
@@ -2079,7 +2159,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-nl/nl428_worksheet",
@@ -2088,6 +2168,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -2107,7 +2195,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -2122,7 +2210,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "5df87d3149652d70522e9df94b3b852ec541b5600c5ae7b0228e83dc5817076f"
+  "trace_sha256": "8802f8f16a45bb34f660da3a46290322a77e938e23ae4760829528ccec28ea0f"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2277,7 +2365,7 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca-nl/nl428_worksheet",
@@ -2286,6 +2374,14 @@
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -2305,7 +2401,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -2320,7 +2416,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "dc32a21d6f95be0a163c98c2ec2b63e5f5bdf747fc82d917ad62fc06d699ce57"
+  "trace_sha256": "24824dfae59ef4eff31005951612f978dad5d629e9bfa2f33dcc8b8b3d2c479b"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2475,11 +2571,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -2495,7 +2599,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -2510,7 +2614,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "aee101a20ada46ce30b1dda07c880ef2b32fe98fd2e79eddece3f8622e89eb70"
+  "trace_sha256": "f7e4514f25c8c34cd8d8b8d381b29b0bb76c993b6da335e1f22c5ff36af65d1d"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2665,11 +2769,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -2685,7 +2797,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/take_home_average_rate",
@@ -2700,7 +2812,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "9d35c7008e7cc066bdda5caf166a251c6d4cf27457b20dda12e42c536413e06d"
+  "trace_sha256": "8c0da25ede87a576ffab481df03ef710fb36e4432d2929f8da5b7a54dad0d7e1"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2855,11 +2967,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -2871,7 +2991,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/t691",
@@ -2890,7 +3010,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "b98f7b07f6dc7198b011e2ee35390c234e2d9f99d7f8b0f732803d884cf4b1a4"
+  "trace_sha256": "df118a1c6fbd3d4217e51e1754f7ebc2ca0ebec5999ed02b7486bda70060d7fb"
  },
  {
   "jurisdiction": "CA-PE",
@@ -3045,11 +3165,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -3061,7 +3189,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/t691",
@@ -3080,7 +3208,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "26bc4432ae85da79f8b396d89726ddf27afe22c08cacccec8af32f842f835036"
+  "trace_sha256": "64dede7ccac27bc83dcd6ecc2ed762c4542f2b6616c8b576121969323448b7e8"
  },
  {
   "jurisdiction": "CA-PE",
@@ -3235,11 +3363,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -3251,7 +3387,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/t691",
@@ -3270,7 +3406,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "b2478a70a3f7c0e804ba03bcdef3a9b2fd1baa9b500b3e436b87e3de7c8b0015"
+  "trace_sha256": "27bd773b6a6280baeb48ddfaad4f6f3bc9340b894cb4c9717b78c6c592ba5e51"
  },
  {
   "jurisdiction": "CA-NB",
@@ -3425,11 +3561,19 @@
    },
    {
     "form": "ca/t1_taxable_income",
-    "lines": 35
+    "lines": 21
    },
    {
     "form": "ca/schedule_6",
     "lines": 26
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 6
    },
    {
     "form": "ca/t2204",
@@ -3441,7 +3585,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 64
+    "lines": 60
    },
    {
     "form": "ca/t691",
@@ -3460,7 +3604,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "d4c1dccf39405b4020011feb2225cfde9d6e68a0e41e4fac3011761035ee37d0"
+  "trace_sha256": "d7b87d19907f01521d492676f223e5285748e24035330eea0bb61926c05b1397"
  },
  {
   "jurisdiction": "CA-NB",

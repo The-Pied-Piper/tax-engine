@@ -31,9 +31,8 @@ LINE_43500 = "ca/total_payable"
 LINE_97 = "ca-pe/pe428_prince_edward_island_tax_line_97"
 T1_PARTS = (
     *form_part_names("schedule_9", "t691"),
-    "t1_tax_and_credits_line_30000.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
     "t1_tax_and_credits_line_76.yaml",
-    "t1_tax_and_credits_line_31260.yaml",
     "t1_tax_and_credits_line_78_worksheet_lines_1_to_3.yaml",
     "t1_tax_and_credits_line_78_worksheet_lines_4_to_7.yaml",
     "t1_tax_and_credits_line_78.yaml",

@@ -5,7 +5,8 @@ below)". Chart line 1: "Enter your taxable income from line 26000 of your return
 rows, each a flat amount or a sloped (income minus a threshold) x rate plus an amount. The chart
 is read row by row by `core/amount_by_band` over the `ca-on/health_premium_rows` dataset.
 
-Line 1 is a `core/record_total` over the real T1 export `ca/t1_taxable_income.taxable_income`
+Line 1 is a `core/record_total` over the real T1 export
+`ca/t1_deductions_from_net_income.taxable_income`
 (T1 line 26000), the same way ON428-A line 6 reads net income: the form exports taxable income and
 another form reads it only as a record list. Line 89 reads line 1 as its base. The output is
 `ca-on/on428_ontario_health_premium_line_89`; line 1 is `ca-on/on428_taxable_income_line_89`.

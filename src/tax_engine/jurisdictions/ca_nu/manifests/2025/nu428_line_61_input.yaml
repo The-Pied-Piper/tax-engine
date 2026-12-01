@@ -1,0 +1,16 @@
+# NU428 (2025) line 61's input, which a salary-only caller does not give.
+# Line 61: "Line 61: Amount from line 14 of Part 7 of Form T691 multiplied by 45% =" (Form NU428,
+# CRA 5014-C). The line is the additional tax for minimum tax purposes (Form T691, Part 7, line 14)
+# at the printed rate. A salary-only filer has no minimum tax carryover, so the line is taken as one
+# optional input, never hardcoded to 0. A request that leaves the line out is read as blank; the
+# step that reads line 61 (line 62) reads that blank as 0. The form prints no label for the line, so
+# the input has no title.
+form:
+  name: ca-nu/nu428
+inputs:
+  - name: ca-nu/nu428_additional_tax_minimum_tax_line_61
+    reference: "61"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 61: Amount from line 14 of Part 7 of Form T691 multiplied by 45% ="

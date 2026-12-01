@@ -168,19 +168,24 @@ AMOUNT_LINES = {
 CENT_LINES = ("23300", "23400", "23600", "26000")
 
 
-# Lines 10100 and 10400 are the T1 employment income form's; the rest are this form's.
+# Lines 10100 and 10400 are the T1 employment income form's, lines 25700 and 26000 the T1
+# deductions from net income form's (the part of the T1 after Form T2222); the rest are this form's.
 EMPLOYMENT_INCOME_LINES = ("10100", "10400")
+DEDUCTIONS_LINES = ("25700", "26000")
 
 
 def amounts(
-    sheet: Worksheet, employment_income_sheet: Worksheet, expected: dict[str, str]
+    sheet: Worksheet,
+    employment_income_sheet: Worksheet,
+    deductions_sheet: Worksheet,
+    expected: dict[str, str],
 ) -> dict[str, Decimal]:
-    return {
-        line: (employment_income_sheet if line in EMPLOYMENT_INCOME_LINES else sheet)
-        .get(AMOUNT_LINES[line])
-        .value
-        for line in expected
-    }
+    def sheet_of(line: str) -> Worksheet:
+        if line in EMPLOYMENT_INCOME_LINES:
+            return employment_income_sheet
+        return deductions_sheet if line in DEDUCTIONS_LINES else sheet
+
+    return {line: sheet_of(line).get(AMOUNT_LINES[line]).value for line in expected}
 
 
 def salary_figures(salary: str, line_22215: str, net_income: str) -> dict[str, str]:
@@ -221,9 +226,10 @@ def test_every_line_matches_the_printed_form(
     worksheets = compute(take_home_service, salary)
     (sheet,) = worksheets["ca/t1_taxable_income"]
     (employment_income_sheet,) = worksheets["ca/t1_employment_income"]
+    (deductions_sheet,) = worksheets["ca/t1_deductions_from_net_income"]
     (schedule_8,) = worksheets["ca/schedule_8"]
 
-    assert amounts(sheet, employment_income_sheet, expected_amounts) == {
+    assert amounts(sheet, employment_income_sheet, deductions_sheet, expected_amounts) == {
         line: D(value) for line, value in expected_amounts.items()
     }
     # Line 22215 is Schedule 8's own export (line 28), the figure line 23300 reads.
@@ -235,20 +241,21 @@ def test_every_line_matches_the_printed_form(
 def test_the_form_exports_the_return_lines_and_the_worksheet_holds_them_at_70000(
     take_home_service: TakeHomeService,
 ) -> None:
-    # The exports the form declares are the lines other forms read: net income (23600), net income
-    # before its floor (23600, signed, read by Schedule 6 line 7 and ON428-A line 6) and taxable
-    # income (26000). Lines 10100 and 10400 are the T1 employment income form's exports; lines 15000
+    # The exports the form declares are the lines other forms read: net income (23600) and net
+    # income
+    # before its floor (23600, signed, read by Schedule 6 line 7 and ON428-A line 6). Taxable income
+    # (26000) and the deductions from net income (25700) are the T1 deductions from net income
+    # form's exports. Lines 10100 and 10400 are the T1 employment income form's exports; lines 15000
     # and 23300 are read inside the form and not exported.
     service = take_home_service(HEADER, FORM, *PARTS_15000)
     code = JurisdictionCode("CA-ON")
-    (form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca/t1_taxable_income")
-    assert form.exports[:3] == (
-        NET_INCOME,
-        NET_INCOME_SIGNED,
-        TAXABLE_INCOME,
-    )
+    forms = {f.name: f for f in service.compose(code, 2025).forms}
+    form = forms["ca/t1_taxable_income"]
+    deductions_form = forms["ca/t1_deductions_from_net_income"]
+    assert deductions_form.exports == (DEDUCTIONS_FROM_NET_INCOME, TAXABLE_INCOME)
+    assert form.exports[:2] == (NET_INCOME, NET_INCOME_SIGNED)
     # The UCCB, RDSP and dividend lines follow; other forms import them instead of re-taking them.
-    assert [kind.identifier for kind in form.exports[3:]] == [
+    assert [kind.identifier for kind in form.exports[2:]] == [
         "ca/uccb_income_line_11700",
         "ca/rdsp_income_line_12500",
         "ca/taxable_dividends_line_12000",
@@ -261,9 +268,13 @@ def test_the_form_exports_the_return_lines_and_the_worksheet_holds_them_at_70000
         TaxCalculationRequest(code, 2025, (Artifact(EMPLOYMENT_INCOME, D("70000")),))
     )
     (sheet,) = worksheets["ca/t1_taxable_income"]
+    (deductions_sheet,) = worksheets["ca/t1_deductions_from_net_income"]
 
-    assert [sheet.get(kind).value for kind in form.exports] == [
+    assert [deductions_sheet.get(kind).value for kind in deductions_form.exports] == [
+        D("0.00"),
         D("69335.00"),
+    ]
+    assert [sheet.get(kind).value for kind in form.exports] == [
         D("69335.00"),
         D("69335.00"),
         D("0.00"),
@@ -283,9 +294,11 @@ def test_the_kinds_declare_23400_signed_and_23600_and_26000_non_negative(
     assert not NET_INCOME_BEFORE_ADJUSTMENTS.non_negative
     assert NET_INCOME.non_negative
     assert TAXABLE_INCOME.non_negative
-    sheet = salary_only(take_home_service, "0")
+    worksheets = compute(take_home_service, "0")
+    (sheet,) = worksheets["ca/t1_taxable_income"]
+    (deductions_sheet,) = worksheets["ca/t1_deductions_from_net_income"]
     assert sheet.get(NET_INCOME_BEFORE_ADJUSTMENTS).value == D("0")
-    assert sheet.get(TAXABLE_INCOME).value == D("0")
+    assert deductions_sheet.get(TAXABLE_INCOME).value == D("0")
 
 
 def test_a_negative_salary_is_refused(take_home_service: TakeHomeService) -> None:
@@ -297,7 +310,10 @@ def test_a_negative_salary_is_refused(take_home_service: TakeHomeService) -> Non
 def test_the_cent_lines_have_exactly_two_decimals(
     take_home_service: TakeHomeService, salary: str
 ) -> None:
-    sheet = salary_only(take_home_service, salary)
+    worksheets = compute(take_home_service, salary)
+    (sheet,) = worksheets["ca/t1_taxable_income"]
+    (deductions_sheet,) = worksheets["ca/t1_deductions_from_net_income"]
 
     for line in CENT_LINES:
-        assert sheet.get(AMOUNT_LINES[line]).value.as_tuple().exponent == -2, line
+        line_sheet = deductions_sheet if line in DEDUCTIONS_LINES else sheet
+        assert line_sheet.get(AMOUNT_LINES[line]).value.as_tuple().exponent == -2, line

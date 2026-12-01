@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) line 44: "Line 44 and line 58729: Allowable amount of medical expenses for other dependants from line 33199 of your return".
+# A copy of T1 line 33199, which the T1 owns, so the one step is core/record_total over its export (a form reads another
+# form's export only as a record list), as ca-nl/nl428_credits does. A salary-only caller has no such amount, so the total is 0.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/record_total
+    title: "Allowable amount of medical expenses for other dependants from line 33199 of your return"
+    reference: "44"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.other_dependants_medical_expenses_line_33199
+    produces:
+      output: ca-nu/nu428_other_dependants_medical_expenses_line_44

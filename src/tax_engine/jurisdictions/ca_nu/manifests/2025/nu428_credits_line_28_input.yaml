@@ -1,0 +1,14 @@
+# NU428 (2025) input a salary-only caller does not give.
+# Line 28 and line 58400: Caregiver amount (use Worksheet NU428) (Form NU428, CRA 5014-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+form:
+  name: ca-nu/nu428_credits
+inputs:
+  - name: ca-nu/nu428_caregiver_amount_line_28
+    title: "Caregiver amount (use Worksheet NU428)"
+    reference: "28"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 28 and line 58400: Caregiver amount (use Worksheet NU428)"

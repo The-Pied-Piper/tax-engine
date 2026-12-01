@@ -32,12 +32,12 @@ FORM = "ca/t1_tax_and_credits"
 LINE_2 = "ca/age_net_income"
 LINE_78 = "ca/age_amount"
 LINE_84 = "ca/credit_amounts_line_84"
-LINE_30000 = "ca/basic_personal_amount"
+LINE_30000 = "ca/basic_personal_amount_line_77"
 PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
-    "t1_tax_and_credits_line_30000.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
     "t1_tax_and_credits_line_78_worksheet_lines_1_to_3.yaml",
     "t1_tax_and_credits_line_78_worksheet_lines_4_to_7.yaml",
     "t1_tax_and_credits_line_78.yaml",

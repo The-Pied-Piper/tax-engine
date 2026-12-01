@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) lines 47 and 48: "Line 47: Nunavut non-refundable tax credit rate 4% / Line 48 and line 58840: Line 46 multiplied by the percentage from line 47 = ^". Line 47 is a printed rate, held in the `ca-nu/credit_rate` dataset, so line 48 is one calculation: 4% of line 46,
+# rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/apply_rate
+    reference: "48"
+    unit: ca/cad
+    params:
+      rate: ca-nu/credit_rate
+    consumes:
+      base: ca-nu/nu428_credits_total_line_46
+    produces:
+      output: ca-nu/nu428_credits_at_rate_line_48

@@ -1,0 +1,19 @@
+# Form NT428 (Northwest Territories Tax, CRA 5012-C) Part A, line 3. Each of the four columns prints "Line 3:"
+# with its lower bound: 0.00, 51,964.00, 103,930.00 and 168,967.00, under "Column 1: Line 1 is
+# $51,964 or less", "Column 2: Line 1 is more than $51,964 but not more than $103,930", "Column 3:
+# Line 1 is more than $103,930 but not more than $168,967" and "Column 4: Line 1 is more than
+# $168,967". Line 3 is the printed lower bound of the column that line 1 falls in.
+#
+# Line 2 is a copy of line 1 and has no step of its own: line 3 reads line 1 directly.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/bracket_column_lower_bound
+    reference: "3"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/brackets
+    consumes:
+      base: ca-nt/nt428_taxable_income_line_1
+    produces:
+      output: ca-nt/nt428_bracket_lower_bound_line_3

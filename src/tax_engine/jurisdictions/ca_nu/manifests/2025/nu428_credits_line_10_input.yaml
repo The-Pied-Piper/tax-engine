@@ -1,0 +1,16 @@
+# NU428 (2025) input a salary-only caller does not give.
+# Line 10: "Age amount (if you were born in 1960 or earlier) (use Worksheet NU428) (maximum $12,303)"
+# (Form NU428, CRA 5014-C). The Worksheet NU428 section behind this line exists only to compute a
+# claim a filer born in 1961 or later leaves empty, and the take-home scope is that filer, so the
+# worksheet is not built and the line is taken as one optional input. A request that leaves the line
+# out is read as blank. Line 19 (a later part) reads it.
+form:
+  name: ca-nu/nu428_credits
+inputs:
+  - name: ca-nu/nu428_age_amount_line_10
+    title: "Age amount (if you were born in 1960 or earlier) (use Worksheet NU428) (maximum $12,303)"
+    reference: "10"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 10 and line 58080: Age amount (if you were born in 1960 or earlier) (use Worksheet NU428) (maximum $12,303)'
