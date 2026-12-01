@@ -1,6 +1,6 @@
 # Provisional: indexed from the 2025 form text by the T4127 (Jan 2026) Northwest Territories index rate; UNCONFIRMED, to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: UNCONFIRMED. The medical expenses dollar limit is in neither T4127 (Jan and Jul 2026) nor an indexation page we can read, so it is the 2025 figure 2,834 indexed by the T4127 Northwest Territories index rate 0.020: 2,834 x 1.02 = 2,890.68, nearest dollar half up = 2,891.
-# Northwest Territories medical expenses dollar limit, 2026 tax year (Form NT428 line 41): "Enter whichever is less: $2,834 or the amount on line 40." A plain cap, not a credit.
+# Northwest Territories medical expenses dollar limit, 2026 tax year (2025 Form NT428 text, line 41): "Enter whichever is less: $2,834 or the amount on line 40." A plain cap, not a credit.
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-nt/medical_expenses_maximum
 tax_year: 2026

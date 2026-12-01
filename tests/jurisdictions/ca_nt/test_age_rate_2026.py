@@ -27,9 +27,12 @@ PROVISIONAL_HEADER = (
     "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 "
-    "(Jan and Jul 2026) nor an indexation page prints this figure and the 2026 "
-    "form is not yet published, so it is unconfirmed. Not indexed by guesswork."
+    "# Derivation: carried forward unchanged from the 2025 Worksheet NT428 (CRA "
+    '5012-D) line 5 "Applicable rate 15%"; UNCONFIRMED for 2026: T4127 (Jan and '
+    "Jul 2026) and TD1NT 2026 were read and do not print the rate (TD1NT 2026 "
+    "sends the partial amount to Form TD1NT-WS, which was not available), and the "
+    "2026 NT428 is not yet published. TD1NT 2026 line 2 is consistent with 15%: "
+    "46,432 + 8,902 / 0.15 = 105,778.67, printed as 105,779."
 )
 
 

@@ -38,8 +38,8 @@ DERIVATION_HEADER = (
     "rounded half-up to the cent, because the 2026 line 7 constants are not yet "
     "published: column 2 = 53,003 x 5.9% = 3,127.177 -> 3,127.18; column 3 = "
     "3,127.177 + 53,006 x 8.6% = 7,685.693 -> 7,685.69; column 4 = 7,685.693 + "
-    "66,337 x 12.2% = 15,778.807 -> 15,778.81. Re-check each against the 2026 form "
-    "when it is out."
+    "66,337 x 12.2% = 15,778.807 -> 15,778.81. UNCONFIRMED: re-check each against "
+    "the 2026 form when it is out."
 )
 COLUMNS = [
     (D("0.00"), D("0.059"), D("0.00")),
