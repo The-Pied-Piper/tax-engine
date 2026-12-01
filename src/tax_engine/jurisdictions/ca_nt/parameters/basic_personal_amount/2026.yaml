@@ -1,6 +1,6 @@
 # Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: figure as printed in T4127 (Jan 2026) Table 8.2, Northwest Territories row (basic personal amount 18,198; index 0.020; 17,842 x 1.02 = 18,198.84, but T4127 prints 18,198, taken as printed); the July 2026 update changes nothing for Northwest Territories; no rounding applied here.
-# Northwest Territories basic personal amount, 2026 tax year (Form NT428 line 9 and line 58040): "Claim $17,842".
+# Derivation: figure as printed in T4127 (Jan 2026) Table 8.2, Northwest Territories row (basic personal amount 18,198; index 0.020; 17,842 x 1.02 = 18,198.84, which is 18,199 to the nearest dollar, but T4127 and TD1NT 2026 print 18,198, taken as printed); the July 2026 update changes nothing for Northwest Territories; no rounding applied here.
+# Northwest Territories basic personal amount, 2026 tax year (Form NT428 line 9 and line 58040; 2025 form text "Claim $17,842"; TD1NT 2026 line 1 prints 18,198).
 # It is claimed whole and is not income-tested. The credit rate that turns it into tax relief is its
 # own dataset.
 # The form states no rounding rule, so the amount rounds half-up to the cent, the project's
