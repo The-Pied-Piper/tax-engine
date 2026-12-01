@@ -390,3 +390,11 @@ YT428_NON_REFUNDABLE_CREDITS_LINE_53 = AmountKind.declare(
 credits from line 49": a copy of line 49, read across the forms as the total of the credits form's
 line 49 export."""
 
+
+YT428_DIVIDEND_TAX_CREDIT_LINE_54 = AmountKind.declare(
+    CATALOG, "yt428_dividend_tax_credit_line_54", non_negative=True
+)
+"""Yukon dividend tax credit, YT428 line 54 and line 61520 "Line 54 and line 61520: Yukon dividend
+tax credit (use Worksheet YT428)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
+
