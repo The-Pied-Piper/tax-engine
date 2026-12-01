@@ -1,0 +1,23 @@
+# Form YT428 (CRA 5011-C) line 28: "Add lines 16, and 24 to 27. =". The form prints no label for line 28, so the step has no
+# title. The optional lines are blank for a salary-only caller, so the sum reads each blank as 0.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "28"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_credits_subtotal_line_16
+        - ca-yt/yt428_credits_subtotal_line_24
+        - ca-yt/yt428_pension_income_amount_line_25
+        - ca-yt/yt428_disability_amount_for_self_line_26
+        - ca-yt/yt428_disability_amount_transferred_from_a_dependant_line_27
+    blank:
+      ca-yt/yt428_pension_income_amount_line_25: "0"
+      ca-yt/yt428_disability_amount_for_self_line_26: "0"
+      ca-yt/yt428_disability_amount_transferred_from_a_dependant_line_27: "0"
+    produces:
+      output: ca-yt/yt428_credits_subtotal_line_28
