@@ -377,3 +377,8 @@ YT428_TAX_ON_SPLIT_INCOME_LINE_51 = AmountKind.declare(
 split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
 input is read as blank, and the sum that reads it reads it as 0."""
 
+
+YT428_TAX_LINE_52 = AmountKind.declare(CATALOG, "yt428_tax_line_52", non_negative=True)
+"""Yukon tax before credits, YT428 line 52 "Line 52: Line 50 plus line 51 =": the tax on taxable
+income (line 50, a copy of line 8) plus the tax on split income."""
+
