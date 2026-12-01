@@ -171,3 +171,10 @@ YT428 line
 27 "Line 27 and line 58480: Disability amount transferred from a dependant (amount from line 31800
 of your return)": the amount as the filer gives it, an optional input; a blank input is read as
 blank."""
+
+
+YT428_CREDITS_SUBTOTAL_LINE_28 = AmountKind.declare(
+    CATALOG, "yt428_credits_subtotal_line_28", non_negative=True
+)
+"""YT428 line 28 "Add lines 16, and 24 to 27. =": the sum of lines 16, 24 and the optional lines
+25 to 27, each blank read as 0; the figure line 29 copies."""
