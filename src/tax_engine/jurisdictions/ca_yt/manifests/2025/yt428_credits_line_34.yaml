@@ -1,0 +1,23 @@
+# Form YT428 (CRA 5011-C) line 34: "Line 34: Add lines 29 to 33. = ^". Line 29 is "Amount from line 28 of the previous page", a copy of line 28 with no step of its own, so the sum reads line 28
+# (yt428_credits_line_28.yaml) directly. Line 30 is a linked record total (yt428_credits_line_30.yaml, never blank); lines 31 to 33 are optional inputs a salary-only filer leaves blank, read as 0.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "34"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_credits_subtotal_line_28
+        - ca-yt/yt428_student_loan_interest_line_30
+        - ca-yt/yt428_tuition_education_and_textbook_amounts_line_31
+        - ca-yt/yt428_tuition_amount_transferred_from_child_or_grandchild_line_32
+        - ca-yt/yt428_amounts_transferred_from_spouse_or_partner_line_33
+    blank:
+      ca-yt/yt428_tuition_education_and_textbook_amounts_line_31: "0"
+      ca-yt/yt428_tuition_amount_transferred_from_child_or_grandchild_line_32: "0"
+      ca-yt/yt428_amounts_transferred_from_spouse_or_partner_line_33: "0"
+    produces:
+      output: ca-yt/yt428_credits_subtotal_line_34
