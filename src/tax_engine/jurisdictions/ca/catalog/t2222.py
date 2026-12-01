@@ -1,8 +1,8 @@
 """The federal catalog: Form T2222, Northern Residents Deductions (2025), Zone A only.
 
 The form `ca/t2222` runs once. Its starting figures are the days of lines 1 and 2 and the amounts of
-line 4, line 14 and the box B total; the steps compute the other lines, and line 19 is sent to T1 line 25500. Zone B
-(lines 6 to 10) is not built.
+line 4, line 14 and the box B total; the steps compute the other lines, and line 19 is sent to T1
+line 25500. Zone B (lines 6 to 10) is not built.
 """
 
 from __future__ import annotations
