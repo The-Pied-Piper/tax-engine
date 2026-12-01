@@ -236,3 +236,9 @@ NU428_MEDICAL_EXPENSES_LIMITED_AMOUNT_LINE_42 = AmountKind.declare(
 )
 """Line 41 limited to $2,834, NU428 line 42 "Enter whichever is less: $2,834 or the amount on
 line 41": the lesser of the printed $2,834 and line 41."""
+
+NU428_MEDICAL_EXPENSES_OVER_LIMIT_LINE_43 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_over_limit_line_43", non_negative=True
+)
+"""Medical expenses over the limit, NU428 line 43 "Line 38 minus line 42 (if negative, enter
+"0")": line 38 less line 42, not below zero."""

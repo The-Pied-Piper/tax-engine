@@ -1,0 +1,16 @@
+# Form NU428 (CRA 5014-C) line 43: "Line 43: Line 38 minus line 42 (if negative, enter "0") = ^". Line 38 is the amount from line 33099 of your return (nu428_credits_line_38.yaml), a linked record total, 0 for a salary-only
+# filer, so line 43 is 0.00 for them.
+# One core/subtract_not_below_zero step, rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "43"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu428_medical_expenses_line_38
+      less: ca-nu/nu428_medical_expenses_limited_amount_line_42
+    produces:
+      output: ca-nu/nu428_medical_expenses_over_limit_line_43
