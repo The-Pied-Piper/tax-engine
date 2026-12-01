@@ -23,3 +23,10 @@ NU428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """Age amount, NU428 line 10 "Line 10 and line 58080: Age amount (if you were born in 1960 or
 earlier) (use Worksheet NU428) (maximum $12,303)": the amount as the filer gives it, an optional
 input; a blank input is read as blank."""
+
+NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "nu428_spouse_or_common_law_partner_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, NU428 line 13 "Line 13 and line 58120: Line 11 minus line 12
+(if negative, enter "0")": the claim as the filer gives it, an optional input; a blank input is
+read as blank."""
