@@ -13,6 +13,7 @@ from tax_engine.jurisdictions.ca_nt import NAMESPACE
 
 CATALOG = ArtifactCatalog(Namespace(NAMESPACE))
 
+
 NT428_TAXABLE_INCOME_LINE_1 = AmountKind.declare(
     CATALOG, "nt428_taxable_income_line_1", non_negative=True
 )
@@ -50,3 +51,10 @@ NT428_BRACKET_TAX_AT_START_LINE_7 = AmountKind.declare(
 """Tax at the start of the column of lines 2 to 8 (the engine's description; the form prints no
 title for line 7), Form NT428 line 7 "Column 1: Line 1 is $51,964 or less / Line 7: 0.00" (3,065.88;
 7,534.95; 15,469.47): the figure printed on line 7 of the column that line 1 falls in."""
+
+NT428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "nt428_tax_on_taxable_income_line_8", non_negative=True
+)
+"""Northwest Territories tax on taxable income, NT428 line 8 "Line 8: Line 6 plus line 7 Northwest
+Territories tax on taxable income": line 6 plus line 7, copied to line 52 and read by the lines
+after it."""
