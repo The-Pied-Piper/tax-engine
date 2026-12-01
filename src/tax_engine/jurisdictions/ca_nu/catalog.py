@@ -224,3 +224,9 @@ NU428_NET_INCOME_LINE_39 = AmountKind.declare(
 )
 """Net income, NU428 line 39 "Amount from line 23600 of your return": a record total of the T1's
 net income (`ca/t1_taxable_income.net_income`, floored at 0)."""
+
+NU428_MEDICAL_EXPENSES_RATE_AMOUNT_LINE_41 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_rate_amount_line_41", non_negative=True
+)
+"""Net income multiplied by 3%, NU428 line 41 "Line 39 multiplied by the percentage from line
+40": line 39 times the printed line 40 rate, rounded half-up to the cent."""
