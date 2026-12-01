@@ -37,3 +37,9 @@ NT428_BRACKET_RATE_LINE_5 = AmountKind.declare(
 )
 """Rate of the column, Form NT428 line 5 "Column 1: Line 1 is $51,964 or less / Line 5: Rate 5.9%"
 (8.6%; 12.2%; 14.05%): the printed rate of the column of lines 2 to 8 that line 1 falls in."""
+
+NT428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
+    CATALOG, "nt428_tax_on_excess_line_6", non_negative=True
+)
+"""Tax on the excess, NT428 line 6 "Line 6: Line 4 multiplied by the percentage from line 5": line 4
+times the rate of line 5, rounded to the cent."""
