@@ -95,9 +95,12 @@ CREDIT_PARTS = (
     "nu428_credits_line_49.yaml",
     "nu428_credits_line_50.yaml",
     "nu428_credits_line_51.yaml",
+    "nu428_credits_line_52.yaml",
 )
 
 PART_A = tuple(f"nu428_line_{number}.yaml" for number in (1, 3, 4, 5, 6, 7, 8))
 BASE_PARTS = (*CREDIT_PARTS, *PART_A)
 
 CHAIN_54 = (*BASE_PARTS, "nu428_line_54_input.yaml")
+
+CHAIN_55 = (*CHAIN_54, "nu428_line_55.yaml")

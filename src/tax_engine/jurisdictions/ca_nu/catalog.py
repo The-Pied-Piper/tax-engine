@@ -344,3 +344,7 @@ NU428_TAX_ON_SPLIT_INCOME_LINE_54 = AmountKind.declare(
 """Nunavut tax on split income, NU428 line 54 and line 61510 "Line 54 and line 61510: Nunavut tax on
 split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
 input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_TAX_LINE_55 = AmountKind.declare(CATALOG, "nu428_tax_line_55", non_negative=True)
+"""Nunavut tax before credits, NU428 line 55 "Line 55: Line 53 plus line 54 =": the tax on taxable
+income (line 53, a copy of line 8) plus the tax on split income."""
