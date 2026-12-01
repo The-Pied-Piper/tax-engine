@@ -1,0 +1,16 @@
+# NU428 (2025) input a salary-only caller does not give.
+# Line 18: "Amount for young children less than 6 years of age (complete the chart on the last page)"
+# (Form NU428, CRA 5014-C). The chart on the last page (line 63710, number of children multiplied by
+# $1,200) exists only to compute a claim a filer with no young children leaves empty, so it is not
+# built and the line is taken as one optional input. A request that leaves the line out is read as
+# blank. Line 19 (a later part) reads it.
+form:
+  name: ca-nu/nu428_credits
+inputs:
+  - name: ca-nu/nu428_young_children_amount_line_18
+    title: "Amount for young children less than 6 years of age (complete the chart on the last page)"
+    reference: "18"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 18 and line 58230: Amount for young children less than 6 years of age (complete the chart on the last page)'

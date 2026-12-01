@@ -44,3 +44,10 @@ NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
 """Amount for infirm dependants age 18 or older (use Worksheet NU428), NU428 line 17 "Line 17 and
 line 58200: Amount for infirm dependants age 18 or older (use Worksheet NU428)": the amount as
 the filer gives it, an optional input; a blank input is read as blank."""
+
+NU428_YOUNG_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
+    CATALOG, "nu428_young_children_amount_line_18", non_negative=True
+)
+"""Amount for young children less than 6 years of age, NU428 line 18 "Line 18 and line 58230: Amount
+for young children less than 6 years of age (complete the chart on the last page)": the amount as
+the filer gives it, an optional input; a blank input is read as blank."""
