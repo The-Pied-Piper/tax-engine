@@ -78,3 +78,12 @@ YT428_CREDITS_SUBTOTAL_LINE_16 = AmountKind.declare(
 )
 """YT428 line 16 "Add lines 9 to 15. =": the sum of the basic personal amount and the optional
 lines 10 to 15, each blank read as 0."""
+
+
+YT428_CPP_CONTRIBUTIONS_LINE_17 = AmountKind.declare(
+    CATALOG, "yt428_cpp_contributions_line_17", non_negative=True
+)
+"""Amount from line 30800 of your return, YT428 line 17 and line 58240: a copy of T1 line
+30800, read
+as the total of the records `ca/schedule_8.schedule_8_cpp_base_contributions_on_return` (the
+amount on the return)."""
