@@ -1,0 +1,19 @@
+# Form NT428 (CRA 5012-C) line 31: "Line 31: Add lines 28 to 30. = ^". Line 28 is the running subtotal (nt428_credits_line_28.yaml); line 29 is the disability amount for self (nt428_credits_line_29.yaml, never blank) and line 30 an optional input a salary-only
+# filer leaves blank, read as 0.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "31"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_credits_subtotal_line_28
+        - ca-nt/nt428_disability_amount_for_self_line_29
+        - ca-nt/nt428_disability_amount_transferred_line_30
+    blank:
+      ca-nt/nt428_disability_amount_transferred_line_30: "0"
+    produces:
+      output: ca-nt/nt428_credits_subtotal_line_31

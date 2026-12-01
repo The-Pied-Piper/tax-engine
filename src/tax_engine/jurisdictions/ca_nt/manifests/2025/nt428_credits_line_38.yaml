@@ -1,0 +1,14 @@
+# Form NT428 (CRA 5012-C) line 38: "Line 38: Amount from line 23600 of your return".
+# It is the T1 net income (line 23600, floored), which reaches this form only as a record list
+# (`ca/t1_taxable_income.net_income`), so its step is a core/record_total over it, as ca-nl/nl428_credits line 49 is.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 23600 of your return"
+    reference: "38"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income
+    produces:
+      output: ca-nt/nt428_net_income_line_38

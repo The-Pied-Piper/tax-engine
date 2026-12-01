@@ -1,4 +1,4 @@
-"""Test support for the NT428 credit lines (Form NT428, CRA 5012-C, lines 9 to 25).
+"""Test support for the NT428 credit lines (Form NT428, CRA 5012-C, lines 9 to 51).
 
 Every line test builds the engine over the real part of its line under a test-local header and a
 test-local form declaration that exports the line it reads, because the shared scaffold owns the
@@ -55,7 +55,8 @@ def compute(
     kinds = northwest_territories_kinds()
     inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        inputs.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
     if birth_year is not None:
         inputs.append(Artifact(BIRTH_YEAR, birth_year))
     worksheets = service.compute(

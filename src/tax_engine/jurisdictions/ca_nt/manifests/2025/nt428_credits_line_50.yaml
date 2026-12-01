@@ -1,0 +1,16 @@
+# Form NT428 (CRA 5012-C) line 50: "Line 50 and line 58969: Line 48 plus line 49 = ^". Each line is a step of its own and never blank (a blank Schedule 9 amount gives 0.00 there), so the step has no blank
+# rule.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "50"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_donations_credit_at_rate_line_48
+        - ca-nt/nt428_donations_credit_at_rate_line_49
+    produces:
+      output: ca-nt/nt428_donations_and_gifts_credit_line_50
