@@ -410,3 +410,7 @@ NT428_CREDITS_TOTAL_LINE_58 = AmountKind.declare(
 )
 """Northwest Territories credits total, NT428 line 58 "Line 58: Add lines 55 to 57. =": the
 non-refundable credits (line 55) plus the dividend tax credit and the minimum tax carryover."""
+
+NT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "nt428_tax_line_59", non_negative=True)
+"""Northwest Territories tax after the credits, NT428 line 59 "Line 59: Line 54 minus line 58 (if
+negative, enter "0") =": the tax before credits less the credits, not below 0."""
