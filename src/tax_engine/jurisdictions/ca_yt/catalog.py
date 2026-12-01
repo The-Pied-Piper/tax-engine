@@ -455,3 +455,9 @@ YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61 = AmountKind.declare(
 Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
 and the subtraction that reads it reads it as 0."""
 
+
+YT428_TAX_LINE_62 = AmountKind.declare(CATALOG, "yt428_tax_line_62", non_negative=True)
+"""Yukon tax after the territorial foreign tax credit, YT428 line 62 "Line 62: Line 60 minus line 61
+(if negative, enter "0") =": line 59 (line 60 is a copy of it) less the territorial foreign tax
+credit, not below 0."""
+
