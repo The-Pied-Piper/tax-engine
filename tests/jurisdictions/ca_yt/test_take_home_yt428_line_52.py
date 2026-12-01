@@ -5,8 +5,8 @@ Form text (Form YT428, CRA 5011-c-25e.txt): "Line 50: Yukon tax on taxable incom
 line 8. Line 51 is an optional input a salary-only filer leaves blank, read as 0, so line 52 is
 line 8: 1,015.55 at $20,000, 1,522.43 at $30,000 and 4,025.70 at $70,000 (the ticket's 1,269.44 /
 1,903.04 / 4,748.40 were figured before the northern residents deduction: it takes the lesser of
-8,030.00 (365 days and 365 additional days) and 20% of net income off taxable income). With a line 51 of
-100.10 at $20,000 the sum is 1,115.65. The form prints no title for the line."""
+8,030.00 (365 days and 365 additional days) and 20% of net income off taxable
+income). With a line 51 of 100.10 at $20,000 the sum is 1,115.65. The form prints no title for the line."""
 
 from __future__ import annotations
 
