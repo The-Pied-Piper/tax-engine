@@ -401,3 +401,11 @@ and the subtraction that reads it reads it as 0."""
 NU428_TAX_LINE_64 = AmountKind.declare(CATALOG, "nu428_tax_line_64", non_negative=True)
 """Nunavut tax after the territorial foreign tax credit, NU428 line 64 "Line 64: Line 62 minus line
 63 (if negative, enter "0") =": line 62 less the territorial foreign tax credit, not below 0."""
+
+NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65 = AmountKind.declare(
+    CATALOG, "nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65", non_negative=True
+)
+"""Volunteer firefighters and search and rescue volunteers credit, NU428 line 65 and line 62290
+"Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers
+Claim $722": the claim as the filer gives it, an optional input; a blank input is read as blank, and
+the subtraction that reads it reads it as 0."""
