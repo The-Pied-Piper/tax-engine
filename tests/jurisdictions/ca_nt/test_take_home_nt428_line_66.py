@@ -6,9 +6,10 @@ credit a salary-only filer leaves blank, read as 0, so line 66 is line 63: 50.05
 / 18,364.45 at $20,000 / $30,000 / $70,000 / $200,000. At $70,000 the unrounded figure is
 3,249.3194; the form rounds each printed line, so the line is 3,249.33 (the fully unrounded figure
 would print 3,249.32). With a line 65 of 100.00 at $30,000 the line is 495.27; with the printed
-maximum of 500.00 it is 95.27; with 595.27 it floors at 0.00; at $70,000 with 500.00 it is 2,749.33.
-Born in 1950 the line is 0.00 / 173.40 / 3,202.47 at $20,000 / $30,000 / $70,000, the first because
-line 59 floors at 0.00. The step is titled "Northwest Territories tax", as the form prints it.
+maximum of 500.00 it is 95.27; at $20,000 with 500.00 or 50.05 it floors at 0.00; at $70,000 with
+500.00 it is 2,749.33. Born in 1950 the line is 0.00 / 173.40 / 3,202.47 at $20,000 / $30,000 /
+$70,000, the first because line 59 floors at 0.00. The step is titled "Northwest Territories tax",
+as the form prints it.
 
 The test builds the engine over the real federal parts, the real credit lines, the real lines 1 to 8
 and the real parts of lines 53 to 66 through the shared `take_home_service` fixture.
@@ -50,27 +51,27 @@ CASES = [
     ("200000", {}, {"ca-nt/nt428_northwest_territories_tax_line_66": "18364.45"}),
     (
         "30000",
-        {"ca-nt/nt428_political_contribution_tax_credit_line_65": "100"},
+        {"ca-nt/nt428_political_contribution_tax_credit_claimed_line_65": "100"},
         {"ca-nt/nt428_northwest_territories_tax_line_66": "495.27"},
     ),
     (
         "30000",
-        {"ca-nt/nt428_political_contribution_tax_credit_line_65": "500"},
+        {"ca-nt/nt428_political_contribution_tax_credit_claimed_line_65": "500"},
         {"ca-nt/nt428_northwest_territories_tax_line_66": "95.27"},
     ),
     (
-        "30000",
-        {"ca-nt/nt428_political_contribution_tax_credit_line_65": "595.27"},
+        "20000",
+        {"ca-nt/nt428_political_contribution_tax_credit_claimed_line_65": "500"},
         {"ca-nt/nt428_northwest_territories_tax_line_66": "0.00"},
     ),
     (
         "20000",
-        {"ca-nt/nt428_political_contribution_tax_credit_line_65": "50.05"},
+        {"ca-nt/nt428_political_contribution_tax_credit_claimed_line_65": "50.05"},
         {"ca-nt/nt428_northwest_territories_tax_line_66": "0.00"},
     ),
     (
         "70000",
-        {"ca-nt/nt428_political_contribution_tax_credit_line_65": "500"},
+        {"ca-nt/nt428_political_contribution_tax_credit_claimed_line_65": "500"},
         {"ca-nt/nt428_northwest_territories_tax_line_66": "2749.33"},
     ),
 ]

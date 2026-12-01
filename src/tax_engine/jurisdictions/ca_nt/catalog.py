@@ -438,13 +438,28 @@ NT428_TAX_LINE_63 = AmountKind.declare(CATALOG, "nt428_tax_line_63", non_negativ
 61 minus line 62 (if negative, enter "0") =": line 61 less the territorial foreign tax credit, not
 below 0."""
 
+NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_CLAIMED_LINE_65 = AmountKind.declare(
+    CATALOG, "nt428_political_contribution_tax_credit_claimed_line_65", non_negative=True
+)
+"""Political contribution tax credit claimed, NT428 line 65 "Northwest Territories political
+contribution tax credit (use Worksheet NT428) (maximum $500)": the amount as the filer gives it, an
+optional input; a blank input is read as blank, and the line 65 step checks it against the printed
+maximum."""
+
+NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_MAXIMUM = AmountKind.declare(
+    CATALOG, "nt428_political_contribution_tax_credit_maximum", non_negative=True
+)
+"""Political contribution tax credit maximum, printed on NT428 line 65 "(maximum $500)": the printed
+maximum, from the `ca-nt/political_contribution_tax_credit_maximum` dataset; the bound line 65
+cannot pass."""
+
 NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_65 = AmountKind.declare(
     CATALOG, "nt428_political_contribution_tax_credit_line_65", non_negative=True
 )
-"""Northwest Territories political contribution tax credit, NT428 line 65 "Line 65: Northwest
-Territories political contribution tax credit (use Worksheet NT428) (maximum $500)": the credit as
-the filer gives it, an optional input; a blank input is read as blank, and the subtraction that
-reads it reads it as 0."""
+"""Political contribution tax credit, NT428 line 65 "Line 65: Northwest Territories political
+contribution tax credit (use Worksheet NT428) (maximum $500)": the entered amount, passed on
+unchanged when it is at most the printed maximum, blank when left out; above the maximum it is
+refused, not capped."""
 
 NT428_NORTHWEST_TERRITORIES_TAX_LINE_66 = AmountKind.declare(
     CATALOG, "nt428_northwest_territories_tax_line_66", non_negative=True

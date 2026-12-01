@@ -3,7 +3,7 @@
 Form text (Form NT428, CRA 5012-C): "Line 66: Line 63 minus line 65 (if negative, enter "0") Enter
 this amount on line 42800 of your return. Northwest Territories tax =". The form supplies line 66 as
 `ca/provincial_tax.amount`, the name the T1 form reads, so the T1's line 42800
-(`ca/provincial_tax_line_42800`, line 147) is line 66 at every salary: 0.00 / 595.27 / 3,249.33 /
+(`ca/provincial_tax_line_42800`, line 147) is line 66 at every salary: 50.05 / 595.27 / 3,249.33 /
 18,364.45 at $20,000 / $30,000 / $70,000 / $200,000. The test composes the real federal parts, the
 real NT428 parts and the real form declaration with a test-local header and T1 declaration.
 """

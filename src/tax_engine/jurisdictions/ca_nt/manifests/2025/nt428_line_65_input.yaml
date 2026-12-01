@@ -1,16 +1,16 @@
 # NT428 (2025) line 65's input, which a salary-only caller does not give.
-# Line 65: "Line 65: Northwest Territories political contribution tax credit (use Worksheet NT428)
-# (maximum $500)" (Form NT428, CRA 5012-C). The Worksheet NT428 behind this line exists only to
-# compute a credit a salary-only caller leaves empty, so it is not built and the line is taken as
-# one optional input; the printed maximum of $500 is not enforced by a step or a dataset figure. A
-# request that leaves the line out is read as blank; the step that reads line 65 (line 66) reads
-# that blank as 0. Line 64 ("Line 64 and line 62550: Northwest Territories political contributions
-# made in 2025") is only the amount that worksheet reads; no built step reads it and the engine
-# refuses an input nothing consumes, so line 64 has no part.
+# Line 65: "Line 65: Northwest Territories political contribution tax credit (use Worksheet NT428) (maximum $500)" (Form NT428, CRA 5012-C).
+# The Worksheet NT428 behind this line exists only to compute a credit a salary-only caller leaves
+# empty, so it is not built and the line is taken as one optional input, a dollar amount entered on
+# the line. A request that leaves the line out is read as blank, and line 65 (nt428_line_65.yaml)
+# checks it against the printed maximum and passes a blank on. Line 64 ("Line 64 and line 62550:
+# Northwest Territories political contributions made in 2025") is only the amount that worksheet
+# reads; no built step reads it and the engine refuses an input nothing consumes, so line 64 has no
+# part.
 form:
   name: ca-nt/nt428
 inputs:
-  - name: ca-nt/nt428_political_contribution_tax_credit_line_65
+  - name: ca-nt/nt428_political_contribution_tax_credit_claimed_line_65
     title: "Northwest Territories political contribution tax credit (use Worksheet NT428) (maximum $500)"
     reference: "65"
     unit: ca/cad

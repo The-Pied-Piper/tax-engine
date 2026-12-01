@@ -1,0 +1,25 @@
+# Form NT428 (CRA 5012-C) line 65: "Line 65: Northwest Territories political contribution tax credit (use Worksheet NT428) (maximum $500)". No arithmetic is printed, so line 65 is an entry line in two steps, as
+# ca-nt/nt428_credits line 26 is. The first, core/credit_amount, supplies the printed maximum from the
+# `ca-nt/political_contribution_tax_credit_maximum` dataset; it is not a line of the form, so it has no title and no reference.
+# The second, core/at_most, is line 65: the entered amount (nt428_line_65_input.yaml) passed on unchanged. An
+# entry above the printed maximum is refused, not capped. A blank entry passes on as blank.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-nt/political_contribution_tax_credit_maximum
+    produces:
+      output: ca-nt/nt428_political_contribution_tax_credit_maximum
+  - name: core/at_most
+    title: "Northwest Territories political contribution tax credit (use Worksheet NT428) (maximum $500)"
+    reference: "65"
+    unit: ca/cad
+    consumes:
+      amount: ca-nt/nt428_political_contribution_tax_credit_claimed_line_65
+      bound: ca-nt/nt428_political_contribution_tax_credit_maximum
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-nt/nt428_political_contribution_tax_credit_line_65

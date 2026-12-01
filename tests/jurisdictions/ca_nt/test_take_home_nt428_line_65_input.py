@@ -2,9 +2,10 @@
 
 Form text (Form NT428, CRA 5012-c-25e.txt): "Line 65: Northwest Territories political contribution
 tax credit (use Worksheet NT428) (maximum $500)". A salary-only caller has none, so a request that
-leaves the line out is read as blank. Line 64, the contributions made (line 62550), has no part: it
-is only the amount the unbuilt worksheet reads, and the engine refuses an input nothing consumes.
-The real part is loaded under a test-local header and form, as the take-home header is another part.
+leaves the line out is read as blank. Line 65 (nt428_line_65.yaml) checks it against the printed
+maximum. Line 64, the contributions made (line 62550), has no part: it is only the amount the
+unbuilt worksheet reads, and the engine refuses an input nothing consumes. The real part is loaded
+under a test-local header and form, as the take-home header is another part.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_nt.catalog import (
-    NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_65,
+    NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_CLAIMED_LINE_65,
 )
 from tests.jurisdictions.ca_nt.credits_support import HEADER
 from tests.jurisdictions.ca_nt.support import (
@@ -28,7 +29,7 @@ from tests.jurisdictions.ca_nt.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-nt/nt428_political_contribution_tax_credit_line_65"
+IDENTIFIER = "ca-nt/nt428_political_contribution_tax_credit_claimed_line_65"
 PRINTED_BASIS = (
     "Line 65: Northwest Territories political contribution tax credit (use Worksheet NT428) "
     "(maximum $500)"
@@ -89,6 +90,6 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     kind = northwest_territories_kinds().kind(IDENTIFIER)
 
-    assert kind is NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_65
+    assert kind is NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_CLAIMED_LINE_65
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
