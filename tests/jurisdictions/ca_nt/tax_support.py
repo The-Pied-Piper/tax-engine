@@ -133,3 +133,5 @@ CHAIN_62 = (*CHAIN_61, "nt428_line_62_input.yaml")
 CHAIN_63 = (*CHAIN_62, "nt428_line_63.yaml")
 
 CHAIN_65 = (*CHAIN_63, "nt428_line_65_input.yaml")
+
+CHAIN_66 = (*CHAIN_65, "nt428_line_66.yaml")

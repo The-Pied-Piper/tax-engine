@@ -445,3 +445,10 @@ NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_65 = AmountKind.declare(
 Territories political contribution tax credit (use Worksheet NT428) (maximum $500)": the credit as
 the filer gives it, an optional input; a blank input is read as blank, and the subtraction that
 reads it reads it as 0."""
+
+NT428_NORTHWEST_TERRITORIES_TAX_LINE_66 = AmountKind.declare(
+    CATALOG, "nt428_northwest_territories_tax_line_66", non_negative=True
+)
+"""Northwest Territories tax, NT428 line 66 "Line 66: Line 63 minus line 65 (if negative, enter "0")
+Enter this amount on line 42800 of your return. Northwest Territories tax =": line 63 less the
+political contribution tax credit, not below 0; the tax entered on T1 line 42800."""
