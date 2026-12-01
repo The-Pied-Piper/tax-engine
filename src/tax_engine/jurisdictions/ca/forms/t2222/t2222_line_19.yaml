@@ -1,0 +1,17 @@
+# T2222 (2025) line 19: "Line 17 plus line 18. Enter this amount on line 25500 of your return."
+# Line 17 is line 13 and line 18 is line 16, both pure copies read directly. Exported to T1 line 25500.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/sum
+    title: "Northern residents deductions"
+    reference: "19"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/t2222_line_13
+        - ca/t2222_line_16
+    produces:
+      output: ca/t2222_line_19

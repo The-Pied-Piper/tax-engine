@@ -69,3 +69,8 @@ line 13 in Step 2") is this amount."""
 T2222_LINE_16 = AmountKind.declare(CATALOG, "t2222_line_16", non_negative=True)
 """Travel deduction, T2222 line 16 "Line 14 plus line 15": the two travel amounts added, each read
 as 0 when blank. Line 18 ("Enter the amount from line 16 in Step 3") is this amount."""
+
+T2222_LINE_19 = AmountKind.declare(CATALOG, "t2222_line_19", non_negative=True)
+"""Northern residents deductions, T2222 line 19 "Line 17 plus line 18 Enter this amount on line
+25500 of your return.": the residency deduction (line 13, as line 17) plus the travel deduction
+(line 16, as line 18), exported to T1 line 25500."""
