@@ -43,3 +43,13 @@ YT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_12 = AmountKind.declare(
 """Amount for an eligible dependant (amount from line 30400 of your return), YT428 line 12 "Line 12
 and line 58160: Amount for an eligible dependant (amount from line 30400 of your return)": the
 amount as the filer gives it, an optional input; a blank input is read as blank."""
+
+
+YT428_CAREGIVER_SPOUSE_OR_ELIGIBLE_DEPENDANT_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "yt428_caregiver_spouse_or_eligible_dependant_amount_line_13", non_negative=True
+)
+"""Caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older (amount
+from line 30425 of your return), YT428 line 13 "Line 13 and line 58170: Caregiver amount for
+spouse or common-law partner, or eligible dependant age 18 or older (amount from line 30425 of
+your return)": the amount as the filer gives it, an optional input; a blank input is read as
+blank."""

@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 13: "Line 13 and line 58170: Caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older (amount from line 30425 of your return)" (Form YT428, CRA 5011-C). The line is the amount a filer claims on the T1 or
+# on a schedule the take-home scope never completes, so it is taken as one optional input. A request
+# that leaves the line out is read as blank. Lines 16, 24 and 28 (later parts) read it.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_caregiver_spouse_or_eligible_dependant_amount_line_13
+    title: "Caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older (amount from line 30425 of your return)"
+    reference: "13"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 13 and line 58170: Caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older (amount from line 30425 of your return)'
