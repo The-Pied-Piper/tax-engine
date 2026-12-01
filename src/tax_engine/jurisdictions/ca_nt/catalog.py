@@ -379,3 +379,7 @@ NT428_TAX_ON_SPLIT_INCOME_LINE_53 = AmountKind.declare(
 """Northwest Territories tax on split income, NT428 line 53 and line 61510 "Line 53 and line 61510:
 Northwest Territories tax on split income (complete Form T1206)": the amount as the filer gives it,
 an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_TAX_LINE_54 = AmountKind.declare(CATALOG, "nt428_tax_line_54", non_negative=True)
+"""Northwest Territories tax before credits, NT428 line 54 "Line 54: Line 52 plus line 53 =": the
+tax on taxable income (line 52, a copy of line 8) plus the tax on split income."""

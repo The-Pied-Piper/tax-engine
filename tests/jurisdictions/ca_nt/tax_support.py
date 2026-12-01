@@ -111,3 +111,5 @@ PART_A = tuple(f"nt428_line_{number}.yaml" for number in (1, 3, 4, 5, 6, 7, 8))
 BASE_PARTS = (*CREDIT_PARTS, *PART_A)
 
 CHAIN_53 = (*BASE_PARTS, "nt428_line_53_input.yaml")
+
+CHAIN_54 = (*CHAIN_53, "nt428_line_54.yaml")
