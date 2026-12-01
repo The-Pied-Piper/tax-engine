@@ -379,3 +379,10 @@ NU428_CREDITS_TOTAL_LINE_59 = AmountKind.declare(
 NU428_TAX_LINE_60 = AmountKind.declare(CATALOG, "nu428_tax_line_60", non_negative=True)
 """Nunavut tax after the credits, NU428 line 60 "Line 60: Line 55 minus line 59 (if negative, enter
 "0") =": the tax before credits less the credits, not below 0."""
+
+NU428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_61 = AmountKind.declare(
+    CATALOG, "nu428_additional_tax_minimum_tax_line_61", non_negative=True
+)
+"""Nunavut additional tax for minimum tax purposes, NU428 line 61 "Line 61: Amount from line 14 of
+Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an optional input; a
+blank input is read as blank, and the sum that reads it reads it as 0."""
