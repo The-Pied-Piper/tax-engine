@@ -44,7 +44,7 @@ from tests.kinds import bundled_kinds, non_negative
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/t1_tax_and_credits"
-LINE_30000 = "ca/basic_personal_amount"
+LINE_30000 = "ca/basic_personal_amount_line_77"
 LINE_84 = "ca/credit_amounts_line_84"
 # The real parts composed beside the test's header: the salary, the real Schedule 8, the real T1
 # taxable-income lines and inputs, line 30000 and line 84.
@@ -52,7 +52,7 @@ PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
-    "t1_tax_and_credits_line_30000.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
     "t1_tax_and_credits_line_78_worksheet_lines_1_to_3.yaml",
     "t1_tax_and_credits_line_78_worksheet_lines_4_to_7.yaml",
     "t1_tax_and_credits_line_78.yaml",

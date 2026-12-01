@@ -127,6 +127,13 @@ net income, read from the T1 taxable income export (`ca/net_income`, line 23600)
 the basic personal amount.
 """
 
+BASIC_PERSONAL_AMOUNT_LINE_77 = AmountKind.declare(
+    CATALOG, "basic_personal_amount_line_77", non_negative=True
+)
+"""T1 line 77 "Basic personal amount" (line 30000): a copy of line 30000, read from the T1 lines
+copied by provinces export (`ca/basic_personal_amount`) into Step 5 Part B, line 84.
+"""
+
 BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non_negative=True)
 """Basic personal amount, T1 line 30000 "If the amount on line 23600 is $177,882 or less, enter
 $16,129. If the amount on line 23600 is $253,414 or more, enter $14,538. Otherwise, use the

@@ -23,7 +23,7 @@ above threshold plus range (253,414) it is the base (14,538).
 The T1 side is the real `ca/t1_taxable_income` form: its header part and the real lines 15000,
 23300 (deductions, read from the real Schedule 8), 23400, 23600, 23600 signed, 26000 and the
 optional inputs parts, so line 23600 comes from the salary through the real lines. The form header
-of line 30000 is test-local: it declares `ca/basic_personal_amount` as its one export.
+of line 30000 is the real `ca/t1_personal_amounts_copied_by_provinces`.
 
 The salary is the only input the caller gives. Ontario resident, single filer, salary the only
 income, tax withheld 0, basic credits only, as the take-home calculator states them.
@@ -57,7 +57,7 @@ from tests.kinds import bundled_kinds, non_negative
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
-FORM = "ca/t1_tax_and_credits"
+FORM = "ca/t1_personal_amounts_copied_by_provinces"
 T1_FORM = "ca/t1_taxable_income"
 LINE_3 = "ca/basic_personal_amount_net_income_line_3"
 LINE_30000 = "ca/basic_personal_amount"
@@ -67,23 +67,16 @@ NET_INCOME = "ca/net_income"
 PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
-    "t1_tax_and_credits_line_30000.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
 )
+# The form declaration the builder takes is the real one of the parts, so this one is empty.
+NO_FORM = "capabilities: []\n"
 HEADER = dedent("""\
     jurisdiction: CA-ON
     version: 1
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
-    """)
-# The T1 tax and credits declaration, test-local: its one export is line 30000, the only line
-# composed here.
-T1_TAX_AND_CREDITS = dedent(f"""\
-    form:
-      name: {FORM}
-      required: true
-      exports:
-        - {LINE_30000}
     """)
 # The printed figures of worksheet 5000-D1 for line 30000, as the form states them.
 BASE = Fraction(14538)
@@ -94,7 +87,7 @@ RANGE = Fraction(75532)
 
 def _sheets(take_home_service: TakeHomeService, salary: str) -> tuple[Worksheet, Worksheet]:
     """The T1 taxable-income sheet (line 23600 is read from it) and the tax and credits sheet."""
-    worksheets = take_home_service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
+    worksheets = take_home_service(HEADER, NO_FORM, *PARTS).compute(
         TaxCalculationRequest(ONTARIO, 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),))
     )
     (t1,) = worksheets[T1_FORM]

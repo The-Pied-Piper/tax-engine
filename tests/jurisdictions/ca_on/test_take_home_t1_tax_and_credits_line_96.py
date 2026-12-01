@@ -49,7 +49,7 @@ SCHEDULE_8_FORM = "ca/schedule_8"
 SCHEDULE_8_BASE = "ca/schedule_8_cpp_base_contributions_on_return"
 T2204_FORM = "ca/t2204"
 T2204_LINE_16 = "ca/t2204_line_16"
-CANADA_EMPLOYMENT_AMOUNT = "ca/canada_employment_amount"
+CANADA_EMPLOYMENT_AMOUNT = "ca/canada_employment_amount_line_92"
 LINE_86 = "ca/cpp_base_contributions_line_86"
 LINE_87 = "ca/cpp_base_contributions_line_87"
 LINE_88 = "ca/ei_premiums_line_88"
@@ -63,7 +63,7 @@ PARTS = (
     *form_part_names("t2204"),
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
-    "t1_tax_and_credits_line_31260.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
     "t1_tax_and_credits_line_96.yaml",
 )
 HEADER = dedent("""\

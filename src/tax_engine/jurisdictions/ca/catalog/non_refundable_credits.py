@@ -103,6 +103,13 @@ CANADA_EMPLOYMENT_AMOUNT_LINE_2 = AmountKind.declare(
 """Canada employment amount, line 31260 "line 1 plus line 2", line 2: T1 line 10400 (other
 employment income), read as the T1 form's export."""
 
+CANADA_EMPLOYMENT_AMOUNT_LINE_92 = AmountKind.declare(
+    CATALOG, "canada_employment_amount_line_92", non_negative=True
+)
+"""T1 line 92 "Canada employment amount" (line 31260): a copy of line 31260, read from the T1
+lines copied by provinces export (`ca/canada_employment_amount`) into Step 5 Part B, line 96.
+"""
+
 CANADA_EMPLOYMENT_AMOUNT = AmountKind.declare(
     CATALOG, "canada_employment_amount", non_negative=True
 )
