@@ -190,3 +190,182 @@ YT428_CREDITS_SUBTOTAL_LINE_28 = AmountKind.declare(
 )
 """YT428 line 28 "Add lines 16, and 24 to 27. =": the sum of lines 16, 24 and the optional lines
 25 to 27, each blank read as 0; the figure line 29 copies."""
+
+YT428_STUDENT_LOAN_INTEREST_LINE_30 = AmountKind.declare(
+    CATALOG, "yt428_student_loan_interest_line_30", non_negative=True
+)
+"""Interest paid on your student loans, YT428 line 30 and line 58520 "Interest paid on your
+student loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
+YT428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_LINE_31 = AmountKind.declare(
+    CATALOG, "yt428_tuition_education_and_textbook_amounts_line_31", non_negative=True
+)
+"""Tuition, education, and textbook amounts, YT428 line 31 and line 58560 "Your tuition,
+education, and textbook amounts (attach Schedule YT(S11))": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
+
+YT428_TUITION_AMOUNT_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_32 = AmountKind.declare(
+    CATALOG, "yt428_tuition_amount_transferred_from_child_or_grandchild_line_32", non_negative=True
+)
+"""Tuition amount transferred from a child or grandchild, YT428 line 32 and line 58600: the amount
+as the filer gives it, an optional input; a blank input is read as blank."""
+
+YT428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_OR_PARTNER_LINE_33 = AmountKind.declare(
+    CATALOG, "yt428_amounts_transferred_from_spouse_or_partner_line_33", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, YT428 line 33 and line 58640
+"(attach Schedule YT(S2))": the amount as the filer gives it, an optional input; a blank input
+is read as blank."""
+
+YT428_CREDITS_SUBTOTAL_LINE_34 = AmountKind.declare(
+    CATALOG, "yt428_credits_subtotal_line_34", non_negative=True
+)
+"""Yukon credits subtotal, YT428 line 34 "Line 34: Add lines 29 to 33. = ^": line 28 (line 29 copies
+it) plus the student loan interest and the optional lines 31 to 33 read as 0 when blank."""
+
+YT428_MEDICAL_EXPENSES_LINE_35 = AmountKind.declare(
+    CATALOG, "yt428_medical_expenses_line_35", non_negative=True
+)
+"""Medical expenses, YT428 line 35 and line 58689 "Amount from line 33099 of your return": a
+record total of the T1's export (`ca/medical_expenses_line_33099`), 0 for a salary-only
+caller."""
+
+YT428_NET_INCOME_LINE_36 = AmountKind.declare(
+    CATALOG, "yt428_net_income_line_36", non_negative=True
+)
+"""Net income, YT428 line 36 "Amount from line 23600 of your return": a record total of the T1's
+net income (`ca/t1_taxable_income.net_income`, floored at 0)."""
+
+YT428_MEDICAL_EXPENSES_RATE_AMOUNT_LINE_38 = AmountKind.declare(
+    CATALOG, "yt428_medical_expenses_rate_amount_line_38", non_negative=True
+)
+"""Net income multiplied by 3%, YT428 line 38 "Line 36 multiplied by the percentage from line
+37": line 36 times the printed line 37 rate, rounded half-up to the cent."""
+
+YT428_MEDICAL_EXPENSES_LIMITED_AMOUNT_LINE_39 = AmountKind.declare(
+    CATALOG, "yt428_medical_expenses_limited_amount_line_39", non_negative=True
+)
+"""Line 38 limited to $2,834, YT428 line 39 "Enter whichever is less: $2,834 or the amount on
+line 38": the lesser of the printed $2,834 and line 38."""
+
+YT428_MEDICAL_EXPENSES_OVER_LIMIT_LINE_40 = AmountKind.declare(
+    CATALOG, "yt428_medical_expenses_over_limit_line_40", non_negative=True
+)
+"""Medical expenses over the limit, YT428 line 40 "Line 35 minus line 39 (if negative, enter
+"0")": line 35 less line 39, not below zero."""
+
+YT428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_41 = AmountKind.declare(
+    CATALOG, "yt428_other_dependants_medical_expenses_line_41", non_negative=True
+)
+"""Allowable medical expenses for other dependants, YT428 line 41 and line 58729 "Allowable
+amount of medical expenses for other dependants (amount from line 33199 of your return)": a record
+total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
+only caller."""
+
+YT428_MEDICAL_EXPENSES_ALLOWABLE_LINE_42 = AmountKind.declare(
+    CATALOG, "yt428_medical_expenses_allowable_line_42", non_negative=True
+)
+"""Allowable medical expenses, YT428 line 42 and line 58769 "Line 40 plus line 41 = ^": line 40
+plus line 41."""
+
+YT428_CREDITS_TOTAL_LINE_43 = AmountKind.declare(
+    CATALOG, "yt428_credits_total_line_43", non_negative=True
+)
+"""Credits total, YT428 line 43 and line 58800 "Line 34 plus line 42 = ^": the credits subtotal
+plus the allowable medical expenses."""
+
+YT428_CREDITS_AT_RATE_LINE_45 = AmountKind.declare(
+    CATALOG, "yt428_credits_at_rate_line_45", non_negative=True
+)
+"""Credits at 6.4%, YT428 line 45 and line 58840 "Line 43 multiplied by the percentage from line 44
+= ^": line 43 times the printed line 44 rate, rounded half-up to the cent."""
+
+YT428_DONATIONS_AMOUNT_LINE_46 = AmountKind.declare(
+    CATALOG, "yt428_donations_amount_line_46", non_negative=True
+)
+"""Donations amount, YT428 line 46 box A "Amount from line 13 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_13`), 0 for a
+salary-only caller."""
+
+YT428_DONATIONS_CREDIT_AT_RATE_LINE_46 = AmountKind.declare(
+    CATALOG, "yt428_donations_credit_at_rate_line_46", non_negative=True
+)
+"""Donations credit at 6.4%, YT428 line 46 box B "Amount from line 13 of your federal Schedule 9
+multiplied by 6.4% = ^": the Schedule 9 amount times 6.4%; a blank amount is read as 0."""
+
+YT428_DONATIONS_AMOUNT_LINE_47 = AmountKind.declare(
+    CATALOG, "yt428_donations_amount_line_47", non_negative=True
+)
+"""Donations amount, YT428 line 47 box A "Amount from line 14 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_14`), 0 for a
+salary-only caller."""
+
+YT428_DONATIONS_CREDIT_AT_RATE_LINE_47 = AmountKind.declare(
+    CATALOG, "yt428_donations_credit_at_rate_line_47", non_negative=True
+)
+"""Donations credit at 12.8%, YT428 line 47 box B "Amount from line 14 of your federal Schedule 9
+multiplied by 12.8% = ^": the Schedule 9 amount times 12.8%; a blank amount is read as 0."""
+
+YT428_DONATIONS_AND_GIFTS_CREDIT_LINE_48 = AmountKind.declare(
+    CATALOG, "yt428_donations_and_gifts_credit_line_48", non_negative=True
+)
+"""Donations and gifts credit, YT428 line 48 and line 58969 "Line 46 plus line 47 = ^": line 46
+plus line 47."""
+
+YT428_NON_REFUNDABLE_CREDITS_LINE_49 = AmountKind.declare(
+    CATALOG, "yt428_non_refundable_credits_line_49", non_negative=True
+)
+"""Yukon non-refundable tax credits, YT428 line 49 and line 61500 "Line 45 plus line 48 Enter
+this amount on line 53": line 45 plus line 48, exported for line 53."""
+
+
+YT428_TAXABLE_INCOME_LINE_1 = AmountKind.declare(
+    CATALOG, "yt428_taxable_income_line_1", non_negative=True
+)
+"""Taxable income, Form YT428 Line 1 "Enter your taxable income from line 26000 of your return": the
+T1 taxable income, read directly by lines 3, 4, 5 and 7."""
+
+
+YT428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
+    CATALOG, "yt428_bracket_lower_bound_line_3", non_negative=True
+)
+"""Lower bound of the column, Form YT428 line 3 "Column 1: Line 1 is $57,375 or less / Line 3:
+0.00" (57,375.00; 114,750.00; 177,882.00; 500,000.00): the printed lower bound of the column of
+lines 2 to 8 that line 1 falls in."""
+
+
+YT428_TAXABLE_INCOME_OVER_LOWER_BOUND_LINE_4 = AmountKind.declare(
+    CATALOG, "yt428_taxable_income_over_lower_bound_line_4", non_negative=True
+)
+"""Taxable income over the lower bound, YT428 line 4 "Line 4: Line 2 minus line 3 (cannot be
+negative)": line 1 minus line 3, not below zero."""
+
+
+YT428_BRACKET_RATE_LINE_5 = AmountKind.declare(
+    CATALOG, "yt428_bracket_rate_line_5", non_negative=True
+)
+"""Rate of the column, Form YT428 line 5 "Column 1: Line 1 is $57,375 or less / Line 5: Rate 6.4%"
+(9%; 10.9%; 12.8%; 15%): the printed rate of the column of lines 2 to 8 that line 1 falls in."""
+
+
+YT428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
+    CATALOG, "yt428_tax_on_excess_line_6", non_negative=True
+)
+"""Tax on the excess, YT428 line 6 "Line 6: Line 4 multiplied by the percentage from line 5": line 4
+times the rate of line 5, rounded to the cent."""
+
+
+YT428_BRACKET_TAX_AT_START_LINE_7 = AmountKind.declare(
+    CATALOG, "yt428_bracket_tax_at_start_line_7", non_negative=True
+)
+"""Tax at the start of the column of lines 2 to 8 (the engine's description; the form prints no
+title for line 7), Form YT428 line 7 "Column 1: Line 1 is $57,375 or less / Line 7: 0.00" (3,672.00;
+8,835.75; 15,717.14; 56,948.24): the figure printed on line 7 of the column that line 1 falls in."""
+
+
+YT428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "yt428_tax_on_taxable_income_line_8", non_negative=True
+)
+"""Yukon tax on taxable income, YT428 line 8 "Line 8: Line 6 plus line 7 Yukon
+tax on taxable income": line 6 plus line 7, copied to line 50 and read by the lines after it."""

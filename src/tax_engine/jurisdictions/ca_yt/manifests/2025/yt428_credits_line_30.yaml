@@ -1,0 +1,14 @@
+# Form YT428 (CRA 5011-C) line 30: "Line 30 and line 58520: Interest paid on your student loans (amount from line 31900 of your return)".
+# A copy of T1 line 31900, which the T1 owns, so the one step is core/record_total over its export (a form reads another
+# form's export only as a record list), as ca-nl/nl428_credits does. A salary-only caller has no such amount, so the total is 0.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Interest paid on your student loans (amount from line 31900 of your return)"
+    reference: "30"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.student_loan_interest_line_31900
+    produces:
+      output: ca-yt/yt428_student_loan_interest_line_30

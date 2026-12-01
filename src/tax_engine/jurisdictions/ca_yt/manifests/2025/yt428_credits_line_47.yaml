@@ -1,0 +1,27 @@
+# Form YT428 (CRA 5011-C) line 47: "Line 47: Amount from line 14 of your federal Schedule 9 multiplied by 12.8% = ^".
+# The 12.8% is a printed rate, held in the `ca-yt/donations_credit_rate_line_47` dataset, so the step is one calculation: 12.8% of the
+# Schedule 9 amount, rounded half-up to the cent. The amount (box A) is read from the Schedule 9 export: the first step totals it
+# (a form reads another form's export only as a record list). "box A" and "box B" are the owner's naming, as on ON428 line 47.
+# A blank Schedule 9 reads as 0.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 14 of your federal Schedule 9"
+    reference: "47 box A"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_9.donations_and_gifts_line_14
+    produces:
+      output: ca-yt/yt428_donations_amount_line_47
+  - name: core/apply_rate
+    reference: "47 box B"
+    unit: ca/cad
+    params:
+      rate: ca-yt/donations_credit_rate_line_47
+    consumes:
+      base: ca-yt/yt428_donations_amount_line_47
+    blank:
+      base: "0"
+    produces:
+      output: ca-yt/yt428_donations_credit_at_rate_line_47

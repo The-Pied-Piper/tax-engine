@@ -1,0 +1,20 @@
+# Form YT428 (Yukon Tax, CRA 5011-C) Part A, line 3. Each of the five columns prints "Line 3:"
+# with its lower bound: 0.00, 57,375.00, 114,750.00, 177,882.00 and 500,000.00, under "Column 1:
+# Line 1 is $57,375 or less", "Column 2: Line 1 is more than $57,375 but not more than $114,750",
+# "Column 3: Line 1 is more than $114,750 but not more than $177,882", "Column 4: Line 1 is more
+# than $177,882 but not more than $500,000" and "Column 5: Line 1 is more than $500,000". Column 4's
+# line 3 is 177,882.00 as the PDF prints it (the text version says 117,882.00, a typo). Line 3 is the printed lower bound of the column that line 1 falls in.
+#
+# Line 2 is a copy of line 1 and has no step of its own: line 3 reads line 1 directly.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/bracket_column_lower_bound
+    reference: "3"
+    unit: ca/cad
+    params:
+      schedule: ca-yt/brackets
+    consumes:
+      base: ca-yt/yt428_taxable_income_line_1
+    produces:
+      output: ca-yt/yt428_bracket_lower_bound_line_3
