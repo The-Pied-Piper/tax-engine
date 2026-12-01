@@ -1,0 +1,27 @@
+# Form NT428 (CRA 5012-C) line 18: "Line 18: Add lines 9, 10, 13, 16, and 17." Line 9 is always a
+# figure (the basic personal amount). Line 10 is the age amount (nt428_credits_line_10.yaml), blank
+# when the year of birth is left out; lines 13, 16 and 17 are optional inputs a salary-only caller
+# leaves blank, so the sum reads each blank as 0, as ca-nu/nu428_credits line 19
+# (nu428_credits_line_19.yaml) does. The form prints no label for line 18, so the step has no title.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/basic_personal_amount
+        - ca-nt/nt428_age_amount_line_10
+        - ca-nt/nt428_spouse_or_common_law_partner_amount_line_13
+        - ca-nt/nt428_eligible_dependant_amount_line_16
+        - ca-nt/nt428_infirm_dependants_amount_line_17
+    blank:
+      ca-nt/nt428_age_amount_line_10: "0"
+      ca-nt/nt428_spouse_or_common_law_partner_amount_line_13: "0"
+      ca-nt/nt428_eligible_dependant_amount_line_16: "0"
+      ca-nt/nt428_infirm_dependants_amount_line_17: "0"
+    produces:
+      output: ca-nt/nt428_credits_subtotal_line_18
