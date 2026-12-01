@@ -1,0 +1,21 @@
+# Form NU428 (CRA 5014-C) line 55: "Line 55: Line 53 plus line 54 =". Line 53 is a copy of line 8
+# ("Nunavut tax on taxable income from line 8"), so it has no step and this sum reads line 8 (`ca-
+# nu/nu428_tax_on_taxable_income_line_8`) directly. Line 54 is the optional input `ca-
+# nu/nu428_tax_on_split_income_line_54`, which a salary-only caller leaves out, read as blank and
+# then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/sum
+    reference: "55"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts:
+        - ca-nu/nu428_tax_on_taxable_income_line_8
+        - ca-nu/nu428_tax_on_split_income_line_54
+    blank:
+      ca-nu/nu428_tax_on_split_income_line_54: "0"
+    produces:
+      output: ca-nu/nu428_tax_line_55

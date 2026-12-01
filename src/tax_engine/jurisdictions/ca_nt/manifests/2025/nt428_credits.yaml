@@ -1,13 +1,13 @@
-# Form NT428 Northwest Territories Tax 2025 (CRA 5012-C), the credits (Part B), lines 9 onward; only
-# line 10, the age amount, is built so far. This part names the form and its exports; line parts
-# carry capabilities. The Northwest Territories tax lines are a form of their own, so no form reads
-# another in a loop. The one export so far is line 10 (`ca-nt/nt428_age_amount_line_10`); the credits
-# subtotal, when built, replaces it with the export the later lines read.
+# Form NT428 Northwest Territories Tax 2025 (CRA 5012-C), the credits (Part B), lines 9 to 25 so far. This part names the form
+# and its exports; line parts carry capabilities. The Northwest Territories tax lines are a form of their own, so no form reads
+# another in a loop. The one export so far is line 24
+# (`ca-nt/nt428_credits_subtotal_line_24`), the figure line 25 copies and the lines after it read;
+# the ticket that adds the total credits declares the export the tax lines read (line 51).
 # The title is the printed heading: "Form NT428" and, under it, "Northwest Territories Tax".
 form:
   name: ca-nt/nt428_credits
   title: "Form NT428: Northwest Territories Tax"
   required: true
   exports:
-    - ca-nt/nt428_age_amount_line_10
+    - ca-nt/nt428_credits_subtotal_line_24
 capabilities: []

@@ -57,11 +57,19 @@ FEDERAL_FORM_NAMES = (
     "t1_lines_copied_by_provinces",
 )
 NT_PART_NAMES = (
-    "nt428_credits.yaml",
     "nt428_credits_line_10_worksheet_lines_1_to_3.yaml",
     "nt428_credits_line_10_worksheet_lines_4_to_7.yaml",
     "nt428_credits_line_10.yaml",
 )
+
+FORM = f"""\
+form:
+  name: ca-nt/nt428_credits
+  required: true
+  exports:
+    - {IDENTIFIER}
+capabilities: []
+"""
 
 HEADER = dedent("""\
     jurisdiction: CA-NT
@@ -85,7 +93,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
-    for number, found in enumerate(_part_files(), start=1):
+    (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
+    for number, found in enumerate(_part_files(), start=2):
         text = found.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{found.name}").write_text(text, encoding="utf-8")
     roots = {**northwest_territories_packages().roots(), Namespace("ca-nt"): tmp_path}
