@@ -63,3 +63,9 @@ NU428_CPP_CONTRIBUTIONS_LINE_20 = AmountKind.declare(
 )
 """CPP or QPP contributions, NU428 line 20 and line 58240 "Amount from line 30800 of your return": a
 copy of Schedule 8 line 25, the CPP base contributions on the return."""
+
+NU428_QPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
+    CATALOG, "nu428_qpp_contributions_line_21", non_negative=True
+)
+"""Amount from line 31000 of your return, NU428 line 21 and line 58280: a record total of the T1's
+export (`ca/self_employment_cpp_qpp_contributions_line_31000`), 0 for a salary-only caller."""
