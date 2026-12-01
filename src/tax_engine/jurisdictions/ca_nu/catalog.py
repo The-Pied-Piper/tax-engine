@@ -300,3 +300,9 @@ NU428_DONATIONS_AND_GIFTS_CREDIT_LINE_51 = AmountKind.declare(
 )
 """Donations and gifts credit, NU428 line 51 and line 58969 "Line 49 plus line 50 = ^": line 49
 plus line 50."""
+
+NU428_NON_REFUNDABLE_CREDITS_LINE_52 = AmountKind.declare(
+    CATALOG, "nu428_non_refundable_credits_line_52", non_negative=True
+)
+"""Nunavut non-refundable tax credits, NU428 line 52 and line 61500 "Line 48 plus line 51 Enter
+this amount on line 56": line 48 plus line 51, exported for line 56."""
