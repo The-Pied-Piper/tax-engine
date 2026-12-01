@@ -1,0 +1,45 @@
+# T2222 (2025) inputs a salary-only caller does not give.
+# Line 1: "Enter the number of days you lived in a prescribed northern zone in 2025 multiplied by
+# $11.00." Line 2: "Enter the number of days you qualify for the additional residency amount in 2025
+# multiplied by $11.00." Both are days, left out as 0, so a return that gives none deducts nothing.
+# Line 4: "If you worked at a special work site, enter the amount from box 31 of your T4 slip ...
+# (non-taxable benefits for board and lodging)." Lines 14 and 15 come from the travel charts (Chart A
+# and Chart B), which are not built: "Line 14 and line 67540: Amount A of Chart B", "Line 15: Enter the
+# total from box B. Line 67560 multiplied by 50%". Lines 4, 14 and 15 are left blank, read as 0 by the
+# parts that use them.
+form:
+  name: ca/t2222
+inputs:
+  - name: ca/t2222_line_1_days
+    title: "Number of days you lived in a prescribed northern zone in 2025"
+    reference: "1"
+    required: false
+    default: "0"
+    basis: "Line 1: Enter the number of days you lived in a prescribed northern zone in 2025 multiplied by $11.00."
+  - name: ca/t2222_line_2_days
+    title: "Number of days you qualify for the additional residency amount in 2025"
+    reference: "2"
+    required: false
+    default: "0"
+    basis: "Line 2: Enter the number of days you qualify for the additional residency amount in 2025 multiplied by $11.00."
+  - name: ca/t2222_line_4
+    title: "Special work site, box 31 of your T4 slip"
+    reference: "4"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 4 and line 67507: If you worked at a special work site, enter the amount from box 31 of your T4 slip (non-taxable benefits for board and lodging)"
+  - name: ca/t2222_line_14
+    title: "Amount A of Chart B"
+    reference: "14"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 14 and line 67540: Amount A of Chart B"
+  - name: ca/t2222_line_15
+    title: "Total from box B"
+    reference: "15"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 15: Enter the total from box B. Line 67560 multiplied by 50%"

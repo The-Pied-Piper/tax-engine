@@ -23,6 +23,7 @@ from tax_engine.jurisdictions.ca.catalog.t746 import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.t90 import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.t936 import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.t2205 import *  # noqa: F403
+from tax_engine.jurisdictions.ca.catalog.t2222 import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.t1212 import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.t2017_reserve import *  # noqa: F403
 from tax_engine.jurisdictions.ca.catalog.taxable_income import *  # noqa: F403

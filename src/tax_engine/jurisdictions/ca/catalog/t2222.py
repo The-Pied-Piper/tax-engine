@@ -1,0 +1,34 @@
+"""The federal catalog: Form T2222, Northern Residents Deductions (2025), Zone A only.
+
+The form `ca/t2222` runs once. Its starting figures are the days of lines 1 and 2 and the amounts of
+lines 4, 14 and 15; the steps compute the other lines, and line 19 is sent to T1 line 25500. Zone B
+(lines 6 to 10) is not built.
+"""
+
+from __future__ import annotations
+
+from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.jurisdictions.ca.catalog.base import CATALOG
+
+T2222_LINE_1_DAYS = CountKind.declare(CATALOG, "t2222_line_1_days", non_negative=True)
+"""Days in the zone, T2222 line 1 "Enter the number of days you lived in a prescribed northern zone
+in 2025 multiplied by $11.00.": the days the filer enters, a starting count, left out as 0."""
+
+T2222_LINE_2_DAYS = CountKind.declare(CATALOG, "t2222_line_2_days", non_negative=True)
+"""Days for the additional residency amount, T2222 line 2 "Enter the number of days you qualify for
+the additional residency amount in 2025 multiplied by $11.00.": the days the filer enters, a
+starting count, left out as 0."""
+
+T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
+"""Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount
+from box 31 of your T4 slip ... (non-taxable benefits for board and lodging)": the amount the filer
+enters, a starting amount, left blank and read as 0 by line 5."""
+
+T2222_LINE_14 = AmountKind.declare(CATALOG, "t2222_line_14", non_negative=True)
+"""Travel, T2222 line 14 "Amount A of Chart B": the amount the filer enters, a starting amount (the
+trip charts are not built), left blank and read as 0 by line 16."""
+
+T2222_LINE_15 = AmountKind.declare(CATALOG, "t2222_line_15", non_negative=True)
+"""Travel, T2222 line 15 "Enter the total from box B. Line 67560 multiplied by 50%": the amount the
+filer enters, a starting amount (the trip charts are not built), left blank and read as 0 by line
+16."""
