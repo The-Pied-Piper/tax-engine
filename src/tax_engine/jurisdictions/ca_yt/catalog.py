@@ -382,3 +382,11 @@ YT428_TAX_LINE_52 = AmountKind.declare(CATALOG, "yt428_tax_line_52", non_negativ
 """Yukon tax before credits, YT428 line 52 "Line 52: Line 50 plus line 51 =": the tax on taxable
 income (line 50, a copy of line 8) plus the tax on split income."""
 
+
+YT428_NON_REFUNDABLE_CREDITS_LINE_53 = AmountKind.declare(
+    CATALOG, "yt428_non_refundable_credits_line_53", non_negative=True
+)
+"""Yukon non-refundable tax credits from line 49, YT428 line 53 "Line 53: Yukon non-refundable tax
+credits from line 49": a copy of line 49, read across the forms as the total of the credits form's
+line 49 export."""
+

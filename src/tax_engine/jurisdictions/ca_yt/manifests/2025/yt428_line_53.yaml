@@ -1,0 +1,15 @@
+# Form YT428 (CRA 5011-C) line 53: "Line 53: Yukon non-refundable tax credits from line 49". Line 53 is
+# a copy of line 49, which sits on the other form `ca-yt/yt428_credits` (lines 9 to 49), so the one
+# step is core/record_total over that form's line 49 export, read as a record list; there is one
+# record, so there is no blank. Line 56 reads this line.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/record_total
+    title: "Yukon non-refundable tax credits from line 49"
+    reference: "53"
+    unit: ca/cad
+    consumes:
+      records: ca-yt/yt428_credits.yt428_non_refundable_credits_line_49
+    produces:
+      output: ca-yt/yt428_non_refundable_credits_line_53
