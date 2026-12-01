@@ -48,6 +48,7 @@ PARTS = (
     "nu428_credits_line_28_input.yaml",
     "nu428_credits_line_29.yaml",
     "nu428_credits_line_30_input.yaml",
+    "nu428_credits_line_30.yaml",
     "nu428_credits_line_31_input.yaml",
     PART_NAME,
 )
@@ -79,19 +80,19 @@ def test_line_32_at_a_salary(
 
 def test_line_32_adds_the_parts_given_together(take_home_service: TakeHomeService) -> None:
     given: dict[str, str] = {
-        "ca-nu/nu428_disability_amount_for_self_line_30": "1000.10",
+        "ca-nu/nu428_disability_amount_for_self_claimed_line_30": "1",
         "ca-nu/nu428_disability_amount_transferred_line_31": "2000.20",
     }
     sheet = _sheet(take_home_service, "20000", given)
 
-    assert value(sheet, IDENTIFIER) == D("23419.05")
+    assert value(sheet, IDENTIFIER) == D("38823.95")
 
 
 def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
     given: dict[str, str] = {
-        "ca-nu/nu428_disability_amount_for_self_line_30": "1000.10",
+        "ca-nu/nu428_disability_amount_for_self_claimed_line_30": "1",
         "ca-nu/nu428_disability_amount_transferred_line_31": "2000.20",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -102,10 +103,10 @@ def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     ]
     assert [(kind.identifier, amount) for kind, amount in line.parts] == [
         (LINES[0], D("20418.75")),
-        (LINES[1], D("1000.10")),
+        (LINES[1], D("16405.00")),
         (LINES[2], D("2000.20")),
     ]
-    assert line.total == D("23419.05")
+    assert line.total == D("38823.95")
 
 
 def _part() -> dict[str, Any]:
@@ -126,7 +127,7 @@ def test_the_part_is_one_untitled_sum_step_over_the_parts() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-nu/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": {LINES[1]: "0", LINES[2]: "0"},
+        "blank": {LINES[2]: "0"},
         "produces": {"output": IDENTIFIER},
     }
 

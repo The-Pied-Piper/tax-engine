@@ -1,9 +1,10 @@
 """NU428 (2025) line 30's input, as the Nunavut take-home manifest part declares it.
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 30 and line 58440: Disability amount for self
-(claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)". A salary-only caller
-has none, so a request that leaves the line out is read as blank. The real part is loaded under a
-test-local header and form, as the take-home header is another part.
+(claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)". The input is the
+eligibility claim, a count: 1 when the disability tax credit is approved, 0 or blank when not. A
+request that leaves the line out is read as blank. The real part is loaded under a test-local
+header and form.
 """
 
 from __future__ import annotations
@@ -13,9 +14,9 @@ from pathlib import Path
 
 import tax_engine.jurisdictions.ca_nu
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_nu.catalog import NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30
+from tax_engine.jurisdictions.ca_nu.catalog import NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_30
 from tests.jurisdictions.ca_nu.credits_support import HEADER
 from tests.jurisdictions.ca_nu.support import (
     nunavut_kinds,
@@ -25,10 +26,10 @@ from tests.jurisdictions.ca_nu.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-nu/nu428_disability_amount_for_self_line_30"
+IDENTIFIER = "ca-nu/nu428_disability_amount_for_self_claimed_line_30"
 PRINTED_BASIS = (
-    "Line 30 and line 58440: Disability amount for self (claim $16,405 or, "
-    "if you were under 18 years of age, use Worksheet NU428)"
+    "Line 30 and line 58440: Disability amount for self (claim $16,405 or, if you were "
+    "under 18 years of age, use Worksheet NU428)"
 )
 PART = (
     Path(tax_engine.jurisdictions.ca_nu.__file__).parent
@@ -60,19 +61,14 @@ def _manifest(tmp_path: Path) -> Manifest:
     return source.load(folder)
 
 
-def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> None:
+def test_the_part_declares_the_one_optional_claim_as_printed(tmp_path: Path) -> None:
     manifest = _manifest(tmp_path)
 
     assert list(inputs_of(manifest)) == [IDENTIFIER]
     declaration = input_named(manifest, IDENTIFIER)
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
-    assert declaration.title == (
-        "Disability amount for self (claim $16,405 or, if you were under 18 "
-        "years of age, use Worksheet NU428)"
-    )
     assert declaration.reference == "30"
-    assert declaration.unit == "ca/cad"
 
 
 def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> None:
@@ -82,9 +78,9 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
     assert default is not None and default.is_blank
 
 
-def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+def test_the_kind_is_a_registered_non_negative_count_kind() -> None:
     kind = nunavut_kinds().kind(IDENTIFIER)
 
-    assert kind is NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30
-    assert isinstance(kind, AmountKind)
+    assert kind is NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_30
+    assert isinstance(kind, CountKind)
     assert non_negative(kind)

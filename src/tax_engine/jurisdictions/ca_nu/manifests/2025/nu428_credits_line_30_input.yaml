@@ -1,14 +1,13 @@
 # NU428 (2025) input a salary-only caller does not give.
-# Line 30 and line 58440: Disability amount for self (claim $16,405 or, if you were under 18 years of age, use Worksheet NU428) (Form NU428, CRA 5014-C).
-# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
-# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+# Line 30: "Line 30 and line 58440: Disability amount for self (claim $16,405 or, if you were under 18 years of age, use
+# Worksheet NU428)" (Form NU428, CRA 5014-C). The input is the eligibility claim, a count: 1 when the disability tax
+# credit is approved, 0 or blank when not, as ca-nl/nl428_credits line 40 takes it. A salary-only caller leaves it out, so
+# a request that omits it is read as blank; line 30 (nu428_credits_line_30.yaml) reads that blank as 0.
 form:
   name: ca-nu/nu428_credits
 inputs:
-  - name: ca-nu/nu428_disability_amount_for_self_line_30
-    title: "Disability amount for self (claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)"
+  - name: ca-nu/nu428_disability_amount_for_self_claimed_line_30
     reference: "30"
-    unit: ca/cad
     required: false
     default: null
     basis: "Line 30 and line 58440: Disability amount for self (claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)"

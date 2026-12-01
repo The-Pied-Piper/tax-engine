@@ -7,7 +7,7 @@ Amounts are `Decimal`, non-negative unless the form prints no floor. Federal kin
 from __future__ import annotations
 
 from tax_engine.domain.artifact import ArtifactCatalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_nu import NAMESPACE
 
@@ -171,12 +171,30 @@ NU428_CREDITS_SUBTOTAL_LINE_29 = AmountKind.declare(
 """Nunavut credits subtotal, NU428 line 29 "Line 29: Add lines 26 to 28. = ^": line 25 (line 26
 copies it) plus the optional lines 27 and 28 read as 0 when blank."""
 
+NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_30 = CountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_claimed_line_30", non_negative=True
+)
+"""Disability amount for self claimed, NU428 line 30 and line 58440 "Disability amount for self
+(claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)": the eligibility claim,
+1 when the disability tax credit is approved and the amount is claimed, read as blank when left
+out."""
+
+NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_CHECKED_LINE_30 = CountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_claimed_checked_line_30", non_negative=True
+)
+"""Disability amount for self claim, checked, NU428 line 30: the claim with a blank read as 0,
+refused above 1 so the amount cannot be claimed twice."""
+
+DISABILITY_AMOUNT_SELF = AmountKind.declare(CATALOG, "disability_amount_self", non_negative=True)
+"""Disability amount for self, NU428 line 30 "Disability amount for self (claim $16,405 or, if you
+were under 18 years of age, use Worksheet NU428)": the printed $16,405, the amount claimed when the
+disability tax credit is approved."""
+
 NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30 = AmountKind.declare(
     CATALOG, "nu428_disability_amount_for_self_line_30", non_negative=True
 )
-"""Disability amount for self, NU428 line 30 and line 58440 "Disability amount for self (claim
-$16,405 or, if you were under 18 years of age, use Worksheet NU428)": the amount as the filer
-gives it, an optional input; a blank input is read as blank."""
+"""Disability amount for self, NU428 line 30 and line 58440: the printed $16,405 when the claim is
+1, 0 when the claim is blank or 0. The under-18 alternative, Worksheet NU428, is not built."""
 
 NU428_DISABILITY_AMOUNT_TRANSFERRED_LINE_31 = AmountKind.declare(
     CATALOG, "nu428_disability_amount_transferred_line_31", non_negative=True
