@@ -41,3 +41,7 @@ T2222_LINE_2 = AmountKind.declare(CATALOG, "t2222_line_2", non_negative=True)
 """Additional residency amount, T2222 line 2 "Enter the number of days you qualify for the
 additional residency amount in 2025 multiplied by $11.00.": the days of line 2 times the amount per
 day."""
+
+T2222_LINE_3 = AmountKind.declare(CATALOG, "t2222_line_3", non_negative=True)
+"""Line 3 of Form T2222, "Line 1 plus line 2": the basic and the additional residency amounts
+added."""
