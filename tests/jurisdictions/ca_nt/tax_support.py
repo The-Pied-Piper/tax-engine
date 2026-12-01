@@ -113,3 +113,5 @@ BASE_PARTS = (*CREDIT_PARTS, *PART_A)
 CHAIN_53 = (*BASE_PARTS, "nt428_line_53_input.yaml")
 
 CHAIN_54 = (*CHAIN_53, "nt428_line_54.yaml")
+
+CHAIN_55 = (*CHAIN_54, "nt428_line_55.yaml")

@@ -383,3 +383,10 @@ an optional input; a blank input is read as blank, and the sum that reads it rea
 NT428_TAX_LINE_54 = AmountKind.declare(CATALOG, "nt428_tax_line_54", non_negative=True)
 """Northwest Territories tax before credits, NT428 line 54 "Line 54: Line 52 plus line 53 =": the
 tax on taxable income (line 52, a copy of line 8) plus the tax on split income."""
+
+NT428_NON_REFUNDABLE_CREDITS_LINE_55 = AmountKind.declare(
+    CATALOG, "nt428_non_refundable_credits_line_55", non_negative=True
+)
+"""Northwest Territories non-refundable tax credits from line 51, NT428 line 55 "Line 55: Northwest
+Territories non-refundable tax credits from line 51": a copy of line 51, read across the forms as
+the total of the credits form's line 51 export."""
