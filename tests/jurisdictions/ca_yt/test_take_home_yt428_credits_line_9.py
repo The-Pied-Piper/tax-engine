@@ -47,13 +47,25 @@ def test_line_9_at_a_salary(take_home_service: TakeHomeService, salary: str, exp
     assert value(_sheet(take_home_service, salary), IDENTIFIER) == D(expected)
 
 
-def test_the_part_is_one_step_that_produces_the_line() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": "ca-yt/yt428_credits"}
-    (step,) = part["capabilities"]
-    assert step["reference"] == "9"
-    assert step["produces"] == {"output": IDENTIFIER}
+    return part
+
+
+def test_the_part_is_one_step_exactly_as_the_form_prints_it() -> None:
+    (step,) = _part()["capabilities"]
+
+    assert step == {
+        "name": "core/record_total",
+        "title": "Basic personal amount (amount from line 30000 of your return) (maximum $16,129)",
+        "reference": "9",
+        "unit": "ca/cad",
+        "consumes": {"records": "ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount"},
+        "produces": {"output": "ca-yt/yt428_basic_personal_amount_line_9"},
+    }
 
 
 def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:

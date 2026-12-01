@@ -22,12 +22,14 @@ YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / 
 PART = YT_PARTS / "yt428_credits.yaml"
 LINE_28 = "ca-yt/yt428_credits_subtotal_line_28"
 LINE_PARTS = (
+    "yt428_credits_line_9.yaml",
     "yt428_credits_line_10_input.yaml",
     "yt428_credits_line_11_input.yaml",
     "yt428_credits_line_12_input.yaml",
     "yt428_credits_line_13_input.yaml",
     "yt428_credits_line_14_input.yaml",
     "yt428_credits_line_15_input.yaml",
+    "yt428_credits_line_16.yaml",
     "yt428_credits_line_17.yaml",
     "yt428_credits_line_18.yaml",
     "yt428_credits_line_19.yaml",
@@ -35,12 +37,11 @@ LINE_PARTS = (
     "yt428_credits_line_21.yaml",
     "yt428_credits_line_22_input.yaml",
     "yt428_credits_line_23_input.yaml",
-    "yt428_credits_line_9.yaml",
+    "yt428_credits_line_24.yaml",
     "yt428_credits_line_25_input.yaml",
+    "yt428_credits_line_25.yaml",
     "yt428_credits_line_26_input.yaml",
     "yt428_credits_line_27_input.yaml",
-    "yt428_credits_line_16.yaml",
-    "yt428_credits_line_24.yaml",
     "yt428_credits_line_28.yaml",
 )
 
@@ -63,6 +64,8 @@ def test_the_form_exports_line_28_and_declares_no_capabilities() -> None:
     part = _part()
 
     assert part["form"]["exports"] == [LINE_28]
+    assert list(part["form"]) == ["name", "title", "required", "exports"]
+    assert list(part) == ["form", "capabilities"]
     assert part["capabilities"] == []
 
 

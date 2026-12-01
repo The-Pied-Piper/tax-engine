@@ -15,6 +15,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_CREDITS_SUBTOTAL_LINE_24
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
@@ -63,13 +64,39 @@ def test_line_24_adds_an_optional_line_when_it_is_given(take_home_service: TakeH
     assert value(sheet, IDENTIFIER) == D("2665.80")
 
 
-def test_the_part_is_one_step_that_produces_the_line() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": "ca-yt/yt428_credits"}
-    (step,) = part["capabilities"]
-    assert step["reference"] == "24"
-    assert step["produces"] == {"output": IDENTIFIER}
+    return part
+
+
+def test_the_part_is_one_step_exactly_as_the_form_prints_it() -> None:
+    (step,) = _part()["capabilities"]
+
+    assert step == {
+        "name": "core/sum",
+        "reference": "24",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-yt/cent_rounding"},
+        "consumes": {
+            "parts": [
+                "ca-yt/yt428_cpp_contributions_line_17",
+                "ca-yt/yt428_qpp_contributions_line_18",
+                "ca-yt/yt428_ei_premiums_line_19",
+                "ca-yt/yt428_ei_premiums_on_self_employment_line_20",
+                "ca-yt/yt428_canada_employment_amount_line_21",
+                "ca-yt/yt428_childrens_arts_amount_line_22",
+                "ca-yt/yt428_adoption_expenses_line_23",
+            ]
+        },
+        "blank": {
+            "ca-yt/yt428_childrens_arts_amount_line_22": "0",
+            "ca-yt/yt428_adoption_expenses_line_23": "0",
+        },
+        "produces": {"output": "ca-yt/yt428_credits_subtotal_line_24"},
+    }
 
 
 def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
@@ -79,3 +106,18 @@ def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
     assert isinstance(kind, AmountKind)
     assert kind.value_type is Decimal
     assert non_negative(kind)
+
+
+def test_the_trace_is_one_sum_in_form_order_blanks_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "20000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t for t in sheet.trace if isinstance(t, SumLine) and t.output is kinds.kind(IDENTIFIER)
+    ]
+    assert [kind.identifier for kind, _ in line.parts] == _part()["capabilities"][0]["consumes"][
+        "parts"
+    ]
+    assert line.total == value(sheet, IDENTIFIER)

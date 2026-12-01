@@ -48,13 +48,27 @@ def test_line_21_at_a_salary(
     assert value(_sheet(take_home_service, salary), IDENTIFIER) == D(expected)
 
 
-def test_the_part_is_one_step_that_produces_the_line() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": "ca-yt/yt428_credits"}
-    (step,) = part["capabilities"]
-    assert step["reference"] == "21"
-    assert step["produces"] == {"output": IDENTIFIER}
+    return part
+
+
+def test_the_part_is_one_step_exactly_as_the_form_prints_it() -> None:
+    (step,) = _part()["capabilities"]
+
+    assert step == {
+        "name": "core/record_total",
+        "title": "Canada employment amount",
+        "reference": "21",
+        "unit": "ca/cad",
+        "consumes": {
+            "records": "ca/t1_personal_amounts_copied_by_provinces.canada_employment_amount"
+        },
+        "produces": {"output": "ca-yt/yt428_canada_employment_amount_line_21"},
+    }
 
 
 def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
