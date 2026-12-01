@@ -7,7 +7,8 @@ line 30100 and the T1 copies it into line 78. Federal Worksheet 5000-D1 (CRA 500
 "Line 30100 - Age amount": line 1 maximum 9,028.00; line 2 amount from line 23600; line 3
 income threshold 45,522.00; line 4 line 2 minus line 3 (if negative, enter "0"); line 5 rate
 15%; line 6 line 4 times line 5; line 7 line 1 minus line 6
-(if negative, enter "0"). A request that leaves the year out is not born in 1960 or earlier: line 78 is 0.00 and line 84 is unchanged.
+(if negative, enter "0"). A request that leaves the year out is not born in 1960 or earlier:
+line 78 is 0.00 and line 84 is unchanged.
 """
 
 from __future__ import annotations
