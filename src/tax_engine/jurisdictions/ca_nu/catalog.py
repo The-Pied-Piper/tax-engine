@@ -211,3 +211,10 @@ NU428_CREDITS_SUBTOTAL_LINE_37 = AmountKind.declare(
 )
 """Nunavut credits subtotal, NU428 line 37 "Line 37: Add lines 32 to 36. = ^": line 32 plus the
 student loan interest and the optional lines 34 to 36 read as 0 when blank."""
+
+NU428_MEDICAL_EXPENSES_LINE_38 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_line_38", non_negative=True
+)
+"""Medical expenses, NU428 line 38 and line 58689 "Amount from line 33099 of your return": a
+record total of the T1's export (`ca/medical_expenses_line_33099`), 0 for a salary-only
+caller."""
