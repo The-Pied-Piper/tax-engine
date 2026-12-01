@@ -369,3 +369,11 @@ YT428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
 )
 """Yukon tax on taxable income, YT428 line 8 "Line 8: Line 6 plus line 7 Yukon
 tax on taxable income": line 6 plus line 7, copied to line 50 and read by the lines after it."""
+
+YT428_TAX_ON_SPLIT_INCOME_LINE_51 = AmountKind.declare(
+    CATALOG, "yt428_tax_on_split_income_line_51", non_negative=True
+)
+"""Yukon tax on split income, YT428 line 51 and line 61510 "Line 51 and line 61510: Yukon tax on
+split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
+
