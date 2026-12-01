@@ -69,9 +69,10 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_rate_is_the_same_as_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
+def test_2025_credit_rate_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, RATE)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
+    assert data.values == Rate(D("0.059"))
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    )

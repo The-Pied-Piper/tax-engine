@@ -21,17 +21,19 @@ SOURCE = YamlParameterSource(
     northwest_territories_packages().roots(), northwest_territories_parameter_parsers()
 )
 FAMILY = "ca-nt/age_maximum"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nt/td1nt-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: indexed from the 2025 form text by the T4127 (Jan 2026) "
-    "Northwest Territories index rate; UNCONFIRMED, to be confirmed against the "
-    "2026 form text when CRA publishes it."
+    "# Provisional: taken from TD1NT 2026 (the 2026 Northwest Territories Personal "
+    "Tax Credits Return); to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: UNCONFIRMED. The age amount maximum is in neither T4127 (Jan "
-    "and Jul 2026) nor an indexation page we can read, so it is the 2025 figure "
-    "8,727 indexed by the T4127 Northwest Territories index rate 0.020: 8,727 x "
-    "1.02 = 8,901.54, nearest dollar half up = 8,902."
+    '# Derivation: figure as printed on TD1NT 2026 line 2 ("$46,432 or less, enter '
+    '$8,902"); equals the 2025 maximum 8,727 x 1.02 = 8,901.54, nearest dollar '
+    "half up. The 2026 NT428 worksheet is not yet published."
 )
 
 
@@ -72,4 +74,6 @@ def test_2025_age_maximum_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, CREDIT)
 
     assert data.values == Credit(amount=D("8727.00"))
-    assert data.sources == SOURCES
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",
+    )

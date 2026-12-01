@@ -1,5 +1,5 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; neither T4127 (Jan and Jul 2026) nor an indexation page prints this figure and the 2026 form is not yet published, so it is unconfirmed. Not indexed by guesswork.
+# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: rate as printed in T4127 (Jan 2026) Table 8.1, Northwest Territories row (top rate 14.05%); unchanged from the 2025 form; the donation credit rates are the bracket rates. The 2026 NT428 is not yet published.
 # Northwest Territories donations and gifts credit rate, 2026 tax year (Form NT428 line 49): "Amount from line 14 of your federal Schedule 9 multiplied by 14.05% ="
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-nt/donations_credit_rate_line_49
@@ -7,5 +7,6 @@ tax_year: 2026
 kind: rate
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
 rounding: {increment: "0.01", mode: half_up}
 rate: "0.1405"

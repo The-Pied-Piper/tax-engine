@@ -21,15 +21,19 @@ SOURCE = YamlParameterSource(
     northwest_territories_packages().roots(), northwest_territories_parameter_parsers()
 )
 FAMILY = "ca-nt/pension_income_amount_maximum"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nt/td1nt-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from TD1NT 2026 (the 2026 Northwest Territories Personal "
+    "Tax Credits Return); to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 "
-    "(Jan and Jul 2026) nor an indexation page prints this figure and the 2026 "
-    "form is not yet published, so it is unconfirmed. Not indexed by guesswork."
+    '# Derivation: figure as printed on TD1NT 2026 line 3 ("enter whichever is '
+    'less: $1,000 or your estimated annual pension"); unchanged from the 2025 '
+    "maximum. The 2026 NT428 is not yet published."
 )
 
 
@@ -66,10 +70,10 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, CREDIT)
-    original = SOURCE.get(FAMILY, 2025, CREDIT)
+def test_2025_pension_income_amount_maximum_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert data.values == Credit(amount=D("1000"))
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    )

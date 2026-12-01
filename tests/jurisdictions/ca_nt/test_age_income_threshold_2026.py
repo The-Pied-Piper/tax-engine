@@ -21,17 +21,20 @@ SOURCE = YamlParameterSource(
     northwest_territories_packages().roots(), northwest_territories_parameter_parsers()
 )
 FAMILY = "ca-nt/age_income_threshold"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nt/td1nt-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: indexed from the 2025 form text by the T4127 (Jan 2026) "
-    "Northwest Territories index rate; UNCONFIRMED, to be confirmed against the "
-    "2026 form text when CRA publishes it."
+    "# Provisional: taken from TD1NT 2026 (the 2026 Northwest Territories Personal "
+    "Tax Credits Return); to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: UNCONFIRMED. The age amount income threshold is in neither "
-    "T4127 (Jan and Jul 2026) nor an indexation page we can read, so it is the "
-    "2025 figure 45,522 indexed by the T4127 Northwest Territories index rate "
-    "0.020: 45,522 x 1.02 = 46,432.44, nearest dollar half up = 46,432."
+    '# Derivation: figure as printed on TD1NT 2026 line 2 ("net income ... $46,432 '
+    'or less"; partial amount up to $105,779); equals the 2025 threshold 45,522 x '
+    "1.02 = 46,432.44, nearest dollar half up, and the federal 2026 threshold. The "
+    "2026 NT428 worksheet is not yet published."
 )
 
 
@@ -72,4 +75,6 @@ def test_2025_age_income_threshold_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, CREDIT)
 
     assert data.values == Credit(amount=D("45522.00"))
-    assert data.sources == SOURCES
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt",
+    )

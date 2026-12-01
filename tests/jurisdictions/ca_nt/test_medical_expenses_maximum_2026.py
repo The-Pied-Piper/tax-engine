@@ -75,4 +75,6 @@ def test_2025_medical_expenses_maximum_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, AMOUNT)
 
     assert data.values == Amount(D("2834"))
-    assert data.sources == SOURCES
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    )

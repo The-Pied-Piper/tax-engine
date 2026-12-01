@@ -21,15 +21,18 @@ SOURCE = YamlParameterSource(
     northwest_territories_packages().roots(), northwest_territories_parameter_parsers()
 )
 FAMILY = "ca-nt/donations_credit_rate_line_49"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 "
+    "form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 "
-    "(Jan and Jul 2026) nor an indexation page prints this figure and the 2026 "
-    "form is not yet published, so it is unconfirmed. Not indexed by guesswork."
+    "# Derivation: rate as printed in T4127 (Jan 2026) Table 8.1, Northwest "
+    "Territories row (top rate 14.05%); unchanged from the 2025 form; the donation "
+    "credit rates are the bracket rates. The 2026 NT428 is not yet published."
 )
 
 
@@ -66,10 +69,10 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
+def test_2025_donations_credit_rate_line_49_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, RATE)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert data.values == Rate(D("0.1405"))
+    assert data.sources == (
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt",
+    )
