@@ -157,3 +157,10 @@ NU428_CREDITS_SUBTOTAL_LINE_29 = AmountKind.declare(
 )
 """Nunavut credits subtotal, NU428 line 29 "Line 29: Add lines 26 to 28. = ^": line 25 (line 26
 copies it) plus the optional lines 27 and 28 read as 0 when blank."""
+
+NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30 = AmountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_line_30", non_negative=True
+)
+"""Disability amount for self, NU428 line 30 and line 58440 "Disability amount for self (claim
+$16,405 or, if you were under 18 years of age, use Worksheet NU428)": the amount as the filer
+gives it, an optional input; a blank input is read as blank."""
