@@ -966,6 +966,7 @@ REGISTERED = frozenset(
         "ca/oas_benefits_base_amount",
         "ca/social_benefits_repayment",
         "ca/deductions_from_net_income",
+        "ca/net_income_line_57",
         "ca/t1_lines_24400_to_25200_subtotal",
         "ca/t1_lines_25300_to_25600_subtotal",
         "ca/t1_line_24400",

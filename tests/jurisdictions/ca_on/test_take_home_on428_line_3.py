@@ -8,7 +8,8 @@ more than $105,775." (columns 3 to 5 follow the same wording). Line 3 is the pri
 the column that taxable income falls in.
 
 Line 1 is the T1 taxable income (line 26000). The T1 form exports it as `ca/taxable_income`,
-which reaches this form only as the record list `ca/t1_taxable_income.taxable_income`, so line 1
+which reaches this form only as the record list `ca/t1_deductions_from_net_income.taxable_income`,
+so line 1
 is a `core/record_total` over it (output `ca-on/on428_taxable_income_line_1`). Line 2 is a copy
 of line 1 and has no step. Line 3 is `core/bracket_column_lower_bound` over line 1 with the
 `ca-on/brackets` schedule, output `ca-on/on428_bracket_lower_bound_line_3`. Both steps are in the

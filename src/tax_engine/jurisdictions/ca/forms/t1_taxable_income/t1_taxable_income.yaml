@@ -1,4 +1,4 @@
-# T1 General 2025 (form 5006-R), taxable income, lines 10100 to 26000. This part names
+# T1 General 2025 (form 5006-R), net income, lines 10100 to 23600. This part names
 # the form and its exports; each line's capability goes in a part of its own with the same `form.name`.
 # Exports: what the take-home forms read from this one.
 #   - Line 23600 before its floor (`ca/net_income_signed`, net income from line 23400 less line 23500,
@@ -19,7 +19,9 @@
 #     line 64) read them from here (`ca/taxable_dividends_line_12000`,
 #     `ca/taxable_dividends_other_than_eligible_line_12010`). Line 12000 (T1 line 9) is added into line
 #     15000; line 12010 is the "of which" line and is not added.
-#   - Line 26000 (taxable income, `ca/taxable_income`) is read by T1 line 70 and the provincial tax form.
+#   - Lines 25700 and 26000 (the deductions from net income and taxable income, `ca/taxable_income`) are not here:
+#     they are the `ca/t1_deductions_from_net_income` form's, a later part of the T1, so that Form T2222 can read
+#     net income from this form and line 25500 can read T2222.
 # Lines 15000 and 23300 are read inside the form by line 23400 and are not exported.
 form:
   name: ca/t1_taxable_income
@@ -28,7 +30,6 @@ form:
   exports:
     - ca/net_income
     - ca/net_income_signed
-    - ca/taxable_income
     - ca/uccb_income_line_11700
     - ca/rdsp_income_line_12500
     - ca/taxable_dividends_line_12000

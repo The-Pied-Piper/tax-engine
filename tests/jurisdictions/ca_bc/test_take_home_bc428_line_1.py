@@ -3,7 +3,8 @@
 Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 1: Enter your taxable income from
 line 26000 of your return." Line 1 is a calculation, not an input: its one step is a
 core/record_total over the T1 export that gives taxable income
-(`ca/t1_taxable_income.taxable_income`), as Ontario's line 1 is (`on428_line_3.yaml`). Lines 2
+(`ca/t1_deductions_from_net_income.taxable_income`), as Ontario's line 1 is (`on428_line_3.yaml`).
+Lines 2
 and 9 are copies of line 1 and have no step.
 
 The test composes the T1 employment income form, the real Schedule 8 parts, the real T1
@@ -133,7 +134,7 @@ def test_the_part_names_the_form_and_has_one_record_total_step_like_ontario_line
     assert step["name"] == "core/record_total"
     assert step["reference"] == "1"
     assert step["unit"] == "ca/cad"
-    assert step["consumes"] == {"records": "ca/t1_taxable_income.taxable_income"}
+    assert step["consumes"] == {"records": "ca/t1_deductions_from_net_income.taxable_income"}
     assert step["produces"] == {"output": KIND}
 
 
