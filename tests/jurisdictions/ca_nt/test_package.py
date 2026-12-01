@@ -11,10 +11,10 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_nt.support import (
-    nt_capabilities,
-    nt_kinds,
-    nt_packages,
-    nt_units,
+    northwest_territories_capabilities,
+    northwest_territories_kinds,
+    northwest_territories_packages,
+    northwest_territories_units,
 )
 
 
@@ -29,21 +29,21 @@ def test_importing_the_package_imports_its_capabilities() -> None:
     assert capabilities.NAMESPACE == "ca-nt"
 
 
-def test_the_catalog_is_in_the_nt_namespace() -> None:
+def test_the_catalog_is_in_the_northwest_territories_namespace() -> None:
     from tax_engine.jurisdictions.ca_nt.catalog import CATALOG
 
     assert CATALOG.namespace == Namespace("ca-nt")
 
 
-def test_the_nt_package_list_registers_without_a_clash() -> None:
-    assert nt_kinds().identifiers()
-    assert nt_capabilities() is not None
+def test_the_northwest_territories_package_list_registers_without_a_clash() -> None:
+    assert northwest_territories_kinds().identifiers()
+    assert northwest_territories_capabilities() is not None
 
 
-def test_the_roots_map_the_nt_namespace_to_its_directory() -> None:
+def test_the_roots_map_the_northwest_territories_namespace_to_its_directory() -> None:
     directory = Path(tax_engine.jurisdictions.ca_nt.__file__).parent
 
-    assert nt_packages().roots()[Namespace("ca-nt")] == directory
+    assert northwest_territories_packages().roots()[Namespace("ca-nt")] == directory
 
 
 def test_importing_the_package_imports_its_trace_and_trace_english_packages() -> None:
@@ -62,14 +62,18 @@ def test_importing_the_package_registers_nothing_in_the_bundled_package_list() -
 
 
 def test_the_2025_manifest_loads() -> None:
-    source = YamlJurisdictionSource(nt_packages().roots(), nt_kinds(), nt_units())
+    source = YamlJurisdictionSource(
+        northwest_territories_packages().roots(),
+        northwest_territories_kinds(),
+        northwest_territories_units(),
+    )
 
     (manifest,) = source.get_jurisdiction(JurisdictionCode("CA-NT")).manifests
 
     assert manifest.valid_from_tax_year == 2025
 
 
-def test_nt_is_not_yet_listed_in_the_registered_jurisdictions() -> None:
+def test_northwest_territories_is_not_yet_listed_in_the_registered_jurisdictions() -> None:
     from tax_engine.registrations import JURISDICTIONS
 
     assert Namespace("ca-nt") not in JURISDICTIONS.roots()

@@ -16,10 +16,10 @@ from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tax_engine.domain.parameters.rounding_only import ROUNDING_ONLY, RoundingOnly
 from tax_engine.domain.registry import Namespace
 
-NT_DIR = Path(tax_engine.jurisdictions.__path__[0]) / "ca_nt"
+NORTHWEST_TERRITORIES_DIR = Path(tax_engine.jurisdictions.__path__[0]) / "ca_nt"
 PARAMETER_PARSERS = ParameterParserRegistry()
 JurisdictionPackages((tax_engine.jurisdictions.core,)).register_parameter_parsers(PARAMETER_PARSERS)
-SOURCE = YamlParameterSource({Namespace("ca-nt"): NT_DIR}, PARAMETER_PARSERS)
+SOURCE = YamlParameterSource({Namespace("ca-nt"): NORTHWEST_TERRITORIES_DIR}, PARAMETER_PARSERS)
 FAMILY = "ca-nt/cent_rounding"
 
 

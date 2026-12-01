@@ -19,7 +19,7 @@ from tax_engine.domain.unit import UnitRegistry
 
 
 @cache
-def nt_packages() -> JurisdictionPackages:
+def northwest_territories_packages() -> JurisdictionPackages:
     """The packages a Northwest Territories return needs: core, federal, Northwest Territories."""
     return JurisdictionPackages(
         (
@@ -31,32 +31,32 @@ def nt_packages() -> JurisdictionPackages:
 
 
 @cache
-def nt_kinds() -> ArtifactRegistry:
+def northwest_territories_kinds() -> ArtifactRegistry:
     """The artifact kinds of the Northwest Territories package list; never register into it."""
     kinds = ArtifactRegistry()
-    nt_packages().register(kinds)
+    northwest_territories_packages().register(kinds)
     return kinds
 
 
 @cache
-def nt_units() -> UnitRegistry:
+def northwest_territories_units() -> UnitRegistry:
     """The units of the Northwest Territories package list; never register into it."""
     registry = UnitRegistry()
-    nt_packages().register_units(registry)
+    northwest_territories_packages().register_units(registry)
     return registry
 
 
 @cache
-def nt_capabilities() -> CapabilityRegistry:
+def northwest_territories_capabilities() -> CapabilityRegistry:
     """The capabilities of the Northwest Territories package list; never register into it."""
     registry = CapabilityRegistry()
-    nt_packages().register_capabilities(registry)
+    northwest_territories_packages().register_capabilities(registry)
     return registry
 
 
 @cache
-def nt_parameter_parsers() -> ParameterParserRegistry:
+def northwest_territories_parameter_parsers() -> ParameterParserRegistry:
     """The parameter parsers of the Northwest Territories package list; never register into it."""
     registry = ParameterParserRegistry()
-    nt_packages().register_parameter_parsers(registry)
+    northwest_territories_packages().register_parameter_parsers(registry)
     return registry
