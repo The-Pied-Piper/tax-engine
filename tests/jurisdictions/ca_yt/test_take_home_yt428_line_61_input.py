@@ -1,93 +1,83 @@
-"""YT428 (2025) line 61's input, which a salary-only caller does not give.
+"""YT428 (2025) line 61's input, as the Yukon take-home manifest part declares it.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 61: Territorial foreign tax credit (complete
-Form T2036)". Form T2036 is not built, so the line is one optional input, left blank by a salary-
-only caller and read as 0 by line 62. Line 62 at $30,000 is 280.59 with the line left out and
-180.59 with a line 61 of 100.00."""
+Form text (Form YT428, CRA 5011-c-25e.txt): "Line 61: Territorial foreign tax credit (complete Form T2036)". A salary-only caller has none, so a request that leaves the line out is read
+as blank. The real part is loaded under a test-local header and form, as the take-home header is
+another part.
+"""
 
 from __future__ import annotations
 
-from decimal import Decimal
+import shutil
 from pathlib import Path
-from typing import Any
-
-import pytest
-import yaml
 
 import tax_engine.jurisdictions.ca_yt
+from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61
-from tests.jurisdictions.ca_yt.conftest import TakeHomeService
-from tests.jurisdictions.ca_yt.support import yukon_kinds
-from tests.jurisdictions.ca_yt.tax_support import CHAIN_62, HEADER, compute, form, value
+from tests.jurisdictions.ca_yt.credits_support import HEADER
+from tests.jurisdictions.ca_yt.support import (
+    yukon_kinds,
+    yukon_packages,
+    yukon_units,
+)
 from tests.kinds import non_negative
+from tests.manifest_support import input_named, inputs_of
 
-D = Decimal
-YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
-PART_NAME = "yt428_line_61_input.yaml"
-OUTPUTS = ["ca-yt/yt428_tax_line_62"]
-CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
-    ("30000", {}, {"ca-yt/yt428_tax_line_62": "280.59"}),
-    (
-        "30000",
-        {"ca-yt/yt428_territorial_foreign_tax_credit_line_61": "100.00"},
-        {"ca-yt/yt428_tax_line_62": "180.59"},
-    ),
-]
-KINDS: list[tuple[str, AmountKind]] = [
-    (
-        "ca-yt/yt428_territorial_foreign_tax_credit_line_61",
-        YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61,
-    ),
-]
-
-
-def _sheet(
-    take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
-) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *CHAIN_62)
-    return compute(service, salary, given)
+IDENTIFIER = "ca-yt/yt428_territorial_foreign_tax_credit_line_61"
+PRINTED_BASIS = "Line 61: Territorial foreign tax credit (complete Form T2036)"
+PART = (
+    Path(tax_engine.jurisdictions.ca_yt.__file__).parent
+    / "manifests"
+    / "2025"
+    / "yt428_line_61_input.yaml"
+)
+FORM = """\
+form:
+  name: ca-yt/yt428
+  required: true
+  exports:
+    - ca/total_income
+capabilities: []
+"""
 
 
-@pytest.mark.parametrize(("salary", "given", "expected"), CASES)
-def test_the_line_figures(
-    take_home_service: TakeHomeService,
-    salary: str,
-    given: dict[str, str],
-    expected: dict[str, str],
-) -> None:
-    sheet = _sheet(take_home_service, salary, given)
-
-    for identifier, amount in expected.items():
-        assert value(sheet, identifier) == D(amount)
-
-
-def test_the_part_is_what_the_form_prints() -> None:
-    part = yaml.safe_load((YT_PARTS / PART_NAME).read_text(encoding="utf-8"))
-
-    assert part == {
-        "form": {"name": "ca-yt/yt428"},
-        "inputs": [
-            {
-                "name": "ca-yt/yt428_territorial_foreign_tax_credit_line_61",
-                "title": "Territorial foreign tax credit (complete Form T2036)",
-                "reference": "61",
-                "unit": "ca/cad",
-                "required": False,
-                "default": None,
-                "basis": "Line 61: Territorial foreign tax credit (complete Form T2036)",
-            }
-        ],
-    }
+def _manifest(tmp_path: Path) -> Manifest:
+    folder = tmp_path / "manifest"
+    folder.mkdir()
+    (folder / "header.yaml").write_text(HEADER)
+    shutil.copy(PART, folder / PART.name)
+    (folder / "form.yaml").write_text(FORM)
+    source = YamlJurisdictionSource(
+        yukon_packages().roots(),
+        yukon_kinds(),
+        yukon_units(),
+    )
+    return source.load(folder)
 
 
-@pytest.mark.parametrize(("identifier", "constant"), KINDS)
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(
-    identifier: str, constant: AmountKind
-) -> None:
-    kind = yukon_kinds().kind(identifier)
+def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> None:
+    manifest = _manifest(tmp_path)
 
-    assert kind is constant
+    assert list(inputs_of(manifest)) == [IDENTIFIER]
+    declaration = input_named(manifest, IDENTIFIER)
+    assert not declaration.required
+    assert declaration.basis == PRINTED_BASIS
+    assert declaration.title == "Territorial foreign tax credit (complete Form T2036)"
+    assert declaration.reference == "61"
+    assert declaration.unit == "ca/cad"
+
+
+def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> None:
+    declaration = input_named(_manifest(tmp_path), IDENTIFIER)
+    default = declaration.default_artifact(yukon_kinds().kind(IDENTIFIER))
+
+    assert default is not None and default.is_blank
+
+
+def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+    kind = yukon_kinds().kind(IDENTIFIER)
+
+    assert kind is YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61
     assert isinstance(kind, AmountKind)
-    assert kind.value_type is Decimal
     assert non_negative(kind)

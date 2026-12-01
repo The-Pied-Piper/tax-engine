@@ -18,6 +18,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_CREDITS_TOTAL_LINE_56
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
@@ -71,6 +72,25 @@ def test_the_line_figures(
 
     for identifier, amount in expected.items():
         assert value(sheet, identifier) == D(amount)
+
+
+def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t
+        for t in sheet.trace
+        if isinstance(t, SumLine) and t.output is kinds.kind("ca-yt/yt428_credits_total_line_56")
+    ]
+    assert [(kind.identifier, amount) for kind, amount in line.parts] == [
+        ("ca-yt/yt428_non_refundable_credits_line_53", D("1241.84")),
+        ("ca-yt/yt428_dividend_tax_credit_line_54", D("0")),
+        ("ca-yt/yt428_minimum_tax_carryover_line_55", D("0.00")),
+    ]
+    assert line.total == D("1241.84")
 
 
 def test_the_part_is_what_the_form_prints() -> None:

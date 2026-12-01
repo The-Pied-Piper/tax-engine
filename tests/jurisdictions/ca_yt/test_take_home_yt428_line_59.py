@@ -16,6 +16,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_TAX_LINE_59
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
@@ -56,6 +57,24 @@ def test_the_line_figures(
 
     for identifier, amount in expected.items():
         assert value(sheet, identifier) == D(amount)
+
+
+def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t
+        for t in sheet.trace
+        if isinstance(t, SumLine) and t.output is kinds.kind("ca-yt/yt428_tax_line_59")
+    ]
+    assert [(kind.identifier, amount) for kind, amount in line.parts] == [
+        ("ca-yt/yt428_tax_line_57", D("280.59")),
+        ("ca-yt/yt428_additional_tax_minimum_tax_line_58", D("0.00")),
+    ]
+    assert line.total == D("280.59")
 
 
 def test_the_part_is_what_the_form_prints() -> None:

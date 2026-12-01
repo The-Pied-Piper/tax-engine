@@ -19,6 +19,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SubtractedNotBelowZeroLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_TAX_LINE_62
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
@@ -80,6 +81,23 @@ def test_the_line_figures(
 
     for identifier, amount in expected.items():
         assert value(sheet, identifier) == D(amount)
+
+
+def test_the_trace_is_one_floored_subtraction(take_home_service: TakeHomeService) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t
+        for t in sheet.trace
+        if isinstance(t, SubtractedNotBelowZeroLine)
+        and t.output is kinds.kind("ca-yt/yt428_tax_line_62")
+    ]
+    assert line.minuend.identifier == "ca-yt/yt428_tax_line_59"
+    assert line.minuend_amount == D("280.59")
+    assert line.subtrahend.identifier == "ca-yt/yt428_territorial_foreign_tax_credit_line_61"
+    assert line.subtrahend_amount == D("0")
+    assert line.result == D("280.59")
 
 
 def test_the_part_is_what_the_form_prints() -> None:
