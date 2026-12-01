@@ -145,3 +145,9 @@ NU428_PENSION_INCOME_AMOUNT_LINE_27 = AmountKind.declare(
 """Pension income amount, NU428 line 27 and line 58360 "Pension income amount (amount from line
 31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
 a blank input is read as blank."""
+
+NU428_CAREGIVER_AMOUNT_LINE_28 = AmountKind.declare(
+    CATALOG, "nu428_caregiver_amount_line_28", non_negative=True
+)
+"""Caregiver amount, NU428 line 28 and line 58400 "Caregiver amount (use Worksheet NU428)": the
+amount as the filer gives it, an optional input; a blank input is read as blank."""
