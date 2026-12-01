@@ -230,3 +230,9 @@ NU428_MEDICAL_EXPENSES_RATE_AMOUNT_LINE_41 = AmountKind.declare(
 )
 """Net income multiplied by 3%, NU428 line 41 "Line 39 multiplied by the percentage from line
 40": line 39 times the printed line 40 rate, rounded half-up to the cent."""
+
+NU428_MEDICAL_EXPENSES_LIMITED_AMOUNT_LINE_42 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_limited_amount_line_42", non_negative=True
+)
+"""Line 41 limited to $2,834, NU428 line 42 "Enter whichever is less: $2,834 or the amount on
+line 41": the lesser of the printed $2,834 and line 41."""
