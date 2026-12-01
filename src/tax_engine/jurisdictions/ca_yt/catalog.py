@@ -426,3 +426,19 @@ YT428_TAX_LINE_57 = AmountKind.declare(CATALOG, "yt428_tax_line_57", non_negativ
 """Yukon tax after the credits, YT428 line 57 "Line 57: Line 52 minus line 56 (if negative, enter
 "0") =": the tax before credits less the credits, not below 0."""
 
+
+YT428_T691_AMOUNT_LINE_58 = AmountKind.declare(
+    CATALOG, "yt428_t691_amount_line_58", non_negative=True
+)
+"""Form T691 amount, YT428 line 58 "Line 58: Amount from line 14 of Part 7 of Form T691 multiplied
+by 43.9% =": the amount from line 14 of Part 7 of Form T691, a record total of the T691's export
+(`ca/t691_additional_taxes_for_minimum_tax_carryover_line_14`), 0 for a salary-only caller; the
+43.9% is applied by the next step."""
+
+
+YT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_58 = AmountKind.declare(
+    CATALOG, "yt428_additional_tax_minimum_tax_line_58", non_negative=True
+)
+"""Yukon additional tax for minimum tax purposes, YT428 line 58 "Amount from line 14 of Part 7 of
+Form T691 multiplied by 43.9% =": calculated, the Form T691 amount multiplied by 43.9%."""
+
