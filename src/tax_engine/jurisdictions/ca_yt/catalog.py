@@ -105,3 +105,13 @@ YT428_EI_PREMIUMS_LINE_19 = AmountKind.declare(
 """Amount from line 31200 of your return, YT428 line 19 and line 58300: a copy of T1 line
 31200, read
 as the total of the records `ca/t2204.t2204_line_16` (the amount on the return)."""
+
+
+YT428_EI_PREMIUMS_ON_SELF_EMPLOYMENT_LINE_20 = AmountKind.declare(
+    CATALOG, "yt428_ei_premiums_on_self_employment_line_20", non_negative=True
+)
+"""Amount from line 31217 of your return, YT428 line 20 and line 58305: a copy of T1 line
+31217, read
+as the total of the records
+`ca/t1_lines_copied_by_provinces.ei_premiums_on_self_employment_line_31217` (0 for a salary-only
+caller)."""
