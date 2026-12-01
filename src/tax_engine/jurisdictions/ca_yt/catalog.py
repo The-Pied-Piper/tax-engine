@@ -115,3 +115,11 @@ YT428_EI_PREMIUMS_ON_SELF_EMPLOYMENT_LINE_20 = AmountKind.declare(
 as the total of the records
 `ca/t1_lines_copied_by_provinces.ei_premiums_on_self_employment_line_31217` (0 for a salary-only
 caller)."""
+
+
+YT428_CANADA_EMPLOYMENT_AMOUNT_LINE_21 = AmountKind.declare(
+    CATALOG, "yt428_canada_employment_amount_line_21", non_negative=True
+)
+"""Canada employment amount, YT428 line 21 and line 58310: a copy of T1 line 31260, read as the
+total of the records
+`ca/t1_personal_amounts_copied_by_provinces.canada_employment_amount`."""
