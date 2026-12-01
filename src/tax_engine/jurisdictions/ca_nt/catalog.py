@@ -390,3 +390,10 @@ NT428_NON_REFUNDABLE_CREDITS_LINE_55 = AmountKind.declare(
 """Northwest Territories non-refundable tax credits from line 51, NT428 line 55 "Line 55: Northwest
 Territories non-refundable tax credits from line 51": a copy of line 51, read across the forms as
 the total of the credits form's line 51 export."""
+
+NT428_DIVIDEND_TAX_CREDIT_LINE_56 = AmountKind.declare(
+    CATALOG, "nt428_dividend_tax_credit_line_56", non_negative=True
+)
+"""Northwest Territories dividend tax credit, NT428 line 56 and line 61520 "Line 56 and line 61520:
+Northwest Territories dividend tax credit (use Worksheet NT428)": the amount as the filer gives it,
+an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""

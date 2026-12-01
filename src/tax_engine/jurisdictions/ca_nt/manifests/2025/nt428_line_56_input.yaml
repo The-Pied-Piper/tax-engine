@@ -1,0 +1,16 @@
+# NT428 (2025) line 56's input, which a salary-only caller does not give.
+# Line 56: "Line 56 and line 61520: Northwest Territories dividend tax credit (use Worksheet NT428)"
+# (Form NT428, CRA 5012-C). The Worksheet NT428 behind this line exists only to compute a credit a
+# salary-only caller leaves empty, so it is not built and the line is taken as one optional input. A
+# request that leaves the line out is read as blank; the step that reads line 56 (line 58) reads
+# that blank as 0.
+form:
+  name: ca-nt/nt428
+inputs:
+  - name: ca-nt/nt428_dividend_tax_credit_line_56
+    title: "Northwest Territories dividend tax credit (use Worksheet NT428)"
+    reference: "56"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 56 and line 61520: Northwest Territories dividend tax credit (use Worksheet NT428)"
