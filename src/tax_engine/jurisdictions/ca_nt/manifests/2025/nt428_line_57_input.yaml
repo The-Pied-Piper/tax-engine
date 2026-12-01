@@ -1,0 +1,16 @@
+# NT428 (2025) line 57's input, which a salary-only caller does not give.
+# Line 57: "Line 57 and line 61540: Amount from line 40427 of your return multiplied by 45% =" (Form
+# NT428, CRA 5012-C). The line is the minimum tax carryover of the return (line 40427) at the
+# printed rate. A salary-only filer has no minimum tax carryover, so the line is taken as one
+# optional input, never hardcoded to 0. A request that leaves the line out is read as blank; the
+# step that reads line 57 (line 58) reads that blank as 0. The form prints no label for the line, so
+# the input has no title.
+form:
+  name: ca-nt/nt428
+inputs:
+  - name: ca-nt/nt428_minimum_tax_carryover_line_57
+    reference: "57"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 57 and line 61540: Amount from line 40427 of your return multiplied by 45% ="
