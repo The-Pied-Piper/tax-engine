@@ -151,3 +151,9 @@ NU428_CAREGIVER_AMOUNT_LINE_28 = AmountKind.declare(
 )
 """Caregiver amount, NU428 line 28 and line 58400 "Caregiver amount (use Worksheet NU428)": the
 amount as the filer gives it, an optional input; a blank input is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_29 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_29", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 29 "Line 29: Add lines 26 to 28. = ^": line 25 (line 26
+copies it) plus the optional lines 27 and 28 read as 0 when blank."""
