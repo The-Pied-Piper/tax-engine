@@ -16,3 +16,10 @@ CATALOG = ArtifactCatalog(Namespace(NAMESPACE))
 BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non_negative=True)
 """Basic personal amount, NU428 line 9 "Line 9 and line 58040: Basic personal amount Claim $19,274":
 the printed $19,274, claimed whole and not income-tested."""
+
+NU428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
+    CATALOG, "nu428_age_amount_line_10", non_negative=True
+)
+"""Age amount, NU428 line 10 "Line 10 and line 58080: Age amount (if you were born in 1960 or
+earlier) (use Worksheet NU428) (maximum $12,303)": the amount as the filer gives it, an optional
+input; a blank input is read as blank."""
