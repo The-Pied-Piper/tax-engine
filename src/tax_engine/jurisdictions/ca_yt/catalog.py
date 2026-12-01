@@ -53,3 +53,12 @@ from line 30425 of your return), YT428 line 13 "Line 13 and line 58170: Caregive
 spouse or common-law partner, or eligible dependant age 18 or older (amount from line 30425 of
 your return)": the amount as the filer gives it, an optional input; a blank input is read as
 blank."""
+
+
+YT428_CAREGIVER_INFIRM_DEPENDANTS_AMOUNT_LINE_14 = AmountKind.declare(
+    CATALOG, "yt428_caregiver_infirm_dependants_amount_line_14", non_negative=True
+)
+"""Caregiver amount for infirm dependants age 18 or older (amount from line 30450 of your return),
+YT428 line 14 "Line 14 and line 58180: Caregiver amount for infirm dependants age 18 or older
+(amount from line 30450 of your return)": the amount as the filer gives it, an optional input; a
+blank input is read as blank."""
