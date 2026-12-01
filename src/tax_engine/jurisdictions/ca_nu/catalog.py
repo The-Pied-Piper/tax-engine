@@ -138,3 +138,10 @@ NU428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
 )
 """Nunavut credits subtotal, NU428 line 25 "Line 25: Line 19 plus line 24 = ^": line 19 plus line
 24, the personal credits and the CPP and EI credits; line 26 is a copy of it."""
+
+NU428_PENSION_INCOME_AMOUNT_LINE_27 = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_line_27", non_negative=True
+)
+"""Pension income amount, NU428 line 27 and line 58360 "Pension income amount (amount from line
+31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
+a blank input is read as blank."""
