@@ -18,7 +18,7 @@ enter 8%. If not, enter 4%."; "Line 27: Line 25 multiplied by the percentage fro
 28: Line 22 minus line 27 (if negative, enter "0")". Line 18 reads line 16, the family working
 income (the salary); line 25 reads line 23, the adjusted family net income (the salary less the
 Schedule 8 enhanced contributions). The built form ends at line 28: the disability supplement
-(lines 29 to 42, with their own Nunavut figures) is not modelled.
+(lines 29 onward, with their own Nunavut figures) is not modelled.
 """
 
 from __future__ import annotations

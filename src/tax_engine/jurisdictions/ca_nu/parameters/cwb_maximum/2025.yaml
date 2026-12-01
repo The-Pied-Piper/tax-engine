@@ -1,5 +1,5 @@
-# Nunavut Schedule 6 (5014-S6, 2025 edition) line 21: Line 21: If you had an eligible spouse or an eligible dependant, enter $2,435. If not, enter $1,621.
-# The filer takes the "If not" branch where the line prints one: the printed $1,621 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line
+# Nunavut Schedule 6 (5014-S6, 2025 edition) line 21: If you had an eligible spouse or an eligible dependant, enter $2,435. If not, enter $1,621.
+# The filer takes the "If not" branch where the line prints one; here, the printed $1,621 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line
 # 21 has no step of its own; line 22 takes the lesser of line 20 and it. It replaces `ca/cwb_maximum` in the Nunavut manifest's import of
 # Schedule 6. A dollars-and-cents figure, so it rounds half-up to the cent.
 family: ca-nu/cwb_maximum

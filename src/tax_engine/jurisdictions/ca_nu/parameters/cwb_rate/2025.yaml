@@ -1,7 +1,7 @@
-# Nunavut Schedule 6 (5014-S6, 2025 edition) line 19: Line 19: Rate 14%
-# The filer takes the "If not" branch where the line prints one: the printed 14%, held as a rate of 0.14, so line
+# Nunavut Schedule 6 (5014-S6, 2025 edition) line 19: Rate 14%
+# The filer takes the "If not" branch where the line prints one; here, the printed 14%, held as a rate of 0.14, so line
 # 19 has no step of its own; line 20 ("Line 18 multiplied by the percentage from line 19") applies it to line 18. It replaces `ca/cwb_rate` in the Nunavut manifest's import of
-# Schedule 6. A dollars-and-cents figure, so it rounds half-up to the cent.
+# Schedule 6. The product it feeds rounds half-up to the cent.
 family: ca-nu/cwb_rate
 tax_year: 2025
 kind: rate
