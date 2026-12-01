@@ -45,3 +45,8 @@ day."""
 T2222_LINE_3 = AmountKind.declare(CATALOG, "t2222_line_3", non_negative=True)
 """Line 3 of Form T2222, "Line 1 plus line 2": the basic and the additional residency amounts
 added."""
+
+T2222_LINE_5 = AmountKind.declare(CATALOG, "t2222_line_5", non_negative=True)
+"""Line 5 of Form T2222, "Line 3 minus line 4 (if negative, enter "0")": line 3 less the special
+work site benefits of line 4, read as 0 when line 4 is blank. Line 11 ("Line 5 plus line 10") is this
+amount, as Zone B is not built."""
