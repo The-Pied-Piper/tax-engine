@@ -18,13 +18,13 @@ SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parse
 FAMILY = "ca-nu/cent_rounding"
 SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
+    " against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026)"
-    " does not print this figure and the 2026 form is not yet published, so it is "
-    "unconfirmed."
+    "# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul"
+    " 2026) does not print this figure and the 2026 form is not yet published, so "
+    "it is unconfirmed."
 )
 
 

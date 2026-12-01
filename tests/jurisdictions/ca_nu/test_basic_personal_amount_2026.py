@@ -18,13 +18,14 @@ SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parse
 FAMILY = "ca-nu/basic_personal_amount"
 SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form "
-    "text when CRA publishes it."
+    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 "
+    "form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: figure as printed in T4127 (Jan 2026) Table 8.1, Nunavut row (basic "
-    "personal amount 19,659; indexation 2.0%; 19,274 x 1.02 = 19,659.48, nearest dollar "
-    "half up); the July 2026 update changes nothing for Nunavut; no rounding applied here."
+    "# Derivation: figure as printed in T4127 (Jan 2026) Table 8.1, Nunavut row "
+    "(basic personal amount 19,659; indexation 2.0%; 19,274 x 1.02 = 19,659.48, "
+    "nearest dollar half up); the July 2026 update changes nothing for Nunavut; no "
+    "rounding applied here."
 )
 
 

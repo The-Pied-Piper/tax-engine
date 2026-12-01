@@ -22,18 +22,19 @@ SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parse
 FAMILY = "ca-nu/brackets"
 SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form "
-    "text when CRA publishes it."
+    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 "
+    "form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: thresholds and rates as printed in T4127 (Jan 2026) Table 8.1, Nunavut "
-    "row (55,801 / 111,602 / 181,439; 4% / 7% / 9% / 11.5%; the July 2026 update changes "
-    "nothing for Nunavut); tax_at_start calculated as the cumulative tax on the earlier "
-    "brackets, rounded half-up to the cent (reproduces the 2025 printed constants), "
-    "because the 2026 line 7 constants are not yet published: column 2 = 55,801 x 4% = "
-    "2,232.04; column 3 = 2,232.04 + 55,801 x 7% (3,906.07) = 6,138.11; column 4 = "
-    "6,138.11 + 69,837 x 9% (6,285.33) = 12,423.44. T4127 prints the constants KP "
-    "1,674 / 3,906 / 8,442, which agree to the dollar."
+    "# Derivation: thresholds and rates as printed in T4127 (Jan 2026) Table 8.1, "
+    "Nunavut row (55,801 / 111,602 / 181,439; 4% / 7% / 9% / 11.5%; the July 2026 "
+    "update changes nothing for Nunavut); tax_at_start calculated as the cumulative"
+    " tax on the earlier brackets, rounded half-up to the cent (reproduces the 2025"
+    " printed constants), because the 2026 line 7 constants are not yet published: "
+    "column 2 = 55,801 x 4% = 2,232.04; column 3 = 2,232.04 + 55,801 x 7% "
+    "(3,906.07) = 6,138.11; column 4 = 6,138.11 + 69,837 x 9% (6,285.33) = "
+    "12,423.44. T4127 prints the constants KP 1,674 / 3,906 / 8,442, which agree to"
+    " the dollar."
 )
 COLUMNS = [
     (D("0.00"), D("0.04"), D("0.00")),
