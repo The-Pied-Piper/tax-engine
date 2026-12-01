@@ -409,12 +409,23 @@ def sheet(worksheets: dict[str, tuple[Worksheet, ...]], form: str) -> Worksheet:
     return found
 
 
+# Lines the T1 copies from the T1 personal amounts copied by provinces form, which works them out.
+MOVED_LINES = {"30000", "31260 income", "31260"}
+PERSONAL_AMOUNTS = "ca/t1_personal_amounts_copied_by_provinces"
+
+
+def line_value(worksheets: dict[str, tuple[Worksheet, ...]], line: str) -> Decimal:
+    """The value of T1 line `line`, from the form that works it out."""
+    form = PERSONAL_AMOUNTS if line in MOVED_LINES else "ca/t1_tax_and_credits"
+    return sheet(worksheets, form).get(T1_AT_70000[line][0]).value
+
+
 def test_every_line_matches_the_printed_form(
     take_home_service: TakeHomeService,
 ) -> None:
-    t1 = sheet(run(take_home_service, "70000"), "ca/t1_tax_and_credits")
+    worksheets = run(take_home_service, "70000")
 
-    assert {line: t1.get(kind).value for line, (kind, _) in T1_AT_70000.items()} == {
+    assert {line: line_value(worksheets, line) for line in T1_AT_70000} == {
         line: D(figure) for line, (_, figure) in T1_AT_70000.items()
     }
 
@@ -422,11 +433,11 @@ def test_every_line_matches_the_printed_form(
 def test_every_dollar_line_is_printed_to_the_cent(take_home_service: TakeHomeService) -> None:
     # Decimal equality ignores scale, so a whole-dollar figure would pass the table above: every
     # dollar line is two decimals (line 71 is the printed whole-dollar bound and line 73 a rate).
-    t1 = sheet(run(take_home_service, "70000"), "ca/t1_tax_and_credits")
+    worksheets = run(take_home_service, "70000")
 
     assert {
-        line: t1.get(kind).value.as_tuple().exponent
-        for line, (kind, _) in T1_AT_70000.items()
+        line: line_value(worksheets, line).as_tuple().exponent
+        for line in T1_AT_70000
         if line not in PRINTED_AS_IS
     } == {line: -2 for line in T1_AT_70000 if line not in PRINTED_AS_IS}
 

@@ -1,4 +1,4 @@
-"""Test support for the NU428 credit lines (Form NU428, CRA 5014-C, lines 9 to 26).
+"""Test support for the NU428 credit lines (Form NU428, CRA 5014-C, lines 9 to 52).
 
 Every line test builds the engine over the real part of its line under a test-local header and a
 test-local form declaration that exports the line it reads, because the shared scaffold owns the
@@ -50,7 +50,8 @@ def compute(
     kinds = nunavut_kinds()
     inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        inputs.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
     worksheets = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(inputs))
     )

@@ -21,7 +21,7 @@ from tests.jurisdictions.ca_on.conftest import TakeHomeService
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-PART = "t1_taxable_income_line_25700_inputs.yaml"
+PART = "t1_deductions_from_net_income_line_25700_inputs.yaml"
 LINES = {
     "24400": (
         "58",
@@ -57,7 +57,7 @@ outputs: []
 capabilities: []
 """
 FORM = (
-    "form:\n  name: ca/t1_taxable_income\n  required: true\n  exports:\n"
+    "form:\n  name: ca/t1_deductions_from_net_income\n  required: true\n  exports:\n"
     + "".join(f"    - {name}\n" for name in NAMES.values())
     + "capabilities: []\n"
 )

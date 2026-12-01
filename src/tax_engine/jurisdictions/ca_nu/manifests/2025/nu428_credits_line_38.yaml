@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) line 38: "Line 38 and line 58689: Amount from line 33099 of your return".
+# A copy of T1 line 33099, which the T1 owns, so the one step is core/record_total over its export (a form reads another
+# form's export only as a record list), as ca-nl/nl428_credits does. A salary-only caller has no such amount, so the total is 0.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 33099 of your return"
+    reference: "38"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.medical_expenses_line_33099
+    produces:
+      output: ca-nu/nu428_medical_expenses_line_38
