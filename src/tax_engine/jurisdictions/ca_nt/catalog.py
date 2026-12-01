@@ -25,3 +25,9 @@ NT428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
 """Lower bound of the column, Form NT428 line 3 "Column 1: Line 1 is $51,964 or less / Line 3:
 0.00" (51,964.00; 103,930.00; 168,967.00): the printed lower bound of the column of lines 2 to 8
 that line 1 falls in."""
+
+NT428_TAXABLE_INCOME_OVER_LOWER_BOUND_LINE_4 = AmountKind.declare(
+    CATALOG, "nt428_taxable_income_over_lower_bound_line_4", non_negative=True
+)
+"""Taxable income over the lower bound, NT428 line 4 "Line 4: Line 2 minus line 3 (cannot be
+negative)": line 1 minus line 3, not below zero."""
