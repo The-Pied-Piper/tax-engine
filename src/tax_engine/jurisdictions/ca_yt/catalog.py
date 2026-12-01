@@ -19,3 +19,11 @@ YT428_BASIC_PERSONAL_AMOUNT_LINE_9 = AmountKind.declare(
 """Basic personal amount, YT428 line 9 and line 58040: a copy of T1 line 30000 (maximum $16,129),
 read as the total of the records
 `ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount`."""
+
+
+YT428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
+    CATALOG, "yt428_age_amount_line_10", non_negative=True
+)
+"""Age amount (amount from line 30100 of your return) (maximum $9,028), YT428 line 10 "Line 10 and
+line 58080: Age amount (amount from line 30100 of your return) (maximum $9,028)": the amount as
+the filer gives it, an optional input; a blank input is read as blank."""
