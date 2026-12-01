@@ -191,3 +191,10 @@ NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_LINE_34 = AmountKind.declare(
 """Tuition, education, and textbook amounts, NU428 line 34 and line 58560 "Your tuition,
 education, and textbook amounts (attach Schedule NU(S11))": the amount as the filer gives it,
 an optional input; a blank input is read as blank."""
+
+NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_TRANSFERRED_LINE_35 = AmountKind.declare(
+    CATALOG, "nu428_tuition_education_and_textbook_amounts_transferred_line_35", non_negative=True
+)
+"""Tuition, education, and textbook amounts transferred from a child or grandchild, NU428 line 35
+and line 58600: the amount as the filer gives it, an optional input; a blank input is read as
+blank."""
