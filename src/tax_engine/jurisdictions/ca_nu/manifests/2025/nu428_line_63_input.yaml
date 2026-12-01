@@ -1,0 +1,15 @@
+# NU428 (2025) line 63's input, which a salary-only caller does not give.
+# Line 63: "Line 63: Territorial foreign tax credit (complete Form T2036)" (Form NU428, CRA 5014-C).
+# Form T2036 is not built, so the line is taken as one optional input, as the form takes it. A
+# request that leaves the line out is read as blank; the step that reads line 63 (line 64) reads
+# that blank as 0.
+form:
+  name: ca-nu/nu428
+inputs:
+  - name: ca-nu/nu428_territorial_foreign_tax_credit_line_63
+    title: "Territorial foreign tax credit (complete Form T2036)"
+    reference: "63"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 63: Territorial foreign tax credit (complete Form T2036)"

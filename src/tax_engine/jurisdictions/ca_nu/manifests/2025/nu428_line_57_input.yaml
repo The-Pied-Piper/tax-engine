@@ -1,0 +1,16 @@
+# NU428 (2025) line 57's input, which a salary-only caller does not give.
+# Line 57: "Line 57 and line 61520: Nunavut dividend tax credit (use Worksheet NU428)" (Form NU428,
+# CRA 5014-C). The Worksheet NU428 behind this line exists only to compute a credit a salary-only
+# caller leaves empty, so it is not built and the line is taken as one optional input. A request
+# that leaves the line out is read as blank; the step that reads line 57 (line 59) reads that blank
+# as 0.
+form:
+  name: ca-nu/nu428
+inputs:
+  - name: ca-nu/nu428_dividend_tax_credit_line_57
+    title: "Nunavut dividend tax credit (use Worksheet NU428)"
+    reference: "57"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 57 and line 61520: Nunavut dividend tax credit (use Worksheet NU428)"

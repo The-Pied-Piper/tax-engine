@@ -1,0 +1,15 @@
+# NU428 (2025) line 54's input, which a salary-only caller does not give.
+# Line 54: "Line 54 and line 61510: Nunavut tax on split income (complete Form T1206)" (Form NU428,
+# CRA 5014-C). Form T1206 is not built, so the line is taken as one optional input, as the form
+# takes it. A request that leaves the line out is read as blank; the step that reads line 54 (line
+# 55) reads that blank as 0.
+form:
+  name: ca-nu/nu428
+inputs:
+  - name: ca-nu/nu428_tax_on_split_income_line_54
+    title: "Nunavut tax on split income (complete Form T1206)"
+    reference: "54"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 54 and line 61510: Nunavut tax on split income (complete Form T1206)"
