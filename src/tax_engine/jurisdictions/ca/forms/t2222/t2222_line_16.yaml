@@ -1,0 +1,21 @@
+# T2222 (2025) line 16: "Line 14 plus line 15." Lines 14 and 15 are inputs because the trip charts
+# are not built; each blank is read as 0, so a filer with no trips has a travel deduction of 0.
+# Line 18 ("Enter the amount from line 16 in Step 3") is a pure copy and has no part of its own.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/sum
+    title: "Travel deduction"
+    reference: "16"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/t2222_line_14
+        - ca/t2222_line_15
+    blank:
+      ca/t2222_line_14: "0"
+      ca/t2222_line_15: "0"
+    produces:
+      output: ca/t2222_line_16
