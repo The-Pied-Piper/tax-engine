@@ -372,3 +372,10 @@ NT428_NON_REFUNDABLE_CREDITS_LINE_51 = AmountKind.declare(
 )
 """Northwest Territories non-refundable tax credits, NT428 line 51 and line 61500 "Line 47 plus line
 50 Enter this amount on line 55": line 47 plus line 50, exported for line 55."""
+
+NT428_TAX_ON_SPLIT_INCOME_LINE_53 = AmountKind.declare(
+    CATALOG, "nt428_tax_on_split_income_line_53", non_negative=True
+)
+"""Northwest Territories tax on split income, NT428 line 53 and line 61510 "Line 53 and line 61510:
+Northwest Territories tax on split income (complete Form T1206)": the amount as the filer gives it,
+an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
