@@ -414,3 +414,10 @@ non-refundable credits (line 55) plus the dividend tax credit and the minimum ta
 NT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "nt428_tax_line_59", non_negative=True)
 """Northwest Territories tax after the credits, NT428 line 59 "Line 59: Line 54 minus line 58 (if
 negative, enter "0") =": the tax before credits less the credits, not below 0."""
+
+NT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_60 = AmountKind.declare(
+    CATALOG, "nt428_additional_tax_minimum_tax_line_60", non_negative=True
+)
+"""Northwest Territories additional tax for minimum tax purposes, NT428 line 60 "Line 60: Amount
+from Line 14 of Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an
+optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
