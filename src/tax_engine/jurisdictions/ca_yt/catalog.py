@@ -398,3 +398,19 @@ YT428_DIVIDEND_TAX_CREDIT_LINE_54 = AmountKind.declare(
 tax credit (use Worksheet YT428)": the amount as the filer gives it, an optional input; a blank
 input is read as blank, and the sum that reads it reads it as 0."""
 
+
+YT428_MINIMUM_TAX_CARRYOVER_AMOUNT_LINE_55 = AmountKind.declare(
+    CATALOG, "yt428_minimum_tax_carryover_amount_line_55", non_negative=True
+)
+"""Yukon minimum tax carryover amount, YT428 line 55 and line 61540 "Amount from line 40427 of your
+return": the amount from line 40427 of the T1 return, box A of the line, a record total of the T1's
+export (`ca/minimum_tax_carryover_line_40427`), 0 for a salary-only caller; the 44.14% is applied by
+the next step."""
+
+
+YT428_MINIMUM_TAX_CARRYOVER_LINE_55 = AmountKind.declare(
+    CATALOG, "yt428_minimum_tax_carryover_line_55", non_negative=True
+)
+"""Yukon minimum tax carryover, YT428 line 55 and line 61540 "Amount from line 40427 of your return
+multiplied by 44.14% =": calculated, the amount from line 40427 multiplied by 44.14%."""
+
