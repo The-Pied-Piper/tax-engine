@@ -11,7 +11,7 @@ rates are in the dataset (`ca-on/health_premium_rows`, 2025.yaml). Rows that car
 from 200,000 to 200,600. A base exactly at a row's start falls in the lower row, as `band_for` does.
 
 The Return summary (the default form of the 2025 manifest, `return.yaml`) takes two steps, neither
-an export: (a) `core/record_total` of `ca/t1_taxable_income.taxable_income` into
+an export: (a) `core/record_total` of `ca/t1_deductions_from_net_income.taxable_income` into
 `ca-on/return_taxable_income`, and (b) `core/amount_by_band_rate` over that and the dataset into
 `ca-on/return_health_premium_slope`. The edge figures are run with the taxable income given
 directly (as test_take_home_on428_line_5.py does) and step (b) written in a test-local form; one

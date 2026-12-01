@@ -1,0 +1,19 @@
+# Form NT428 (Northwest Territories Tax, CRA 5012-C) Part A, line 7. Each of the four columns prints
+# "Line 7: <figure>" (0.00, 3,065.88, 7,534.95 and 15,469.47) under its column heading (the four
+# columns of line 1 are listed in nt428_line_3.yaml). The step takes the figure of the column that
+# line 1 falls in, as printed, and does not compute it from the rates. The form prints no title for
+# line 7.
+#
+# Line 2 is a copy of line 1 and has no step of its own: line 7 reads line 1 directly.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/bracket_column_tax_at_start
+    reference: "7"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/brackets
+    consumes:
+      base: ca-nt/nt428_taxable_income_line_1
+    produces:
+      output: ca-nt/nt428_bracket_tax_at_start_line_7

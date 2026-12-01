@@ -115,7 +115,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/t1_taxable_income.taxable_income
+      records: ca/t1_deductions_from_net_income.taxable_income
     produces:
       output: ca-on/return_taxable_income
   - name: core/amount_by_band_rate
