@@ -1,0 +1,16 @@
+# Form NT428 (CRA 5012-C) line 44: "Line 44 and line 58769: Line 42 plus line 43 = ^". Line 42 is the medical expenses over the limit (nt428_credits_line_42.yaml) and line 43 a linked record total
+# (nt428_credits_line_43.yaml); neither is ever blank, so the step has no blank rule.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/sum
+    reference: "44"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_medical_expenses_over_limit_line_42
+        - ca-nt/nt428_other_dependants_medical_expenses_line_43
+    produces:
+      output: ca-nt/nt428_medical_expenses_allowable_line_44

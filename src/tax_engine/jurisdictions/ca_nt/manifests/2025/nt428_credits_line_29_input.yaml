@@ -1,0 +1,13 @@
+# NT428 (2025) input a salary-only caller does not give.
+# Line 29: "Line 29 and line 58440: Disability amount for self (claim $14,469 or, if you were under 18 years of age, use
+# Worksheet NT428)" (Form NT428, CRA 5012-C). The input is the eligibility claim, a count: 1 when the disability tax
+# credit is approved, 0 or blank when not, as ca-nl/nl428_credits line 40 takes it. A salary-only caller leaves it out, so
+# a request that omits it is read as blank; line 29 (nt428_credits_line_29.yaml) reads that blank as 0.
+form:
+  name: ca-nt/nt428_credits
+inputs:
+  - name: ca-nt/nt428_disability_amount_for_self_claimed_line_29
+    reference: "29"
+    required: false
+    default: null
+    basis: "Line 29 and line 58440: Disability amount for self (claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)"

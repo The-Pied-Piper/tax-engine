@@ -1,0 +1,11 @@
+# Northwest Territories disability amount for self, 2025 tax year (Form NT428 line 29 and line 58440): "Disability amount for self
+# (claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)". It is the amount claimed whole by a filer
+# 18 or older, so it takes the credit kind. Line 58440 is a dollars-and-cents box, so the amount rounds half-up to the
+# cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/disability_amount_self
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "14469"

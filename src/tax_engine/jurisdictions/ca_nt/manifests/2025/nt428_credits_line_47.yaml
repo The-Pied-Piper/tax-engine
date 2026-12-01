@@ -1,0 +1,14 @@
+# Form NT428 (CRA 5012-C) lines 46 and 47: "Line 46: Northwest Territories non-refundable tax credit rate 5.9% / Line 47 and line 58840: Line 45 multiplied by the percentage from line 46 = ^". Line 46 is a printed rate, held in the `ca-nt/credit_rate` dataset, so line 47 is one calculation: 5.9% of line 45,
+# rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/apply_rate
+    reference: "47"
+    unit: ca/cad
+    params:
+      rate: ca-nt/credit_rate
+    consumes:
+      base: ca-nt/nt428_credits_total_line_45
+    produces:
+      output: ca-nt/nt428_credits_at_rate_line_47

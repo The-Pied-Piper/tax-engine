@@ -173,3 +173,203 @@ NT428_CREDITS_SUBTOTAL_LINE_24 = AmountKind.declare(
 )
 """Northwest Territories credits subtotal, NT428 line 24 "Line 24: Line 18 plus line 23": line 18
 plus line 23, the personal credits and the CPP and EI credits; line 25 is a copy of it."""
+
+NT428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_26 = AmountKind.declare(
+    CATALOG, "nt428_pension_income_amount_claimed_line_26", non_negative=True
+)
+"""Pension income amount claimed, NT428 line 26 and line 58360 "Pension income amount (maximum
+$1,000)": the amount as the filer gives it, an optional input; a blank input is read as blank, and
+the line 26 step checks it against the printed maximum."""
+
+NT428_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "nt428_pension_income_amount_maximum", non_negative=True
+)
+"""Pension income amount maximum, printed on NT428 line 26 "(maximum $1,000)": the printed maximum,
+from the `ca-nt/pension_income_amount_maximum` dataset; the bound line 26 cannot pass."""
+
+NT428_PENSION_INCOME_AMOUNT_LINE_26 = AmountKind.declare(
+    CATALOG, "nt428_pension_income_amount_line_26", non_negative=True
+)
+"""Pension income amount, NT428 line 26 and line 58360 "Pension income amount (maximum $1,000)": the
+entered amount, passed on unchanged when it is at most the printed maximum, blank when left out;
+above the maximum it is refused, not capped."""
+
+NT428_CAREGIVER_AMOUNT_LINE_27 = AmountKind.declare(
+    CATALOG, "nt428_caregiver_amount_line_27", non_negative=True
+)
+"""Caregiver amount, NT428 line 27 and line 58400 "Caregiver amount (use Worksheet NT428)": the
+amount as the filer gives it, an optional input; a blank input is read as blank."""
+
+NT428_CREDITS_SUBTOTAL_LINE_28 = AmountKind.declare(
+    CATALOG, "nt428_credits_subtotal_line_28", non_negative=True
+)
+"""Northwest Territories credits subtotal, NT428 line 28 "Line 28: Add lines 25 to
+27. = ^": line 24 (line 25 copies it) plus the optional lines 26 and 27 read as 0 when blank."""
+
+NT428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_29 = CountKind.declare(
+    CATALOG, "nt428_disability_amount_for_self_claimed_line_29", non_negative=True
+)
+"""Disability amount for self claimed, NT428 line 29 and line 58440 "Disability amount for self
+(claim $14,469 or, if you were under 18 years of age, use Worksheet NT428)": the eligibility claim,
+1 when the disability tax credit is approved and the amount is claimed, read as blank when left
+out."""
+
+NT428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_CHECKED_LINE_29 = CountKind.declare(
+    CATALOG, "nt428_disability_amount_for_self_claimed_checked_line_29", non_negative=True
+)
+"""Disability amount for self claim, checked, NT428 line 29: the claim with a blank read as 0,
+refused above 1 so the amount cannot be claimed twice."""
+
+DISABILITY_AMOUNT_SELF = AmountKind.declare(CATALOG, "disability_amount_self", non_negative=True)
+"""Disability amount for self, NT428 line 29 "Disability amount for self (claim $14,469 or, if you
+were under 18 years of age, use Worksheet NT428)": the printed $14,469, the amount claimed when the
+disability tax credit is approved."""
+
+NT428_DISABILITY_AMOUNT_FOR_SELF_LINE_29 = AmountKind.declare(
+    CATALOG, "nt428_disability_amount_for_self_line_29", non_negative=True
+)
+"""Disability amount for self, NT428 line 29 and line 58440: the printed $14,469 when the claim is
+1, 0 when the claim is blank or 0. The under-18 alternative, Worksheet NT428, is not built."""
+
+NT428_DISABILITY_AMOUNT_TRANSFERRED_LINE_30 = AmountKind.declare(
+    CATALOG, "nt428_disability_amount_transferred_line_30", non_negative=True
+)
+"""Disability amount transferred from a dependant, NT428 line 30 and line 58480 "Disability
+amount transferred from a dependant (use Worksheet NT428)": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
+
+NT428_CREDITS_SUBTOTAL_LINE_31 = AmountKind.declare(
+    CATALOG, "nt428_credits_subtotal_line_31", non_negative=True
+)
+"""Northwest Territories credits subtotal, NT428 line 31 "Line 31: Add lines 28 to
+30. = ^": line 28 plus the optional lines 29 and 30 read as 0 when blank."""
+
+NT428_STUDENT_LOAN_INTEREST_LINE_32 = AmountKind.declare(
+    CATALOG, "nt428_student_loan_interest_line_32", non_negative=True
+)
+"""Interest paid on your student loans, NT428 line 32 and line 58520 "Interest paid on your
+student loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
+NT428_TUITION_AND_EDUCATION_AMOUNTS_LINE_33 = AmountKind.declare(
+    CATALOG, "nt428_tuition_and_education_amounts_line_33", non_negative=True
+)
+"""Tuition and education amounts, NT428 line 33 and line 58560 "Your tuition,
+education, and textbook amounts (attach Schedule NT(S11))": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
+
+NT428_TUITION_AND_EDUCATION_AMOUNTS_TRANSFERRED_LINE_34 = AmountKind.declare(
+    CATALOG, "nt428_tuition_and_education_amounts_transferred_line_34", non_negative=True
+)
+"""Tuition and education amounts transferred from a child or grandchild, NT428 line 34
+and line 58600: the amount as the filer gives it, an optional input; a blank input is read as
+blank."""
+
+NT428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_35 = AmountKind.declare(
+    CATALOG, "nt428_amounts_transferred_from_spouse_or_partner_line_35", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, NT428 line 35 and line 58640
+"(attach Schedule NT(S2))": the amount as the filer gives it, an optional input; a blank input
+is read as blank."""
+
+NT428_CREDITS_SUBTOTAL_LINE_36 = AmountKind.declare(
+    CATALOG, "nt428_credits_subtotal_line_36", non_negative=True
+)
+"""Northwest Territories credits subtotal, NT428 line 36 "Line 36: Add lines 31 to
+35. = ^": line 31 plus the student loan interest and the optional lines 33 to 35 read as 0 when
+blank."""
+
+NT428_MEDICAL_EXPENSES_LINE_37 = AmountKind.declare(
+    CATALOG, "nt428_medical_expenses_line_37", non_negative=True
+)
+"""Medical expenses, NT428 line 37 and line 58689 "Amount from line 33099 of your return": a
+record total of the T1's export (`ca/medical_expenses_line_33099`), 0 for a salary-only
+caller."""
+
+NT428_NET_INCOME_LINE_38 = AmountKind.declare(
+    CATALOG, "nt428_net_income_line_38", non_negative=True
+)
+"""Net income, NT428 line 38 "Amount from line 23600 of your return": a record total of the T1's
+net income (`ca/t1_taxable_income.net_income`, floored at 0)."""
+
+NT428_MEDICAL_EXPENSES_RATE_AMOUNT_LINE_40 = AmountKind.declare(
+    CATALOG, "nt428_medical_expenses_rate_amount_line_40", non_negative=True
+)
+"""Net income multiplied by 3%, NT428 line 40 "Line 38 multiplied by the percentage from line
+39": line 38 times the printed line 39 rate, rounded half-up to the cent."""
+
+NT428_MEDICAL_EXPENSES_LIMITED_AMOUNT_LINE_41 = AmountKind.declare(
+    CATALOG, "nt428_medical_expenses_limited_amount_line_41", non_negative=True
+)
+"""Line 40 limited to $2,834, NT428 line 41 "Enter whichever is less: $2,834 or the amount on
+line 40": the lesser of the printed $2,834 and line 40."""
+
+NT428_MEDICAL_EXPENSES_OVER_LIMIT_LINE_42 = AmountKind.declare(
+    CATALOG, "nt428_medical_expenses_over_limit_line_42", non_negative=True
+)
+"""Medical expenses over the limit, NT428 line 42 "Line 37 minus line 41 (if negative, enter
+"0")": line 37 less line 41, not below zero."""
+
+NT428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_43 = AmountKind.declare(
+    CATALOG, "nt428_other_dependants_medical_expenses_line_43", non_negative=True
+)
+"""Allowable medical expenses for other dependants, NT428 line 43 and line 58729 "Allowable
+amount of medical expenses for other dependants from line 33199 of your return": a record
+total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
+only caller."""
+
+NT428_MEDICAL_EXPENSES_ALLOWABLE_LINE_44 = AmountKind.declare(
+    CATALOG, "nt428_medical_expenses_allowable_line_44", non_negative=True
+)
+"""Allowable medical expenses, NT428 line 44 and line 58769 "Line 42 plus line 43 = ^": line 42
+plus line 43."""
+
+NT428_CREDITS_TOTAL_LINE_45 = AmountKind.declare(
+    CATALOG, "nt428_credits_total_line_45", non_negative=True
+)
+"""Credits total, NT428 line 45 and line 58800 "Line 36 plus line 44 = ^": the credits subtotal
+plus the allowable medical expenses."""
+
+NT428_CREDITS_AT_RATE_LINE_47 = AmountKind.declare(
+    CATALOG, "nt428_credits_at_rate_line_47", non_negative=True
+)
+"""Credits at 5.9%, NT428 line 47 and line 58840 "Line 45 multiplied by the percentage from line 46
+= ^": line 45 times the printed line 46 rate, rounded half-up to the cent."""
+
+NT428_DONATIONS_AMOUNT_LINE_48 = AmountKind.declare(
+    CATALOG, "nt428_donations_amount_line_48", non_negative=True
+)
+"""Donations amount, NT428 line 48 box A "Amount from line 13 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_13`), 0 for a
+salary-only caller."""
+
+NT428_DONATIONS_CREDIT_AT_RATE_LINE_48 = AmountKind.declare(
+    CATALOG, "nt428_donations_credit_at_rate_line_48", non_negative=True
+)
+"""Donations credit at 5.9%, NT428 line 48 box B "Amount from line 13 of your federal Schedule 9
+multiplied by 5.9% = ^": the Schedule 9 amount times 5.9%; a blank amount is read as 0."""
+
+NT428_DONATIONS_AMOUNT_LINE_49 = AmountKind.declare(
+    CATALOG, "nt428_donations_amount_line_49", non_negative=True
+)
+"""Donations amount, NT428 line 49 box A "Amount from line 14 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_14`), 0 for a
+salary-only caller."""
+
+NT428_DONATIONS_CREDIT_AT_RATE_LINE_49 = AmountKind.declare(
+    CATALOG, "nt428_donations_credit_at_rate_line_49", non_negative=True
+)
+"""Donations credit at 14.05%, NT428 line 49 box B "Amount from line 14 of your federal Schedule 9
+multiplied by 14.05% = ^": the Schedule 9 amount times 14.05%; a blank amount is read as 0."""
+
+NT428_DONATIONS_AND_GIFTS_CREDIT_LINE_50 = AmountKind.declare(
+    CATALOG, "nt428_donations_and_gifts_credit_line_50", non_negative=True
+)
+"""Donations and gifts credit, NT428 line 50 and line 58969 "Line 48 plus line 49 = ^": line 48
+plus line 49."""
+
+NT428_NON_REFUNDABLE_CREDITS_LINE_51 = AmountKind.declare(
+    CATALOG, "nt428_non_refundable_credits_line_51", non_negative=True
+)
+"""Northwest Territories non-refundable tax credits, NT428 line 51 and line 61500 "Line 47 plus line
+50 Enter this amount on line 55": line 47 plus line 50, exported for line 55."""
