@@ -31,25 +31,25 @@ DERIVATION_HEADER = (
 )
 
 
-def test_2026_value() -> None:
+def test_2026_credit_rate_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.values == Rate(D("0.04"))
 
 
-def test_2026_rounding() -> None:
+def test_2026_credit_rate_rounding() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_sources() -> None:
+def test_2026_credit_rate_sources() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.sources == SOURCES
 
 
-def test_2026_is_for_tax_year_2026() -> None:
+def test_2026_credit_rate_is_for_tax_year_2026() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.tax_year == 2026
@@ -64,7 +64,7 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2025_is_unchanged() -> None:
+def test_2025_credit_rate_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, RATE)
 
     assert data.values == Rate(D("0.04"))

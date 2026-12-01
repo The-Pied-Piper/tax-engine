@@ -36,25 +36,25 @@ DERIVATION_HEADER = (
 )
 
 
-def test_2026_value() -> None:
+def test_2026_medical_expenses_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.values == Amount(D("2834"))
 
 
-def test_2026_rounding() -> None:
+def test_2026_medical_expenses_maximum_rounding() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_sources() -> None:
+def test_2026_medical_expenses_maximum_sources() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.sources == SOURCES
 
 
-def test_2026_is_for_tax_year_2026() -> None:
+def test_2026_medical_expenses_maximum_is_for_tax_year_2026() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.tax_year == 2026
@@ -76,3 +76,10 @@ def test_2026_is_carried_forward_unchanged_from_2025() -> None:
     assert carried.values == original.values
     assert carried.rounding == original.rounding
     assert carried.sources == original.sources
+
+
+def test_2025_medical_expenses_maximum_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, AMOUNT)
+
+    assert data.values == Amount(D("2834"))
+    assert data.sources == SOURCES

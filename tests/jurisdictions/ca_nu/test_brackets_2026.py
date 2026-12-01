@@ -2,7 +2,8 @@
 
 Pins the 2026 figures, rounding, sources, tax year and the two header comment lines of the file.
 The line 7 constants are derived as the cumulative tax at each threshold, to the cent half up,
-and are checked here against that arithmetic and against the T4127 constants (KP).
+and are checked here against that arithmetic and against the T4127 constants (KP: the
+threshold x rate minus the constant).
 """
 
 from __future__ import annotations
@@ -33,8 +34,8 @@ DERIVATION_HEADER = (
     " printed constants), because the 2026 line 7 constants are not yet published: "
     "column 2 = 55,801 x 4% = 2,232.04; column 3 = 2,232.04 + 55,801 x 7% "
     "(3,906.07) = 6,138.11; column 4 = 6,138.11 + 69,837 x 9% (6,285.33) = "
-    "12,423.44. T4127 prints the constants KP 1,674 / 3,906 / 8,442, which agree to"
-    " the dollar."
+    "12,423.44. T4127 prints the constants KP 1,674 / 3,906 / 8,442; each equals "
+    "the threshold x rate minus the constant above, to the dollar."
 )
 COLUMNS = [
     (D("0.00"), D("0.04"), D("0.00")),
@@ -61,7 +62,7 @@ def test_each_derived_constant_is_the_cumulative_tax_at_its_threshold() -> None:
         assert later.tax_at_start == derived
 
 
-def test_each_constant_agrees_with_the_t4127_constant_to_the_dollar() -> None:
+def test_each_kp_equals_threshold_times_rate_minus_the_constant_to_the_dollar() -> None:
     brackets = SOURCE.get(FAMILY, 2026, BRACKETS).values.brackets
     printed_kp = [D("1674"), D("3906"), D("8442")]
 

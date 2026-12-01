@@ -22,9 +22,9 @@ PROVISIONAL_HEADER = (
     "form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: figure as printed in T4127 (Jan 2026) Table 8.1, Nunavut row "
-    "(basic personal amount 19,659; indexation 2.0%; 19,274 x 1.02 = 19,659.48, "
-    "nearest dollar half up); the July 2026 update changes nothing for Nunavut; no "
+    "# Derivation: figure as printed in T4127 (Jan 2026) Table 8.2, Nunavut row "
+    "(basic personal amount 19,659; index 0.020; 19,274 x 1.02 = 19,659.48, nearest"
+    " dollar half up); the July 2026 update changes nothing for Nunavut; no "
     "rounding applied here."
 )
 
@@ -60,3 +60,10 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2025_basic_personal_amount_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
+
+    assert data.values == Credit(amount=D("19274"))
+    assert data.sources != SOURCES

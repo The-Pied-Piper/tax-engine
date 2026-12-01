@@ -1,5 +1,5 @@
 # Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: figure as printed in T4127 (Jan 2026) Table 8.1, Nunavut row (basic personal amount 19,659; indexation 2.0%; 19,274 x 1.02 = 19,659.48, nearest dollar half up); the July 2026 update changes nothing for Nunavut; no rounding applied here.
+# Derivation: figure as printed in T4127 (Jan 2026) Table 8.2, Nunavut row (basic personal amount 19,659; index 0.020; 19,274 x 1.02 = 19,659.48, nearest dollar half up); the July 2026 update changes nothing for Nunavut; no rounding applied here.
 # Nunavut basic personal amount, 2026 tax year (Form NU428 line 9).
 family: ca-nu/basic_personal_amount
 tax_year: 2026
