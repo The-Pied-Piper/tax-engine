@@ -7,7 +7,7 @@ Amounts are `Decimal`, non-negative unless the form prints no floor. Federal kin
 from __future__ import annotations
 
 from tax_engine.domain.artifact import ArtifactCatalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_nu import NAMESPACE
 
@@ -138,3 +138,202 @@ NU428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
 )
 """Nunavut credits subtotal, NU428 line 25 "Line 25: Line 19 plus line 24 = ^": line 19 plus line
 24, the personal credits and the CPP and EI credits; line 26 is a copy of it."""
+
+NU428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_27 = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_claimed_line_27", non_negative=True
+)
+"""Pension income amount claimed, NU428 line 27 and line 58360 "Pension income amount (amount from
+line 31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
+a blank input is read as blank, and the line 27 step checks it against the printed maximum."""
+
+NU428_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_maximum", non_negative=True
+)
+"""Pension income amount maximum, printed on NU428 line 27 "(maximum $2,000)": the printed maximum,
+from the `ca-nu/pension_income_amount_maximum` dataset; the bound line 27 cannot pass."""
+
+NU428_PENSION_INCOME_AMOUNT_LINE_27 = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_line_27", non_negative=True
+)
+"""Pension income amount, NU428 line 27 and line 58360 "Pension income amount (amount from line
+31400 of your return) (maximum $2,000)": the entered amount, passed on unchanged when it is at most
+the printed maximum, blank when left out; above the maximum it is refused, not capped."""
+
+NU428_CAREGIVER_AMOUNT_LINE_28 = AmountKind.declare(
+    CATALOG, "nu428_caregiver_amount_line_28", non_negative=True
+)
+"""Caregiver amount, NU428 line 28 and line 58400 "Caregiver amount (use Worksheet NU428)": the
+amount as the filer gives it, an optional input; a blank input is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_29 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_29", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 29 "Line 29: Add lines 26 to 28. = ^": line 25 (line 26
+copies it) plus the optional lines 27 and 28 read as 0 when blank."""
+
+NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_LINE_30 = CountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_claimed_line_30", non_negative=True
+)
+"""Disability amount for self claimed, NU428 line 30 and line 58440 "Disability amount for self
+(claim $16,405 or, if you were under 18 years of age, use Worksheet NU428)": the eligibility claim,
+1 when the disability tax credit is approved and the amount is claimed, read as blank when left
+out."""
+
+NU428_DISABILITY_AMOUNT_FOR_SELF_CLAIMED_CHECKED_LINE_30 = CountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_claimed_checked_line_30", non_negative=True
+)
+"""Disability amount for self claim, checked, NU428 line 30: the claim with a blank read as 0,
+refused above 1 so the amount cannot be claimed twice."""
+
+DISABILITY_AMOUNT_SELF = AmountKind.declare(CATALOG, "disability_amount_self", non_negative=True)
+"""Disability amount for self, NU428 line 30 "Disability amount for self (claim $16,405 or, if you
+were under 18 years of age, use Worksheet NU428)": the printed $16,405, the amount claimed when the
+disability tax credit is approved."""
+
+NU428_DISABILITY_AMOUNT_FOR_SELF_LINE_30 = AmountKind.declare(
+    CATALOG, "nu428_disability_amount_for_self_line_30", non_negative=True
+)
+"""Disability amount for self, NU428 line 30 and line 58440: the printed $16,405 when the claim is
+1, 0 when the claim is blank or 0. The under-18 alternative, Worksheet NU428, is not built."""
+
+NU428_DISABILITY_AMOUNT_TRANSFERRED_LINE_31 = AmountKind.declare(
+    CATALOG, "nu428_disability_amount_transferred_line_31", non_negative=True
+)
+"""Disability amount transferred from a dependant, NU428 line 31 and line 58480 "Disability
+amount transferred from a dependant (use Worksheet NU428)": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_32 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_32", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 32 "Line 32: Add lines 29 to 31. = ^": line 29 plus the
+optional lines 30 and 31 read as 0 when blank."""
+
+NU428_STUDENT_LOAN_INTEREST_LINE_33 = AmountKind.declare(
+    CATALOG, "nu428_student_loan_interest_line_33", non_negative=True
+)
+"""Interest paid on your student loans, NU428 line 33 and line 58520 "Interest paid on your
+student loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
+NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_LINE_34 = AmountKind.declare(
+    CATALOG, "nu428_tuition_education_and_textbook_amounts_line_34", non_negative=True
+)
+"""Tuition, education, and textbook amounts, NU428 line 34 and line 58560 "Your tuition,
+education, and textbook amounts (attach Schedule NU(S11))": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
+
+NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_TRANSFERRED_LINE_35 = AmountKind.declare(
+    CATALOG, "nu428_tuition_education_and_textbook_amounts_transferred_line_35", non_negative=True
+)
+"""Tuition, education, and textbook amounts transferred from a child or grandchild, NU428 line 35
+and line 58600: the amount as the filer gives it, an optional input; a blank input is read as
+blank."""
+
+NU428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_36 = AmountKind.declare(
+    CATALOG, "nu428_amounts_transferred_from_spouse_or_partner_line_36", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, NU428 line 36 and line 58640
+"(attach Schedule NU(S2))": the amount as the filer gives it, an optional input; a blank input
+is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_37 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_37", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 37 "Line 37: Add lines 32 to 36. = ^": line 32 plus the
+student loan interest and the optional lines 34 to 36 read as 0 when blank."""
+
+NU428_MEDICAL_EXPENSES_LINE_38 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_line_38", non_negative=True
+)
+"""Medical expenses, NU428 line 38 and line 58689 "Amount from line 33099 of your return": a
+record total of the T1's export (`ca/medical_expenses_line_33099`), 0 for a salary-only
+caller."""
+
+NU428_NET_INCOME_LINE_39 = AmountKind.declare(
+    CATALOG, "nu428_net_income_line_39", non_negative=True
+)
+"""Net income, NU428 line 39 "Amount from line 23600 of your return": a record total of the T1's
+net income (`ca/t1_taxable_income.net_income`, floored at 0)."""
+
+NU428_MEDICAL_EXPENSES_RATE_AMOUNT_LINE_41 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_rate_amount_line_41", non_negative=True
+)
+"""Net income multiplied by 3%, NU428 line 41 "Line 39 multiplied by the percentage from line
+40": line 39 times the printed line 40 rate, rounded half-up to the cent."""
+
+NU428_MEDICAL_EXPENSES_LIMITED_AMOUNT_LINE_42 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_limited_amount_line_42", non_negative=True
+)
+"""Line 41 limited to $2,834, NU428 line 42 "Enter whichever is less: $2,834 or the amount on
+line 41": the lesser of the printed $2,834 and line 41."""
+
+NU428_MEDICAL_EXPENSES_OVER_LIMIT_LINE_43 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_over_limit_line_43", non_negative=True
+)
+"""Medical expenses over the limit, NU428 line 43 "Line 38 minus line 42 (if negative, enter
+"0")": line 38 less line 42, not below zero."""
+
+NU428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_44 = AmountKind.declare(
+    CATALOG, "nu428_other_dependants_medical_expenses_line_44", non_negative=True
+)
+"""Allowable medical expenses for other dependants, NU428 line 44 and line 58729 "Allowable
+amount of medical expenses for other dependants from line 33199 of your return": a record
+total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
+only caller."""
+
+NU428_MEDICAL_EXPENSES_ALLOWABLE_LINE_45 = AmountKind.declare(
+    CATALOG, "nu428_medical_expenses_allowable_line_45", non_negative=True
+)
+"""Allowable medical expenses, NU428 line 45 and line 58769 "Line 43 plus line 44 = ^": line 43
+plus line 44."""
+
+NU428_CREDITS_TOTAL_LINE_46 = AmountKind.declare(
+    CATALOG, "nu428_credits_total_line_46", non_negative=True
+)
+"""Credits total, NU428 line 46 and line 58800 "Line 37 plus line 45 = ^": the credits subtotal
+plus the allowable medical expenses."""
+
+NU428_CREDITS_AT_RATE_LINE_48 = AmountKind.declare(
+    CATALOG, "nu428_credits_at_rate_line_48", non_negative=True
+)
+"""Credits at 4%, NU428 line 48 and line 58840 "Line 46 multiplied by the percentage from line 47
+= ^": line 46 times the printed line 47 rate, rounded half-up to the cent."""
+
+NU428_DONATIONS_AMOUNT_LINE_49 = AmountKind.declare(
+    CATALOG, "nu428_donations_amount_line_49", non_negative=True
+)
+"""Donations amount, NU428 line 49 box A "Amount from line 13 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_13`), 0 for a
+salary-only caller."""
+
+NU428_DONATIONS_CREDIT_AT_RATE_LINE_49 = AmountKind.declare(
+    CATALOG, "nu428_donations_credit_at_rate_line_49", non_negative=True
+)
+"""Donations credit at 4%, NU428 line 49 box B "Amount from line 13 of your federal Schedule 9
+multiplied by 4% = ^": the Schedule 9 amount times 4%; a blank amount is read as 0."""
+
+NU428_DONATIONS_AMOUNT_LINE_50 = AmountKind.declare(
+    CATALOG, "nu428_donations_amount_line_50", non_negative=True
+)
+"""Donations amount, NU428 line 50 box A "Amount from line 14 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_14`), 0 for a
+salary-only caller."""
+
+NU428_DONATIONS_CREDIT_AT_RATE_LINE_50 = AmountKind.declare(
+    CATALOG, "nu428_donations_credit_at_rate_line_50", non_negative=True
+)
+"""Donations credit at 11.5%, NU428 line 50 box B "Amount from line 14 of your federal Schedule 9
+multiplied by 11.5% = ^": the Schedule 9 amount times 11.5%; a blank amount is read as 0."""
+
+NU428_DONATIONS_AND_GIFTS_CREDIT_LINE_51 = AmountKind.declare(
+    CATALOG, "nu428_donations_and_gifts_credit_line_51", non_negative=True
+)
+"""Donations and gifts credit, NU428 line 51 and line 58969 "Line 49 plus line 50 = ^": line 49
+plus line 50."""
+
+NU428_NON_REFUNDABLE_CREDITS_LINE_52 = AmountKind.declare(
+    CATALOG, "nu428_non_refundable_credits_line_52", non_negative=True
+)
+"""Nunavut non-refundable tax credits, NU428 line 52 and line 61500 "Line 48 plus line 51 Enter
+this amount on line 56": line 48 plus line 51, exported for line 56."""

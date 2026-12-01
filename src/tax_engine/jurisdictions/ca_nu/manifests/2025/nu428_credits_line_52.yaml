@@ -1,0 +1,18 @@
+# Form NU428 (CRA 5014-C) line 52: "Line 52 and line 61500: Line 48 plus line 51 Enter this amount on line 56. Nunavut non-refundable tax credits = ^". Line 48 is the credits at the credit rate (nu428_credits_line_48.yaml) and line 51 the donations and gifts credit
+# (nu428_credits_line_51.yaml), always figures (0.00 for a salary-only filer). The form exports the result for line 56
+# (`ca-nu/nu428`).
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/sum
+    title: "Nunavut non-refundable tax credits"
+    reference: "52"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts:
+        - ca-nu/nu428_credits_at_rate_line_48
+        - ca-nu/nu428_donations_and_gifts_credit_line_51
+    produces:
+      output: ca-nu/nu428_non_refundable_credits_line_52
