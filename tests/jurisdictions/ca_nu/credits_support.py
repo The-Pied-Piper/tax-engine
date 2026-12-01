@@ -1,4 +1,4 @@
-"""Test support for the NU428 credit lines (Form NU428, CRA 5014-C, lines 9 to 26).
+"""Test support for the NU428 credit lines (Form NU428, CRA 5014-C, lines 9 to 52).
 
 Every line test builds the engine over the real part of its line under a test-local header and a
 test-local form declaration that exports the line it reads, because the shared scaffold owns the

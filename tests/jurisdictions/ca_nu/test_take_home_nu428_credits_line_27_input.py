@@ -15,7 +15,7 @@ import tax_engine.jurisdictions.ca_nu
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_nu.catalog import NU428_PENSION_INCOME_AMOUNT_LINE_27
+from tax_engine.jurisdictions.ca_nu.catalog import NU428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_27
 from tests.jurisdictions.ca_nu.credits_support import HEADER
 from tests.jurisdictions.ca_nu.support import (
     nunavut_kinds,
@@ -25,7 +25,7 @@ from tests.jurisdictions.ca_nu.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-nu/nu428_pension_income_amount_line_27"
+IDENTIFIER = "ca-nu/nu428_pension_income_amount_claimed_line_27"
 PRINTED_BASIS = (
     "Line 27 and line 58360: Pension income amount (amount from line 31400 "
     "of your return) (maximum $2,000)"
@@ -85,6 +85,6 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     kind = nunavut_kinds().kind(IDENTIFIER)
 
-    assert kind is NU428_PENSION_INCOME_AMOUNT_LINE_27
+    assert kind is NU428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_27
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)

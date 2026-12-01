@@ -44,6 +44,7 @@ PARTS = (
     "nu428_credits_line_24.yaml",
     "nu428_credits_line_25.yaml",
     "nu428_credits_line_27_input.yaml",
+    "nu428_credits_line_27.yaml",
     "nu428_credits_line_28_input.yaml",
     PART_NAME,
 )
@@ -75,7 +76,7 @@ def test_line_29_at_a_salary(
 
 def test_line_29_adds_the_parts_given_together(take_home_service: TakeHomeService) -> None:
     given: dict[str, str] = {
-        "ca-nu/nu428_pension_income_amount_line_27": "1000.10",
+        "ca-nu/nu428_pension_income_amount_claimed_line_27": "1000.10",
         "ca-nu/nu428_caregiver_amount_line_28": "2000.20",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -87,7 +88,7 @@ def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
     given: dict[str, str] = {
-        "ca-nu/nu428_pension_income_amount_line_27": "1000.10",
+        "ca-nu/nu428_pension_income_amount_claimed_line_27": "1000.10",
         "ca-nu/nu428_caregiver_amount_line_28": "2000.20",
     }
     sheet = _sheet(take_home_service, "20000", given)

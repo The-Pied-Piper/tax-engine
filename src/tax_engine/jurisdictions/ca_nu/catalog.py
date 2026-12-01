@@ -139,12 +139,25 @@ NU428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
 """Nunavut credits subtotal, NU428 line 25 "Line 25: Line 19 plus line 24 = ^": line 19 plus line
 24, the personal credits and the CPP and EI credits; line 26 is a copy of it."""
 
+NU428_PENSION_INCOME_AMOUNT_CLAIMED_LINE_27 = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_claimed_line_27", non_negative=True
+)
+"""Pension income amount claimed, NU428 line 27 and line 58360 "Pension income amount (amount from
+line 31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
+a blank input is read as blank, and the line 27 step checks it against the printed maximum."""
+
+NU428_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "nu428_pension_income_amount_maximum", non_negative=True
+)
+"""Pension income amount maximum, printed on NU428 line 27 "(maximum $2,000)": the printed maximum,
+from the `ca-nu/pension_income_amount_maximum` dataset; the bound line 27 cannot pass."""
+
 NU428_PENSION_INCOME_AMOUNT_LINE_27 = AmountKind.declare(
     CATALOG, "nu428_pension_income_amount_line_27", non_negative=True
 )
 """Pension income amount, NU428 line 27 and line 58360 "Pension income amount (amount from line
-31400 of your return) (maximum $2,000)": the amount as the filer gives it, an optional input;
-a blank input is read as blank."""
+31400 of your return) (maximum $2,000)": the entered amount, passed on unchanged when it is at most
+the printed maximum, blank when left out; above the maximum it is refused, not capped."""
 
 NU428_CAREGIVER_AMOUNT_LINE_28 = AmountKind.declare(
     CATALOG, "nu428_caregiver_amount_line_28", non_negative=True
