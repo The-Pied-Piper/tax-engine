@@ -1,0 +1,13 @@
+# Form YT428 Yukon Tax 2025 (CRA 5011-C), Part A, lines 1 to 8. This part names the form and its
+# exports; line parts carry capabilities. Line 8 (`ca-yt/yt428_tax_on_taxable_income_line_8`), the
+# Yukon tax on taxable income, is exported until line 50 (a copy of line 8, which has no step)
+# and the lines after it read it. The tax lines after line 8 are added to this form by their own
+# tickets; the credit lines (9 to 28) are in `ca-yt/yt428_credits`.
+# The title is the printed heading: "Form YT428" and, under it, "Yukon Tax".
+form:
+  name: ca-yt/yt428
+  title: "Form YT428: Yukon Tax"
+  required: true
+  exports:
+    - ca-yt/yt428_tax_on_taxable_income_line_8
+capabilities: []

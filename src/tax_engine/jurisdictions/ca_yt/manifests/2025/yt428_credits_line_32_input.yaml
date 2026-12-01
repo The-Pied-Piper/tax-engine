@@ -1,0 +1,14 @@
+# YT428 (2025) input a salary-only caller does not give.
+# Line 32 and line 58600: Tuition amount transferred from a child or grandchild (Form YT428, CRA 5011-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
+form:
+  name: ca-yt/yt428_credits
+inputs:
+  - name: ca-yt/yt428_tuition_amount_transferred_from_child_or_grandchild_line_32
+    title: "Tuition amount transferred from a child or grandchild"
+    reference: "32"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 32 and line 58600: Tuition amount transferred from a child or grandchild"

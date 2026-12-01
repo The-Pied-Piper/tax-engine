@@ -1,0 +1,16 @@
+# Form YT428 (CRA 5011-C) line 43: "Line 43 and line 58800: Line 34 plus line 42 = ^". Line 34 is the running subtotal (yt428_credits_line_34.yaml) and line 42 the allowable medical expenses
+# (yt428_credits_line_42.yaml); neither is ever blank, so the step has no blank rule.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/sum
+    reference: "43"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_credits_subtotal_line_34
+        - ca-yt/yt428_medical_expenses_allowable_line_42
+    produces:
+      output: ca-yt/yt428_credits_total_line_43
