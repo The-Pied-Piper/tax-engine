@@ -123,3 +123,11 @@ YT428_CANADA_EMPLOYMENT_AMOUNT_LINE_21 = AmountKind.declare(
 """Canada employment amount, YT428 line 21 and line 58310: a copy of T1 line 31260, read as the
 total of the records
 `ca/t1_personal_amounts_copied_by_provinces.canada_employment_amount`."""
+
+
+YT428_CHILDRENS_ARTS_AMOUNT_LINE_22 = AmountKind.declare(
+    CATALOG, "yt428_childrens_arts_amount_line_22", non_negative=True
+)
+"""Children's arts amount, YT428 line 22 "Line 22 and line 58326: Children's arts amount":
+the amount
+as the filer gives it, an optional input; a blank input is read as blank."""
