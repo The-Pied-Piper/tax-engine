@@ -1,5 +1,6 @@
-# T2222 (2025) line 16: "Line 14 plus line 15." Lines 14 and 15 are inputs because the trip charts
-# are not built; each blank is read as 0, so a filer with no trips has a travel deduction of 0.
+# T2222 (2025) line 16: "Line 14 plus line 15." Line 14 is an input because the trip charts are
+# not built, and a blank is read as 0; line 15 is computed and never blank, so a filer with no trips has
+# a travel deduction of 0.
 # Line 18 ("Enter the amount from line 16 in Step 3") is a pure copy and has no part of its own.
 form:
   name: ca/t2222
@@ -16,6 +17,5 @@ capabilities:
         - ca/t2222_line_15
     blank:
       ca/t2222_line_14: "0"
-      ca/t2222_line_15: "0"
     produces:
       output: ca/t2222_line_16

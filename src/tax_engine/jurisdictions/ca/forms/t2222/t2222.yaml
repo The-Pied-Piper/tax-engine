@@ -4,7 +4,8 @@
 # T1 line 25500 (`t1_deductions_from_net_income_line_25500.yaml`).
 # Not built: Zone B (lines 6 to 10, "prescribed intermediate zone (Zone B), one-half"), always 0 for the
 # three territories, so line 11 ("Line 5 plus line 10") is line 5 and line 13 reads line 5; and the
-# trip charts (Chart A and Chart B) behind lines 14 and 15, which are inputs. Lines 11, 17 and 18 print
+# trip charts (Chart A and Chart B) behind line 14 and the box B total, which are inputs; line 15 is
+# computed from the box B total. Lines 11, 17 and 18 print
 # another line unchanged, so they have no part: line 13 reads line 5, line 19 reads lines 13 and 16.
 form:
   name: ca/t2222

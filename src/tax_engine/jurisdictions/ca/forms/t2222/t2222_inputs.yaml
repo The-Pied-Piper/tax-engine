@@ -3,10 +3,11 @@
 # $11.00." Line 2: "Enter the number of days you qualify for the additional residency amount in 2025
 # multiplied by $11.00." Both are days, left out as 0, so a return that gives none deducts nothing.
 # Line 4: "If you worked at a special work site, enter the amount from box 31 of your T4 slip ...
-# (non-taxable benefits for board and lodging)." Lines 14 and 15 come from the travel charts (Chart A
-# and Chart B), which are not built: "Line 14 and line 67540: Amount A of Chart B", "Line 15: Enter the
-# total from box B. Line 67560 multiplied by 50%". Lines 4, 14 and 15 are left blank, read as 0 by the
-# parts that use them.
+# (non-taxable benefits for board and lodging)." Line 14 and the total of box B come from the travel
+# charts (Chart A and Chart B), which are not built: "Line 14 and line 67540: Amount A of Chart B" and
+# "Line 15: Enter the total from box B. Line 67560 multiplied by 50%". Line 15 itself is computed
+# (t2222_line_15.yaml) from the box B total. Lines 4 and 14 and the box B total are left blank, read as
+# 0 by the parts that use them.
 form:
   name: ca/t2222
 inputs:
@@ -36,9 +37,8 @@ inputs:
     required: false
     default: null
     basis: "Line 14 and line 67540: Amount A of Chart B"
-  - name: ca/t2222_line_15
+  - name: ca/t2222_box_b_total
     title: "Total from box B"
-    reference: "15"
     unit: ca/cad
     required: false
     default: null

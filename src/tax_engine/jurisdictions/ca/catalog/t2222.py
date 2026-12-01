@@ -28,10 +28,10 @@ T2222_LINE_14 = AmountKind.declare(CATALOG, "t2222_line_14", non_negative=True)
 """Travel, T2222 line 14 "Amount A of Chart B": the amount the filer enters, a starting amount (the
 trip charts are not built), left blank and read as 0 by line 16."""
 
-T2222_LINE_15 = AmountKind.declare(CATALOG, "t2222_line_15", non_negative=True)
-"""Travel, T2222 line 15 "Enter the total from box B. Line 67560 multiplied by 50%": the amount the
-filer enters, a starting amount (the trip charts are not built), left blank and read as 0 by line
-16."""
+T2222_BOX_B_TOTAL = AmountKind.declare(CATALOG, "t2222_box_b_total", non_negative=True)
+"""Total from box B, T2222 line 15 "Enter the total from box B. Line 67560 multiplied by 50%": the
+amount the filer enters, a starting amount (the trip charts are not built), left blank and read as 0
+by line 15."""
 
 T2222_LINE_1 = AmountKind.declare(CATALOG, "t2222_line_1", non_negative=True)
 """Basic residency amount, T2222 line 1 "Enter the number of days you lived in a prescribed northern
@@ -65,6 +65,10 @@ T2222_LINE_13 = AmountKind.declare(CATALOG, "t2222_line_13", non_negative=True)
 """Residency deduction, T2222 line 13 "Enter whichever is less: amount from line 11 or line 12.":
 the lesser of line 11 (line 5, as Zone B is not built) and line 12. Line 17 ("Enter the amount from
 line 13 in Step 2") is this amount."""
+
+T2222_LINE_15 = AmountKind.declare(CATALOG, "t2222_line_15", non_negative=True)
+"""Line 15 of Form T2222, "Enter the total from box B. Line 67560 multiplied by 50%": the box B
+total times 50%."""
 
 T2222_LINE_16 = AmountKind.declare(CATALOG, "t2222_line_16", non_negative=True)
 """Travel deduction, T2222 line 16 "Line 14 plus line 15": the two travel amounts added, each read

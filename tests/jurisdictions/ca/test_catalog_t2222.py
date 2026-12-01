@@ -2,11 +2,11 @@
 federal catalog (`tax_engine/jurisdictions/ca/catalog/t2222.py`).
 
 The form `ca/t2222` runs once. Its starting figures are the days of line 1 and line 2 (counts),
-the special work site benefits of line 4 and the chart totals of lines 14 and 15 (amounts); the
-steps compute lines 1, 2, 3, 5, 12 (and the copy of net income it reads), 13, 16 and 19. Lines 11,
-17 and 18 print another line unchanged, so each is read where it is used and has no kind. Zone B
-(lines 6 to 10) is not built. The kinds are looked up by identifier, so a missing kind fails the
-test that names it.
+the special work site benefits of line 4, line 14 and the box B total (amounts). The steps compute
+lines 1, 2, 3, 5, 12 (and the copy of net income it reads), 13, 15 (50% of the box B total), 16
+and 19. Lines 11, 17 and 18 print another line unchanged, so each is read where it is used and has
+no kind. Zone B (lines 6 to 10) is not built. The kinds are looked up by identifier, so a missing
+kind fails the test that names it.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ DAY_COUNTS = ("ca/t2222_line_1_days", "ca/t2222_line_2_days")
 MONEY = (
     "ca/t2222_line_4",
     "ca/t2222_line_14",
-    "ca/t2222_line_15",
+    "ca/t2222_box_b_total",
     "ca/t2222_line_1",
     "ca/t2222_line_2",
     "ca/t2222_line_3",
@@ -31,6 +31,7 @@ MONEY = (
     "ca/t2222_net_income_line_23600",
     "ca/t2222_line_12",
     "ca/t2222_line_13",
+    "ca/t2222_line_15",
     "ca/t2222_line_16",
     "ca/t2222_line_19",
 )

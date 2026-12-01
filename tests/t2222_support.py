@@ -14,6 +14,8 @@ from pathlib import Path
 from textwrap import dedent
 from typing import Any
 
+import yaml
+
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
@@ -25,6 +27,7 @@ from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import JURISDICTIONS, parameter_parsers, units
 from tests.capabilities import bundled_capabilities
+from tests.federal_forms import FEDERAL_FORMS
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -116,3 +119,18 @@ def figure(sheet: Worksheet, identifier: str) -> Decimal:
     value = sheet.get(kind(identifier)).value
     assert isinstance(value, Decimal)
     return value
+
+
+def load_part(name: str) -> dict[str, Any]:
+    """A part file of the federal `t2222` form, as loaded YAML."""
+    loaded: dict[str, Any] = yaml.safe_load(
+        (FEDERAL_FORMS / "t2222" / name).read_text(encoding="utf-8")
+    )
+    return loaded
+
+
+def steps(name: str) -> list[dict[str, Any]]:
+    """The steps of a line part of `t2222`, without their titles; the part is of form `ca/t2222`."""
+    part = load_part(name)
+    assert part["form"] == {"name": "ca/t2222"}
+    return [{k: v for k, v in step.items() if k != "title"} for step in part["capabilities"]]
