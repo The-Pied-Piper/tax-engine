@@ -362,3 +362,10 @@ NU428_DIVIDEND_TAX_CREDIT_LINE_57 = AmountKind.declare(
 """Nunavut dividend tax credit, NU428 line 57 and line 61520 "Line 57 and line 61520: Nunavut
 dividend tax credit (use Worksheet NU428)": the amount as the filer gives it, an optional input; a
 blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NU428_MINIMUM_TAX_CARRYOVER_LINE_58 = AmountKind.declare(
+    CATALOG, "nu428_minimum_tax_carryover_line_58", non_negative=True
+)
+"""Nunavut minimum tax carryover, NU428 line 58 and line 61540 "Line 58 and line 61540: Amount from
+line 40427 of your return multiplied by 45% =": the amount as the filer gives it, an optional input;
+a blank input is read as blank, and the sum that reads it reads it as 0."""
