@@ -1,0 +1,15 @@
+# Northern residents deductions, amount per day, 2025 tax year (Form T2222 Step 2, Zone A):
+# line 1 "Enter the number of days you lived in a prescribed northern zone in 2025. multiplied by
+# $11.00" and line 2 "Enter the number of days you qualify for the additional residency amount in
+# 2025. multiplied by $11.00" One printed figure shared by both lines. Each line is a
+# dollars-and-cents box, so the product rounds half-up to the cent, the project's choice, as the
+# form states no rounding rule.
+family: ca/northern_residency_amount_per_day
+tax_year: 2025
+kind: amount
+title: "Basic residency amount and additional residency amount, per day"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2222/t2222-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "11.00"
