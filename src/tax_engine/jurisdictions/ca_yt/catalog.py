@@ -87,3 +87,13 @@ YT428_CPP_CONTRIBUTIONS_LINE_17 = AmountKind.declare(
 30800, read
 as the total of the records `ca/schedule_8.schedule_8_cpp_base_contributions_on_return` (the
 amount on the return)."""
+
+
+YT428_QPP_CONTRIBUTIONS_LINE_18 = AmountKind.declare(
+    CATALOG, "yt428_qpp_contributions_line_18", non_negative=True
+)
+"""Amount from line 31000 of your return, YT428 line 18 and line 58280: a copy of T1 line
+31000, read
+as the total of the records
+`ca/t1_lines_copied_by_provinces.self_employment_cpp_qpp_contributions_line_31000` (0 for a
+salary-only caller)."""
