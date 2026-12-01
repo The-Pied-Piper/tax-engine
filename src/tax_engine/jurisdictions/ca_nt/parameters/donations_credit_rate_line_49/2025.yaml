@@ -1,0 +1,9 @@
+# Northwest Territories donations and gifts credit rate, 2025 tax year (Form NT428 line 49): "Amount from line 14 of your federal Schedule 9 multiplied by 14.05% ="
+# The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/donations_credit_rate_line_49
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.1405"

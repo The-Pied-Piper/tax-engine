@@ -1,0 +1,14 @@
+# Form YT428 (CRA 5011-C) lines 37 and 38: "Line 37: Applicable rate 3% / Line 38: Line 36 multiplied by the percentage from line 37 = ^". Line 37 is the printed 3%, the `ca-yt/medical_expense_rate` dataset, and has no step of its own. Line 38 applies
+# that rate to line 36, rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/apply_rate
+    reference: "38"
+    unit: ca/cad
+    params:
+      rate: ca-yt/medical_expense_rate
+    consumes:
+      base: ca-yt/yt428_net_income_line_36
+    produces:
+      output: ca-yt/yt428_medical_expenses_rate_amount_line_38

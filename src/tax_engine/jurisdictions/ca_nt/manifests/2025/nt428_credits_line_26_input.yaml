@@ -1,0 +1,14 @@
+# NT428 (2025) input a salary-only caller does not give.
+# Line 26 and line 58360: Pension income amount (maximum $1,000) (Form NT428, CRA 5012-C).
+# The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
+# that leaves the line out is read as blank, and line 26 (nt428_credits_line_26.yaml) checks it against the printed maximum and passes a blank on.
+form:
+  name: ca-nt/nt428_credits
+inputs:
+  - name: ca-nt/nt428_pension_income_amount_claimed_line_26
+    title: "Pension income amount (maximum $1,000)"
+    reference: "26"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 26 and line 58360: Pension income amount (maximum $1,000)"
