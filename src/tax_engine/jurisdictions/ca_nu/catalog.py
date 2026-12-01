@@ -184,3 +184,10 @@ NU428_STUDENT_LOAN_INTEREST_LINE_33 = AmountKind.declare(
 """Interest paid on your student loans, NU428 line 33 and line 58520 "Interest paid on your
 student loans (amount from line 31900 of your return)": a record total of the T1's export
 (`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
+NU428_TUITION_EDUCATION_AND_TEXTBOOK_AMOUNTS_LINE_34 = AmountKind.declare(
+    CATALOG, "nu428_tuition_education_and_textbook_amounts_line_34", non_negative=True
+)
+"""Tuition, education, and textbook amounts, NU428 line 34 and line 58560 "Your tuition,
+education, and textbook amounts (attach Schedule NU(S11))": the amount as the filer gives it,
+an optional input; a blank input is read as blank."""
