@@ -397,3 +397,7 @@ NU428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_63 = AmountKind.declare(
 """Territorial foreign tax credit, NU428 line 63 "Line 63: Territorial foreign tax credit (complete
 Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
 and the subtraction that reads it reads it as 0."""
+
+NU428_TAX_LINE_64 = AmountKind.declare(CATALOG, "nu428_tax_line_64", non_negative=True)
+"""Nunavut tax after the territorial foreign tax credit, NU428 line 64 "Line 64: Line 62 minus line
+63 (if negative, enter "0") =": line 62 less the territorial foreign tax credit, not below 0."""
