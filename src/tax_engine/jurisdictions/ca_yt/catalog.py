@@ -259,7 +259,7 @@ YT428_OTHER_DEPENDANTS_MEDICAL_EXPENSES_LINE_41 = AmountKind.declare(
     CATALOG, "yt428_other_dependants_medical_expenses_line_41", non_negative=True
 )
 """Allowable medical expenses for other dependants, YT428 line 41 and line 58729 "Allowable
-amount of medical expenses for other dependants from line 33199 of your return": a record
+amount of medical expenses for other dependants (amount from line 33199 of your return)": a record
 total of the T1's export (`ca/other_dependants_medical_expenses_line_33199`), 0 for a salary-
 only caller."""
 

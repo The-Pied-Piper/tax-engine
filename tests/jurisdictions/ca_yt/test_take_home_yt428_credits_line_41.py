@@ -1,7 +1,7 @@
 """YT428 (2025) line 41, from the salary alone, real parts.
 
 Form text (Form YT428, CRA 5011-c-25e.txt): "Line 41 and line 58729: Allowable amount of medical
-expenses for other dependants from line 33199 of your return". The line is a copy, so its one step
+expenses for other dependants (amount from line 33199 of your return)". The line is a copy, so its one step
 is a core/record_total over the export that gives it
 (ca/t1_lines_copied_by_provinces.other_dependants_medical_expenses_line_33199), as Newfoundland
 and Labrador's line it mirrors is.
@@ -74,8 +74,8 @@ def test_the_part_is_one_record_total_step_over_the_export() -> None:
     assert step == {
         "name": "core/record_total",
         "title": (
-            "Allowable amount of medical expenses for other dependants from line "
-            "33199 of your return"
+            "Allowable amount of medical expenses for other dependants "
+            "(amount from line 33199 of your return)"
         ),
         "reference": "41",
         "unit": "ca/cad",
