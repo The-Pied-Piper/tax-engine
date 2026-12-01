@@ -409,3 +409,10 @@ NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65 = AmountKind.d
 "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers
 Claim $722": the claim as the filer gives it, an optional input; a blank input is read as blank, and
 the subtraction that reads it reads it as 0."""
+
+NU428_NUNAVUT_TAX_LINE_66 = AmountKind.declare(
+    CATALOG, "nu428_nunavut_tax_line_66", non_negative=True
+)
+"""Nunavut tax, NU428 line 66 "Line 66: Line 64 minus line 65 (if negative, enter "0") Enter this
+amount on line 42800 of your return. Nunavut tax =": line 64 less the volunteer credit, not below 0;
+the tax entered on T1 line 42800."""
