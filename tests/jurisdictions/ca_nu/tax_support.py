@@ -112,3 +112,5 @@ CHAIN_57 = (*CHAIN_56, "nu428_line_57_input.yaml")
 CHAIN_58 = (*CHAIN_57, "nu428_line_58_input.yaml")
 
 CHAIN_59 = (*CHAIN_58, "nu428_line_59.yaml")
+
+CHAIN_60 = (*CHAIN_59, "nu428_line_60.yaml")

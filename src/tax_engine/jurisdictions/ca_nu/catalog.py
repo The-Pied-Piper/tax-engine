@@ -375,3 +375,7 @@ NU428_CREDITS_TOTAL_LINE_59 = AmountKind.declare(
 )
 """Nunavut credits total, NU428 line 59 "Line 59: Add lines 56 to 58. =": the non-refundable credits
 (line 56) plus the dividend tax credit and the minimum tax carryover."""
+
+NU428_TAX_LINE_60 = AmountKind.declare(CATALOG, "nu428_tax_line_60", non_negative=True)
+"""Nunavut tax after the credits, NU428 line 60 "Line 60: Line 55 minus line 59 (if negative, enter
+"0") =": the tax before credits less the credits, not below 0."""
