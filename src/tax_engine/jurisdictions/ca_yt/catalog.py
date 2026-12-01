@@ -447,3 +447,11 @@ YT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "yt428_tax_line_59", non_negativ
 """Yukon tax with the additional minimum tax, YT428 line 59 "Line 59: Line 57 plus line 58 =": line
 57 plus the additional tax for minimum tax purposes."""
 
+
+YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61 = AmountKind.declare(
+    CATALOG, "yt428_territorial_foreign_tax_credit_line_61", non_negative=True
+)
+"""Territorial foreign tax credit, YT428 line 61 "Line 61: Territorial foreign tax credit (complete
+Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
+and the subtraction that reads it reads it as 0."""
+
