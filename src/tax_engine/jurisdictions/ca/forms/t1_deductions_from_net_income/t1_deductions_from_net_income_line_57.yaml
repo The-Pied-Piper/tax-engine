@@ -6,7 +6,6 @@ form:
   name: ca/t1_deductions_from_net_income
 capabilities:
   - name: core/record_total
-    title: "Net income"
     reference: "57"
     unit: ca/cad
     consumes:
