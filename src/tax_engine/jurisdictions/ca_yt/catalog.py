@@ -131,3 +131,10 @@ YT428_CHILDRENS_ARTS_AMOUNT_LINE_22 = AmountKind.declare(
 """Children's arts amount, YT428 line 22 "Line 22 and line 58326: Children's arts amount":
 the amount
 as the filer gives it, an optional input; a blank input is read as blank."""
+
+
+YT428_ADOPTION_EXPENSES_LINE_23 = AmountKind.declare(
+    CATALOG, "yt428_adoption_expenses_line_23", non_negative=True
+)
+"""Adoption expenses, YT428 line 23 "Line 23 and line 58330: Adoption expenses": the amount as the
+filer gives it, an optional input; a blank input is read as blank."""
