@@ -69,3 +69,9 @@ NU428_QPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
 )
 """Amount from line 31000 of your return, NU428 line 21 and line 58280: a record total of the T1's
 export (`ca/self_employment_cpp_qpp_contributions_line_31000`), 0 for a salary-only caller."""
+
+NU428_EI_PREMIUMS_LINE_22 = AmountKind.declare(
+    CATALOG, "nu428_ei_premiums_line_22", non_negative=True
+)
+"""EI premiums credit amount, NU428 line 22 and line 58300 "Amount from line 31200 of your return":
+a copy of T2204 line 16, the EI premiums credit amount."""
