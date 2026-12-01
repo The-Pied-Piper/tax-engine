@@ -75,6 +75,7 @@ def test_the_part_is_a_yes_or_no_count_a_credit_amount_and_a_times_count_step() 
     }
     assert amount == {
         "name": "core/credit_amount",
+        "title": "Disability amount for self if you claim it",
         "params": {"amount": AMOUNT},
         "produces": {"output": AMOUNT},
     }

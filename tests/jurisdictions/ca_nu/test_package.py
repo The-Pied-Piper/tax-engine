@@ -69,7 +69,7 @@ def test_the_2025_manifest_loads() -> None:
     assert manifest.valid_from_tax_year == 2025
 
 
-def test_nunavut_is_not_yet_listed_in_the_registered_jurisdictions() -> None:
+def test_nunavut_is_listed_in_the_registered_jurisdictions() -> None:
     from tax_engine.registrations import JURISDICTIONS
 
-    assert Namespace("ca-nu") not in JURISDICTIONS.roots()
+    assert Namespace("ca-nu") in JURISDICTIONS.roots()

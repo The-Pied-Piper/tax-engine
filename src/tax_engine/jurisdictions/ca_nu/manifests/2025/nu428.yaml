@@ -4,7 +4,7 @@
 # copy of line 8, so it has no step and the lines after it read line 8 directly. Line 56 is a copy
 # of line 52 on the other form, `ca-nu/nu428_credits`, so it is read across the forms by its own step.
 # The credit lines (9 to 52) are in `ca-nu/nu428_credits`.
-# Exports: line 8, and line 66 (`ca-nu/nu428_nunavut_tax_line_66`), the Nunavut tax that line 66 says
+# Exports: line 5 (the bracket rate, read by the return summary's marginal rate), line 8, and line 66 (`ca-nu/nu428_nunavut_tax_line_66`), the Nunavut tax that line 66 says
 # to enter on line 42800 of the return, which the form supplies as `ca/provincial_tax.amount`, the
 # name the federal T1 reads.
 # The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax".
@@ -13,6 +13,7 @@ form:
   title: "Form NU428: Nunavut Tax"
   required: true
   exports:
+    - ca-nu/nu428_bracket_rate_line_5
     - ca-nu/nu428_tax_on_taxable_income_line_8
     - ca-nu/nu428_nunavut_tax_line_66
   supplies:

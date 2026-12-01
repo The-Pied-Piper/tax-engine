@@ -1,0 +1,160 @@
+# The Nunavut take-home return: T1 line 167 "Refund or balance owing" (positive is owing, negative
+# is a refund). The T1 form exports it, and another form's export is read only as a record list, so
+# the first step is core/record_total over the T1 export, totalling the one amount into the return's
+# own `ca/refund_or_balance_owing`.
+#
+# The return's second output is the average tax rate on the take-home basis. The federal form
+# `ca/take_home_average_rate` works it out once for every province (income tax, CPP and EI over the
+# salary), and the return reads its export `ca/average_tax_rate` with one core/record_total.
+#
+# The third output is the marginal tax rate on the take-home basis: the change in T1 line 43500
+# plus CPP (Schedule 8 lines 25, 12 and 22) plus EI (T2204 line 16) per further dollar of salary,
+# for a salary-only filer with no paid credits. It is calculated with the rates of the forms, not by
+# running the return twice: a sum of the rates that apply at the salary, one capability per line,
+# every figure exact (`ca-nu/exact_rounding` rounds nothing). No form prints any of these figures,
+# so the steps below have no title and no line reference, and only line 167 carries a line
+# reference.
+#
+# The federal half is the federal form `ca/take_home_marginal_rates` (imported by the manifest,
+# after the T1 forms), which works from the salary alone. This return reads its four exports, each
+# totalled by core/record_total into its own figure. The rest is Nunavut's own.
+#
+# Credits on the contributions. The CPP base contribution (NU428 line 22, T1 line 30800) and the EI
+# premium (line 24, T1 line 31200) earn the Nunavut non-refundable credit rate (NU428 line 47, the
+# `ca-nu/credit_rate` dataset), so the credit-earning contribution rate times it is the Nunavut tax
+# a further dollar of contributions takes off.
+#
+# Nunavut. The bracket rate is printed on NU428 line 5 only (4%, 7%, 9% or 11.5%, the column that
+# line 1 falls in). NU428 exports it and a core/record_total step totals it into the return's own
+# kind. It is multiplied by the net income rate (the taxable income falls by the enhanced and
+# second additional CPP that T1 lines 22215 and 22200 take off) and the Nunavut credit on the
+# contributions comes off.
+#
+# The Nunavut gate reads NU428 line 66 "Line 64 minus line 65 (if negative, enter "0")", the Nunavut
+# tax that goes to T1 line 42800 and the last line before the return. Line 64 holds line 62 (with
+# line 60 the tax after credits plus line 61 the tax on split income) less line 63, the
+# territorial foreign tax credit, and line 65 is the volunteer firefighters credit: each is zero or
+# blank for a salary-only filer. Gated through `ca-nu/marginal_rate_gate` (0 where line 66 is 0.00,
+# 1 from one cent), it multiplies the rate into `ca-nu/nunavut_marginal_rate`, so where the credits
+# cover the tax a further dollar of salary adds no Nunavut tax.
+#
+# Nunavut has no tax reduction, clawback, surtax, health premium or low-income reduction: NU428 and
+# T4127 print none, so nothing raises the rate beyond the bracket rate and the chain has no such
+# steps. The age amount (NU428 line 10, Worksheet NU428) is an input of the credits form and the
+# worksheet is not built, so the filer is born in 1961 or later and no age term is in the rate.
+#
+# The last step adds the federal marginal rate, the Nunavut marginal rate and the contribution
+# rate with core/sum into `ca-nu/marginal_tax_rate`; it is rounded half-up to 0.0001 like the
+# average rate, is not printed on the form and has no title or line.
+capabilities:
+  - name: core/record_total
+    title: Refund or balance owing
+    reference: '167'
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.refund_or_balance_owing
+    produces:
+      output: ca/refund_or_balance_owing
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_average_rate.average_tax_rate
+    produces:
+      output: ca-nu/average_tax_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_net_income_rate
+    produces:
+      output: ca-nu/marginal_net_income_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_credit_contribution_rate
+    produces:
+      output: ca-nu/marginal_credit_contribution_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_rate
+    produces:
+      output: ca-nu/marginal_federal_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_contribution_rate
+    produces:
+      output: ca-nu/marginal_contribution_rate
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca-nu/credit_rate
+    produces:
+      output: ca-nu/marginal_nunavut_credit_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_credit_contribution_rate
+      rate: ca-nu/marginal_nunavut_credit_rate
+    produces:
+      output: ca-nu/marginal_nunavut_contribution_credit_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca-nu/nu428.nu428_bracket_rate_line_5
+    produces:
+      output: ca-nu/nunavut_bracket_rate_return
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/nunavut_bracket_rate_return
+      rate: ca-nu/marginal_net_income_rate
+    produces:
+      output: ca-nu/marginal_nunavut_bracket_rate
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      amount: ca-nu/marginal_nunavut_bracket_rate
+      less: ca-nu/marginal_nunavut_contribution_credit_rate
+    produces:
+      output: ca-nu/marginal_nunavut_rate_after_credits
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nu/nu428.nu428_nunavut_tax_line_66
+    produces:
+      output: ca-nu/nunavut_tax_after_credits_return
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nu/marginal_rate_gate
+    consumes:
+      base: ca-nu/nunavut_tax_after_credits_return
+    produces:
+      output: ca-nu/nunavut_rate_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_nunavut_rate_after_credits
+      rate: ca-nu/nunavut_rate_gate
+    produces:
+      output: ca-nu/nunavut_marginal_rate
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca/take_home_average_rate_rounding
+    consumes:
+      parts:
+      - ca-nu/marginal_federal_rate
+      - ca-nu/nunavut_marginal_rate
+      - ca-nu/marginal_contribution_rate
+    produces:
+      output: ca-nu/marginal_tax_rate
