@@ -36,3 +36,8 @@ filer enters, a starting amount (the trip charts are not built), left blank and 
 T2222_LINE_1 = AmountKind.declare(CATALOG, "t2222_line_1", non_negative=True)
 """Basic residency amount, T2222 line 1 "Enter the number of days you lived in a prescribed northern
 zone in 2025 multiplied by $11.00.": the days of line 1 times the amount per day."""
+
+T2222_LINE_2 = AmountKind.declare(CATALOG, "t2222_line_2", non_negative=True)
+"""Additional residency amount, T2222 line 2 "Enter the number of days you qualify for the
+additional residency amount in 2025 multiplied by $11.00.": the days of line 2 times the amount per
+day."""

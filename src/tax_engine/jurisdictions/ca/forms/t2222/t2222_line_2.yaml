@@ -1,0 +1,16 @@
+# T2222 (2025) line 2: "Enter the number of days you qualify for the additional residency amount in
+# 2025 multiplied by $11.00." The days are the input `ca/t2222_line_2_days`; the $11.00 is the same
+# dataset as line 1 (`ca/northern_residency_amount_per_day`).
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/per_unit_amount
+    title: "Additional residency amount"
+    reference: "2"
+    unit: ca/cad
+    params:
+      amount: ca/northern_residency_amount_per_day
+    consumes:
+      count: ca/t2222_line_2_days
+    produces:
+      output: ca/t2222_line_2
