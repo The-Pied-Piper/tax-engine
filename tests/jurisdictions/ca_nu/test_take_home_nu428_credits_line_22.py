@@ -1,0 +1,82 @@
+"""NU428 (2025) line 22, employment insurance premiums, from the salary alone, real parts.
+
+Form text (Form NU428, CRA 5014-c-25e.txt): "Line 22 and line 58300: Amount from line 31200 of your
+return". The line is a copy, so its one step is a core/record_total over the export that gives it
+(ca/t2204.t2204_line_16), as Newfoundland and Labrador's line it mirrors is.
+
+The test builds the engine over the real federal parts and the real `nu428_credits_line_22.yaml`
+through the shared `take_home_service` fixture, and types in only the salary (and, for the line
+copied from an optional T1 input, the amount). The header and the form declaration are made up here,
+because the shared scaffold owns them.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+import tax_engine.jurisdictions.ca_nu
+from tax_engine.domain.kinds import AmountKind
+from tax_engine.jurisdictions.ca_nu.catalog import NU428_EI_PREMIUMS_LINE_22
+from tests.jurisdictions.ca_nu.conftest import TakeHomeService
+from tests.jurisdictions.ca_nu.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_nu.support import nunavut_kinds
+from tests.kinds import non_negative
+
+D = Decimal
+NU_PARTS = Path(tax_engine.jurisdictions.ca_nu.__file__).parent / "manifests" / "2025"
+IDENTIFIER = "ca-nu/nu428_ei_premiums_line_22"
+PART_NAME = "nu428_credits_line_22.yaml"
+
+PARTS = (*FEDERAL_PARTS, PART_NAME)
+
+
+def _sheet(
+    take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
+) -> Any:
+    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    return compute(service, salary, given)
+
+
+@pytest.mark.parametrize(
+    ("salary", "expected"),
+    [("20000", "328.00"), ("30000", "492.00"), ("70000", "1077.48"), ("200000", "1077.48")],
+)
+def test_line_22_at_a_salary(
+    take_home_service: TakeHomeService, salary: str, expected: str
+) -> None:
+    assert value(_sheet(take_home_service, salary), IDENTIFIER) == D(expected)
+
+
+def _part() -> dict[str, Any]:
+    part = yaml.safe_load((NU_PARTS / PART_NAME).read_text(encoding="utf-8"))
+    assert isinstance(part, dict)
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-nu/nu428_credits"}
+    return part
+
+
+def test_the_part_is_one_record_total_step_over_the_export() -> None:
+    (step,) = _part()["capabilities"]
+
+    assert step == {
+        "name": "core/record_total",
+        "title": "Employment insurance premiums",
+        "reference": "22",
+        "unit": "ca/cad",
+        "consumes": {"records": "ca/t2204.t2204_line_16"},
+        "produces": {"output": IDENTIFIER},
+    }
+
+
+def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
+    kind = nunavut_kinds().kind(IDENTIFIER)
+
+    assert kind is NU428_EI_PREMIUMS_LINE_22
+    assert isinstance(kind, AmountKind)
+    assert kind.value_type is Decimal
+    assert non_negative(kind)

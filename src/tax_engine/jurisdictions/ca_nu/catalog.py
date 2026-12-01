@@ -7,7 +7,134 @@ Amounts are `Decimal`, non-negative unless the form prints no floor. Federal kin
 from __future__ import annotations
 
 from tax_engine.domain.artifact import ArtifactCatalog
+from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_nu import NAMESPACE
 
 CATALOG = ArtifactCatalog(Namespace(NAMESPACE))
+
+NU428_TAXABLE_INCOME_LINE_1 = AmountKind.declare(
+    CATALOG, "nu428_taxable_income_line_1", non_negative=True
+)
+"""Taxable income, Form NU428 Line 1 "Enter your taxable income from line 26000 of your return": the
+T1 taxable income, read directly by lines 3, 4, 5 and 7."""
+
+NU428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
+    CATALOG, "nu428_bracket_lower_bound_line_3", non_negative=True
+)
+"""Lower bound of the column, Form NU428 line 3 "Column 1: Line 1 is $54,707 or less / Line 3:
+0.00" (54,707.00; 109,413.00; 177,881.00): the printed lower bound of the column of lines 2 to 8
+that line 1 falls in."""
+
+NU428_TAXABLE_INCOME_OVER_LOWER_BOUND_LINE_4 = AmountKind.declare(
+    CATALOG, "nu428_taxable_income_over_lower_bound_line_4", non_negative=True
+)
+"""Taxable income over the lower bound, NU428 line 4 "Line 4: Line 2 minus line 3 (cannot be
+negative)": line 1 minus line 3, not below zero."""
+
+NU428_BRACKET_RATE_LINE_5 = AmountKind.declare(
+    CATALOG, "nu428_bracket_rate_line_5", non_negative=True
+)
+"""Rate of the column, Form NU428 line 5 "Column 1: Line 1 is $54,707 or less / Line 5: Rate 4%"
+(7%; 9%; 11.5%): the printed rate of the column of lines 2 to 8 that line 1 falls in."""
+
+NU428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
+    CATALOG, "nu428_tax_on_excess_line_6", non_negative=True
+)
+"""Tax on the excess, NU428 line 6 "Line 6: Line 4 multiplied by the percentage from line 5": line 4
+times the rate of line 5, rounded to the cent."""
+
+NU428_BRACKET_TAX_AT_START_LINE_7 = AmountKind.declare(
+    CATALOG, "nu428_bracket_tax_at_start_line_7", non_negative=True
+)
+"""Tax at the start of the column of lines 2 to 8 (the engine's description; the form prints no
+title for line 7), Form NU428 line 7 "Column 1: Line 1 is $54,707 or less / Line 7: 0.00" (2,188.28;
+6,017.70; 12,179.82): the figure printed on line 7 of the column that line 1 falls in."""
+
+NU428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "nu428_tax_on_taxable_income_line_8", non_negative=True
+)
+"""Nunavut tax on taxable income, NU428 line 8 "Line 8: Line 6 plus line 7 Nunavut tax on taxable
+income": line 6 plus line 7, copied to line 53 and read by the lines after it."""
+
+BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non_negative=True)
+"""Basic personal amount, NU428 line 9 "Line 9 and line 58040: Basic personal amount Claim $19,274":
+the printed $19,274, claimed whole and not income-tested."""
+
+NU428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
+    CATALOG, "nu428_age_amount_line_10", non_negative=True
+)
+"""Age amount, NU428 line 10 "Line 10 and line 58080: Age amount (if you were born in 1960 or
+earlier) (use Worksheet NU428) (maximum $12,303)": the amount as the filer gives it, an optional
+input; a blank input is read as blank."""
+
+NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "nu428_spouse_or_common_law_partner_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, NU428 line 13 "Line 13 and line 58120: Line 11 minus line 12
+(if negative, enter "0")": the claim as the filer gives it, an optional input; a blank input is
+read as blank."""
+
+NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NU428 line 16 "Line 16 and line 58160: Line 14 minus line 15
+(if negative, enter "0")": the claim as the filer gives it, an optional input; a blank input is
+read as blank."""
+
+NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
+    CATALOG, "nu428_infirm_dependants_amount_line_17", non_negative=True
+)
+"""Amount for infirm dependants age 18 or older (use Worksheet NU428), NU428 line 17 "Line 17 and
+line 58200: Amount for infirm dependants age 18 or older (use Worksheet NU428)": the amount as
+the filer gives it, an optional input; a blank input is read as blank."""
+
+NU428_YOUNG_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
+    CATALOG, "nu428_young_children_amount_line_18", non_negative=True
+)
+"""Amount for young children less than 6 years of age, NU428 line 18 "Line 18 and line 58230: Amount
+for young children less than 6 years of age (complete the chart on the last page)": the amount as
+the filer gives it, an optional input; a blank input is read as blank."""
+
+NU428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_19", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 19 "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^": the
+basic personal amount plus the optional lines 10, 13, 16, 17 and 18 read as 0 when blank."""
+
+NU428_CPP_CONTRIBUTIONS_LINE_20 = AmountKind.declare(
+    CATALOG, "nu428_cpp_contributions_line_20", non_negative=True
+)
+"""CPP or QPP contributions, NU428 line 20 and line 58240 "Amount from line 30800 of your return": a
+copy of Schedule 8 line 25, the CPP base contributions on the return."""
+
+NU428_QPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
+    CATALOG, "nu428_qpp_contributions_line_21", non_negative=True
+)
+"""Amount from line 31000 of your return, NU428 line 21 and line 58280: a record total of the T1's
+export (`ca/self_employment_cpp_qpp_contributions_line_31000`), 0 for a salary-only caller."""
+
+NU428_EI_PREMIUMS_LINE_22 = AmountKind.declare(
+    CATALOG, "nu428_ei_premiums_line_22", non_negative=True
+)
+"""EI premiums credit amount, NU428 line 22 and line 58300 "Amount from line 31200 of your return":
+a copy of T2204 line 16, the EI premiums credit amount."""
+
+NU428_EI_PREMIUMS_LINE_23 = AmountKind.declare(
+    CATALOG, "nu428_ei_premiums_line_23", non_negative=True
+)
+"""Employment insurance premiums, NU428 line 23 and line 58305 "Amount from line 31217 of your
+return": a record total of the T1's export (`ca/ei_premiums_on_self_employment_line_31217`), 0
+for a salary-only caller."""
+
+NU428_CPP_EI_AND_OTHER_LINE_24 = AmountKind.declare(
+    CATALOG, "nu428_cpp_ei_and_other_line_24", non_negative=True
+)
+"""CPP or QPP and EI amounts, NU428 line 24 "Line 24: Add lines 20 to 23. = ^": the sum of the CPP
+or QPP contributions, the self-employment contributions and the EI premiums on lines 20 to 23."""
+
+NU428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
+    CATALOG, "nu428_credits_subtotal_line_25", non_negative=True
+)
+"""Nunavut credits subtotal, NU428 line 25 "Line 25: Line 19 plus line 24 = ^": line 19 plus line
+24, the personal credits and the CPP and EI credits; line 26 is a copy of it."""
