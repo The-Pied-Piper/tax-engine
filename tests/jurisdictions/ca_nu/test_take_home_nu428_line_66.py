@@ -6,7 +6,7 @@ salary-only filer leaves blank, read as 0, so line 66 is line 64: 0.00 / 346.29 
 13,651.70 at $20,000 / $30,000 / $70,000 / $200,000. At $200,000 the unrounded figure is
 13,651.6918; the form rounds each printed line, so the line is 13,651.70. With a line 65 of 100.00
 at $30,000 the line is 246.29; with 346.29 or the printed claim of 722.00 it floors at 0.00; at
-$70,000 with 722.00 it is 1,544.51. The form prints no title for the line, so the step is untitled.
+$70,000 with 722.00 it is 1,544.51. The step is titled "Nunavut tax", as the form prints it.
 
 The test builds the engine over the real federal parts, the real credit lines, the real lines 1 to 8
 and the real parts of lines 53 to 66 through the shared `take_home_service` fixture.
