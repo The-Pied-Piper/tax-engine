@@ -7,6 +7,11 @@
 # trip charts (Chart A and Chart B) behind line 14 and the box B total, which are inputs; line 15 is
 # computed from the box B total. Lines 11, 17 and 18 print
 # another line unchanged, so they have no part: line 13 reads line 5, line 19 reads lines 13 and 16.
+# Line 2 days: the guide to the form says of the additional residency amount "Claim this amount for the
+# days you used to calculate your basic residency amount if you maintained and lived in a dwelling in the
+# prescribed zone during that time and you are the only person claiming the basic residency amount for
+# living in that same dwelling for that period". The engine takes the days of line 2 as the filer gives
+# them: the form prints no limit on them, so none is added.
 form:
   name: ca/t2222
   title: "Form T2222: Northern Residents Deductions"

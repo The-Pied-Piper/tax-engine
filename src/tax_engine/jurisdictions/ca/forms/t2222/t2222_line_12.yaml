@@ -1,4 +1,4 @@
-# T2222 (2025) line 12: "Enter your net income from line 23600 of your return multiplied by 20%."
+# T2222 (2025) line 12: "Enter your net income from line 23600 of your return. multiplied by 20%"
 # Line 23600 belongs to the T1 taxable income form (`ca/t1_taxable_income`, which exports its net
 # income as a record list), so it is read as that form's export and copied by core/record_total, with
 # no step of its own for the pure copy. The 20% is the dataset `ca/northern_residency_rate`.

@@ -12,12 +12,16 @@ from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 T2222_LINE_1_DAYS = CountKind.declare(CATALOG, "t2222_line_1_days", non_negative=True)
 """Days in the zone, T2222 line 1 "Enter the number of days you lived in a prescribed northern zone
-in 2025 multiplied by $11.00.": the days the filer enters, a starting count, left out as 0."""
+in 2025. multiplied by $11.00": the days the filer enters, a starting count, left out as 0."""
 
 T2222_LINE_2_DAYS = CountKind.declare(CATALOG, "t2222_line_2_days", non_negative=True)
 """Days for the additional residency amount, T2222 line 2 "Enter the number of days you qualify for
-the additional residency amount in 2025 multiplied by $11.00.": the days the filer enters, a
-starting count, left out as 0."""
+the additional residency amount in 2025. multiplied by $11.00": the days the filer enters, a
+starting count, left out as 0. The guide to the form says of the additional residency amount "Claim
+this amount for the days you used to calculate your basic residency amount if you maintained and
+lived in a dwelling in the prescribed zone during that time and you are the only person claiming the
+basic residency amount for living in that same dwelling for that period"; the engine takes the days
+as the filer gives them, since the form prints no limit on them."""
 
 T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
 """Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount
@@ -38,11 +42,11 @@ by line 15."""
 
 T2222_LINE_1 = AmountKind.declare(CATALOG, "t2222_line_1", non_negative=True)
 """Basic residency amount, T2222 line 1 "Enter the number of days you lived in a prescribed northern
-zone in 2025 multiplied by $11.00.": the days of line 1 times the amount per day."""
+zone in 2025. multiplied by $11.00": the days of line 1 times the amount per day."""
 
 T2222_LINE_2 = AmountKind.declare(CATALOG, "t2222_line_2", non_negative=True)
 """Additional residency amount, T2222 line 2 "Enter the number of days you qualify for the
-additional residency amount in 2025 multiplied by $11.00.": the days of line 2 times the amount per
+additional residency amount in 2025. multiplied by $11.00": the days of line 2 times the amount per
 day."""
 
 T2222_LINE_3 = AmountKind.declare(CATALOG, "t2222_line_3", non_negative=True)
@@ -57,11 +61,11 @@ this amount, as Zone B is not built."""
 T2222_NET_INCOME_LINE_23600 = AmountKind.declare(
     CATALOG, "t2222_net_income_line_23600", non_negative=True
 )
-"""Net income, T2222 line 12 "Enter your net income from line 23600 of your return": a copy of T1
+"""Net income, T2222 line 12 "Enter your net income from line 23600 of your return.": a copy of T1
 line 23600, read by line 12."""
 
 T2222_LINE_12 = AmountKind.declare(CATALOG, "t2222_line_12", non_negative=True)
-"""Line 12 of Form T2222, "Enter your net income from line 23600 of your return multiplied by 20%":
+"""Line 12 of Form T2222, "Enter your net income from line 23600 of your return. multiplied by 20%":
 net income times 20%, the most the residency deduction can be."""
 
 T2222_LINE_13 = AmountKind.declare(CATALOG, "t2222_line_13", non_negative=True)
