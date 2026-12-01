@@ -3,7 +3,7 @@
 Form text (Form NU428, CRA 5014-C, confirmed 2026-12-01 from the text version, compared with the PDF
 5014-c-25e): "Line 6 plus line 7 Nunavut tax on taxable income" and "Enter the amount from line 8 on
 line 53". Line 8 is a `core/sum` over lines 6 and 7 with `ca-nu/cent_rounding`, titled "Nunavut tax
-on taxable income". Line 55 is a copy of line 8 and has no step: the later lines read line 8
+on taxable income". Line 53 is a copy of line 8 and has no step: the later lines read line 8
 directly (as Saskatchewan's line 58 does).
 
 Hand figures (the ticket's): 20,000 gives 793.40; 30,000 gives 1,189.40; 70,000 gives 14,628.00 x 7%
