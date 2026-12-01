@@ -10,7 +10,7 @@
 # threshold 177,882, range 75,532): the taper is the worksheet's own arithmetic, and it rounds once,
 # half-up to the cent, so the printed lines 5 to 10 are not rounded on the way.
 form:
-  name: ca/t1_tax_and_credits
+  name: ca/t1_personal_amounts_copied_by_provinces
 capabilities:
   - name: core/record_total
     title: "Amount from line 23600 of your return"

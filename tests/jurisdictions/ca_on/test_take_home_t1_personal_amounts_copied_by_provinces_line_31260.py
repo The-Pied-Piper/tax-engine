@@ -15,10 +15,10 @@ second is a `core/capped_amount` over the 2025 dataset `ca/canada_employment_amo
 half-up to the cent), which produces `ca/canada_employment_amount`. The line 10400 input is optional
 and reads as 0 when the caller gives none, so a salary-only request is the salary.
 
-The test's form declaration is test-local: it exports `ca/canada_employment_amount` as its one
-export. The caller gives the salary, and in some tests an other-employment-income amount as well.
-Nothing else is an input of this line, so the parts are the salary, the real line 10400 input and
-the part under test.
+The form is the real `ca/t1_personal_amounts_copied_by_provinces`, composed with its parts.
+The caller gives the salary, and in some tests an other-employment-income amount as well. Nothing
+else is an input of this line, so the parts are the salary, the real line 10400 input and the part
+under test.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ from tests.kinds import bundled_kinds, non_negative
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
-FORM = "ca/t1_tax_and_credits"
+FORM = "ca/t1_personal_amounts_copied_by_provinces"
 INCOME_SUM = "ca/canada_employment_amount_income"
 CAP = "ca/canada_employment_amount"
 # The real parts composed beside the test's header: the salary, the real optional line 10400 input,
@@ -49,8 +49,10 @@ CAP = "ca/canada_employment_amount"
 PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
-    "t1_tax_and_credits_line_31260.yaml",
+    *form_part_names("t1_personal_amounts_copied_by_provinces"),
 )
+# The form declaration the builder takes is the real one of the parts, so this one is empty.
+NO_FORM = "capabilities: []\n"
 HEADER = dedent("""\
     jurisdiction: CA-ON
     version: 1
@@ -58,20 +60,11 @@ HEADER = dedent("""\
     outputs: []
     capabilities: []
     """)
-# The T1 tax and credits declaration, test-local: its one export is line 31260, the only line
-# composed here.
-T1_TAX_AND_CREDITS = dedent(f"""\
-    form:
-      name: {FORM}
-      required: true
-      exports:
-        - {CAP}
-    """)
 
 
 def _sheet(take_home_service: TakeHomeService, *artifacts: Artifact[Any]) -> Worksheet:
     """The tax and credits sheet computed from `artifacts`: the salary, and any other input."""
-    worksheets = take_home_service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
+    worksheets = take_home_service(HEADER, NO_FORM, *PARTS).compute(
         TaxCalculationRequest(ONTARIO, 2025, tuple(artifacts))
     )
     (sheet,) = worksheets[FORM]

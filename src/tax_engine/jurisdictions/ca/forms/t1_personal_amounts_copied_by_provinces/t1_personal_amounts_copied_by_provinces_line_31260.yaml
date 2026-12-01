@@ -4,7 +4,7 @@
 # lines belong to the T1 employment income form and are read as its exports (a record list each, totalled
 # by core/record_total). The form's two operations are two more steps.
 form:
-  name: ca/t1_tax_and_credits
+  name: ca/t1_personal_amounts_copied_by_provinces
 capabilities:
   - name: core/record_total
     title: "Employment income from line 10100"
