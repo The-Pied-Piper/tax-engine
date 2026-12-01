@@ -268,3 +268,16 @@ NU428_CREDITS_AT_RATE_LINE_48 = AmountKind.declare(
 )
 """Credits at 4%, NU428 line 48 and line 58840 "Line 46 multiplied by the percentage from line 47
 = ^": line 46 times the printed line 47 rate, rounded half-up to the cent."""
+
+NU428_DONATIONS_AMOUNT_LINE_49 = AmountKind.declare(
+    CATALOG, "nu428_donations_amount_line_49", non_negative=True
+)
+"""Donations amount, NU428 line 49 box A "Amount from line 13 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_13`), 0 for a
+salary-only caller."""
+
+NU428_DONATIONS_CREDIT_AT_RATE_LINE_49 = AmountKind.declare(
+    CATALOG, "nu428_donations_credit_at_rate_line_49", non_negative=True
+)
+"""Donations credit at 4%, NU428 line 49 box B "Amount from line 13 of your federal Schedule 9
+multiplied by 4% = ^": the Schedule 9 amount times 4%; a blank amount is read as 0."""
