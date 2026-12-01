@@ -281,3 +281,16 @@ NU428_DONATIONS_CREDIT_AT_RATE_LINE_49 = AmountKind.declare(
 )
 """Donations credit at 4%, NU428 line 49 box B "Amount from line 13 of your federal Schedule 9
 multiplied by 4% = ^": the Schedule 9 amount times 4%; a blank amount is read as 0."""
+
+NU428_DONATIONS_AMOUNT_LINE_50 = AmountKind.declare(
+    CATALOG, "nu428_donations_amount_line_50", non_negative=True
+)
+"""Donations amount, NU428 line 50 box A "Amount from line 14 of your federal Schedule 9": a
+record total of Schedule 9's export (`ca/schedule_9.donations_and_gifts_line_14`), 0 for a
+salary-only caller."""
+
+NU428_DONATIONS_CREDIT_AT_RATE_LINE_50 = AmountKind.declare(
+    CATALOG, "nu428_donations_credit_at_rate_line_50", non_negative=True
+)
+"""Donations credit at 11.5%, NU428 line 50 box B "Amount from line 14 of your federal Schedule 9
+multiplied by 11.5% = ^": the Schedule 9 amount times 11.5%; a blank amount is read as 0."""
