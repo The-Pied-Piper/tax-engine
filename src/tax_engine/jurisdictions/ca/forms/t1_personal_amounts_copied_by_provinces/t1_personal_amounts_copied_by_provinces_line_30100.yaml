@@ -25,7 +25,7 @@ capabilities:
       count: "0"
   - name: core/at_most
     title: Age amount
-    reference: "78"
+    reference: "30100"
     unit: ca/cad
     consumes:
       amount: ca/age_amount_claimed

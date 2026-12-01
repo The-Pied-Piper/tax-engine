@@ -21,27 +21,22 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_yt
-from tax_engine.application.models.calculation_request import TaxCalculationRequest
-from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
-from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
-from tax_engine.jurisdictions.ca_yt.catalog import YT428_AGE_AMOUNT_LINE_10
-from tests.jurisdictions.ca_yt.conftest import TakeHomeService
-from tests.jurisdictions.ca_yt.credits_support import (
-    FEDERAL_PARTS,
-    FORM_NAME,
-    HEADER,
-    form,
-    value,
+from tax_engine.jurisdictions.ca_yt.catalog import (
+    YT428_AGE_AMOUNT_CLAIMED_LINE_10,
+    YT428_AGE_AMOUNT_LINE_10,
+    YT428_AGE_AMOUNT_MAXIMUM,
 )
+from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.kinds import non_negative
 
 D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
 IDENTIFIER = "ca-yt/yt428_age_amount_line_10"
+CLAIMED = "ca-yt/yt428_age_amount_claimed_line_10"
+MAXIMUM = "ca-yt/yt428_age_amount_maximum"
 PART_NAME = "yt428_credits_line_10.yaml"
 PARTS = (
     *FEDERAL_PARTS,
@@ -53,14 +48,7 @@ def _sheet(
     take_home_service: TakeHomeService, salary: str, born: int | None, year: int = 2025
 ) -> Any:
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
-    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
-    if born is not None:
-        given.append(Artifact(BIRTH_YEAR, born))
-    worksheets = service.compute(
-        TaxCalculationRequest(JurisdictionCode("CA-YT"), year, tuple(given))
-    )
-    (sheet,) = worksheets[FORM_NAME]
-    return sheet
+    return compute(service, salary, None if born is None else {"ca/birth_year": str(born)})
 
 
 @pytest.mark.parametrize(
@@ -95,23 +83,41 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_one_step_exactly_as_the_form_prints_it() -> None:
-    (step,) = _part()["capabilities"]
+def test_the_part_is_a_record_total_a_credit_amount_then_an_at_most_step() -> None:
+    claimed, maximum, line = _part()["capabilities"]
 
-    assert step == {
+    assert claimed == {
         "name": "core/record_total",
+        "title": "Amount from line 30100 of your return",
+        "unit": "ca/cad",
+        "consumes": {"records": "ca/t1_personal_amounts_copied_by_provinces.age_amount"},
+        "produces": {"output": CLAIMED},
+    }
+    assert maximum == {
+        "name": "core/credit_amount",
+        "unit": "ca/cad",
+        "params": {"amount": "ca-yt/age_amount_maximum"},
+        "produces": {"output": MAXIMUM},
+    }
+    assert line == {
+        "name": "core/at_most",
         "title": "Age amount (amount from line 30100 of your return) (maximum $9,028)",
         "reference": "10",
         "unit": "ca/cad",
-        "consumes": {"records": "ca/t1_personal_amounts_copied_by_provinces.age_amount"},
-        "produces": {"output": "ca-yt/yt428_age_amount_line_10"},
+        "consumes": {"amount": CLAIMED, "bound": MAXIMUM},
+        "produces": {"output": IDENTIFIER},
     }
 
 
-def test_the_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
-    kind = yukon_kinds().kind(IDENTIFIER)
+def test_the_kinds_are_registered_non_negative_decimal_amount_kinds() -> None:
+    for identifier, expected in (
+        (IDENTIFIER, YT428_AGE_AMOUNT_LINE_10),
+        (CLAIMED, YT428_AGE_AMOUNT_CLAIMED_LINE_10),
+        (MAXIMUM, YT428_AGE_AMOUNT_MAXIMUM),
+    ):
+        kind = yukon_kinds().kind(identifier)
 
-    assert kind is YT428_AGE_AMOUNT_LINE_10
-    assert isinstance(kind, AmountKind)
-    assert kind.value_type is Decimal
-    assert non_negative(kind)
+        assert kind is expected
+        assert isinstance(kind, AmountKind)
+        assert kind.value_type is Decimal
+        assert non_negative(kind)
