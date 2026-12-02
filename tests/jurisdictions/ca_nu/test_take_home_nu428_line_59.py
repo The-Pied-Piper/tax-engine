@@ -1,10 +1,10 @@
 """NU428 (2025) line 59, line 56 plus lines 57 and 58, real parts.
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 59: Add lines 56 to 58. =". Line 56 is line 52
-read across the forms. Lines 57 and 58 are optional inputs a salary-only filer leaves blank, read as
-0, so line 59 is line 56 (line 52): 816.75 at $20,000, 843.11 at $30,000, 945.73 at $70,000 and
-948.30 at $200,000. With a line 57 of 50.25 and a line 58 of 30.10 at $20,000 the sum is 897.10. The
-form prints no title for the line, so the step is untitled.
+read across the forms. Line 57 is an optional input a salary-only filer leaves blank, read as 0, and
+line 58 is 0.00 for a salary-only filer, so line 59 is line 56 (line 52): 816.75 at $20,000, 843.11
+at $30,000, 945.73 at $70,000 and 948.30 at $200,000. With a line 57 of 50.25 and a line 58 of
+30.10 at $20,000 the sum is 897.10. The form prints no title for the line, so the step is untitled.
 
 The test builds the engine over the real federal parts, the real credit lines, the real lines 1 to 8
 and the real parts of lines 53 to 59 through the shared `take_home_service` fixture.
@@ -49,7 +49,7 @@ CASES = [
         "20000",
         {
             "ca-nu/nu428_dividend_tax_credit_line_57": "50.25",
-            "ca-nu/nu428_minimum_tax_carryover_line_58": "30.10",
+            "ca/minimum_tax_carryover": "66.89",
         },
         {"ca-nu/nu428_credits_total_line_59": "897.10"},
     ),
@@ -60,7 +60,7 @@ CASES = [
     ),
     (
         "20000",
-        {"ca-nu/nu428_minimum_tax_carryover_line_58": "30.10"},
+        {"ca/minimum_tax_carryover": "66.89"},
         {"ca-nu/nu428_credits_total_line_59": "846.85"},
     ),
 ]
@@ -86,7 +86,7 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
+def test_the_trace_is_one_sum_with_the_blank_part_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "30000")
@@ -123,10 +123,7 @@ def test_the_part_is_the_step_the_form_prints() -> None:
                     "ca-nu/nu428_minimum_tax_carryover_line_58",
                 ]
             },
-            "blank": {
-                "ca-nu/nu428_dividend_tax_credit_line_57": "0",
-                "ca-nu/nu428_minimum_tax_carryover_line_58": "0",
-            },
+            "blank": {"ca-nu/nu428_dividend_tax_credit_line_57": "0"},
             "produces": {"output": "ca-nu/nu428_credits_total_line_59"},
         }
     ]

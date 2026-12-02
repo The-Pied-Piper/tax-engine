@@ -1,0 +1,10 @@
+# Nunavut minimum tax carryover rate, 2025 tax year (Form NU428 line 58): 45%. Line 58 applies it
+# to the amount from line 40427 of the return. The product is a dollars-and-cents line, so it
+# rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nu/minimum_tax_carryover_rate
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.45"
