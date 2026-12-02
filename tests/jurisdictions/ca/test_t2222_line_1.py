@@ -2,7 +2,7 @@
 2025 multiplied by $11.00".
 
 The part is a `core/per_unit_amount` over the days input and the
-`ca/northern_residency_amount_per_day` dataset. A request that leaves the days out reads 0. The
+`ca/northern_residency_amount_per_day` dataset. A request that leaves the days out reads 365. The
 form is composed by `tests/t2222_support.py` (no province imports it yet).
 """
 
