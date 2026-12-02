@@ -1,9 +1,9 @@
 """The Northwest Territories package list and the registries built over it.
 
-The Northwest Territories tests build their own package list (core, federal, Northwest
-Territories) here and take their kinds and capabilities from it; it is not yet listed in
-`tax_engine.registrations.JURISDICTIONS`. Each registry is built once per test process; never
-register into one.
+The Northwest Territories line tests build their own package list (core, federal, Northwest
+Territories) here and take their kinds and capabilities from it; the full return is tested over
+the registered list (`tax_engine.registrations.JURISDICTIONS`). Each registry is built once per
+test process; never register into one.
 """
 
 from functools import cache
