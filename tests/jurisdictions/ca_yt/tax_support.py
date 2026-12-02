@@ -65,7 +65,7 @@ CREDIT_PARTS = (
     *form_part_names("schedule_9", "t2222", "schedule_8", "t691"),
     "yt428_credits.yaml",
     "yt428_credits_line_9.yaml",
-    "yt428_credits_line_10_input.yaml",
+    "yt428_credits_line_10.yaml",
     "yt428_credits_line_11_input.yaml",
     "yt428_credits_line_12_input.yaml",
     "yt428_credits_line_13_input.yaml",
