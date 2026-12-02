@@ -21,12 +21,26 @@ read as the total of the records
 `ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount`."""
 
 
+YT428_AGE_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
+    CATALOG, "yt428_age_amount_claimed_line_10", non_negative=True
+)
+"""Age amount claimed, YT428 line 10 and line 58080 "Age amount (amount from line 30100 of your
+return) (maximum $9,028)": the total of the records
+`ca/t1_personal_amounts_copied_by_provinces.age_amount`, before the check against the printed
+maximum."""
+
+YT428_AGE_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "yt428_age_amount_maximum", non_negative=True
+)
+"""Age amount maximum, printed on YT428 line 10 "(maximum $9,028)": the printed maximum, from the
+`ca-yt/age_amount_maximum` dataset; the bound line 10 cannot pass."""
+
 YT428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
     CATALOG, "yt428_age_amount_line_10", non_negative=True
 )
-"""Age amount (amount from line 30100 of your return) (maximum $9,028), YT428 line 10 "Line 10 and
-line 58080: Age amount (amount from line 30100 of your return) (maximum $9,028)": the amount as
-the filer gives it, an optional input; a blank input is read as blank."""
+"""Age amount (amount from line 30100 of your return) (maximum $9,028), YT428 line 10 and line
+58080: a copy of T1 line 30100, passed on unchanged when it is at most the printed maximum; above
+the maximum it is refused, not capped."""
 
 
 YT428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_11 = AmountKind.declare(

@@ -1275,6 +1275,7 @@ REGISTERED = frozenset(
         "ca/age_reduction",
         "ca/age_amount_before_count",
         "ca/age_amount_claimed",
+        "ca/age_amount_line_78",
         "ca/age_amount",
         "ca/spouses_claimed",
         "ca/spouses_claimed_checked",
