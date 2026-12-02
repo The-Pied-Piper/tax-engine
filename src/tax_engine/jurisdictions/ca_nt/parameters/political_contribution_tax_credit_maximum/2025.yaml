@@ -1,0 +1,12 @@
+# Form NT428 line 65: political contribution tax credit, maximum, 2025 (CRA 5012-c).
+# Line 65 prints "Northwest Territories political contribution tax credit (use Worksheet NT428)
+# (maximum $500)", a figure with no cents, so the amount rounds half-up to the cent, the project's
+# choice, as the form states no rounding rule. It is claimed whole: the credit kind, as
+# ca-nt/pension_income_amount_maximum is.
+family: ca-nt/political_contribution_tax_credit_maximum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "500"

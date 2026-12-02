@@ -1,8 +1,12 @@
-# Form NT428 Northwest Territories Tax 2025 (CRA 5012-C), Part A, lines 1 to 8. This part names the form and its
-# exports; line parts carry capabilities. Line 8 (`ca-nt/nt428_tax_on_taxable_income_line_8`), the
-# Northwest Territories tax on taxable income, is exported until line 52 (a copy of line 8, which has no step)
-# and the lines after it read it. The tax lines after line 8 are added to this form by their own
-# tickets; the credit lines (9 to 52) are in `ca-nt/nt428_credits`.
+# Form NT428 Northwest Territories Tax 2025 (CRA 5012-C), Part A (lines 1 to 8) and Part C (lines 52 to 66,
+# the tax after credits). This part names the form and its exports; line parts carry capabilities.
+# Line 8 (`ca-nt/nt428_tax_on_taxable_income_line_8`) is the Northwest Territories tax on taxable income.
+# Line 52 is a copy of line 8, so it has no step and the lines after it read line 8 directly. Line 55
+# is a copy of line 51 on the other form, `ca-nt/nt428_credits`, so it is read across the forms by its
+# own step. The credit lines (9 to 51) are in `ca-nt/nt428_credits`.
+# Exports: line 8, and line 66 (`ca-nt/nt428_northwest_territories_tax_line_66`), the Northwest
+# Territories tax that line 66 says to enter on line 42800 of the return, which the form supplies as
+# `ca/provincial_tax.amount`, the name the federal T1 reads.
 # The title is the printed heading: "Form NT428" and, under it, "Northwest Territories Tax".
 form:
   name: ca-nt/nt428
@@ -10,4 +14,7 @@ form:
   required: true
   exports:
     - ca-nt/nt428_tax_on_taxable_income_line_8
+    - ca-nt/nt428_northwest_territories_tax_line_66
+  supplies:
+    ca/provincial_tax.amount: ca-nt/nt428_northwest_territories_tax_line_66
 capabilities: []

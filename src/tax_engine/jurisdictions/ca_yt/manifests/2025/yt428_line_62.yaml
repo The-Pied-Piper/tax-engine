@@ -1,0 +1,20 @@
+# Form YT428 (CRA 5011-C) line 62: "Line 60 minus line 61 (if negative, enter "0") =". Line 60 is a
+# copy of line 59 ("Amount from line 59 of the previous page"), so it has no step and this
+# subtraction reads line 59 (`ca-yt/yt428_tax_line_59`) directly. Line 61 is the optional input
+# `ca-yt/yt428_territorial_foreign_tax_credit_line_61`, which a salary-only caller leaves out, read as
+# blank and then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "62"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_tax_line_59
+      less: ca-yt/yt428_territorial_foreign_tax_credit_line_61
+    blank:
+      less: "0"
+    produces:
+      output: ca-yt/yt428_tax_line_62

@@ -372,3 +372,98 @@ NT428_NON_REFUNDABLE_CREDITS_LINE_51 = AmountKind.declare(
 )
 """Northwest Territories non-refundable tax credits, NT428 line 51 and line 61500 "Line 47 plus line
 50 Enter this amount on line 55": line 47 plus line 50, exported for line 55."""
+
+NT428_TAX_ON_SPLIT_INCOME_LINE_53 = AmountKind.declare(
+    CATALOG, "nt428_tax_on_split_income_line_53", non_negative=True
+)
+"""Northwest Territories tax on split income, NT428 line 53 and line 61510 "Line 53 and line 61510:
+Northwest Territories tax on split income (complete Form T1206)": the amount as the filer gives it,
+an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_TAX_LINE_54 = AmountKind.declare(CATALOG, "nt428_tax_line_54", non_negative=True)
+"""Northwest Territories tax before credits, NT428 line 54 "Line 54: Line 52 plus line 53 =": the
+tax on taxable income (line 52, a copy of line 8) plus the tax on split income."""
+
+NT428_NON_REFUNDABLE_CREDITS_LINE_55 = AmountKind.declare(
+    CATALOG, "nt428_non_refundable_credits_line_55", non_negative=True
+)
+"""Northwest Territories non-refundable tax credits from line 51, NT428 line 55 "Line 55: Northwest
+Territories non-refundable tax credits from line 51": a copy of line 51, read across the forms as
+the total of the credits form's line 51 export."""
+
+NT428_DIVIDEND_TAX_CREDIT_LINE_56 = AmountKind.declare(
+    CATALOG, "nt428_dividend_tax_credit_line_56", non_negative=True
+)
+"""Northwest Territories dividend tax credit, NT428 line 56 and line 61520 "Line 56 and line 61520:
+Northwest Territories dividend tax credit (use Worksheet NT428)": the amount as the filer gives it,
+an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_MINIMUM_TAX_CARRYOVER_LINE_57 = AmountKind.declare(
+    CATALOG, "nt428_minimum_tax_carryover_line_57", non_negative=True
+)
+"""Northwest Territories minimum tax carryover, NT428 line 57 and line 61540 "Line 57 and line
+61540: Amount from line 40427 of your return multiplied by 45% =": the amount as the filer gives it,
+an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_CREDITS_TOTAL_LINE_58 = AmountKind.declare(
+    CATALOG, "nt428_credits_total_line_58", non_negative=True
+)
+"""Northwest Territories credits total, NT428 line 58 "Line 58: Add lines 55 to 57. =": the
+non-refundable credits (line 55) plus the dividend tax credit and the minimum tax carryover."""
+
+NT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "nt428_tax_line_59", non_negative=True)
+"""Northwest Territories tax after the credits, NT428 line 59 "Line 59: Line 54 minus line 58 (if
+negative, enter "0") =": the tax before credits less the credits, not below 0."""
+
+NT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_60 = AmountKind.declare(
+    CATALOG, "nt428_additional_tax_minimum_tax_line_60", non_negative=True
+)
+"""Northwest Territories additional tax for minimum tax purposes, NT428 line 60 "Line 60: Amount
+from Line 14 of Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an
+optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+NT428_TAX_LINE_61 = AmountKind.declare(CATALOG, "nt428_tax_line_61", non_negative=True)
+"""Northwest Territories tax with the additional minimum tax, NT428 line 61 "Line 61: Line 59 plus
+line 60 =": line 59 plus the additional tax for minimum tax purposes."""
+
+NT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_62 = AmountKind.declare(
+    CATALOG, "nt428_territorial_foreign_tax_credit_line_62", non_negative=True
+)
+"""Territorial foreign tax credit, NT428 line 62 "Line 62: Territorial foreign tax credit (complete
+Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
+and the subtraction that reads it reads it as 0."""
+
+NT428_TAX_LINE_63 = AmountKind.declare(CATALOG, "nt428_tax_line_63", non_negative=True)
+"""Northwest Territories tax after the territorial foreign tax credit, NT428 line 63 "Line 63: Line
+61 minus line 62 (if negative, enter "0") =": line 61 less the territorial foreign tax credit, not
+below 0."""
+
+NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_CLAIMED_LINE_65 = AmountKind.declare(
+    CATALOG, "nt428_political_contribution_tax_credit_claimed_line_65", non_negative=True
+)
+"""Political contribution tax credit claimed, NT428 line 65 "Northwest Territories political
+contribution tax credit (use Worksheet NT428) (maximum $500)": the amount as the filer gives it, an
+optional input; a blank input is read as blank, and the line 65 step checks it against the printed
+maximum."""
+
+NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_MAXIMUM = AmountKind.declare(
+    CATALOG, "nt428_political_contribution_tax_credit_maximum", non_negative=True
+)
+"""Political contribution tax credit maximum, printed on NT428 line 65 "(maximum $500)": the printed
+maximum, from the `ca-nt/political_contribution_tax_credit_maximum` dataset; the bound line 65
+cannot pass."""
+
+NT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_65 = AmountKind.declare(
+    CATALOG, "nt428_political_contribution_tax_credit_line_65", non_negative=True
+)
+"""Political contribution tax credit, NT428 line 65 "Line 65: Northwest Territories political
+contribution tax credit (use Worksheet NT428) (maximum $500)": the entered amount, passed on
+unchanged when it is at most the printed maximum, blank when left out; above the maximum it is
+refused, not capped."""
+
+NT428_NORTHWEST_TERRITORIES_TAX_LINE_66 = AmountKind.declare(
+    CATALOG, "nt428_northwest_territories_tax_line_66", non_negative=True
+)
+"""Northwest Territories tax, NT428 line 66 "Line 66: Line 63 minus line 65 (if negative, enter "0")
+Enter this amount on line 42800 of your return. Northwest Territories tax =": line 63 less the
+political contribution tax credit, not below 0; the tax entered on T1 line 42800."""

@@ -2,8 +2,8 @@
 
 Form text (Form YT428, CRA 5011-C, confirmed 2026-12-01 from the text version, compared with the PDF
 5011-c-25e): "Line 6 plus line 7 Yukon tax on taxable income" and "Enter the amount
-from line 8 on line 52". Line 8 is a `core/sum` over lines 6 and 7 with `ca-yt/cent_rounding`,
-titled "Yukon tax on taxable income". Line 52 is a copy of line 8 and has no step:
+from line 8 on line 50". Line 8 is a `core/sum` over lines 6 and 7 with `ca-yt/cent_rounding`,
+titled "Yukon tax on taxable income". Line 50 is a copy of line 8 and has no step:
 the later lines read line 8 directly (as Saskatchewan's line 58 does).
 
 Hand figures (the ticket's, recomputed with the northern residents deduction of 365 days and 365

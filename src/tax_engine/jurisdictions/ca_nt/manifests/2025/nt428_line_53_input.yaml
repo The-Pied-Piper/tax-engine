@@ -1,0 +1,15 @@
+# NT428 (2025) line 53's input, which a salary-only caller does not give.
+# Line 53: "Line 53 and line 61510: Northwest Territories tax on split income (complete Form T1206)"
+# (Form NT428, CRA 5012-C). Form T1206 is not built, so the line is taken as one optional input, as
+# the form takes it. A request that leaves the line out is read as blank; the step that reads line
+# 53 (line 54) reads that blank as 0.
+form:
+  name: ca-nt/nt428
+inputs:
+  - name: ca-nt/nt428_tax_on_split_income_line_53
+    title: "Northwest Territories tax on split income (complete Form T1206)"
+    reference: "53"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 53 and line 61510: Northwest Territories tax on split income (complete Form T1206)"

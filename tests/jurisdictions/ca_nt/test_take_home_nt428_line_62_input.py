@@ -1,41 +1,40 @@
-"""YT428 (2025) line 10's input, as the Yukon take-home manifest part declares it.
+"""NT428 (2025) line 62's input, as the Northwest Territories take-home manifest part declares it.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 10 and line 58080: Age amount (amount from line
-30100 of your return) (maximum $9,028)". A salary-only caller has none, so a request that leaves
-the line out is read as blank. The real part is loaded under a test-local header and form."""
+Form text (Form NT428, CRA 5012-c-25e.txt): "Line 62: Territorial foreign tax credit (complete Form
+T2036)". A salary-only caller has none, so a request that leaves the line out is read as blank. The
+real part is loaded under a test-local header and form, as the take-home header is another part.
+"""
 
 from __future__ import annotations
 
 import shutil
 from pathlib import Path
 
-import tax_engine.jurisdictions.ca_yt
+import tax_engine.jurisdictions.ca_nt
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_yt.catalog import YT428_AGE_AMOUNT_LINE_10
-from tests.jurisdictions.ca_yt.credits_support import HEADER
-from tests.jurisdictions.ca_yt.support import (
-    yukon_kinds,
-    yukon_packages,
-    yukon_units,
+from tax_engine.jurisdictions.ca_nt.catalog import NT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_62
+from tests.jurisdictions.ca_nt.credits_support import HEADER
+from tests.jurisdictions.ca_nt.support import (
+    northwest_territories_kinds,
+    northwest_territories_packages,
+    northwest_territories_units,
 )
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-yt/yt428_age_amount_line_10"
-PRINTED_BASIS = (
-    "Line 10 and line 58080: Age amount (amount from line 30100 of your return) (maximum $9,028)"
-)
+IDENTIFIER = "ca-nt/nt428_territorial_foreign_tax_credit_line_62"
+PRINTED_BASIS = "Line 62: Territorial foreign tax credit (complete Form T2036)"
 PART = (
-    Path(tax_engine.jurisdictions.ca_yt.__file__).parent
+    Path(tax_engine.jurisdictions.ca_nt.__file__).parent
     / "manifests"
     / "2025"
-    / "yt428_credits_line_10_input.yaml"
+    / "nt428_line_62_input.yaml"
 )
 FORM = """\
 form:
-  name: ca-yt/yt428_credits
+  name: ca-nt/nt428
   required: true
   exports:
     - ca/total_income
@@ -50,9 +49,9 @@ def _manifest(tmp_path: Path) -> Manifest:
     shutil.copy(PART, folder / PART.name)
     (folder / "form.yaml").write_text(FORM)
     source = YamlJurisdictionSource(
-        yukon_packages().roots(),
-        yukon_kinds(),
-        yukon_units(),
+        northwest_territories_packages().roots(),
+        northwest_territories_kinds(),
+        northwest_territories_units(),
     )
     return source.load(folder)
 
@@ -64,23 +63,21 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     declaration = input_named(manifest, IDENTIFIER)
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
-    assert declaration.title == (
-        "Age amount (amount from line 30100 of your return) (maximum $9,028)"
-    )
-    assert declaration.reference == "10"
+    assert declaration.title == "Territorial foreign tax credit (complete Form T2036)"
+    assert declaration.reference == "62"
     assert declaration.unit == "ca/cad"
 
 
 def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> None:
     declaration = input_named(_manifest(tmp_path), IDENTIFIER)
-    default = declaration.default_artifact(yukon_kinds().kind(IDENTIFIER))
+    default = declaration.default_artifact(northwest_territories_kinds().kind(IDENTIFIER))
 
     assert default is not None and default.is_blank
 
 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
-    kind = yukon_kinds().kind(IDENTIFIER)
+    kind = northwest_territories_kinds().kind(IDENTIFIER)
 
-    assert kind is YT428_AGE_AMOUNT_LINE_10
+    assert kind is NT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_62
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)

@@ -1,0 +1,20 @@
+# Form NT428 (CRA 5012-C) line 61: "Line 61: Line 59 plus line 60 =". Line 59 is `ca-
+# nt/nt428_tax_line_59` and line 60 is the optional input `ca-
+# nt/nt428_additional_tax_minimum_tax_line_60`, which a salary-only caller leaves out, read as blank
+# and then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/sum
+    reference: "61"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_tax_line_59
+        - ca-nt/nt428_additional_tax_minimum_tax_line_60
+    blank:
+      ca-nt/nt428_additional_tax_minimum_tax_line_60: "0"
+    produces:
+      output: ca-nt/nt428_tax_line_61
