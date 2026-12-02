@@ -1,0 +1,10 @@
+# Yukon additional minimum tax rate, 2025 tax year (Form YT428 line 58): 43.9%. Line 58 applies it
+# to the amount from line 14 of Part 7 of Form T691. The product is a dollars-and-cents line, so
+# it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-yt/additional_minimum_tax_rate
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.439"

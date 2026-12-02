@@ -53,9 +53,6 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
-    "t1_tax_and_credits_line_78_worksheet_lines_1_to_3.yaml",
-    "t1_tax_and_credits_line_78_worksheet_lines_4_to_7.yaml",
-    "t1_tax_and_credits_line_78.yaml",
     "t1_tax_and_credits_line_84.yaml",
 )
 HEADER = dedent("""\
@@ -130,7 +127,7 @@ def test_line_84_names_line_30000_and_its_rounding_in_the_trace(
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 30000 (CA$16129.00) plus line 78 (CA$0.00) gives CA$16129.00 "
+        "Line 30000 (CA$16129.00) plus line 30100 (CA$0.00) gives CA$16129.00 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 

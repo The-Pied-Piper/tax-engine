@@ -206,6 +206,11 @@ AGE_AMOUNT_CLAIMED = AmountKind.declare(CATALOG, "age_amount_claimed", non_negat
 """Age amount claimed, T1 line 78 (line 30100): worksheet line 7 when the filer was born in 1960 or
 earlier, 0.00 otherwise, before the check against the printed maximum."""
 
+AGE_AMOUNT_LINE_78 = AmountKind.declare(CATALOG, "age_amount_line_78", non_negative=True)
+"""T1 line 78 "Age amount" (line 30100): a copy of line 30100, read from the T1 personal amounts
+copied by provinces export (`ca/age_amount`) into Step 5 Part B, line 84.
+"""
+
 AGE_AMOUNT = AmountKind.declare(CATALOG, "age_amount", non_negative=True)
 """Age amount, T1 line 78 (line 30100) "Age amount (if you were born in 1960 or earlier) (use
 Federal Worksheet) (maximum $9,028)": the worksheet's line 7 once if the filer was born in 1960 or

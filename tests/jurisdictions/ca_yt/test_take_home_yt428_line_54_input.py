@@ -1,8 +1,9 @@
-"""YT428 (2025) line 10's input, as the Yukon take-home manifest part declares it.
+"""YT428 (2025) line 54's input, as the Yukon take-home manifest part declares it.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 10 and line 58080: Age amount (amount from line
-30100 of your return) (maximum $9,028)". A salary-only caller has none, so a request that leaves
-the line out is read as blank. The real part is loaded under a test-local header and form."""
+Form text (Form YT428, CRA 5011-c-25e.txt): "Line 54 and line 61520: Yukon dividend tax credit
+(use Worksheet YT428)". A salary-only caller has none, so a request that leaves the line out is
+read as blank. The real part is loaded under a test-local header and form, as the take-home header
+is another part."""
 
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ import tax_engine.jurisdictions.ca_yt
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_yt.catalog import YT428_AGE_AMOUNT_LINE_10
+from tax_engine.jurisdictions.ca_yt.catalog import YT428_DIVIDEND_TAX_CREDIT_LINE_54
 from tests.jurisdictions.ca_yt.credits_support import HEADER
 from tests.jurisdictions.ca_yt.support import (
     yukon_kinds,
@@ -23,19 +24,17 @@ from tests.jurisdictions.ca_yt.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-yt/yt428_age_amount_line_10"
-PRINTED_BASIS = (
-    "Line 10 and line 58080: Age amount (amount from line 30100 of your return) (maximum $9,028)"
-)
+IDENTIFIER = "ca-yt/yt428_dividend_tax_credit_line_54"
+PRINTED_BASIS = "Line 54 and line 61520: Yukon dividend tax credit (use Worksheet YT428)"
 PART = (
     Path(tax_engine.jurisdictions.ca_yt.__file__).parent
     / "manifests"
     / "2025"
-    / "yt428_credits_line_10_input.yaml"
+    / "yt428_line_54_input.yaml"
 )
 FORM = """\
 form:
-  name: ca-yt/yt428_credits
+  name: ca-yt/yt428
   required: true
   exports:
     - ca/total_income
@@ -64,10 +63,8 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     declaration = input_named(manifest, IDENTIFIER)
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
-    assert declaration.title == (
-        "Age amount (amount from line 30100 of your return) (maximum $9,028)"
-    )
-    assert declaration.reference == "10"
+    assert declaration.title == "Yukon dividend tax credit (use Worksheet YT428)"
+    assert declaration.reference == "54"
     assert declaration.unit == "ca/cad"
 
 
@@ -81,6 +78,6 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     kind = yukon_kinds().kind(IDENTIFIER)
 
-    assert kind is YT428_AGE_AMOUNT_LINE_10
+    assert kind is YT428_DIVIDEND_TAX_CREDIT_LINE_54
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)

@@ -1,0 +1,17 @@
+# Form YT428 (CRA 5011-C) line 57: "Line 52 minus line 56 (if negative, enter "0") =". Line 52 is
+# `ca-yt/yt428_tax_line_52` and line 56 is `ca-yt/yt428_credits_total_line_56`; both are always
+# figures, so the step needs no blank rule. The form prints no title for the line, so the step has
+# none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "57"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_tax_line_52
+      less: ca-yt/yt428_credits_total_line_56
+    produces:
+      output: ca-yt/yt428_tax_line_57

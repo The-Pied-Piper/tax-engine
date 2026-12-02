@@ -1,0 +1,21 @@
+# Form YT428 (CRA 5011-C) line 52: "Line 50 plus line 51 =". Line 50 is a copy of line 8 ("Yukon tax on
+# taxable income from line 8"), so it has no step and this sum reads line 8
+# (`ca-yt/yt428_tax_on_taxable_income_line_8`) directly. Line 51 is the optional input
+# `ca-yt/yt428_tax_on_split_income_line_51`, which a salary-only caller leaves out, read as blank and
+# then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/sum
+    reference: "52"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_tax_on_taxable_income_line_8
+        - ca-yt/yt428_tax_on_split_income_line_51
+    blank:
+      ca-yt/yt428_tax_on_split_income_line_51: "0"
+    produces:
+      output: ca-yt/yt428_tax_line_52

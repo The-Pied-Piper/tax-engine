@@ -33,7 +33,7 @@ PART_NAME = "yt428_credits_line_34.yaml"
 PARTS = (
     *FEDERAL_PARTS,
     "yt428_credits_line_9.yaml",
-    "yt428_credits_line_10_input.yaml",
+    "yt428_credits_line_10.yaml",
     "yt428_credits_line_11_input.yaml",
     "yt428_credits_line_12_input.yaml",
     "yt428_credits_line_13_input.yaml",
