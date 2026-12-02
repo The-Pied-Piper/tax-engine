@@ -17,7 +17,7 @@ federal and the Northwest Territories credit rate (5.9%) on the CPP base and EI 
 The Northern residents deduction (T2222, T1 line 25500) takes 20% of a further dollar of net income
 off the taxable income while the 20% cap binds (net income under $40,150). Salaries are therefore
 used from $45,000 up, where the deduction is the fixed $8,030 and has no slope; the rate below that
-is added by #2178.
+is not in the rate yet.
 
 The check against an extra run of the engine is in `test_return_marginal_tax_rate_extra_run.py`.
 

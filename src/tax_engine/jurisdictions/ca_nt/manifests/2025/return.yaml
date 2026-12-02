@@ -10,7 +10,7 @@
 #
 # The Northern residents deduction (T1 line 25500, Form T2222) is imported with the federal forms:
 # the caller gives the salary, and Form T2222 lines 1 and 2 are taken as 365 days when blank (a
-# full-year resident living alone, owner, 1 Dec 2026), so the taxable income is the salary less
+# full-year resident living alone), so the taxable income is the salary less
 # the enhanced CPP and the deduction.
 #
 # The return's second output is the average tax rate on the take-home basis. The federal form

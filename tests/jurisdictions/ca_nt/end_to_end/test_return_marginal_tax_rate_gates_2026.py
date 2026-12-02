@@ -16,7 +16,7 @@ total is the exact sum of the three parts.
 - line 66 is 0.00 at a salary of 24,782.20 and 0.01 at 24,782.21.
 
 The rate below about $40,556 changes where the 20% cap of the Northern residents deduction binds;
-that slope is added by #2178, so the rates in this file are pinned from $45,000 up and below it
+that slope is not in the rate yet, so the rates in this file are pinned from $45,000 up and below it
 only the gates are pinned.
 
 The engine rounds the marginal tax rate half-up to 0.0001 like the average rate

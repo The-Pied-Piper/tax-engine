@@ -23,8 +23,10 @@ A break is one of two kinds:
   not a break: the run from $3,500 stays inside the CPP band;
 - a break inside the run: the CPP ceiling, a federal or Northwest Territories bracket (taxable
   income is the salary less the CPP enhanced and second additional deductions), where the federal
-  basic personal amount stops falling, or where the low-income tax reduction (NT428 lines 84 to
-  87) begins or is used up.
+  basic personal amount stops falling.
+
+The slope of the T2222 deduction cap is not yet in the rate, so the sweep leaves out the salaries
+where the cap binds.
 
 The cent rounding of the forms' lines moves a difference over a step of $1 by more than the
 tolerance, which is why no step below $10 is used.
@@ -63,7 +65,7 @@ DEDUCTIONS = (
 # personal amount's phase-down), and the salaries of `KNOWN_EXCEPTIONS`. None lies from $23,000 to
 # $41,000: there both taxes are positive and the 20% cap of the Northern residents deduction
 # (T2222 line 12) binds, which makes a further dollar raise the taxable income by 80% of the net
-# income rate, a slope the rate does not yet have (#2178 adds it).
+# income rate, a slope the rate does not yet have.
 SALARIES = (
     1_500,
     2_000,
@@ -221,7 +223,7 @@ def test_the_run_of_100_dollars_crosses_the_break_of_each_known_exception(
 
 @pytest.mark.parametrize("year", (2025, 2026))
 def test_a_sweep_of_every_250_dollars_disagrees_only_at_the_known_exceptions(year: int) -> None:
-    # Umar's sweep: every $250 from $1,000 to $400,000 and the salaries above, with one engine
+    # The sweep: every $250 from $1,000 to $400,000 and the salaries above, with one engine
     # built once so that the 3,000 runs finish in reasonable time.
     engine = build_tax_computation()
     kinds = bundled_kinds()

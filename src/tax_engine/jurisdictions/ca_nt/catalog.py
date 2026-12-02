@@ -609,14 +609,14 @@ on the form."""
 NORTHWEST_TERRITORIES_TAX_RETURN = AmountKind.declare(
     CATALOG, "northwest_territories_tax_return", non_negative=True
 )
-"""NT428 line 66 "Line 93 minus line 96 (if negative, enter "0")", the tax that goes to T1 line
+"""NT428 line 66 "Line 63 minus line 65 (if negative, enter "0")", the tax that goes to T1 line
 42800, read into the return summary. The base of the Northwest Territories rate gate."""
 
 NORTHWEST_TERRITORIES_RATE_GATE = AmountKind.declare(
     CATALOG, "northwest_territories_rate_gate", non_negative=True
 )
 """Northwest Territories rate gate: 0 where the Northwest Territories tax (NT428 line
-97) is 0.00 and 1 where it is at least one cent, from the
+66) is 0.00 and 1 where it is at least one cent, from the
 `ca-nt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
 
 NORTHWEST_TERRITORIES_MARGINAL_RATE = AmountKind.declare(

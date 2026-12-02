@@ -13,7 +13,8 @@ this amount on line 42800 of your return. Northwest Territories tax =".
 The line 66 figures are 0.00 / 244.39 / 2,558.75. Each is derived apart from the engine in
 `test_line_66_follows_from_the_printed_figures`, from the printed form alone: the Northern
 residents deduction (T2222, T1 line 25500: the lesser of 365 days at $22 and 20% of net income, the
-days taken as 365 as the owner ruled on 1 Dec 2026), the column of lines 2 to 8 that the taxable
+days taken as 365 for a full-year resident
+living alone), the column of lines 2 to 8 that the taxable
 income falls in (printed rate and constant), and the credits base (line 9, the basic personal amount
 $17,842, plus the CPP and EI amounts) at the printed 5.9%. The taxable income is the salary less the
 CPP enhanced contribution (1% of the salary over $3,500) less the deduction. Without the deduction
@@ -21,7 +22,7 @@ the figures would be 50.05 / 595.27 / 3,249.33. The figures are not a CRA exampl
 
 The take-home is the salary less income tax (T1 line 43500), EI, CPP and CPP2; the federal part of
 T1 line 43500 is the figure of the federal chain (pinned by the federal tests; re-derived by hand
-on this ticket: 0.00 / 635.72 / 5,939.49), and the take-home totals below are worked from it: 20,000
+by hand: 0.00 / 635.72 / 5,939.49), and the take-home totals below are worked from it: 20,000
 less 0.00, 328.00 and 981.75 is 18,690.25; 30,000 less (635.72 + 244.39), 492.00 and 1,576.75 is
 27,051.14; 70,000 less (5,939.49 + 2,558.75), 1,077.48 and 3,956.75 is 56,467.53.
 """
