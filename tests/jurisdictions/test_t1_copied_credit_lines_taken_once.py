@@ -58,6 +58,7 @@ PROVINCES = [
     "CA-NU",
     "CA-PE",
     "CA-SK",
+    "CA-YT",
 ]
 
 

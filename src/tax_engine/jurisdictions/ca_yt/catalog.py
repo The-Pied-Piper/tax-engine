@@ -563,3 +563,240 @@ YT428_YUKON_TAX_LINE_79 = AmountKind.declare(CATALOG, "yt428_yukon_tax_line_79",
 """Yukon tax, YT428 line 79 "Line 79: Line 76 minus line 78 (if negative, enter "0") Enter this
 amount on line 42800 of your return. Yukon tax =": line 76 less the political contribution tax
 credit, not below 0; the tax entered on T1 line 42800."""
+
+AVERAGE_TAX_RATE = AmountKind.declare(CATALOG, "average_tax_rate", non_negative=True)
+"""Average tax rate on the take-home basis, the Yukon return
+summary's own figure
+(no form prints it): the income tax, CPP (Schedule 8 lines 25 and 28), EI (T2204 line 16) together
+divided by the salary (`ca/return_employment_income`), as a fraction, so 0.1598 is 15.98%. Paid
+credits are not in it. It is 0 when the salary is 0."""
+
+YUKON_BRACKET_RATE_RETURN = AmountKind.declare(
+    CATALOG, "yukon_bracket_rate_return", non_negative=True
+)
+"""Yukon bracket rate, YT428 line 5 "Line 5: Rate": the printed rate of the column
+of the five that line 1 falls in, read from YT428 into the return summary. Not printed on the form
+as its own figure."""
+
+MARGINAL_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_net_income_rate", non_negative=True
+)
+"""Part of a further dollar of salary left in the net income (T1 line 23600) and the taxable
+income: 1 less the CPP first additional rate and the CPP second additional rate, which T1 line
+22215 takes off the income. The federal form's export
+`ca/take_home_marginal_rates.marginal_net_income_rate`, totalled into the return summary's own
+artifact. Not printed on the form."""
+
+MARGINAL_CREDIT_CONTRIBUTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_credit_contribution_rate", non_negative=True
+)
+"""Credit-earning contribution rate on a further dollar of salary: the CPP base rate (T1 line
+30800) plus the EI rate (T1 line 31200). The federal form's export
+`ca/take_home_marginal_rates.marginal_credit_contribution_rate`, totalled into the return
+summary's own artifact. Not printed on the form."""
+
+MARGINAL_FEDERAL_RATE = AmountKind.declare(CATALOG, "marginal_federal_rate", non_negative=True)
+"""Federal marginal rate on the take-home basis: the federal rate on a further dollar of salary
+after the credits, where the basic federal tax (T1 line 42900) is above zero, and 0 where it is
+not. The federal form's export `ca/take_home_marginal_rates.marginal_federal_rate`, totalled into
+the return summary's own artifact. Not printed on the form."""
+
+MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_contribution_rate", non_negative=True
+)
+"""Contribution rate on a further dollar of salary: the CPP base, first additional and second
+additional rates plus the EI rate (T2204 line 16). The federal form's export
+`ca/take_home_marginal_rates.marginal_contribution_rate`, totalled into the return summary's own
+artifact. Not printed on the form."""
+
+MARGINAL_YUKON_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_credit_rate", non_negative=True
+)
+"""The YT428 credit rate (the printed "Yukon non-refundable tax credit rate"): the
+`ca-yt/credit_rate` dataset as it is, with none of the cent rounding the credit box applies. A
+rate, not printed as its own figure."""
+
+MARGINAL_YUKON_CONTRIBUTION_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_contribution_credit_rate", non_negative=True
+)
+"""Yukon credit rate on the CPP base and EI of a further dollar of salary: the
+credit-earning contribution rate times the credit rate, the provincial tax the contributions take
+off. An exact product, not printed on the form."""
+
+MARGINAL_YUKON_BRACKET_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_bracket_rate", non_negative=True
+)
+"""Yukon bracket rate on a further dollar of salary: the bracket rate of YT428
+line 5 times the part left in the net income. An exact product, not printed on the
+form."""
+
+MARGINAL_YUKON_RATE_AFTER_CREDITS = AmountKind.declare(
+    CATALOG, "marginal_yukon_rate_after_credits", non_negative=True
+)
+"""Yukon rate on a further dollar of salary after the CPP base and EI credits,
+before the age amount fall. An exact difference, floored at
+zero, not printed on the form."""
+
+MARGINAL_AGE_INCOME_OVER_THRESHOLD = AmountKind.declare(
+    CATALOG, "marginal_age_income_over_threshold", non_negative=True
+)
+"""Federal Worksheet 5000-D1 "Line 30100 - Age amount" line 4 "Line 2 minus line 3 (if negative,
+enter 0)": the T1 personal amounts export `ca/age_income_over_threshold` totalled into the return
+summary's own artifact, the net income over the age threshold, the base of the age threshold
+gate."""
+
+MARGINAL_AGE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "marginal_age_amount_claimed", non_negative=True
+)
+"""The T1 age amount before the printed maximum check (worksheet line 7 times the aged 65 or older
+count; 0 for a filer under 65 or with no birth year), which YT428 line 10 copies: the T1 personal
+amounts export `ca/age_amount_claimed` totalled into the return summary's own artifact, the base of
+the age amount gate."""
+
+MARGINAL_AGE_THRESHOLD_GATE = AmountKind.declare(
+    CATALOG, "marginal_age_threshold_gate", non_negative=True
+)
+"""Age threshold gate: 0 where the net income over the age threshold is 0.00 and 1 where it is at
+least one cent, from the `ca-yt/marginal_rate_gate` dataset: the age amount is falling only over
+its threshold. A plain figure, not printed on the form."""
+
+MARGINAL_AGE_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_age_amount_gate", non_negative=True
+)
+"""Age amount gate: 0 where the age amount claimed is 0.00 (a filer under 65, no birth year, or an
+amount already reduced to nothing) and 1 where it is at least one cent, from the
+`ca-yt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_NET_INCOME = AmountKind.declare(CATALOG, "marginal_net_income")
+"""Net income, T1 line 23600 (signed): the T1 taxable income form's export totalled into the return
+summary's own artifact, the base of the basic personal amount's fall. Not printed on the form as its
+own figure."""
+
+MARGINAL_YUKON_BPA_REDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_bpa_reduction_rate", non_negative=True
+)
+"""Fall of the basic personal amount (YT428 line 9, a copy of T1 line 30000, Federal Worksheet
+5000-D1) per dollar of net income: the supplement over the range while the net income is over the
+threshold and at most the end of the range, otherwise 0. The `ca/basic_personal_amount` taper as
+the federal marginal rate form reads it. Not printed on the form."""
+
+MARGINAL_YUKON_PHASE_DOWN_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_phase_down_net_income_rate", non_negative=True
+)
+"""Fall of the basic personal amount on a further dollar of salary: its fall per dollar of net
+income times the part of the dollar left in the net income. An exact product, not printed on the
+form."""
+
+MARGINAL_YUKON_BPA_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_bpa_credit_rate", non_negative=True
+)
+"""Yukon tax a further dollar of salary adds through the fall of the basic personal amount: the fall
+times the credit rate (YT428 line 44). An exact product, not printed on the form."""
+
+MARGINAL_AGE_RATE = AmountKind.declare(CATALOG, "marginal_age_rate", non_negative=True)
+"""Age amount reduction rate, Federal Worksheet 5000-D1 "Line 30100 - Age amount" line 5
+"Applicable rate 15%": the `ca/age_rate` dataset as it is, the fall of the age amount per dollar of
+net income over the threshold. A rate, with the cent rounding of the worksheet's line 6 box left
+off."""
+
+MARGINAL_AGE_REDUCTION_RATE_OVER_THRESHOLD = AmountKind.declare(
+    CATALOG, "marginal_age_reduction_rate_over_threshold", non_negative=True
+)
+"""The age amount reduction rate where the net income is over the age threshold, 0 at or under it.
+An exact product, not printed on the form."""
+
+MARGINAL_AGE_REDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_age_reduction_rate", non_negative=True
+)
+"""Fall of the age amount (T1 line 30100, copied on YT428 line 10) on a further dollar of net
+income: the reduction rate where net income is over the threshold and an age amount is still
+claimed, 0 otherwise. An exact product, not printed on the form."""
+
+MARGINAL_AGE_PHASE_DOWN_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_age_phase_down_net_income_rate", non_negative=True
+)
+"""Fall of the age amount on a further dollar of salary: its fall per dollar of net income times
+the part of the dollar left in the net income. An exact product, not printed on the form."""
+
+MARGINAL_YUKON_AGE_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_age_credit_rate", non_negative=True
+)
+"""Yukon tax a further dollar of salary adds through the age amount: the fall of the
+age amount times the credit rate (YT428 line 44). An exact product, not printed on the form."""
+
+MARGINAL_YUKON_RATE_BEFORE_GATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_rate_before_gate", non_negative=True
+)
+"""Yukon rate on a further dollar of salary after the CPP base and EI credits plus the falls of the
+basic personal amount and the age amount, before the line 79 gate. An exact sum, not printed
+on the form."""
+
+YUKON_TAX_RETURN = AmountKind.declare(CATALOG, "yukon_tax_return", non_negative=True)
+"""YT428 line 79 "Line 76 minus line 78 (if negative, enter "0")", the tax that goes to T1 line
+42800, read into the return summary. The base of the Yukon rate gate."""
+
+YUKON_RATE_GATE = AmountKind.declare(CATALOG, "yukon_rate_gate", non_negative=True)
+"""Yukon rate gate: 0 where the Yukon tax (YT428 line 79) is 0.00 and 1 where it is at least one
+cent, from the `ca-yt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+YUKON_MARGINAL_RATE = AmountKind.declare(CATALOG, "yukon_marginal_rate", non_negative=True)
+"""Yukon marginal rate on the take-home basis: the bracket rate after the CPP base and EI credits,
+plus the falls of the basic personal amount and the age amount, counted where the Yukon tax (YT428
+line 79) is above zero and 0 where it is not. Not printed on the form."""
+
+MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negative=True)
+"""Marginal tax rate on the take-home basis: the change in income tax, CPP, CPP2 and EI on a further
+dollar of salary, with no credit paid on filing: the sum of the federal marginal rate, the
+Yukon marginal rate (which has no surtax, health premium or low-income reduction) and the
+contribution rate, on the return summary. Not printed on the form."""
+
+MARGINAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_deduction_rate", non_negative=True
+)
+"""Part of a further dollar of salary that the northern residents deduction (T2222, T1 line 25500)
+takes off the taxable income: the federal form's export
+`ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate`, totalled into the
+return summary's own artifact. Not printed on the form."""
+
+MARGINAL_YUKON_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_northern_deduction_rate", non_negative=True
+)
+"""Yukon tax that the northern residents deduction takes off a further dollar of
+salary: the bracket rate of YT428 line 5 times the deduction rate. An exact product, not printed on
+the form."""
+
+MARGINAL_YUKON_BRACKET_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_yukon_bracket_rate_after_deduction", non_negative=True
+)
+"""Yukon bracket rate on a further dollar of salary after the northern residents
+deduction, before the CPP base and EI credits. An exact difference, not printed on the form."""
+
+MARGINAL_FEDERAL_BRACKET_COLUMN_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_bracket_column_rate", non_negative=True
+)
+"""Federal bracket rate, T1 line 73 "Line 73: Rate", read from the federal marginal rate form's
+export into the return summary. Not printed on the form as its own figure."""
+
+MARGINAL_FEDERAL_GATE = AmountKind.declare(CATALOG, "marginal_federal_gate", non_negative=True)
+"""Federal gate: 0 where the basic federal tax (T1 line 42900) is 0.00 and 1 where it is at least
+one cent, the federal marginal rate form's export read into the return summary. A plain figure,
+not printed on the form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_RATE_BEFORE_GATE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_rate_before_gate", non_negative=True
+)
+"""Federal tax that the northern residents deduction takes off a further dollar of salary before
+the federal gate: the federal bracket rate times the deduction rate. An exact product, not printed
+on the form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_rate", non_negative=True
+)
+"""Federal tax that the northern residents deduction takes off a further dollar of salary, counted
+only where the basic federal tax is above zero. An exact product, not printed on the form."""
+
+MARGINAL_FEDERAL_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_federal_rate_after_deduction", non_negative=True
+)
+"""Federal marginal rate after the northern residents deduction: the federal form's marginal rate
+less the tax the deduction takes off. An exact difference, not printed on the form."""

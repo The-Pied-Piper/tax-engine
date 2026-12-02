@@ -4,7 +4,8 @@
 # line 25 is, in three steps. The first, core/record_total, totals those records (a form reads another form's
 # export only as a record list), as line 9 does; it is the amount from line 30100, so it has no reference. The
 # second, core/credit_amount, supplies the printed maximum from the `ca-yt/age_amount_maximum` dataset; not a
-# line of the form, so no title and no reference. The third, core/at_most, is line 10: the copied amount checked
+# line of the form, so it has no reference, and its title is plain words, not printed wording, because the
+# sentence of line 10 names it. The third, core/at_most, is line 10: the copied amount checked
 # against the printed maximum. An amount above the maximum is refused, not capped.
 form:
   name: ca-yt/yt428_credits
@@ -17,6 +18,7 @@ capabilities:
     produces:
       output: ca-yt/yt428_age_amount_claimed_line_10
   - name: core/credit_amount
+    title: "Age amount maximum"
     unit: ca/cad
     params:
       amount: ca-yt/age_amount_maximum
