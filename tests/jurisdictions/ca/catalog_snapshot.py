@@ -2266,6 +2266,14 @@ REGISTERED = frozenset(
         "ca/marginal_federal_rate_after_credits",
         "ca/marginal_federal_rate",
         "ca/marginal_contribution_rate",
+        "ca/marginal_t2222_line_5",
+        "ca/marginal_t2222_line_12",
+        "ca/marginal_t2222_cap_excess",
+        "ca/marginal_t2222_cap_gate",
+        "ca/marginal_northern_residency_rate",
+        "ca/marginal_northern_net_income_rate",
+        "ca/marginal_northern_limit_rate",
+        "ca/marginal_northern_deduction_rate",
     }
 )
 
