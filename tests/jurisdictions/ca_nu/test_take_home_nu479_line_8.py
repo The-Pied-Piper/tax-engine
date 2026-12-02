@@ -99,7 +99,7 @@ def test_below_the_maximum_the_rate_row_gives_the_credit_and_the_cap_row_keeps_i
 
     assert "2% of nu479 adjusted net income line 5 (19835.00) gives 396.7000 (not rounded)." in rows
     assert re.fullmatch(
-        r"Lesser of .+ \(396\.70\) and the .+ \(CA\$1500\.00\) gives 396\.70 " + re.escape(CENT),
+        r"Lesser of .+ \(396\.7000\) and the .+ \(CA\$1500\.00\) gives 396\.70 " + re.escape(CENT),
         [row for row in rows if row.startswith("Lesser of ")][-1],
     )
 
@@ -111,7 +111,8 @@ def test_above_the_maximum_the_cap_row_gives_1500(tmp_path: Path) -> None:
         "2% of nu479 adjusted net income line 5 (88926.00) gives 1778.5200 (not rounded)." in rows
     )
     assert re.fullmatch(
-        r"Lesser of .+ \(1778\.52\) and the .+ \(CA\$1500\.00\) gives 1500\.00 " + re.escape(CENT),
+        r"Lesser of .+ \(1778\.5200\) and the .+ \(CA\$1500\.00\) gives 1500\.00 "
+        + re.escape(CENT),
         [row for row in rows if row.startswith("Lesser of ")][-1],
     )
 
