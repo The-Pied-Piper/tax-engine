@@ -1,15 +1,35 @@
-# Form YT428 (CRA 5011-C) line 9 and line 58040: "Basic personal amount". A copy of T1 line 30000, which
-# `ca/t1_personal_amounts_copied_by_provinces` owns and exports, so the one step is core/record_total
-# over those records (a form reads another form's export only as a record list), as lines 17 to 20
-# do.
+# Form YT428 (CRA 5011-C) line 9 and line 58040: "Basic personal amount (amount from line 30000 of your
+# return) (maximum $16,129)".
+# A copy of T1 line 30000, which `ca/t1_personal_amounts_copied_by_provinces` builds and exports. Built as
+# line 10 is, in three steps. The first, core/record_total, totals those records (a form reads another form's
+# export only as a record list); it is the amount from line 30000, so it has no reference. The second,
+# core/credit_amount, supplies the printed maximum from the `ca-yt/basic_personal_amount_maximum` dataset; not
+# a line of the form, so it has no reference, and its title is plain words, not printed wording, because the
+# sentence of line 9 names it. The third, core/at_most, is line 9: the copied amount checked against the
+# printed maximum. An amount above the maximum is refused, not capped.
 form:
   name: ca-yt/yt428_credits
 capabilities:
   - name: core/record_total
+    title: "Amount from line 30000 of your return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount
+    produces:
+      output: ca-yt/yt428_basic_personal_amount_claimed_line_9
+  - name: core/credit_amount
+    title: "Basic personal amount maximum"
+    unit: ca/cad
+    params:
+      amount: ca-yt/basic_personal_amount_maximum
+    produces:
+      output: ca-yt/yt428_basic_personal_amount_maximum
+  - name: core/at_most
     title: "Basic personal amount (amount from line 30000 of your return) (maximum $16,129)"
     reference: "9"
     unit: ca/cad
     consumes:
-      records: ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount
+      amount: ca-yt/yt428_basic_personal_amount_claimed_line_9
+      bound: ca-yt/yt428_basic_personal_amount_maximum
     produces:
       output: ca-yt/yt428_basic_personal_amount_line_9

@@ -13,12 +13,26 @@ from tax_engine.jurisdictions.ca_yt import NAMESPACE
 
 CATALOG = ArtifactCatalog(Namespace(NAMESPACE))
 
+YT428_BASIC_PERSONAL_AMOUNT_CLAIMED_LINE_9 = AmountKind.declare(
+    CATALOG, "yt428_basic_personal_amount_claimed_line_9", non_negative=True
+)
+"""Basic personal amount claimed, YT428 line 9 and line 58040 "Basic personal amount (amount from
+line 30000 of your return) (maximum $16,129)": the total of the records
+`ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount`, before the check against the
+printed maximum."""
+
+YT428_BASIC_PERSONAL_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "yt428_basic_personal_amount_maximum", non_negative=True
+)
+"""Basic personal amount maximum, printed on YT428 line 9 "(maximum $16,129)": the printed maximum,
+from the `ca-yt/basic_personal_amount_maximum` dataset; the bound line 9 cannot pass."""
+
 YT428_BASIC_PERSONAL_AMOUNT_LINE_9 = AmountKind.declare(
     CATALOG, "yt428_basic_personal_amount_line_9", non_negative=True
 )
-"""Basic personal amount, YT428 line 9 and line 58040: a copy of T1 line 30000 (maximum $16,129),
-read as the total of the records
-`ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount`."""
+"""Basic personal amount (amount from line 30000 of your return) (maximum $16,129), YT428 line 9
+and line 58040: a copy of T1 line 30000, passed on unchanged when it is at most the printed
+maximum; above the maximum it is refused, not capped."""
 
 
 YT428_AGE_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
