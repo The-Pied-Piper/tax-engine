@@ -245,6 +245,7 @@ def test_quebec_takes_off_both_returns_the_pension_plan_ei_and_qpip(
         "CA-NL",
         "CA-NS",
         "CA-NT",
+        "CA-NU",
         "CA-PE",
         "CA-SK",
         "CA-QC",

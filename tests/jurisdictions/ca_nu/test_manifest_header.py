@@ -1,6 +1,5 @@
-"""The header of the Nunavut 2025 manifest: the return's identity and its federal imports
-(Schedule 6 reads the Nunavut figures of 5014-S6). It declares no inputs; the return summary
-ticket adds its outputs."""
+"""The header of the Nunavut 2025 manifest: the return's identity, its outputs and take-home block
+and its federal imports (Schedule 6 reads the Nunavut figures of 5014-S6). It declares no inputs."""
 
 from __future__ import annotations
 
@@ -31,11 +30,33 @@ def test_the_return_identity() -> None:
     assert header["title"] == "Return summary"
 
 
-def test_the_return_declares_no_outputs_and_no_capabilities_yet() -> None:
+def test_the_return_exports_line_167_and_the_two_rates_and_has_no_capabilities_of_its_own() -> None:
     header = _header()
 
-    assert header["outputs"] == []
+    assert header["outputs"] == [
+        "ca/refund_or_balance_owing",
+        "ca-nu/average_tax_rate",
+        "ca-nu/marginal_tax_rate",
+    ]
     assert header["capabilities"] == []
+
+
+def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rates() -> None:
+    assert _header()["take_home"] == {
+        "salary": "ca/employment_income",
+        "income_tax": {"form": "ca/t1_tax_and_credits", "kind": "ca/total_payable"},
+        "deductions": {
+            "cpp_base": {
+                "form": "ca/schedule_8",
+                "kind": "ca/schedule_8_cpp_base_contributions_on_return",
+            },
+            "cpp_enhanced": {"form": "ca/schedule_8", "kind": "ca/cpp_part_3_line_12"},
+            "cpp2": {"form": "ca/schedule_8", "kind": "ca/cpp_part_3_line_22"},
+            "ei": {"form": "ca/t2204", "kind": "ca/t2204_line_16"},
+        },
+        "average_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/average_tax_rate"},
+        "marginal_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/marginal_tax_rate"},
+    }
 
 
 def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_nunavut_datasets() -> (
@@ -45,6 +66,7 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_nunavu
         "ca/t1_employment_income",
         "ca/t1_taxable_income",
         "ca/t1_deductions_from_net_income",
+        "ca/t1_tax_and_credits",
         "ca/t1_lines_copied_by_provinces",
         "ca/t1_personal_amounts_copied_by_provinces",
         {
@@ -61,6 +83,10 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_nunavu
         "ca/schedule_9",
         "ca/t2204",
         "ca/t691",
+        "ca/t2222",
+        "ca/take_home_average_rate",
+        "ca/take_home_marginal_rates",
+        "ca/take_home_marginal_rates_northern_residents",
     ]
 
 

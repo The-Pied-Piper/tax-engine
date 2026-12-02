@@ -1,27 +1,55 @@
-# Nunavut 2025 take-home manifest: the return's identity. The caller gives the gross salary and
-# nothing else. Nunavut's own forms are in parts beside this one, so a line ticket adds only its own
-# part file; the federal forms are imported by name below, their parts in the `ca` package
+# Nunavut 2025 take-home manifest: the return's identity and its exports (the refund or balance
+# owing, the average income tax rate and the marginal tax rate). The caller gives the gross salary
+# and nothing else. Nunavut's own forms are in parts beside this one, so a line ticket adds only its
+# own part file; the federal forms are imported by name below, their parts in the `ca` package
 # (`ca/forms/<name>/`).
 #
-# This is the package scaffold: it has no exports or take-home figures yet. The Nunavut Schedule 6
-# (5014-S6, with its own figures) is imported below, and
-# `ca/t1_tax_and_credits`, `ca/take_home_average_rate` and `ca/take_home_marginal_rates` are
-# imported by the return summary ticket, which also lists Nunavut in `registrations.JURISDICTIONS`:
-# the manifest is complete only when the later tickets merge.
+# Nunavut builds two forms, split so that no form reads another in a loop: `ca-nu/nu428_credits`
+# (NU428 lines 9 to 52) and `ca-nu/nu428` (lines 1 to 8 and 53 to 66), which supplies
+# `ca/provincial_tax.amount` for T1 line 42800. NU479 (refundable) is not built: it comes after T1
+# line 43500 and is not in the take-home.
 #
-# Nunavut uses the standard federal CPP and EI (no QPP), so Schedule 8 and T2204 are imported
-# unchanged.
+# Stated assumption: the filer was born in 1961 or later (no age amount) and is a resident of
+# Nunavut at 31 December. Form T2222 (Northern residents deductions, feeding T1 line 25500) is
+# imported; its days of lines 1 and 2 are optional inputs, and a blank is read as 365 days each: a
+# full-year resident living alone in their own dwelling, no trips and no special work site (owner,
+# 1 Dec 2026), so the return includes the deduction.
+#
+# The default form's export is T1 line 167, refund or balance owing (positive is owing, negative
+# is a refund). Nunavut uses the standard federal CPP and EI (no QPP), so Schedule 8 and T2204 are
+# imported unchanged. Nunavut prints its own Schedule 6 (5014-S6): the shared form reads the
+# Nunavut figures instead of the federal ones.
+#
+# Nunavut is listed in `registrations.JURISDICTIONS`: the all-years test composes every listed
+# manifest for every year, and this one is complete, NU428 line 66 supplying
+# `ca/provincial_tax.amount` for T1.
 jurisdiction: CA-NU
 version: 1
 valid_from_tax_year: 2025
 # The title is the engine's own wording for the default form, not a printed form heading.
 title: Return summary
-outputs: []
+outputs:
+  - ca/refund_or_balance_owing
+  - ca-nu/average_tax_rate
+  - ca-nu/marginal_tax_rate
 capabilities: []
+# Where the take-home answer reads its figures (the caller gives the salary and nothing else): the
+# income tax is T1 line 43500, CPP and EI come from their own forms, and the rates are this return's.
+take_home:
+  salary: ca/employment_income
+  income_tax: {form: ca/t1_tax_and_credits, kind: ca/total_payable}
+  deductions:
+    cpp_base: {form: ca/schedule_8, kind: ca/schedule_8_cpp_base_contributions_on_return}
+    cpp_enhanced: {form: ca/schedule_8, kind: ca/cpp_part_3_line_12}
+    cpp2: {form: ca/schedule_8, kind: ca/cpp_part_3_line_22}
+    ei: {form: ca/t2204, kind: ca/t2204_line_16}
+  average_tax_rate: {form: ca-nu/return, kind: ca-nu/average_tax_rate}
+  marginal_tax_rate: {form: ca-nu/return, kind: ca-nu/marginal_tax_rate}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income
   - ca/t1_deductions_from_net_income
+  - ca/t1_tax_and_credits
   - ca/t1_lines_copied_by_provinces
   - ca/t1_personal_amounts_copied_by_provinces
   # Nunavut prints its own Schedule 6 (5014-S6): the shared form reads the Nunavut figures of lines
@@ -39,3 +67,7 @@ imports:
   - ca/schedule_9
   - ca/t2204
   - ca/t691
+  - ca/t2222
+  - ca/take_home_average_rate
+  - ca/take_home_marginal_rates
+  - ca/take_home_marginal_rates_northern_residents

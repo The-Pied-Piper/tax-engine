@@ -4,7 +4,8 @@
 # $16,405 from the `ca-nu/disability_amount_self` dataset through core/credit_amount. Step 3 multiplies it by the checked
 # claim, so line 30 is $16,405 when claimed and 0.00 otherwise, as ca-nl/nl428_credits line 40 does for a filer 18 or
 # older. The under-18 alternative is Worksheet NU428, which is not built (the scope is an adult single filer, born 1961
-# or later). Steps 1 and 2 are not lines of the form, so they have no reference.
+# or later). Steps 1 and 2 are not lines of the form, so they have no reference, and their titles are plain
+# words, not printed wording, because the sentence of line 30 names them.
 form:
   name: ca-nu/nu428_credits
 capabilities:
@@ -17,6 +18,7 @@ capabilities:
     produces:
       output: ca-nu/nu428_disability_amount_for_self_claimed_checked_line_30
   - name: core/credit_amount
+    title: "Disability amount for self before the claim"
     params:
       amount: ca-nu/disability_amount_self
     produces:
