@@ -467,3 +467,167 @@ NT428_NORTHWEST_TERRITORIES_TAX_LINE_66 = AmountKind.declare(
 """Northwest Territories tax, NT428 line 66 "Line 66: Line 63 minus line 65 (if negative, enter "0")
 Enter this amount on line 42800 of your return. Northwest Territories tax =": line 63 less the
 political contribution tax credit, not below 0; the tax entered on T1 line 42800."""
+
+AVERAGE_TAX_RATE = AmountKind.declare(CATALOG, "average_tax_rate", non_negative=True)
+"""Average tax rate on the take-home basis, the Northwest Territories return
+summary's own figure
+(no form prints it): the income tax, CPP (Schedule 8 lines 25 and 28), EI (T2204 line 16) together
+divided by the salary (`ca/return_employment_income`), as a fraction, so 0.1598 is 15.98%. Paid
+credits are not in it. It is 0 when the salary is 0."""
+
+NORTHWEST_TERRITORIES_BRACKET_RATE_RETURN = AmountKind.declare(
+    CATALOG, "northwest_territories_bracket_rate_return", non_negative=True
+)
+"""Northwest Territories bracket rate, NT428 line 5 "Line 5: Rate": the printed rate of the column
+of the four that line 1 falls in, read from NT428 into the return summary. Not printed on the form
+as its own figure."""
+
+MARGINAL_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_net_income_rate", non_negative=True
+)
+"""Part of a further dollar of salary left in the net income (T1 line 23600) and the taxable
+income: 1 less the CPP first additional rate and the CPP second additional rate, which T1 line
+22215 takes off the income. The federal form's export
+`ca/take_home_marginal_rates.marginal_net_income_rate`, totalled into the return summary's own
+artifact. Not printed on the form."""
+
+MARGINAL_CREDIT_CONTRIBUTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_credit_contribution_rate", non_negative=True
+)
+"""Credit-earning contribution rate on a further dollar of salary: the CPP base rate (T1 line
+30800) plus the EI rate (T1 line 31200). The federal form's export
+`ca/take_home_marginal_rates.marginal_credit_contribution_rate`, totalled into the return
+summary's own artifact. Not printed on the form."""
+
+MARGINAL_FEDERAL_RATE = AmountKind.declare(CATALOG, "marginal_federal_rate", non_negative=True)
+"""Federal marginal rate on the take-home basis: the federal rate on a further dollar of salary
+after the credits, where the basic federal tax (T1 line 42900) is above zero, and 0 where it is
+not. The federal form's export `ca/take_home_marginal_rates.marginal_federal_rate`, totalled into
+the return summary's own artifact. Not printed on the form."""
+
+MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_contribution_rate", non_negative=True
+)
+"""Contribution rate on a further dollar of salary: the CPP base, first additional and second
+additional rates plus the EI rate (T2204 line 16). The federal form's export
+`ca/take_home_marginal_rates.marginal_contribution_rate`, totalled into the return summary's own
+artifact. Not printed on the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_credit_rate", non_negative=True
+)
+"""The NT428 credit rate (the printed "Northwest Territories non-refundable tax credit rate"): the
+`ca-nt/credit_rate` dataset as it is, with none of the cent rounding the credit box applies. A
+rate, not printed as its own figure."""
+
+MARGINAL_NORTHWEST_TERRITORIES_CONTRIBUTION_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_contribution_credit_rate", non_negative=True
+)
+"""Northwest Territories credit rate on the CPP base and EI of a further dollar of salary: the
+credit-earning contribution rate times the credit rate, the provincial tax the contributions take
+off. An exact product, not printed on the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_BRACKET_RATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_bracket_rate", non_negative=True
+)
+"""Northwest Territories bracket rate on a further dollar of salary: the bracket rate of NT428
+line 5 times the part left in the net income. An exact product, not printed on the
+form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_RATE_AFTER_CREDITS = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_rate_after_credits", non_negative=True
+)
+"""Northwest Territories rate on a further dollar of salary after the CPP base and EI credits,
+before the age amount fall. An exact difference, floored at
+zero, not printed on the form."""
+
+MARGINAL_AGE_INCOME_OVER_THRESHOLD = AmountKind.declare(
+    CATALOG, "marginal_age_income_over_threshold", non_negative=True
+)
+"""Worksheet NT428 "Line 58080 - Age amount" line 4 "Line 2 minus line 3 (if negative, enter 0)":
+the NT428 form's export totalled into the return summary's own artifact, the net income over the
+age threshold, the base of the age threshold gate."""
+
+MARGINAL_AGE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "marginal_age_amount_claimed", non_negative=True
+)
+"""NT428 line 10 before the printed maximum check (worksheet line 7 times the aged 65 or older
+count; 0 for a filer under 65 or with no birth year): the NT428 form's export totalled into the
+return summary's own artifact, the base of the age amount gate."""
+
+MARGINAL_AGE_THRESHOLD_GATE = AmountKind.declare(
+    CATALOG, "marginal_age_threshold_gate", non_negative=True
+)
+"""Age threshold gate: 0 where the net income over the age threshold is 0.00 and 1 where it is at
+least one cent, from the `ca-nt/marginal_rate_gate` dataset: the age amount is falling only over
+its threshold. A plain figure, not printed on the form."""
+
+MARGINAL_AGE_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_age_amount_gate", non_negative=True
+)
+"""Age amount gate: 0 where the age amount claimed is 0.00 (a filer under 65, no birth year, or an
+amount already reduced to nothing) and 1 where it is at least one cent, from the
+`ca-nt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_AGE_RATE = AmountKind.declare(CATALOG, "marginal_age_rate", non_negative=True)
+"""Age amount reduction rate, Worksheet NT428 "Line 58080 - Age amount" line 5 "Applicable rate
+15%": the `ca-nt/age_rate` dataset as it is, the fall of the age amount per dollar of net income
+over the threshold. A rate, with the cent rounding of the worksheet's line 6 box left off."""
+
+MARGINAL_AGE_REDUCTION_RATE_OVER_THRESHOLD = AmountKind.declare(
+    CATALOG, "marginal_age_reduction_rate_over_threshold", non_negative=True
+)
+"""The age amount reduction rate where the net income is over the age threshold, 0 at or under it.
+An exact product, not printed on the form."""
+
+MARGINAL_AGE_REDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_age_reduction_rate", non_negative=True
+)
+"""Fall of the age amount (NT428 line 10) on a further dollar of net income: the reduction rate
+where net income is over the threshold and an age amount is still claimed, 0 otherwise. An exact
+product, not printed on the form."""
+
+MARGINAL_AGE_PHASE_DOWN_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_age_phase_down_net_income_rate", non_negative=True
+)
+"""Fall of the age amount on a further dollar of salary: its fall per dollar of net income times
+the part of the dollar left in the net income. An exact product, not printed on the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_AGE_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_age_credit_rate", non_negative=True
+)
+"""Northwest Territories tax a further dollar of salary adds through the age amount: the fall of the
+age amount times the credit rate (NT428 line 49). An exact product, not printed on the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_RATE_BEFORE_GATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_rate_before_gate", non_negative=True
+)
+"""Northwest Territories rate on a further dollar of salary after the credits plus the age amount
+fall, before the line 66 gate. An exact sum, not printed
+on the form."""
+
+NORTHWEST_TERRITORIES_TAX_RETURN = AmountKind.declare(
+    CATALOG, "northwest_territories_tax_return", non_negative=True
+)
+"""NT428 line 66 "Line 93 minus line 96 (if negative, enter "0")", the tax that goes to T1 line
+42800, read into the return summary. The base of the Northwest Territories rate gate."""
+
+NORTHWEST_TERRITORIES_RATE_GATE = AmountKind.declare(
+    CATALOG, "northwest_territories_rate_gate", non_negative=True
+)
+"""Northwest Territories rate gate: 0 where the Northwest Territories tax (NT428 line
+97) is 0.00 and 1 where it is at least one cent, from the
+`ca-nt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+NORTHWEST_TERRITORIES_MARGINAL_RATE = AmountKind.declare(
+    CATALOG, "northwest_territories_marginal_rate", non_negative=True
+)
+"""Northwest Territories marginal rate on the take-home basis: the bracket rate after the CPP
+base and EI credits, plus the age amount fall, counted where the Northwest Territories tax
+(NT428 line 66) is above zero and 0 where it is not. Not printed on the form."""
+
+MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negative=True)
+"""Marginal tax rate on the take-home basis: the change in income tax, CPP, CPP2 and EI on a further
+dollar of salary, with no credit paid on filing: the sum of the federal marginal rate, the
+Northwest Territories marginal rate (which has no surtax or health premium) and the
+contribution rate, on the return summary. Not printed on the form."""

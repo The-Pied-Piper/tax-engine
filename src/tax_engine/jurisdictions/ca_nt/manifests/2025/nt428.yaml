@@ -4,7 +4,8 @@
 # Line 52 is a copy of line 8, so it has no step and the lines after it read line 8 directly. Line 55
 # is a copy of line 51 on the other form, `ca-nt/nt428_credits`, so it is read across the forms by its
 # own step. The credit lines (9 to 51) are in `ca-nt/nt428_credits`.
-# Exports: line 8, and line 66 (`ca-nt/nt428_northwest_territories_tax_line_66`), the Northwest
+# Exports: line 5 (`ca-nt/nt428_bracket_rate_line_5`), the bracket rate the return summary reads for the
+# Northwest Territories marginal rate; line 8, and line 66 (`ca-nt/nt428_northwest_territories_tax_line_66`), the Northwest
 # Territories tax that line 66 says to enter on line 42800 of the return, which the form supplies as
 # `ca/provincial_tax.amount`, the name the federal T1 reads.
 # The title is the printed heading: "Form NT428" and, under it, "Northwest Territories Tax".
@@ -13,6 +14,7 @@ form:
   title: "Form NT428: Northwest Territories Tax"
   required: true
   exports:
+    - ca-nt/nt428_bracket_rate_line_5
     - ca-nt/nt428_tax_on_taxable_income_line_8
     - ca-nt/nt428_northwest_territories_tax_line_66
   supplies:
