@@ -56,3 +56,4 @@ A docstring tells a reader what a module, class or function is and does now.
 4. Do not restate the signature, types or names. Describe what they cannot show: units, rounding, what a blank means, what it raises.
 5. Keep it to the summary line plus about 5 lines. A module docstring is 1 to 3 lines. Anything longer is a spec: put it in `docs/` and link it from the docstring.
 6. Why a rule exists (a CRA form line, a ruling) goes in a comment or a doc page, not in the docstring.
+
