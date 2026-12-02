@@ -1,0 +1,28 @@
+# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: thresholds 58,523 / 117,045 / 181,440 / 500,000 and rates 6.4% / 9% / 10.9% / 12.8% / 15% as printed in T4127 (Jan and Jul 2026) Table 8.1 for Yukon (the first three thresholds are the 2025 printed thresholds 57,375 / 114,750 / 177,882 x 1.02, rounded to the nearest dollar, half up: 58,522.5 to 58,523, 117,045, 181,439.64 to 181,440; 500,000 is unchanged); tax_at_start calculated as the cumulative tax on the earlier brackets, exact, then rounded half-up to the cent, the way the 2025 printed constants come out (58,523 x 6.4% = 3,745.472, 3,745.47; plus 58,522 x 9% = 5,266.98, total 9,012.452, 9,012.45; plus 64,395 x 10.9% = 7,019.055, total 16,031.507, 16,031.51; plus 318,560 x 12.8% = 40,775.68, total 56,807.187, 56,807.19), because the 2026 line 7 constants are not yet published.
+# Yukon 2026 brackets, Form YT428 (CRA 5011-C) Part A, lines 2 to 8, columns 1 to 5, laid out as the
+# 2025 form does (column 1: line 1 is the first threshold or less; columns 2 to 4: more than one
+# threshold but not more than the next; column 5: more than $500,000). In every column: line 3 the
+# column's lower bound (0.00, 58,523.00, 117,045.00, 181,440.00, 500,000.00); line 5 the rate;
+# line 7 the constant (0.00, 3,745.47, 9,012.45, 16,031.51, 56,807.19), derived in the Derivation
+# line. The 2026 form is not published, so none of these is a printed YT428 figure; lines 2, 4, 6
+# and 8 are computed.
+# Each bracket's `tax_at_start` is the line 7 constant of its column: once the 2026 form prints
+# them they are taken as printed, not recomputed from the rates.
+# This dataset has no rounding rule, as the form states none. The take-home build rounds line 6
+# half-up to the cent in its own part (ca-yt/cent_rounding).
+# There is no `up_to`: column 5 is unbounded ("more than $500,000"), so every line 1 falls in a column.
+# The 2026 YT428 text is not yet published, so the figures are not yet confirmed against it.
+family: ca-yt/brackets
+tax_year: 2026
+kind: brackets
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.064", tax_at_start: "0.00"}
+  - {from: "58523.00", rate: "0.09", tax_at_start: "3745.47"}
+  - {from: "117045.00", rate: "0.109", tax_at_start: "9012.45"}
+  - {from: "181440.00", rate: "0.128", tax_at_start: "16031.51"}
+  - {from: "500000.00", rate: "0.15", tax_at_start: "56807.19"}
