@@ -69,8 +69,53 @@ ZERO_GATE = dedent("""\
       - {over: "0", amount: "0"}
     """)
 ZERO_MARGINAL_STAND_INS = [
-    (name, text.replace("ca/marginal_rate_gate", "ex/zero_gate"))
+    (
+        name,
+        text.replace("ca/marginal_rate_gate", "ex/zero_gate").replace(
+            "    - ca/marginal_contribution_rate\n",
+            "    - ca/marginal_contribution_rate\n"
+            "    - ca/marginal_federal_bracket_column_rate\n"
+            "    - ca/marginal_federal_gate\n",
+        ),
+    )
     for name, text in MARGINAL_STAND_INS
+]
+
+
+# The three exports the territory's slope steps read besides the four above: the federal bracket
+# column rate and the federal gate (two more exports of the federal marginal rate form) and the
+# northern residents deduction rate (its own form). Each reads the same made-up gate (0).
+def _gate_step(salary: str, export: str) -> str:
+    return (
+        "  - name: core/amount_by_band_rate\n"
+        "    unit: core/percent\n"
+        "    params:\n"
+        "      table: ex/zero_gate\n"
+        "    consumes:\n"
+        f"      base: {salary}\n"
+        "    produces:\n"
+        f"      output: {export}\n"
+    )
+
+
+# The federal marginal rate form's steps for the two extra exports (read off its own salary), and
+# the northern residents form, which declares its one export and reads the salary itself.
+EXTRA_STAND_INS = [
+    (
+        "03w_marginal_rates_more.yaml",
+        "form:\n  name: ca/take_home_marginal_rates\ncapabilities:\n"
+        + _gate_step("ca/marginal_salary", "ca/marginal_federal_bracket_column_rate")
+        + _gate_step("ca/marginal_salary", "ca/marginal_federal_gate"),
+    ),
+    (
+        "03x_northern_residents.yaml",
+        "form:\n  name: ca/take_home_marginal_rates_northern_residents\n  required: true\n"
+        "  exports:\n    - ca/marginal_northern_deduction_rate\ncapabilities:\n"
+        "  - name: core/record_total\n    unit: ca/cad\n    consumes:\n"
+        "      records: ca/t1_employment_income.employment_income_line_10100\n"
+        "    produces:\n      output: ca/marginal_salary\n"
+        + _gate_step("ca/marginal_salary", "ca/marginal_northern_deduction_rate"),
+    ),
 ]
 NT_PARTS = Path(tax_engine.jurisdictions.ca_nt.__file__).parent / "manifests" / "2025"
 RETURN_PART = NT_PARTS / "return.yaml"
@@ -235,6 +280,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
         ),
         *STAND_INS,
         *ZERO_MARGINAL_STAND_INS,
+        *EXTRA_STAND_INS,
         ("05_return.yaml", RETURN_PART.read_text(encoding="utf-8")),
     ]
     for name, text in texts:

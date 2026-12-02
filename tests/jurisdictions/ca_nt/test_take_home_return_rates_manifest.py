@@ -58,7 +58,10 @@ def test_the_return_reads_the_federal_marginal_rate_form_instead_of_repeating_it
         "ca/take_home_marginal_rates.marginal_net_income_rate",
         "ca/take_home_marginal_rates.marginal_credit_contribution_rate",
         "ca/take_home_marginal_rates.marginal_federal_rate",
+        "ca/take_home_marginal_rates.marginal_federal_bracket_column_rate",
+        "ca/take_home_marginal_rates.marginal_federal_gate",
         "ca/take_home_marginal_rates.marginal_contribution_rate",
+        "ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate",
     ]
 
 
@@ -100,3 +103,47 @@ def test_the_age_amount_term_reads_the_two_nt428_exports_and_enters_the_rate_aft
         "base": "ca-nt/northwest_territories_rate_gate",
         "rate": "ca-nt/marginal_northwest_territories_rate_before_gate",
     }
+
+
+def test_the_northern_residents_deduction_takes_its_slope_off_both_bracket_rates() -> None:
+    steps = _steps()
+    outputs = [step["produces"]["output"] for step in steps]
+    by_output = {step["produces"]["output"]: step for step in steps}
+
+    assert by_output["ca-nt/marginal_northern_deduction_rate"]["consumes"] == {
+        "records": "ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate"
+    }
+    assert by_output["ca-nt/marginal_northwest_territories_northern_deduction_rate"][
+        "consumes"
+    ] == {
+        "base": "ca-nt/northwest_territories_bracket_rate_return",
+        "rate": "ca-nt/marginal_northern_deduction_rate",
+    }
+    assert by_output["ca-nt/marginal_northwest_territories_bracket_rate_after_deduction"][
+        "consumes"
+    ] == {
+        "amount": "ca-nt/marginal_northwest_territories_bracket_rate",
+        "less": "ca-nt/marginal_northwest_territories_northern_deduction_rate",
+    }
+    assert by_output["ca-nt/marginal_federal_northern_deduction_rate_before_gate"]["consumes"] == {
+        "base": "ca-nt/marginal_federal_bracket_column_rate",
+        "rate": "ca-nt/marginal_northern_deduction_rate",
+    }
+    assert by_output["ca-nt/marginal_federal_northern_deduction_rate"]["consumes"] == {
+        "base": "ca-nt/marginal_federal_northern_deduction_rate_before_gate",
+        "rate": "ca-nt/marginal_federal_gate",
+    }
+    assert by_output["ca-nt/marginal_federal_rate_after_deduction"]["consumes"] == {
+        "amount": "ca-nt/marginal_federal_rate",
+        "less": "ca-nt/marginal_federal_northern_deduction_rate",
+    }
+    assert by_output["ca-nt/marginal_tax_rate"]["consumes"] == {
+        "parts": [
+            "ca-nt/marginal_federal_rate_after_deduction",
+            "ca-nt/northwest_territories_marginal_rate",
+            "ca-nt/marginal_contribution_rate",
+        ]
+    }
+    assert outputs.index("ca-nt/marginal_federal_rate_after_deduction") < outputs.index(
+        "ca-nt/marginal_tax_rate"
+    )

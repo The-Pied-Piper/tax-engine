@@ -15,9 +15,9 @@ gate times its rate, and the total is the exact sum of the three parts.
 - the basic federal tax is 0.00 at a salary of 23,961.98 and 0.01 at 23,961.99;
 - line 66 is 0.00 at a salary of 24,295.34 and 0.01 at 24,295.35.
 
-The rate below $40,556 changes where the 20% cap of the Northern residents deduction binds; that
-slope is not in the rate yet, so the rates in this file are pinned from $45,000 up and below it only
-the gates are pinned.
+Below a net income of $40,150 the 20% cap of the Northern residents deduction binds and the
+rate carries its slope; the sum test covers those salaries, and the values are in
+`test_return_marginal_tax_rate_values.py`.
 
 The engine rounds the marginal tax rate half-up to 0.0001 like the average rate
 (`ca/take_home_average_rate_rounding`), so the marginal column of PARTS is the exact sum of the

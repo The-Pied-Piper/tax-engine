@@ -15,13 +15,16 @@ federal and the Northwest Territories credit rate (5.9%) on the CPP base and EI 
     marginal = federal + NT + CPP base + CPP enhanced + CPP2 + EI
 
 The Northern residents deduction (T2222, T1 line 25500) takes 20% of a further dollar of net income
-off the taxable income while the 20% cap binds (net income under $40,150). Salaries are therefore
-used from $45,000 up, where the deduction is the fixed $8,030 and has no slope; the rate below that
-is not in the rate yet.
+off the taxable income while the 20% cap binds (net income under $40,150), so there a further dollar
+raises the taxable income by N less the deduction rate 0.2 x N, and each bracket rate applies to
+that (0.8 x N); from $45,000 up the deduction is the fixed $8,030 and has no slope.
 
 The check against an extra run of the engine is in `test_return_marginal_tax_rate_extra_run.py`.
 
 - 2025, $10,000: CPP 4.95% + 1% and EI 1.64% = 0.0759; no income tax.
+- 2025, $30,000 (the 20% cap binds, N = 0.99, deduction rate 0.198, so 0.792 of a further dollar is
+  taxed; federal column 1): federal 14.5% x 0.792 - 14.5% x 0.0659 = 0.1052845; Northwest
+  Territories 5.9% x 0.792 - 5.9% x 0.0659 = 0.0428399; contributions 0.0759: 0.2240244.
 - 2025, $45,000 (taxable income 36,520, both in column 1): federal 14.5% x 0.99 - 14.5% x 0.0659 =
   0.1339945; Northwest Territories 5.9% x 0.99 - 5.9% x 0.0659 = 0.0545219; contributions 0.0759:
   0.2644164.
@@ -32,6 +35,8 @@ The check against an extra run of the engine is in `test_return_marginal_tax_rat
   140,896, federal column 3 and NT column 3): federal 26% + NT 12.2% = 0.382.
 - 2025, $200,000 and $250,000 (no contributions; taxable income over 168,967): federal 29% + 14.5% x
   1,591 / 75,532 (0.0210639 to seven places) = 0.2930542655; NT 14.05%: 0.4335542655.
+- 2026, $30,000 (the 20% cap binds): federal 14% x 0.792 - 14% x 0.0658 = 0.101668; NT
+  5.9% x 0.792 - 5.9% x 0.0658 = 0.0428458; contributions 0.0758: 0.2203138.
 - 2026, $45,000: federal 14% x 0.99 - 14% x 0.0658 = 0.129388; NT 5.9% x 0.99 - 5.9% x 0.0658 =
   0.0545278; contributions 0.0758: 0.2597158.
 - 2026, $70,000 (over the EI maximum of $68,900; taxable income 61,305, NT column 2 over 53,003):
@@ -113,6 +118,7 @@ CLAIMED = "ca-nt/marginal_age_amount_claimed"
         (2025, "3500", "0.0759"),
         (2025, "3500.01", "0.0759"),
         (2025, "10000", "0.0759"),
+        (2025, "30000", "0.2240"),
         (2025, "45000", "0.2644"),
         (2025, "70000", "0.3375"),
         (2025, "150000", "0.3820"),
@@ -122,6 +128,7 @@ CLAIMED = "ca-nt/marginal_age_amount_claimed"
         (2026, "2000.01", "1"),
         (2026, "3500", "0.0758"),
         (2026, "3500.01", "0.0758"),
+        (2026, "30000", "0.2203"),
         (2026, "45000", "0.2597"),
         (2026, "70000", "0.3377"),
     ],

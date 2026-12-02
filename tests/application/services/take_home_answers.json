@@ -3014,11 +3014,15 @@
     "lines": 51
    },
    {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
     "form": "ca-nt/return",
-    "lines": 25
+    "lines": 33
    }
   ],
-  "trace_sha256": "1c415817a20d3a1aa6e289d53a80cad39655996dd953d8eaf7d5a6c1c042daf8"
+  "trace_sha256": "7fac818e899625c8fa8b89951864540f22ed738d897316292886eb7d3ddbd593"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3220,11 +3224,15 @@
     "lines": 51
    },
    {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
     "form": "ca-nt/return",
-    "lines": 25
+    "lines": 33
    }
   ],
-  "trace_sha256": "7539775dc850eebe495c09e2b3a4baa6f5b974451174abdb2d29d5c2711a1ef0"
+  "trace_sha256": "c1537de048cc706a59102cf4bb93466fd52ba7b98f24b83723d48ffdf855df06"
  },
  {
   "jurisdiction": "CA-NT",

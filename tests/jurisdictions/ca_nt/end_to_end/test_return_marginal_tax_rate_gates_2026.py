@@ -15,9 +15,9 @@ total is the exact sum of the three parts.
 - the basic federal tax is 0.00 at a salary of 24,444.75 and 0.01 at 24,444.76;
 - line 66 is 0.00 at a salary of 24,782.20 and 0.01 at 24,782.21.
 
-The rate below about $40,556 changes where the 20% cap of the Northern residents deduction binds;
-that slope is not in the rate yet, so the rates in this file are pinned from $45,000 up and below it
-only the gates are pinned.
+Below a net income of $40,150 the 20% cap of the Northern residents deduction binds and the
+rate carries its slope; the sum test covers those salaries, and the values are in
+`test_return_marginal_tax_rate_values.py`.
 
 The engine rounds the marginal tax rate half-up to 0.0001 like the average rate
 (`ca/take_home_average_rate_rounding`): the total is the sum of the parts rounded half-up to four
@@ -55,6 +55,7 @@ TAX_GATE = "ca-nt/northwest_territories_rate_gate"
 NT_BRACKET = "ca-nt/northwest_territories_bracket_rate_return"
 RATE_BEFORE_GATE = "ca-nt/marginal_northwest_territories_rate_before_gate"
 FEDERAL = "ca-nt/marginal_federal_rate"
+FEDERAL_AFTER_DEDUCTION = "ca-nt/marginal_federal_rate_after_deduction"
 PROVINCIAL = "ca-nt/northwest_territories_marginal_rate"
 CONTRIBUTION = "ca-nt/marginal_contribution_rate"
 MARGINAL = "ca-nt/marginal_tax_rate"
@@ -110,7 +111,9 @@ def test_2026_runs_and_the_total_is_the_sum_of_the_gated_parts_rounded_to_four_d
     federal = _value(summary, FEDERAL)
 
     assert _value(summary, MARGINAL) == (
-        federal + _value(summary, PROVINCIAL) + _value(summary, CONTRIBUTION)
+        _value(summary, FEDERAL_AFTER_DEDUCTION)
+        + _value(summary, PROVINCIAL)
+        + _value(summary, CONTRIBUTION)
     ).quantize(ROUNDING, rounding=ROUND_HALF_UP)
     assert _value(federal_sheet, FEDERAL_GATE) in (D("0"), D("1"))
     assert federal == _value(federal_sheet, FEDERAL_GATE) * _value(

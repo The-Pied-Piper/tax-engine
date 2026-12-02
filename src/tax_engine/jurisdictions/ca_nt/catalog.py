@@ -631,3 +631,54 @@ MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negativ
 dollar of salary, with no credit paid on filing: the sum of the federal marginal rate, the
 Northwest Territories marginal rate (which has no surtax or health premium) and the
 contribution rate, on the return summary. Not printed on the form."""
+
+MARGINAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_deduction_rate", non_negative=True
+)
+"""Part of a further dollar of salary that the northern residents deduction (T2222, T1 line 25500)
+takes off the taxable income: the federal form's export
+`ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate`, totalled into the
+return summary's own artifact. Not printed on the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_northern_deduction_rate", non_negative=True
+)
+"""Northwest Territories tax that the northern residents deduction takes off a further dollar of
+salary: the bracket rate of NT428 line 5 times the deduction rate. An exact product, not printed on
+the form."""
+
+MARGINAL_NORTHWEST_TERRITORIES_BRACKET_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_northwest_territories_bracket_rate_after_deduction", non_negative=True
+)
+"""Northwest Territories bracket rate on a further dollar of salary after the northern residents
+deduction, before the CPP base and EI credits. An exact difference, not printed on the form."""
+
+MARGINAL_FEDERAL_BRACKET_COLUMN_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_bracket_column_rate", non_negative=True
+)
+"""Federal bracket rate, T1 line 73 "Line 73: Rate", read from the federal marginal rate form's
+export into the return summary. Not printed on the form as its own figure."""
+
+MARGINAL_FEDERAL_GATE = AmountKind.declare(CATALOG, "marginal_federal_gate", non_negative=True)
+"""Federal gate: 0 where the basic federal tax (T1 line 42900) is 0.00 and 1 where it is at least
+one cent, the federal marginal rate form's export read into the return summary. A plain figure,
+not printed on the form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_RATE_BEFORE_GATE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_rate_before_gate", non_negative=True
+)
+"""Federal tax that the northern residents deduction takes off a further dollar of salary before
+the federal gate: the federal bracket rate times the deduction rate. An exact product, not printed
+on the form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_rate", non_negative=True
+)
+"""Federal tax that the northern residents deduction takes off a further dollar of salary, counted
+only where the basic federal tax is above zero. An exact product, not printed on the form."""
+
+MARGINAL_FEDERAL_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_federal_rate_after_deduction", non_negative=True
+)
+"""Federal marginal rate after the northern residents deduction: the federal form's marginal rate
+less the tax the deduction takes off. An exact difference, not printed on the form."""

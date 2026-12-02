@@ -25,8 +25,10 @@ A break is one of two kinds:
   income is the salary less the CPP enhanced and second additional deductions), where the federal
   basic personal amount stops falling.
 
-The slope of the T2222 deduction cap is not yet in the rate, so the sweep leaves out the salaries
-where the cap binds.
+Below a net income of $40,150 the 20% cap of the Northern residents deduction (T2222 line 12)
+binds, so a further dollar raises the taxable income by 80% of the net income rate and the rate
+carries that slope (the deduction rate of `ca/take_home_marginal_rates_northern_residents`); the
+sweep covers those salaries like the others.
 
 The cent rounding of the forms' lines moves a difference over a step of $1 by more than the
 tolerance, which is why no step below $10 is used.
@@ -61,11 +63,9 @@ DEDUCTIONS = (
     ("ca/schedule_8", "ca/cpp_part_3_line_22"),
     ("ca/t2204", "ca/t2204_line_16"),
 )
-# Salaries in each part of the rate (no tax, the EI band, the brackets, the CPP2 band, the basic
-# personal amount's phase-down), and the salaries of `KNOWN_EXCEPTIONS`. None lies from $23,000 to
-# $41,000: there both taxes are positive and the 20% cap of the Northern residents deduction
-# (T2222 line 12) binds, which makes a further dollar raise the taxable income by 80% of the net
-# income rate, a slope the rate does not yet have.
+# Salaries in each part of the rate (no tax, the EI band, the 20% cap of the Northern residents
+# deduction, the brackets, the CPP2 band, the basic personal amount's phase-down), and the salaries
+# of `KNOWN_EXCEPTIONS`.
 SALARIES = (
     1_500,
     2_000,
@@ -76,6 +76,12 @@ SALARIES = (
     15_000,
     20_000,
     22_750,
+    24_250,
+    24_750,
+    25_000,
+    30_000,
+    35_000,
+    40_500,
     41_000,
     45_000,
     50_000,
@@ -105,9 +111,8 @@ SALARIES = (
     283_250,
     300_000,
 )
-# Every $250 from $1,000 to $22,750 and from $41,000 to $400,000, and the salaries above: the sweep
-# of every year.
-SWEEP = tuple(sorted({*range(1_000, 23_000, 250), *range(41_000, 400_001, 250), *SALARIES}))
+# Every $250 from $1,000 to $400,000, and the salaries above: the sweep of every year.
+SWEEP = tuple(sorted({*range(1_000, 400_001, 250), *SALARIES}))
 # A smaller step near a narrow band, so the extra run does not cross the band's end: the EI band of
 # T2204 line 16 ($2,000 to $2,033) is narrower than $100.
 NARROW_BAND_STEPS = {2_020: 10}
@@ -115,6 +120,11 @@ NARROW_BAND_STEPS = {2_020: 10}
 # over a smaller step in `SMALLER_STEPS`, from the point the rate is meant for.
 KNOWN_EXCEPTIONS: dict[tuple[int, int], str] = {
     (2025, 2_000): "the EI band of T2204 line 16 starts at $2,000 and ends at $2,033",
+    (2025, 24_250): "NT428 line 66 is 0.00 up to a salary of 24,295.34 and positive after it",
+    (
+        2025,
+        40_500,
+    ): "the 20% cap of the Northern residents deduction stops binding at net income 40,150",
     (2025, 60_500): "the NT428 column 2 at taxable income $51,964 (salary about $60,565)",
     (2025, 66_000): "the federal bracket at taxable income $57,375 (salary about $65,980)",
     (2025, 71_250): "the CPP base and enhanced ceiling is $71,300",
@@ -122,12 +132,19 @@ KNOWN_EXCEPTIONS: dict[tuple[int, int], str] = {
     (2025, 178_000): "the NT428 column 4 at taxable income $168,967 (salary about $178,071)",
     (2025, 262_500): "the federal bracket at taxable income $253,414 (salary about $262,518)",
     (2026, 2_000): "the EI band of T2204 line 16 starts at $2,000 and ends at $2,033",
+    (2026, 24_750): "NT428 line 66 is 0.00 up to a salary of 24,782.20 and positive after it",
+    (
+        2026,
+        40_500,
+    ): "the 20% cap of the Northern residents deduction stops binding at net income 40,150",
     (2026, 68_811): "the EI maximum yearly insurable earnings is $68,900",
     (2026, 181_500): "the NT428 column 4 at taxable income $172,346 (salary about $181,503)",
 }
 # (tax year, salary): (salary the run starts from, step).
 SMALLER_STEPS: dict[tuple[int, int], tuple[int, int]] = {
     (2025, 2_000): (2_001, 10),
+    (2025, 24_250): (24_350, 25),
+    (2025, 40_500): (40_600, 25),
     (2025, 60_500): (60_600, 25),
     (2025, 66_000): (66_000, 25),
     (2025, 71_250): (71_250, 25),
@@ -135,6 +152,8 @@ SMALLER_STEPS: dict[tuple[int, int], tuple[int, int]] = {
     (2025, 178_000): (178_100, 25),
     (2025, 262_500): (262_550, 25),
     (2026, 2_000): (2_001, 10),
+    (2026, 24_750): (24_800, 25),
+    (2026, 40_500): (40_600, 25),
     (2026, 68_811): (68_901, 25),
     (2026, 181_500): (181_550, 25),
 }
