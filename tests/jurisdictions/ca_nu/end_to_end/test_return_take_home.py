@@ -62,6 +62,7 @@ LINE_148 = "ca/total_payable"
 LINE_166 = "ca/total_credits"
 LINE_45000 = "ca/ei_overpayment_line_45000"
 LINE_45300 = "ca/cwb_line_45300"
+LINE_47900 = "ca/provincial_credits_line_47900"
 SALARIES = ["20000", "30000", "70000", "200000"]
 CENT = D("0.01")
 
@@ -69,14 +70,14 @@ CENT = D("0.01")
 # payable (T1 line 43500), T1 line 167, CPP (base plus enhanced), CPP2, EI and the take-home (salary
 # less total payable, CPP, CPP2 and EI).
 CASES = [
-    ("20000", "3967.00", "0.00", "0.00", "0.00", "-1621.00", "981.75", "0", "328.00", "18690.25"),
+    ("20000", "3967.00", "0.00", "0.00", "0.00", "-2017.70", "981.75", "0", "328.00", "18690.25"),
     (
         "30000",
         "5947.00",
         "108.41",
         "635.72",
         "744.13",
-        "-760.75",
+        "-1355.45",
         "1576.75",
         "0",
         "492.00",
@@ -88,7 +89,7 @@ CASES = [
         "1704.41",
         "5939.49",
         "7643.90",
-        "7643.90",
+        "6257.20",
         "3956.75",
         "0",
         "1077.48",
@@ -100,7 +101,7 @@ CASES = [
         "12728.25",
         "37139.04",
         "49867.29",
-        "49867.29",
+        "48367.29",
         "4034.10",
         "396.00",
         "1077.48",
@@ -171,7 +172,14 @@ def test_the_return_with_the_northern_residents_deduction(
 
 @pytest.mark.parametrize(
     ("salary", "refund_or_balance_owing"),
-    [("20000", "-1621.00"), ("30000", "-760.75"), ("70000", "7643.90"), ("200000", "49867.29")],
+    [
+        # Line 166 is the Canada workers benefit plus NU479 line 8 (T1 line 47900): 1,621.00 +
+        # 396.70, 0.00 + 594.70, 0.00 + 1,386.70 and 0.00 + 1,500.00 (the maximum) against the tax.
+        ("20000", "-2017.70"),
+        ("30000", "-1355.45"),
+        ("70000", "6257.20"),
+        ("200000", "48367.29"),
+    ],
 )
 def test_t1_line_167_is_the_refund_or_balance_owing(
     salary: str, refund_or_balance_owing: str
@@ -189,7 +197,7 @@ def test_line_167_is_line_149_minus_line_166(salary: str) -> None:
     line_143 = _figure(t1, LINE_143)
     line_147 = _figure(t1, LINE_147)
     line_148 = _figure(t1, LINE_148)
-    line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300)
+    line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300) + _figure(t1, LINE_47900)
 
     assert line_148 == line_143 + line_147
     assert _figure(t1, LINE_166) == line_166
@@ -254,10 +262,11 @@ def test_the_70000_take_home_follows_from_the_printed_figures() -> None:
     assert nunavut == D("1704.41")
     assert federal == D("5939.49")
     assert _figure(t1, LINE_143) == federal
-    assert _figure(summary, LINE_167) == total_payable
+    # NU479 line 8 (2% of the net income 69,335.00) is on T1 line 47900 and comes off line 167.
+    assert _figure(summary, LINE_167) == total_payable - D("1386.70")
     assert total_payable == D("7643.90")
     assert take_home == D("57321.87")
-    assert D("70000") - cpp - ei - _figure(summary, LINE_167) == take_home
+    assert D("70000") - cpp - ei - _figure(t1, LINE_148) == take_home
 
 
 # Without the deduction (0 and 0 days given), by hand at $70,000: taxable income 70,000 - 665 =
@@ -265,13 +274,15 @@ def test_the_70000_take_home_follows_from_the_printed_figures() -> None:
 # + 3,291.75 + 1,077.48 = 21,969.23) = 3,185.54 gives 7,585.64. Nunavut 4% of 54,707 plus 7% of
 # 14,628 = 3,212.24, less 4% of 23,643.23 = 945.73 gives 2,266.51. At $30,000: taxable 29,735;
 # federal 4,311.575 - 14.5% of 19,403.75 = 1,498.04; Nunavut 1,189.40 - 843.11 = 346.29.
+# The NU479 credit does not depend on the deduction (net income is before it): line 167 falls by
+# 396.70, 594.70, 1,386.70 and 1,500.00 (200,000: 2% of 198,926 is 3,978.52, capped).
 @pytest.mark.parametrize(
     ("salary", "nunavut_tax", "federal_tax", "line_167"),
     [
-        ("20000", "0.00", "158.09", "-1462.91"),
-        ("30000", "346.29", "1498.04", "339.45"),
-        ("70000", "2266.51", "7585.64", "9852.15"),
-        ("200000", "13651.70", "39467.74", "53119.44"),
+        ("20000", "0.00", "158.09", "-1859.61"),
+        ("30000", "346.29", "1498.04", "-255.25"),
+        ("70000", "2266.51", "7585.64", "8465.45"),
+        ("200000", "13651.70", "39467.74", "51619.44"),
     ],
 )
 def test_the_return_without_the_deduction_when_no_days_are_given(

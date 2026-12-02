@@ -1,0 +1,10 @@
+# Nunavut cost of living tax credit rate, 2025 tax year (Form NU479 line 7): "Applicable rate 2%".
+# The product is not rounded here: the maximum on the same line (`ca-nu/cost_of_living_credit_maximum`)
+# rounds it once, half-up to the cent (the form states no rounding rule).
+family: ca-nu/cost_of_living_credit_rate
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-tc/5014-tc-25e.txt
+rounding: none
+rate: "0.02"

@@ -11,6 +11,8 @@
 #   - Line 25700 (`ca/deductions_from_net_income`, "Add lines 58 to 67") is read by line 26000 here.
 #   - Line 26000 (`ca/taxable_income`, net income less the deductions, floored at "0") is read by T1 line 70
 #     and the provincial tax form.
+#   - Lines 24400, 25000 and 25600 (`ca/t1_line_24400`, `ca/t1_line_25000`, `ca/t1_line_25600`, the optional inputs
+#     of the part beside it) are read by a provincial credits form that needs them as printed.
 # It reads net income (`ca/net_income`, line 23600) from `ca/t1_taxable_income`.
 form:
   name: ca/t1_deductions_from_net_income
@@ -19,4 +21,7 @@ form:
   exports:
     - ca/deductions_from_net_income
     - ca/taxable_income
+    - ca/t1_line_24400
+    - ca/t1_line_25000
+    - ca/t1_line_25600
 capabilities: []

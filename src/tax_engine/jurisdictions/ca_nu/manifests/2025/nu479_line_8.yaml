@@ -1,0 +1,31 @@
+# Form NU479 (2025, CRA 5014-TC) lines 6 to 8: "Line 6: Amount from line 5 / Line 7: Applicable rate
+# 2% / Line 8: Line 6 multiplied by the percentage from line 7 Basic credit (maximum $1,500) = ^".
+# Line 6 is a copy of line 5 and has no step; line 7 is a printed rate, held in the
+# `ca-nu/cost_of_living_credit_rate` dataset. The printed maximum is a ceiling on a computed amount,
+# not a refusal (2% reaches $1,500 at an adjusted net income of $75,000): core/apply_rate gives 2%
+# of line 5, unrounded, and core/capped_amount takes the lesser of that and the
+# `ca-nu/cost_of_living_credit_maximum` dataset ($1,500) and rounds half-up to the cent once, as the
+# Quebec work chart 201 line 9 does. The apply_rate step is not a line of the form, so it has no reference and its title is plain
+# words; the capped step carries the line's number.
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: core/apply_rate
+    title: "Basic credit before the maximum"
+    unit: ca/cad
+    params:
+      rate: ca-nu/cost_of_living_credit_rate
+    consumes:
+      base: ca-nu/nu479_adjusted_net_income_line_5
+    produces:
+      output: ca-nu/nu479_basic_credit_before_maximum
+  - name: core/capped_amount
+    title: "Basic credit"
+    reference: "8"
+    unit: ca/cad
+    params:
+      cap: ca-nu/cost_of_living_credit_maximum
+    consumes:
+      base: ca-nu/nu479_basic_credit_before_maximum
+    produces:
+      output: ca-nu/nu479_basic_credit_line_8

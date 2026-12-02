@@ -19,6 +19,68 @@ NU428_TAXABLE_INCOME_LINE_1 = AmountKind.declare(
 """Taxable income, Form NU428 Line 1 "Enter your taxable income from line 26000 of your return": the
 T1 taxable income, read directly by lines 3, 4, 5 and 7."""
 
+NU479_NET_INCOME_LINE_1 = AmountKind.declare(CATALOG, "nu479_net_income_line_1", non_negative=True)
+"""Net income, Form NU479 Line 1 "Enter your net income from line 23600 of your return": the T1 net
+income."""
+
+NU479_AMOUNT_CLAIMED_LINE_24400 = AmountKind.declare(
+    CATALOG, "nu479_amount_claimed_line_24400", non_negative=True
+)
+"""Amount claimed on line 24400 of the return, Form NU479 Line 2 "Enter the total of amounts claimed
+on lines 24400 and 25000 of your return": the optional T1 line 24400, 0 when blank. A part of line
+2, not a printed line."""
+
+NU479_AMOUNT_CLAIMED_LINE_25000 = AmountKind.declare(
+    CATALOG, "nu479_amount_claimed_line_25000", non_negative=True
+)
+"""Amount claimed on line 25000 of the return, Form NU479 Line 2 "Enter the total of amounts claimed
+on lines 24400 and 25000 of your return": the optional T1 line 25000, 0 when blank. A part of line
+2, not a printed line."""
+
+NU479_AMOUNTS_CLAIMED_LINE_2 = AmountKind.declare(
+    CATALOG, "nu479_amounts_claimed_line_2", non_negative=True
+)
+"""Amounts claimed, Form NU479 Line 2 "Enter the total of amounts claimed on lines 24400 and 25000
+of your return": the two optional T1 deductions added, 0 when both are blank."""
+
+NU479_NET_INCOME_LESS_AMOUNTS_CLAIMED_LINE_3 = AmountKind.declare(
+    CATALOG, "nu479_net_income_less_amounts_claimed_line_3", non_negative=True
+)
+"""Net income less amounts claimed, Form NU479 Line 3 "Line 1 minus line 2 (if negative, enter
+"0")": line 1 less line 2, floored at 0."""
+
+NU479_FOREIGN_INCOME_EXEMPT_UNDER_TREATY_LINE_4 = AmountKind.declare(
+    CATALOG, "nu479_foreign_income_exempt_under_treaty_line_4", non_negative=True
+)
+"""Foreign income exempt under a tax treaty, Form NU479 Line 4 "Enter the amount claimed for foreign
+income from line 25600 of your return that is exempt under a tax treaty": the optional T1 line
+25600, 0 when blank."""
+
+NU479_ADJUSTED_NET_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "nu479_adjusted_net_income_line_5", non_negative=True
+)
+"""Adjusted net income, Form NU479 Line 5 "Line 3 minus line 4 (if negative, enter "0") Adjusted net
+income": line 3 less line 4, floored at 0. Line 6 (a copy) reads it, and the credit is a rate of
+it."""
+
+NU479_BASIC_CREDIT_BEFORE_MAXIMUM = AmountKind.declare(
+    CATALOG, "nu479_basic_credit_before_maximum", non_negative=True
+)
+"""Basic credit before the maximum, Form NU479 Line 8 "Line 6 multiplied by the percentage from line
+7 Basic credit (maximum $1,500)": 2% of the adjusted net income, before the printed maximum is
+applied. Not a printed line."""
+
+NU479_BASIC_CREDIT_LINE_8 = AmountKind.declare(
+    CATALOG, "nu479_basic_credit_line_8", non_negative=True
+)
+"""Basic credit, Form NU479 Line 8 "Line 6 multiplied by the percentage from line 7 Basic credit
+(maximum $1,500)": 2% of the adjusted net income, at most $1,500. Supplied for T1 line 47900.
+
+Not built: lines 9 to 14 (the supplement for single parents; the engine takes no single-parent
+fact, so a single parent with an adjusted net income over $60,000 would get up to $255.12 more) and
+lines 15 to 28 (the political contribution credit, always 0 for a salary-only filer). This is the
+basic credit only, not the form's total."""
+
 NU428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
     CATALOG, "nu428_bracket_lower_bound_line_3", non_negative=True
 )
