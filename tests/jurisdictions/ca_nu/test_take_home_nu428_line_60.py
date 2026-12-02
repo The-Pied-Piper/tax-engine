@@ -62,7 +62,7 @@ CASES = [
     ),
     (
         "30000",
-        {"ca-nu/nu428_minimum_tax_carryover_line_58": "100"},
+        {"ca/minimum_tax_carryover": "222.22"},
         {"ca-nu/nu428_tax_line_60": "246.29"},
     ),
 ]

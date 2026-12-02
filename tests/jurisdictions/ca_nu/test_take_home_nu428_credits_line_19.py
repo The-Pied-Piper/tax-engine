@@ -43,11 +43,13 @@ LINES = [
     "ca-nu/nu428_infirm_dependants_amount_line_17",
     "ca-nu/nu428_young_children_amount_line_18",
 ]
-OPTIONAL_LINES = LINES[1:]
+OPTIONAL_LINES = LINES[2:]
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
-    "nu428_credits_line_10_input.yaml",
+    "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
+    "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
+    "nu428_credits_line_10.yaml",
     "nu428_credits_line_13_input.yaml",
     "nu428_credits_line_16_input.yaml",
     "nu428_credits_line_17_input.yaml",
@@ -79,12 +81,18 @@ def test_line_19_adds_each_optional_line_when_it_is_given(
     assert value(sheet, IDENTIFIER) == D("20508.56")
 
 
-def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(
-        zip(OPTIONAL_LINES, ["1000.10", "2000.20", "3000.30", "4000.40", "5000.50"], strict=True)
-    )
+def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {"ca/birth_year": "1950"})
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("34275.50")
+    assert value(sheet, IDENTIFIER) == D("31577.00")
+
+
+def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
+    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30", "4000.40", "5000.50"], strict=True))
+
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("33275.40")
 
 
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(
@@ -125,7 +133,7 @@ def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_and_16_to_18() -> 
         "unit": "ca/cad",
         "params": {"rounding": "ca-nu/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": dict.fromkeys(LINES[1:], "0"),
+        "blank": dict.fromkeys(OPTIONAL_LINES, "0"),
         "produces": {"output": IDENTIFIER},
     }
 

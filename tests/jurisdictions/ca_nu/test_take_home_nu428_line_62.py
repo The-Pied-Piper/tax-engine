@@ -1,8 +1,8 @@
 """NU428 (2025) line 62, line 60 plus line 61, real parts.
 
-Form text (Form NU428, CRA 5014-c-25e.txt): "Line 62: Line 60 plus line 61 =". Line 61 is an
-optional input a salary-only filer leaves blank, read as 0, so line 62 is line 60: 0.00 / 346.29 /
-2,266.51 / 13,651.70 at $20,000 / $30,000 / $70,000 / $200,000. With a line 61 of 10.50 the sum is
+Form text (Form NU428, CRA 5014-c-25e.txt): "Line 62: Line 60 plus line 61 =". Line 61 is a figure,
+0.00 for a salary-only filer, so line 62 is line 60: 0.00 / 346.29 / 2,266.51 / 13,651.70 at
+$20,000 / $30,000 / $70,000 / $200,000. With a line 61 of 10.50 (a T691 amount of 23.33) the sum is
 356.79 at $30,000 and 10.50 at $20,000. The form prints no title for the line, so the step is
 untitled.
 
@@ -46,12 +46,12 @@ CASES = [
     ("200000", {}, {"ca-nu/nu428_tax_line_62": "13651.70"}),
     (
         "30000",
-        {"ca-nu/nu428_additional_tax_minimum_tax_line_61": "10.50"},
+        {"ca/t691_minimum_amount": "23.33"},
         {"ca-nu/nu428_tax_line_62": "356.79"},
     ),
     (
         "20000",
-        {"ca-nu/nu428_additional_tax_minimum_tax_line_61": "10.50"},
+        {"ca/t691_minimum_amount": "23.33"},
         {"ca-nu/nu428_tax_line_62": "10.50"},
     ),
 ]
@@ -77,7 +77,7 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
+def test_the_trace_is_one_sum_with_no_blank_part(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "30000")
@@ -111,9 +111,6 @@ def test_the_part_is_the_step_the_form_prints() -> None:
                     "ca-nu/nu428_tax_line_60",
                     "ca-nu/nu428_additional_tax_minimum_tax_line_61",
                 ]
-            },
-            "blank": {
-                "ca-nu/nu428_additional_tax_minimum_tax_line_61": "0",
             },
             "produces": {"output": "ca-nu/nu428_tax_line_62"},
         }

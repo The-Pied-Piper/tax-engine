@@ -1,0 +1,28 @@
+# Form NU428 (CRA 5014-C) line 58: "Nunavut minimum tax carryover: / Line 58 and line 61540: Amount
+# from line 40427 of your return multiplied by 45% =". The 45% is a printed rate, held in the
+# `ca-nu/minimum_tax_carryover_rate` dataset, so line 58 is one calculation: 45% of the amount,
+# rounded half-up to the cent. The amount (box A) is the T1's line 40427: the T1 owns the input and
+# exports the line (`ca/minimum_tax_carryover_line_40427`), so the first step totals that export (a
+# form reads another form's export only as a record list) and the second applies the rate. The form
+# does not name the boxes; "box A" is the amount and the step without a suffix is the product.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 40427 of your return"
+    reference: "58 box A"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.minimum_tax_carryover_line_40427
+    produces:
+      output: ca-nu/nu428_minimum_tax_carryover_amount_line_58
+  - name: core/apply_rate
+    title: "Nunavut minimum tax carryover"
+    reference: "58"
+    unit: ca/cad
+    params:
+      rate: ca-nu/minimum_tax_carryover_rate
+    consumes:
+      base: ca-nu/nu428_minimum_tax_carryover_amount_line_58
+    produces:
+      output: ca-nu/nu428_minimum_tax_carryover_line_58

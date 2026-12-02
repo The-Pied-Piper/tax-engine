@@ -30,7 +30,9 @@ PART_NAME = "nu428_credits_line_46.yaml"
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
-    "nu428_credits_line_10_input.yaml",
+    "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
+    "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
+    "nu428_credits_line_10.yaml",
     "nu428_credits_line_13_input.yaml",
     "nu428_credits_line_16_input.yaml",
     "nu428_credits_line_17_input.yaml",
