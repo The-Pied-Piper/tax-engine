@@ -1,0 +1,11 @@
+# Form YT428 line 9: basic personal amount, maximum, 2025 (CRA 5011-c).
+# Line 9 and line 58040 print "Basic personal amount (amount from line 30000 of your return) (maximum $16,129)", a
+# figure with no cents, so the amount rounds half-up to the cent, the project's choice, as the form states no rounding
+# rule. It is claimed whole: the credit kind, as ca-yt/age_amount_maximum is.
+family: ca-yt/basic_personal_amount_maximum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "16129"
