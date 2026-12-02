@@ -9,8 +9,9 @@
 # `ca/provincial_tax.amount` for T1 line 42800. NU479 (refundable) is not built: it comes after T1
 # line 43500 and is not in the take-home.
 #
-# Stated assumption: the filer was born in 1961 or later (no age amount) and is a resident of
-# Nunavut at 31 December. Form T2222 (Northern residents deductions, feeding T1 line 25500) is
+# Stated assumption: the filer is a resident of Nunavut at 31 December. The age amount (NU428
+# line 10, Worksheet NU428) is worked out when the year of birth is given and is 0 when it is left
+# out. Form T2222 (Northern residents deductions, feeding T1 line 25500) is
 # imported; its days of lines 1 and 2 are optional inputs, and a blank is read as 365 days each: a
 # full-year resident living alone in their own dwelling, no trips and no special work site (owner,
 # 1 Dec 2026), so the return includes the deduction.

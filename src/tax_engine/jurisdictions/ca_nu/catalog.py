@@ -61,12 +61,53 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 """Basic personal amount, NU428 line 9 "Line 9 and line 58040: Basic personal amount Claim $19,274":
 the printed $19,274, claimed whole and not income-tested."""
 
+WORKSHEET_NU428_AGE_AMOUNT_MAXIMUM_LINE_1 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_maximum_line_1", non_negative=True
+)
+"""Worksheet NU428 age amount line 1 "Maximum amount 12,303.00"."""
+
+WORKSHEET_NU428_AGE_AMOUNT_NET_INCOME_LINE_2 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_net_income_line_2", non_negative=True
+)
+"""Worksheet NU428 age amount line 2 "Amount from line 23600 of your return"."""
+
+WORKSHEET_NU428_AGE_AMOUNT_INCOME_THRESHOLD_LINE_3 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_income_threshold_line_3", non_negative=True
+)
+"""Worksheet NU428 age amount line 3 "Income threshold 45,522.00"."""
+
+WORKSHEET_NU428_AGE_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_line_4", non_negative=True
+)
+"""Worksheet NU428 age amount line 4 "Line 2 minus line 3 (if negative, enter \"0\")"."""
+
+WORKSHEET_NU428_AGE_AMOUNT_LINE_6 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_line_6", non_negative=True
+)
+"""Worksheet NU428 age amount line 6 "Line 4 multiplied by the percentage from line 5"."""
+
+WORKSHEET_NU428_AGE_AMOUNT_LINE_7 = AmountKind.declare(
+    CATALOG, "worksheet_nu428_age_amount_line_7", non_negative=True
+)
+"""Worksheet NU428 age amount line 7 "Line 1 minus line 6 (if negative, enter \"0\")": the amount
+for NU428 line 10 when the filer was born in 1960 or earlier."""
+
+NU428_AGE_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
+    CATALOG, "nu428_age_amount_claimed_line_10", non_negative=True
+)
+"""NU428 line 10: worksheet line 7 when born in 1960 or earlier, 0.00 otherwise, before the check
+against the printed maximum."""
+
+NU428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "nu428_age_65_or_older", non_negative=True)
+"""Aged 65 or older at the end of the year, read from the T1's `ca/age_65_or_older` (worked out
+once there from the year of birth) for the age lines of NU428: 1 or 0, blank when the year is
+blank."""
+
 NU428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
     CATALOG, "nu428_age_amount_line_10", non_negative=True
 )
-"""Age amount, NU428 line 10 "Line 10 and line 58080: Age amount (if you were born in 1960 or
-earlier) (use Worksheet NU428) (maximum $12,303)": the amount as the filer gives it, an optional
-input; a blank input is read as blank."""
+"""NU428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet NU428)
+(maximum $12,303)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
 
 NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "nu428_spouse_or_common_law_partner_amount_line_13", non_negative=True
