@@ -2,6 +2,9 @@
 # exports; each line's capability goes in a part of its own with the same `form.name`.
 # Exports: line 19 ("Line 17 plus line 18 Enter this amount on line 25500 of your return") is read by
 # T1 line 25500 (`t1_deductions_from_net_income_line_25500.yaml`).
+# Lines 5 ("Line 3 minus line 4 (if negative, enter "0")") and 12 ("multiplied by 20%") are also exported,
+# for the northern residents take-home marginal rate (`ca/take_home_marginal_rates_northern_residents`),
+# which compares them to find where the 20% limit applies.
 # Not built: Zone B (lines 6 to 10, "prescribed intermediate zone (Zone B), one-half"), always 0 for the
 # three territories, so line 11 ("Line 5 plus line 10") is line 5 and line 13 reads line 5; and the
 # trip charts (Chart A and Chart B) behind line 14 and the box B total, which are inputs; line 15 is
@@ -18,4 +21,6 @@ form:
   required: true
   exports:
     - ca/t2222_line_19
+    - ca/t2222_line_5
+    - ca/t2222_line_12
 capabilities: []

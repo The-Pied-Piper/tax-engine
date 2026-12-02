@@ -54,9 +54,17 @@ from tax_engine.jurisdictions.ca.catalog import (
     MARGINAL_NET_INCOME,
     MARGINAL_NET_INCOME_RATE,
     MARGINAL_NET_INCOME_RATE_BEFORE_CPP2,
+    MARGINAL_NORTHERN_DEDUCTION_RATE,
+    MARGINAL_NORTHERN_LIMIT_RATE,
+    MARGINAL_NORTHERN_NET_INCOME_RATE,
+    MARGINAL_NORTHERN_RESIDENCY_RATE,
     MARGINAL_PHASE_DOWN_NET_INCOME_RATE,
     MARGINAL_SALARY,
     MARGINAL_SALARY_GATE,
+    MARGINAL_T2222_CAP_EXCESS,
+    MARGINAL_T2222_CAP_GATE,
+    MARGINAL_T2222_LINE_5,
+    MARGINAL_T2222_LINE_12,
 )
 from tests.kinds import non_negative
 
@@ -112,6 +120,14 @@ KINDS = (
     MARGINAL_FEDERAL_RATE_AFTER_CREDITS,
     MARGINAL_FEDERAL_RATE,
     MARGINAL_CONTRIBUTION_RATE,
+    MARGINAL_T2222_LINE_5,
+    MARGINAL_T2222_LINE_12,
+    MARGINAL_T2222_CAP_EXCESS,
+    MARGINAL_T2222_CAP_GATE,
+    MARGINAL_NORTHERN_RESIDENCY_RATE,
+    MARGINAL_NORTHERN_NET_INCOME_RATE,
+    MARGINAL_NORTHERN_LIMIT_RATE,
+    MARGINAL_NORTHERN_DEDUCTION_RATE,
 )
 # The two CPP differences are signed: below its band a figure is negative, so a tier rate is 0 below
 # the band and the band's rate from its lower bound.
@@ -139,4 +155,4 @@ def test_the_signed_cpp_kinds_are_registered_and_can_be_negative(
 
 
 def test_the_marginal_rate_kinds_are_the_whole_family() -> None:
-    assert len({kind.identifier for kind in (*KINDS, *SIGNED_KINDS)}) == 51
+    assert len({kind.identifier for kind in (*KINDS, *SIGNED_KINDS)}) == 59

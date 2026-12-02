@@ -1,0 +1,22 @@
+# The northern residents deduction in the take-home marginal rate: what a further dollar of salary
+# takes off the taxable income through the northern residents deduction (Form T2222, T1 line 25500),
+# for a filer in a prescribed northern zone (Yukon, the Northwest Territories and Nunavut). It sits
+# beside `ca/take_home_marginal_rates`, which does not read T2222; only a territory's return imports
+# this form, so every province is unchanged.
+# The deduction is line 13 of T2222, "Enter whichever is less: amount from line 11 or line 12." Line
+# 11 (line 5, as Zone B is not built) does not move with salary, so a further dollar changes the
+# deduction only where line 12 ("Enter your net income from line 23600 of your return. multiplied by
+# 20%") is the lesser, and then by 20% of the part of the dollar that stays in the net income.
+# No form prints any of these figures, so the steps have no title and no line reference.
+# Export: `ca/marginal_northern_deduction_rate`, the fall in taxable income per further dollar of
+# salary. A territory's return multiplies it by the territory's bracket rate, and by the federal
+# bracket column rate (`ca/take_home_marginal_rates.marginal_federal_bracket_column_rate`) and the
+# federal gate (`ca/take_home_marginal_rates.marginal_federal_gate`), and subtracts the products.
+# The form reads the T2222 and the federal marginal rate form's exports, so a manifest imports it
+# after both.
+form:
+  name: ca/take_home_marginal_rates_northern_residents
+  required: true
+  exports:
+    - ca/marginal_northern_deduction_rate
+capabilities: []
