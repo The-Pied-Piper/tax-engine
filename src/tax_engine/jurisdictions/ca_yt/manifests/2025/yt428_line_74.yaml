@@ -1,0 +1,17 @@
+# Form YT428 (CRA 5011-C) line 74: "Line 74: Line 62 minus line 67 =". Line 62 is
+# `ca-yt/yt428_tax_line_62` and line 67 is `ca-yt/yt428_business_investment_tax_credit_line_67`,
+# which is never above line 62. Both are always figures, so nothing is blank. The form prints no
+# floor and no title for the line, so the step has neither.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/subtract
+    reference: "74"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_tax_line_62
+      less: ca-yt/yt428_business_investment_tax_credit_line_67
+    produces:
+      output: ca-yt/yt428_tax_line_74

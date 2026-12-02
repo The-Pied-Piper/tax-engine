@@ -1,0 +1,13 @@
+# YT428 (2025) line 63's input, which a salary-only caller does not give.
+# Line 63: "Line 63 and line 63810: Enter the tax credit amount from your Certificate YBITC-1." (Form YT428, CRA 5011-C). The certificate figure is taken as one optional input, as the form takes it.
+# A request that leaves the line out is read as blank; the step that reads line 63 (line 65) reads that blank as 0.
+form:
+  name: ca-yt/yt428
+inputs:
+  - name: ca-yt/yt428_business_investment_tax_credit_line_63
+    title: "Enter the tax credit amount from your Certificate YBITC-1."
+    reference: "63"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 63 and line 63810: Enter the tax credit amount from your Certificate YBITC-1."

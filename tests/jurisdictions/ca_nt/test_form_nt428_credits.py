@@ -1,6 +1,8 @@
 """The Northwest Territories form `ca-nt/nt428_credits` (Form NT428, CRA 5012-C): its name, its
 title as printed and its exports: line 24, the credits subtotal that line 25 copies and the lines
-after it read, and line 51, the total non-refundable credits that line 55 reads.
+after it read, worksheet line 4 of the age amount and line 10 before its printed maximum check
+(which the return summary's marginal rate reads), and line 51, the total non-refundable credits that
+line 55 reads.
 
 The part file names the form and its exports; line parts carry the capabilities. The part is read
 as YAML and composed here with the real line parts of lines 9 to 51, and the kinds come from the
@@ -29,6 +31,8 @@ NT_PARTS = Path(tax_engine.jurisdictions.ca_nt.__file__).parent / "manifests" / 
 PART = NT_PARTS / "nt428_credits.yaml"
 LINE_24 = "ca-nt/nt428_credits_subtotal_line_24"
 LINE_51 = "ca-nt/nt428_non_refundable_credits_line_51"
+AGE_LINE_4 = "ca-nt/worksheet_nt428_age_amount_line_4"
+AGE_CLAIMED = "ca-nt/nt428_age_amount_claimed_line_10"
 LINE_PARTS = (
     "nt428_credits_line_9.yaml",
     "nt428_credits_line_10_worksheet_lines_1_to_3.yaml",
@@ -87,10 +91,10 @@ def test_the_form_is_named_titled_as_printed_and_required() -> None:
     assert form["required"] is True
 
 
-def test_the_form_exports_lines_24_and_51_and_declares_no_capabilities() -> None:
+def test_the_form_exports_lines_24_and_51_and_the_age_lines_and_declares_no_capabilities() -> None:
     part = _part()
 
-    assert part["form"]["exports"] == [LINE_24, LINE_51]
+    assert part["form"]["exports"] == [LINE_24, AGE_LINE_4, AGE_CLAIMED, LINE_51]
     assert list(part["form"]) == ["name", "title", "required", "exports"]
     assert list(part) == ["form", "capabilities"]
     assert part["capabilities"] == []

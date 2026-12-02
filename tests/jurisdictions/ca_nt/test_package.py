@@ -1,5 +1,5 @@
 """The Northwest Territories package: its namespace, its capabilities subpackage, its catalog
-and its place in its own package list. Importing it registers nothing in the bundled list."""
+and its place in the registered jurisdictions."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def test_the_2025_manifest_loads() -> None:
     assert manifest.valid_from_tax_year == 2025
 
 
-def test_northwest_territories_is_not_yet_listed_in_the_registered_jurisdictions() -> None:
+def test_northwest_territories_is_listed_in_the_registered_jurisdictions() -> None:
     from tax_engine.registrations import JURISDICTIONS
 
-    assert Namespace("ca-nt") not in JURISDICTIONS.roots()
+    assert Namespace("ca-nt") in JURISDICTIONS.roots()

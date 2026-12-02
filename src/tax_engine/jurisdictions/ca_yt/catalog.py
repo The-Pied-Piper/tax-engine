@@ -474,3 +474,92 @@ YT428_TAX_LINE_62 = AmountKind.declare(CATALOG, "yt428_tax_line_62", non_negativ
 """Yukon tax after the territorial foreign tax credit, YT428 line 62 "Line 62: Line 60 minus line 61
 (if negative, enter "0") =": line 59 (line 60 is a copy of it) less the territorial foreign tax
 credit, not below 0."""
+
+
+YT428_BUSINESS_INVESTMENT_TAX_CREDIT_LINE_63 = AmountKind.declare(
+    CATALOG, "yt428_business_investment_tax_credit_line_63", non_negative=True
+)
+"""Business investment tax credit from the certificate, YT428 line 63 and line 63810 "Line 63 and
+line 63810: Enter the tax credit amount from your Certificate YBITC-1.": the amount as the filer
+gives it, an optional input; a blank input is read as blank, and the sum that reads it reads it as
+0."""
+
+
+YT428_UNUSED_BUSINESS_INVESTMENT_TAX_CREDIT_LINE_64 = AmountKind.declare(
+    CATALOG, "yt428_unused_business_investment_tax_credit_line_64", non_negative=True
+)
+"""Unused business investment tax credit, YT428 line 64 "Line 64: Unused business investment tax
+credit from your most recent notice of assessment or reassessment": the amount as the filer gives
+it, an optional input; a blank input is read as blank, and the sum that reads it reads it as 0."""
+
+
+YT428_BUSINESS_INVESTMENT_TAX_CREDIT_TOTAL_LINE_65 = AmountKind.declare(
+    CATALOG, "yt428_business_investment_tax_credit_total_line_65", non_negative=True
+)
+"""Business investment tax credit available, YT428 line 65 "Line 65: Line 63 plus line 64 =": the
+credit from the certificate plus the unused credit, each blank read as 0."""
+
+
+YT428_BUSINESS_INVESTMENT_TAX_CREDIT_MAXIMUM = AmountKind.declare(
+    CATALOG, "yt428_business_investment_tax_credit_maximum", non_negative=True
+)
+"""Business investment tax credit maximum, printed on YT428 line 67 "(maximum $25,000)": the printed
+maximum, from the `ca-yt/business_investment_tax_credit_maximum` dataset; the bound line 67 cannot
+pass."""
+
+
+YT428_BUSINESS_INVESTMENT_TAX_CREDIT_LINE_67 = AmountKind.declare(
+    CATALOG, "yt428_business_investment_tax_credit_line_67", non_negative=True
+)
+"""Business investment tax credit, YT428 line 67 "Line 67: Enter whichever is less: amount from line
+65 or line 66. Business investment tax credit (maximum $25,000)": the lesser of line 65, line 66
+(a copy of line 62) and the printed maximum."""
+
+
+YT428_TAX_LINE_74 = AmountKind.declare(CATALOG, "yt428_tax_line_74", non_negative=True)
+"""Yukon tax after the business investment tax credit, YT428 line 74 "Line 74: Line 62 minus line 67
+=": line 62 less the business investment tax credit, which is at most line 62."""
+
+
+YT428_FIRST_NATIONS_INCOME_TAX_CREDIT_LINE_75 = AmountKind.declare(
+    CATALOG, "yt428_first_nations_income_tax_credit_line_75", non_negative=True
+)
+"""Yukon First Nations income tax credit, YT428 line 75 and line 63860 "Line 75 and line 63860:
+Yukon First Nations income tax credit (complete Form YT432)": the amount as the filer gives it, an
+optional input; a blank input is read as blank, and the subtraction that reads it reads it as 0."""
+
+
+YT428_TAX_LINE_76 = AmountKind.declare(CATALOG, "yt428_tax_line_76")
+"""Yukon tax after the First Nations income tax credit, YT428 line 76 "Line 76: Line 74 minus line
+75 =": line 74 less the credit. No floor is printed, so it may be negative; line 79 floors it."""
+
+
+YT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_CLAIMED_LINE_78 = AmountKind.declare(
+    CATALOG, "yt428_political_contribution_tax_credit_claimed_line_78", non_negative=True
+)
+"""Political contribution tax credit claimed, YT428 line 78 "Line 78: Yukon political contribution
+tax credit (use Worksheet YT428) (maximum $650)": the amount as the filer gives it, an optional
+input; a blank input is read as blank, and the line 78 step checks it against the printed
+maximum."""
+
+
+YT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_MAXIMUM = AmountKind.declare(
+    CATALOG, "yt428_political_contribution_tax_credit_maximum", non_negative=True
+)
+"""Political contribution tax credit maximum, printed on YT428 line 78 "(maximum $650)": the printed
+maximum, from the `ca-yt/political_contribution_tax_credit_maximum` dataset; the bound line 78
+cannot pass."""
+
+
+YT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_LINE_78 = AmountKind.declare(
+    CATALOG, "yt428_political_contribution_tax_credit_line_78", non_negative=True
+)
+"""Yukon political contribution tax credit, YT428 line 78 "Line 78: Yukon political contribution tax
+credit (use Worksheet YT428) (maximum $650)": the entered amount, passed on unchanged when it is at
+most the printed maximum, blank when left out; above the maximum it is refused, not capped."""
+
+
+YT428_YUKON_TAX_LINE_79 = AmountKind.declare(CATALOG, "yt428_yukon_tax_line_79", non_negative=True)
+"""Yukon tax, YT428 line 79 "Line 79: Line 76 minus line 78 (if negative, enter "0") Enter this
+amount on line 42800 of your return. Yukon tax =": line 76 less the political contribution tax
+credit, not below 0; the tax entered on T1 line 42800."""
