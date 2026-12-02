@@ -1,9 +1,9 @@
 """The 2026 `ca-yt/marginal_rate_gate` dataset: a two-band gate that is 0 where a tax is 0.00 and
-1 where it is at least one cent, Yukon's own copy of the Prince Edward Island
-gate (jurisdictions do not read each other's datasets).
+1 where it is at least one cent, Yukon's own copy of the shared
+gate shape (jurisdictions do not read each other's datasets).
 
 Not a printed form figure: no CRA text is quoted. The Yukon return summary
-reads YT428 line 66 "Line 63 minus line 65 (if negative, enter "0")", worksheet line 4 of the age
+reads YT428 line 79 "Line 76 minus line 78 (if negative, enter "0")", worksheet line 4 of the age
 amount and the age amount claimed through it (`core/amount_by_band_rate` steps), so that the age
 amount slope and the territorial part of the marginal tax rate count only where their own amounts
 are above zero. A

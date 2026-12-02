@@ -54,7 +54,7 @@ CPP_ENHANCED = ("ca/schedule_8", "ca/cpp_part_3_line_12")
 CPP2 = ("ca/schedule_8", "ca/cpp_part_3_line_22")
 EI = ("ca/t2204", "ca/t2204_line_16")
 TOTAL_PAYABLE = (T1, "ca/total_payable")
-# Salary, line 66, CPP (base plus enhanced), EI, T1 line 43500, take-home.
+# Salary, line 79, CPP (base plus enhanced), EI, T1 line 43500, take-home.
 CASES = [
     ("20000", "0.00", "981.75", "328.00", "0.00", "18690.25"),
     ("30000", "280.59", "1576.75", "492.00", "916.31", "27014.94"),
