@@ -248,6 +248,7 @@ def test_quebec_takes_off_both_returns_the_pension_plan_ei_and_qpip(
         "CA-PE",
         "CA-SK",
         "CA-QC",
+        "CA-YT",
     ],
 )
 @pytest.mark.parametrize("year", [2025, 2026])

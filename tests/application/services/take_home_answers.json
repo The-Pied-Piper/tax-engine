@@ -4070,5 +4070,425 @@
     "as_percentage": true
    }
   }
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2025,
+  "salary": "1000",
+  "figures": {
+   "income_tax": "0.00",
+   "cpp_base": "0.00",
+   "cpp_enhanced": "0.00",
+   "cpp2": "0.00",
+   "ei": "0.00"
+  },
+  "income_tax": "0.00",
+  "total_deductions": "0.00",
+  "take_home": "1000.00",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.0000",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.0000",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  }
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2025,
+  "salary": "70000",
+  "figures": {
+   "income_tax": "8559.16",
+   "cpp_base": "3291.75",
+   "cpp_enhanced": "665.00",
+   "cpp2": "0.00",
+   "ei": "1077.48"
+  },
+  "income_tax": "8559.16",
+  "total_deductions": "13593.39",
+  "take_home": "56406.61",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.1942",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.3412",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "trace_forms": [
+   {
+    "form": "ca/schedule_9",
+    "lines": 5
+   },
+   {
+    "form": "ca/t1_employment_income",
+    "lines": 3
+   },
+   {
+    "form": "ca/t1_lines_copied_by_provinces",
+    "lines": 14
+   },
+   {
+    "form": "ca/schedule_8",
+    "lines": 22
+   },
+   {
+    "form": "ca/t1_taxable_income",
+    "lines": 21
+   },
+   {
+    "form": "ca/schedule_6",
+    "lines": 26
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 16
+   },
+   {
+    "form": "ca/t2204",
+    "lines": 22
+   },
+   {
+    "form": "ca-yt/yt428_credits",
+    "lines": 44
+   },
+   {
+    "form": "ca/t2222",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t691",
+    "lines": 10
+   },
+   {
+    "form": "ca-yt/yt428",
+    "lines": 32
+   },
+   {
+    "form": "ca/t1_tax_and_credits",
+    "lines": 51
+   },
+   {
+    "form": "ca/take_home_average_rate",
+    "lines": 7
+   },
+   {
+    "form": "ca/take_home_marginal_rates",
+    "lines": 51
+   },
+   {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
+    "form": "ca-yt/return",
+    "lines": 37
+   }
+  ],
+  "trace_sha256": "dbfdcb3b21fcac231f83a8a177ab73df5bfecede9dcd44ca8966ad5598bd0027"
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2025,
+  "salary": "250000",
+  "figures": {
+   "income_tax": "74260.30",
+   "cpp_base": "3356.10",
+   "cpp_enhanced": "678.00",
+   "cpp2": "396.00",
+   "ei": "1077.48"
+  },
+  "income_tax": "74260.30",
+  "total_deductions": "79767.88",
+  "take_home": "170232.12",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.3191",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.4224",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  }
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2026,
+  "salary": "1000",
+  "figures": {
+   "income_tax": "0.00",
+   "cpp_base": "0.00",
+   "cpp_enhanced": "0.00",
+   "cpp2": "0.00",
+   "ei": "0.00"
+  },
+  "income_tax": "0.00",
+  "total_deductions": "0.00",
+  "take_home": "1000.00",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.0000",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.0000",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  }
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2026,
+  "salary": "70000",
+  "figures": {
+   "income_tax": "8196.35",
+   "cpp_base": "3291.75",
+   "cpp_enhanced": "665.00",
+   "cpp2": "0.00",
+   "ei": "1123.07"
+  },
+  "income_tax": "8196.35",
+  "total_deductions": "13276.17",
+  "take_home": "56723.83",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.1897",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.3415",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "trace_forms": [
+   {
+    "form": "ca/schedule_9",
+    "lines": 5
+   },
+   {
+    "form": "ca/t1_employment_income",
+    "lines": 3
+   },
+   {
+    "form": "ca/t1_lines_copied_by_provinces",
+    "lines": 14
+   },
+   {
+    "form": "ca/schedule_8",
+    "lines": 22
+   },
+   {
+    "form": "ca/t1_taxable_income",
+    "lines": 21
+   },
+   {
+    "form": "ca/schedule_6",
+    "lines": 26
+   },
+   {
+    "form": "ca/t1_personal_amounts_copied_by_provinces",
+    "lines": 16
+   },
+   {
+    "form": "ca/t2204",
+    "lines": 22
+   },
+   {
+    "form": "ca-yt/yt428_credits",
+    "lines": 44
+   },
+   {
+    "form": "ca/t2222",
+    "lines": 15
+   },
+   {
+    "form": "ca/t1_deductions_from_net_income",
+    "lines": 15
+   },
+   {
+    "form": "ca/t691",
+    "lines": 10
+   },
+   {
+    "form": "ca-yt/yt428",
+    "lines": 32
+   },
+   {
+    "form": "ca/t1_tax_and_credits",
+    "lines": 51
+   },
+   {
+    "form": "ca/take_home_average_rate",
+    "lines": 7
+   },
+   {
+    "form": "ca/take_home_marginal_rates",
+    "lines": 51
+   },
+   {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
+    "form": "ca-yt/return",
+    "lines": 37
+   }
+  ],
+  "trace_sha256": "8ce5795ced9d309b1c1312d36a03671eb60c757b6b8816ca9b12f9b6864044fb"
+ },
+ {
+  "jurisdiction": "CA-YT",
+  "year": 2026,
+  "salary": "250000",
+  "figures": {
+   "income_tax": "73475.20",
+   "cpp_base": "3519.45",
+   "cpp_enhanced": "711.00",
+   "cpp2": "416.00",
+   "ei": "1123.07"
+  },
+  "income_tax": "73475.20",
+  "total_deductions": "79244.72",
+  "take_home": "170755.28",
+  "unit": {
+   "name": "ca/cad",
+   "placement": "before",
+   "singular": "CA$",
+   "plural": "CA$",
+   "spaced": false,
+   "as_percentage": false
+  },
+  "average_tax_rate": {
+   "value": "0.3170",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  },
+  "marginal_tax_rate": {
+   "value": "0.4223",
+   "unit": {
+    "name": "core/percent",
+    "placement": "after",
+    "singular": "%",
+    "plural": "%",
+    "spaced": false,
+    "as_percentage": true
+   }
+  }
  }
 ]

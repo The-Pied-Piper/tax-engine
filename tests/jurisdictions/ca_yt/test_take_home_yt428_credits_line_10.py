@@ -95,6 +95,7 @@ def test_the_part_is_a_record_total_a_credit_amount_then_an_at_most_step() -> No
     }
     assert maximum == {
         "name": "core/credit_amount",
+        "title": "Age amount maximum",
         "unit": "ca/cad",
         "params": {"amount": "ca-yt/age_amount_maximum"},
         "produces": {"output": MAXIMUM},

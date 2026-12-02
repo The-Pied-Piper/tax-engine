@@ -17,6 +17,7 @@ import tax_engine.jurisdictions.ca_on
 import tax_engine.jurisdictions.ca_pe
 import tax_engine.jurisdictions.ca_qc
 import tax_engine.jurisdictions.ca_sk
+import tax_engine.jurisdictions.ca_yt
 import tax_engine.jurisdictions.core
 from tax_engine.adapters.outbound.jurisdiction_packages import JurisdictionPackages
 from tax_engine.adapters.outbound.parameter_parser import ParameterParserRegistry
@@ -41,6 +42,7 @@ JURISDICTIONS = JurisdictionPackages(
         tax_engine.jurisdictions.ca_pe,
         tax_engine.jurisdictions.ca_sk,
         tax_engine.jurisdictions.ca_qc,
+        tax_engine.jurisdictions.ca_yt,
     )
 )
 
