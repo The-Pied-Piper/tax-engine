@@ -331,3 +331,51 @@ MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
 """Contribution rate on a further dollar of salary: the CPP base, first additional and second
 additional rates plus the EI rate of T2204 line 16. An exact sum, not printed on the form. An
 export of the form."""
+
+MARGINAL_T2222_LINE_5 = AmountKind.declare(CATALOG, "marginal_t2222_line_5", non_negative=True)
+"""Line 5 of Form T2222, "Line 3 minus line 4 (if negative, enter "0")": the form's export
+totalled into the northern residents marginal rate form's own artifact, the most the residency
+deduction can be before the 20% limit."""
+
+MARGINAL_T2222_LINE_12 = AmountKind.declare(CATALOG, "marginal_t2222_line_12", non_negative=True)
+"""Line 12 of Form T2222, "Enter your net income from line 23600 of your return. multiplied by
+20%": the form's export totalled into the northern residents marginal rate form's own artifact,
+the 20% limit on the residency deduction."""
+
+MARGINAL_T2222_CAP_EXCESS = AmountKind.declare(
+    CATALOG, "marginal_t2222_cap_excess", non_negative=True
+)
+"""Line 5 less line 12 of Form T2222, 0 where line 12 is at least line 5. Positive exactly where
+line 13 ("Enter whichever is less: amount from line 11 or line 12") is line 12, the 20% limit.
+Not printed on the form."""
+
+MARGINAL_T2222_CAP_GATE = AmountKind.declare(CATALOG, "marginal_t2222_cap_gate", non_negative=True)
+"""Gate on the 20% limit: 0 where line 5 less line 12 is 0.00 (the deduction is line 5 and does not
+grow with net income) and 1 where it is at least one cent (the deduction is line 12 and grows with
+net income), from the `ca/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_NORTHERN_RESIDENCY_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_residency_rate", non_negative=True
+)
+"""Form T2222 line 12 "multiplied by 20%": the 20%, a fraction (0.2), from the
+`ca/northern_residency_rate` dataset line 12 reads."""
+
+MARGINAL_NORTHERN_NET_INCOME_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_net_income_rate", non_negative=True
+)
+"""Net income rate of a further dollar of salary: the federal marginal rate form's export
+`ca/take_home_marginal_rates.marginal_net_income_rate` totalled into the northern residents
+marginal rate form's own artifact, the part of a dollar that stays in the net income."""
+
+MARGINAL_NORTHERN_LIMIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_limit_rate", non_negative=True
+)
+"""Rate of line 12 on a further dollar of net income where the 20% limit applies: the 20% times the
+limit gate, 0 where line 13 is line 5. An exact product, not printed on the form."""
+
+MARGINAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_deduction_rate", non_negative=True
+)
+"""Northern residents deduction (T1 line 25500, Form T2222 line 19) taken off the taxable income
+by a further dollar of salary: the limit rate times the net income rate, a fraction (0.2 for 20%).
+Not printed on the form. An export of the northern residents marginal rate form."""

@@ -1,0 +1,69 @@
+# Take-home marginal rates, northern residents: the deduction. T2222 line 5 (the most the residency
+# deduction can be) and line 12 (20% of the net income) are read from the T2222's exports. Where
+# line 12 is below line 5 the deduction (line 13) is line 12, so line 5 less line 12 is above 0 and
+# the `ca/marginal_rate_gate` dataset gives 1; otherwise the deduction is line 5, which does not
+# move with salary, and the gate is 0. The 20% is the `ca/northern_residency_rate` dataset line 12
+# reads. The part of a further dollar that stays in the net income is the federal marginal rate
+# form's `ca/marginal_net_income_rate`, read from its export.
+form:
+  name: ca/take_home_marginal_rates_northern_residents
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/t2222.t2222_line_5
+    produces:
+      output: ca/marginal_t2222_line_5
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/t2222.t2222_line_12
+    produces:
+      output: ca/marginal_t2222_line_12
+  - name: core/subtract_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca/exact_rounding
+    consumes:
+      amount: ca/marginal_t2222_line_5
+      less: ca/marginal_t2222_line_12
+    produces:
+      output: ca/marginal_t2222_cap_excess
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca/marginal_t2222_cap_excess
+    produces:
+      output: ca/marginal_t2222_cap_gate
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca/northern_residency_rate
+    produces:
+      output: ca/marginal_northern_residency_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca/exact_rounding
+    consumes:
+      base: ca/marginal_northern_residency_rate
+      rate: ca/marginal_t2222_cap_gate
+    produces:
+      output: ca/marginal_northern_limit_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_net_income_rate
+    produces:
+      output: ca/marginal_northern_net_income_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca/exact_rounding
+    consumes:
+      base: ca/marginal_northern_limit_rate
+      rate: ca/marginal_northern_net_income_rate
+    produces:
+      output: ca/marginal_northern_deduction_rate

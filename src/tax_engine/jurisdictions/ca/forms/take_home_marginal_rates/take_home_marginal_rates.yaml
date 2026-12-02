@@ -21,6 +21,11 @@
 #     only where the basic federal tax (T1 line 42900) is above zero.
 #   - `ca/marginal_contribution_rate`: the CPP base, first additional and second additional rates
 #     plus the EI rate, which a province adds into its total marginal rate.
+#   - `ca/marginal_federal_bracket_column_rate` and `ca/marginal_federal_gate`: the federal bracket
+#     rate (T1 line 73) of a further dollar and the gate that is 1 where the basic federal tax is
+#     above zero. The northern residents marginal rate form (`ca/take_home_marginal_rates_northern_
+#     residents`) and a territory's return read them to take the northern residents deduction off
+#     the federal tax.
 # The form reads T1 exports, so a manifest imports it after the T1 forms.
 form:
   name: ca/take_home_marginal_rates
@@ -30,4 +35,6 @@ form:
     - ca/marginal_credit_contribution_rate
     - ca/marginal_federal_rate
     - ca/marginal_contribution_rate
+    - ca/marginal_federal_bracket_column_rate
+    - ca/marginal_federal_gate
 capabilities: []
