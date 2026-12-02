@@ -1,0 +1,23 @@
+# Form NT428 (CRA 5012-C) line 66: "Line 66: Line 63 minus line 65 (if negative, enter "0") Enter
+# this amount on line 42800 of your return. Northwest Territories tax =". Line 63 is
+# `ca-nt/nt428_tax_line_63` and line 65 is the optional input `ca-
+# nt/nt428_political_contribution_tax_credit_line_65`, which a salary-only caller leaves out, read as
+# blank and then as 0 by the blank rule. The output is `ca-nt/nt428_northwest_territories_tax_line_66`,
+# the tax entered on line 42800, which the form exports and supplies as
+# `ca/provincial_tax.amount` (nt428.yaml).
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Northwest Territories tax"
+    reference: "66"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt428_tax_line_63
+      less: ca-nt/nt428_political_contribution_tax_credit_line_65
+    blank:
+      less: "0"
+    produces:
+      output: ca-nt/nt428_northwest_territories_tax_line_66

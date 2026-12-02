@@ -24,6 +24,9 @@ def test_the_form_is_required_has_the_t1_title_and_exports_its_lines() -> None:
         "required": True,
         "exports": [
             "ca/basic_personal_amount",
+            "ca/age_amount",
+            "ca/age_income_over_threshold",
+            "ca/age_amount_claimed",
             "ca/canada_employment_amount",
         ],
     }

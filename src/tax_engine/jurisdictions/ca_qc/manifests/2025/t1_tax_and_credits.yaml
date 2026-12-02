@@ -47,6 +47,6 @@ form:
   supplies:
     ca/t1_tax_and_credits.federal_bracket_column_rate_line_73: ca-qc/federal_bracket_column_rate_line_74
     ca/t1_tax_and_credits.federal_tax_after_credits: ca-qc/basic_federal_tax_line_130
-    ca/t1_tax_and_credits.age_income_over_threshold: ca/age_income_over_threshold
-    ca/t1_tax_and_credits.age_amount_claimed: ca/age_amount_claimed
+    ca/t1_personal_amounts_copied_by_provinces.age_income_over_threshold: ca/age_income_over_threshold
+    ca/t1_personal_amounts_copied_by_provinces.age_amount_claimed: ca/age_amount_claimed
 capabilities: []

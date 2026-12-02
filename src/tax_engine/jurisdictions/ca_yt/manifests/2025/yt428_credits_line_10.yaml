@@ -1,0 +1,33 @@
+# Form YT428 (CRA 5011-C) line 10 and line 58080: "Age amount (amount from line 30100 of your
+# return) (maximum $9,028)".
+# A copy of T1 line 30100, which `ca/t1_personal_amounts_copied_by_provinces` builds and exports. Built as
+# line 25 is, in three steps. The first, core/record_total, totals those records (a form reads another form's
+# export only as a record list), as line 9 does; it is the amount from line 30100, so it has no reference. The
+# second, core/credit_amount, supplies the printed maximum from the `ca-yt/age_amount_maximum` dataset; not a
+# line of the form, so no title and no reference. The third, core/at_most, is line 10: the copied amount checked
+# against the printed maximum. An amount above the maximum is refused, not capped.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 30100 of your return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_personal_amounts_copied_by_provinces.age_amount
+    produces:
+      output: ca-yt/yt428_age_amount_claimed_line_10
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-yt/age_amount_maximum
+    produces:
+      output: ca-yt/yt428_age_amount_maximum
+  - name: core/at_most
+    title: "Age amount (amount from line 30100 of your return) (maximum $9,028)"
+    reference: "10"
+    unit: ca/cad
+    consumes:
+      amount: ca-yt/yt428_age_amount_claimed_line_10
+      bound: ca-yt/yt428_age_amount_maximum
+    produces:
+      output: ca-yt/yt428_age_amount_line_10

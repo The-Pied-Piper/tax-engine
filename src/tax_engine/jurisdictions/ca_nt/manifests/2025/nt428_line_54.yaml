@@ -1,0 +1,21 @@
+# Form NT428 (CRA 5012-C) line 54: "Line 54: Line 52 plus line 53 =". Line 52 is a copy of line 8
+# ("Northwest Territories tax on taxable income from line 8"), so it has no step and this sum reads
+# line 8 (`ca-nt/nt428_tax_on_taxable_income_line_8`) directly. Line 53 is the optional input
+# `ca-nt/nt428_tax_on_split_income_line_53`, which a salary-only caller leaves out, read as blank and
+# then as 0 by the blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/sum
+    reference: "54"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_tax_on_taxable_income_line_8
+        - ca-nt/nt428_tax_on_split_income_line_53
+    blank:
+      ca-nt/nt428_tax_on_split_income_line_53: "0"
+    produces:
+      output: ca-nt/nt428_tax_line_54
