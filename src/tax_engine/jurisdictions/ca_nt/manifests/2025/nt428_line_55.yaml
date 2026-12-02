@@ -1,0 +1,15 @@
+# Form NT428 (CRA 5012-C) line 55: "Line 55: Northwest Territories non-refundable tax credits from line
+# 51". Line 55 is a copy of line 51, which sits on the other form `ca-nt/nt428_credits` (lines 9 to
+# 51), so the one step is core/record_total over that form's line 51 export, read as a record list;
+# there is one record, so there is no blank (as `ca-nu/nu428_line_56`). Line 58 reads this line.
+form:
+  name: ca-nt/nt428
+capabilities:
+  - name: core/record_total
+    title: "Northwest Territories non-refundable tax credits from line 51"
+    reference: "55"
+    unit: ca/cad
+    consumes:
+      records: ca-nt/nt428_credits.nt428_non_refundable_credits_line_51
+    produces:
+      output: ca-nt/nt428_non_refundable_credits_line_55
