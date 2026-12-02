@@ -30,7 +30,6 @@ D = Decimal
 YT_PARTS = Path(tax_engine.jurisdictions.ca_yt.__file__).parent / "manifests" / "2025"
 PARTS = CHAIN_52
 PART_NAME = "yt428_line_52.yaml"
-OUTPUTS = ["ca-yt/yt428_tax_line_52"]
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     ("20000", {}, {"ca-yt/yt428_tax_line_52": "1015.55"}),
     ("30000", {}, {"ca-yt/yt428_tax_line_52": "1522.43"}),
@@ -47,7 +46,7 @@ OUTPUT = "ca-yt/yt428_tax_line_52"
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
+    service = take_home_service(HEADER, form(OUTPUT), *PARTS)
     return compute(service, salary, given)
 
 
