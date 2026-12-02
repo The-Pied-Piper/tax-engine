@@ -1,0 +1,27 @@
+# Form YT428 (CRA 5011-C) line 67: "Line 67: Enter whichever is less: amount from line 65 or line 66.
+# Business investment tax credit (maximum $25,000)". Line 66 is a copy of line 62 ("Amount from line
+# 62 above"), so it has no step and the lesser-of reads line 62 (`ca-yt/yt428_tax_line_62`)
+# directly, with line 65 and the printed maximum. The maximum is the
+# `ca-yt/business_investment_tax_credit_maximum` dataset, supplied by a first core/credit_amount
+# step that is not a line of the form, so it has no title and no reference. The second step,
+# core/lesser_of, is line 67.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-yt/business_investment_tax_credit_maximum
+    produces:
+      output: ca-yt/yt428_business_investment_tax_credit_maximum
+  - name: core/lesser_of
+    title: "Business investment tax credit (maximum $25,000)"
+    reference: "67"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-yt/yt428_business_investment_tax_credit_total_line_65
+        - ca-yt/yt428_tax_line_62
+        - ca-yt/yt428_business_investment_tax_credit_maximum
+    produces:
+      output: ca-yt/yt428_business_investment_tax_credit_line_67

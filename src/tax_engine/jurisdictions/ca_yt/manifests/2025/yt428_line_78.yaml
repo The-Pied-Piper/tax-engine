@@ -1,0 +1,27 @@
+# Form YT428 (CRA 5011-C) line 78: "Line 78: Yukon political contribution tax credit (use Worksheet
+# YT428) (maximum $650)". No arithmetic is printed, so line 78 is an entry line in two steps. The
+# first, core/credit_amount, supplies the printed maximum from the
+# `ca-yt/political_contribution_tax_credit_maximum` dataset; it is not a line of the form, so it has
+# no title and no reference. The second, core/at_most, is line 78: the entered amount
+# (yt428_line_78_input.yaml) passed on unchanged. An entry above the printed maximum is refused, not
+# capped. A blank entry passes on as blank.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-yt/political_contribution_tax_credit_maximum
+    produces:
+      output: ca-yt/yt428_political_contribution_tax_credit_maximum
+  - name: core/at_most
+    title: "Yukon political contribution tax credit (use Worksheet YT428) (maximum $650)"
+    reference: "78"
+    unit: ca/cad
+    consumes:
+      amount: ca-yt/yt428_political_contribution_tax_credit_claimed_line_78
+      bound: ca-yt/yt428_political_contribution_tax_credit_maximum
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-yt/yt428_political_contribution_tax_credit_line_78

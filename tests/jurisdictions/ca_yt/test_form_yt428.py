@@ -1,16 +1,16 @@
-"""The Yukon form `ca-yt/yt428` (Form YT428, CRA 5011-C) as declared so far: its
-name, its
-title as printed, and the one export the lines after it read, line 8, the Yukon tax
-on taxable income (line 50 is a copy of line 8 and has no step).
+"""The Yukon form `ca-yt/yt428` (Form YT428, CRA 5011-C): its name, its title as printed, and its
+exports: line 8, the Yukon tax on taxable income, and line 79, the Yukon tax, which the form
+supplies as `ca/provincial_tax.amount` for T1 line 42800 (line 50 is a copy of line 8 and has no
+step, and the lines after it read line 8 directly).
 
 The part file names the form and its exports; line parts carry the capabilities. The part is read as
 YAML and composed here with the real line parts, and the kinds come from the Yukon
-package list in `support.py`."""
+package list in `support.py`.
+"""
 
 from __future__ import annotations
 
 from decimal import Decimal
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -18,13 +18,15 @@ import yaml
 
 from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_yt import yt428_support as s
+from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
+from tests.jurisdictions.ca_yt.tax_support import CHAIN_79, HEADER, compute, value
 from tests.kinds import non_negative
 
 D = Decimal
 PART = s.YT_PARTS / "yt428.yaml"
-EXPORTS = [s.LINE_8]
-ALL_LINES = (1, 3, 4, 5, 6, 7, 8)
+LINE_79 = "ca-yt/yt428_yukon_tax_line_79"
+EXPORTS = [s.LINE_8, LINE_79]
 
 
 def _part() -> dict[str, Any]:
@@ -41,15 +43,15 @@ def test_the_form_is_named_titled_as_printed_and_required() -> None:
     assert form["required"] is True
 
 
-def test_the_form_exports_line_8() -> None:
+def test_the_form_exports_line_8_and_line_79() -> None:
     assert _part()["form"]["exports"] == EXPORTS
 
 
-def test_the_form_supplies_nothing_and_the_part_declares_no_capabilities() -> None:
+def test_the_form_supplies_line_79_as_the_provincial_tax_and_declares_no_capabilities() -> None:
     part = _part()
 
-    assert "supplies" not in part["form"]
-    assert list(part["form"]) == ["name", "title", "required", "exports"]
+    assert part["form"]["supplies"] == {"ca/provincial_tax.amount": LINE_79}
+    assert list(part["form"]) == ["name", "title", "required", "exports", "supplies"]
     assert list(part) == ["form", "capabilities"]
     assert part["capabilities"] == []
 
@@ -65,12 +67,19 @@ def test_each_export_is_a_registered_non_negative_amount_kind(identifier: str) -
 
 
 @pytest.mark.parametrize(
-    ("salary", "expected"),
-    [("20000", "1015.55"), ("30000", "1522.43"), ("70000", "4025.70"), ("200000", "17382.93")],
+    ("salary", "line_8", "line_79"),
+    [
+        ("20000", "1015.55", "0.00"),
+        ("30000", "1522.43", "280.59"),
+        ("70000", "4025.70", "2619.67"),
+        ("200000", "17382.93", "16001.15"),
+    ],
 )
-def test_the_real_form_part_and_line_parts_compose_to_the_tax_on_taxable_income(
-    tmp_path: Path, salary: str, expected: str
+def test_the_real_form_part_and_line_parts_compose_to_lines_8_and_79(
+    take_home_service: TakeHomeService, salary: str, line_8: str, line_79: str
 ) -> None:
-    sheet = s.sheet(tmp_path, salary, ALL_LINES, tuple(EXPORTS), form_part=PART)
+    service = take_home_service(HEADER, PART.read_text(encoding="utf-8"), *CHAIN_79)
+    sheet = compute(service, salary)
 
-    assert sheet.get(s.kind(s.LINE_8)).value == D(expected)
+    assert value(sheet, s.LINE_8) == D(line_8)
+    assert value(sheet, LINE_79) == D(line_79)

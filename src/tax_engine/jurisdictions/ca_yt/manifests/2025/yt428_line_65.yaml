@@ -1,0 +1,22 @@
+# Form YT428 (CRA 5011-C) line 65: "Line 65: Line 63 plus line 64 =". Lines 63 and 64 are the optional
+# inputs `ca-yt/yt428_business_investment_tax_credit_line_63` and
+# `ca-yt/yt428_unused_business_investment_tax_credit_line_64`, which a salary-only caller leaves
+# out, read as blank and then as 0 by the blank rule. The form prints no title for the line, so the
+# step has none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/sum
+    reference: "65"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_business_investment_tax_credit_line_63
+        - ca-yt/yt428_unused_business_investment_tax_credit_line_64
+    blank:
+      ca-yt/yt428_business_investment_tax_credit_line_63: "0"
+      ca-yt/yt428_unused_business_investment_tax_credit_line_64: "0"
+    produces:
+      output: ca-yt/yt428_business_investment_tax_credit_total_line_65
