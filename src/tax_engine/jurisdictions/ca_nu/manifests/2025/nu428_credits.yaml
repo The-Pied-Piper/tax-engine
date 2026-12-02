@@ -3,6 +3,8 @@
 # are `ca-nu/nu428`, so no form reads another in a loop. Its exports are line 25
 # (`ca-nu/nu428_credits_subtotal_line_25`), the figure line 26 copies and the lines after it read, and line 52
 # (`ca-nu/nu428_non_refundable_credits_line_52`), the total non-refundable credits that line 56 reads.
+# It also exports Worksheet NU428 line 4 and line 10 before the printed maximum check, which the
+# return summary reads for the age amount in the marginal rate.
 # The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax".
 form:
   name: ca-nu/nu428_credits
@@ -10,5 +12,7 @@ form:
   required: true
   exports:
     - ca-nu/nu428_credits_subtotal_line_25
+    - ca-nu/worksheet_nu428_age_amount_line_4
+    - ca-nu/nu428_age_amount_claimed_line_10
     - ca-nu/nu428_non_refundable_credits_line_52
 capabilities: []

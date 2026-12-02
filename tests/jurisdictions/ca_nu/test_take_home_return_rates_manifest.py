@@ -156,7 +156,35 @@ def test_the_federal_rate_has_the_northern_residents_slope_taken_off_with_the_fe
     )
 
 
-def test_the_return_has_no_age_amount_steps() -> None:
-    outputs = {step["produces"]["output"] for step in _steps()}
+def test_the_age_amount_term_reads_the_two_nu428_exports_and_enters_the_rate_after_credits() -> (
+    None
+):
+    steps = _steps()
+    outputs = [step["produces"]["output"] for step in steps]
+    by_output = {step["produces"]["output"]: step for step in steps}
 
-    assert not {output for output in outputs if "age" in output.split("/")[1].split("_")}
+    assert by_output["ca-nu/marginal_age_income_over_threshold"]["consumes"] == {
+        "records": "ca-nu/nu428_credits.worksheet_nu428_age_amount_line_4"
+    }
+    assert by_output["ca-nu/marginal_age_amount_claimed"]["consumes"] == {
+        "records": "ca-nu/nu428_credits.nu428_age_amount_claimed_line_10"
+    }
+    assert by_output["ca-nu/marginal_age_rate"]["params"] == {"rate": "ca-nu/age_rate"}
+    assert by_output["ca-nu/marginal_nunavut_age_credit_rate"]["consumes"] == {
+        "base": "ca-nu/marginal_age_phase_down_net_income_rate",
+        "rate": "ca-nu/marginal_nunavut_credit_rate",
+    }
+    assert by_output["ca-nu/marginal_nunavut_rate_before_gate"]["consumes"] == {
+        "parts": [
+            "ca-nu/marginal_nunavut_rate_after_credits",
+            "ca-nu/marginal_nunavut_age_credit_rate",
+        ]
+    }
+    # The age term comes before the sum it is a part of, and the line 66 gate multiplies the sum.
+    assert outputs.index("ca-nu/marginal_nunavut_age_credit_rate") < outputs.index(
+        "ca-nu/marginal_nunavut_rate_before_gate"
+    )
+    assert by_output["ca-nu/nunavut_marginal_rate"]["consumes"] == {
+        "base": "ca-nu/marginal_nunavut_rate_before_gate",
+        "rate": "ca-nu/nunavut_rate_gate",
+    }

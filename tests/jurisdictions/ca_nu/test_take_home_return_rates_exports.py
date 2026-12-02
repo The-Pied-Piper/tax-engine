@@ -1,8 +1,10 @@
 """The Nunavut return exports the two rates and the NU428 form exports the lines the return reads.
 
 Through the registered engine (`build_tax_computation().compute`, as the line tests read the
-return): the return summary holds the average and the marginal income tax rate, and the NU428 form
-holds the line 5 rate and line 66 "Line 64 minus line 65 (if negative, enter "0")". The 2025
+return): the return summary holds the average and the marginal income tax rate, the NU428 form
+holds the line 5 rate and line 66 "Line 64 minus line 65 (if negative, enter "0")", and the NU428
+credits form holds the age amount lines it exports (worksheet line 4 and line 10 before its printed
+maximum check, which the marginal rate reads). The 2025
 manifest serves 2026, so the return summary and line 5 checks run for both years; line 66 is
 pinned for 2025, at the figures with the Northern residents deduction in (a blank T2222 days is
 read as 365). The export lists themselves are pinned in `test_manifest_header.py` and
@@ -80,3 +82,24 @@ def test_the_nu428_form_exports_line_66(salary: str, line_66: str) -> None:
     sheet = _sheet(2025, salary, "ca-nu/nu428")
 
     assert _value(sheet, "ca-nu/nu428_nunavut_tax_line_66") == D(line_66)
+
+
+@pytest.mark.parametrize(
+    ("year", "salary", "line_4", "claimed"),
+    [
+        (2025, "20000", "0.00", "0.00"),
+        (2025, "50000", "4013.00", "0.00"),
+        (2025, "100000", "53404.00", "0.00"),
+        (2026, "50000", "3103.00", "0.00"),
+    ],
+)
+def test_the_nu428_credits_form_exports_the_age_lines_as_nothing_claimed_without_a_birth_year(
+    year: int, salary: str, line_4: str, claimed: str
+) -> None:
+    # Worksheet line 4 is the net income over the threshold (45,522.00 in 2025, 46,432.00 in 2026;
+    # the net income is the salary less the enhanced and second additional CPP), and with no year of
+    # birth the age amount claimed is 0.
+    sheet = _sheet(year, salary, "ca-nu/nu428_credits")
+
+    assert _value(sheet, "ca-nu/worksheet_nu428_age_amount_line_4") == D(line_4)
+    assert _value(sheet, "ca-nu/nu428_age_amount_claimed_line_10") == D(claimed)

@@ -37,6 +37,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -52,7 +53,7 @@ FEDERAL_BRACKET = "ca/marginal_federal_bracket_column_rate"
 LINE_66 = "ca-nu/nunavut_tax_after_credits_return"
 TAX_GATE = "ca-nu/nunavut_rate_gate"
 NU_BRACKET = "ca-nu/nunavut_bracket_rate_return"
-RATE_BEFORE_GATE = "ca-nu/marginal_nunavut_rate_after_credits"
+RATE_BEFORE_GATE = "ca-nu/marginal_nunavut_rate_before_gate"
 FEDERAL = "ca-nu/marginal_federal_rate"
 FEDERAL_AFTER_DEDUCTION = "ca-nu/marginal_federal_rate_after_deduction"
 PROVINCIAL = "ca-nu/nunavut_marginal_rate"
@@ -203,3 +204,32 @@ def test_2026_both_gates_are_open_at_275000() -> None:
     assert _value(summary, TAX_GATE) == D("1")
     assert _value(summary, FEDERAL) == D("0.33")
     assert _value(summary, MARGINAL) > D("0.33")
+
+
+@pytest.mark.parametrize(
+    ("salary", "line_4", "threshold_gate", "claimed", "amount_gate"),
+    [
+        ("46432", "0.00", "0", "12550.00", "1"),
+        ("46433", "1.00", "1", "12549.85", "1"),
+        ("130098.63", "83666.63", "1", "0.01", "1"),
+        ("130098.64", "83666.64", "1", "0.00", "0"),
+    ],
+)
+def test_2026_the_age_gates_open_where_line_4_and_the_amount_claimed_are_first_above_zero(
+    salary: str, line_4: str, threshold_gate: str, claimed: str, amount_gate: str
+) -> None:
+    # A filer born in 1955 claims the age amount; the two gates read worksheet line 4 (net income
+    # over 46,432.00) and the amount claimed.
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            NUNAVUT,
+            2026,
+            (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(BIRTH_YEAR, 1955)),
+        )
+    )
+    (summary,) = worksheets[RETURN]
+
+    assert _value(summary, "ca-nu/marginal_age_income_over_threshold") == D(line_4)
+    assert _value(summary, "ca-nu/marginal_age_threshold_gate") == D(threshold_gate)
+    assert _value(summary, "ca-nu/marginal_age_amount_claimed") == D(claimed)
+    assert _value(summary, "ca-nu/marginal_age_amount_gate") == D(amount_gate)

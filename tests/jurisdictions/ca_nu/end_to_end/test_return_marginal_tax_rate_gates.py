@@ -38,6 +38,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -164,3 +165,32 @@ def test_the_provincial_gate_opens_where_line_66_is_first_above_zero(
 
     assert _value(summary, LINE_66) == D(line_66)
     assert _value(summary, TAX_GATE) == D(provincial_gate)
+
+
+@pytest.mark.parametrize(
+    ("salary", "line_4", "threshold_gate", "claimed", "amount_gate"),
+    [
+        ("45946.46", "0.00", "0", "12303.00", "1"),
+        ("45947.47", "1.00", "1", "12302.85", "1"),
+        ("128615", "82019.00", "1", "0.15", "1"),
+        ("128616", "82020.00", "1", "0.00", "0"),
+    ],
+)
+def test_2025_the_age_gates_open_where_line_4_and_the_amount_claimed_are_first_above_zero(
+    salary: str, line_4: str, threshold_gate: str, claimed: str, amount_gate: str
+) -> None:
+    # A filer born in 1955 claims the age amount; the two gates read worksheet line 4 (net income
+    # over 45,522.00) and the amount claimed.
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            NUNAVUT,
+            YEAR,
+            (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(BIRTH_YEAR, 1955)),
+        )
+    )
+    (summary,) = worksheets[RETURN]
+
+    assert _value(summary, "ca-nu/marginal_age_income_over_threshold") == D(line_4)
+    assert _value(summary, "ca-nu/marginal_age_threshold_gate") == D(threshold_gate)
+    assert _value(summary, "ca-nu/marginal_age_amount_claimed") == D(claimed)
+    assert _value(summary, "ca-nu/marginal_age_amount_gate") == D(amount_gate)

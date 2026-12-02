@@ -140,6 +140,15 @@ NU428_FORM = dedent("""\
         - ca-nu/nu428_nunavut_tax_line_66
     capabilities: []
     """)
+NU428_CREDITS_FORM = dedent("""\
+    form:
+      name: ca-nu/nu428_credits
+      required: true
+      exports:
+        - ca-nu/worksheet_nu428_age_amount_line_4
+        - ca-nu/nu428_age_amount_claimed_line_10
+    capabilities: []
+    """)
 CREDITS_INPUT = dedent("""\
     form:
       name: ca/t1_tax_and_credits
@@ -203,6 +212,25 @@ NU428_STEPS = dedent("""\
         produces:
           output: ca-nu/nu428_nunavut_tax_line_66
     """)
+# Stand-ins for the two NU428 age amount figures the return reads (worksheet line 4 and line 10
+# before the printed maximum): the salary itself, made-up figures, as line 66 is.
+NU428_CREDITS_STEPS = dedent("""\
+    form:
+      name: ca-nu/nu428_credits
+    capabilities:
+      - name: core/record_total
+        unit: ca/cad
+        consumes:
+          records: ca/t1_employment_income.employment_income_line_10100
+        produces:
+          output: ca-nu/worksheet_nu428_age_amount_line_4
+      - name: core/record_total
+        unit: ca/cad
+        consumes:
+          records: ca/t1_employment_income.employment_income_line_10100
+        produces:
+          output: ca-nu/nu428_age_amount_claimed_line_10
+    """)
 
 # salary, credits, line 167: a balance owing, a refund and zero.
 CASES = [
@@ -223,6 +251,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
         ("03_t1_step.yaml", T1_STEP),
         ("03a_nu428_form.yaml", NU428_FORM),
         ("03b_nu428_steps.yaml", NU428_STEPS),
+        ("03c_nu428_credits_form.yaml", NU428_CREDITS_FORM),
+        ("03d_nu428_credits_steps.yaml", NU428_CREDITS_STEPS),
         *(
             (f"04_{part.name}", part.read_text(encoding="utf-8"))
             for part in form_parts("t1_employment_income")
