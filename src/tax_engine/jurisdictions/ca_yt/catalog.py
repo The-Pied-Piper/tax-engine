@@ -383,3 +383,94 @@ YT428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
 )
 """Yukon tax on taxable income, YT428 line 8 "Line 8: Line 6 plus line 7 Yukon
 tax on taxable income": line 6 plus line 7, copied to line 50 and read by the lines after it."""
+
+YT428_TAX_ON_SPLIT_INCOME_LINE_51 = AmountKind.declare(
+    CATALOG, "yt428_tax_on_split_income_line_51", non_negative=True
+)
+"""Yukon tax on split income, YT428 line 51 and line 61510 "Line 51 and line 61510: Yukon tax on
+split income (complete Form T1206)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
+
+
+YT428_TAX_LINE_52 = AmountKind.declare(CATALOG, "yt428_tax_line_52", non_negative=True)
+"""Yukon tax before credits, YT428 line 52 "Line 52: Line 50 plus line 51 =": the tax on taxable
+income (line 50, a copy of line 8) plus the tax on split income."""
+
+
+YT428_NON_REFUNDABLE_CREDITS_LINE_53 = AmountKind.declare(
+    CATALOG, "yt428_non_refundable_credits_line_53", non_negative=True
+)
+"""Yukon non-refundable tax credits from line 49, YT428 line 53 "Line 53: Yukon non-refundable tax
+credits from line 49": a copy of line 49, read across the forms as the total of the credits form's
+line 49 export."""
+
+
+YT428_DIVIDEND_TAX_CREDIT_LINE_54 = AmountKind.declare(
+    CATALOG, "yt428_dividend_tax_credit_line_54", non_negative=True
+)
+"""Yukon dividend tax credit, YT428 line 54 and line 61520 "Line 54 and line 61520: Yukon dividend
+tax credit (use Worksheet YT428)": the amount as the filer gives it, an optional input; a blank
+input is read as blank, and the sum that reads it reads it as 0."""
+
+
+YT428_MINIMUM_TAX_CARRYOVER_AMOUNT_LINE_55 = AmountKind.declare(
+    CATALOG, "yt428_minimum_tax_carryover_amount_line_55", non_negative=True
+)
+"""Yukon minimum tax carryover amount, YT428 line 55 and line 61540 "Amount from line 40427 of your
+return": the amount from line 40427 of the T1 return, box A of the line, a record total of the T1's
+export (`ca/minimum_tax_carryover_line_40427`), 0 for a salary-only caller; the 44.14% is applied by
+the next step."""
+
+
+YT428_MINIMUM_TAX_CARRYOVER_LINE_55 = AmountKind.declare(
+    CATALOG, "yt428_minimum_tax_carryover_line_55", non_negative=True
+)
+"""Yukon minimum tax carryover, YT428 line 55 and line 61540 "Amount from line 40427 of your return
+multiplied by 44.14% =": calculated, the amount from line 40427 multiplied by 44.14%."""
+
+
+YT428_CREDITS_TOTAL_LINE_56 = AmountKind.declare(
+    CATALOG, "yt428_credits_total_line_56", non_negative=True
+)
+"""Yukon credits total, YT428 line 56 "Line 56: Add lines 53 to 55. =": the non-refundable credits
+(line 53) plus the dividend tax credit and the minimum tax carryover."""
+
+
+YT428_TAX_LINE_57 = AmountKind.declare(CATALOG, "yt428_tax_line_57", non_negative=True)
+"""Yukon tax after the credits, YT428 line 57 "Line 57: Line 52 minus line 56 (if negative, enter
+"0") =": the tax before credits less the credits, not below 0."""
+
+
+YT428_T691_AMOUNT_LINE_58 = AmountKind.declare(
+    CATALOG, "yt428_t691_amount_line_58", non_negative=True
+)
+"""Form T691 amount, YT428 line 58 "Line 58: Amount from line 14 of Part 7 of Form T691 multiplied
+by 43.9% =": the amount from line 14 of Part 7 of Form T691, a record total of the T691's export
+(`ca/t691_additional_taxes_for_minimum_tax_carryover_line_14`), 0 for a salary-only caller; the
+43.9% is applied by the next step."""
+
+
+YT428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_58 = AmountKind.declare(
+    CATALOG, "yt428_additional_tax_minimum_tax_line_58", non_negative=True
+)
+"""Yukon additional tax for minimum tax purposes, YT428 line 58 "Amount from line 14 of Part 7 of
+Form T691 multiplied by 43.9% =": calculated, the Form T691 amount multiplied by 43.9%."""
+
+
+YT428_TAX_LINE_59 = AmountKind.declare(CATALOG, "yt428_tax_line_59", non_negative=True)
+"""Yukon tax with the additional minimum tax, YT428 line 59 "Line 59: Line 57 plus line 58 =": line
+57 plus the additional tax for minimum tax purposes."""
+
+
+YT428_TERRITORIAL_FOREIGN_TAX_CREDIT_LINE_61 = AmountKind.declare(
+    CATALOG, "yt428_territorial_foreign_tax_credit_line_61", non_negative=True
+)
+"""Territorial foreign tax credit, YT428 line 61 "Line 61: Territorial foreign tax credit (complete
+Form T2036)": the amount as the filer gives it, an optional input; a blank input is read as blank,
+and the subtraction that reads it reads it as 0."""
+
+
+YT428_TAX_LINE_62 = AmountKind.declare(CATALOG, "yt428_tax_line_62", non_negative=True)
+"""Yukon tax after the territorial foreign tax credit, YT428 line 62 "Line 62: Line 60 minus line 61
+(if negative, enter "0") =": line 59 (line 60 is a copy of it) less the territorial foreign tax
+credit, not below 0."""

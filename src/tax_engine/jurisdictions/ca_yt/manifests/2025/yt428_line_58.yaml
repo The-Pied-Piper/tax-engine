@@ -1,0 +1,29 @@
+# Form YT428 (CRA 5011-C) line 58: "Yukon additional tax for minimum tax purposes: / Line 58: Amount
+# from line 14 of Part 7 of Form T691 multiplied by 43.9% =". The 43.9% is a printed rate, held in
+# the `ca-yt/additional_minimum_tax_rate` dataset, so line 58 is one calculation: 43.9% of the
+# amount, rounded half-up to the cent. The amount (box A) is the T691's Part 7 line 14, which the
+# T691 form computes and exports (`ca/t691_additional_taxes_for_minimum_tax_carryover_line_14`), so
+# the first step totals that export (a form reads another form's export only as a record list) and
+# the second applies the rate. The form does not name the boxes; "box A" is the amount and the step
+# without a suffix is the product.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 14 of Part 7 of Form T691"
+    reference: "58 box A"
+    unit: ca/cad
+    consumes:
+      records: ca/t691.t691_additional_taxes_for_minimum_tax_carryover_line_14
+    produces:
+      output: ca-yt/yt428_t691_amount_line_58
+  - name: core/apply_rate
+    title: "Yukon additional tax for minimum tax purposes"
+    reference: "58"
+    unit: ca/cad
+    params:
+      rate: ca-yt/additional_minimum_tax_rate
+    consumes:
+      base: ca-yt/yt428_t691_amount_line_58
+    produces:
+      output: ca-yt/yt428_additional_tax_minimum_tax_line_58
