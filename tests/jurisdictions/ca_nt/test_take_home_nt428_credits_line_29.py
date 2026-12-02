@@ -68,12 +68,14 @@ def test_the_part_is_a_yes_or_no_count_a_credit_amount_and_a_times_count_step() 
 
     assert claim == {
         "name": "ca/yes_or_no_count",
+        "title": "Disability amount for self claimed",
         "consumes": {"count": CLAIMED},
         "blank": {"count": "0"},
         "produces": {"output": CHECKED},
     }
     assert amount == {
         "name": "core/credit_amount",
+        "title": "Disability amount for self before the claim",
         "params": {"amount": AMOUNT},
         "produces": {"output": AMOUNT},
     }
