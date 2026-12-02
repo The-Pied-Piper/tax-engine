@@ -49,6 +49,9 @@ from tax_engine.jurisdictions.ca.catalog.income import (
 )
 from tax_engine.jurisdictions.ca.catalog.taxable_income import (
     DEDUCTIONS_FROM_NET_INCOME,
+    T1_LINE_24400,
+    T1_LINE_25000,
+    T1_LINE_25600,
     TAXABLE_INCOME,
 )
 from tests.federal_forms import form_part_names
@@ -252,7 +255,13 @@ def test_the_form_exports_the_return_lines_and_the_worksheet_holds_them_at_70000
     forms = {f.name: f for f in service.compose(code, 2025).forms}
     form = forms["ca/t1_taxable_income"]
     deductions_form = forms["ca/t1_deductions_from_net_income"]
-    assert deductions_form.exports[:2] == (DEDUCTIONS_FROM_NET_INCOME, TAXABLE_INCOME)
+    assert deductions_form.exports == (
+        DEDUCTIONS_FROM_NET_INCOME,
+        TAXABLE_INCOME,
+        T1_LINE_24400,
+        T1_LINE_25000,
+        T1_LINE_25600,
+    )
     assert form.exports[:2] == (NET_INCOME, NET_INCOME_SIGNED)
     # The UCCB, RDSP and dividend lines follow; other forms import them instead of re-taking them.
     assert [kind.identifier for kind in form.exports[2:]] == [
