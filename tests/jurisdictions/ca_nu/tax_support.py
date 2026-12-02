@@ -55,7 +55,7 @@ def value(sheet: Any, identifier: str) -> Decimal:
 # real form declaration of `ca-nu/nu428_credits`, which exports line 52 to this form.
 CREDIT_PARTS = (
     *FEDERAL_PARTS,
-    *form_part_names("schedule_9"),
+    *form_part_names("schedule_9", "t691"),
     "nu428_credits.yaml",
     "nu428_credits_line_9.yaml",
     "nu428_credits_line_10_input.yaml",
@@ -109,13 +109,14 @@ CHAIN_56 = (*CHAIN_55, "nu428_line_56.yaml")
 
 CHAIN_57 = (*CHAIN_56, "nu428_line_57_input.yaml")
 
+# Lines 57 and 58 each follow line 56 and are read together by line 59.
 CHAIN_58 = (*CHAIN_56, "nu428_line_58.yaml")
 
 CHAIN_59 = (*CHAIN_57, "nu428_line_58.yaml", "nu428_line_59.yaml")
 
 CHAIN_60 = (*CHAIN_59, "nu428_line_60.yaml")
 
-CHAIN_61 = (*CHAIN_60, *form_part_names("t691"), "nu428_line_61.yaml")
+CHAIN_61 = (*CHAIN_60, "nu428_line_61.yaml")
 
 CHAIN_62 = (*CHAIN_61, "nu428_line_62.yaml")
 
