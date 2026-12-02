@@ -40,8 +40,17 @@
 #
 # Nunavut has no tax reduction, clawback, surtax, health premium or low-income reduction: NU428 and
 # T4127 print none, so nothing raises the rate beyond the bracket rate and the chain has no such
-# steps. The age amount (NU428 line 10, Worksheet NU428) is built in the credits form, but no age
-# term is in the rate yet.
+# steps.
+#
+# The age amount (NU428 line 10, Worksheet NU428 "Line 58080 - Age amount") falls by the worksheet's
+# line 5 rate (`ca-nu/age_rate`, 15%) of each dollar of net income over its line 3 threshold, until
+# it is 0, and each dollar of that fall is tax at the credit rate. The term is counted only where
+# worksheet line 4 is above zero and the age amount claimed (line 10 before the printed maximum
+# check, 0 for a filer under 65 or with no year of birth) is above zero, through the two gates of
+# the `ca-nu/marginal_rate_gate` dataset; the 15% times the gates is multiplied by the net income
+# rate and then by the credit rate (`ca-nu/marginal_nunavut_credit_rate`), as the CPP and EI credit
+# is. It is added to the Nunavut rate after the credits before the line 66 gate, and stops when the
+# claimed amount reaches 0.00 (the dollar that reaches 0.00 is not counted).
 #
 # The Northern residents deduction (Form T2222, T1 line 25500) falls on the taxable income as
 # the salary rises while its 20% limit binds (net income under 40,150): the federal form
@@ -170,6 +179,86 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
+      records: ca-nu/nu428_credits.worksheet_nu428_age_amount_line_4
+    produces:
+      output: ca-nu/marginal_age_income_over_threshold
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nu/nu428_credits.nu428_age_amount_claimed_line_10
+    produces:
+      output: ca-nu/marginal_age_amount_claimed
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nu/marginal_rate_gate
+    consumes:
+      base: ca-nu/marginal_age_income_over_threshold
+    produces:
+      output: ca-nu/marginal_age_threshold_gate
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nu/marginal_rate_gate
+    consumes:
+      base: ca-nu/marginal_age_amount_claimed
+    produces:
+      output: ca-nu/marginal_age_amount_gate
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca-nu/age_rate
+    produces:
+      output: ca-nu/marginal_age_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_age_rate
+      rate: ca-nu/marginal_age_threshold_gate
+    produces:
+      output: ca-nu/marginal_age_reduction_rate_over_threshold
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_age_reduction_rate_over_threshold
+      rate: ca-nu/marginal_age_amount_gate
+    produces:
+      output: ca-nu/marginal_age_reduction_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_age_reduction_rate
+      rate: ca-nu/marginal_net_income_rate
+    produces:
+      output: ca-nu/marginal_age_phase_down_net_income_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_age_phase_down_net_income_rate
+      rate: ca-nu/marginal_nunavut_credit_rate
+    produces:
+      output: ca-nu/marginal_nunavut_age_credit_rate
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      parts:
+        - ca-nu/marginal_nunavut_rate_after_credits
+        - ca-nu/marginal_nunavut_age_credit_rate
+    produces:
+      output: ca-nu/marginal_nunavut_rate_before_gate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
       records: ca-nu/nu428.nu428_nunavut_tax_line_66
     produces:
       output: ca-nu/nunavut_tax_after_credits_return
@@ -186,7 +275,7 @@ capabilities:
     params:
       rounding: ca-nu/exact_rounding
     consumes:
-      base: ca-nu/marginal_nunavut_rate_after_credits
+      base: ca-nu/marginal_nunavut_rate_before_gate
       rate: ca-nu/nunavut_rate_gate
     produces:
       output: ca-nu/nunavut_marginal_rate
