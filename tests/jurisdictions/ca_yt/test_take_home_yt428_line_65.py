@@ -17,6 +17,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_yt.catalog import (
     YT428_BUSINESS_INVESTMENT_TAX_CREDIT_TOTAL_LINE_65,
 )
@@ -55,6 +56,20 @@ def test_the_line_figures(
     expected: str,
 ) -> None:
     assert value(_sheet(take_home_service, salary, given), OUTPUT) == D(expected)
+
+
+def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [t for t in sheet.trace if isinstance(t, SumLine) and t.output is kinds.kind(OUTPUT)]
+    assert [(kind.identifier, amount) for kind, amount in line.parts] == [
+        (L63, D("0")),
+        (L64, D("0")),
+    ]
+    assert line.total == D("0.00")
 
 
 def _part() -> dict[str, Any]:

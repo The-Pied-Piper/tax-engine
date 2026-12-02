@@ -18,6 +18,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SubtractedLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_TAX_LINE_76
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
@@ -53,6 +54,22 @@ def test_the_line_figures(
     expected: str,
 ) -> None:
     assert value(_sheet(take_home_service, salary, given), OUTPUT) == D(expected)
+
+
+def test_the_trace_is_one_subtraction_with_the_blank_line_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t for t in sheet.trace if isinstance(t, SubtractedLine) and t.output is kinds.kind(OUTPUT)
+    ]
+    assert line.minuend.identifier == "ca-yt/yt428_tax_line_74"
+    assert line.minuend_amount == D("280.59")
+    assert line.subtrahend.identifier == "ca-yt/yt428_first_nations_income_tax_credit_line_75"
+    assert line.subtrahend_amount == D("0")
+    assert line.result == D("280.59")
 
 
 def _part() -> dict[str, Any]:

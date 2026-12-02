@@ -2,8 +2,7 @@
 
 Form text (Form YT428, CRA 5011-c-25e.txt): "Line 74: Line 62 minus line 67 =". No floor is printed
 and none is needed (line 67 is never above line 62). Line 67 is 0 for a salary-only filer, so line
-74 is line 62: 0.00 / 280.59 / 2,619.67 at $20,000 / $30,000 / $70,000 (the ticket's 69.78 / 661.20
-/ 3,342.37 were figured before the northern residents deduction, as the line 57 test notes). With
+74 is line 62: 0.00 / 280.59 / 2,619.67 at $20,000 / $30,000 / $70,000. With
 a line 63 of 100.00 at $30,000 line 67 is 100.00 and the line is 180.59. The form prints no title.
 """
 
@@ -18,6 +17,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.trace import SubtractedLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_TAX_LINE_74
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
 from tests.jurisdictions.ca_yt.support import yukon_kinds
@@ -52,6 +52,22 @@ def test_the_line_figures(
     expected: str,
 ) -> None:
     assert value(_sheet(take_home_service, salary, given), OUTPUT) == D(expected)
+
+
+def test_the_trace_is_one_subtraction_with_the_blank_credit_read_as_0(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "30000")
+    kinds = yukon_kinds()
+
+    (line,) = [
+        t for t in sheet.trace if isinstance(t, SubtractedLine) and t.output is kinds.kind(OUTPUT)
+    ]
+    assert line.minuend.identifier == "ca-yt/yt428_tax_line_62"
+    assert line.minuend_amount == D("280.59")
+    assert line.subtrahend.identifier == "ca-yt/yt428_business_investment_tax_credit_line_67"
+    assert line.subtrahend_amount == D("0")
+    assert line.result == D("280.59")
 
 
 def _part() -> dict[str, Any]:

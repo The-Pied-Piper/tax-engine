@@ -4,8 +4,7 @@ Form text (Form YT428, CRA 5011-c-25e.txt): "Line 79: Line 76 minus line 78 (if 
 Enter this amount on line 42800 of your return. Yukon tax =". The form supplies line 79 as
 `ca/provincial_tax.amount`, the name the T1 form reads, so the T1's line 42800
 (`ca/provincial_tax_line_42800`, line 147) is line 79 at every salary: 0.00 / 280.59 / 2,619.67 /
-16,001.15 at $20,000 / $30,000 / $70,000 / $200,000 (the ticket's 69.78 / 661.20 / 3,342.37 were
-figured before the northern residents deduction). The test composes the real federal parts, the
+16,001.15 at $20,000 / $30,000 / $70,000 / $200,000. The test composes the real federal parts, the
 real YT428 parts and the real form declaration with a test-local header and T1 declaration, and
 the 365 days and 365 additional days of Form T2222 of a full-year resident.
 """
