@@ -1,6 +1,6 @@
 """The inputs part of the federal form `ca/t2222`: the inputs a salary-only caller does not give.
 
-Line 1 and line 2 days (read as 0 when left out), line 4 (special work site benefits), line 14
+Line 1 and line 2 days (read as 365 when left out), line 4 (special work site benefits), line 14
 (Amount A of Chart B) and the box B total that line 15 takes 50% of. All are optional. The wording
 (titles and bases) carries the form's conditions and is not pinned here; the reference and the
 optional default are.
@@ -37,8 +37,8 @@ def test_the_part_declares_the_five_inputs_and_no_other() -> None:
 @pytest.mark.parametrize(
     ("name", "reference", "default"),
     [
-        ("ca/t2222_line_1_days", "1", 0),
-        ("ca/t2222_line_2_days", "2", 0),
+        ("ca/t2222_line_1_days", "1", 365),
+        ("ca/t2222_line_2_days", "2", 365),
         ("ca/t2222_line_4", "4", None),
         ("ca/t2222_line_14", "14", None),
         ("ca/t2222_box_b_total", None, None),

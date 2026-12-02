@@ -1,0 +1,17 @@
+# Form YT428 (CRA 5011-C) line 59: "Line 57 plus line 58 =". Line 57 is `ca-yt/yt428_tax_line_57` and
+# line 58 is `ca-yt/yt428_additional_tax_minimum_tax_line_58` (always a figure, 0.00 for a salary-only
+# filer), so the step needs no blank rule. The form prints no title for the line, so the step has none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/sum
+    reference: "59"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_tax_line_57
+        - ca-yt/yt428_additional_tax_minimum_tax_line_58
+    produces:
+      output: ca-yt/yt428_tax_line_59

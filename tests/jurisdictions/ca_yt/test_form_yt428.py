@@ -1,7 +1,7 @@
 """The Yukon form `ca-yt/yt428` (Form YT428, CRA 5011-C) as declared so far: its
 name, its
 title as printed, and the one export the lines after it read, line 8, the Yukon tax
-on taxable income (line 52 is a copy of line 8 and has no step).
+on taxable income (line 50 is a copy of line 8 and has no step).
 
 The part file names the form and its exports; line parts carry the capabilities. The part is read as
 YAML and composed here with the real line parts, and the kinds come from the Yukon

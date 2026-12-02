@@ -1,0 +1,23 @@
+# Form YT428 (CRA 5011-C) line 56: "Add lines 53 to 55. =". Line 53 is
+# `ca-yt/yt428_non_refundable_credits_line_53`, the copy of line 49 read across the forms. Line 54 is
+# the optional input `ca-yt/yt428_dividend_tax_credit_line_54`, which a salary-only caller leaves out,
+# read as blank and then as 0 by the blank rule. Line 55 is `ca-yt/yt428_minimum_tax_carryover_line_55`
+# (always a figure, 0.00 for a salary-only filer). The form prints no title for the line, so the step
+# has none.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/sum
+    reference: "56"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      parts:
+        - ca-yt/yt428_non_refundable_credits_line_53
+        - ca-yt/yt428_dividend_tax_credit_line_54
+        - ca-yt/yt428_minimum_tax_carryover_line_55
+    blank:
+      ca-yt/yt428_dividend_tax_credit_line_54: "0"
+    produces:
+      output: ca-yt/yt428_credits_total_line_56
