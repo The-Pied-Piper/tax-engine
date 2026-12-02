@@ -1,0 +1,11 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 form (line 25, "(maximum $2,000)"); no 2026 source for it has been seen and the 2026 form is not yet published, so it is unconfirmed.
+# Yukon pension income amount maximum, 2026 tax year (Form YT428 line 25). The line prints a maximum that the claim cannot
+# pass and is claimed whole, so it is a credit dataset, as in 2025.
+family: ca-yt/pension_income_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "2000"
