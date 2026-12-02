@@ -29,11 +29,11 @@ PROVISIONAL_HEADER = (
     "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: UNCONFIRMED. The 2025 form prints $2,834 (line 39); no source "
-    "prints the 2026 figure. Indexed by the Yukon factor 2.0% (T4127 Jan 2026): "
-    "2,834 x 1.02 = 2,890.68, rounded to the nearest dollar, half up, 2,891. It "
-    "has no effect on a salary-only take-home: line 40 floors at 0 while line 35 "
-    "is blank."
+    "# Derivation: UNCONFIRMED. The 2025 form prints $2,834 (line 39); no 2026 "
+    "source for this figure has been seen. Indexed by the Yukon factor 2.0% "
+    "(printed in T4127 Jan 2026): 2,834 x 1.02 = 2,890.68, rounded to the nearest"
+    " dollar, half up, 2,891. It has no effect on a salary-only take-home: line "
+    "40 floors at 0 while line 35 is blank."
 )
 
 
@@ -41,6 +41,7 @@ def test_2026_medical_expenses_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.values == Amount(D("2891"))
+    assert data.unit == yukon_units().unit("ca/cad")
 
 
 def test_2026_medical_expenses_maximum_rounding() -> None:
@@ -68,3 +69,11 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_is_the_2025_printed_figure_indexed_by_2_percent_to_the_nearest_dollar() -> None:
+    printed_2025 = SOURCE.get(FAMILY, 2025, AMOUNT).values.value
+
+    assert printed_2025 == D("2834")
+    assert printed_2025 * D("1.02") == D("2890.68")
+    assert (printed_2025 * D("1.02")).quantize(D("1"), rounding="ROUND_HALF_UP") == D("2891")

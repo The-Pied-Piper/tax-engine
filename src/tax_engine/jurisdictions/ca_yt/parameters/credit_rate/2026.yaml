@@ -3,6 +3,7 @@
 # Yukon non-refundable tax credit rate, 2026 tax year (Form YT428 line 44): 6.4%.
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice,
 # as the form states no rounding rule.
+# The 2026 YT428 text is not yet published, so the figure is not yet confirmed against it.
 family: ca-yt/credit_rate
 tax_year: 2026
 kind: rate

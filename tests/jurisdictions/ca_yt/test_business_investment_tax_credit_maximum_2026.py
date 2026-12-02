@@ -26,8 +26,8 @@ PROVISIONAL_HEADER = (
 )
 DERIVATION_HEADER = (
     "# Derivation: carried forward unchanged from the 2025 form (line 67, "
-    '"(maximum $25,000)"); T4127 (Jan and Jul 2026) prints no Yukon change to it '
-    "and the 2026 form is not yet published, so it is unconfirmed."
+    '"(maximum $25,000)"); no 2026 source for it has been seen and the 2026 form '
+    "is not yet published, so it is unconfirmed."
 )
 
 
@@ -71,3 +71,9 @@ def test_2026_is_carried_forward_unchanged_from_2025() -> None:
     assert carried.values == original.values
     assert carried.rounding == original.rounding
     assert carried.sources == original.sources
+
+
+def test_2025_business_investment_tax_credit_maximum_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
+
+    assert data.values == Credit(amount=D("25000"))

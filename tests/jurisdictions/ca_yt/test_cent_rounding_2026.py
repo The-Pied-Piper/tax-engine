@@ -25,9 +25,9 @@ PROVISIONAL_HEADER = (
     "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and "
-    "Jul 2026) does not print this figure and the 2026 form is not yet published,"
-    " so it is unconfirmed."
+    "# Derivation: carried forward unchanged from the 2025 file; no 2026 source "
+    "for it has been seen and the 2026 form is not yet published, so it is "
+    "unconfirmed."
 )
 
 
@@ -35,6 +35,15 @@ def test_2026_cent_rounding_value() -> None:
     data = SOURCE.get(FAMILY, 2026, ROUNDING_ONLY)
 
     assert data.values == RoundingOnly()
+
+
+def test_2026_is_carried_forward_unchanged_from_2025() -> None:
+    carried = SOURCE.get(FAMILY, 2026, ROUNDING_ONLY)
+    original = SOURCE.get(FAMILY, 2025, ROUNDING_ONLY)
+
+    assert carried.values == original.values
+    assert carried.rounding == original.rounding
+    assert carried.sources == original.sources
 
 
 def test_2026_cent_rounding_rounding() -> None:
@@ -62,12 +71,3 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, ROUNDING_ONLY)
-    original = SOURCE.get(FAMILY, 2025, ROUNDING_ONLY)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources

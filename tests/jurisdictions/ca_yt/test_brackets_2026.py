@@ -136,3 +136,16 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2025_brackets_are_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, BRACKETS)
+
+    assert [(b.lower, b.rate, b.tax_at_start) for b in data.values.brackets] == [
+        (D("0.00"), D("0.064"), D("0.00")),
+        (D("57375.00"), D("0.09"), D("3672.00")),
+        (D("114750.00"), D("0.109"), D("8835.75")),
+        (D("177882.00"), D("0.128"), D("15717.14")),
+        (D("500000.00"), D("0.15"), D("56948.24")),
+    ]
+    assert data.sources != SOURCES

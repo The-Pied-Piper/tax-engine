@@ -1,15 +1,15 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: UNCONFIRMED. The 2025 form prints $2,834 (line 39); no source prints the 2026 figure. Indexed by the Yukon factor 2.0% (T4127 Jan 2026): 2,834 x 1.02 = 2,890.68, rounded to the nearest dollar, half up, 2,891. It has no effect on a salary-only take-home: line 40 floors at 0 while line 35 is blank.
+# Derivation: UNCONFIRMED. The 2025 form prints $2,834 (line 39); no 2026 source for this figure has been seen. Indexed by the Yukon factor 2.0% (printed in T4127 Jan 2026): 2,834 x 1.02 = 2,890.68, rounded to the nearest dollar, half up, 2,891. It has no effect on a salary-only take-home: line 40 floors at 0 while line 35 is blank.
 # Yukon medical expenses dollar limit, 2026 tax year (Form YT428 line 39): "Enter whichever is less: $2,834
 # or the amount on line 38" in 2025. A plain cap, not a credit. Dollars-and-cents line, so it rounds
 # half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-yt/medical_expenses_maximum
 tax_year: 2026
 kind: amount
+title: "medical expenses maximum"
+unit: ca/cad
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
 rounding: {increment: "0.01", mode: half_up}
-unit: ca/cad
-title: "medical expenses maximum"
 amount: "2891"

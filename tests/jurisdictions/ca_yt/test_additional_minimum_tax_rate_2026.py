@@ -26,8 +26,8 @@ PROVISIONAL_HEADER = (
 )
 DERIVATION_HEADER = (
     "# Derivation: carried forward unchanged from the 2025 form (line 58, "
-    '"multiplied by 43.9%"); T4127 (Jan and Jul 2026) prints no Yukon change to '
-    "it and the 2026 form is not yet published, so it is unconfirmed."
+    '"multiplied by 43.9%"); no 2026 source for it has been seen and the 2026 '
+    "form is not yet published, so it is unconfirmed."
 )
 
 

@@ -66,3 +66,15 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_is_the_federal_2026_age_amount_maximum() -> None:
+    federal = SOURCE.get("ca/age_maximum", 2026, CREDIT)
+
+    assert SOURCE.get(FAMILY, 2026, CREDIT).values == federal.values
+
+
+def test_2025_age_amount_maximum_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
+
+    assert data.values == Credit(amount=D("9028"))
