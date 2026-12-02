@@ -2,7 +2,8 @@
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 65 and line 62290: Tax credit for volunteer
 firefighters and search and rescue volunteers Claim $722". A salary-only caller has none, so a
-request that leaves the line out is read as blank. The real part is loaded under a test-local header
+request that leaves the line out is read as blank. The input is the eligibility claim, a count: 1
+when the filer qualifies, 0 or blank when not. The real part is loaded under a test-local header
 and form, as the take-home header is another part.
 """
 
@@ -13,10 +14,10 @@ from pathlib import Path
 
 import tax_engine.jurisdictions.ca_nu
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_nu.catalog import (
-    NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65,
+    NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_CLAIMED_LINE_65,
 )
 from tests.jurisdictions.ca_nu.credits_support import HEADER
 from tests.jurisdictions.ca_nu.support import (
@@ -27,7 +28,7 @@ from tests.jurisdictions.ca_nu.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65"
+IDENTIFIER = "ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_line_65"
 PRINTED_BASIS = (
     "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue "
     "volunteers Claim $722"
@@ -69,12 +70,7 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     declaration = input_named(manifest, IDENTIFIER)
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
-    assert (
-        declaration.title
-        == "Tax credit for volunteer firefighters and search and rescue volunteers"
-    )
     assert declaration.reference == "65"
-    assert declaration.unit == "ca/cad"
 
 
 def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> None:
@@ -87,6 +83,6 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
 def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     kind = nunavut_kinds().kind(IDENTIFIER)
 
-    assert kind is NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65
-    assert isinstance(kind, AmountKind)
+    assert kind is NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_CLAIMED_LINE_65
+    assert isinstance(kind, CountKind)
     assert non_negative(kind)

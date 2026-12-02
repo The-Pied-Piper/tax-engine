@@ -1,8 +1,7 @@
 # Form NU428 (CRA 5014-C) line 66: "Line 66: Line 64 minus line 65 (if negative, enter "0") Enter
 # this amount on line 42800 of your return. Nunavut tax =". Line 64 is `ca-nu/nu428_tax_line_64` and
-# line 65 is the optional input `ca-
-# nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65`, which a salary-only caller
-# leaves out, read as blank and then as 0 by the blank rule. The output is `ca-
+# line 65 is `ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65` (never blank,
+# nu428_line_65.yaml). The output is `ca-
 # nu/nu428_nunavut_tax_line_66`, the tax entered on line 42800, which the form exports and supplies
 # as `ca/provincial_tax.amount` (nu428.yaml).
 form:
@@ -17,7 +16,5 @@ capabilities:
     consumes:
       amount: ca-nu/nu428_tax_line_64
       less: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65
-    blank:
-      less: "0"
     produces:
       output: ca-nu/nu428_nunavut_tax_line_66

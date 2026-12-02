@@ -1,12 +1,12 @@
 """NU428 (2025) line 66, line 64 minus line 65, not below 0, real parts.
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 66: Line 64 minus line 65 (if negative, enter "0")
-Enter this amount on line 42800 of your return. Nunavut tax =". Line 65 is an optional claim a
-salary-only filer leaves blank, read as 0, so line 66 is line 64: 0.00 / 346.29 / 2,266.51 /
-13,651.70 at $20,000 / $30,000 / $70,000 / $200,000. At $200,000 the unrounded figure is
-13,651.6918; the form rounds each printed line, so the line is 13,651.70. With a line 65 of 100.00
-at $30,000 the line is 246.29; with 346.29 or the printed claim of 722.00 it floors at 0.00; at
-$70,000 with 722.00 it is 1,544.51. The step is titled "Nunavut tax", as the form prints it.
+Enter this amount on line 42800 of your return. Nunavut tax =". Line 65 is the printed $722 when
+the filer claims it and 0.00 when the claim is blank or 0, so a salary-only line 66 is line 64:
+0.00 / 346.29 / 2,266.51 / 13,651.70 at $20,000 / $30,000 / $70,000 / $200,000. At $200,000 the
+unrounded figure is 13,651.6918; the form rounds each printed line, so the line is 13,651.70. With
+the claim, line 65 is 722.00: at $30,000 line 66 floors at 0.00 (346.29 less 722.00); at $70,000 it
+is 1,544.51. The step is titled "Nunavut tax", as the form prints it.
 
 The test builds the engine over the real federal parts, the real credit lines, the real lines 1 to 8
 and the real parts of lines 53 to 66 through the shared `take_home_service` fixture.
@@ -41,31 +41,14 @@ NU_PARTS = Path(tax_engine.jurisdictions.ca_nu.__file__).parent / "manifests" / 
 PART_NAME = "nu428_line_66.yaml"
 PARTS = CHAIN_66
 OUTPUT = "ca-nu/nu428_nunavut_tax_line_66"
+CLAIMED = "ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_line_65"
 CASES = [
     ("20000", {}, {"ca-nu/nu428_nunavut_tax_line_66": "0.00"}),
     ("30000", {}, {"ca-nu/nu428_nunavut_tax_line_66": "346.29"}),
     ("70000", {}, {"ca-nu/nu428_nunavut_tax_line_66": "2266.51"}),
     ("200000", {}, {"ca-nu/nu428_nunavut_tax_line_66": "13651.70"}),
-    (
-        "30000",
-        {"ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65": "100"},
-        {"ca-nu/nu428_nunavut_tax_line_66": "246.29"},
-    ),
-    (
-        "30000",
-        {"ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65": "346.29"},
-        {"ca-nu/nu428_nunavut_tax_line_66": "0.00"},
-    ),
-    (
-        "30000",
-        {"ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65": "722"},
-        {"ca-nu/nu428_nunavut_tax_line_66": "0.00"},
-    ),
-    (
-        "70000",
-        {"ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65": "722"},
-        {"ca-nu/nu428_nunavut_tax_line_66": "1544.51"},
-    ),
+    ("30000", {CLAIMED: "1"}, {"ca-nu/nu428_nunavut_tax_line_66": "0.00"}),
+    ("70000", {CLAIMED: "1"}, {"ca-nu/nu428_nunavut_tax_line_66": "1544.51"}),
 ]
 
 

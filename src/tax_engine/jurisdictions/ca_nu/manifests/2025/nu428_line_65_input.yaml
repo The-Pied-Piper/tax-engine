@@ -1,16 +1,13 @@
 # NU428 (2025) line 65's input, which a salary-only caller does not give.
-# Line 65: "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue
-# volunteers Claim $722" (Form NU428, CRA 5014-C). The printed $722 is the most the filer may claim;
-# the engine does not decide who qualifies, so the claim is taken as one optional input, as the form
-# takes it, and is not a step or a dataset figure. A request that leaves the line out is read as
-# blank; the step that reads line 65 (line 66) reads that blank as 0.
+# Line 65: "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers Claim $722"
+# (Form NU428, CRA 5014-C). The input is the eligibility claim, a count: 1 when the filer qualifies, 0 or blank when
+# not, as line 30 takes it (nu428_credits_line_30_input.yaml). A salary-only caller leaves it out, so a request that
+# omits it is read as blank; line 65 (nu428_line_65.yaml) reads that blank as 0.
 form:
   name: ca-nu/nu428
 inputs:
-  - name: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65
-    title: "Tax credit for volunteer firefighters and search and rescue volunteers"
+  - name: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_line_65
     reference: "65"
-    unit: ca/cad
     required: false
     default: null
     basis: "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers Claim $722"
