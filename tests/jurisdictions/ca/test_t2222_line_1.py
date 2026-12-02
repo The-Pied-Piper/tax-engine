@@ -2,7 +2,7 @@
 2025 multiplied by $11.00".
 
 The part is a `core/per_unit_amount` over the days input and the
-`ca/northern_residency_amount_per_day` dataset. A request that leaves the days out reads 0. The
+`ca/northern_residency_amount_per_day` dataset. A request that leaves the days out reads 365. The
 form is composed by `tests/t2222_support.py` (no province imports it yet).
 """
 
@@ -38,8 +38,8 @@ def test_line_1_is_11_dollars_a_day(tmp_path: Path, typed: int, expected: str) -
     assert figure(sheet, "ca/t2222_line_1") == D(expected)
 
 
-def test_line_1_with_the_days_left_out_is_0(tmp_path: Path) -> None:
+def test_line_1_with_the_days_left_out_is_365_days(tmp_path: Path) -> None:
     sheet = t2222(worksheets(tmp_path, "70000"))
 
-    assert figure(sheet, "ca/t2222_line_1") == D("0.00")
-    assert figure(sheet, "ca/t2222_line_13") == D("0.00")
+    assert figure(sheet, "ca/t2222_line_1") == D("4015.00")
+    assert figure(sheet, "ca/t2222_line_13") == D("8030.00")
