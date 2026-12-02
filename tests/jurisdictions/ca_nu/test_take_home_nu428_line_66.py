@@ -113,7 +113,6 @@ def test_the_part_is_the_step_the_form_prints() -> None:
                 "amount": "ca-nu/nu428_tax_line_64",
                 "less": "ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65",
             },
-            "blank": {"less": "0"},
             "produces": {"output": "ca-nu/nu428_nunavut_tax_line_66"},
         }
     ]

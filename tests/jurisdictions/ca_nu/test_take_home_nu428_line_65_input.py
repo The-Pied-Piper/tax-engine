@@ -80,7 +80,7 @@ def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> 
     assert default is not None and default.is_blank
 
 
-def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+def test_the_kind_is_a_registered_non_negative_count_kind() -> None:
     kind = nunavut_kinds().kind(IDENTIFIER)
 
     assert kind is NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_CLAIMED_LINE_65

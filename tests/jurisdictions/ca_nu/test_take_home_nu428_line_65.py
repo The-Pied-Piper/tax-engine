@@ -23,7 +23,7 @@ from tax_engine.jurisdictions.ca_nu.catalog import (
 )
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
-from tests.jurisdictions.ca_nu.tax_support import CHAIN_64, HEADER, compute, form, value
+from tests.jurisdictions.ca_nu.tax_support import CHAIN_66, HEADER, compute, form, value
 from tests.kinds import non_negative
 
 D = Decimal
@@ -34,11 +34,11 @@ CLAIMED = f"{PREFIX}_claimed_line_65"
 CHECKED = f"{PREFIX}_claimed_checked_line_65"
 AMOUNT = "ca-nu/volunteer_firefighters_and_search_and_rescue_credit"
 PART_NAME = "nu428_line_65.yaml"
-PARTS = (*CHAIN_64, "nu428_line_65_input.yaml", PART_NAME)
+PARTS = CHAIN_66
 
 
 def _sheet(take_home_service: TakeHomeService, given: dict[str, str] | None = None) -> Any:
-    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    service = take_home_service(HEADER, form(IDENTIFIER, "ca-nu/nu428_nunavut_tax_line_66"), *PARTS)
     return compute(service, "20000", given)
 
 
