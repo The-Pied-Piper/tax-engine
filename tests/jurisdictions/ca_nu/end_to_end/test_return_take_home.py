@@ -18,8 +18,8 @@ $65,700).
 
 T2222 (Zone A, all of Nunavut): line 1 and line 2 are each 365 x $11.00 = 4,015.00, line 3 their
 sum 8,030.00, the deduction the lesser of that and 20% of the net income (T1 line 23600), entered
-on T1 line 25500. Net income is the salary less the enhanced CPP of T1 line 22215 (and the second
-additional of line 22200).
+on T1 line 25500. Net income is the salary less the enhanced CPP and the second additional CPP,
+both entered on T1 line 22215.
 
 By hand: net income 19,835 / 29,735 / 69,335 / 198,926; 20% is 3,967.00 / 5,947.00 (below the
 8,030.00 cap) and the cap 8,030.00 at the other two. Taxable income 15,868 / 23,788 / 61,305 /
@@ -33,7 +33,7 @@ tapered to 15,685.72 for the net income of 198,926: federal 8,319.375 + 11,761.8
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 import pytest
@@ -62,6 +62,8 @@ LINE_148 = "ca/total_payable"
 LINE_166 = "ca/total_credits"
 LINE_45000 = "ca/ei_overpayment_line_45000"
 LINE_45300 = "ca/cwb_line_45300"
+SALARIES = ["20000", "30000", "70000", "200000"]
+CENT = D("0.01")
 
 # Salary, then T2222 line 19, NU428 line 66, net federal tax (T1 line 43500 less line 42800), total
 # payable (T1 line 43500), T1 line 167, CPP (base plus enhanced), CPP2, EI and the take-home (salary
@@ -167,8 +169,44 @@ def test_the_return_with_the_northern_residents_deduction(
     assert D(salary) - D(payable) - D(cpp) - D(cpp2) - D(ei) == D(take_home)
 
 
+@pytest.mark.parametrize(
+    ("salary", "refund_or_balance_owing"),
+    [("20000", "-1621.00"), ("30000", "-760.75"), ("70000", "7643.90"), ("200000", "49867.29")],
+)
+def test_t1_line_167_is_the_refund_or_balance_owing(
+    salary: str, refund_or_balance_owing: str
+) -> None:
+    (summary,) = _worksheets(salary)[RETURN]
+
+    assert _figure(summary, LINE_167) == D(refund_or_balance_owing)
+
+
+@pytest.mark.parametrize("salary", SALARIES)
+def test_line_167_is_line_149_minus_line_166(salary: str) -> None:
+    worksheets = _worksheets(salary)
+    (summary,) = worksheets[RETURN]
+    (t1,) = worksheets[T1]
+    line_143 = _figure(t1, LINE_143)
+    line_147 = _figure(t1, LINE_147)
+    line_148 = _figure(t1, LINE_148)
+    line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300)
+
+    assert line_148 == line_143 + line_147
+    assert _figure(t1, LINE_166) == line_166
+    assert _figure(summary, LINE_167) == line_148 - line_166
+
+
+@pytest.mark.parametrize("salary", SALARIES)
+def test_the_nunavut_form_feeds_t1_line_42800(salary: str) -> None:
+    worksheets = _worksheets(salary)
+    (t1,) = worksheets[T1]
+    (nu428,) = worksheets[NU428]
+
+    assert _figure(t1, LINE_147) == _figure(nu428, LINE_66)
+
+
 @pytest.mark.parametrize(PARAMS, CASES)
-def test_line_167_is_line_149_minus_line_166_and_the_contributions_are_the_printed_figures(
+def test_the_contributions_are_the_printed_figures(
     salary: str,
     line_19: str,
     nunavut_tax: str,
@@ -180,17 +218,46 @@ def test_line_167_is_line_149_minus_line_166_and_the_contributions_are_the_print
     ei: str,
     take_home: str,
 ) -> None:
-    worksheets = _worksheets(salary)
-    (t1,) = worksheets[T1]
     pensionable = min(D(salary), D("71300")) - D("3500")
     second = min(max(D(salary) - D("71300"), D(0)), D("9900")) * D("0.04")
-    credits = _figure(t1, LINE_45000) + _figure(t1, LINE_45300)
 
-    assert _figure(t1, LINE_166) == credits
-    assert D(line_167) == _figure(t1, LINE_148) - credits
     assert pensionable * D("0.0595") == D(cpp)
     assert second == D(cpp2)
     assert min(D(salary), D("65700")) * D("0.0164") == D(ei)
+
+
+def test_the_70000_take_home_follows_from_the_printed_figures() -> None:
+    worksheets = _worksheets("70000")
+    (t1,) = worksheets[T1]
+    (summary,) = worksheets[RETURN]
+    cpp_base = (D("70000") - D("3500")) * D("0.0495")
+    cpp = (D("70000") - D("3500")) * D("0.0595")
+    ei = D("1077.48")
+    # The Northern residents deduction is the cap of 8,030.00, and the enhanced CPP of 665.00 is
+    # taken off on line 22215: net income 69,335, taxable income 61,305.
+    taxable = D("70000") - (D("70000") - D("3500")) * D("0.01") - D("8030")
+    federal = (
+        D("0.145") * D("57375")
+        + D("0.205") * (taxable - D("57375"))
+        - D("0.145") * (D("16129") + D("1471") + cpp_base + ei)
+    ).quantize(CENT, rounding=ROUND_HALF_UP)
+    nunavut = (
+        D("0.04") * D("54707")
+        + D("0.07") * (taxable - D("54707"))
+        - D("0.04") * (D("19274") + cpp_base + ei)
+    ).quantize(CENT, rounding=ROUND_HALF_UP)
+    total_payable = federal + nunavut
+    take_home = D("70000") - cpp - ei - total_payable
+
+    assert cpp == D("3956.75")
+    assert taxable == D("61305")
+    assert nunavut == D("1704.41")
+    assert federal == D("5939.49")
+    assert _figure(t1, LINE_143) == federal
+    assert _figure(summary, LINE_167) == total_payable
+    assert total_payable == D("7643.90")
+    assert take_home == D("57321.87")
+    assert D("70000") - cpp - ei - _figure(summary, LINE_167) == take_home
 
 
 # Without the deduction (0 and 0 days given), by hand at $70,000: taxable income 70,000 - 665 =

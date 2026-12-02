@@ -16,8 +16,8 @@ residents deduction (T2222, T1 line 25500: the lesser of 365 days at $22 and 20%
 days taken as 365 for a full-year resident living alone), the column of lines 2 to 8 that the
 taxable income falls in (printed bounds, rates and constants) and the credits base (line 9, the
 basic personal amount $19,274, plus the CPP and EI amounts) at the printed 4% (line 47). The net
-income is the salary less the enhanced CPP of T1 line 22215 (1% of the pensionable earnings) and
-the second additional CPP of T1 line 22200 (4% of the earnings from $71,300 to $81,200). The
+income is the salary less the enhanced CPP (1% of the pensionable earnings) and the second
+additional CPP (4% of the earnings from $71,300 to $81,200), both entered on T1 line 22215. The
 figures are not a CRA example.
 
 The take-home is the salary less income tax (T1 line 43500), EI, CPP and CPP2; the federal part of
