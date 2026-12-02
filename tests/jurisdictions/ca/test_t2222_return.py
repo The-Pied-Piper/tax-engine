@@ -74,10 +74,15 @@ def test_travel_deduction_is_added_to_the_residency_deduction_on_line_19(tmp_pat
     assert figure(t1(sheets), "ca/taxable_income") == D("59505.00")
 
 
-@pytest.mark.parametrize("salary", ["20000", "70000"])
-def test_a_t2222_with_no_days_deducts_nothing(tmp_path: Path, salary: str) -> None:
-    # Both lines of days are blank, read as 0: line 19 is 0.00 and line 26000 is net income.
+@pytest.mark.parametrize(("salary", "deduction"), [("20000", "3967.00"), ("70000", "8030.00")])
+def test_a_t2222_with_no_days_deducts_a_full_year(
+    tmp_path: Path, salary: str, deduction: str
+) -> None:
+    # Both lines of days are blank, read as 365: line 11 is 8,030.00, held to 20% of net income at
+    # 20,000 (3,967.00) and not at 70,000, so line 19 is that and line 26000 is net income less it.
     sheets = worksheets(tmp_path, salary)
 
-    assert figure(t1(sheets), "ca/t1_line_25500") == D("0.00")
-    assert figure(t1(sheets), "ca/taxable_income") == figure(t1_income(sheets), "ca/net_income")
+    assert figure(t1(sheets), "ca/t1_line_25500") == D(deduction)
+    assert figure(t1(sheets), "ca/taxable_income") == figure(
+        t1_income(sheets), "ca/net_income"
+    ) - D(deduction)

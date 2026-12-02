@@ -12,16 +12,17 @@ from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 T2222_LINE_1_DAYS = CountKind.declare(CATALOG, "t2222_line_1_days", non_negative=True)
 """Days in the zone, T2222 line 1 "Enter the number of days you lived in a prescribed northern zone
-in 2025. multiplied by $11.00": the days the filer enters, a starting count, left out as 0."""
+in 2025. multiplied by $11.00": the days the filer enters, a starting count, left out as 365."""
 
 T2222_LINE_2_DAYS = CountKind.declare(CATALOG, "t2222_line_2_days", non_negative=True)
 """Days for the additional residency amount, T2222 line 2 "Enter the number of days you qualify for
 the additional residency amount in 2025. multiplied by $11.00": the days the filer enters, a
-starting count, left out as 0. The guide to the form says of the additional residency amount "Claim
-this amount for the days you used to calculate your basic residency amount if you maintained and
-lived in a dwelling in the prescribed zone during that time and you are the only person claiming the
-basic residency amount for living in that same dwelling for that period"; the engine takes the days
-as the filer gives them, since the form prints no limit on them."""
+starting count, left out as 365 (TODO in t2222_inputs.yaml: 0 again for the full return). The
+guide to the form says of the additional residency amount "Claim this amount for the days you used
+to calculate your basic residency amount if you maintained and lived in a dwelling in the
+prescribed zone during that time and you are the only person claiming the basic residency amount
+for living in that same dwelling for that period"; the engine takes the days as the filer gives
+them, since the form prints no limit on them."""
 
 T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
 """Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount
