@@ -6,7 +6,7 @@ The Nunavut manifest imports `ca/schedule_6` with `datasets` that read the Nunav
 header's unbuilt output is not needed) that imports the forms Schedule 6 reads (T1 taxable income
 and Schedule 8) and Schedule 6 with the same swap, and types in only the gross salary
 (`ca/employment_income`). The service is built over the Nunavut package list of
-`tests/jurisdictions/ca_nu/support.py`, as Nunavut is not in `registrations.JURISDICTIONS`.
+`tests/jurisdictions/ca_nu/support.py`.
 
 Form text: "Line 16: Family working income from line 6"; "Line 17: Base amount 6,000.00"; "Line 18:
 Line 16 minus line 17 (if negative, enter "0")"; "Line 19: Rate 14%"; "Line 20: Line 18

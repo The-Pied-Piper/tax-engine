@@ -1,8 +1,8 @@
 """The Nunavut package list and the registries built over it.
 
 Nunavut's tests build their own package list (core, federal, Nunavut) here and take their kinds
-and capabilities from it; Nunavut is not yet listed in
-`tax_engine.registrations.JURISDICTIONS`. Each registry is built once per test process; never
+and capabilities from it; the full return is tested over the registered list
+(`tax_engine.registrations.JURISDICTIONS`). Each registry is built once per test process; never
 register into one.
 """
 

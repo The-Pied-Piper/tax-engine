@@ -15,7 +15,7 @@ from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_nu.support import nunavut_packages, nunavut_parameter_parsers
 
 D = Decimal
-# Nunavut is not in `registrations.JURISDICTIONS` yet, so the source is built over its own packages.
+# The source is built over Nunavut's own packages.
 SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
 FAMILY = "ca-nu/cwb_base_amount"
 PROVISIONAL_HEADER = (
