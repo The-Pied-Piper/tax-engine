@@ -1,0 +1,36 @@
+"""The 2026 NU428 age amount worksheet limit, derived from the 2026 age figures.
+
+The worksheet's "or more, enter 0" figure is not a dataset: it follows from the threshold, the
+maximum and the rate. The 2025 form prints 127,542; the 2026 figures give 130,099
+(the figure TD1NU 2026 prints), the 2025 relation carried forward.
+"""
+
+from __future__ import annotations
+
+from decimal import ROUND_HALF_UP, Decimal
+
+from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.credit import CREDIT
+from tax_engine.domain.parameters.rate import RATE
+from tests.jurisdictions.ca_nu.support import (
+    nunavut_packages,
+    nunavut_parameter_parsers,
+)
+
+D = Decimal
+SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
+
+
+def _limit(year: int) -> Decimal:
+    threshold = SOURCE.get("ca-nu/age_income_threshold", year, CREDIT).values.amount
+    maximum = SOURCE.get("ca-nu/age_maximum", year, CREDIT).values.amount
+    rate = SOURCE.get("ca-nu/age_rate", year, RATE).values.value
+    return (threshold + maximum / rate).quantize(D("1"), rounding=ROUND_HALF_UP)
+
+
+def test_the_2025_limit_is_the_printed_127542() -> None:
+    assert _limit(2025) == D("127542")
+
+
+def test_the_2026_limit_is_130099() -> None:
+    assert _limit(2026) == D("130099")

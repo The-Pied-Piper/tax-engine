@@ -39,7 +39,9 @@ LINES = ["ca-nu/nu428_credits_subtotal_line_19", "ca-nu/nu428_cpp_ei_and_other_l
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
-    "nu428_credits_line_10_input.yaml",
+    "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
+    "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
+    "nu428_credits_line_10.yaml",
     "nu428_credits_line_13_input.yaml",
     "nu428_credits_line_16_input.yaml",
     "nu428_credits_line_17_input.yaml",

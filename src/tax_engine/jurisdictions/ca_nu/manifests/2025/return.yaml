@@ -40,8 +40,8 @@
 #
 # Nunavut has no tax reduction, clawback, surtax, health premium or low-income reduction: NU428 and
 # T4127 print none, so nothing raises the rate beyond the bracket rate and the chain has no such
-# steps. The age amount (NU428 line 10, Worksheet NU428) is an input of the credits form and the
-# worksheet is not built, so the filer is born in 1961 or later and no age term is in the rate.
+# steps. The age amount (NU428 line 10, Worksheet NU428) is built in the credits form, but no age
+# term is in the rate yet.
 #
 # The Northern residents deduction (Form T2222, T1 line 25500) falls on the taxable income as
 # the salary rises while its 20% limit binds (net income under 40,150): the federal form
