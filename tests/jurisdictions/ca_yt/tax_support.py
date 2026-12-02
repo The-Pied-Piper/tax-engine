@@ -1,4 +1,4 @@
-"""Test support for the YT428 tax lines after the credits (Form YT428, CRA 5011-C, lines 50 to 62).
+"""Test support for the YT428 tax lines after the credits (Form YT428, CRA 5011-C, lines 50 to 79).
 
 Every line test builds the engine over the real part of its line under a test-local header and a
 test-local declaration of `ca-yt/yt428` that exports the line it reads, because the shared scaffold
@@ -118,3 +118,17 @@ CHAIN_57 = (*CHAIN_56, "yt428_line_57.yaml")
 CHAIN_58 = (*CHAIN_57, "yt428_line_58.yaml")
 CHAIN_59 = (*CHAIN_58, "yt428_line_59.yaml")
 CHAIN_62 = (*CHAIN_59, "yt428_line_61_input.yaml", "yt428_line_62.yaml")
+# Lines 63 and 64 are the optional business investment credit inputs, summed by line 65; line 67
+# reads lines 65 and 62; lines 74, 76, 78 and 79 follow, with the optional inputs of lines 75 and
+# 78.
+CHAIN_65 = (
+    *CHAIN_62,
+    "yt428_line_63_input.yaml",
+    "yt428_line_64_input.yaml",
+    "yt428_line_65.yaml",
+)
+CHAIN_67 = (*CHAIN_65, "yt428_line_67.yaml")
+CHAIN_74 = (*CHAIN_67, "yt428_line_74.yaml")
+CHAIN_76 = (*CHAIN_74, "yt428_line_75_input.yaml", "yt428_line_76.yaml")
+CHAIN_78 = (*CHAIN_76, "yt428_line_78_input.yaml", "yt428_line_78.yaml")
+CHAIN_79 = (*CHAIN_78, "yt428_line_79.yaml")

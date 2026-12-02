@@ -1,0 +1,13 @@
+# YT428 (2025) line 78's input, which a salary-only caller does not give.
+# Line 78: "Line 78: Yukon political contribution tax credit (use Worksheet YT428) (maximum $650)" (Form YT428, CRA 5011-C). Worksheet YT428 is not built, so the line is taken as one optional input, a dollar amount entered on the line. Line 77 ("Line 77 and line 63850: Yukon political contributions made in 2025") is only the amount that worksheet reads; no built step reads it, so it has no part.
+# A request that leaves the line out is read as blank; line 78 (yt428_line_78.yaml) checks it against the printed maximum and passes a blank on.
+form:
+  name: ca-yt/yt428
+inputs:
+  - name: ca-yt/yt428_political_contribution_tax_credit_claimed_line_78
+    title: "Yukon political contribution tax credit (use Worksheet YT428) (maximum $650)"
+    reference: "78"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 78: Yukon political contribution tax credit (use Worksheet YT428) (maximum $650)"

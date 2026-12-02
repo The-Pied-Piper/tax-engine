@@ -1,11 +1,14 @@
-# Form YT428 Yukon Tax 2025 (CRA 5011-C), Part A (lines 1 to 8) and Part C (lines 50 to 62, the tax
+# Form YT428 Yukon Tax 2025 (CRA 5011-C), Part A (lines 1 to 8) and Part C (lines 50 to 79, the tax
 # after credits). This part names the form and its exports; line parts carry capabilities. Line 8
 # (`ca-yt/yt428_tax_on_taxable_income_line_8`) is the Yukon tax on taxable income. Line 50 is a copy
 # of line 8, so it has no step and the lines after it read line 8 directly. Line 53 is a copy of
 # line 49 on the other form, `ca-yt/yt428_credits`, so it is read across the forms by its own step.
-# Line 60 is a copy of line 59 and has no step. The credit lines (9 to 49) are in
-# `ca-yt/yt428_credits`. Line 8 stays exported; line 62 is not exported yet (the tail of the form,
-# lines 63 onward, reads it in its own ticket).
+# Line 60 is a copy of line 59, line 66 a copy of line 62, and lines 68 to 73 (the unused credit and
+# its carry-back) and 77 (the contributions behind line 78) have no step. The credit lines (9 to 49)
+# are in `ca-yt/yt428_credits`.
+# Exports: line 8, and line 79 (`ca-yt/yt428_yukon_tax_line_79`), the Yukon tax that line 79 says to
+# enter on line 42800 of the return, which the form supplies as `ca/provincial_tax.amount`, the
+# name the federal T1 reads.
 # The title is the printed heading: "Form YT428" and, under it, "Yukon Tax".
 form:
   name: ca-yt/yt428
@@ -13,4 +16,7 @@ form:
   required: true
   exports:
     - ca-yt/yt428_tax_on_taxable_income_line_8
+    - ca-yt/yt428_yukon_tax_line_79
+  supplies:
+    ca/provincial_tax.amount: ca-yt/yt428_yukon_tax_line_79
 capabilities: []

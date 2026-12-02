@@ -1,0 +1,13 @@
+# YT428 (2025) line 75's input, which a salary-only caller does not give.
+# Line 75: "Line 75 and line 63860: Yukon First Nations income tax credit (complete Form YT432)" (Form YT428, CRA 5011-C). Form YT432 is not built, so the line is taken as one optional input, as the form takes it.
+# A request that leaves the line out is read as blank; the step that reads line 75 (line 76) reads that blank as 0.
+form:
+  name: ca-yt/yt428
+inputs:
+  - name: ca-yt/yt428_first_nations_income_tax_credit_line_75
+    title: "Yukon First Nations income tax credit (complete Form YT432)"
+    reference: "75"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 75 and line 63860: Yukon First Nations income tax credit (complete Form YT432)"
