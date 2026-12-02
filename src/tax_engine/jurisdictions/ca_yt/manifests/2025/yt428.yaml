@@ -6,7 +6,8 @@
 # Line 60 is a copy of line 59, line 66 a copy of line 62, and lines 68 to 73 (the unused credit and
 # its carry-back) and 77 (the contributions behind line 78) have no step. The credit lines (9 to 49)
 # are in `ca-yt/yt428_credits`.
-# Exports: line 8, and line 79 (`ca-yt/yt428_yukon_tax_line_79`), the Yukon tax that line 79 says to
+# Exports: line 5 (`ca-yt/yt428_bracket_rate_line_5`), the bracket rate the return summary reads for the
+# Yukon marginal rate; line 8, and line 79 (`ca-yt/yt428_yukon_tax_line_79`), the Yukon tax that line 79 says to
 # enter on line 42800 of the return, which the form supplies as `ca/provincial_tax.amount`, the
 # name the federal T1 reads.
 # The title is the printed heading: "Form YT428" and, under it, "Yukon Tax".
@@ -15,6 +16,7 @@ form:
   title: "Form YT428: Yukon Tax"
   required: true
   exports:
+    - ca-yt/yt428_bracket_rate_line_5
     - ca-yt/yt428_tax_on_taxable_income_line_8
     - ca-yt/yt428_yukon_tax_line_79
   supplies:

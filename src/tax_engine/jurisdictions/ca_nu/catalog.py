@@ -416,13 +416,38 @@ NU428_TAX_LINE_64 = AmountKind.declare(CATALOG, "nu428_tax_line_64", non_negativ
 """Nunavut tax after the territorial foreign tax credit, NU428 line 64 "Line 64: Line 62 minus line
 63 (if negative, enter "0") =": line 62 less the territorial foreign tax credit, not below 0."""
 
+NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_CLAIMED_LINE_65 = CountKind.declare(
+    CATALOG,
+    "nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_line_65",
+    non_negative=True,
+)
+"""Volunteer firefighters and search and rescue volunteers credit claimed, NU428 line 65 and line
+62290 "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue
+volunteers Claim $722": the eligibility claim, 1 when the credit is claimed, read as blank when left
+out."""
+
+NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_CLAIMED_CHECKED_LINE_65 = (
+    CountKind.declare(
+        CATALOG,
+        "nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_checked_line_65",
+        non_negative=True,
+    )
+)
+"""Volunteer firefighters and search and rescue volunteers credit claim, checked, NU428 line 65: the
+claim with a blank read as 0, refused above 1 so the credit cannot be claimed twice."""
+
+VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT = AmountKind.declare(
+    CATALOG, "volunteer_firefighters_and_search_and_rescue_credit", non_negative=True
+)
+"""Volunteer firefighters and search and rescue volunteers credit, NU428 line 65 "Line 65 and line
+62290: Tax credit for volunteer firefighters and search and rescue volunteers Claim $722": the
+printed $722, the amount claimed when the filer qualifies."""
+
 NU428_VOLUNTEER_FIREFIGHTERS_AND_SEARCH_AND_RESCUE_CREDIT_LINE_65 = AmountKind.declare(
     CATALOG, "nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65", non_negative=True
 )
-"""Volunteer firefighters and search and rescue volunteers credit, NU428 line 65 and line 62290
-"Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue volunteers
-Claim $722": the claim as the filer gives it, an optional input; a blank input is read as blank, and
-the subtraction that reads it reads it as 0."""
+"""Volunteer firefighters and search and rescue volunteers credit, NU428 line 65 and line 62290: the
+printed $722 when the claim is 1, 0 when the claim is blank or 0."""
 
 NU428_NUNAVUT_TAX_LINE_66 = AmountKind.declare(
     CATALOG, "nu428_nunavut_tax_line_66", non_negative=True

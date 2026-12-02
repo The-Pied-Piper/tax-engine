@@ -82,6 +82,7 @@ def test_the_part_is_a_credit_amount_step_then_a_lesser_of_step() -> None:
 
     assert maximum == {
         "name": "core/credit_amount",
+        "title": "Business investment tax credit maximum",
         "unit": "ca/cad",
         "params": {"amount": "ca-yt/business_investment_tax_credit_maximum"},
         "produces": {"output": MAXIMUM},

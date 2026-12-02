@@ -1,0 +1,35 @@
+# Form NU428 (CRA 5014-C) line 65: "Line 65 and line 62290: Tax credit for volunteer firefighters and search and rescue
+# volunteers Claim $722". Step 1 reads the optional claim (1 when the filer qualifies), a blank read as 0, and refuses a
+# count above 1 through ca/yes_or_no_count. Step 2 produces the printed $722 from the
+# `ca-nu/volunteer_firefighters_and_search_and_rescue_credit` dataset through core/credit_amount. Step 3 multiplies it by
+# the checked claim, so line 65 is $722 when claimed and 0.00 otherwise, as line 30 does
+# (nu428_credits_line_30.yaml). Steps 1 and 2 are not lines of the form, so they have no reference, and their titles
+# are plain words, not printed wording, because the sentence of line 65 names them.
+form:
+  name: ca-nu/nu428
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Volunteer firefighters and search and rescue volunteers credit claimed"
+    consumes:
+      count: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_line_65
+    blank:
+      count: "0"
+    produces:
+      output: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_checked_line_65
+  - name: core/credit_amount
+    title: "Volunteer firefighters and search and rescue volunteers credit before the claim"
+    params:
+      amount: ca-nu/volunteer_firefighters_and_search_and_rescue_credit
+    produces:
+      output: ca-nu/volunteer_firefighters_and_search_and_rescue_credit
+  - name: core/times_count
+    title: "Tax credit for volunteer firefighters and search and rescue volunteers"
+    reference: "65"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/volunteer_firefighters_and_search_and_rescue_credit
+      count: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_claimed_checked_line_65
+    produces:
+      output: ca-nu/nu428_volunteer_firefighters_and_search_and_rescue_credit_line_65

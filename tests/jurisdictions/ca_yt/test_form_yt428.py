@@ -1,7 +1,8 @@
 """The Yukon form `ca-yt/yt428` (Form YT428, CRA 5011-C): its name, its title as printed, and its
-exports: line 8, the Yukon tax on taxable income, and line 79, the Yukon tax, which the form
-supplies as `ca/provincial_tax.amount` for T1 line 42800 (line 50 is a copy of line 8 and has no
-step, and the lines after it read line 8 directly).
+exports: line 5, the bracket rate the return summary's marginal rate reads, line 8, the Yukon tax
+on taxable income, and line 79, the Yukon tax, which the form supplies as
+`ca/provincial_tax.amount` for T1 line 42800 (line 50 is a copy of line 8 and has no step, and the
+lines after it read line 8 directly).
 
 The part file names the form and its exports; line parts carry the capabilities. The part is read as
 YAML and composed here with the real line parts, and the kinds come from the Yukon
@@ -26,7 +27,8 @@ from tests.kinds import non_negative
 D = Decimal
 PART = s.YT_PARTS / "yt428.yaml"
 LINE_79 = "ca-yt/yt428_yukon_tax_line_79"
-EXPORTS = [s.LINE_8, LINE_79]
+LINE_5 = "ca-yt/yt428_bracket_rate_line_5"
+EXPORTS = [LINE_5, s.LINE_8, LINE_79]
 
 
 def _part() -> dict[str, Any]:
@@ -43,7 +45,7 @@ def test_the_form_is_named_titled_as_printed_and_required() -> None:
     assert form["required"] is True
 
 
-def test_the_form_exports_line_8_and_line_79() -> None:
+def test_the_form_exports_lines_5_8_and_79() -> None:
     assert _part()["form"]["exports"] == EXPORTS
 
 
