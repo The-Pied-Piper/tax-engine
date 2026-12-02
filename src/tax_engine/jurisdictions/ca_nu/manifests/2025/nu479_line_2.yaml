@@ -1,0 +1,39 @@
+# Form NU479 (2025, CRA 5014-TC) line 2. Line 2: "Enter the total of amounts claimed on lines 24400
+# and 25000 of your return." Both are optional T1 inputs, owned by the T1 deductions form, which
+# exports them (`ca/t1_deductions_from_net_income.t1_line_24400` and `.t1_line_25000`). Another form
+# reads an export only as a record list, so each is totalled by core/record_total first, and the
+# printed total adds the two in line order. A salary-only caller has neither: each blank is read as
+# 0 and prints its own "left blank, taken as 0" row.
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: core/record_total
+    title: "Amount claimed on line 24400 of the return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_deductions_from_net_income.t1_line_24400
+    blank:
+      records:
+        ca/t1_line_24400: "0"
+    produces:
+      output: ca-nu/nu479_amount_claimed_line_24400
+  - name: core/record_total
+    title: "Amount claimed on line 25000 of the return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_deductions_from_net_income.t1_line_25000
+    blank:
+      records:
+        ca/t1_line_25000: "0"
+    produces:
+      output: ca-nu/nu479_amount_claimed_line_25000
+  - name: core/sum
+    title: "Total of amounts claimed on lines 24400 and 25000 of your return"
+    reference: "2"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts: [ca-nu/nu479_amount_claimed_line_24400, ca-nu/nu479_amount_claimed_line_25000]
+    produces:
+      output: ca-nu/nu479_amounts_claimed_line_2

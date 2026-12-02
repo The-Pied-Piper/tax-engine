@@ -1,0 +1,14 @@
+# Form NU479 (2025, CRA 5014-TC) line 3. Line 3: "Line 1 minus line 2 (if negative, enter "0")".
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu479_net_income_line_1
+      less: ca-nu/nu479_amounts_claimed_line_2
+    produces:
+      output: ca-nu/nu479_net_income_less_amounts_claimed_line_3

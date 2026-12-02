@@ -3414,6 +3414,10 @@
     "lines": 15
    },
    {
+    "form": "ca-nu/nu479",
+    "lines": 12
+   },
+   {
     "form": "ca/t691",
     "lines": 10
    },
@@ -3423,7 +3427,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 51
+    "lines": 50
    },
    {
     "form": "ca/take_home_average_rate",
@@ -3442,7 +3446,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "9e9f6e00f29c0188c289882ec4522c2eac5f360280f6243c92ed0691799e628a"
+  "trace_sha256": "6f6be6f6a29189a596340ca41d071f4a56cb27a53e5b182aca876bb504e51029"
  },
  {
   "jurisdiction": "CA-NU",
@@ -3624,6 +3628,10 @@
     "lines": 15
    },
    {
+    "form": "ca-nu/nu479",
+    "lines": 12
+   },
+   {
     "form": "ca/t691",
     "lines": 10
    },
@@ -3633,7 +3641,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 51
+    "lines": 50
    },
    {
     "form": "ca/take_home_average_rate",
@@ -3652,7 +3660,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "447553979fa2dd8f86d4aabff104ff94aef9966eae6007671d875acb58d73193"
+  "trace_sha256": "a6a70a5d0296c410cd475d42b013a3a91990d6be8dffb3a823ff374080ca1fc7"
  },
  {
   "jurisdiction": "CA-NU",
