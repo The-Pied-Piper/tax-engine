@@ -575,7 +575,7 @@ YUKON_BRACKET_RATE_RETURN = AmountKind.declare(
     CATALOG, "yukon_bracket_rate_return", non_negative=True
 )
 """Yukon bracket rate, YT428 line 5 "Line 5: Rate": the printed rate of the column
-of the four that line 1 falls in, read from YT428 into the return summary. Not printed on the form
+of the five that line 1 falls in, read from YT428 into the return summary. Not printed on the form
 as its own figure."""
 
 MARGINAL_NET_INCOME_RATE = AmountKind.declare(
