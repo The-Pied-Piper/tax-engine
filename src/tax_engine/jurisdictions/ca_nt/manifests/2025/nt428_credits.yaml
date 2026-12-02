@@ -10,5 +10,7 @@ form:
   required: true
   exports:
     - ca-nt/nt428_credits_subtotal_line_24
+    - ca-nt/worksheet_nt428_age_amount_line_4
+    - ca-nt/nt428_age_amount_claimed_line_10
     - ca-nt/nt428_non_refundable_credits_line_51
 capabilities: []

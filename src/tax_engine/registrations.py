@@ -12,6 +12,7 @@ import tax_engine.jurisdictions.ca_mb
 import tax_engine.jurisdictions.ca_nb
 import tax_engine.jurisdictions.ca_nl
 import tax_engine.jurisdictions.ca_ns
+import tax_engine.jurisdictions.ca_nt
 import tax_engine.jurisdictions.ca_on
 import tax_engine.jurisdictions.ca_pe
 import tax_engine.jurisdictions.ca_qc
@@ -36,6 +37,7 @@ JURISDICTIONS = JurisdictionPackages(
         tax_engine.jurisdictions.ca_nb,
         tax_engine.jurisdictions.ca_nl,
         tax_engine.jurisdictions.ca_ns,
+        tax_engine.jurisdictions.ca_nt,
         tax_engine.jurisdictions.ca_pe,
         tax_engine.jurisdictions.ca_sk,
         tax_engine.jurisdictions.ca_qc,

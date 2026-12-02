@@ -1,0 +1,321 @@
+# The Northwest Territories take-home return: T1 line 167 "Refund or balance owing" (positive is
+# owing, negative is a refund). The T1 form exports it, and another form's export is read only as a
+# record list, so the step is core/record_total over the T1 export, totalling the one amount into
+# the return's own `ca/refund_or_balance_owing`. The territorial tax reaches line 167 through T1
+# line 42800, which NT428 line 66 supplies (`ca/provincial_tax.amount`); T1 line 47900
+# "Provincial or territorial credits" has no Northwest Territories source for a salary-only filer
+# (NT479, the cost of living credit, is not built: it comes after T1 line 43500 and is not
+# counted): the T1 form reads line 47900 as optional and passes it on blank, so it adds nothing to
+# line 167, as in the Prince Edward Island and Saskatchewan returns.
+#
+# The Northern residents deduction (T1 line 25500, Form T2222) is imported with the federal forms:
+# the caller gives the salary, and Form T2222 lines 1 and 2 are taken as 365 days when blank (a
+# full-year resident living alone), so the taxable income is the salary less the enhanced CPP and
+# the deduction.
+#
+# The return's second output is the average tax rate on the take-home basis. The federal form
+# `ca/take_home_average_rate` works it out once for every province (income tax, CPP and EI over the
+# salary), and the return reads its export `ca/average_tax_rate` with one core/record_total.
+#
+# The marginal rate is the rate on the take-home basis: the change in T1 line 43500 plus the CPP,
+# CPP2 and EI per further dollar of salary, with no credit paid on filing. The federal half is the
+# shared federal form `ca/take_home_marginal_rates` (imported by the manifest), whose four exports
+# are each totalled by core/record_total into this return's own figure: the net income rate, the
+# credit-earning contribution rate, the federal marginal rate and the contribution rate. This return
+# adds only the Northwest Territories' own part.
+#
+# The Northwest Territories bracket rate is printed on NT428 line 5 (the rate of the one of four
+# columns that the taxable income falls in; the form prints all four in one table). NT428 exports
+# it and the return totals it into its own kind. Times the net income rate (T1 line 22215 takes
+# the enhanced CPP off the income) it is the bracket rate on a further dollar of salary. The CPP
+# base and EI contributions earn the NT428 credit (`ca-nt/credit_rate`, read as it is by
+# core/rate_figure), which takes that rate times the credit-earning contribution rate off the tax.
+#
+# NT428 has no low-income tax reduction, no surtax and no health premium, so the territory's part is
+# only the bracket rate, the contribution credit and the fall of the age amount.
+#
+# The northern residents deduction (T2222, T1 line 25500) is 20% of the net income where that is less
+# than the days amount, so a further dollar of salary raises the taxable income by less than the net
+# income rate there. The form `ca/take_home_marginal_rates_northern_residents` gives the part of a
+# further dollar the deduction takes off (`ca-nt/marginal_northern_deduction_rate`); the territory's
+# bracket rate times it comes off the territory's bracket rate, and the federal bracket column rate
+# times it times the federal gate comes off the federal rate.
+#
+# The whole territorial part is counted only while NT428 line 66 "Line 63 minus line 65 (if
+# negative, enter "0")", the tax that goes to T1 line 42800, is above zero, through the
+# `ca-nt/marginal_rate_gate` dataset (0 where the amount is 0.00, 1 from one cent). The rate is the
+# one of a salary-only filer, as the take-home calculator takes only the salary and, for the age
+# amount, the year of birth: the other optional inputs (the medical expenses and the like) are left
+# blank there, so their slopes are not built.
+#
+# The age amount (NT428 line 10, Worksheet NT428 "Line 58080 - Age amount") falls by the worksheet's
+# line 5 rate (`ca-nt/age_rate`, 15%) of each dollar of net income over its line 3 threshold, until
+# it is 0, and each dollar of that fall is tax at the credit rate. The term is counted only where
+# worksheet line 4 is above zero and the age amount claimed (line 10 before the printed maximum
+# check, 0 for a filer under 65 or with no year of birth) is above zero, through the two gates of
+# the `ca-nt/marginal_rate_gate` dataset; the 15% times the gates is multiplied by the net income
+# rate and then by the credit rate (`ca-nt/marginal_northwest_territories_credit_rate`), as the CPP
+# and EI credit is. It is added to the territory's other credit-type terms (its position in the sum
+# is immaterial because a sum commutes) and stops when the claimed amount reaches 0.00 (the dollar
+# that reaches 0.00 is not counted).
+#
+# The last step adds the federal marginal rate, the Northwest Territories marginal rate and the
+# contribution rate (CPP base, enhanced and second additional, and EI) with core/sum into
+# `ca-nt/marginal_tax_rate`. Every step but line 167 is engine-internal, exact
+# (`ca-nt/exact_rounding`; the marginal rate step alone is rounded half-up to 0.0001 like the
+# average rate), printed on no form, and carries no title or line.
+capabilities:
+  - name: core/record_total
+    title: "Refund or balance owing"
+    reference: "167"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.refund_or_balance_owing
+    produces:
+      output: ca/refund_or_balance_owing
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_average_rate.average_tax_rate
+    produces:
+      output: ca-nt/average_tax_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_net_income_rate
+    produces:
+      output: ca-nt/marginal_net_income_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_credit_contribution_rate
+    produces:
+      output: ca-nt/marginal_credit_contribution_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_rate
+    produces:
+      output: ca-nt/marginal_federal_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_bracket_column_rate
+    produces:
+      output: ca-nt/marginal_federal_bracket_column_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_gate
+    produces:
+      output: ca-nt/marginal_federal_gate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_contribution_rate
+    produces:
+      output: ca-nt/marginal_contribution_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca-nt/nt428.nt428_bracket_rate_line_5
+    produces:
+      output: ca-nt/northwest_territories_bracket_rate_return
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca-nt/credit_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_credit_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_credit_contribution_rate
+      rate: ca-nt/marginal_northwest_territories_credit_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_contribution_credit_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/northwest_territories_bracket_rate_return
+      rate: ca-nt/marginal_net_income_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_bracket_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate
+    produces:
+      output: ca-nt/marginal_northern_deduction_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/northwest_territories_bracket_rate_return
+      rate: ca-nt/marginal_northern_deduction_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_northern_deduction_rate
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      amount: ca-nt/marginal_northwest_territories_bracket_rate
+      less: ca-nt/marginal_northwest_territories_northern_deduction_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_bracket_rate_after_deduction
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      amount: ca-nt/marginal_northwest_territories_bracket_rate_after_deduction
+      less: ca-nt/marginal_northwest_territories_contribution_credit_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_rate_after_credits
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nt/nt428_credits.worksheet_nt428_age_amount_line_4
+    produces:
+      output: ca-nt/marginal_age_income_over_threshold
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nt/nt428_credits.nt428_age_amount_claimed_line_10
+    produces:
+      output: ca-nt/marginal_age_amount_claimed
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nt/marginal_rate_gate
+    consumes:
+      base: ca-nt/marginal_age_income_over_threshold
+    produces:
+      output: ca-nt/marginal_age_threshold_gate
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nt/marginal_rate_gate
+    consumes:
+      base: ca-nt/marginal_age_amount_claimed
+    produces:
+      output: ca-nt/marginal_age_amount_gate
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca-nt/age_rate
+    produces:
+      output: ca-nt/marginal_age_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_age_rate
+      rate: ca-nt/marginal_age_threshold_gate
+    produces:
+      output: ca-nt/marginal_age_reduction_rate_over_threshold
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_age_reduction_rate_over_threshold
+      rate: ca-nt/marginal_age_amount_gate
+    produces:
+      output: ca-nt/marginal_age_reduction_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_age_reduction_rate
+      rate: ca-nt/marginal_net_income_rate
+    produces:
+      output: ca-nt/marginal_age_phase_down_net_income_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_age_phase_down_net_income_rate
+      rate: ca-nt/marginal_northwest_territories_credit_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_age_credit_rate
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      parts:
+        - ca-nt/marginal_northwest_territories_rate_after_credits
+        - ca-nt/marginal_northwest_territories_age_credit_rate
+    produces:
+      output: ca-nt/marginal_northwest_territories_rate_before_gate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nt/nt428.nt428_northwest_territories_tax_line_66
+    produces:
+      output: ca-nt/northwest_territories_tax_return
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-nt/marginal_rate_gate
+    consumes:
+      base: ca-nt/northwest_territories_tax_return
+    produces:
+      output: ca-nt/northwest_territories_rate_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/northwest_territories_rate_gate
+      rate: ca-nt/marginal_northwest_territories_rate_before_gate
+    produces:
+      output: ca-nt/northwest_territories_marginal_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_federal_bracket_column_rate
+      rate: ca-nt/marginal_northern_deduction_rate
+    produces:
+      output: ca-nt/marginal_federal_northern_deduction_rate_before_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      base: ca-nt/marginal_federal_northern_deduction_rate_before_gate
+      rate: ca-nt/marginal_federal_gate
+    produces:
+      output: ca-nt/marginal_federal_northern_deduction_rate
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nt/exact_rounding
+    consumes:
+      amount: ca-nt/marginal_federal_rate
+      less: ca-nt/marginal_federal_northern_deduction_rate
+    produces:
+      output: ca-nt/marginal_federal_rate_after_deduction
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca/take_home_average_rate_rounding
+    consumes:
+      parts:
+        - ca-nt/marginal_federal_rate_after_deduction
+        - ca-nt/northwest_territories_marginal_rate
+        - ca-nt/marginal_contribution_rate
+    produces:
+      output: ca-nt/marginal_tax_rate

@@ -1,0 +1,12 @@
+# Northwest Territories exact rounding, 2025 tax year: the rule for a Northwest Territories figure that
+# is not a dollars-and-cents box, the gated rates and the marginal rates on the return summary (a
+# gate times the T1 line 73 or NT428 line 5 rate, core/multiply_by_rate, and the sums of rates,
+# core/sum). They are exact and the forms print no rounding rule for them (the project's choice is
+# no rounding); the form is cited for line 5 only. The cent rule of `ca-nt/cent_rounding`
+# does not apply.
+family: ca-nt/exact_rounding
+tax_year: 2025
+kind: rounding_only
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+rounding: none
