@@ -11,6 +11,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tax_engine.domain.registry import Namespace
+from tax_engine.jurisdictions.ca.parameter_shapes.taper import TAPER
 from tests.jurisdictions.ca_yt.support import (
     yukon_packages,
     yukon_parameter_parsers,
@@ -66,6 +67,14 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_is_the_federal_2026_basic_personal_amount_maximum() -> None:
+    federal = SOURCE.get("ca/basic_personal_amount", 2026, TAPER).values
+
+    assert SOURCE.get(FAMILY, 2026, CREDIT).values == Credit(
+        amount=federal.base + federal.supplement
+    )
 
 
 def test_2025_basic_personal_amount_maximum_is_unchanged() -> None:
