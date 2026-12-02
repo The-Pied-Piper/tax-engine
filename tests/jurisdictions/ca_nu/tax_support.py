@@ -109,13 +109,13 @@ CHAIN_56 = (*CHAIN_55, "nu428_line_56.yaml")
 
 CHAIN_57 = (*CHAIN_56, "nu428_line_57_input.yaml")
 
-CHAIN_58 = (*CHAIN_57, "nu428_line_58_input.yaml")
+CHAIN_58 = (*CHAIN_56, "nu428_line_58.yaml")
 
-CHAIN_59 = (*CHAIN_58, "nu428_line_59.yaml")
+CHAIN_59 = (*CHAIN_57, "nu428_line_58.yaml", "nu428_line_59.yaml")
 
 CHAIN_60 = (*CHAIN_59, "nu428_line_60.yaml")
 
-CHAIN_61 = (*CHAIN_60, "nu428_line_61_input.yaml")
+CHAIN_61 = (*CHAIN_60, *form_part_names("t691"), "nu428_line_61.yaml")
 
 CHAIN_62 = (*CHAIN_61, "nu428_line_62.yaml")
 
