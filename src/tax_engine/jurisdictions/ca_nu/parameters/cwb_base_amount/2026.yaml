@@ -1,5 +1,8 @@
 # Provisional: taken from the 2025 form text named in sources (Nunavut Schedule 6, 5014-S6); to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# The 2026 Nunavut Schedule 6 is not yet published; the figure is not confirmed against it.
+# Doubt: carried forward unchanged; whether the Nunavut figure is indexed for 2026 is not known.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule 6 (expected January or February).
 # Nunavut Schedule 6 (5014-S6, 2025 edition, carried to 2026) line 17: Base amount 6,000.00
 # The filer takes the "If not" branch where the line prints one; here, the printed $6,000.00, claimed whole, so line
 # 17 has no step of its own; line 18 subtracts it from line 16. It replaces `ca/cwb_base_amount` in the Nunavut manifest's import of
