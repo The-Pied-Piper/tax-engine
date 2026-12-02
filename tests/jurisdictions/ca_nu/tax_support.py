@@ -38,7 +38,8 @@ def compute(
     kinds = nunavut_kinds()
     inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        inputs.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
     worksheets = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(inputs))
     )
@@ -123,6 +124,6 @@ CHAIN_63 = (*CHAIN_62, "nu428_line_63_input.yaml")
 
 CHAIN_64 = (*CHAIN_63, "nu428_line_64.yaml")
 
-CHAIN_65 = (*CHAIN_64, "nu428_line_65_input.yaml")
+CHAIN_65 = (*CHAIN_64, "nu428_line_65_input.yaml", "nu428_line_65.yaml")
 
 CHAIN_66 = (*CHAIN_65, "nu428_line_66.yaml")
