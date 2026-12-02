@@ -21,10 +21,10 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER
 from tests.jurisdictions.ca_yt.support import yukon_kinds
+from tests.jurisdictions.ca_yt.yt428_support import DAYS
 
 D = Decimal
 FORM_NAME = "ca-yt/yt428"
-DAYS = (365, 365)
 __all__ = ["HEADER", "compute", "form", "value"]
 
 
