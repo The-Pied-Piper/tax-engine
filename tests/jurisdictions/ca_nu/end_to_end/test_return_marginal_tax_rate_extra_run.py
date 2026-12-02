@@ -1,4 +1,4 @@
-"""The Nunavut marginal rate agrees with a double run of the engine (2025).
+"""The Nunavut marginal rate agrees with a double run of the engine (2025 and 2026).
 
 The marginal rate (`ca-nu/marginal_tax_rate`) is the change in the take-home deductions per extra
 dollar of salary: T1 line 43500 "Total payable" plus the CPP base contribution (Schedule 8 line
@@ -67,21 +67,24 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _sheets(salary: Decimal) -> dict[str, tuple[Worksheet, ...]]:
+def _sheets(salary: Decimal, year: int) -> dict[str, tuple[Worksheet, ...]]:
     return build_tax_computation().compute(
-        TaxCalculationRequest(NUNAVUT, 2025, (Artifact(EMPLOYMENT_INCOME, salary),))
+        TaxCalculationRequest(NUNAVUT, year, (Artifact(EMPLOYMENT_INCOME, salary),))
     )
 
 
-def _deductions(salary: Decimal) -> tuple[Decimal, Decimal]:
-    sheets = _sheets(salary)
+def _deductions(salary: Decimal, year: int) -> tuple[Decimal, Decimal]:
+    sheets = _sheets(salary, year)
     total = sum((_figure(sheets[form][0], kind) for form, kind in DEDUCTIONS), D(0))
     return total, _figure(sheets["ca-nu/return"][0], MARGINAL)
 
 
+@pytest.mark.parametrize("year", [2025, 2026])
 @pytest.mark.parametrize("salary", SALARIES)
-def test_the_marginal_rate_is_the_change_in_the_deductions_per_dollar(salary: str) -> None:
-    base, rate = _deductions(D(salary))
-    higher, _ = _deductions(D(salary) + D(100))
+def test_the_marginal_rate_is_the_change_in_the_deductions_per_dollar(
+    salary: str, year: int
+) -> None:
+    base, rate = _deductions(D(salary), year)
+    higher, _ = _deductions(D(salary) + D(100), year)
 
     assert abs((higher - base) / D(100) - rate) < TOLERANCE

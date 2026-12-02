@@ -419,7 +419,7 @@ the tax entered on T1 line 42800."""
 
 AVERAGE_TAX_RATE = AmountKind.declare(CATALOG, "average_tax_rate", non_negative=True)
 """Average tax rate on the take-home basis, the Nunavut return summary's own figure (no form prints
-it): the income tax, CPP (Schedule 8 lines 25 and 28) and EI (T2204 line 16) together divided by
+it): the income tax, CPP (Schedule 8 lines 25, 12 and 22) and EI (T2204 line 16) together divided by
 the salary (`ca/return_employment_income`), as a fraction, so 0.1598 is 15.98%. Paid credits are
 not in it. It is 0 when the salary is 0."""
 

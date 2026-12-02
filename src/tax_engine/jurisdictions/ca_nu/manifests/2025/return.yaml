@@ -19,8 +19,8 @@
 # after the T1 forms), which works from the salary alone. This return reads its four exports, each
 # totalled by core/record_total into its own figure. The rest is Nunavut's own.
 #
-# Credits on the contributions. The CPP base contribution (NU428 line 22, T1 line 30800) and the EI
-# premium (line 24, T1 line 31200) earn the Nunavut non-refundable credit rate (NU428 line 47, the
+# Credits on the contributions. The CPP base contribution (NU428 line 20, T1 line 30800) and the EI
+# premium (line 22, T1 line 31200) earn the Nunavut non-refundable credit rate (NU428 line 47, the
 # `ca-nu/credit_rate` dataset), so the credit-earning contribution rate times it is the Nunavut tax
 # a further dollar of contributions takes off.
 #
@@ -31,10 +31,10 @@
 # contributions comes off.
 #
 # The Nunavut gate reads NU428 line 66 "Line 64 minus line 65 (if negative, enter "0")", the Nunavut
-# tax that goes to T1 line 42800 and the last line before the return. Line 64 holds line 62 (with
-# line 60 the tax after credits plus line 61 the tax on split income) less line 63, the
-# territorial foreign tax credit, and line 65 is the volunteer firefighters credit: each is zero or
-# blank for a salary-only filer. Gated through `ca-nu/marginal_rate_gate` (0 where line 66 is 0.00,
+# tax that goes to T1 line 42800 and the last line before the return. Line 64 holds line 62 (line 60
+# the tax after credits plus line 61 the additional minimum tax; line 55 holds line 54, the tax on
+# split income) less line 63, the territorial foreign tax credit, and line 65 is the volunteer
+# firefighters credit: each is zero or blank for a salary-only filer. Gated through `ca-nu/marginal_rate_gate` (0 where line 66 is 0.00,
 # 1 from one cent), it multiplies the rate into `ca-nu/nunavut_marginal_rate`, so where the credits
 # cover the tax a further dollar of salary adds no Nunavut tax.
 #
@@ -55,8 +55,8 @@
 # average rate, is not printed on the form and has no title or line.
 capabilities:
   - name: core/record_total
-    title: Refund or balance owing
-    reference: '167'
+    title: "Refund or balance owing"
+    reference: "167"
     unit: ca/cad
     consumes:
       records: ca/t1_tax_and_credits.refund_or_balance_owing
@@ -223,8 +223,8 @@ capabilities:
       rounding: ca/take_home_average_rate_rounding
     consumes:
       parts:
-      - ca-nu/marginal_federal_rate_after_deduction
-      - ca-nu/nunavut_marginal_rate
-      - ca-nu/marginal_contribution_rate
+        - ca-nu/marginal_federal_rate_after_deduction
+        - ca-nu/nunavut_marginal_rate
+        - ca-nu/marginal_contribution_rate
     produces:
       output: ca-nu/marginal_tax_rate
