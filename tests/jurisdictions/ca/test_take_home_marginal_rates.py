@@ -95,12 +95,17 @@ def test_the_form_is_a_required_form_without_instances_or_inputs() -> None:
     assert form.inputs == ()
 
 
-def test_the_form_exports_the_four_rates_a_provincial_return_reads() -> None:
+def test_the_form_exports_the_rates_a_provincial_return_reads() -> None:
+    # The four rates, and the federal bracket column rate and gate a territory's return and the
+    # northern residents marginal rate form read to take the northern residents deduction off the
+    # federal tax.
     assert set(_form().exports) == {
         "ca/marginal_net_income_rate",
         "ca/marginal_credit_contribution_rate",
         "ca/marginal_federal_rate",
         "ca/marginal_contribution_rate",
+        "ca/marginal_federal_bracket_column_rate",
+        "ca/marginal_federal_gate",
     }
 
 

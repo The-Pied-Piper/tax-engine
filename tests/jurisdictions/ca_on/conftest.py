@@ -22,6 +22,10 @@ from tests.kinds import bundled_kinds
 
 ONTARIO_PARTS = Path(tax_engine.jurisdictions.ca_on.__file__).parent / "manifests" / "2025"
 
+# The forms only a territory's return imports: T2222 and the northern residents marginal rate form
+# that reads it. A province's take-home manifest does not hold them.
+NORTHERN_FORMS = {"t2222", "take_home_marginal_rates_northern_residents"}
+
 
 class TakeHomeFolders:
     """The part files of the Ontario take-home return: Ontario's own, and the federal forms it
@@ -30,7 +34,9 @@ class TakeHomeFolders:
 
     def rglob(self, pattern: str) -> Iterator[Path]:
         yield from ONTARIO_PARTS.rglob(pattern)
-        yield from (part for part in FEDERAL_FORMS.rglob(pattern) if part.parent.name != "t2222")
+        yield from (
+            part for part in FEDERAL_FORMS.rglob(pattern) if part.parent.name not in NORTHERN_FORMS
+        )
 
     def glob(self, pattern: str) -> Iterator[Path]:
         yield from ONTARIO_PARTS.glob(pattern)
