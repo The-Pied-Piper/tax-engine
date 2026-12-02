@@ -404,12 +404,19 @@ NU428_DIVIDEND_TAX_CREDIT_LINE_57 = AmountKind.declare(
 dividend tax credit (use Worksheet NU428)": the amount as the filer gives it, an optional input; a
 blank input is read as blank, and the sum that reads it reads it as 0."""
 
+NU428_MINIMUM_TAX_CARRYOVER_AMOUNT_LINE_58 = AmountKind.declare(
+    CATALOG, "nu428_minimum_tax_carryover_amount_line_58", non_negative=True
+)
+"""Nunavut minimum tax carryover amount, NU428 line 58 and line 61540 "Amount from line 40427 of
+your return": the amount from line 40427 of the T1 return, box A of the line, a record total of the
+T1's export (`ca/minimum_tax_carryover_line_40427`), 0 for a salary-only caller; the 45% is applied
+by the next step."""
+
 NU428_MINIMUM_TAX_CARRYOVER_LINE_58 = AmountKind.declare(
     CATALOG, "nu428_minimum_tax_carryover_line_58", non_negative=True
 )
-"""Nunavut minimum tax carryover, NU428 line 58 and line 61540 "Line 58 and line 61540: Amount from
-line 40427 of your return multiplied by 45% =": the amount as the filer gives it, an optional input;
-a blank input is read as blank, and the sum that reads it reads it as 0."""
+"""Nunavut minimum tax carryover, NU428 line 58 and line 61540 "Amount from line 40427 of your
+return multiplied by 45% =": calculated, the amount from line 40427 multiplied by 45%."""
 
 NU428_CREDITS_TOTAL_LINE_59 = AmountKind.declare(
     CATALOG, "nu428_credits_total_line_59", non_negative=True
@@ -421,12 +428,19 @@ NU428_TAX_LINE_60 = AmountKind.declare(CATALOG, "nu428_tax_line_60", non_negativ
 """Nunavut tax after the credits, NU428 line 60 "Line 60: Line 55 minus line 59 (if negative, enter
 "0") =": the tax before credits less the credits, not below 0."""
 
+NU428_T691_AMOUNT_LINE_61 = AmountKind.declare(
+    CATALOG, "nu428_t691_amount_line_61", non_negative=True
+)
+"""Form T691 amount, NU428 line 61 "Line 61: Amount from line 14 of Part 7 of Form T691 multiplied
+by 45% =": the amount from line 14 of Part 7 of Form T691, a record total of the T691's export
+(`ca/t691_additional_taxes_for_minimum_tax_carryover_line_14`), 0 for a salary-only caller; the 45%
+is applied by the next step."""
+
 NU428_ADDITIONAL_TAX_MINIMUM_TAX_LINE_61 = AmountKind.declare(
     CATALOG, "nu428_additional_tax_minimum_tax_line_61", non_negative=True
 )
 """Nunavut additional tax for minimum tax purposes, NU428 line 61 "Line 61: Amount from line 14 of
-Part 7 of Form T691 multiplied by 45% =": the amount as the filer gives it, an optional input; a
-blank input is read as blank, and the sum that reads it reads it as 0."""
+Part 7 of Form T691 multiplied by 45% =": calculated, the Form T691 amount multiplied by 45%."""
 
 NU428_TAX_LINE_62 = AmountKind.declare(CATALOG, "nu428_tax_line_62", non_negative=True)
 """Nunavut tax with the additional minimum tax, NU428 line 62 "Line 62: Line 60 plus line 61 =":
