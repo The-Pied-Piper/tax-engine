@@ -1,0 +1,22 @@
+# Form YT428 (CRA 5011-C) line 79: "Line 79: Line 76 minus line 78 (if negative, enter "0") Enter
+# this amount on line 42800 of your return. Yukon tax =". Line 76 is `ca-yt/yt428_tax_line_76` and
+# line 78 is the optional `ca-yt/yt428_political_contribution_tax_credit_line_78`, which a
+# salary-only caller leaves out, read as blank and then as 0 by the blank rule. The output is
+# `ca-yt/yt428_yukon_tax_line_79`, the tax entered on line 42800, which the form exports and
+# supplies as `ca/provincial_tax.amount` (yt428.yaml).
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Yukon tax"
+    reference: "79"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_tax_line_76
+      less: ca-yt/yt428_political_contribution_tax_credit_line_78
+    blank:
+      less: "0"
+    produces:
+      output: ca-yt/yt428_yukon_tax_line_79

@@ -1,0 +1,20 @@
+# Form YT428 (CRA 5011-C) line 76: "Line 76: Line 74 minus line 75 =". Line 74 is
+# `ca-yt/yt428_tax_line_74` and line 75 is the optional input
+# `ca-yt/yt428_first_nations_income_tax_credit_line_75`, which a salary-only caller leaves out, read
+# as blank and then as 0 by the blank rule. The form prints no floor (line 79 prints it) and no
+# title for the line, so the step has neither.
+form:
+  name: ca-yt/yt428
+capabilities:
+  - name: core/subtract
+    reference: "76"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_tax_line_74
+      less: ca-yt/yt428_first_nations_income_tax_credit_line_75
+    blank:
+      less: "0"
+    produces:
+      output: ca-yt/yt428_tax_line_76
