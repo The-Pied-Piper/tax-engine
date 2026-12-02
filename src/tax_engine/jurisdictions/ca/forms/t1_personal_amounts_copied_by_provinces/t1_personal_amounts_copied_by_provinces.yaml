@@ -1,7 +1,8 @@
-# T1 General 2025 (form 5006-R): the two Step 5 Part A and B amounts a territorial form copies as
+# T1 General 2025 (form 5006-R): the three Step 5 Part A and B amounts a territorial form copies as
 # "amount from line N of your return" that are worked out from the T1's income: line 30000 (line 77,
-# the basic personal amount, from the net income of line 23600) and line 31260 (line 92, the Canada
-# employment amount, from lines 10100 and 10400). Yukon YT428 lines 9 and 21 copy them.
+# the basic personal amount, from the net income of line 23600), line 30100 (line 78, the age amount,
+# from the net income of line 23600 and the year of birth) and line 31260 (line 92, the Canada
+# employment amount, from lines 10100 and 10400). Yukon YT428 lines 9, 10 and 21 copy them.
 # The form is split from `ca/t1_tax_and_credits`, which reads the provincial forms' results: a
 # provincial form that read an export of that form would make a cycle. It is not part of
 # `ca/t1_lines_copied_by_provinces`, because the T1's taxable income reads Schedule 8, which reads
@@ -10,6 +11,10 @@
 # Exports: each line, read by the T1 into line 84 and line 96 and by the territorial forms as a
 # record list.
 #   - Line 30000 (`ca/basic_personal_amount`): T1 line 77.
+#   - Line 30100 (`ca/age_amount`): T1 line 78, and YT428 line 10. The worksheet's line 4
+#     (`ca/age_income_over_threshold`) and the amount before the printed maximum is checked
+#     (`ca/age_amount_claimed`) are exported too: the shared take-home marginal rate form reads
+#     them for the fall of the age amount.
 #   - Line 31260 (`ca/canada_employment_amount`): T1 line 92.
 form:
   name: ca/t1_personal_amounts_copied_by_provinces
@@ -17,5 +22,8 @@ form:
   required: true
   exports:
     - ca/basic_personal_amount
+    - ca/age_amount
+    - ca/age_income_over_threshold
+    - ca/age_amount_claimed
     - ca/canada_employment_amount
 capabilities: []

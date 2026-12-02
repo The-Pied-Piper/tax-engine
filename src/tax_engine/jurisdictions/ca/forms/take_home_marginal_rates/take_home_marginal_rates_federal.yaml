@@ -100,13 +100,13 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/t1_tax_and_credits.age_income_over_threshold
+      records: ca/t1_personal_amounts_copied_by_provinces.age_income_over_threshold
     produces:
       output: ca/marginal_age_income_over_threshold
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/t1_tax_and_credits.age_amount_claimed
+      records: ca/t1_personal_amounts_copied_by_provinces.age_amount_claimed
     produces:
       output: ca/marginal_age_amount_claimed
   - name: core/amount_by_band_rate
