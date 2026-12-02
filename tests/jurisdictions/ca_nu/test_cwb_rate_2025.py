@@ -14,7 +14,7 @@ from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tests.jurisdictions.ca_nu.support import nunavut_packages, nunavut_parameter_parsers
 
 D = Decimal
-# Nunavut is not in `registrations.JURISDICTIONS` yet, so the source is built over its own packages.
+# The source is built over Nunavut's own packages.
 SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
 FAMILY = "ca-nu/cwb_rate"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s6/5014-s6-25e.txt"

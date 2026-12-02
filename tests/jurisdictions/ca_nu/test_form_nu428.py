@@ -25,7 +25,7 @@ from tests.kinds import non_negative
 D = Decimal
 PART = s.NU_PARTS / "nu428.yaml"
 LINE_66 = "ca-nu/nu428_nunavut_tax_line_66"
-EXPORTS = [s.LINE_8, LINE_66]
+EXPORTS = ["ca-nu/nu428_bracket_rate_line_5", s.LINE_8, LINE_66]
 
 
 def _part() -> dict[str, Any]:
