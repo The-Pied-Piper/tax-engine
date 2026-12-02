@@ -1,21 +1,19 @@
 """The Nunavut take-home return (2025): T1 line 167, "Refund or balance owing", real part.
 
-Form text (T1 General 5006-R, line 167): "Line 167: Line 149 minus line 166 ... Refund or balance
-owing". The Nunavut return's first output is that line, read from the T1 tax and credits form:
-`return.yaml` mirrors the Saskatchewan part (the Manitoba, Alberta and Ontario parts before it). Its
-first step is a core/record_total over the T1 form's export
-`ca/t1_tax_and_credits.refund_or_balance_owing`, a cross-form read (another form's export is read
-only as a record list), producing the return's own
-`ca/refund_or_balance_owing`. Positive is a balance owing, negative a refund. The step has no `form`
-key (the return is the default form) and no params. The steps after it read the figures of the
-rates (`end_to_end/test_return_rates.py`); here they run over stand-ins.
+Form text (T1 General for Nunavut residents, CRA 5014-R, line 167): "Line 167: Line 149 minus line
+166 ... Refund or balance owing". The Nunavut return's first output is that line, read from the T1
+tax and credits form: `return.yaml` mirrors the Saskatchewan part. Its first step is a
+core/record_total over the T1 form's export `ca/t1_tax_and_credits.refund_or_balance_owing`, a
+cross-form read (another form's export is read only as a record list), producing the return's own
+`ca/refund_or_balance_owing`. Positive is a balance owing, negative a refund. The step has no
+`form` key (the return is the default form) and no params. The steps after it read the figures of
+the rates (`end_to_end/test_return_rates.py`); here they run over stand-ins.
 
 The test composes the T1 employment income form and the real `return.yaml`. The header, the
 declaration of the T1 tax and credits form (exporting `ca/refund_or_balance_owing`) and the step
 producing that export are made up here, because the shared scaffold and the T1 form own them: the
 stand-in step takes a given `ca/total_credits` off the salary, so the figure is positive at a
-salary above the credits and negative below.
-"""
+salary above the credits and negative below."""
 
 from __future__ import annotations
 

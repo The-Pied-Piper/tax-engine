@@ -35,11 +35,11 @@ NUNAVUT = JurisdictionCode("CA-NU")
 LINE_66 = "ca-nu/nu428_nunavut_tax_line_66"
 
 
-def test_saskatchewan_is_listed() -> None:
+def test_nunavut_is_listed() -> None:
     assert NUNAVUT in JURISDICTIONS.jurisdiction_codes()
 
 
-def test_the_saskatchewan_manifest_composes_over_the_registered_registries() -> None:
+def test_the_nunavut_manifest_composes_over_the_registered_registries() -> None:
     registered_units = units()
     service = TaxComputationService(
         YamlJurisdictionSource(JURISDICTIONS.roots(), artifact_kinds(), registered_units),
@@ -54,7 +54,7 @@ def test_the_saskatchewan_manifest_composes_over_the_registered_registries() -> 
     ("salary", "expected"),
     [("20000", "0.00"), ("70000", "1704.41"), ("200000", "12728.25")],
 )
-def test_the_started_engine_computes_sk428_line_66(salary: str, expected: str) -> None:
+def test_the_started_engine_computes_nu428_line_66(salary: str, expected: str) -> None:
     kinds = artifact_kinds()
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(NUNAVUT, 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),))

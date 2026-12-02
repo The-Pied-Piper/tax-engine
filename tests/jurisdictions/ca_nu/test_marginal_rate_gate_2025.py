@@ -1,5 +1,5 @@
 """The 2025 `ca-nu/marginal_rate_gate` dataset: a two-band gate that is 0 where a tax is 0.00 and
-1 where it is at least one cent, Nunavut's own copy of the British Columbia gate
+1 where it is at least one cent, Nunavut's own copy of the Saskatchewan gate
 (jurisdictions do not read each other's datasets).
 
 Not a printed form figure: no CRA text is quoted. The Nunavut return summary reads T1 line

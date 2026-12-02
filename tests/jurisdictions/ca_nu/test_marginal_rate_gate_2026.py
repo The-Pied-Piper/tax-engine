@@ -1,5 +1,5 @@
 """The 2026 `ca-nu/marginal_rate_gate` dataset: a two-band gate that is 0 where a tax is 0.00 and
-1 where it is at least one cent, Nunavut's own copy of the British Columbia gate
+1 where it is at least one cent, Nunavut's own copy of the Saskatchewan gate
 (jurisdictions do not read each other's datasets).
 
 Not a printed form figure: no CRA text is quoted. The Nunavut return summary reads T1 line
@@ -123,15 +123,13 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
 
 def test_the_2026_provisional_line_is_the_one_of_the_ontario_2026_files() -> None:
-    saskatchewan = nunavut_packages().roots()[Namespace("ca-nu")]
+    nunavut = nunavut_packages().roots()[Namespace("ca-nu")]
     ontario = Path(tax_engine.jurisdictions.ca_on.__file__).parent
-    saskatchewan_first = (
-        (saskatchewan / "parameters" / "marginal_rate_gate" / "2026.yaml")
-        .read_text()
-        .splitlines()[0]
+    nunavut_first = (
+        (nunavut / "parameters" / "marginal_rate_gate" / "2026.yaml").read_text().splitlines()[0]
     )
     ontario_first = (
         (ontario / "parameters" / "marginal_rate_gate" / "2026.yaml").read_text().splitlines()[0]
     )
 
-    assert saskatchewan_first == ontario_first
+    assert nunavut_first == ontario_first
