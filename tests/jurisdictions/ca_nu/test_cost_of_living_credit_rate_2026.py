@@ -10,7 +10,7 @@ from decimal import Decimal
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.rate import RATE, Rate
-from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
+from tax_engine.domain.parameters.rounding import NO_ROUNDING
 from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_nu.support import (
     nunavut_packages,
@@ -40,7 +40,7 @@ def test_2026_cost_of_living_credit_rate_value() -> None:
 def test_2026_cost_of_living_credit_rate_rounding_and_sources() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
+    assert data.rounding == NO_ROUNDING
     assert data.sources == SOURCES
 
 
