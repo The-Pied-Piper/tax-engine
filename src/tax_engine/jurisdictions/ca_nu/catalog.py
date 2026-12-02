@@ -76,8 +76,10 @@ NU479_BASIC_CREDIT_LINE_8 = AmountKind.declare(
 """Basic credit, Form NU479 Line 8 "Line 6 multiplied by the percentage from line 7 Basic credit
 (maximum $1,500)": 2% of the adjusted net income, at most $1,500. Supplied for T1 line 47900.
 
-Not triggered: lines 9 to 14 (the supplement for single parents) and lines 15 to 28 (the political
-contribution credit) are not built, so this is the whole credit the form supplies."""
+Not built: lines 9 to 14 (the supplement for single parents; the engine takes no single-parent
+fact, so a single parent with an adjusted net income over $60,000 would get up to $255.12 more) and
+lines 15 to 28 (the political contribution credit, always 0 for a salary-only filer). This is the
+basic credit only, not the form's total."""
 
 NU428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
     CATALOG, "nu428_bracket_lower_bound_line_3", non_negative=True

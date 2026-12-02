@@ -5,7 +5,8 @@
 # `ca/provincial_credits.amount`, the name the federal T1 reads for line 47900, which is after line
 # 43500, so the credit is not in the take-home.
 # Lines 9 to 14 (the supplement for single parents) are not built: they need a single-parent fact the
-# engine does not take. Lines 15 to 28 (the political contribution credit) are not built: they are
+# engine does not take, so a single parent with an adjusted net income over $60,000 is left up to
+# $255.12 short on T1 line 47900. Lines 15 to 28 (the political contribution credit) are not built: they are
 # always 0 for a salary-only filer. Line 14 and line 21 therefore have no step, and the export is
 # line 8.
 form:
