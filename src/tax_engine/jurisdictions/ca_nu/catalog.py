@@ -507,3 +507,58 @@ and the EI (T2204 line 16) per further dollar of salary, the sum of the federal 
 Nunavut marginal rate and the contribution rate (NU428 and T4127 print no surtax, health premium or
 low-income reduction), on the return summary. Calculated from the forms' rates, not printed on the
 form."""
+
+MARGINAL_NORTHERN_DEDUCTION_RATE = AmountKind.declare(
+    CATALOG, "marginal_northern_deduction_rate", non_negative=True
+)
+"""Fall in the taxable income per further dollar of salary through the Northern residents
+deduction (T2222 line 13, T1 line 25500): 20% of the part of the dollar left in the net income
+while the 20% limit of T2222 line 12 binds, otherwise 0. The federal form's export
+`ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate`, totalled
+into the return summary's own artifact. Not printed on the form."""
+
+MARGINAL_FEDERAL_BRACKET_COLUMN_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_bracket_column_rate", non_negative=True
+)
+"""Federal bracket rate of the column the taxable income falls in (T1 line 42900 bracket table).
+The federal form's export `ca/take_home_marginal_rates.marginal_federal_bracket_column_rate`,
+totalled into the return summary's own artifact. Not printed on the form."""
+
+MARGINAL_FEDERAL_GATE = AmountKind.declare(CATALOG, "marginal_federal_gate", non_negative=True)
+"""Federal gate: 0 where the basic federal tax (T1 line 42900) is 0.00 and 1 where it is at least
+one cent. The federal form's export `ca/take_home_marginal_rates.marginal_federal_gate`,
+totalled into the return summary's own artifact. Not printed on the form."""
+
+MARGINAL_NUNAVUT_NORTHERN_DEDUCTION_SLOPE = AmountKind.declare(
+    CATALOG, "marginal_nunavut_northern_deduction_slope", non_negative=True
+)
+"""Nunavut tax a further dollar of salary no longer pays because the Northern residents deduction
+rises with it: NU428 line 5 "Rate" times the fall in taxable income per dollar through the
+deduction. An exact product, not printed on the form."""
+
+MARGINAL_NUNAVUT_BRACKET_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_nunavut_bracket_rate_after_deduction", non_negative=True
+)
+"""Nunavut bracket rate on a further dollar of salary after the Northern residents deduction's
+slope, before the CPP base and EI credits. An exact difference, floored at zero, not printed
+on the form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_COLUMN_SLOPE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_column_slope", non_negative=True
+)
+"""Federal bracket column rate times the fall in taxable income per further dollar through the
+Northern residents deduction, before the federal gate. An exact product, not printed on the
+form."""
+
+MARGINAL_FEDERAL_NORTHERN_DEDUCTION_SLOPE = AmountKind.declare(
+    CATALOG, "marginal_federal_northern_deduction_slope", non_negative=True
+)
+"""Federal tax a further dollar of salary no longer pays because of the Northern residents
+deduction, counted only where the basic federal tax is above zero. An exact product, not
+printed on the form."""
+
+MARGINAL_FEDERAL_RATE_AFTER_DEDUCTION = AmountKind.declare(
+    CATALOG, "marginal_federal_rate_after_deduction", non_negative=True
+)
+"""Federal marginal rate on the take-home basis after the Northern residents deduction's slope.
+An exact difference, floored at zero, not printed on the form."""

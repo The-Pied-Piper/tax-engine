@@ -8,9 +8,14 @@ only where its own tax is above zero, through a gate: 0 where the tax is 0.00 an
 cent or more. Nunavut has no tax reduction, surtax, health premium or low-income reduction, so the
 Nunavut rate is the bracket rate after the credits times the gate on NU428 line 66.
 
-The Northern residents deduction is not claimed here (see test_return_take_home.py).
+A blank T2222 days is read as 365, so the Northern residents deduction (T1 line 25500) is in every
+figure (see test_return_take_home.py). While its 20% limit binds (net income under 40,150) a further
+dollar of salary also raises the deduction by 20% of the part left in the net income, so the
+federal and Nunavut rates have that slope taken off (`ca-nu/marginal_northern_deduction_rate` times
+the bracket rate; the federal column rate times the federal gate): the federal part of PARTS is the
+federal rate after that slope.
 
-By hand, 2025, no deduction: the net income rate is 0.99 (T1 line 22215 takes off 1% of a further
+By hand, 2025: the net income rate is 0.99 (T1 line 22215 takes off 1% of a further
 dollar of CPP); the credit-earning contribution rate is 0.0495 + 0.0164 = 0.0659 while EI is paid
 and 0.0495 after the EI maximum of $65,700, so the credit on them is 0.002636 or 0.00198.
 Nunavut: 4% x 0.99 - 0.002636 = 0.036964; 7% x 0.99 - 0.00198 = 0.06732 at $70,000. The brackets
@@ -36,7 +41,7 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 NUNAVUT = JurisdictionCode("CA-NU")
 RETURN = "ca-nu/return"
-FEDERAL = "ca-nu/marginal_federal_rate"
+FEDERAL = "ca-nu/marginal_federal_rate_after_deduction"
 NUNAVUT_RATE = "ca-nu/nunavut_marginal_rate"
 CONTRIBUTION = "ca-nu/marginal_contribution_rate"
 MARGINAL = "ca-nu/marginal_tax_rate"
@@ -66,29 +71,37 @@ PARTS = [
     ("100", "0", "0", "0", "0.0000"),
     # T2204 line 16 rises 1 for 1 between 2,000 and 2,033: the EI rate is 1.
     ("2001", "0", "0", "1", "1.0000"),
-    # Contributions only: CPP 4.95% + 1% and EI 1.64%, no basic federal tax yet.
-    ("18820.26", "0", "0", "0.0759", "0.0759"),
-    # Basic federal tax is first positive: 14.5% x 0.99 - 14.5% x 0.0659 = 0.1339945.
-    ("18820.27", "0.1339945", "0", "0.0759", "0.2099"),
-    # The credits cover the Nunavut tax (NU428 line 66 is 0.00) up to 20,631.94.
-    ("20000", "0.1339945", "0", "0.0759", "0.2099"),
-    ("20631.94", "0.1339945", "0", "0.0759", "0.2099"),
-    # NU428 line 66 is first positive: 4% x 0.99 - 4% x 0.0659 = 0.036964.
-    ("20631.95", "0.1339945", "0.036964", "0.0759", "0.2469"),
-    ("30000", "0.1339945", "0.036964", "0.0759", "0.2469"),
-    # Taxable income is 54,707.00 at 55,224.24 (column 1, 4%), a cent more of salary is column 2
+    # Contributions only: CPP 4.95% + 1% and EI 1.64%. The deduction (T1 line 25500) keeps the
+    # basic federal tax at 0 until 23,961.98 (the 20% limit of T2222 line 12 binds below net income
+    # 40,150).
+    ("20000", "0", "0", "0.0759", "0.0759"),
+    ("23961.98", "0", "0", "0.0759", "0.0759"),
+    # Basic federal tax is first positive: 14.5% x 0.99 - 14.5% x 0.0659 = 0.1339945 before the
+    # deduction, less the deduction's slope 14.5% x 0.2 x 0.99 = 0.02871 gives 0.1052845.
+    ("23961.99", "0.1052845", "0", "0.0759", "0.1812"),
+    # The credits cover the Nunavut tax (NU428 line 66 is 0.00) up to 26,267.52.
+    ("26267.52", "0.1052845", "0", "0.0759", "0.1812"),
+    # NU428 line 66 is first positive: 4% x 0.99 - 4% x 0.0659 = 0.036964, less the slope
+    # 4% x 0.2 x 0.99 = 0.00792 gives 0.029044.
+    ("26267.53", "0.1052845", "0.029044", "0.0759", "0.2102"),
+    ("30000", "0.1052845", "0.029044", "0.0759", "0.2102"),
+    # The 20% limit stops binding where the net income is 40,150 (T2222 line 12 = line 5 = 8,030):
+    # the slope is gone a cent above 40,520.17.
+    ("40520.17", "0.1052845", "0.029044", "0.0759", "0.2102"),
+    ("40520.18", "0.1339945", "0.036964", "0.0759", "0.2469"),
+    # Taxable income is 54,707.00 at 63,335.35 (column 1, 4%), a cent more of salary is column 2
     # (7%): 7% x 0.99 - 0.002636 = 0.066664.
-    ("55224.24", "0.1339945", "0.036964", "0.0759", "0.2469"),
-    ("55224.25", "0.1339945", "0.066664", "0.0759", "0.2766"),
+    ("63335.35", "0.1339945", "0.036964", "0.0759", "0.2469"),
+    ("63335.36", "0.1339945", "0.066664", "0.0759", "0.2766"),
     # Above the EI maximum of 65,700: CPP 4.95% + 1% only, so the credit is 4% x 0.0495.
     ("70000", "0.1957725", "0.06732", "0.0595", "0.3226"),
-    # Taxable income is 109,413.00 at 110,487.00, past the CPP maximums: 7%, then 9%.
-    ("110487", "0.205", "0.07", "0", "0.2750"),
-    ("110487.01", "0.205", "0.09", "0", "0.2950"),
-    # Taxable income is 177,881.00 at 178,955.00: 9%, then 11.5% (the federal 26% band ends at
-    # 177,882, so the federal rate is still 26% at both).
-    ("178955", "0.26", "0.09", "0", "0.3500"),
-    ("178955.01", "0.26", "0.115", "0", "0.3750"),
+    # Taxable income is 109,413.00 at 118,517.00, past the CPP maximums: 7%, then 9%.
+    ("118517", "0.205", "0.07", "0", "0.2750"),
+    ("118517.01", "0.205", "0.09", "0", "0.2950"),
+    # Taxable income is 177,881.00 at 186,985.00: 9%, then 11.5% (the federal rate there is 26%
+    # plus the basic personal amount's taper, 14.5% x 1,591 / 75,532 = 0.0030545).
+    ("186985", "0.2630542655", "0.09", "0", "0.3531"),
+    ("186985.01", "0.2630542655", "0.115", "0", "0.3781"),
     ("200000", "0.2930542655", "0.115", "0", "0.4081"),
 ]
 
@@ -109,7 +122,7 @@ def test_the_marginal_rate_parts_at_the_thresholds(
 
 @pytest.mark.parametrize(
     ("salary", "gate"),
-    [("20631.94", "0"), ("20631.95", "1"), ("30000", "1"), ("200000", "1")],
+    [("26267.52", "0"), ("26267.53", "1"), ("30000", "1"), ("200000", "1")],
 )
 def test_the_nunavut_gate_reads_nu428_line_66(salary: str, gate: str) -> None:
     summary = _return(salary)
@@ -120,7 +133,7 @@ def test_the_nunavut_gate_reads_nu428_line_66(salary: str, gate: str) -> None:
 
 @pytest.mark.parametrize(
     ("salary", "average"),
-    [("20000", "0.0734"), ("30000", "0.1304"), ("70000", "0.2127"), ("200000", "0.2931")],
+    [("20000", "0.0655"), ("30000", "0.0938"), ("70000", "0.1811"), ("200000", "0.2769")],
 )
 def test_the_average_rate_is_the_total_deductions_over_the_salary(
     salary: str, average: str
@@ -133,10 +146,10 @@ def test_the_average_rate_is_the_total_deductions_over_the_salary(
 @pytest.mark.parametrize(
     ("salary", "nunavut_tax", "average", "marginal"),
     [
-        ("20000", "0.00", "0.0706", "0.2052"),
-        ("30000", "331.01", "0.1265", "0.2422"),
-        ("70000", "2216.47", "0.2082", "0.3228"),
-        ("200000", "13456.29", "0.2905", "0.4079"),
+        ("20000", "0.00", "0.0654", "0.0758"),
+        ("30000", "93.13", "0.0908", "0.2065"),
+        ("70000", "1654.37", "0.1767", "0.3228"),
+        ("200000", "12532.84", "0.2743", "0.4079"),
     ],
 )
 def test_the_provisional_2026_year_composes_with_its_own_datasets(

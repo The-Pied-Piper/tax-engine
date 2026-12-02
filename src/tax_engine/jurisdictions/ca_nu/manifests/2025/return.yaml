@@ -43,7 +43,14 @@
 # steps. The age amount (NU428 line 10, Worksheet NU428) is an input of the credits form and the
 # worksheet is not built, so the filer is born in 1961 or later and no age term is in the rate.
 #
-# The last step adds the federal marginal rate, the Nunavut marginal rate and the contribution
+# The Northern residents deduction (Form T2222, T1 line 25500) falls on the taxable income as
+# the salary rises while its 20% limit binds (net income under 40,150): the federal form
+# `ca/take_home_marginal_rates_northern_residents` gives the fall in taxable income per further
+# dollar (`ca-nu/marginal_northern_deduction_rate`). Nunavut's bracket rate times it is taken off the
+# Nunavut bracket rate before the credits; the federal bracket column rate times it and times the
+# federal gate (0 where the basic federal tax is 0) is taken off the federal marginal rate.
+#
+# The last step adds the federal marginal rate (after that slope), the Nunavut marginal rate and the contribution
 # rate with core/sum into `ca-nu/marginal_tax_rate`; it is rounded half-up to 0.0001 like the
 # average rate, is not printed on the form and has no title or line.
 capabilities:
@@ -85,6 +92,24 @@ capabilities:
       records: ca/take_home_marginal_rates.marginal_contribution_rate
     produces:
       output: ca-nu/marginal_contribution_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates_northern_residents.marginal_northern_deduction_rate
+    produces:
+      output: ca-nu/marginal_northern_deduction_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_bracket_column_rate
+    produces:
+      output: ca-nu/marginal_federal_bracket_column_rate
+  - name: core/record_total
+    unit: core/percent
+    consumes:
+      records: ca/take_home_marginal_rates.marginal_federal_gate
+    produces:
+      output: ca-nu/marginal_federal_gate
   - name: core/rate_figure
     unit: core/percent
     params:
@@ -115,12 +140,30 @@ capabilities:
       rate: ca-nu/marginal_net_income_rate
     produces:
       output: ca-nu/marginal_nunavut_bracket_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/nunavut_bracket_rate_return
+      rate: ca-nu/marginal_northern_deduction_rate
+    produces:
+      output: ca-nu/marginal_nunavut_northern_deduction_slope
   - name: core/subtract_not_below_zero
     unit: core/percent
     params:
       rounding: ca-nu/exact_rounding
     consumes:
       amount: ca-nu/marginal_nunavut_bracket_rate
+      less: ca-nu/marginal_nunavut_northern_deduction_slope
+    produces:
+      output: ca-nu/marginal_nunavut_bracket_rate_after_deduction
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      amount: ca-nu/marginal_nunavut_bracket_rate_after_deduction
       less: ca-nu/marginal_nunavut_contribution_credit_rate
     produces:
       output: ca-nu/marginal_nunavut_rate_after_credits
@@ -147,13 +190,40 @@ capabilities:
       rate: ca-nu/nunavut_rate_gate
     produces:
       output: ca-nu/nunavut_marginal_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_federal_bracket_column_rate
+      rate: ca-nu/marginal_northern_deduction_rate
+    produces:
+      output: ca-nu/marginal_federal_northern_deduction_column_slope
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      base: ca-nu/marginal_federal_northern_deduction_column_slope
+      rate: ca-nu/marginal_federal_gate
+    produces:
+      output: ca-nu/marginal_federal_northern_deduction_slope
+  - name: core/subtract_not_below_zero
+    unit: core/percent
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      amount: ca-nu/marginal_federal_rate
+      less: ca-nu/marginal_federal_northern_deduction_slope
+    produces:
+      output: ca-nu/marginal_federal_rate_after_deduction
   - name: core/sum
     unit: core/percent
     params:
       rounding: ca/take_home_average_rate_rounding
     consumes:
       parts:
-      - ca-nu/marginal_federal_rate
+      - ca-nu/marginal_federal_rate_after_deduction
       - ca-nu/nunavut_marginal_rate
       - ca-nu/marginal_contribution_rate
     produces:

@@ -2909,15 +2909,15 @@
   "year": 2025,
   "salary": "70000",
   "figures": {
-   "income_tax": "9852.15",
+   "income_tax": "7643.90",
    "cpp_base": "3291.75",
    "cpp_enhanced": "665.00",
    "cpp2": "0.00",
    "ei": "1077.48"
   },
-  "income_tax": "9852.15",
-  "total_deductions": "14886.38",
-  "take_home": "55113.62",
+  "income_tax": "7643.90",
+  "total_deductions": "12678.13",
+  "take_home": "57321.87",
   "unit": {
    "name": "ca/cad",
    "placement": "before",
@@ -2927,7 +2927,7 @@
    "as_percentage": false
   },
   "average_tax_rate": {
-   "value": "0.2127",
+   "value": "0.1811",
    "unit": {
     "name": "core/percent",
     "placement": "after",
@@ -2975,7 +2975,7 @@
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
-    "lines": 6
+    "lines": 16
    },
    {
     "form": "ca/t2204",
@@ -2999,7 +2999,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 60
+    "lines": 51
    },
    {
     "form": "ca/t691",
@@ -3014,26 +3014,30 @@
     "lines": 51
    },
    {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
     "form": "ca-nu/return",
-    "lines": 15
+    "lines": 23
    }
   ],
-  "trace_sha256": "560722decc4cb7b889d3c56ecdb59d6d8b5d9216e8c512898f680a068fcba19c"
+  "trace_sha256": "44361f1e4cdd85c76307db441b0b2e2e543fc44e3f748e1e5702b48afc579e43"
  },
  {
   "jurisdiction": "CA-NU",
   "year": 2025,
   "salary": "250000",
   "figures": {
-   "income_tax": "73522.15",
+   "income_tax": "70270.00",
    "cpp_base": "3356.10",
    "cpp_enhanced": "678.00",
    "cpp2": "396.00",
    "ei": "1077.48"
   },
-  "income_tax": "73522.15",
-  "total_deductions": "79029.73",
-  "take_home": "170970.27",
+  "income_tax": "70270.00",
+  "total_deductions": "75777.58",
+  "take_home": "174222.42",
   "unit": {
    "name": "ca/cad",
    "placement": "before",
@@ -3043,7 +3047,7 @@
    "as_percentage": false
   },
   "average_tax_rate": {
-   "value": "0.3161",
+   "value": "0.3031",
    "unit": {
     "name": "core/percent",
     "placement": "after",
@@ -3115,15 +3119,15 @@
   "year": 2026,
   "salary": "70000",
   "figures": {
-   "income_tax": "9494.66",
+   "income_tax": "7286.41",
    "cpp_base": "3291.75",
    "cpp_enhanced": "665.00",
    "cpp2": "0.00",
    "ei": "1123.07"
   },
-  "income_tax": "9494.66",
-  "total_deductions": "14574.48",
-  "take_home": "55425.52",
+  "income_tax": "7286.41",
+  "total_deductions": "12366.23",
+  "take_home": "57633.77",
   "unit": {
    "name": "ca/cad",
    "placement": "before",
@@ -3133,7 +3137,7 @@
    "as_percentage": false
   },
   "average_tax_rate": {
-   "value": "0.2082",
+   "value": "0.1767",
    "unit": {
     "name": "core/percent",
     "placement": "after",
@@ -3181,7 +3185,7 @@
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
-    "lines": 6
+    "lines": 16
    },
    {
     "form": "ca/t2204",
@@ -3205,7 +3209,7 @@
    },
    {
     "form": "ca/t1_tax_and_credits",
-    "lines": 60
+    "lines": 51
    },
    {
     "form": "ca/t691",
@@ -3220,26 +3224,30 @@
     "lines": 51
    },
    {
+    "form": "ca/take_home_marginal_rates_northern_residents",
+    "lines": 8
+   },
+   {
     "form": "ca-nu/return",
-    "lines": 15
+    "lines": 23
    }
   ],
-  "trace_sha256": "6b556a483285d7f303000c4abd5aea98b433eb6a3601d06ff20f81daae6c930c"
+  "trace_sha256": "e72a6140a67ac1c73aa027d5f6a060429ecee68e005f2f5e215a5b1bec954f28"
  },
  {
   "jurisdiction": "CA-NU",
   "year": 2026,
   "salary": "250000",
   "figures": {
-   "income_tax": "72730.30",
+   "income_tax": "69478.15",
    "cpp_base": "3519.45",
    "cpp_enhanced": "711.00",
    "cpp2": "416.00",
    "ei": "1123.07"
   },
-  "income_tax": "72730.30",
-  "total_deductions": "78499.82",
-  "take_home": "171500.18",
+  "income_tax": "69478.15",
+  "total_deductions": "75247.67",
+  "take_home": "174752.33",
   "unit": {
    "name": "ca/cad",
    "placement": "before",
@@ -3249,7 +3257,7 @@
    "as_percentage": false
   },
   "average_tax_rate": {
-   "value": "0.3140",
+   "value": "0.3010",
    "unit": {
     "name": "core/percent",
     "placement": "after",

@@ -68,3 +68,4 @@ imports:
   - ca/t2222
   - ca/take_home_average_rate
   - ca/take_home_marginal_rates
+  - ca/take_home_marginal_rates_northern_residents
