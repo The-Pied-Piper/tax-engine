@@ -13,7 +13,7 @@
 # Nunavut at 31 December. Form T2222 (Northern residents deductions, feeding T1 line 25500) is
 # imported; its days of lines 1 and 2 are optional inputs, and a blank is read as 365 days each: a
 # full-year resident living alone in their own dwelling, no trips and no special work site (owner,
-# 2 Dec 2026), so the return includes the deduction.
+# 1 Dec 2026), so the return includes the deduction.
 #
 # The default form's export is T1 line 167, refund or balance owing (positive is owing, negative
 # is a refund). Nunavut uses the standard federal CPP and EI (no QPP), so Schedule 8 and T2204 are

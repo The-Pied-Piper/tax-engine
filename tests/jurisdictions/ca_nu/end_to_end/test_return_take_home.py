@@ -5,7 +5,7 @@ The registered engine (`build_tax_computation`) runs over the real Nunavut 2025 
 gross salary (`ca/employment_income`) the only input and every optional input left blank. A blank
 Form T2222 line 1 and line 2 (the days) is read as 365 each: the take-home assumption of a
 full-year resident living alone in their own dwelling, no trips and no special work site (owner,
-2 Dec 2026), so every figure below includes the Northern residents deduction (T1 line 25500). The
+1 Dec 2026), so every figure below includes the Northern residents deduction (T1 line 25500). The
 last test gives 0 and 0 days to show the figures without it.
 
 Form text (T1 General for Nunavut residents, CRA 5014-R): "Line 147 and line 42800: Provincial or

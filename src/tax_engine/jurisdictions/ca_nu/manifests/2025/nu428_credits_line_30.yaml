@@ -18,7 +18,7 @@ capabilities:
     produces:
       output: ca-nu/nu428_disability_amount_for_self_claimed_checked_line_30
   - name: core/credit_amount
-    title: "Disability amount for self if you claim it"
+    title: "Disability amount for self before the claim"
     params:
       amount: ca-nu/disability_amount_self
     produces:
