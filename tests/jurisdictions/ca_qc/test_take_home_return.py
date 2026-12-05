@@ -333,11 +333,11 @@ STEPS = {
         "produces": {"output": "ca-qc/average_tax_rate"},
     },
     "ca-qc/solidarity_credit": {
-        # The title is the heading fiche 110201 prints; the take-home answer lists it by it.
+        # The title is the name Schedule D (TP-1.D.D) prints.
         **_read(
             "ca-qc/solidarity_credit.solidarity_credit_after_reduction", "ca-qc/solidarity_credit"
         ),
-        "title": "Crédit d'impôt remboursable pour la solidarité",
+        "title": "Solidarity Tax Credit",
     },
 }
 

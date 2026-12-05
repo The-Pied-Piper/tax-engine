@@ -168,6 +168,67 @@ def test_trace_is_left_out_unless_asked_for(service: TakeHomeService) -> None:
     assert service.compute(request).trace is None
 
 
+def _listed(benefits: Any) -> list[tuple[str, str | None, str]]:
+    return [(b.title, b.reference, str(b.amount)) for b in benefits]
+
+
+def test_ontario_lists_its_three_return_benefits_with_zeros(service: TakeHomeService) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(20000)))
+    assert _listed(got.return_benefits) == [
+        ("Employment insurance (EI) overpayment", "45000", "0.00"),
+        ("Canada workers benefit (CWB)", "45300", "1633.00"),
+        ("Provincial or territorial credits", "47900", "0.00"),
+    ]
+    assert got.other_benefits == ()
+    assert all(b.unit.name == "ca/cad" for b in got.return_benefits)
+    at_seventy = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000)))
+    assert [str(b.amount) for b in at_seventy.return_benefits] == ["0.00", "0.00", "0.00"]
+
+
+def test_benefits_do_not_change_take_home(service: TakeHomeService) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(20000)))
+    assert got.take_home == Decimal("20000") - got.total_deductions
+    assert got.take_home == Decimal("18532.16")
+
+
+def test_british_columbia_take_home_is_unchanged_by_its_lists(service: TakeHomeService) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-BC"), 2025, Decimal(70000)))
+    assert got.take_home == Decimal("54217.74")
+    assert [b.reference for b in got.return_benefits] == ["45000", "45300", "47900"]
+
+
+def test_nunavut_cost_of_living_credit_shows_in_provincial_credits(
+    service: TakeHomeService,
+) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-NU"), 2025, Decimal(70000)))
+    assert _listed(got.return_benefits)[2] == (
+        "Provincial or territorial credits",
+        "47900",
+        "1386.70",
+    )
+
+
+def test_quebec_lists_its_own_return_and_other_benefits(service: TakeHomeService) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-QC"), 2025, Decimal(20000)))
+    assert _listed(got.return_benefits) == [
+        ("Net EI overpayment", "45100", "0.00"),
+        ("Refundable medical expense supplement", "45200", "0.00"),
+        ("Canada workers benefit (CWB)", "45300", "2679.07"),
+        ("Tax credits respecting the work premium", "456", "584.02"),
+    ]
+    assert _listed(got.other_benefits) == [("Solidarity Tax Credit", None, "363.00")]
+    assert got.take_home == Decimal("18455.19")
+    at_seventy = service.compute(TakeHomeRequest(JurisdictionCode("CA-QC"), 2025, Decimal(70000)))
+    assert [str(b.amount) for b in at_seventy.return_benefits] == ["0.00"] * 4
+    assert [str(b.amount) for b in at_seventy.other_benefits] == ["0.00"]
+
+
+def test_ontario_at_2010_lists_the_ei_overpayment(service: TakeHomeService) -> None:
+    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(2010)))
+    assert [str(b.amount) for b in got.return_benefits][0] == "22.96"
+    assert got.return_benefits[0].title == "Employment insurance (EI) overpayment"
+
+
 class _WithoutTakeHome:
     """The real jurisdictions, each manifest as if it declared no take-home figures."""
 
@@ -493,60 +554,3 @@ def test_concurrent_callers_of_a_cold_key_read_once() -> None:
         results = list(pool.map(run, range(workers)))
     assert results == [Decimal("53468.68")] * workers
     assert counting.calls == [JurisdictionCode("CA-ON")]
-
-
-def _listed(benefits: Any) -> list[tuple[str, str | None, str]]:
-    return [(b.title, b.reference, str(b.amount)) for b in benefits]
-
-
-def test_ontario_lists_its_three_return_benefits_with_zeros(service: TakeHomeService) -> None:
-    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(20000)))
-    assert _listed(got.return_benefits) == [
-        ("Employment insurance (EI) overpayment", "45000", "0.00"),
-        ("Canada workers benefit (CWB)", "45300", "1633.00"),
-        ("Provincial or territorial credits", "47900", "0.00"),
-    ]
-    assert got.other_benefits == ()
-    assert all(b.unit.name == "ca/cad" for b in got.return_benefits)
-    at_seventy = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000)))
-    assert [str(b.amount) for b in at_seventy.return_benefits] == ["0.00", "0.00", "0.00"]
-
-
-def test_benefits_do_not_change_take_home(service: TakeHomeService) -> None:
-    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(20000)))
-    assert got.take_home == Decimal("20000") - got.total_deductions
-    assert got.take_home == Decimal("18532.16")
-
-
-def test_british_columbia_take_home_is_unchanged_by_its_lists(service: TakeHomeService) -> None:
-    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-BC"), 2025, Decimal(70000)))
-    assert got.take_home == Decimal("54217.74")
-    assert [b.reference for b in got.return_benefits] == ["45000", "45300", "47900"]
-
-
-def test_nunavut_cost_of_living_credit_shows_in_provincial_credits(
-    service: TakeHomeService,
-) -> None:
-    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-NU"), 2025, Decimal(70000)))
-    assert _listed(got.return_benefits)[2] == (
-        "Provincial or territorial credits",
-        "47900",
-        "1386.70",
-    )
-
-
-def test_quebec_lists_its_own_return_and_other_benefits(service: TakeHomeService) -> None:
-    got = service.compute(TakeHomeRequest(JurisdictionCode("CA-QC"), 2025, Decimal(20000)))
-    assert _listed(got.return_benefits) == [
-        ("Net EI overpayment", "45100", "0.00"),
-        ("Refundable medical expense supplement", "45200", "0.00"),
-        ("Canada workers benefit (CWB)", "45300", "2679.07"),
-        ("Tax credits respecting the work premium", "456", "584.02"),
-    ]
-    assert _listed(got.other_benefits) == [
-        ("Crédit d'impôt remboursable pour la solidarité", None, "363.00")
-    ]
-    assert got.take_home == Decimal("18455.19")
-    at_seventy = service.compute(TakeHomeRequest(JurisdictionCode("CA-QC"), 2025, Decimal(70000)))
-    assert [str(b.amount) for b in at_seventy.return_benefits] == ["0.00"] * 4
-    assert [str(b.amount) for b in at_seventy.other_benefits] == ["0.00"]
