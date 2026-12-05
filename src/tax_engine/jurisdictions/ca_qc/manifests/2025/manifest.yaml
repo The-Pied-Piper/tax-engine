@@ -31,6 +31,8 @@ capabilities: []
 # drug insurance premium) less the refundable Quebec abatement (line 44000), which counts as reducing
 # the tax (Umar, 25 Nov 2026). The pension plan figures are Schedule 8's, read at the Quebec rate; EI
 # is T2204 at the Quebec rate; the QPIP premium is 5005-R line 91. The marginal tax rate is the return's own (see `return.yaml`).
+# The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
+# counts toward the take-home.
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca-qc/return, kind: ca-qc/income_tax_after_abatement}
@@ -42,6 +44,13 @@ take_home:
     qpip: {form: ca-qc/ppip_premium, kind: ca-qc/ppip_premiums_paid}
   average_tax_rate: {form: ca-qc/return, kind: ca-qc/average_tax_rate}
   marginal_tax_rate: {form: ca-qc/return, kind: ca-qc/marginal_tax_rate}
+  return_benefits:
+    - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/net_ei_overpayment_line_159}
+    - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/refundable_medical_expense_supplement_line_160}
+    - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/cwb_line_161}
+    - {form: ca-qc/tp1_totals, kind: ca-qc/tp1_work_premium_tax_credits_line_456}
+  other_benefits:
+    - {form: ca-qc/return, kind: ca-qc/solidarity_credit}
 imports:
   # Quebec prints its own Schedule 8 (5005-S8): the shared form reads the Quebec line 11 dataset
   # (5.4%, maximum $3,661.20) instead of the federal one, and the age test of line A condition c)

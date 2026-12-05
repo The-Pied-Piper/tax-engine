@@ -272,6 +272,8 @@ application layer names none, the manifest does. It is a mapping with all of the
 | `deductions` | The other figures taken off the salary, each under the name its answer carries (`cpp_base`, `ei`, ...). |
 | `average_tax_rate` | Optional: the average rate of the take-home basis, total deductions over salary, which must have a unit. It is a step of the return (a `core/divide` rounded by `ca/take_home_average_rate_rounding`). A jurisdiction whose return does not compute it leaves it out, and its answer has none. |
 | `marginal_tax_rate` | Optional: the marginal rate of the take-home basis (income tax, CPP, CPP2 and EI), which must have a unit. It is a step of the return (a `core/sum` of the part rates, rounded by `ca/take_home_average_rate_rounding` like the average rate). A jurisdiction whose return does not compute it leaves it out, and its answer has none. |
+| `return_benefits` | Optional: this jurisdiction's own list of the parts of its return that are money paid to the person (T1 line 48200's lines 45000, 45300 and 47900; Quebec's lines 159 to 161 and the work premium), each a figure. Every figure is listed with its title and line as its form prints them, at 0.00 when the person gets nothing (a blank line included). Nothing in it is taken off the salary or counts toward the take-home. Each jurisdiction defines its own; a jurisdiction that leaves it out has an empty list. |
+| `other_benefits` | Optional: the same, for money paid outside the return (Quebec's solidarity credit). |
 
 A figure is `{form: <form name>, kind: <artifact identifier>}`: the form whose worksheet holds it and
 its kind. The form must be one of the manifest's, the kinds registered, and the salary an amount;

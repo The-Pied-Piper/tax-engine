@@ -332,9 +332,13 @@ STEPS = {
         },
         "produces": {"output": "ca-qc/average_tax_rate"},
     },
-    "ca-qc/solidarity_credit": _read(
-        "ca-qc/solidarity_credit.solidarity_credit_after_reduction", "ca-qc/solidarity_credit"
-    ),
+    "ca-qc/solidarity_credit": {
+        # The title is the name Schedule D (TP-1.D.D) prints.
+        **_read(
+            "ca-qc/solidarity_credit.solidarity_credit_after_reduction", "ca-qc/solidarity_credit"
+        ),
+        "title": "Solidarity Tax Credit",
+    },
 }
 
 

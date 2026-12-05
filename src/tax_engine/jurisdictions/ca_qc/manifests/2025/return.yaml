@@ -159,6 +159,7 @@ capabilities:
     produces:
       output: ca-qc/average_tax_rate
   - name: core/record_total
+    title: "Solidarity Tax Credit"
     unit: ca/cad
     consumes:
       records: ca-qc/solidarity_credit.solidarity_credit_after_reduction

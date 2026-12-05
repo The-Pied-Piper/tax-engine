@@ -40,6 +40,8 @@ outputs:
 capabilities: []
 # Where the take-home answer reads its figures (the caller gives the salary and nothing else): the
 # income tax is T1 line 43500, CPP and EI come from their own forms, and the rates are this return's.
+# The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
+# counts toward the take-home.
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca/t1_tax_and_credits, kind: ca/total_payable}
@@ -50,6 +52,10 @@ take_home:
     ei: {form: ca/t2204, kind: ca/t2204_line_16}
   average_tax_rate: {form: ca-nu/return, kind: ca-nu/average_tax_rate}
   marginal_tax_rate: {form: ca-nu/return, kind: ca-nu/marginal_tax_rate}
+  return_benefits:
+    - {form: ca/t1_tax_and_credits, kind: ca/ei_overpayment_line_45000}
+    - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
+    - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income
