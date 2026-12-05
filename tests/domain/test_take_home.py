@@ -82,3 +82,46 @@ def test_a_figure_is_read_off_the_one_worksheet_of_its_form() -> None:
         FigureReference("ca/t1_tax_and_credits", "ca/total_payable").read(
             {"ca/t1_tax_and_credits": ()}, manifest.kinds
         )
+
+
+def test_a_benefit_is_read_with_its_title_line_and_unit() -> None:
+    manifest = real_manifest("CA-ON")
+    sheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(20000)),)
+        )
+    )
+    got = FigureReference("ca/t1_tax_and_credits", "ca/cwb_line_45300").read_benefit(
+        sheets, manifest.kinds
+    )
+    assert got.title == "Canada workers benefit (CWB)"
+    assert got.reference == "45300"
+    assert got.amount == D("1633.00")
+    assert got.unit == CAD
+
+
+def test_a_benefit_line_left_blank_is_listed_as_zero() -> None:
+    manifest = real_manifest("CA-ON")
+    sheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(20000)),)
+        )
+    )
+    got = FigureReference("ca/t1_tax_and_credits", "ca/provincial_credits_line_47900").read_benefit(
+        sheets, manifest.kinds
+    )
+    assert str(got.amount) == "0.00"
+    assert got.unit == CAD
+
+
+def test_a_benefit_the_form_gives_no_title_is_refused() -> None:
+    manifest = real_manifest("CA-ON")
+    sheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(20000)),)
+        )
+    )
+    with pytest.raises(InvalidManifestError, match="has no title"):
+        FigureReference("ca-on/return", "ca-on/average_tax_rate").read_benefit(
+            sheets, manifest.kinds
+        )

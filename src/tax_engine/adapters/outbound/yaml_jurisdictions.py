@@ -654,10 +654,13 @@ class YamlJurisdictionSource:
     @staticmethod
     def _take_home(node: YamlNode) -> TakeHomeFigures:
         """The take-home declaration: the salary kind, the income tax, the other deductions by
-        name, and the two rates, each figure as the form that exports it and its kind."""
+        name, the two rates and the two benefit lists, each figure as the form that exports it
+        and its kind."""
         node.require_mapping(
             frozenset({"salary", "income_tax", "deductions"}),
-            optional=frozenset({"average_tax_rate", "marginal_tax_rate"}),
+            optional=frozenset(
+                {"average_tax_rate", "marginal_tax_rate", "return_benefits", "other_benefits"}
+            ),
         )
 
         def reference(figure: YamlNode) -> FigureReference:
@@ -671,6 +674,10 @@ class YamlJurisdictionSource:
             found = node.optional_field(key)
             return None if found is None else reference(found)
 
+        def optional_references(key: str) -> tuple[FigureReference, ...]:
+            found = node.optional_field(key)
+            return () if found is None else tuple(reference(entry) for entry in found.items())
+
         return TakeHomeFigures(
             salary=node.field("salary").require_non_empty_string(),
             income_tax=reference(node.field("income_tax")),
@@ -679,6 +686,8 @@ class YamlJurisdictionSource:
             ),
             average_tax_rate=optional_reference("average_tax_rate"),
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
+            return_benefits=optional_references("return_benefits"),
+            other_benefits=optional_references("other_benefits"),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:

@@ -11,8 +11,9 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
+from typing import Any
 
-from tax_engine.domain.artifact import ArtifactRegistry
+from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
 from tax_engine.domain.unit import Unit
 from tax_engine.domain.worksheet import Worksheet
@@ -26,6 +27,16 @@ class FigureValue:
 
     amount: Decimal
     unit: Unit | None
+
+
+@dataclass(frozen=True, slots=True)
+class BenefitValue:
+    """A benefit as listed: the form's title and line for it, its exact amount and its unit."""
+
+    title: str
+    reference: str | None
+    amount: Decimal
+    unit: Unit
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,15 +54,43 @@ class FigureReference:
         Raises InvalidManifestError if the form does not have exactly one worksheet or the figure
         is not a decimal.
         """
+        artifact = self._artifact(sheets, kinds)
+        if not isinstance(artifact.value, Decimal):
+            raise InvalidManifestError(f"take_home: {self.kind!r} is not a decimal")
+        return FigureValue(artifact.value, artifact.unit)
+
+    def _artifact(
+        self, sheets: Mapping[str, Sequence[Worksheet]], kinds: ArtifactRegistry
+    ) -> Artifact[Any]:
         found = sheets[self.form]
         if len(found) != 1:
             raise InvalidManifestError(
                 f"take_home: form {self.form!r} has {len(found)} worksheets, not one"
             )
-        artifact = found[0].get(kinds.kind(self.kind))
-        if not isinstance(artifact.value, Decimal):
-            raise InvalidManifestError(f"take_home: {self.kind!r} is not a decimal")
-        return FigureValue(artifact.value, artifact.unit)
+        return found[0].get(kinds.kind(self.kind))
+
+    def read_benefit(
+        self, sheets: Mapping[str, Sequence[Worksheet]], kinds: ArtifactRegistry
+    ) -> BenefitValue:
+        """The figure as a listed benefit: its title and line as its form prints them.
+
+        A line left blank is listed as 0.00, since a benefit the person gets nothing of is still
+        listed. Raises InvalidManifestError as `read` does, and if the form gives the figure no
+        title or the figure has no unit.
+        """
+        artifact = self._artifact(sheets, kinds)
+        if artifact.is_blank:
+            value = FigureValue(CENTS * 0, artifact.unit)
+        else:
+            value = self.read(sheets, kinds)
+        sheet = sheets[self.form][0]
+        label = kinds.kind(self.kind).label
+        title = sheet.title(label)
+        if title is None:
+            raise InvalidManifestError(f"take_home: {self.kind!r} has no title in {self.form!r}")
+        if value.unit is None:
+            raise InvalidManifestError(f"take_home: {self.kind!r} has no unit")
+        return BenefitValue(title, sheet.reference(label), value.amount, value.unit)
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +101,11 @@ class TakeHomeFigures:
     name; `deductions` are the other figures taken off the salary, each under the name its answer
     carries. The total taken off the salary is `income_tax` plus every one of them. The marginal
     rates are declared only where the jurisdiction's return computes them.
+
+    `return_benefits` and `other_benefits` are the jurisdiction's own lists of money paid to the
+    person (parts of the return's refundable credits, and benefits paid outside the return), each
+    entry listed with its title and line. Nothing in them is taken off the salary or counts toward
+    the take-home.
     """
 
     salary: str
@@ -69,11 +113,15 @@ class TakeHomeFigures:
     deductions: tuple[tuple[str, FigureReference], ...]
     average_tax_rate: FigureReference | None = None
     marginal_tax_rate: FigureReference | None = None
+    return_benefits: tuple[FigureReference, ...] = ()
+    other_benefits: tuple[FigureReference, ...] = ()
 
     INCOME_TAX = "income_tax"
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "deductions", tuple(self.deductions))
+        object.__setattr__(self, "return_benefits", tuple(self.return_benefits))
+        object.__setattr__(self, "other_benefits", tuple(self.other_benefits))
         names = [name for name, _ in self.deductions]
         for name in names:
             if names.count(name) > 1 or name == self.INCOME_TAX:
@@ -86,11 +134,13 @@ class TakeHomeFigures:
 
     @property
     def references(self) -> tuple[FigureReference, ...]:
-        """Every figure that is read, the rates included."""
+        """Every figure that is read, the rates and the benefits included."""
         rates = (self.average_tax_rate, self.marginal_tax_rate)
         return (
             *(reference for _, reference in self.figures),
             *(rate for rate in rates if rate is not None),
+            *self.return_benefits,
+            *self.other_benefits,
         )
 
 

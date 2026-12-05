@@ -39,6 +39,16 @@ class DeductionFigure:
 
 
 @dataclass(frozen=True, slots=True)
+class Benefit:
+    """One money part paid to the person: the form's title and line, its amount and its unit."""
+
+    title: str
+    reference: str | None
+    amount: Decimal
+    unit: UnitDescription
+
+
+@dataclass(frozen=True, slots=True)
 class TraceEntry:
     """One line of a form's trace, as shown: the figure it is about, its amount and its sentence."""
 
@@ -65,8 +75,10 @@ class TakeHomeResult:
     the take-home plain sums of the figures.
 
     `figures` holds the income tax then each deduction, as computed; `income_tax` is the first of
-    them. A rate is `None` where the jurisdiction declares none; `trace` is `None`
-    unless it was asked for.
+    them. `return_benefits` and `other_benefits` are the jurisdiction's own lists, every declared
+    part listed (zeros included) and none counted in the take-home; both are empty where the
+    jurisdiction declares none. A rate is `None` where the jurisdiction declares none; `trace` is
+    `None` unless it was asked for.
     """
 
     salary: Decimal
@@ -77,4 +89,6 @@ class TakeHomeResult:
     unit: UnitDescription
     average_tax_rate: Rate | None
     marginal_tax_rate: Rate | None
+    return_benefits: tuple[Benefit, ...]
+    other_benefits: tuple[Benefit, ...]
     trace: tuple[FormTrace, ...] | None
