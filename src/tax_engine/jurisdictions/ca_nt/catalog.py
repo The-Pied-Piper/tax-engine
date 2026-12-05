@@ -682,3 +682,169 @@ MARGINAL_FEDERAL_RATE_AFTER_DEDUCTION = AmountKind.declare(
 )
 """Federal marginal rate after the northern residents deduction: the federal form's marginal rate
 less the tax the deduction takes off. An exact difference, not printed on the form."""
+
+NT479_NET_INCOME_LINE_1 = AmountKind.declare(CATALOG, "nt479_net_income_line_1", non_negative=True)
+"""Net income, Form NT479 Line 1 "Amount from line 23600 of your return": the T1 net income."""
+
+NT479_AMOUNT_CLAIMED_LINE_24400 = AmountKind.declare(
+    CATALOG, "nt479_amount_claimed_line_24400", non_negative=True
+)
+"""Amount claimed on line 24400 of the return, Form NT479 Line 2 "Enter the total of amounts claimed
+on line 24400 and line 25000 of your return": the optional T1 line 24400, 0 when blank. A part of
+line 2, not a printed line."""
+
+NT479_AMOUNT_CLAIMED_LINE_25000 = AmountKind.declare(
+    CATALOG, "nt479_amount_claimed_line_25000", non_negative=True
+)
+"""Amount claimed on line 25000 of the return, Form NT479 Line 2 "Enter the total of amounts claimed
+on line 24400 and line 25000 of your return": the optional T1 line 25000, 0 when blank. A part of
+line 2, not a printed line."""
+
+NT479_AMOUNTS_CLAIMED_LINE_2 = AmountKind.declare(
+    CATALOG, "nt479_amounts_claimed_line_2", non_negative=True
+)
+"""Amounts claimed, Form NT479 Line 2 "Enter the total of amounts claimed on line 24400 and line
+25000 of your return": the two optional T1 deductions added, 0 when both are blank."""
+
+NT479_NET_INCOME_LESS_AMOUNTS_CLAIMED_LINE_3 = AmountKind.declare(
+    CATALOG, "nt479_net_income_less_amounts_claimed_line_3", non_negative=True
+)
+"""Net income less amounts claimed, Form NT479 Line 3 "Line 1 minus line 2 (if negative, enter
+"0")": line 1 less line 2, floored at 0."""
+
+NT479_FOREIGN_INCOME_EXEMPT_UNDER_TREATY_LINE_4 = AmountKind.declare(
+    CATALOG, "nt479_foreign_income_exempt_under_treaty_line_4", non_negative=True
+)
+"""Foreign income exempt under a tax treaty, Form NT479 Line 4 "Line 4 and line 62450: Amount
+claimed for foreign income from line 25600 of your return that is exempt under a tax treaty": the
+optional T1 line 25600, 0 when blank."""
+
+NT479_ADJUSTED_NET_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "nt479_adjusted_net_income_line_5", non_negative=True
+)
+"""Adjusted net income, Form NT479 Line 5 "Line 3 minus line 4 (if negative, enter "0") Adjusted net
+income": line 3 less line 4, floored at 0. Line 6 (a copy) reads it, and the credit is worked out
+from the column it falls in."""
+
+NT479_BRACKET_LOWER_BOUND_LINE_7 = AmountKind.declare(
+    CATALOG, "nt479_bracket_lower_bound_line_7", non_negative=True
+)
+"""Lower bound of the column, Form NT479 line 7 "Line 7: 0.00" (12,000.00; 48,000.00): the figure
+printed on line 7 of the column of lines 6 to 12 that line 5 falls in."""
+
+NT479_ADJUSTED_NET_INCOME_OVER_LOWER_BOUND_LINE_8 = AmountKind.declare(
+    CATALOG, "nt479_adjusted_net_income_over_lower_bound_line_8", non_negative=True
+)
+"""Adjusted net income over the lower bound, Form NT479 line 8 "Line 6 minus line 7 (cannot be
+negative)": line 5 less line 7, floored at 0."""
+
+NT479_BRACKET_RATE_LINE_9 = AmountKind.declare(
+    CATALOG, "nt479_bracket_rate_line_9", non_negative=True
+)
+"""Rate of the column, Form NT479 line 9 "Line 9: Rate 2.6%" (1.25%; 1%): the printed rate of the
+column of lines 6 to 12 that line 5 falls in."""
+
+NT479_CREDIT_ON_EXCESS_LINE_10 = AmountKind.declare(
+    CATALOG, "nt479_credit_on_excess_line_10", non_negative=True
+)
+"""Credit on the excess, Form NT479 line 10 "Line 8 multiplied by the percentage from line 9": line
+8 times the rate of line 9, rounded half-up to the cent."""
+
+NT479_BRACKET_CREDIT_AT_START_LINE_11 = AmountKind.declare(
+    CATALOG, "nt479_bracket_credit_at_start_line_11", non_negative=True
+)
+"""Credit at the start of the column (the engine's description; the form prints no title for line
+11), Form NT479 line 11 "Line 11: 0.00" (312.00; 762.00): the figure printed on line 11 of the
+column that line 5 falls in."""
+
+NT479_CREDIT_LINE_12 = AmountKind.declare(CATALOG, "nt479_credit_line_12", non_negative=True)
+"""Credit, Form NT479 line 12 "Line 10 plus line 11": the credit on the excess plus the figure at
+the start of the column, before the maximum."""
+
+NT479_BASIC_CREDIT_LINE_13 = AmountKind.declare(
+    CATALOG, "nt479_basic_credit_line_13", non_negative=True
+)
+"""Basic credit for self, Form NT479 line 13 "Line 13 and line 62460: Enter the amount from line 12
+or $942, whichever applies. Basic credit for self (maximum $942)": line 12, at most $942."""
+
+NT479_BASIC_SUPPLEMENT_FOR_SELF_LINE_14 = AmountKind.declare(
+    CATALOG, "nt479_basic_supplement_for_self_line_14", non_negative=True
+)
+"""Basic supplement for self, Form NT479 line 14 "Line 14: Basic supplement for self 350.00": the
+printed figure, from the `ca-nt/cost_of_living_supplement_self` dataset."""
+
+NT479_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_15 = CountKind.declare(
+    CATALOG, "nt479_spouse_or_common_law_partner_line_15", non_negative=True
+)
+"""Had a spouse or common-law partner, Form NT479 line 15 "Line 15 and line 62470: If you had a
+spouse or common-law partner on December 31, 2025, enter $350. If not, enter "0"": the filer's
+answer, 1 for yes and 0 for no, an optional input; read as blank when left out."""
+
+NT479_SPOUSE_OR_COMMON_LAW_PARTNER_CHECKED_LINE_15 = CountKind.declare(
+    CATALOG, "nt479_spouse_or_common_law_partner_checked_line_15", non_negative=True
+)
+"""Had a spouse or common-law partner, checked, Form NT479 line 15: the answer with a blank read as
+0, refused above 1 so the amount cannot be claimed twice."""
+
+NT479_SUPPLEMENT_FOR_SPOUSE_CLAIM_LINE_15 = AmountKind.declare(
+    CATALOG, "nt479_supplement_for_spouse_claim_line_15", non_negative=True
+)
+"""Supplement for spouse claim, Form NT479 line 15 "enter $350": the printed figure, from the
+`ca-nt/cost_of_living_supplement_spouse` dataset. Not a printed line."""
+
+NT479_SUPPLEMENT_FOR_SPOUSE_LINE_15 = AmountKind.declare(
+    CATALOG, "nt479_supplement_for_spouse_line_15", non_negative=True
+)
+"""Supplement for spouse or common-law partner, Form NT479 line 15 "If you had a spouse or
+common-law partner on December 31, 2025, enter $350. If not, enter "0"": the printed 350 when the
+answer is 1, 0.00 otherwise."""
+
+NT479_SUPPLEMENT_LINE_16 = AmountKind.declare(
+    CATALOG, "nt479_supplement_line_16", non_negative=True
+)
+"""Supplement, Form NT479 line 16 "Line 14 plus line 15": the basic supplement for self plus the
+supplement for a spouse or common-law partner."""
+
+NT479_SPOUSE_BASIC_CREDIT_LINE_18 = AmountKind.declare(
+    CATALOG, "nt479_spouse_basic_credit_line_18", non_negative=True
+)
+"""Basic credit for self from the spouse's Form NT479, Form NT479 line 18 "Line 18 and line 62480:
+If you had a spouse or common-law partner on December 31, 2025, enter the basic credit for self from
+their Form NT479. If not, enter "0"": the amount as the filer gives it, an optional input; a blank
+input is read as blank."""
+
+NT479_BASIC_CREDITS_LINE_19 = AmountKind.declare(
+    CATALOG, "nt479_basic_credits_line_19", non_negative=True
+)
+"""Basic credits, Form NT479 line 19 "Line 17 plus line 18": the basic credit for self (line 17 is a
+copy of line 13) plus the spouse's, 0 when line 18 is blank."""
+
+NT479_SUPPLEMENT_BEFORE_AGE_CONDITION = AmountKind.declare(
+    CATALOG, "nt479_supplement_before_age_condition", non_negative=True
+)
+"""Supplement before the age condition, Form NT479 line 20 "Line 16 minus line 19 (if negative,
+enter "0")": line 16 less line 19, floored at 0, before the under 18
+condition. Not a printed line."""
+
+NT479_AGE_18_OR_OLDER = CountKind.declare(CATALOG, "nt479_age_18_or_older", non_negative=True)
+"""Aged 18 or older at the end of the year as Form NT479 line 20 reads it ("If you were under 18
+years of age on December 31, 2025, enter "0" on line 20"): the T1's `ca/age_18_or_older` (worked out
+once there from the year of birth), taken from the export of `ca/t1_lines_copied_by_provinces` by
+`core/first_record_count`: 1 or 0, blank when the year is blank."""
+
+NT479_COST_OF_LIVING_SUPPLEMENT_LINE_20 = AmountKind.declare(
+    CATALOG, "nt479_cost_of_living_supplement_line_20", non_negative=True
+)
+"""Cost of living tax credit supplement, Form NT479 line 20 "Line 20 and line 62490: Line 16 minus
+line 19 (if negative, enter "0") Cost of living tax credit supplement": line 16 less line 19, 0 for
+a filer under 18.
+
+Not built: the condition that the filer's spouse or common-law partner claimed the supplement for
+the family; that choice is not an input here."""
+
+NT479_NORTHWEST_TERRITORIES_CREDIT_LINE_21 = AmountKind.declare(
+    CATALOG, "nt479_northwest_territories_credit_line_21", non_negative=True
+)
+"""Northwest Territories credit, Form NT479 line 21 "Line 21 and line 62510: Line 13 plus line 20
+Enter this amount on line 47900 of your return. Northwest Territories credit (maximum $942)": the
+basic credit plus the supplement. Supplied for T1 line 47900."""

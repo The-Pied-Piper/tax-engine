@@ -1,0 +1,11 @@
+# Northwest Territories cost of living tax credit, basic credit maximum, 2025 tax year (Form NT479 line 13 and line 62460): "Enter the amount from line 12 or $942, whichever applies. Basic credit for self (maximum $942)".
+# A ceiling on line 12, not a refusal; the printed "$66,000 or more, enter $942" gives the same figure, since column 3 reaches 942.00 at exactly 66,000. A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/cost_of_living_credit_maximum
+tax_year: 2025
+kind: amount
+title: "cost of living credit maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-tc/5012-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "942"
