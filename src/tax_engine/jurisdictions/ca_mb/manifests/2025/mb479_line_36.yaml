@@ -1,0 +1,24 @@
+# MB479 (2025) line 36. Form MB479 (CRA 5007-TC): "Line 36: Enter whichever is more: amount from
+# line 35 or $47.91." Two steps. The first, core/credit_amount, supplies the printed 47.91 from the
+# `ca-mb/renters_credit_monthly_minimum` dataset; it is not a line of the form, so it has no
+# reference and a plain-words title. The second, core/greater_of, is line 36: line 35 or the 47.91,
+# whichever is more, never rounded.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Monthly minimum"
+    unit: ca/cad
+    params:
+      amount: ca-mb/renters_credit_monthly_minimum
+    produces:
+      output: ca-mb/mb479_renters_monthly_minimum
+  - name: core/greater_of
+    reference: "36"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-mb/mb479_renters_monthly_amount_line_35
+        - ca-mb/mb479_renters_monthly_minimum
+    produces:
+      output: ca-mb/mb479_renters_monthly_credit_line_36

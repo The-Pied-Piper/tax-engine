@@ -1,0 +1,17 @@
+# MB479 (2025) line 33. Form MB479 (CRA 5007-TC): "Line 33: Line 31 minus line 32 =". One step,
+# core/subtract: line 31 less line 32, rounded half-up to the cent. The form prints no floor for the
+# line and none is needed (line 32 is at most 328.57, line 31 is 903.57), so it is not subtracted
+# "not below zero". The form prints no title for the line, so the step is untitled.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/subtract
+    reference: "33"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_renters_base_amount_line_31
+      less: ca-mb/mb479_renters_family_income_reduction_line_32
+    produces:
+      output: ca-mb/mb479_renters_base_less_reduction_line_33

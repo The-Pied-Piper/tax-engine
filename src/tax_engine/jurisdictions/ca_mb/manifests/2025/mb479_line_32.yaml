@@ -1,0 +1,36 @@
+# MB479 (2025) line 32. Form MB479 (CRA 5007-TC): "Line 32: Amount from line 6 multiplied by
+# 0.8214% (maximum $328.57) =". Three steps. The first, core/apply_rate, is the printed
+# multiplication: line 6 (the family income) times the `ca-mb/renters_credit_income_rate` dataset's
+# 0.8214%, rounded half-up to the cent; it is not the line's final step, so it has no reference and a
+# plain-words title. The second, core/credit_amount, supplies the printed maximum from the
+# `ca-mb/renters_credit_income_maximum` dataset; it is not a line of the form, so it has no
+# reference and a plain-words title. The third, core/lesser_of, is line 32: the product, or the
+# printed maximum when the product is above it.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/apply_rate
+    title: "Family income multiplied by 0.8214%"
+    unit: ca/cad
+    params:
+      rate: ca-mb/renters_credit_income_rate
+    consumes:
+      base: ca-mb/mb479_family_income_line_6
+    produces:
+      output: ca-mb/mb479_renters_family_income_amount
+  - name: core/credit_amount
+    title: "Family income amount maximum"
+    unit: ca/cad
+    params:
+      amount: ca-mb/renters_credit_income_maximum
+    produces:
+      output: ca-mb/mb479_renters_family_income_maximum
+  - name: core/lesser_of
+    reference: "32"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-mb/mb479_renters_family_income_amount
+        - ca-mb/mb479_renters_family_income_maximum
+    produces:
+      output: ca-mb/mb479_renters_family_income_reduction_line_32

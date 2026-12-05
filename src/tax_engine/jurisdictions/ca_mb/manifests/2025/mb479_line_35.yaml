@@ -1,0 +1,48 @@
+# MB479 (2025) line 35. Form MB479 (CRA 5007-TC): "If you (or your spouse or common-law partner)
+# were 65 years of age or older at the end of the year, complete lines 31 to 35. If both of you were
+# under 65 years of age at the end of the year, enter "0" on line 35 and continue at line 36."; "Line
+# 35: Line 33 divided by line 34 =". Three steps:
+# 1. core/first_record_count: the T1's "aged 65 or older" flag (`ca/t1_lines_copied_by_provinces.
+#    age_65_or_older`, worked out once from the year of birth; blank passes on and is read as 0 by
+#    step 3, so a request that leaves the year out enters 0; not a line of the form). The spouse or
+#    common-law partner's age is not modelled: it needs an input the engine does not take yet.
+# 2. core/divide: line 33 divided by line 34, a plain-words title because it is not the line's final
+#    step. The quotient is inexact (575.00 / 12), and the form prints no rounding for it, so it
+#    rounds through the `ca-mb/renters_credit_monthly_amount_rounding` dataset, twelve decimals.
+# 3. core/times_count: that quotient times the flag is line 35: the quotient when 65 or older, 0
+#    when both are under 65, as the form says to enter. Rounded through the same dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/first_record_count
+    title: Aged 65 or older at the end of the year, for the renters credit
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.age_65_or_older
+    blank:
+      records:
+        ca/age_65_or_older: pass_on
+    produces:
+      output: ca-mb/mb479_renters_age_65_or_older
+  - name: core/divide
+    title: "Line 33 divided by line 34"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/renters_credit_monthly_amount_rounding
+    consumes:
+      dividend: ca-mb/mb479_renters_base_less_reduction_line_33
+      divisor: ca-mb/mb479_renters_months_in_year_line_34
+    produces:
+      output: ca-mb/mb479_renters_monthly_amount_before_age_check
+  - name: core/times_count
+    title: "Line 33 divided by line 34, entered as 0 when both are under 65"
+    reference: "35"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/renters_credit_monthly_amount_rounding
+    consumes:
+      amount: ca-mb/mb479_renters_monthly_amount_before_age_check
+      count: ca-mb/mb479_renters_age_65_or_older
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_renters_monthly_amount_line_35

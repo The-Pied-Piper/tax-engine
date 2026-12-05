@@ -354,6 +354,6 @@ def test_the_form_exports_line_81_and_supplies_it_as_the_provincial_credits() ->
 
     assert part["form"]["exports"] == [
         IDENTIFIER,
-        "ca-mb/mb479_homeowners_affordability_credit_line_28",
+        "ca-mb/mb479_homeowners_and_renters_credits_line_40",
     ]
     assert part["form"]["supplies"] == {"ca/provincial_credits.amount": IDENTIFIER}

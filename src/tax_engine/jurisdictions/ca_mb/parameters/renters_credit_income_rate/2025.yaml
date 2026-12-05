@@ -1,0 +1,10 @@
+# Form MB479 line 32: the rate of the family income, 2025 (CRA 5007-TC). The form prints "Line 32: Amount
+# from line 6 multiplied by 0.8214% (maximum $328.57) =", a dollars-and-cents line, so the product rounds
+# half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-mb/renters_credit_income_rate
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.008214"
