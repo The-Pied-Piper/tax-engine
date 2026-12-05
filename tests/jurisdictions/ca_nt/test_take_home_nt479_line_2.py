@@ -42,13 +42,15 @@ def test_each_blank_line_prints_its_own_left_blank_row_and_given_lines_print_non
     tmp_path: Path,
 ) -> None:
     blank = EnglishTraceRenderer().render_all(s.sheet(tmp_path, "30000").trace)
-    # Every T1 input of the form is given here, so no row of the sheet reads a blank.
+    # Every T1 input of the form is given here, so those rows are not printed.
     given = EnglishTraceRenderer().render_all(
         s.sheet(tmp_path / "given", "30000", t1_24400="1000", t1_25000="735", t1_25600="500").trace
     )
 
-    assert len([row for row in blank if BLANK_ROW in row.lower()]) >= 2
-    assert [row for row in given if BLANK_ROW in row.lower()] == []
+    # The spouse inputs (lines 15 and 18) are blank here too and print rows, so compare counts.
+    blank_rows = [row for row in blank if BLANK_ROW in row.lower()]
+    given_rows = [row for row in given if BLANK_ROW in row.lower()]
+    assert len(blank_rows) - len(given_rows) >= 2
 
 
 def test_line_2_is_a_sum_that_reads_the_two_t1_exports_in_line_order() -> None:

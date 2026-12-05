@@ -22,7 +22,8 @@ ticket's table):
   1,633.00 + 409.94 = 2,042.94; line 148 = 0.00; line 167 = -2,042.94.
 - 70,000: net income 69,335.00 in column 3, line 12 = 213.35 + 762.00 = 975.35, line 13 = 942.00,
   line 20 = 0.00, line 21 = 942.00; line 148 = 8,498.24; line 167 = 8,498.24 - 942.00 = 7,556.24.
-- 10,000, born in 2010: line 13 = 258.31, line 20 = 0.00 (under 18), line 21 = 258.31; born in 1990
+- 10,000, born in 2010: line 13 = 260.00 (under 18: no CPP), line 20 = 0.00,
+  line 21 = 260.00; born in 1990
   (or with no year) line 20 = 91.69 and line 21 = 350.00.
 """
 
@@ -122,8 +123,8 @@ def test_a_filer_born_in_2010_has_no_supplement_and_the_basic_credit_alone() -> 
     (t1,) = worksheets[T1]
 
     assert _figure(nt479, LINE_20) == D("0.00")
-    assert _figure(nt479, LINE_21) == D("258.31")
-    assert _figure(t1, LINE_47900) == D("258.31")
+    assert _figure(nt479, LINE_21) == D("260.00")
+    assert _figure(t1, LINE_47900) == D("260.00")
 
 
 def test_a_filer_born_in_1990_has_the_supplement_up_to_350() -> None:
