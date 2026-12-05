@@ -98,14 +98,6 @@ class InputAboveBoundError(ValidationError):
     """
 
 
-class UnknownTakeHomeInputError(ValidationError):
-    """A take-home request gave an input the jurisdiction's take-home declaration does not list.
-
-    A ValidationError like `InputOutOfRangeError`: the name is the caller's input, so it is
-    mapped to 422 with no entry of its own.
-    """
-
-
 class InputBelowBoundError(DomainError):
     """An amount was given below the bound it may not fall under."""
 

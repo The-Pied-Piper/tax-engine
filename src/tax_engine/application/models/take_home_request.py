@@ -14,9 +14,9 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 class TakeHomeRequest:
     """The jurisdiction, tax year and salary to answer for; rates and trace only when asked.
 
-    `inputs` are the optional answers beside the salary, each an input name the jurisdiction's
-    take-home declaration lists and its value; none is exactly a salary-only request. A value is
-    the artifact's own type: the engine refuses one of another type.
+    `inputs` are the answers beside the salary, each the name of an optional input of the
+    jurisdiction's forms and its value; none is exactly a salary-only request. A name that is not
+    an input of the return, or a value of another type than the input's, is refused by the engine.
     """
 
     jurisdiction: JurisdictionCode

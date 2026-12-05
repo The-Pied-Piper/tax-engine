@@ -41,7 +41,7 @@ def test_the_return_exports_line_167_and_the_two_rates_and_has_no_capabilities_o
     assert header["capabilities"] == []
 
 
-def test_the_take_home_block_reads_the_figures_the_rates_and_the_inputs() -> None:
+def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rates() -> None:
     assert _header()["take_home"] == {
         "salary": "ca/employment_income",
         "income_tax": {"form": "ca/t1_tax_and_credits", "kind": "ca/total_payable"},
@@ -56,7 +56,6 @@ def test_the_take_home_block_reads_the_figures_the_rates_and_the_inputs() -> Non
         },
         "average_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/average_tax_rate"},
         "marginal_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/marginal_tax_rate"},
-        "inputs": ["ca/birth_year", "ca/t2222_line_1_days", "ca/t2222_line_2_days"],
     }
 
 

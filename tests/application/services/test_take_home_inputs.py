@@ -9,9 +9,8 @@ import pytest
 from tax_engine import build_take_home
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.services.take_home import TakeHomeService
-from tax_engine.domain.errors import UnknownTakeHomeInputError
+from tax_engine.domain.errors import DomainError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tests.manifest_support import real_manifest
 
 BIRTH_YEAR = "ca/birth_year"
 BC_MONTHS = "ca-bc/bc479_renters_months_line_37"
@@ -69,13 +68,13 @@ def test_an_empty_mapping_is_a_salary_only_request() -> None:
     assert hash(plain) == hash(TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000)))
 
 
-def test_an_input_the_declaration_does_not_list_is_refused_by_name(
+def test_a_name_that_is_not_an_input_of_the_return_is_refused_by_name(
     service: TakeHomeService,
 ) -> None:
     request = TakeHomeRequest(
         JurisdictionCode("CA-ON"), 2025, Decimal(70000), inputs={BC_MONTHS: 12}
     )
-    with pytest.raises(UnknownTakeHomeInputError, match=BC_MONTHS):
+    with pytest.raises(DomainError, match="bc479_renters_months_line_37"):
         service.compute(request)
 
 
@@ -87,18 +86,3 @@ def test_a_decimal_for_an_integer_input_is_refused_by_the_engine(
     )
     with pytest.raises(Exception, match="int"):
         service.compute(request)
-
-
-@pytest.mark.parametrize(
-    "code", ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]
-)
-def test_every_jurisdiction_with_take_home_lists_its_inputs(code: str) -> None:
-    manifest = real_manifest(f"CA-{code}")
-    assert manifest.take_home is not None
-    listed = set(manifest.take_home.inputs)
-    want = {BIRTH_YEAR}
-    if code == "BC":
-        want.add(BC_MONTHS)
-    if code in {"NT", "NU", "YT"}:
-        want |= {DAYS_1, DAYS_2}
-    assert listed == want

@@ -42,8 +42,6 @@ take_home:
     qpip: {form: ca-qc/ppip_premium, kind: ca-qc/ppip_premiums_paid}
   average_tax_rate: {form: ca-qc/return, kind: ca-qc/average_tax_rate}
   marginal_tax_rate: {form: ca-qc/return, kind: ca-qc/marginal_tax_rate}
-  inputs:
-    - ca/birth_year
 imports:
   # Quebec prints its own Schedule 8 (5005-S8): the shared form reads the Quebec line 11 dataset
   # (5.4%, maximum $3,661.20) instead of the federal one, and the age test of line A condition c)
