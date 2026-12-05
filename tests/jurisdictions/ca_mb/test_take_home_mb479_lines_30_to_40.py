@@ -86,7 +86,9 @@ LINE_PARTS = (
     "mb479_line_39.yaml",
     "mb479_line_40.yaml",
 )
-# Line 6 and line 28 are real parts too: line 32 reads line 6, line 40 reads line 28.
+# Real parts these lines read: line 32 reads line 6 (lines 1 to 5 and the column 2 input feed it),
+# line 40 reads line 28 (lines 20 to 26 and their inputs feed it). The inputs part of lines 30 and
+# 37 is tested in `test_take_home_mb479_lines_30_37_inputs.py`.
 READ_PARTS = (
     "mb479_line_1.yaml",
     "mb479_line_2.yaml",
@@ -422,16 +424,6 @@ def test_each_part_is_as_the_form_prints_it(name: str) -> None:
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM_NAME}
     assert part["capabilities"] == EXPECTED_PARTS[name]
-
-
-def test_the_two_inputs_are_optional_and_0_when_not_given() -> None:
-    part = yaml.safe_load((MB_PARTS / INPUTS).read_text(encoding="utf-8"))
-
-    assert part["form"] == {"name": FORM_NAME}
-    assert [(i["name"], i["reference"], i["required"], i["default"]) for i in part["inputs"]] == [
-        (RENT, "30", False, "0"),
-        (MONTHS, "37", False, "0"),
-    ]
 
 
 def test_each_new_kind_is_a_registered_non_negative_kind() -> None:
