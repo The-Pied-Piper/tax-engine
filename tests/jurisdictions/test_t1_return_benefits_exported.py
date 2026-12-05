@@ -89,3 +89,11 @@ def test_nunavut_line_47900_is_the_nu479_line_8_cost_of_living_credit() -> None:
 
     assert not line_47900.is_blank
     assert line_47900.value == D("396.70")
+
+
+def test_northwest_territories_line_47900_is_the_nt479_line_21_cost_of_living_credit() -> None:
+    # NT479 line 21 at a salary of 20,000: line 13 is 409.94 (net income 19,835.00), line 20 is 0.
+    line_47900 = _t1("CA-NT", "20000").get(bundled_kinds().kind(LINE_47900))
+
+    assert not line_47900.is_blank
+    assert line_47900.value == D("409.94")
