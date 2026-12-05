@@ -1,10 +1,6 @@
-"""The 2026 amount of `ca-mb/homeowners_credit_days_in_year`,
-checked against Form MB479 (5007-TC, 2026).
+"""The 2026 `ca-mb/homeowners_credit_days_in_year` dataset, provisional.
 
-Form MB479, line 24: "Number of days at address (total of column B above) Line 61163 divided by
-365 =". The printed 365 is the days of the year, the divisor of
-the days at the address. The figure is printed, so the dataset holds it as printed: the
-`credit` kind, as `ca-mb/teaching_supplies_expenses_maximum` is.
+Pins the 2026 figure, rounding, sources, tax year, and the two header comment lines of the file.
 """
 
 from __future__ import annotations
@@ -14,27 +10,63 @@ from decimal import Decimal
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
+from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_mb.support import manitoba_packages, manitoba_parameter_parsers
 
 D = Decimal
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 FAMILY = "ca-mb/homeowners_credit_days_in_year"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt"
+SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt",)
+PROVISIONAL_HEADER = (
+    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
+    "against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not"
+    " yet published."
+)
 
 
-def test_2026_homeowners_credit_days_in_year_is_365() -> None:
+def test_2026_homeowners_credit_days_in_year_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
     assert data.values == Credit(amount=D("365"))
 
 
-def test_2026_homeowners_credit_days_in_year_rounds_half_up_to_the_cent() -> None:
+def test_2026_homeowners_credit_days_in_year_rounding() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_homeowners_credit_days_in_year_cites_the_form() -> None:
+def test_2026_homeowners_credit_days_in_year_sources() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == SOURCES
+
+
+def test_2026_homeowners_credit_days_in_year_is_for_tax_year_2026() -> None:
+    data = SOURCE.get(FAMILY, 2026, CREDIT)
+
+    assert data.tax_year == 2026
+
+
+def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
+    root = manitoba_packages().roots()[Namespace("ca-mb")]
+    lines = (
+        (root / "parameters" / "homeowners_credit_days_in_year" / "2026.yaml")
+        .read_text()
+        .splitlines()
+    )
+
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_is_carried_forward_unchanged_from_2025() -> None:
+    carried = SOURCE.get(FAMILY, 2026, CREDIT)
+    original = SOURCE.get(FAMILY, 2025, CREDIT)
+
+    assert carried.values == original.values
+    assert carried.rounding == original.rounding
+    assert carried.sources == original.sources
