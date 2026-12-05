@@ -1,0 +1,15 @@
+# NT479 (2025) input a salary-only caller does not give.
+# Line 20: "If you had a spouse or common-law partner on December 31, 2025, only one of you can claim the
+# cost of living tax credit supplement for your family. If your spouse or common-law partner claimed
+# the supplement for your family, enter "0" on line 20 and continue on line 21." (Form NT479, CRA
+# 5012-TC). The input is the filer's answer, a count: 1 when the spouse or common-law partner claimed
+# the supplement for the family, 0 or blank when not. A request that leaves it out is read as blank;
+# the line 20 step reads that blank as 0.
+form:
+  name: ca-nt/nt479
+inputs:
+  - name: ca-nt/nt479_spouse_claimed_supplement
+    reference: "20"
+    required: false
+    default: null
+    basis: 'If you had a spouse or common-law partner on December 31, 2025, only one of you can claim the cost of living tax credit supplement for your family. If your spouse or common-law partner claimed the supplement for your family, enter "0" on line 20 and continue on line 21.'

@@ -1,0 +1,13 @@
+# NT479 (2025) input a salary-only caller does not give.
+# Line 15: "Line 15 and line 62470: If you had a spouse or common-law partner on December 31, 2025,
+# enter $350. If not, enter "0"." (Form NT479, CRA 5012-TC). The input is the form's answer, a
+# count: 1 when the filer had a spouse or common-law partner, 0 or blank when not; the printed 350
+# is a dataset. A request that leaves it out is read as blank; the line 15 step reads that blank as 0.
+form:
+  name: ca-nt/nt479
+inputs:
+  - name: ca-nt/nt479_spouse_or_common_law_partner_line_15
+    reference: "15"
+    required: false
+    default: null
+    basis: 'Line 15 and line 62470: If you had a spouse or common-law partner on December 31, 2025, enter $350. If not, enter "0".'

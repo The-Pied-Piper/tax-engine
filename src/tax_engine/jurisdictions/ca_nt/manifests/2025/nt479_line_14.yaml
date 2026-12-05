@@ -1,0 +1,13 @@
+# Form NT479 (2025, CRA 5012-TC) line 14. Line 14: "Basic supplement for self 350.00", a printed
+# figure held in the `ca-nt/cost_of_living_supplement_self` dataset.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/credit_amount
+    title: "Basic supplement for self"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca-nt/cost_of_living_supplement_self
+    produces:
+      output: ca-nt/nt479_basic_supplement_for_self_line_14
