@@ -857,8 +857,8 @@ MB479_HOMEOWNER_RENTER_SENIOR_CREDITS_LINE_53 = AmountKind.declare(
     CATALOG, "mb479_homeowner_renter_senior_credits_line_53", non_negative=True
 )
 """Homeowners, renters and seniors credits, MB479 line 53 "Line 53: Line 41 plus line 52 = ^": the
-printed collecting sum of the skipped block of lines 20 to 52 (homeowners affordability, renters
-affordability, seniors school tax rebate), a caller input that is read as blank when left out."""
+sum of the homeowners and renters credits (line 40, copied to line 41) and the seniors school tax
+rebate (line 52), rounded to the cent."""
 
 MB479_EIA_MSPD_NUMBER_LINE_56 = AmountKind.declare(
     CATALOG, "mb479_eia_mspd_number_line_56", non_negative=True
@@ -1301,7 +1301,7 @@ reduction, not below 0), rounded to the cent."""
 
 MB479_CREDITS_LINE_55 = AmountKind.declare(CATALOG, "mb479_credits_line_55", non_negative=True)
 """Credits, MB479 line 55 "Line 55: Line 53 plus line 54 =": line 53 (the homeowner, renter and
-senior credits, blank read as 0) plus line 54 (a copy of line 19), rounded to the cent."""
+senior credits) plus line 54 (a copy of line 19), rounded to the cent."""
 
 MB479_CREDITS_LINE_57 = AmountKind.declare(CATALOG, "mb479_credits_line_57", non_negative=True)
 """Credits, MB479 line 57 "Line 57: If you entered a number on line 56, multiply line 55 by line

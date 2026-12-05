@@ -1,0 +1,20 @@
+# MB479 (2025) line 53. Form MB479 (CRA 5007-TC): "If you are not claiming the homeowners
+# affordability tax credit, renters affordability tax credit, or seniors school tax rebate, enter
+# "0" on line 53 and continue at line 54."; "Line 53: Line 41 plus line 52 =". Line 41 is a pure
+# copy of line 40, so it is not a step and line 40 is read directly. One step, core/sum: line 40
+# plus line 52, rounded half-up to the cent. The form prints no label, so the step has no title.
+# Both parts are always figures (0.00 when nothing is given for the credit), so nothing is blank.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/sum
+    reference: "53"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      parts:
+        - ca-mb/mb479_homeowners_and_renters_credits_line_40
+        - ca-mb/mb479_seniors_school_tax_rebate_line_52
+    produces:
+      output: ca-mb/mb479_homeowner_renter_senior_credits_line_53

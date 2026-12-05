@@ -34,6 +34,11 @@ D = Decimal
 MANITOBA = JurisdictionCode("CA-MB")
 MB479 = "ca-mb/mb479"
 MB428_A = "ca-mb/mb428_a"
+T1 = "ca/t1_tax_and_credits"
+LINE_47900 = "ca/provincial_credits_line_47900"
+MB479_LINE_53 = "ca-mb/mb479_homeowner_renter_senior_credits_line_53"
+RENT_PAID = "ca-mb/mb479_rent_paid_line_30"
+MONTHS_RENTED = "ca-mb/mb479_months_rented_line_37"
 MB479_LINE_81 = "ca-mb/mb479_manitoba_credits_line_81"
 MB428_A_LINE_12 = "ca-mb/mb428_a_family_tax_benefit_line_12"
 
@@ -80,3 +85,24 @@ def test_mb428_a_line_12_is_the_family_tax_benefit(salary: str, family_tax_benef
     (mb428_a,) = _worksheets(salary)[MB428_A]
 
     assert _figure(mb428_a, MB428_A_LINE_12) == D(family_tax_benefit)
+
+
+def test_a_return_with_rent_carries_line_53_to_line_81_and_t1_line_47900() -> None:
+    kinds = artifact_kinds()
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            MANITOBA,
+            2025,
+            (
+                Artifact(EMPLOYMENT_INCOME, D("70000")),
+                Artifact(kinds.kind(RENT_PAID), D("9000.00")),
+                Artifact(kinds.kind(MONTHS_RENTED), D(12)),
+            ),
+        )
+    )
+    (mb479,) = worksheets[MB479]
+    (t1,) = worksheets[T1]
+
+    assert _figure(mb479, MB479_LINE_53) == D("574.92")
+    assert _figure(mb479, MB479_LINE_81) == D("574.92")
+    assert _figure(t1, LINE_47900) == D("574.92")
