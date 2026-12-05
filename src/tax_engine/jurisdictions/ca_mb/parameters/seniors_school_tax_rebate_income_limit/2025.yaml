@@ -1,0 +1,11 @@
+# Form MB479 page 4: family income limit of the seniors school tax rebate, 2025 (CRA 5007-TC).
+# The form prints "Your family income (line 6) is less than $63,500", so the rebate is claimed only
+# below this figure; it rounds half-up to the cent, the project's choice, as the form states no
+# rounding rule.
+family: ca-mb/seniors_school_tax_rebate_income_limit
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "63500"

@@ -1,9 +1,9 @@
 # Form MB479 Manitoba Credits 2025 (CRA 5007-TC), lines 1 to 81. This part names the form and its
 # export; the form is one form, so its lines read each other directly. Export: line 81, the Manitoba
 # credits (`ca-mb/mb479_manitoba_credits_line_81`), which line 81 says to enter on line 47900 of the
-# return. Line 40, the homeowners and renters affordability tax credits, is exported too, so that
-# it has a reader until line 53 is built from it. The form supplies line 81 as
-# `ca/provincial_credits.amount`, the name the federal T1 reads.
+# return. Line 40, the homeowners and renters affordability tax credits, and line 52, the seniors
+# school tax rebate, are exported too, so that each has a reader until line 53 is built from them.
+# The form supplies line 81 as `ca/provincial_credits.amount`, the name the federal T1 reads.
 form:
   name: ca-mb/mb479
   title: "Form MB479: Manitoba Credits"
@@ -11,6 +11,7 @@ form:
   exports:
     - ca-mb/mb479_manitoba_credits_line_81
     - ca-mb/mb479_homeowners_and_renters_credits_line_40
+    - ca-mb/mb479_seniors_school_tax_rebate_line_52
   supplies:
     ca/provincial_credits.amount: ca-mb/mb479_manitoba_credits_line_81
 capabilities: []
