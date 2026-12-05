@@ -2,16 +2,16 @@
 
 Form text (Form MB479, CRA 5007-TC): "Line 54: Enter your personal tax credit from line 19." and
 "Line 55: Line 53 plus line 54 =". Line 54 is a copy of line 19, so it gets no step. Line 55 prints
-no label, so its step has no title. Line 55 is one core/sum over the line 53 input and line 19, as
-MB428 line 51 is; a blank line 53 is read as 0 and the step prints its own "Left blank, taken as 0"
-row. Line 19 is always produced, so it needs no blank row.
+no label, so its step has no title. Line 55 is one core/sum over line 53 and line 19, as MB428 line
+51 is; line 53 is always a figure (0.00 when no credit is claimed), so it needs no blank row, nor
+does line 19.
 
 The test composes the T1 employment income form, the real Schedule 8 parts, the real T1 taxable
-income parts, the real MB479 parts of lines 1 to 7, 17, 18 and 19, the line 53 input part and the
-new `mb479_line_55.yaml`, and types in only the salary (and, in one test, line 53). The MB479 form
-declaration is made up here, exporting only line 55 and the line 19 it reads. The figures are line
-19 as its own test pins them (95.65 / 0.00 / 0.00 / 0.00), plus line 53 of 0 when blank. They are
-hand-computed from the printed forms, not a CRA example.
+income parts, the real MB479 parts of lines 1 to 7, 17, 18 and 19 and of lines 20 to 53, and the
+new `mb479_line_55.yaml`, and types in only the salary (and, in two tests, the rent and months).
+The MB479 form declaration is made up here, exporting only line 55 and the line 19 it reads. The
+figures are line 19 as its own test pins them (95.65 / 0.00 / 0.00 / 0.00), plus line 53 of
+0.00. They are hand-computed from the printed forms, not a CRA example.
 """
 
 from __future__ import annotations
@@ -55,6 +55,8 @@ FORM_NAME = "ca-mb/mb479"
 IDENTIFIER = "ca-mb/mb479_credits_line_55"
 LINE_19 = "ca-mb/mb479_personal_tax_credit_line_19"
 LINE_53 = "ca-mb/mb479_homeowner_renter_senior_credits_line_53"
+RENT_PAID = "ca-mb/mb479_rent_paid_line_30"
+MONTHS_RENTED = "ca-mb/mb479_months_rented_line_37"
 T1_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
 )
@@ -83,7 +85,30 @@ MB479_PARTS = (
     "mb479_line_17.yaml",
     "mb479_line_18.yaml",
     "mb479_line_19.yaml",
-    "mb479_line_53_input.yaml",
+    "mb479_lines_20_21_24_inputs.yaml",
+    "mb479_line_22.yaml",
+    "mb479_line_23.yaml",
+    "mb479_line_24.yaml",
+    "mb479_line_25.yaml",
+    "mb479_line_26.yaml",
+    "mb479_line_28.yaml",
+    "mb479_lines_30_37_inputs.yaml",
+    "mb479_line_31.yaml",
+    "mb479_line_32.yaml",
+    "mb479_line_33.yaml",
+    "mb479_line_34.yaml",
+    "mb479_line_35.yaml",
+    "mb479_line_36.yaml",
+    "mb479_line_38.yaml",
+    "mb479_line_39.yaml",
+    "mb479_line_40.yaml",
+    "mb479_line_44.yaml",
+    "mb479_line_46.yaml",
+    "mb479_line_47.yaml",
+    "mb479_line_49.yaml",
+    "mb479_line_50.yaml",
+    "mb479_line_52.yaml",
+    "mb479_line_53.yaml",
 )
 
 HEADER = dedent("""\
@@ -103,7 +128,7 @@ FORM = dedent("""\
     capabilities: []
     """)
 
-# salary, line 55: line 19 as its own test pins it, plus line 53, blank and read as 0.
+# salary, line 55: line 19 as its own test pins it, plus line 53 of 0.00 when no credit is given.
 CASES = [
     ("10000", "95.65"),
     ("200000", "0.00"),
@@ -141,10 +166,11 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _sheet(tmp_path: Path, salary: str, line_53: str | None = None) -> Worksheet:
+def _sheet(tmp_path: Path, salary: str, rent_paid: str | None = None) -> Worksheet:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
-    if line_53 is not None:
-        given.append(Artifact(mb_catalog.MB479_HOMEOWNER_RENTER_SENIOR_CREDITS_LINE_53, D(line_53)))
+    if rent_paid is not None:
+        given.append(Artifact(manitoba_kinds().kind(RENT_PAID), D(rent_paid)))
+        given.append(Artifact(manitoba_kinds().kind(MONTHS_RENTED), D(12)))
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-MB"), 2025, tuple(given))
     )
@@ -157,7 +183,7 @@ def _line(sheet: Worksheet, identifier: str) -> Decimal:
 
 
 @pytest.mark.parametrize(("salary", "expected"), CASES)
-def test_line_55_is_line_19_when_line_53_is_blank(
+def test_line_55_is_line_19_when_no_credit_is_given(
     tmp_path: Path, salary: str, expected: str
 ) -> None:
     sheet = _sheet(tmp_path, salary)
@@ -165,18 +191,21 @@ def test_line_55_is_line_19_when_line_53_is_blank(
     assert _line(sheet, IDENTIFIER) == _line(sheet, LINE_19) == D(expected)
 
 
-def test_line_55_adds_line_53_when_it_is_given(tmp_path: Path) -> None:
-    # Line 19 at a 70,000 salary is 0.00; line 53 of 100.00 makes 100.00.
-    sheet = _sheet(tmp_path, "70000", "100.00")
+def test_line_55_adds_line_53_when_rent_is_given(tmp_path: Path) -> None:
+    # Rent of 9,000.00 over 12 months gives line 40 574.92, so line 53 is 574.92 (line 52 is 0.00);
+    # line 19 at a 70,000 salary is 0.00.
+    sheet = _sheet(tmp_path, "70000", "9000.00")
 
-    assert _line(sheet, IDENTIFIER) == D("100.00")
+    assert _line(sheet, LINE_53) == D("574.92")
+    assert _line(sheet, IDENTIFIER) == D("574.92")
 
 
 def test_line_55_adds_line_53_to_a_non_zero_line_19(tmp_path: Path) -> None:
-    # Line 19 at a 10,000 salary is 95.65; line 53 of 100.00 makes 195.65.
-    sheet = _sheet(tmp_path, "10000", "100.00")
+    # Line 19 at a 10,000 salary is 95.65; line 53 is 574.92, so line 55 is 670.57.
+    sheet = _sheet(tmp_path, "10000", "9000.00")
 
-    assert _line(sheet, IDENTIFIER) == D("195.65")
+    assert _line(sheet, LINE_53) == D("574.92")
+    assert _line(sheet, IDENTIFIER) == D("670.57")
 
 
 def _part() -> dict[str, Any]:
@@ -197,7 +226,6 @@ def test_the_part_names_the_form_and_has_one_untitled_sum_step_over_lines_53_and
         "unit",
         "params",
         "consumes",
-        "blank",
         "produces",
     ]
     assert "title" not in step
@@ -207,7 +235,6 @@ def test_the_part_names_the_form_and_has_one_untitled_sum_step_over_lines_53_and
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
         "consumes": {"parts": [LINE_53, LINE_19]},
-        "blank": {LINE_53: "0"},
         "produces": {"output": IDENTIFIER},
     }
 

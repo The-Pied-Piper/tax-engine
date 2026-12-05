@@ -21,8 +21,6 @@ from tests.jurisdictions.ca_mb.support import (
 
 PART = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025" / "mb479.yaml"
 LINE_81 = "ca-mb/mb479_manitoba_credits_line_81"
-LINE_40 = "ca-mb/mb479_homeowners_and_renters_credits_line_40"
-LINE_52 = "ca-mb/mb479_seniors_school_tax_rebate_line_52"
 
 HEADER = """\
 jurisdiction: CA-MB
@@ -59,5 +57,5 @@ def test_the_form_is_declared_with_its_export_and_its_supply(tmp_path: Path) -> 
     (mb479,) = (form for form in manifest.forms if form.name == "ca-mb/mb479")
     assert mb479.required is True
     assert mb479.title == "Form MB479: Manitoba Credits"
-    assert tuple(mb479.exports) == (LINE_81, LINE_40, LINE_52)
+    assert tuple(mb479.exports) == (LINE_81,)
     assert dict(mb479.supplies) == {"ca/provincial_credits.amount": LINE_81}
