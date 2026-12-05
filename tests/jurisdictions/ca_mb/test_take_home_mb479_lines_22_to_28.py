@@ -33,6 +33,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
@@ -52,6 +53,7 @@ FORM_NAME = "ca-mb/mb479"
 SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
 ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 DAYS = "ca-mb/mb479_days_at_address_line_24"
+DAYS_CHECKED = "ca-mb/mb479_days_at_address_checked_line_24"
 LINE_22 = "ca-mb/mb479_school_taxes_plus_advance_line_22"
 LINE_23 = "ca-mb/mb479_homeowners_base_amount_line_23"
 DAYS_IN_YEAR = "ca-mb/mb479_days_in_year"
@@ -192,12 +194,18 @@ EXPECTED_PARTS = {
             "params": {"amount": "ca-mb/homeowners_credit_days_in_year"},
             "produces": {"output": DAYS_IN_YEAR},
         },
+        {
+            "name": "core/at_most",
+            "unit": "ca/cad",
+            "consumes": {"amount": DAYS, "bound": DAYS_IN_YEAR},
+            "produces": {"output": DAYS_CHECKED},
+        },
         _step(
             "core/apply_ratio",
             "25",
             unit="ca/cad",
             params={"rounding": CENT},
-            consumes={"amount": LINE_23, "numerator": DAYS, "denominator": DAYS_IN_YEAR},
+            consumes={"amount": LINE_23, "numerator": DAYS_CHECKED, "denominator": DAYS_IN_YEAR},
             produces={"output": LINE_25},
         ),
     ],
@@ -235,10 +243,15 @@ def test_each_part_is_as_the_form_prints_it(name: str) -> None:
 
 
 def test_each_new_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
-    for identifier in (LINE_22, LINE_23, DAYS_IN_YEAR, LINE_25, LINE_26, LINE_28):
+    for identifier in (LINE_22, LINE_23, DAYS_IN_YEAR, DAYS_CHECKED, LINE_25, LINE_26, LINE_28):
         kind = manitoba_kinds().kind(identifier)
 
         assert isinstance(kind, AmountKind), identifier
         assert kind.identifier == identifier
         assert kind.value_type is Decimal
         assert non_negative(kind), identifier
+
+
+def test_a_day_above_the_days_of_the_year_is_refused_not_capped(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _sheet(tmp_path, school="2000", advance="0", days="366")

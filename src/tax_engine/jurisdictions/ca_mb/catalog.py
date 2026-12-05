@@ -1016,6 +1016,13 @@ MB479_DAYS_IN_YEAR = AmountKind.declare(CATALOG, "mb479_days_in_year", non_negat
 """Days in the year, printed on MB479 line 24 "Line 61163 divided by 365 =": the printed 365, from
 the `ca-mb/homeowners_credit_days_in_year` dataset; the divisor line 25 uses."""
 
+MB479_DAYS_AT_ADDRESS_CHECKED_LINE_24 = AmountKind.declare(
+    CATALOG, "mb479_days_at_address_checked_line_24", non_negative=True
+)
+"""Number of days at address, MB479 line 24 "Number of days at address (total of column B above)
+Line 61163" with Note 1 "Enter the number of days in the year that you qualified": the days
+entered, passed on unchanged when at most the 365 days of the year, refused above it."""
+
 MB479_HOMEOWNERS_CREDIT_BY_DAYS_LINE_25 = AmountKind.declare(
     CATALOG, "mb479_homeowners_credit_by_days_line_25", non_negative=True
 )

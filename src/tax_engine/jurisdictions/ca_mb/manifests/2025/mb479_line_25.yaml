@@ -5,7 +5,9 @@
 # supplies the printed 365 from the `ca-mb/homeowners_credit_days_in_year` dataset; it is not a line
 # of the form, so it has no title and no reference. The second, core/apply_ratio, is line 25: line 23
 # times the days of line 24 (mb479_lines_20_21_24_inputs.yaml) over the 365, one exact fraction
-# rounded once, half-up to the cent.
+# rounded once, half-up to the cent. Note 1 of the form counts "the number of days in the year that
+# you qualified", so between them the days cannot exceed the days of the year: core/at_most checks
+# the days entered against the 365 and refuses a figure above it (not capped), between the two steps.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -16,6 +18,13 @@ capabilities:
       amount: ca-mb/homeowners_credit_days_in_year
     produces:
       output: ca-mb/mb479_days_in_year
+  - name: core/at_most
+    unit: ca/cad
+    consumes:
+      amount: ca-mb/mb479_days_at_address_line_24
+      bound: ca-mb/mb479_days_in_year
+    produces:
+      output: ca-mb/mb479_days_at_address_checked_line_24
   - name: core/apply_ratio
     reference: "25"
     unit: ca/cad
@@ -23,7 +32,7 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_homeowners_base_amount_line_23
-      numerator: ca-mb/mb479_days_at_address_line_24
+      numerator: ca-mb/mb479_days_at_address_checked_line_24
       denominator: ca-mb/mb479_days_in_year
     produces:
       output: ca-mb/mb479_homeowners_credit_by_days_line_25
