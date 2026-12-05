@@ -1,0 +1,17 @@
+# MB479 (2025) line 25. Form MB479 (CRA 5007-TC): "Line 25: Line 23 multiplied by line 24 =". One
+# step, core/multiply: line 23 (the base amount) times line 24 (the days at address divided by 365),
+# rounded once to the cent through `ca-mb/cent_rounding`. The form prints no title for the line, so
+# the step is untitled.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/multiply
+    reference: "25"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      multiplicand: ca-mb/mb479_homeowners_base_amount_line_23
+      multiplier: ca-mb/mb479_days_divided_by_365_line_24
+    produces:
+      output: ca-mb/mb479_homeowners_credit_by_days_line_25

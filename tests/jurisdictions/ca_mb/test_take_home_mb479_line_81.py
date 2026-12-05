@@ -352,5 +352,8 @@ def test_the_kind_is_a_registered_non_negative_decimal_amount() -> None:
 def test_the_form_exports_line_81_and_supplies_it_as_the_provincial_credits() -> None:
     part = yaml.safe_load((MB_PARTS / "mb479.yaml").read_text(encoding="utf-8"))
 
-    assert part["form"]["exports"] == [IDENTIFIER]
+    assert part["form"]["exports"] == [
+        IDENTIFIER,
+        "ca-mb/mb479_homeowners_affordability_credit_line_28",
+    ]
     assert part["form"]["supplies"] == {"ca/provincial_credits.amount": IDENTIFIER}

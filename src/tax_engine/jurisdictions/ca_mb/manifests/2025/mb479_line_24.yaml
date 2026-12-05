@@ -1,0 +1,38 @@
+# MB479 (2025) line 24. Form MB479 (CRA 5007-TC): "Line 24: Number of days at address (total of
+# column B above) Line 61163 divided by 365 =". Three steps. The first, core/credit_amount, supplies
+# the printed 365 from the `ca-mb/homeowners_credit_days_in_year` dataset; it is not a line of the
+# form, so it has no reference and a plain-words title (line 24 names it). The second, core/at_most,
+# checks the days entered (mb479_lines_20_21_24_inputs.yaml) against it: Note 1 counts "the number
+# of days in the year that you qualified", so days above the days of the year are refused, not
+# capped; plain-words title, no reference. The third, core/divide, is line 24: the checked days
+# divided by the 365. The quotient is inexact (182 / 365), and the form prints no rounding for it,
+# so it rounds through the `ca-mb/homeowners_credit_days_ratio_rounding` dataset. The ratio is
+# neither dollars nor a percent, so the step has no unit, and the form prints no title for the line,
+# so it is untitled.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Days in the year"
+    unit: ca/cad
+    params:
+      amount: ca-mb/homeowners_credit_days_in_year
+    produces:
+      output: ca-mb/mb479_days_in_year
+  - name: core/at_most
+    title: "Days at address, at most the days in the year"
+    unit: ca/cad
+    consumes:
+      amount: ca-mb/mb479_days_at_address_line_24
+      bound: ca-mb/mb479_days_in_year
+    produces:
+      output: ca-mb/mb479_days_at_address_checked_line_24
+  - name: core/divide
+    reference: "24"
+    params:
+      rounding: ca-mb/homeowners_credit_days_ratio_rounding
+    consumes:
+      dividend: ca-mb/mb479_days_at_address_checked_line_24
+      divisor: ca-mb/mb479_days_in_year
+    produces:
+      output: ca-mb/mb479_days_divided_by_365_line_24

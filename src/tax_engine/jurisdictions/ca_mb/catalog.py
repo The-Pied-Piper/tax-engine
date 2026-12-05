@@ -978,6 +978,88 @@ MB479_TEACHING_EXPENSE_CREDIT_LINE_79 = AmountKind.declare(
 (maximum $1,000) Line 61495 multiplied by 15% =": calculated, the checked eligible teaching supplies
 expenses multiplied by 15%, rounded half-up to the cent, with a blank entry read as 0."""
 
+MB479_SCHOOL_TAXES_LINE_20 = AmountKind.declare(
+    CATALOG, "mb479_school_taxes_line_20", non_negative=True
+)
+"""School taxes, MB479 line 20 "Line 20 and line 61120: School taxes (total of column C above)": the
+column total as the filer gives it, an optional input read as blank when left out; line 22 reads
+it as 0."""
+
+MB479_HOMEOWNERS_ADVANCE_LINE_21 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_advance_line_21", non_negative=True
+)
+"""Homeowners affordability tax credit advance, MB479 line 21 "Line 21 and line 61140: Homeowners
+affordability tax credit advance shown on your property tax statement (if not received, enter "0")
+or amount credited to your municipal property tax account for a late-designation of your principal
+residence.": an optional input read as blank when left out; lines 22 and 28 read it as 0."""
+
+MB479_DAYS_AT_ADDRESS_LINE_24 = AmountKind.declare(
+    CATALOG, "mb479_days_at_address_line_24", non_negative=True
+)
+"""Number of days at address, MB479 line 24 "Line 24: Number of days at address (total of column B
+above) Line 61163 divided by 365 =": the column total as the filer gives it, an optional input
+that is 0 when left out; line 24's own step checks it against the 365 and divides it."""
+
+MB479_SCHOOL_TAXES_PLUS_ADVANCE_LINE_22 = AmountKind.declare(
+    CATALOG, "mb479_school_taxes_plus_advance_line_22", non_negative=True
+)
+"""School taxes plus advance, MB479 line 22 "Line 22 and line 61160: Line 20 plus line 21 =":
+line 20 plus line 21, each blank read as 0, rounded to the cent."""
+
+MB479_HOMEOWNERS_BASE_AMOUNT_LINE_23 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_base_amount_line_23", non_negative=True
+)
+"""Base amount, MB479 line 23 "Line 23: Base amount 1,500": the printed 1,500, from the
+`ca-mb/homeowners_credit_base_amount` dataset."""
+
+MB479_DAYS_IN_YEAR = AmountKind.declare(CATALOG, "mb479_days_in_year", non_negative=True)
+"""Days in the year, printed on MB479 line 24 "Line 61163 divided by 365 =": the printed 365, from
+the `ca-mb/homeowners_credit_days_in_year` dataset; the bound and the divisor of line 24."""
+
+MB479_DAYS_AT_ADDRESS_CHECKED_LINE_24 = AmountKind.declare(
+    CATALOG, "mb479_days_at_address_checked_line_24", non_negative=True
+)
+"""Number of days at address, MB479 line 24 "Number of days at address (total of column B above)
+Line 61163" with Note 1 "Enter the number of days in the year that you qualified": the days
+entered, passed on unchanged when at most the 365 days of the year, refused above it."""
+
+MB479_DAYS_DIVIDED_BY_365_LINE_24 = AmountKind.declare(
+    CATALOG, "mb479_days_divided_by_365_line_24", non_negative=True
+)
+"""Number of days at address divided by 365, MB479 line 24 "Number of days at address (total of
+column B above) Line 61163 divided by 365 =": the checked days over the 365 days of the year,
+rounded through the `ca-mb/homeowners_credit_days_ratio_rounding` dataset."""
+
+MB479_HOMEOWNERS_CREDIT_BY_DAYS_LINE_25 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_credit_by_days_line_25", non_negative=True
+)
+"""Homeowners credit by days, MB479 line 25 "Line 25: Line 23 multiplied by line 24 =": line 23
+multiplied by line 24 (the days at address divided by 365), rounded to the cent."""
+
+MB479_HOMEOWNERS_CREDIT_BEFORE_ADVANCE_LINE_26 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_credit_before_advance_line_26", non_negative=True
+)
+"""Homeowners credit before the advance, MB479 line 26 "Line 26: Enter whichever is less: amount
+from line 22 or line 25.": the lesser of line 22 and line 25."""
+
+MB479_AGE_16_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_16_or_older", non_negative=True)
+"""Aged 16 or older at the end of the year, as the Manitoba guide 5007-PC makes it a condition of
+the homeowners affordability tax credit (MB479 line 28): the T1's `ca/age_16_or_older` (worked out
+once from the year of birth), 1 or 0; blank when the year is blank, which line 28 reads as 1."""
+
+MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
+    CATALOG, "mb479_homeowners_credit_before_age_check", non_negative=True
+)
+"""Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
+(if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
+
+MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
+)
+"""Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
+enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
+read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
+
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,
     "mb479_rental_housing_construction_incentive_tax_credit_line_80",

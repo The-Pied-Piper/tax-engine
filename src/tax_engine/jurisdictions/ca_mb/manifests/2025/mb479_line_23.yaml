@@ -1,0 +1,13 @@
+# MB479 (2025) line 23. Form MB479 (CRA 5007-TC): "Line 23: Base amount 1,500". One step,
+# core/credit_amount, the printed 1,500 from the `ca-mb/homeowners_credit_base_amount` dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "23"
+    unit: ca/cad
+    params:
+      amount: ca-mb/homeowners_credit_base_amount
+    produces:
+      output: ca-mb/mb479_homeowners_base_amount_line_23

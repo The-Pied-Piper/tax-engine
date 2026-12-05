@@ -1,0 +1,33 @@
+# MB479 (2025) lines 20, 21 and 24's inputs, the homeowners affordability tax credit. Form MB479
+# (CRA 5007-TC): "Line 20 and line 61120: School taxes (total of column C above)"; "Line 21 and
+# line 61140: Homeowners affordability tax credit advance shown on your property tax statement (if
+# not received, enter "0") or amount credited to your municipal property tax account for a
+# late-designation of your principal residence."; "Line 24: Number of days at address (total of
+# column B above) Line 61163 divided by 365 =". Each is taken as the form takes it, a column total.
+# Lines 20 and 21 are left blank when not given, and the steps that read them take blank as 0 (line
+# 21 as the form says, "if not received, enter 0"). Line 24 is 0 when not given, as the other count
+# inputs are, so a filer who gives school taxes but no days claims nothing.
+form:
+  name: ca-mb/mb479
+inputs:
+  - name: ca-mb/mb479_school_taxes_line_20
+    title: "School taxes"
+    reference: "20"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 20 and line 61120: School taxes (total of column C above)'
+  - name: ca-mb/mb479_homeowners_advance_line_21
+    title: "Homeowners affordability tax credit advance"
+    reference: "21"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 21 and line 61140: Homeowners affordability tax credit advance shown on your property tax statement (if not received, enter "0") or amount credited to your municipal property tax account for a late-designation of your principal residence.'
+  - name: ca-mb/mb479_days_at_address_line_24
+    title: "Number of days at address"
+    reference: "24"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 24: Number of days at address (total of column B above) Line 61163'
