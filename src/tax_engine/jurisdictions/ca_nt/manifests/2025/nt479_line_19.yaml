@@ -1,6 +1,6 @@
 # Form NT479 (2025, CRA 5012-TC) line 19. Line 19: "Line 17 plus line 18 =". Line 17 is "Enter the
 # basic credit for self from line 13." (a copy, no step), so line 19 reads line 13 directly. Line 18
-# is an optional input, a blank read as 0.
+# is the gated figure of nt479_line_18.yaml, which is never blank, so the sum needs no blank rule.
 form:
   name: ca-nt/nt479
 capabilities:
@@ -11,7 +11,5 @@ capabilities:
       rounding: ca-nt/cent_rounding
     consumes:
       parts: [ca-nt/nt479_basic_credit_line_13, ca-nt/nt479_spouse_basic_credit_line_18]
-    blank:
-      parts: "0"
     produces:
       output: ca-nt/nt479_basic_credits_line_19

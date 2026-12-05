@@ -8,8 +8,9 @@
 # supplies `ca/provincial_tax.amount`, the figure that goes to T1 line 42800. Northwest Territories
 # publishes no Schedule 6 (5012-S6), so the federal one applies and nothing is rebound.
 # `ca-nt/nt479` (Form NT479, refundable) builds the cost of living tax credit lines 1 to 21 and
-# supplies line 21 as `ca/provincial_credits.amount` for T1 line 47900. It comes after T1 line
-# 43500, so it is not in the take-home; it changes T1 line 167 only.
+# supplies line 21 (the sum of lines 13 and 20, capped at the printed $942) as
+# `ca/provincial_credits.amount` for T1 line 47900. It comes after T1 line 43500, so it is not in
+# the take-home; it changes T1 line 167 only.
 #
 # Northwest Territories is listed in `registrations.JURISDICTIONS`: every listed jurisdiction is
 # composed by `tests/application/services/test_every_resolvable_year.py`, and this manifest is

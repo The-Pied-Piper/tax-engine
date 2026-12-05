@@ -81,9 +81,11 @@ LINE_14 = "ca-nt/nt479_basic_supplement_for_self_line_14"
 LINE_15_INPUT = "ca-nt/nt479_spouse_or_common_law_partner_line_15"
 LINE_15 = "ca-nt/nt479_supplement_for_spouse_line_15"
 LINE_16 = "ca-nt/nt479_supplement_line_16"
+LINE_18_INPUT = "ca-nt/nt479_spouse_basic_credit_entered"
 LINE_18 = "ca-nt/nt479_spouse_basic_credit_line_18"
 LINE_19 = "ca-nt/nt479_basic_credits_line_19"
 LINE_20 = "ca-nt/nt479_cost_of_living_supplement_line_20"
+LINE_13_PLUS_20 = "ca-nt/nt479_basic_credit_plus_supplement"
 LINE_21 = "ca-nt/nt479_northwest_territories_credit_line_21"
 ALL_LINES = (
     LINE_1,
@@ -101,6 +103,7 @@ ALL_LINES = (
     LINE_14,
     LINE_15,
     LINE_16,
+    LINE_18,
     LINE_19,
     LINE_20,
     LINE_21,
@@ -179,6 +182,7 @@ def derived(
     line_13 = min(line_12, MAXIMUM_CREDIT)
     line_15 = SUPPLEMENT if spouse else D(0)
     line_16 = SUPPLEMENT + line_15
+    line_18 = line_18 if spouse else D(0)
     line_19 = line_13 + line_18
     line_20 = max(line_16 - line_19, D(0)) if aged_18_or_older else D(0)
     return {
@@ -193,9 +197,10 @@ def derived(
         LINE_14: SUPPLEMENT,
         LINE_15: line_15,
         LINE_16: line_16,
+        LINE_18: line_18,
         LINE_19: line_19,
         LINE_20: line_20,
-        LINE_21: line_13 + line_20,
+        LINE_21: min(line_13 + line_20, MAXIMUM_CREDIT),
     }
 
 
@@ -296,7 +301,7 @@ def worksheets(
     if line_15 is not None:
         given.append(Artifact(kinds.kind(LINE_15_INPUT), line_15))
     if line_18 is not None:
-        given.append(Artifact(kinds.kind(LINE_18), D(line_18)))
+        given.append(Artifact(kinds.kind(LINE_18_INPUT), D(line_18)))
     return service(
         tmp_path, exports, real_form=real_form, federal=federal, declarations=declarations
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-NT"), 2025, tuple(given)))

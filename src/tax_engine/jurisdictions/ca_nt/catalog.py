@@ -805,19 +805,26 @@ NT479_SUPPLEMENT_LINE_16 = AmountKind.declare(
 """Supplement, Form NT479 line 16 "Line 14 plus line 15": the basic supplement for self plus the
 supplement for a spouse or common-law partner."""
 
+NT479_SPOUSE_BASIC_CREDIT_ENTERED = AmountKind.declare(
+    CATALOG, "nt479_spouse_basic_credit_entered", non_negative=True
+)
+"""Basic credit for self from the spouse's Form NT479 as the filer enters it, Form NT479 line 18
+"Line 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025, enter the
+basic credit for self from their Form NT479. If not, enter "0"": an optional input, read as blank
+when left out. Not a printed line: line 18 is this amount only for a filer who answered line 15."""
+
 NT479_SPOUSE_BASIC_CREDIT_LINE_18 = AmountKind.declare(
     CATALOG, "nt479_spouse_basic_credit_line_18", non_negative=True
 )
-"""Basic credit for self from the spouse's Form NT479, Form NT479 line 18 "Line 18 and line 62480:
-If you had a spouse or common-law partner on December 31, 2025, enter the basic credit for self from
-their Form NT479. If not, enter "0"": the amount as the filer gives it, an optional input; a blank
-input is read as blank."""
+"""Basic credit for self from the spouse's Form NT479, Form NT479 line 18 "If you had a spouse or
+common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479. If
+not, enter "0"": the amount entered when the line 15 answer is checked as 1, 0.00 otherwise."""
 
 NT479_BASIC_CREDITS_LINE_19 = AmountKind.declare(
     CATALOG, "nt479_basic_credits_line_19", non_negative=True
 )
 """Basic credits, Form NT479 line 19 "Line 17 plus line 18": the basic credit for self (line 17 is a
-copy of line 13) plus the spouse's, 0 when line 18 is blank."""
+copy of line 13) plus the spouse's (line 18)."""
 
 NT479_SUPPLEMENT_BEFORE_AGE_CONDITION = AmountKind.declare(
     CATALOG, "nt479_supplement_before_age_condition", non_negative=True
@@ -842,9 +849,15 @@ a filer under 18.
 Not built: the condition that the filer's spouse or common-law partner claimed the supplement for
 the family; that choice is not an input here."""
 
+NT479_BASIC_CREDIT_PLUS_SUPPLEMENT = AmountKind.declare(
+    CATALOG, "nt479_basic_credit_plus_supplement", non_negative=True
+)
+"""Basic credit plus supplement, Form NT479 line 21 "Line 13 plus line 20": the sum before the
+printed maximum. Not a printed line."""
+
 NT479_NORTHWEST_TERRITORIES_CREDIT_LINE_21 = AmountKind.declare(
     CATALOG, "nt479_northwest_territories_credit_line_21", non_negative=True
 )
 """Northwest Territories credit, Form NT479 line 21 "Line 21 and line 62510: Line 13 plus line 20
 Enter this amount on line 47900 of your return. Northwest Territories credit (maximum $942)": the
-basic credit plus the supplement. Supplied for T1 line 47900."""
+basic credit plus the supplement, at most $942. Supplied for T1 line 47900."""

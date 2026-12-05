@@ -2,9 +2,9 @@
 # to 21: the adjusted net income (lines 1 to 5), the basic credit for self (lines 6 to 13) and the
 # supplement (lines 14 to 20). This part names the form and its export; the form is one form, so its
 # lines read each other directly. Export: line 21, the Northwest Territories credit
-# (`ca-nt/nt479_northwest_territories_credit_line_21`). The form supplies it as
-# `ca/provincial_credits.amount`, the name the federal T1 reads for line 47900, which is after line
-# 43500, so the credit is not in the take-home.
+# (`ca-nt/nt479_northwest_territories_credit_line_21`: lines 13 plus 20, capped at the printed
+# $942). The form supplies it as `ca/provincial_credits.amount`, the name the federal T1 reads for
+# line 47900, which is after line 43500, so the credit is not in the take-home.
 # The printed "If your adjusted net income from line 5 is $66,000 or more, enter $942 on line 13" is
 # the maximum on line 13: column 3 reaches 942.00 at exactly 66,000, so one cap gives the same figure.
 # Lines 6 and 17 are copies and have no step. Not built: the condition that a spouse or common-law

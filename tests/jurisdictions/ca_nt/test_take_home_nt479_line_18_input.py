@@ -2,8 +2,9 @@
 
 Form text (Form NT479, CRA 5012-TC): "Line 18 and line 62480: If you had a spouse or common-law
 partner on December 31, 2025, enter the basic credit for self from their Form NT479. If not, enter
-"0"." The input is the spouse's NT479 line 13 in dollars, an optional amount; a single filer
-leaves it out, so it is read as blank and line 19 reads that blank as 0.
+"0"." The input is the spouse's NT479 line 13 in dollars, an optional amount, not a printed line;
+a single filer leaves it out, so it is read as blank, and line 18 (gated by the line 15 answer)
+reads that blank as 0.
 
 The real part is loaded under a test-local header and form, as the take-home header is another
 part's.
@@ -27,7 +28,7 @@ from tests.jurisdictions.ca_nt.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
-IDENTIFIER = "ca-nt/nt479_spouse_basic_credit_line_18"
+IDENTIFIER = "ca-nt/nt479_spouse_basic_credit_entered"
 PART = (
     Path(tax_engine.jurisdictions.ca_nt.__file__).parent
     / "manifests"
@@ -66,7 +67,7 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     assert not declaration.required
     assert declaration.basis is not None
     assert "from their Form NT479" in declaration.basis
-    assert declaration.reference == "18"
+    assert declaration.reference is None
     assert declaration.unit == "ca/cad"
 
 
