@@ -8,8 +8,8 @@ line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 
 One step per line: line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the
 1,500 dataset); line 24 core/divide, the days checked against the 365 dataset (core/credit_amount,
-core/at_most) and divided by it, rounded to the millionth; line 25 core/multiply, line 23 times line 24 to the
-cent; line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21 read 0). Line 27
+core/at_most) and divided by it, rounded to the millionth; line 25 core/multiply, line 23 times line 24 to
+the cent; line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21 read 0). Line 27
 has no step: it copies line 21.
 
 The input part and the five line parts are loaded under a test-local header and form declaration,
