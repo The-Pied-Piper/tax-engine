@@ -13,8 +13,9 @@
 # 5. core/multiply: that figure times the income gate.
 # 6. core/times_count: that figure times the T1's "aged 65 or older" flag (read by line 8 as
 #    `ca-mb/mb479_age_65_or_older`, blank read as 0), which is line 52. The homeowner condition is
-#    school taxes on line 20: with none, line 44 is 0 by the form's own arithmetic. A spouse's age
-#    is not asked.
+#    met by the figures given: school taxes on line 20 or the advance on line 21, which a property
+#    tax statement shows only to a homeowner; with neither, line 44 is 0 by the form's own
+#    arithmetic. A spouse's age is not asked.
 form:
   name: ca-mb/mb479
 capabilities:

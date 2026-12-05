@@ -145,14 +145,9 @@ def _parts() -> Iterator[Path]:
         yield MB_PARTS / name
 
 
-def _sheet(
-    tmp_path: Path,
-    birth_year: int | None = 1960,
-    salary: str = "30000",
-    column_2: str | None = None,
-    **given: str,
-) -> Worksheet:
-    """The worksheet of the form with a 365-day stay unless `days` is given."""
+def _service(tmp_path: Path) -> TaxComputationService:
+    """The engine over a temporary Manitoba manifest of a test header, a form declaration and the
+    real parts, every other namespace being the package list's own."""
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
@@ -161,13 +156,23 @@ def _sheet(
         text = part.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{part.name}").write_text(text, encoding="utf-8")
     roots = {**manitoba_packages().roots(), Namespace("ca-mb"): tmp_path}
-    service = TaxComputationService(
+    return TaxComputationService(
         YamlJurisdictionSource(roots, manitoba_kinds(), manitoba_units()),
         YamlParameterSource(
             manitoba_packages().roots(), manitoba_parameter_parsers(), manitoba_units()
         ),
         manitoba_capabilities(),
     )
+
+
+def _sheet(
+    tmp_path: Path,
+    birth_year: int | None = 1960,
+    salary: str = "30000",
+    column_2: str | None = None,
+    **given: str,
+) -> Worksheet:
+    """The worksheet of the form with a 365-day stay unless `days` is given."""
     kinds = manitoba_kinds()
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if birth_year is not None:
@@ -177,7 +182,9 @@ def _sheet(
     identifiers = {"school": SCHOOL_TAXES, "days": DAYS}
     given = {"days": "365"} | given
     artifacts += [Artifact(kinds.kind(identifiers[key]), D(value)) for key, value in given.items()]
-    (sheet,) = service.compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))[FORM_NAME]
+    (sheet,) = _service(tmp_path).compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))[
+        FORM_NAME
+    ]
     return sheet
 
 
