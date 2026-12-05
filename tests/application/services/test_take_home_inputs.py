@@ -16,9 +16,13 @@ BIRTH_YEAR = "ca/birth_year"
 BC_MONTHS = "ca-bc/bc479_renters_months_line_37"
 DAYS_1 = "ca/t2222_line_1_days"
 DAYS_2 = "ca/t2222_line_2_days"
+MB_RENT = "ca-mb/mb479_rent_paid_line_30"
+MB_MONTHS = "ca-mb/mb479_months_rented_line_37"
+MB_SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
+MB_DAYS = "ca-mb/mb479_days_at_address_line_24"
 
 # (jurisdiction, answers, total taken off, income tax, take-home, average, marginal), $70,000, 2025
-CASES: list[tuple[str, dict[str, int], str, str, str, str, str]] = [
+CASES: list[tuple[str, dict[str, int | Decimal], str, str, str, str, str]] = [
     ("CA-ON", {}, "16531.32", "11497.09", "53468.68", "0.2362", "0.3434"),
     ("CA-ON", {BIRTH_YEAR: 1950}, "12503.66", "11426.18", "57496.34", "0.1786", "0.3258"),
     ("CA-ON", {BIRTH_YEAR: 1955}, "15600.19", "10565.96", "54399.81", "0.2229", "0.3724"),
@@ -27,6 +31,25 @@ CASES: list[tuple[str, dict[str, int], str, str, str, str, str]] = [
     ("CA-NU", {DAYS_1: 200, DAYS_2: 200}, "13676.38", "8642.15", "56323.62", "0.1954", "0.3226"),
     ("CA-NU", {}, "12678.13", "7643.90", "57321.87", "0.1811", "0.3226"),
     ("CA-YT", {DAYS_1: 200, DAYS_2: 200}, "14664.24", "9630.01", "55335.76", "0.2095", "0.3412"),
+    # Manitoba's affordability credits go to T1 line 47900, not into take-home: no answer moves it.
+    (
+        "CA-MB",
+        {MB_RENT: Decimal(9000), MB_MONTHS: Decimal(12)},
+        "18367.46",
+        "13333.23",
+        "51632.54",
+        "0.2624",
+        "0.3762",
+    ),
+    (
+        "CA-MB",
+        {MB_SCHOOL_TAXES: Decimal(2000), MB_DAYS: Decimal(365)},
+        "18367.46",
+        "13333.23",
+        "51632.54",
+        "0.2624",
+        "0.3762",
+    ),
     ("CA-YT", {}, "13593.39", "8559.16", "56406.61", "0.1942", "0.3412"),
 ]
 
@@ -40,7 +63,7 @@ def service() -> TakeHomeService:
 def test_answers_reach_the_calculation(
     service: TakeHomeService,
     code: str,
-    answers: dict[str, int],
+    answers: dict[str, int | Decimal],
     taken: str,
     tax: str,
     home: str,
@@ -86,3 +109,21 @@ def test_a_decimal_for_an_integer_input_is_refused_by_the_engine(
     )
     with pytest.raises(TypeError, match="must be a int"):
         service.compute(request)
+
+
+def test_a_manitoba_rent_answer_reaches_the_form_but_not_take_home(
+    service: TakeHomeService,
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-MB"),
+        2025,
+        Decimal(70000),
+        include_trace=True,
+        inputs={MB_RENT: Decimal(9000), MB_MONTHS: Decimal(12)},
+    )
+    got = service.compute(request)
+    assert got.trace is not None
+    (form,) = (trace for trace in got.trace if trace.form == "ca-mb/mb479")
+    assert {line.reference: line.amount for line in form.lines if line.reference == "53"} == {
+        "53": Decimal("574.92")
+    }
