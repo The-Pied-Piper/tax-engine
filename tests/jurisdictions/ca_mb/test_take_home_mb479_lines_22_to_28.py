@@ -192,12 +192,14 @@ EXPECTED_PARTS = {
     "mb479_line_24.yaml": [
         {
             "name": "core/credit_amount",
+            "title": "Days in the year",
             "unit": "ca/cad",
             "params": {"amount": "ca-mb/homeowners_credit_days_in_year"},
             "produces": {"output": DAYS_IN_YEAR},
         },
         {
             "name": "core/at_most",
+            "title": "Days at address, at most the days in the year",
             "unit": "ca/cad",
             "consumes": {"amount": DAYS, "bound": DAYS_IN_YEAR},
             "produces": {"output": DAYS_CHECKED},
