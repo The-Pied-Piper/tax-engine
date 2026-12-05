@@ -1,0 +1,19 @@
+# Form NT479 (2025, CRA 5012-TC) line 13. Line 13: "Line 13 and line 62460: Enter the amount from
+# line 12 or $942, whichever applies. Basic credit for self (maximum $942)". The printed maximum is
+# a ceiling on line 12, not a refusal: core/capped_amount takes the lesser of line 12 and the
+# `ca-nt/cost_of_living_credit_maximum` dataset ($942) and rounds half-up to the cent once. The
+# printed "If your adjusted net income from line 5 is $66,000 or more, enter $942 on line 13" gives
+# the same figure, because column 3 reaches 942.00 at exactly 66,000.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/capped_amount
+    title: "Basic credit for self"
+    reference: "13"
+    unit: ca/cad
+    params:
+      cap: ca-nt/cost_of_living_credit_maximum
+    consumes:
+      base: ca-nt/nt479_credit_line_12
+    produces:
+      output: ca-nt/nt479_basic_credit_line_13

@@ -1,0 +1,16 @@
+# Form NT479 (2025, CRA 5012-TC) line 5. Line 5: "Line 3 minus line 4 (if negative, enter "0")
+# Adjusted net income =".
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Adjusted net income"
+    reference: "5"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_net_income_less_amounts_claimed_line_3
+      less: ca-nt/nt479_foreign_income_exempt_under_treaty_line_4
+    produces:
+      output: ca-nt/nt479_adjusted_net_income_line_5

@@ -1,0 +1,37 @@
+# Form NT479 (2025, CRA 5012-TC) line 15. Line 15: "Line 15 and line 62470: If you had a spouse or
+# common-law partner on December 31, 2025, enter $350. If not, enter "0"." Built as NL428 line 40 is.
+# Step 1 reads the optional answer (1 when the filer had a spouse or common-law partner), a blank
+# read as 0, and refuses a count above 1 through ca/yes_or_no_count. Step 2 produces the printed $350
+# from the `ca-nt/cost_of_living_supplement_spouse` dataset through core/credit_amount. Step 3
+# multiplies the claim by the checked answer, so line 15 is 350.00 for a filer with a spouse or
+# common-law partner and 0.00 otherwise. Steps 1 and 2 are not lines of the form, so they have no
+# reference, and their titles are plain words.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Had a spouse or common-law partner on December 31"
+    consumes:
+      count: ca-nt/nt479_spouse_or_common_law_partner_line_15
+    blank:
+      count: "0"
+    produces:
+      output: ca-nt/nt479_spouse_or_common_law_partner_checked_line_15
+  - name: core/credit_amount
+    title: "Supplement for a spouse or common-law partner claim"
+    unit: ca/cad
+    params:
+      amount: ca-nt/cost_of_living_supplement_spouse
+    produces:
+      output: ca-nt/nt479_supplement_for_spouse_claim_line_15
+  - name: core/times_count
+    title: "Supplement for a spouse or common-law partner"
+    reference: "15"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_supplement_for_spouse_claim_line_15
+      count: ca-nt/nt479_spouse_or_common_law_partner_checked_line_15
+    produces:
+      output: ca-nt/nt479_supplement_for_spouse_line_15

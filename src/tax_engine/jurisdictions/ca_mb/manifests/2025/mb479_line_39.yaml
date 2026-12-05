@@ -1,0 +1,16 @@
+# MB479 (2025) line 39. Form MB479 (CRA 5007-TC): "Line 39: Enter whichever is less: amount from
+# line 30 or line 38. Renters tax credit". One step, core/lesser_of, line 30 (the rent paid, an
+# input) and line 38.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/lesser_of
+    title: "Renters tax credit"
+    reference: "39"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-mb/mb479_rent_paid_line_30
+        - ca-mb/mb479_renters_credit_by_months_line_38
+    produces:
+      output: ca-mb/mb479_renters_credit_line_39

@@ -1,0 +1,13 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Form MB479 line 35: line 33 divided by 12, 2026 (CRA 5007-TC). The form prints no rounding for the
+# quotient, which is inexact (575.00 / 12), so it rounds half-up to twelve decimals, the project's
+# choice and far finer than a cent, so that line 38 equals the exact product for every whole month
+# count; line 38 then rounds its product to the cent.
+# The 2026 MB428/MB479 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-mb/renters_credit_monthly_amount_rounding
+tax_year: 2026
+kind: rounding_only
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: {increment: "0.000000000001", mode: half_up}

@@ -1,0 +1,13 @@
+# MB479 (2025) line 34. Form MB479 (CRA 5007-TC): "Line 34: Number of months in the year 12". One
+# step, core/credit_amount, the printed 12 from the `ca-mb/renters_credit_months_in_year` dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Number of months in the year"
+    reference: "34"
+    unit: ca/cad
+    params:
+      amount: ca-mb/renters_credit_months_in_year
+    produces:
+      output: ca-mb/mb479_renters_months_in_year_line_34

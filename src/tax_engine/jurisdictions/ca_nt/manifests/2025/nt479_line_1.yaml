@@ -1,0 +1,14 @@
+# Form NT479 (2025, CRA 5012-TC) line 1. Line 1: "Amount from line 23600 of your return". The T1
+# form exports it as `ca/net_income`, and another form reads an export only as a record list
+# (`ca/t1_taxable_income.net_income`), so the one step is core/record_total over those records (as
+# NT428 line 1 is).
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/record_total
+    reference: "1"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income
+    produces:
+      output: ca-nt/nt479_net_income_line_1

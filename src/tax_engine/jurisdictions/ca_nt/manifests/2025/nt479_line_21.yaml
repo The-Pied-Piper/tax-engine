@@ -1,0 +1,30 @@
+# Form NT479 (2025, CRA 5012-TC) line 21. Line 21: "Line 21 and line 62510: Line 13 plus line 20
+# Enter this amount on line 47900 of your return. Northwest Territories credit (maximum $942) =".
+# Built as line 13 is:
+# 1. core/sum: line 13 plus line 20, each already rounded to the cent, so the sum adds no rounding
+#    of its own (not a line of the form).
+# 2. core/capped_amount: the lesser of that sum and the `ca-nt/cost_of_living_credit_maximum`
+#    dataset ($942), rounded half-up to the cent once. This is line 21; the form exports it and
+#    supplies it as `ca/provincial_credits.amount` for T1 line 47900.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/sum
+    title: "Basic credit plus supplement"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts: [ca-nt/nt479_basic_credit_line_13, ca-nt/nt479_cost_of_living_supplement_line_20]
+    produces:
+      output: ca-nt/nt479_basic_credit_plus_supplement
+  - name: core/capped_amount
+    title: "Northwest Territories credit"
+    reference: "21"
+    unit: ca/cad
+    params:
+      cap: ca-nt/cost_of_living_credit_maximum
+    consumes:
+      base: ca-nt/nt479_basic_credit_plus_supplement
+    produces:
+      output: ca-nt/nt479_northwest_territories_credit_line_21

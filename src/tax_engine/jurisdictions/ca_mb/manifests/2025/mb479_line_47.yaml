@@ -1,0 +1,18 @@
+# MB479 (2025) line 47. Form MB479 (CRA 5007-TC): "Line 45: Amount from line 6"; "Line 47: Line 45
+# minus line 46 (if negative, enter "0") =". Line 45 is a pure copy of line 6, so it is not a step
+# and line 6 is read directly. One step, core/subtract_not_below_zero, line 6 minus line 46, rounded
+# half-up to the cent.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Family income over the base amount"
+    reference: "47"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_family_income_line_6
+      less: ca-mb/mb479_seniors_rebate_base_amount_line_46
+    produces:
+      output: ca-mb/mb479_seniors_rebate_income_over_base_line_47

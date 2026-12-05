@@ -1,0 +1,23 @@
+# MB479 (2025) lines 30 and 37's inputs, the renters affordability tax credit. Form MB479 (CRA
+# 5007-TC): "Line 30 and line 61165: Rent paid (total of column B above)"; "Line 37 and line 61167:
+# Number of months (total of column C above)". Each is taken as the form takes it, a column total.
+# Both are 0 when not given, as the other count inputs are, so a filer who gives neither claims
+# nothing. The rental table's addresses, landlords and names print nothing the engine computes from,
+# so they are not built.
+form:
+  name: ca-mb/mb479
+inputs:
+  - name: ca-mb/mb479_rent_paid_line_30
+    title: "Rent paid"
+    reference: "30"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 30 and line 61165: Rent paid (total of column B above)'
+  - name: ca-mb/mb479_months_rented_line_37
+    title: "Number of months"
+    reference: "37"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 37 and line 61167: Number of months (total of column C above)'
