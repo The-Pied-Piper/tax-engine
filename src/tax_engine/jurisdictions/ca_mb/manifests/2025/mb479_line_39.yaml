@@ -1,16 +1,45 @@
 # MB479 (2025) line 39. Form MB479 (CRA 5007-TC): "Line 39: Enter whichever is less: amount from
-# line 30 or line 38. Renters tax credit". One step, core/lesser_of, line 30 (the rent paid, an
-# input) and line 38.
+# line 30 or line 38. Renters tax credit". The form prints no age condition; the Manitoba guide
+# 5007-PC does: "You were 16 years of age or older at the end of the year". Built as line 28 is,
+# three steps:
+# 1. core/first_record_count: the T1's "aged 16 or older" flag (`ca/t1_lines_copied_by_provinces.
+#    age_16_or_older`, worked out once from the year of birth; blank passes on and is read as 1 by
+#    step 3, so a request that leaves the year out claims the credit; not a line of the form).
+# 2. core/lesser_of: line 30 (the rent paid, an input) and line 38, the printed choice, with a
+#    plain-words title because it is not the line's final step.
+# 3. core/times_count: that credit times the flag is line 39: the credit when 16 or older, 0.00
+#    when under 16, rounded to the cent.
 form:
   name: ca-mb/mb479
 capabilities:
+  - name: core/first_record_count
+    title: Aged 16 or older at the end of the year, for the renters credit
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.age_16_or_older
+    blank:
+      records:
+        ca/age_16_or_older: pass_on
+    produces:
+      output: ca-mb/mb479_renters_age_16_or_older
   - name: core/lesser_of
-    title: "Renters tax credit"
-    reference: "39"
+    title: "Renters tax credit before the age check"
     unit: ca/cad
     consumes:
       amounts:
         - ca-mb/mb479_rent_paid_line_30
         - ca-mb/mb479_renters_credit_by_months_line_38
+    produces:
+      output: ca-mb/mb479_renters_credit_before_age_check
+  - name: core/times_count
+    title: "Renters tax credit"
+    reference: "39"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_renters_credit_before_age_check
+      count: ca-mb/mb479_renters_age_16_or_older
+    blank:
+      count: "1"
     produces:
       output: ca-mb/mb479_renters_credit_line_39
