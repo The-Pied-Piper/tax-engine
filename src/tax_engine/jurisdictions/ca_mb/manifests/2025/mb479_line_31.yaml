@@ -1,0 +1,13 @@
+# MB479 (2025) line 31. Form MB479 (CRA 5007-TC): "Line 31: Base amount 903.57". One step,
+# core/credit_amount, the printed 903.57 from the `ca-mb/renters_credit_base_amount` dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "31"
+    unit: ca/cad
+    params:
+      amount: ca-mb/renters_credit_base_amount
+    produces:
+      output: ca-mb/mb479_renters_base_amount_line_31

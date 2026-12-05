@@ -1,0 +1,16 @@
+# MB479 (2025) line 38. Form MB479 (CRA 5007-TC): "Line 38: Line 36 multiplied by line 37 =". One
+# step, core/multiply: line 36 times line 37 (the number of months, an input), rounded once to the
+# cent through `ca-mb/cent_rounding`. The form prints no title for the line, so the step is untitled.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/multiply
+    reference: "38"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      multiplicand: ca-mb/mb479_renters_monthly_credit_line_36
+      multiplier: ca-mb/mb479_months_rented_line_37
+    produces:
+      output: ca-mb/mb479_renters_credit_by_months_line_38

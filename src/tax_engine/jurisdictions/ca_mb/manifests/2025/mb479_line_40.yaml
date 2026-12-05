@@ -1,0 +1,18 @@
+# MB479 (2025) line 40. Form MB479 (CRA 5007-TC): "Line 29: Amount from line 28 of the previous
+# page"; "Line 40: Line 29 plus line 39 =". Line 29 is a pure copy of line 28, so it is not a step
+# and line 28 is read directly. One step, core/sum: line 28 plus line 39, rounded half-up to the
+# cent. Line 40 is the form's export until line 53 is built from it.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/sum
+    reference: "40"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      parts:
+        - ca-mb/mb479_homeowners_affordability_credit_line_28
+        - ca-mb/mb479_renters_credit_line_39
+    produces:
+      output: ca-mb/mb479_homeowners_and_renters_credits_line_40

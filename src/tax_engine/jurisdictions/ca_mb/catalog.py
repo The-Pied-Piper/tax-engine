@@ -1060,6 +1060,109 @@ MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
 read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
 
+MB479_RENT_PAID_LINE_30 = AmountKind.declare(CATALOG, "mb479_rent_paid_line_30", non_negative=True)
+"""Rent paid, MB479 line 30 "Line 30 and line 61165: Rent paid (total of column B above)": the
+column total as the filer gives it, an optional input that is 0 when left out; line 39 takes
+the lesser of it and line 38."""
+
+MB479_MONTHS_RENTED_LINE_37 = AmountKind.declare(
+    CATALOG, "mb479_months_rented_line_37", non_negative=True
+)
+"""Number of months, MB479 line 37 "Line 37 and line 61167: Number of months (total of column C
+above)": the column total as the filer gives it, an optional input that is 0 when left out; line 38
+multiplies line 36 by it."""
+
+MB479_RENTERS_BASE_AMOUNT_LINE_31 = AmountKind.declare(
+    CATALOG, "mb479_renters_base_amount_line_31", non_negative=True
+)
+"""Base amount, MB479 line 31 "Line 31: Base amount 903.57": the printed 903.57, from the
+`ca-mb/renters_credit_base_amount` dataset."""
+
+MB479_RENTERS_FAMILY_INCOME_AMOUNT = AmountKind.declare(
+    CATALOG, "mb479_renters_family_income_amount", non_negative=True
+)
+"""Family income multiplied by 0.8214%, MB479 line 32 "Line 32: Amount from line 6 multiplied by
+0.8214% (maximum $328.57) =": line 6 times the `ca-mb/renters_credit_income_rate` dataset, rounded
+to the cent, before the printed maximum is applied."""
+
+MB479_RENTERS_FAMILY_INCOME_MAXIMUM = AmountKind.declare(
+    CATALOG, "mb479_renters_family_income_maximum", non_negative=True
+)
+"""Family income amount maximum, printed on MB479 line 32 "(maximum $328.57)": the printed
+maximum, from the `ca-mb/renters_credit_income_maximum` dataset. Not a line of the form."""
+
+MB479_RENTERS_FAMILY_INCOME_REDUCTION_LINE_32 = AmountKind.declare(
+    CATALOG, "mb479_renters_family_income_reduction_line_32", non_negative=True
+)
+"""Family income amount, MB479 line 32 "Line 32: Amount from line 6 multiplied by 0.8214% (maximum
+$328.57) =": the product of line 6 and 0.8214%, or the printed maximum when the product is above
+it."""
+
+MB479_RENTERS_BASE_LESS_REDUCTION_LINE_33 = AmountKind.declare(
+    CATALOG, "mb479_renters_base_less_reduction_line_33", non_negative=True
+)
+"""Line 31 minus line 32, MB479 line 33 "Line 33: Line 31 minus line 32 =", rounded to the cent."""
+
+MB479_RENTERS_MONTHS_IN_YEAR_LINE_34 = AmountKind.declare(
+    CATALOG, "mb479_renters_months_in_year_line_34", non_negative=True
+)
+"""Number of months in the year, MB479 line 34 "Line 34: Number of months in the year 12": the
+printed 12, from the `ca-mb/renters_credit_months_in_year` dataset."""
+
+MB479_RENTERS_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "mb479_renters_age_65_or_older", non_negative=True
+)
+"""Aged 65 or older at the end of the year as MB479 line 35 reads it ("If you (or your spouse or
+common-law partner) were 65 years of age or older at the end of the year, complete lines 31 to 35"):
+the T1's `ca/age_65_or_older` (worked out once there from the year of birth), taken from the export
+of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, blank when the year is
+blank, which line 35 reads as 0. The spouse or common-law partner is not modelled."""
+
+MB479_RENTERS_MONTHLY_AMOUNT_BEFORE_AGE_CHECK = AmountKind.declare(
+    CATALOG, "mb479_renters_monthly_amount_before_age_check", non_negative=True
+)
+"""Line 33 divided by line 34, MB479 line 35 "Line 35: Line 33 divided by line 34 =", before the
+age check: rounded through the `ca-mb/renters_credit_monthly_amount_rounding` dataset, twelve
+decimals."""
+
+MB479_RENTERS_MONTHLY_AMOUNT_LINE_35 = AmountKind.declare(
+    CATALOG, "mb479_renters_monthly_amount_line_35", non_negative=True
+)
+"""Line 33 divided by line 34, MB479 line 35 "Line 35: Line 33 divided by line 34 =": the
+quotient when the filer was 65 or older at the end of the year, 0 when both were under 65
+("enter \"0\" on line 35")."""
+
+MB479_RENTERS_MONTHLY_MINIMUM = AmountKind.declare(
+    CATALOG, "mb479_renters_monthly_minimum", non_negative=True
+)
+"""Monthly minimum, printed on MB479 line 36 "Enter whichever is more: amount from line 35 or
+$47.91.": the printed 47.91, from the `ca-mb/renters_credit_monthly_minimum` dataset. Not a line
+of the form."""
+
+MB479_RENTERS_MONTHLY_CREDIT_LINE_36 = AmountKind.declare(
+    CATALOG, "mb479_renters_monthly_credit_line_36", non_negative=True
+)
+"""Monthly credit, MB479 line 36 "Line 36: Enter whichever is more: amount from line 35 or $47.91.":
+the greater of line 35 and the 47.91, not rounded."""
+
+MB479_RENTERS_CREDIT_BY_MONTHS_LINE_38 = AmountKind.declare(
+    CATALOG, "mb479_renters_credit_by_months_line_38", non_negative=True
+)
+"""Renters credit by months, MB479 line 38 "Line 38: Line 36 multiplied by line 37 =": line 36
+times the number of months, rounded to the cent."""
+
+MB479_RENTERS_CREDIT_LINE_39 = AmountKind.declare(
+    CATALOG, "mb479_renters_credit_line_39", non_negative=True
+)
+"""Renters tax credit, MB479 line 39 "Line 39: Enter whichever is less: amount from line 30 or line
+38. Renters tax credit": the lesser of the rent paid and line 38."""
+
+MB479_HOMEOWNERS_AND_RENTERS_CREDITS_LINE_40 = AmountKind.declare(
+    CATALOG, "mb479_homeowners_and_renters_credits_line_40", non_negative=True
+)
+"""Homeowners and renters credits, MB479 line 40 "Line 40: Line 29 plus line 39 =": line 29 (a
+copy of line 28, the homeowners affordability tax credit) plus line 39, rounded to the cent."""
+
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,
     "mb479_rental_housing_construction_incentive_tax_credit_line_80",
