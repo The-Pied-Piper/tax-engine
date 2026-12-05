@@ -1,0 +1,14 @@
+# MB479 (2025) line 26. Form MB479 (CRA 5007-TC): "Line 26: Enter whichever is less: amount from
+# line 22 or line 25." One step, core/lesser_of, line 22 and line 25.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/lesser_of
+    reference: "26"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-mb/mb479_school_taxes_plus_advance_line_22
+        - ca-mb/mb479_homeowners_credit_by_days_line_25
+    produces:
+      output: ca-mb/mb479_homeowners_credit_before_advance_line_26

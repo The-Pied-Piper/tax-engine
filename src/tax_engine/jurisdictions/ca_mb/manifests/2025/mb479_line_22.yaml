@@ -1,0 +1,20 @@
+# MB479 (2025) line 22. Form MB479 (CRA 5007-TC): "Line 22 and line 61160: Line 20 plus line 21 =".
+# One step, core/sum, line 20 plus line 21 (mb479_lines_20_21_24_inputs.yaml), each blank read as
+# 0, rounded half-up to the cent.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/sum
+    reference: "22"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      parts:
+        - ca-mb/mb479_school_taxes_line_20
+        - ca-mb/mb479_homeowners_advance_line_21
+    blank:
+      ca-mb/mb479_school_taxes_line_20: "0"
+      ca-mb/mb479_homeowners_advance_line_21: "0"
+    produces:
+      output: ca-mb/mb479_school_taxes_plus_advance_line_22

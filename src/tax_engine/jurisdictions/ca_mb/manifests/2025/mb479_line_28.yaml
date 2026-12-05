@@ -1,0 +1,21 @@
+# MB479 (2025) line 28. Form MB479 (CRA 5007-TC): "Line 27: Amount from line 21"; "Line 28: Line 26
+# minus line 27 (if negative, enter "0") Homeowners affordability tax credit =". Line 27 is a pure
+# copy of line 21, so it is not a step and line 21 is read directly. One step,
+# core/subtract_not_below_zero, line 26 minus line 21, a blank line 21 read as 0, not below 0,
+# rounded half-up to the cent.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Homeowners affordability tax credit"
+    reference: "28"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_homeowners_credit_before_advance_line_26
+      less: ca-mb/mb479_homeowners_advance_line_21
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_homeowners_affordability_credit_line_28
