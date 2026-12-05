@@ -8,7 +8,7 @@ line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 
 One step per line: line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the
 1,500 dataset); line 24 core/divide, the days checked against the 365 dataset (core/credit_amount,
-core/at_most) and divided by it, rounded to the millionth; line 25 core/multiply, line 23 times
+core/at_most) and divided by it, rounded to twelve decimals; line 25 core/multiply, line 23 times
 line 24 to the cent; line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21
 read 0). Line 27 has no step: it copies line 21.
 
@@ -141,7 +141,7 @@ def _figures(sheet: Worksheet) -> tuple[str, ...]:
         # line 22, line 25, line 26, line 28
         ("2000", "0", "365", ("2000.00", "1500.00", "1500.00", "1500.00")),
         ("1200", "800", "365", ("2000.00", "1500.00", "1500.00", "700.00")),
-        # Line 24 is 182 / 365 = 0.498630 (millionth); 1,500 x 0.498630 = 747.945, half-up 747.95.
+        # Line 24 is 182 / 365 = 0.498630136986 (twelve decimals); 1,500 x that is 747.945205..., 747.95.
         ("2000", "0", "182", ("2000.00", "747.95", "747.95", "747.95")),
         ("400", "0", "365", ("400.00", "1500.00", "400.00", "400.00")),
         # The advance (1,600) is above line 26 (1,500), so line 28 stops at 0.
@@ -279,7 +279,7 @@ def test_a_day_above_the_days_of_the_year_is_refused_not_capped(tmp_path: Path) 
         _sheet(tmp_path, school="2000", advance="0", days="366")
 
 
-def test_line_24_is_the_days_divided_by_365_to_the_millionth(tmp_path: Path) -> None:
+def test_line_24_is_the_days_divided_by_365_to_twelve_decimals(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, school="2000", advance="0", days="182")
 
-    assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.498630"
+    assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.498630136986"

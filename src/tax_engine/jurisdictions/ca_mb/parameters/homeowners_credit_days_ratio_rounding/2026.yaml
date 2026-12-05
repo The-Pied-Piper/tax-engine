@@ -1,12 +1,13 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
 # Form MB479 line 24: the days at address divided by 365, 2026 (CRA 5007-TC). The form prints no
-# rounding for the quotient, which is inexact (182 / 365), so it rounds half-up to the millionth,
-# the project's choice; line 25 then rounds its product with line 23 to the cent.
-# The 2026 form is not yet published, so the figure is not yet confirmed against it.
+# rounding for the quotient, which is inexact (182 / 365), so it rounds half-up to twelve decimals,
+# the project's choice and far finer than a cent, so that line 25 equals the exact product for every
+# whole day count; line 25 then rounds its product with line 23 to the cent. The 2026 form is not
+# yet published, so the figure is not yet confirmed against it.
 family: ca-mb/homeowners_credit_days_ratio_rounding
 tax_year: 2026
 kind: rounding_only
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
-rounding: {increment: "0.000001", mode: half_up}
+rounding: {increment: "0.000000000001", mode: half_up}
