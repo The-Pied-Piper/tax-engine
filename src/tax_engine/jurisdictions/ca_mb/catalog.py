@@ -1151,11 +1151,25 @@ MB479_RENTERS_CREDIT_BY_MONTHS_LINE_38 = AmountKind.declare(
 """Renters credit by months, MB479 line 38 "Line 38: Line 36 multiplied by line 37 =": line 36
 times the number of months, rounded to the cent."""
 
+MB479_RENTERS_AGE_16_OR_OLDER = CountKind.declare(
+    CATALOG, "mb479_renters_age_16_or_older", non_negative=True
+)
+"""Aged 16 or older at the end of the year, as the Manitoba guide 5007-PC makes it a condition of
+the renters affordability tax credit (MB479 line 39): the T1's `ca/age_16_or_older` (worked out
+once from the year of birth), 1 or 0; blank when the year is blank, which line 39 reads as 1."""
+
+MB479_RENTERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
+    CATALOG, "mb479_renters_credit_before_age_check", non_negative=True
+)
+"""Renters tax credit before the age check, MB479 line 39 "Enter whichever is less: amount from
+line 30 or line 38": the lesser of the rent paid and line 38."""
+
 MB479_RENTERS_CREDIT_LINE_39 = AmountKind.declare(
     CATALOG, "mb479_renters_credit_line_39", non_negative=True
 )
 """Renters tax credit, MB479 line 39 "Line 39: Enter whichever is less: amount from line 30 or line
-38. Renters tax credit": the lesser of the rent paid and line 38."""
+38. Renters tax credit": the lesser of the rent paid and line 38 when the filer was 16 or older at
+the end of the year, 0 when under 16."""
 
 MB479_HOMEOWNERS_AND_RENTERS_CREDITS_LINE_40 = AmountKind.declare(
     CATALOG, "mb479_homeowners_and_renters_credits_line_40", non_negative=True

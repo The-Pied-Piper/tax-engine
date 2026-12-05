@@ -66,6 +66,8 @@ LINE_32 = "ca-mb/mb479_renters_family_income_reduction_line_32"
 LINE_33 = "ca-mb/mb479_renters_base_less_reduction_line_33"
 LINE_34 = "ca-mb/mb479_renters_months_in_year_line_34"
 AGE_65 = "ca-mb/mb479_renters_age_65_or_older"
+AGE_16 = "ca-mb/mb479_renters_age_16_or_older"
+CREDIT_BEFORE_AGE = "ca-mb/mb479_renters_credit_before_age_check"
 BEFORE_AGE = "ca-mb/mb479_renters_monthly_amount_before_age_check"
 LINE_35 = "ca-mb/mb479_renters_monthly_amount_line_35"
 MINIMUM = "ca-mb/mb479_renters_monthly_minimum"
@@ -281,6 +283,18 @@ def test_a_blank_birth_year_enters_0_on_line_35(tmp_path: Path) -> None:
     assert _value(sheet, LINE_35) == D("0.00")
 
 
+@pytest.mark.parametrize(("birth_year", "credit"), [(2009, "574.92"), (2010, "0.00")])
+def test_a_filer_under_16_at_the_end_of_the_year_has_no_renters_credit(
+    tmp_path: Path, birth_year: int, credit: str
+) -> None:
+    # Born in 2010 is 15 at the end of 2025; born in 2009 is 16. Rent of 9,000 for 12 months is
+    # above line 38 (47.91 x 12 = 574.92), so line 38 is the lesser.
+    sheet = _sheet(tmp_path, birth_year=birth_year, rent="9000", months="12")
+
+    assert _figure(sheet, LINE_39) == credit
+    assert _figure(sheet, LINE_40) == credit
+
+
 def _step(name: str, reference: str | None, **rest: Any) -> dict[str, Any]:
     head = {"name": name} | ({"reference": reference} if reference else {})
     return head | rest
@@ -396,13 +410,29 @@ EXPECTED_PARTS = {
     ],
     "mb479_line_39.yaml": [
         {
+            "name": "core/first_record_count",
+            "title": "Aged 16 or older at the end of the year, for the renters credit",
+            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_16_or_older"},
+            "blank": {"records": {"ca/age_16_or_older": "pass_on"}},
+            "produces": {"output": AGE_16},
+        },
+        {
             "name": "core/lesser_of",
+            "title": "Renters tax credit before the age check",
+            "unit": "ca/cad",
+            "consumes": {"amounts": [RENT, LINE_38]},
+            "produces": {"output": CREDIT_BEFORE_AGE},
+        },
+        {
+            "name": "core/times_count",
             "title": "Renters tax credit",
             "reference": "39",
             "unit": "ca/cad",
-            "consumes": {"amounts": [RENT, LINE_38]},
+            "params": {"rounding": CENT},
+            "consumes": {"amount": CREDIT_BEFORE_AGE, "count": AGE_16},
+            "blank": {"count": "1"},
             "produces": {"output": LINE_39},
-        }
+        },
     ],
     "mb479_line_40.yaml": [
         _step(
