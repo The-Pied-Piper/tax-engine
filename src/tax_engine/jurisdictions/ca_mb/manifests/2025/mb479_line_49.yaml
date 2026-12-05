@@ -1,0 +1,17 @@
+# MB479 (2025) line 49. Form MB479 (CRA 5007-TC): "Line 48: Applicable percentage 1%"; "Line 49:
+# Line 47 multiplied by the percentage from line 48 =". Line 48 is a printed rate held in the
+# `ca-mb/seniors_school_tax_rebate_rate` dataset, so it is not a step. One step, core/apply_rate,
+# line 47 at that rate, rounded half-up to the cent.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/apply_rate
+    title: "Seniors school tax rebate income reduction"
+    reference: "49"
+    unit: ca/cad
+    params:
+      rate: ca-mb/seniors_school_tax_rebate_rate
+    consumes:
+      base: ca-mb/mb479_seniors_rebate_income_over_base_line_47
+    produces:
+      output: ca-mb/mb479_seniors_rebate_income_reduction_line_49

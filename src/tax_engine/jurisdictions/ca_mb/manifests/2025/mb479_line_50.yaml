@@ -1,0 +1,17 @@
+# MB479 (2025) line 50. Form MB479 (CRA 5007-TC): "Line 50: Line 44 minus line 49 (if negative,
+# enter "0") =". One step, core/subtract_not_below_zero, line 44 minus line 49, rounded half-up to
+# the cent.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Seniors school tax rebate before the days at address"
+    reference: "50"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_school_taxes_over_credit_line_44
+      less: ca-mb/mb479_seniors_rebate_income_reduction_line_49
+    produces:
+      output: ca-mb/mb479_seniors_rebate_before_days_line_50
