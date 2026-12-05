@@ -826,12 +826,34 @@ NT479_BASIC_CREDITS_LINE_19 = AmountKind.declare(
 """Basic credits, Form NT479 line 19 "Line 17 plus line 18": the basic credit for self (line 17 is a
 copy of line 13) plus the spouse's (line 18)."""
 
-NT479_SUPPLEMENT_BEFORE_AGE_CONDITION = AmountKind.declare(
-    CATALOG, "nt479_supplement_before_age_condition", non_negative=True
+NT479_SUPPLEMENT_BEFORE_CONDITIONS = AmountKind.declare(
+    CATALOG, "nt479_supplement_before_conditions", non_negative=True
 )
-"""Supplement before the age condition, Form NT479 line 20 "Line 16 minus line 19 (if negative,
+"""Supplement before the conditions, Form NT479 line 20 "Line 16 minus line 19 (if negative,
 enter "0")": line 16 less line 19, floored at 0, before the under 18
-condition. Not a printed line."""
+and spouse claimed conditions. Not a printed line."""
+
+NT479_SPOUSE_CLAIMED_SUPPLEMENT = CountKind.declare(
+    CATALOG, "nt479_spouse_claimed_supplement", non_negative=True
+)
+"""Spouse or common-law partner claimed the supplement, Form NT479 line 20 "If you had a spouse or
+common-law partner on December 31, 2025, only one of you can claim the cost of living tax credit
+supplement for your family. If your spouse or common-law partner claimed the supplement for your
+family, enter "0" on line 20 and continue on line 21": the filer's answer, 1 for yes and 0 for no,
+an optional input; read as blank when left out."""
+
+NT479_SPOUSE_CLAIMED_SUPPLEMENT_CHECKED = CountKind.declare(
+    CATALOG, "nt479_spouse_claimed_supplement_checked", non_negative=True
+)
+"""Spouse or common-law partner claimed the supplement, checked, Form NT479 line 20: the answer with
+a blank read as 0, refused above 1."""
+
+NT479_SUPPLEMENT_CONDITIONS_COUNT_LINE_20 = CountKind.declare(
+    CATALOG, "nt479_supplement_conditions_count_line_20", non_negative=True
+)
+"""Line 20 multiplier, Form NT479 line 20: 0 when the filer was under 18 or the spouse or
+common-law partner claimed the supplement for the family, else 1, from the
+`ca-nt/nt479_line_20_conditions` dataset. Not a printed line."""
 
 NT479_AGE_18_OR_OLDER = CountKind.declare(CATALOG, "nt479_age_18_or_older", non_negative=True)
 """Aged 18 or older at the end of the year as Form NT479 line 20 reads it ("If you were under 18
@@ -844,10 +866,8 @@ NT479_COST_OF_LIVING_SUPPLEMENT_LINE_20 = AmountKind.declare(
 )
 """Cost of living tax credit supplement, Form NT479 line 20 "Line 20 and line 62490: Line 16 minus
 line 19 (if negative, enter "0") Cost of living tax credit supplement": line 16 less line 19, 0 for
-a filer under 18.
-
-Not built: the condition that the filer's spouse or common-law partner claimed the supplement for
-the family; that choice is not an input here."""
+a filer under 18 and 0 when the spouse or common-law partner claimed the supplement for the
+family."""
 
 NT479_BASIC_CREDIT_PLUS_SUPPLEMENT = AmountKind.declare(
     CATALOG, "nt479_basic_credit_plus_supplement", non_negative=True

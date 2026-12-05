@@ -1,21 +1,28 @@
 # Form NT479 (2025, CRA 5012-TC) line 20. Line 20: "Line 20 and line 62490: Line 16 minus line 19
-# (if negative, enter "0") Cost of living tax credit supplement =". Above it the form says "If you
-# were under 18 years of age on December 31, 2025, enter "0" on line 20 and continue on line 21."
-# Built as BC479 line 9 is:
+# (if negative, enter "0") Cost of living tax credit supplement =". Two conditions above it make it 0:
+# "If you were under 18 years of age on December 31, 2025, enter "0" on line 20 and continue on line
+# 21." and "If you had a spouse or common-law partner on December 31, 2025, only one of you can claim
+# the cost of living tax credit supplement for your family. If your spouse or common-law partner
+# claimed the supplement for your family, enter "0" on line 20 and continue on line 21."
+# Built as BC479 line 9 and ON428 line 80 are:
 # 1. core/subtract_not_below_zero: line 16 less line 19, floored at 0 (not a line of the form).
 # 2. core/first_record_count: the T1's "aged 18 or older" flag
 #    (`ca/t1_lines_copied_by_provinces.age_18_or_older`, worked out once from the year of birth;
-#    blank passes on and is read as 1 by step 3, so a request that leaves the year out claims the
+#    blank passes on and is read as 1 by step 4, so a request that leaves the year out claims the
 #    supplement; not a line of the form).
-# 3. core/times_count: step 1 times the flag is line 20: the figure when 18 or older, 0.00 when
-#    under 18.
-# Not built: "If your spouse or common-law partner claimed the supplement for your family, enter "0"
-# on line 20", a choice between the two spouses.
+# 3. ca/yes_or_no_count: the optional answer that the spouse or common-law partner claimed the
+#    supplement (`ca-nt/nt479_spouse_claimed_supplement`), a blank read as 0 and a count above 1
+#    refused, as line 15 is (not a line of the form).
+# 4. ca/count_by_conditions: 0 when either condition applies (under 18; the spouse or common-law
+#    partner claimed it), else 1, from the `ca-nt/nt479_line_20_conditions` dataset (not a line of
+#    the form). A blank flag is read as 1.
+# 5. core/times_count: step 1 times step 4 is line 20: the figure when neither condition applies,
+#    0.00 when either does.
 form:
   name: ca-nt/nt479
 capabilities:
   - name: core/subtract_not_below_zero
-    title: "Supplement before the age condition"
+    title: "Supplement before the conditions"
     unit: ca/cad
     params:
       rounding: ca-nt/cent_rounding
@@ -23,7 +30,7 @@ capabilities:
       amount: ca-nt/nt479_supplement_line_16
       less: ca-nt/nt479_basic_credits_line_19
     produces:
-      output: ca-nt/nt479_supplement_before_age_condition
+      output: ca-nt/nt479_supplement_before_conditions
   - name: core/first_record_count
     title: Aged 18 or older at the end of the year
     consumes:
@@ -33,6 +40,27 @@ capabilities:
         ca/age_18_or_older: pass_on
     produces:
       output: ca-nt/nt479_age_18_or_older
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner claimed the supplement"
+    consumes:
+      count: ca-nt/nt479_spouse_claimed_supplement
+    blank:
+      count: "0"
+    produces:
+      output: ca-nt/nt479_spouse_claimed_supplement_checked
+  - name: ca/count_by_conditions
+    title: "Multiplier that is 0 when under 18 or the spouse claimed the supplement"
+    params:
+      conditions: ca-nt/nt479_line_20_conditions
+    consumes:
+      counts:
+        - ca-nt/nt479_age_18_or_older
+        - ca-nt/nt479_spouse_claimed_supplement_checked
+      amounts: []
+    blank:
+      counts: "1"
+    produces:
+      output: ca-nt/nt479_supplement_conditions_count_line_20
   - name: core/times_count
     title: "Cost of living tax credit supplement"
     reference: "20"
@@ -40,9 +68,7 @@ capabilities:
     params:
       rounding: ca-nt/cent_rounding
     consumes:
-      amount: ca-nt/nt479_supplement_before_age_condition
-      count: ca-nt/nt479_age_18_or_older
-    blank:
-      count: "1"
+      amount: ca-nt/nt479_supplement_before_conditions
+      count: ca-nt/nt479_supplement_conditions_count_line_20
     produces:
       output: ca-nt/nt479_cost_of_living_supplement_line_20

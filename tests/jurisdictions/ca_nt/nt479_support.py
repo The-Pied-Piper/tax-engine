@@ -21,9 +21,10 @@ enter $350. If not, enter "0".", "Line 17: Enter the basic credit for self from 
 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025, enter the basic
 credit for self from their Form NT479. If not, enter "0".", "Line 20 and line 62490: Line 16 minus
 line 19 (if negative, enter "0") Cost of living tax credit supplement", "If you were under 18
-years of age on December 31, 2025, enter "0" on line 20 and continue on line 21." and "Line 21 and
-line 62510: Line 13 plus line 20 Enter this amount on line 47900 of your return. Northwest
-Territories credit (maximum $942)"."""
+years of age on December 31, 2025, enter "0" on line 20 and continue on line 21.", "If your spouse
+or common-law partner claimed the supplement for your family, enter "0" on line 20 and continue on
+line 21." and "Line 21 and line 62510: Line 13 plus line 20 Enter this amount on line 47900 of your
+return. Northwest Territories credit (maximum $942)"."""
 
 from __future__ import annotations
 
@@ -84,6 +85,8 @@ LINE_16 = "ca-nt/nt479_supplement_line_16"
 LINE_18_INPUT = "ca-nt/nt479_spouse_basic_credit_entered"
 LINE_18 = "ca-nt/nt479_spouse_basic_credit_line_18"
 LINE_19 = "ca-nt/nt479_basic_credits_line_19"
+LINE_20_INPUT = "ca-nt/nt479_spouse_claimed_supplement"
+LINE_20_CONDITIONS = "ca-nt/nt479_line_20_conditions"
 LINE_20 = "ca-nt/nt479_cost_of_living_supplement_line_20"
 LINE_13_PLUS_20 = "ca-nt/nt479_basic_credit_plus_supplement"
 LINE_21 = "ca-nt/nt479_northwest_territories_credit_line_21"
@@ -172,6 +175,7 @@ def derived(
     spouse: bool = False,
     line_18: Decimal = ZERO,
     aged_18_or_older: bool = True,
+    spouse_claimed: bool = False,
 ) -> dict[str, Decimal]:
     """Lines 5 and 7 to 21 by the form's arithmetic in Decimal (no T1 lines 24400, 25000, 25600)."""
     line_5 = net_income(salary)
@@ -184,7 +188,7 @@ def derived(
     line_16 = SUPPLEMENT + line_15
     line_18 = line_18 if spouse else D(0)
     line_19 = line_13 + line_18
-    line_20 = max(line_16 - line_19, D(0)) if aged_18_or_older else D(0)
+    line_20 = max(line_16 - line_19, D(0)) if aged_18_or_older and not spouse_claimed else D(0)
     return {
         LINE_5: line_5,
         LINE_7: lower,
@@ -282,6 +286,7 @@ def worksheets(
     birth_year: int | None = None,
     line_15: int | None = None,
     line_18: str | None = None,
+    spouse_claimed: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
     real_form: bool = False,
     federal: tuple[str, ...] = (),
@@ -302,6 +307,8 @@ def worksheets(
         given.append(Artifact(kinds.kind(LINE_15_INPUT), line_15))
     if line_18 is not None:
         given.append(Artifact(kinds.kind(LINE_18_INPUT), D(line_18)))
+    if spouse_claimed is not None:
+        given.append(Artifact(kinds.kind(LINE_20_INPUT), spouse_claimed))
     return service(
         tmp_path, exports, real_form=real_form, federal=federal, declarations=declarations
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-NT"), 2025, tuple(given)))
@@ -317,6 +324,7 @@ def sheet(
     birth_year: int | None = None,
     line_15: int | None = None,
     line_18: str | None = None,
+    spouse_claimed: int | None = None,
 ) -> Worksheet:
     (result,) = worksheets(
         tmp_path,
@@ -327,6 +335,7 @@ def sheet(
         birth_year=birth_year,
         line_15=line_15,
         line_18=line_18,
+        spouse_claimed=spouse_claimed,
     )[FORM_NAME]
     return result
 

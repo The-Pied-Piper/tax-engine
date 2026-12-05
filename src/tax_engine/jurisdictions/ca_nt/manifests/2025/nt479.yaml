@@ -7,8 +7,9 @@
 # line 47900, which is after line 43500, so the credit is not in the take-home.
 # The printed "If your adjusted net income from line 5 is $66,000 or more, enter $942 on line 13" is
 # the maximum on line 13: column 3 reaches 942.00 at exactly 66,000, so one cap gives the same figure.
-# Lines 6 and 17 are copies and have no step. Not built: the condition that a spouse or common-law
-# partner claimed the supplement for the family (line 20 introduction).
+# Lines 6 and 17 are copies and have no step. Line 20 is 0 when the filer was under 18 (the year of
+# birth) or the optional answer says the spouse or common-law partner claimed the supplement for the
+# family (line 20 introduction).
 form:
   name: ca-nt/nt479
   title: "Form NT479: Northwest Territories Credit"

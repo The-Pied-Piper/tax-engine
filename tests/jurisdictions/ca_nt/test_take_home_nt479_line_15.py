@@ -37,7 +37,11 @@ def test_an_answer_of_2_is_rejected_so_the_amount_cannot_be_doubled(tmp_path: Pa
 
 
 def test_line_15_is_the_checked_answer_times_the_dataset_claim() -> None:
-    (check,) = s.steps(name="ca/yes_or_no_count")
+    (check,) = [
+        step
+        for step in s.steps(name="ca/yes_or_no_count")
+        if step["consumes"] == {"count": s.LINE_15_INPUT}
+    ]
     (claim,) = [
         step
         for step in s.steps(name="core/credit_amount")
