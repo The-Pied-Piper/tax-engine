@@ -1042,12 +1042,23 @@ MB479_HOMEOWNERS_CREDIT_BEFORE_ADVANCE_LINE_26 = AmountKind.declare(
 """Homeowners credit before the advance, MB479 line 26 "Line 26: Enter whichever is less: amount
 from line 22 or line 25.": the lesser of line 22 and line 25."""
 
+MB479_AGE_16_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_16_or_older", non_negative=True)
+"""Aged 16 or older at the end of the year, as the Manitoba guide 5007-PC makes it a condition of
+the homeowners affordability tax credit (MB479 line 28): the T1's `ca/age_16_or_older` (worked out
+once from the year of birth), 1 or 0; blank when the year is blank, which line 28 reads as 1."""
+
+MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
+    CATALOG, "mb479_homeowners_credit_before_age_check", non_negative=True
+)
+"""Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
+(if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
+
 MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
 )
 """Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
-read as 0), not below 0, rounded to the cent."""
+read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
 
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,

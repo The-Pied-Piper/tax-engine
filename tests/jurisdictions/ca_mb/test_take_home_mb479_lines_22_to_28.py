@@ -38,6 +38,9 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
     manitoba_kinds,
@@ -72,6 +75,14 @@ LINE_PARTS = (
     "mb479_line_28.yaml",
 )
 CENT = "ca-mb/cent_rounding"
+FEDERAL_FORM_NAMES = (
+    "schedule_8",
+    "t1_employment_income",
+    "t1_taxable_income",
+    "t1_lines_copied_by_provinces",
+)
+AGE_16 = "ca-mb/mb479_age_16_or_older"
+BEFORE_AGE = "ca-mb/mb479_homeowners_credit_before_age_check"
 
 HEADER = dedent("""\
     jurisdiction: CA-MB
@@ -102,9 +113,10 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
-    for number, name in enumerate((INPUTS, *LINE_PARTS), start=2):
-        text = (MB_PARTS / name).read_text(encoding="utf-8")
-        (folder / f"{number:02d}_{name}").write_text(text, encoding="utf-8")
+    parts = [*form_parts(*FEDERAL_FORM_NAMES), *(MB_PARTS / name for name in (INPUTS, *LINE_PARTS))]
+    for number, part in enumerate(parts, start=2):
+        text = part.read_text(encoding="utf-8")
+        (folder / f"{number:02d}_{part.name}").write_text(text, encoding="utf-8")
     roots = {**manitoba_packages().roots(), Namespace("ca-mb"): tmp_path}
     return TaxComputationService(
         YamlJurisdictionSource(roots, manitoba_kinds(), manitoba_units()),
@@ -115,12 +127,13 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _sheet(tmp_path: Path, **given: str) -> Worksheet:
+def _sheet(tmp_path: Path, birth_year: int | None = None, **given: str) -> Worksheet:
     identifiers = {"school": SCHOOL_TAXES, "advance": ADVANCE, "days": DAYS}
     kinds = manitoba_kinds()
-    artifacts: list[Artifact[Any]] = [
-        Artifact(kinds.kind(identifiers[key]), D(value)) for key, value in given.items()
-    ]
+    artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    if birth_year is not None:
+        artifacts.append(Artifact(BIRTH_YEAR, birth_year))
+    artifacts += [Artifact(kinds.kind(identifiers[key]), D(value)) for key, value in given.items()]
     (sheet,) = _service(tmp_path).compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))[
         FORM_NAME
     ]
@@ -233,15 +246,31 @@ EXPECTED_PARTS = {
     ],
     "mb479_line_28.yaml": [
         {
+            "name": "core/first_record_count",
+            "title": "Aged 16 or older at the end of the year",
+            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_16_or_older"},
+            "blank": {"records": {"ca/age_16_or_older": "pass_on"}},
+            "produces": {"output": AGE_16},
+        },
+        {
             "name": "core/subtract_not_below_zero",
-            "title": "Homeowners affordability tax credit",
-            "reference": "28",
+            "title": "Homeowners affordability tax credit before the age check",
             "unit": "ca/cad",
             "params": {"rounding": CENT},
             "consumes": {"amount": LINE_26, "less": ADVANCE},
             "blank": {"less": "0"},
+            "produces": {"output": BEFORE_AGE},
+        },
+        {
+            "name": "core/times_count",
+            "title": "Homeowners affordability tax credit",
+            "reference": "28",
+            "unit": "ca/cad",
+            "params": {"rounding": CENT},
+            "consumes": {"amount": BEFORE_AGE, "count": AGE_16},
+            "blank": {"count": "1"},
             "produces": {"output": LINE_28},
-        }
+        },
     ],
 }
 
@@ -264,6 +293,7 @@ def test_each_new_kind_is_a_registered_non_negative_decimal_amount_kind() -> Non
         LINE_24,
         LINE_25,
         LINE_26,
+        BEFORE_AGE,
         LINE_28,
     ):
         kind = manitoba_kinds().kind(identifier)
@@ -283,3 +313,15 @@ def test_line_24_is_the_days_divided_by_365_to_twelve_decimals(tmp_path: Path) -
     sheet = _sheet(tmp_path, school="2000", advance="0", days="182")
 
     assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.498630136986"
+
+
+def test_a_filer_under_16_at_the_end_of_the_year_has_no_homeowners_credit(tmp_path: Path) -> None:
+    kind = manitoba_kinds().kind(LINE_28)
+    # Born in 2010 is 15 at the end of 2025; born in 2009 is 16.
+    under = _sheet(tmp_path / "under", birth_year=2010, school="2000", advance="0", days="365")
+    older = _sheet(tmp_path / "older", birth_year=2009, school="2000", advance="0", days="365")
+    blank = _sheet(tmp_path / "blank", school="2000", advance="0", days="365")
+
+    assert str(under.get(kind).value) == "0.00"
+    assert str(older.get(kind).value) == "1500.00"
+    assert str(blank.get(kind).value) == "1500.00"
