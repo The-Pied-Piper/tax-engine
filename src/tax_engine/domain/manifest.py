@@ -426,7 +426,7 @@ class Manifest:
     identifier they write, already looked up in the unit registry; the loader builds it and refuses
     an unknown identifier. `take_home`, when given, declares where the take-home figures are read:
     each must be a registered kind read off the worksheet of a form of the manifest, and the salary
-    a registered amount kind.
+    a registered amount kind, and each input it lists an optional input of one of the forms.
     """
 
     jurisdiction: JurisdictionCode
@@ -473,6 +473,17 @@ class Manifest:
         for reference in self.take_home.references:
             if reference.form not in names:
                 raise InvalidManifestError(f"take_home: no form {reference.form!r}")
+        optional = {
+            declaration.name
+            for form in self.forms
+            for declaration in form.inputs
+            if not declaration.required
+        }
+        for name in self.take_home.inputs:
+            if name not in optional:
+                raise InvalidManifestError(
+                    f"take_home: input {name!r} is not an optional input of the manifest"
+                )
 
     def __hash__(self) -> int:
         """Hash by value, like the frozen dataclass it is; the read-only mapping is unhashable."""

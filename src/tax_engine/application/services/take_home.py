@@ -8,6 +8,7 @@ come through a port. The rules (one sheet, one unit, the sums) are the domain's.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from decimal import Decimal
 from threading import Lock
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
@@ -23,7 +24,7 @@ from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
 from tax_engine.application.ports.take_home_text import TakeHomeText
 from tax_engine.application.ports.tax_calculation import TaxCalculation
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
-from tax_engine.domain.errors import NotFoundError
+from tax_engine.domain.errors import NotFoundError, UnknownTakeHomeInputError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.manifest import Manifest
 from tax_engine.domain.take_home import FigureReference, Totals, rate_unit, shared_unit
@@ -54,7 +55,8 @@ class TakeHomeService:
         """The take-home answer for `request`.
 
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no take-home
-        figures, and InvalidManifestError when a declared figure is not a decimal, its form has not
+        figures, UnknownTakeHomeInputError when `request.inputs` names an input the declaration does
+        not list, and InvalidManifestError when a declared figure is not a decimal, its form has not
         one worksheet, a rate has no unit or the figures taken off do not share one unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
@@ -64,8 +66,12 @@ class TakeHomeService:
             raise NotFoundError(f"no take-home figures for jurisdiction {who}")
         kinds = manifest.kinds
         salary = Artifact(kinds.kind(declared.salary), request.salary)
+        answers = tuple(
+            Artifact(kinds.kind(name), value)
+            for name, value in self._listed(who, declared.inputs, request.inputs)
+        )
         sheets = self._computation.compute(
-            TaxCalculationRequest(request.jurisdiction, request.tax_year, (salary,))
+            TaxCalculationRequest(request.jurisdiction, request.tax_year, (salary, *answers))
         )
         read = [(name, reference.read(sheets, kinds)) for name, reference in declared.figures]
         unit = shared_unit(who, (value for _, value in read))
@@ -89,6 +95,16 @@ class TakeHomeService:
             ),
             trace=self._trace(sheets) if request.include_trace else None,
         )
+
+    @staticmethod
+    def _listed(
+        who: str, declared: Sequence[str], given: Mapping[str, int | Decimal]
+    ) -> list[tuple[str, int | Decimal]]:
+        """The inputs given, in the order given; one the declaration does not list is refused."""
+        for name in given:
+            if name not in declared:
+                raise UnknownTakeHomeInputError(f"{who}: take-home takes no input {name!r}")
+        return list(given.items())
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:
         """The manifest that applies to `tax_year` in `code`, cached per jurisdiction and tax year.

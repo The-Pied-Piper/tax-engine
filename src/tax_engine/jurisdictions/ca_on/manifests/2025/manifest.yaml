@@ -31,6 +31,8 @@ take_home:
     ei: {form: ca/t2204, kind: ca/t2204_line_16}
   average_tax_rate: {form: ca-on/return, kind: ca-on/average_tax_rate}
   marginal_tax_rate: {form: ca-on/return, kind: ca-on/marginal_tax_rate}
+  inputs:
+    - ca/birth_year
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income

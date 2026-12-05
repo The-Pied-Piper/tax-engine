@@ -60,3 +60,13 @@ def test_a_deduction_named_twice_is_refused() -> None:
         _with(deductions=(("ei", ref), ("ei", ref)))
     with pytest.raises(InvalidManifestError, match="named twice"):
         _with(deductions=(("income_tax", ref),))
+
+
+def test_a_listed_input_the_manifest_does_not_have_as_optional_is_refused() -> None:
+    with pytest.raises(InvalidManifestError, match="not an optional input"):
+        dataclasses.replace(ON, take_home=_with(inputs=("ca/nothing",)))
+
+
+def test_an_input_listed_twice_is_refused() -> None:
+    with pytest.raises(InvalidManifestError, match="listed twice"):
+        _with(inputs=("ca/birth_year", "ca/birth_year"))

@@ -654,10 +654,11 @@ class YamlJurisdictionSource:
     @staticmethod
     def _take_home(node: YamlNode) -> TakeHomeFigures:
         """The take-home declaration: the salary kind, the income tax, the other deductions by
-        name, and the two rates, each figure as the form that exports it and its kind."""
+        name, the two rates, each figure as the form that exports it and its kind, and the
+        optional inputs a caller may give."""
         node.require_mapping(
             frozenset({"salary", "income_tax", "deductions"}),
-            optional=frozenset({"average_tax_rate", "marginal_tax_rate"}),
+            optional=frozenset({"average_tax_rate", "marginal_tax_rate", "inputs"}),
         )
 
         def reference(figure: YamlNode) -> FigureReference:
@@ -671,6 +672,7 @@ class YamlJurisdictionSource:
             found = node.optional_field(key)
             return None if found is None else reference(found)
 
+        listed = node.optional_field("inputs")
         return TakeHomeFigures(
             salary=node.field("salary").require_non_empty_string(),
             income_tax=reference(node.field("income_tax")),
@@ -679,6 +681,9 @@ class YamlJurisdictionSource:
             ),
             average_tax_rate=optional_reference("average_tax_rate"),
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
+            inputs=()
+            if listed is None
+            else tuple(item.require_non_empty_string() for item in listed.items()),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:

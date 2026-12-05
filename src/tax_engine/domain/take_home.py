@@ -61,7 +61,8 @@ class TakeHomeFigures:
     `salary` is the kind of the one input the caller gives. `income_tax` is the figure of that
     name; `deductions` are the other figures taken off the salary, each under the name its answer
     carries. The total taken off the salary is `income_tax` plus every one of them. The marginal
-    rates are declared only where the jurisdiction's return computes them.
+    rates are declared only where the jurisdiction's return computes them. `inputs` are the names
+    of the optional inputs a caller may give beside the salary; none lists none.
     """
 
     salary: str
@@ -69,11 +70,15 @@ class TakeHomeFigures:
     deductions: tuple[tuple[str, FigureReference], ...]
     average_tax_rate: FigureReference | None = None
     marginal_tax_rate: FigureReference | None = None
+    inputs: tuple[str, ...] = ()
 
     INCOME_TAX = "income_tax"
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "deductions", tuple(self.deductions))
+        object.__setattr__(self, "inputs", tuple(self.inputs))
+        if len(set(self.inputs)) != len(self.inputs):
+            raise InvalidManifestError("take_home: an input is listed twice")
         names = [name for name, _ in self.deductions]
         for name in names:
             if names.count(name) > 1 or name == self.INCOME_TAX:
