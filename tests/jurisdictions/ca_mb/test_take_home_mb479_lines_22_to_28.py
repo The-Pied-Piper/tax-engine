@@ -6,13 +6,15 @@ Line 61163 divided by 365 ="; "Line 25: Line 23 multiplied by line 24 ="; "Line 
 is less: amount from line 22 or line 25."; "Line 27: Amount from line 21"; "Line 28: Line 26 minus
 line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 
-One step per line: line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the
-1,500 dataset); line 24 core/divide, the days checked against the 365 dataset (core/credit_amount,
-core/at_most) and divided by it, rounded to twelve decimals; line 25 core/multiply, line 23 times
-line 24 to the cent; line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21
-read 0). Line 27 has no step: it copies line 21.
+Line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the 1,500 dataset); line
+24 is three steps: the 365 dataset (core/credit_amount), the days checked against it
+(core/at_most, a refusal above 365), and core/divide, rounded to twelve decimals; line 25
+core/multiply, line 23 times line 24 to the cent; line 26 core/lesser_of; line 28 is three steps:
+the age-16 flag (core/first_record_count, Guide 5007-PC page 11: 16 or older at the end of the
+year, a blank birth year claims), line 26 minus line 21 (core/subtract_not_below_zero, blank line
+21 read 0), and core/times_count by the flag. Line 27 has no step: it copies line 21.
 
-The input part and the five line parts are loaded under a test-local header and form declaration,
+The input part and the six line parts are loaded under a test-local header and form declaration,
 over the Manitoba package list of `support.py`. The figures are hand-computed from the printed
 form, not a CRA example. Line 53's wiring is not tested here.
 """
