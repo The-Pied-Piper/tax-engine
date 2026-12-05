@@ -1,0 +1,16 @@
+# Form NT479 (2025, CRA 5012-TC) line 11. Each of the three columns prints "Line 11:" with a figure
+# (0.00, 312.00 and 762.00) under its column heading (the three columns of line 5 are listed in
+# nt479_line_7.yaml). The step takes the figure of the column that line 5 falls in, as printed, and
+# does not compute it from the rates. The form prints no title for line 11.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/bracket_column_tax_at_start
+    reference: "11"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_adjusted_net_income_line_5
+    produces:
+      output: ca-nt/nt479_bracket_credit_at_start_line_11

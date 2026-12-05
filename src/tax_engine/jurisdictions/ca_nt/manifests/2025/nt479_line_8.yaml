@@ -1,0 +1,16 @@
+# Form NT479 (2025, CRA 5012-TC) line 8. Line 8: "Line 6 minus line 7 (cannot be negative)": the
+# adjusted net income over the column's lower bound. Line 6 is a copy of line 5 and has no step of
+# its own, so line 8 reads line 5 directly.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "8"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_adjusted_net_income_line_5
+      less: ca-nt/nt479_bracket_lower_bound_line_7
+    produces:
+      output: ca-nt/nt479_adjusted_net_income_over_lower_bound_line_8

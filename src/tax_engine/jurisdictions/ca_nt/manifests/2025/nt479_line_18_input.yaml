@@ -1,0 +1,15 @@
+# NT479 (2025) input a salary-only caller does not give.
+# Line 18: "Line 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025,
+# enter the basic credit for self from their Form NT479. If not, enter "0"." (Form NT479, CRA
+# 5012-TC). The amount is the spouse's NT479 line 13, a figure from another person's return, so it
+# is an input; a request that leaves it out is read as blank and line 19 reads that blank as 0.
+form:
+  name: ca-nt/nt479
+inputs:
+  - name: ca-nt/nt479_spouse_basic_credit_line_18
+    title: "Basic credit for self from the spouse's Form NT479"
+    reference: "18"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479. If not, enter "0".'

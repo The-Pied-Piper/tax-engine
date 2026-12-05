@@ -1,0 +1,14 @@
+# Form NT479 (2025, CRA 5012-TC) line 3. Line 3: "Line 1 minus line 2 (if negative, enter "0")".
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_net_income_line_1
+      less: ca-nt/nt479_amounts_claimed_line_2
+    produces:
+      output: ca-nt/nt479_net_income_less_amounts_claimed_line_3

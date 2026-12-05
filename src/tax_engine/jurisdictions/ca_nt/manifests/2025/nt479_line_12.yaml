@@ -1,0 +1,15 @@
+# Form NT479 (2025, CRA 5012-TC) line 12. Line 12: "Line 10 plus line 11". Line 10 is already
+# rounded to the cent and line 11 is a printed amount in cents, so the sum adds no rounding of its
+# own. The form says "Enter this amount on line 13": line 13 reads line 12 directly.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/sum
+    reference: "12"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts: [ca-nt/nt479_credit_on_excess_line_10, ca-nt/nt479_bracket_credit_at_start_line_11]
+    produces:
+      output: ca-nt/nt479_credit_line_12

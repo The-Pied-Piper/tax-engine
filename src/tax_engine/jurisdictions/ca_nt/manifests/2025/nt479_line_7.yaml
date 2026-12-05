@@ -1,0 +1,18 @@
+# Form NT479 (2025, CRA 5012-TC) line 7. Each of the three columns prints "Line 7:" with its lower
+# bound: 0.00, 12,000.00 and 48,000.00, under "Column 1: Line 5 is $12,000 or less", "Column 2: Line 5
+# is more than $12,000 but not more than $48,000" and "Column 3: Line 5 is more than $48,000". Line 7
+# is the printed lower bound of the column that line 5 falls in.
+#
+# Line 6 is a copy of line 5 and has no step of its own: line 7 reads line 5 directly.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/bracket_column_lower_bound
+    reference: "7"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_adjusted_net_income_line_5
+    produces:
+      output: ca-nt/nt479_bracket_lower_bound_line_7
