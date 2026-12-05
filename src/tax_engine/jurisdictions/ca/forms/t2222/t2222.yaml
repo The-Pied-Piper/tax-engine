@@ -13,8 +13,8 @@
 # Line 2 days: the guide to the form says of the additional residency amount "Claim this amount for the
 # days you used to calculate your basic residency amount if you maintained and lived in a dwelling in the
 # prescribed zone during that time and you are the only person claiming the basic residency amount for
-# living in that same dwelling for that period". The engine takes the days of line 2 as the filer gives
-# them: the form prints no limit on them, so none is added.
+# living in that same dwelling for that period". So the days of line 2 may not exceed the days of line 1;
+# t2222_line_2.yaml refuses them above it, never caps.
 form:
   name: ca/t2222
   title: "Form T2222: Northern Residents Deductions"
