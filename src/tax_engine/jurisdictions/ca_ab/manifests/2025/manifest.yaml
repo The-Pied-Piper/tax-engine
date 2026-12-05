@@ -38,6 +38,12 @@ take_home:
     ei: {form: ca/t2204, kind: ca/t2204_line_16}
   average_tax_rate: {form: ca-ab/return, kind: ca-ab/average_tax_rate}
   marginal_tax_rate: {form: ca-ab/return, kind: ca-ab/marginal_tax_rate}
+  # Money paid to the person on top of the take-home, listed apart (nothing here counts toward it):
+  # the three parts of T1 line 48200, each listed with its title and line.
+  return_benefits:
+    - {form: ca/t1_tax_and_credits, kind: ca/ei_overpayment_line_45000}
+    - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
+    - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income

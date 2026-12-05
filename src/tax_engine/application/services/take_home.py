@@ -12,6 +12,7 @@ from threading import Lock
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.models.take_home import (
+    Benefit,
     DeductionFigure,
     FormTrace,
     Rate,
@@ -90,6 +91,8 @@ class TakeHomeService:
                 if request.include_rates
                 else None
             ),
+            return_benefits=self._benefits(sheets, kinds, declared.return_benefits),
+            other_benefits=self._benefits(sheets, kinds, declared.other_benefits),
             trace=self._trace(sheets) if request.include_trace else None,
         )
 
@@ -117,6 +120,18 @@ class TakeHomeService:
             return None
         value = reference.read(sheets, kinds)
         return Rate(value.amount, self._text.unit(rate_unit(who, value)))
+
+    def _benefits(
+        self,
+        sheets: Mapping[str, Sequence[Worksheet]],
+        kinds: ArtifactRegistry,
+        references: Sequence[FigureReference],
+    ) -> tuple[Benefit, ...]:
+        read = (reference.read_benefit(sheets, kinds) for reference in references)
+        return tuple(
+            Benefit(value.title, value.reference, value.amount, self._text.unit(value.unit))
+            for value in read
+        )
 
     def _trace(self, sheets: Mapping[str, Sequence[Worksheet]]) -> tuple[FormTrace, ...]:
         return tuple(

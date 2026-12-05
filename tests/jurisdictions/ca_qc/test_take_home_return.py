@@ -332,9 +332,13 @@ STEPS = {
         },
         "produces": {"output": "ca-qc/average_tax_rate"},
     },
-    "ca-qc/solidarity_credit": _read(
-        "ca-qc/solidarity_credit.solidarity_credit_after_reduction", "ca-qc/solidarity_credit"
-    ),
+    "ca-qc/solidarity_credit": {
+        # The title is the heading fiche 110201 prints; the take-home answer lists it by it.
+        **_read(
+            "ca-qc/solidarity_credit.solidarity_credit_after_reduction", "ca-qc/solidarity_credit"
+        ),
+        "title": "Crédit d'impôt remboursable pour la solidarité",
+    },
 }
 
 
