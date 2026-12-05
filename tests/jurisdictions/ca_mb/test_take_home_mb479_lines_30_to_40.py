@@ -14,7 +14,8 @@ Renters tax credit"; "Line 40: Line 29 plus line 39 =".
 Lines 30 and 37 are inputs (0 when not given). Line 31, 34 and the 47.91 are core/credit_amount
 datasets; line 32 is core/apply_rate, the printed maximum and core/lesser_of; line 33 core/subtract;
 line 35 is three steps (the 65 flag, core/divide to twelve decimals, core/times_count by the flag);
-line 36 core/greater_of; line 38 core/multiply; line 39 core/lesser_of; line 40 core/sum of line 28
+line 36 core/greater_of; line 38 core/multiply; line 39 is three steps (the 16 flag, core/lesser_of,
+core/times_count by the flag: 0.00 for a filer under 16); line 40 core/sum of line 28
 (line 29 copies it) and line 39. The figures are hand-computed from the printed form, not a CRA
 example. The spouse or common-law partner's age is not modelled. Line 53 is not wired here.
 """
@@ -471,6 +472,7 @@ def test_each_new_kind_is_a_registered_non_negative_kind() -> None:
         MINIMUM,
         LINE_36,
         LINE_38,
+        CREDIT_BEFORE_AGE,
         LINE_39,
         LINE_40,
     )
@@ -480,6 +482,7 @@ def test_each_new_kind_is_a_registered_non_negative_kind() -> None:
         assert isinstance(kind, AmountKind), identifier
         assert kind.value_type is Decimal
         assert non_negative(kind), identifier
-    count = manitoba_kinds().kind(AGE_65)
-    assert isinstance(count, CountKind)
-    assert non_negative(count)
+    for flag in (AGE_65, AGE_16):
+        count = manitoba_kinds().kind(flag)
+        assert isinstance(count, CountKind), flag
+        assert non_negative(count), flag
