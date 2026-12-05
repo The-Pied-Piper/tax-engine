@@ -981,6 +981,7 @@ REGISTERED = frozenset(
         "ca/t1_line_25600",
         "ca/t2222_line_1_days",
         "ca/t2222_line_2_days",
+        "ca/t2222_line_2_days_checked",
         "ca/t2222_line_4",
         "ca/t2222_line_14",
         "ca/t2222_box_b_total",
@@ -2721,6 +2722,7 @@ COUNTS = frozenset(
     {
         "ca/t2222_line_1_days",
         "ca/t2222_line_2_days",
+        "ca/t2222_line_2_days_checked",
         "ca/t1139_line",
         "ca/t1139_statement_number",
         "ca/t1139_cancelling_election",

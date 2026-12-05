@@ -19,7 +19,11 @@ from tax_engine.domain.artifact import ArtifactRegistry
 from tests.jurisdictions.ca.catalog_snapshot import COUNTS, RECORD_LISTS, REGISTERED, SIGNED
 from tests.kinds import non_negative
 
-DAY_COUNTS = ("ca/t2222_line_1_days", "ca/t2222_line_2_days")
+DAY_COUNTS = (
+    "ca/t2222_line_1_days",
+    "ca/t2222_line_2_days",
+    "ca/t2222_line_2_days_checked",
+)
 MONEY = (
     "ca/t2222_line_4",
     "ca/t2222_line_14",
