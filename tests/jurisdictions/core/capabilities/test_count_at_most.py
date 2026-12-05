@@ -16,14 +16,19 @@ from typing import Any, assert_type, cast
 import pytest
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.blank import BLANK, PASS_ON
 from tax_engine.domain.errors import (
+    BlankNotAllowedError,
+    DomainError,
     InputAboveBoundError,
     InvalidCapabilityError,
     MissingArtifactError,
+    ValidationError,
 )
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.parameters.kind import ParameterKind
 from tax_engine.domain.trace import CountAtMostLine
+from tax_engine.domain.trace.blank import BlankPassedOnLine
 from tax_engine.jurisdictions.core.capabilities.count_at_most import CountAtMost
 from tests.capabilities import bundled_capabilities
 
@@ -192,3 +197,45 @@ def test_trace_amount_is_the_count() -> None:
 def test_trace_holds_no_text() -> None:
     for line in capability().compute(inputs(40, 100)).trace:
         assert not any(isinstance(getattr(line, f.name), str) for f in fields(line))
+
+
+# --- error hierarchy ----------------------------------------------------------------------------
+
+
+def test_an_input_above_bound_error_is_a_validation_and_domain_error_not_a_wiring_error() -> None:
+    assert issubclass(InputAboveBoundError, DomainError)
+    assert issubclass(InputAboveBoundError, ValidationError)
+    assert not issubclass(InputAboveBoundError, InvalidCapabilityError)
+
+
+# --- a blank count ------------------------------------------------------------------------------
+
+
+def blank_inputs(maximum: int) -> tuple[Artifact[Any], ...]:
+    return (Artifact(DAYS, BLANK), Artifact(LIMIT, maximum))
+
+
+def test_declares_that_only_the_count_may_be_blank() -> None:
+    assert CountAtMost.BLANK_ALLOWED == frozenset({"count"})
+
+
+def test_without_rules_a_blank_count_is_refused_naming_the_slot() -> None:
+    with pytest.raises(BlankNotAllowedError, match="'count'"):
+        capability().run(blank_inputs(100))
+
+
+def test_pass_on_blanks_the_output_for_a_blank_count() -> None:
+    result = capability().with_blank_rules({"count": PASS_ON}).run(blank_inputs(100))
+
+    assert result.outputs == (Artifact(ALLOWED, BLANK),)
+    assert result.trace == (BlankPassedOnLine(ALLOWED, (DAYS,)),)
+
+
+def test_a_filled_count_above_the_maximum_is_still_refused_when_pass_on_is_declared() -> None:
+    with pytest.raises(InputAboveBoundError):
+        capability().with_blank_rules({"count": PASS_ON}).run(inputs(101, 100))
+
+
+def test_a_rule_for_the_maximum_is_refused() -> None:
+    with pytest.raises(InvalidCapabilityError, match="'maximum'"):
+        capability().with_blank_rules({"maximum": PASS_ON})

@@ -1,7 +1,8 @@
 """CountAtMost: a count that may not exceed another count, passed on unchanged.
 
 A count at or below the maximum is produced as is. A count above the maximum is an
-`InputAboveBoundError`, not capped. Records one `CountAtMostLine`.
+`InputAboveBoundError`, not capped. A blank `count` is allowed: under a `pass_on` rule it blanks the
+output and the maximum is not checked; without a rule it is refused. Records one `CountAtMostLine`.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ class CountAtMost(Capability):
 
     CONSUMES: ClassVar[Mapping[str, type]] = {"count": int, "maximum": int}
     PRODUCES: ClassVar[Mapping[str, type]] = {"output": int}
+    BLANK_ALLOWED: ClassVar[frozenset[str]] = frozenset({"count"})
 
     def __init__(
         self, count: ArtifactKind[int], maximum: ArtifactKind[int], output: ArtifactKind[int]
