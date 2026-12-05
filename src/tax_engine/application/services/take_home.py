@@ -54,8 +54,10 @@ class TakeHomeService:
         """The take-home answer for `request`.
 
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no take-home
-        figures, and InvalidManifestError when a declared figure is not a decimal, its form has not
-        one worksheet, a rate has no unit or the figures taken off do not share one unit.
+        figures, the engine's own errors for an `inputs` name that is not an input of the return or
+        a value of the wrong type, and InvalidManifestError when a declared figure is not a decimal,
+        its form has not one worksheet, a rate has no unit or the figures taken off do not share one
+        unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
         manifest = self._manifest(request.jurisdiction, request.tax_year)

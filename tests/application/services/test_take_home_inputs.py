@@ -1,4 +1,4 @@
-"""A take-home request carries optional inputs beside the salary, and only the listed ones."""
+"""A take-home request carries optional inputs beside the salary: any optional input of the return."""
 
 from __future__ import annotations
 
@@ -84,5 +84,5 @@ def test_a_decimal_for_an_integer_input_is_refused_by_the_engine(
     request = TakeHomeRequest(
         JurisdictionCode("CA-ON"), 2025, Decimal(70000), inputs={BIRTH_YEAR: Decimal(1950)}
     )
-    with pytest.raises(Exception, match="int"):
+    with pytest.raises(TypeError, match="must be a int"):
         service.compute(request)
