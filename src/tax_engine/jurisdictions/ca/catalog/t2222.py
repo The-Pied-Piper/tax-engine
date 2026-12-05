@@ -21,8 +21,14 @@ starting count, left out as 365 (TODO in t2222_inputs.yaml: 0 again for the full
 guide to the form says of the additional residency amount "Claim this amount for the days you used
 to calculate your basic residency amount if you maintained and lived in a dwelling in the
 prescribed zone during that time and you are the only person claiming the basic residency amount
-for living in that same dwelling for that period"; the engine takes the days as the filer gives
-them, since the form prints no limit on them."""
+for living in that same dwelling for that period", so these days may not exceed the days of line 1;
+a count above them is refused, not capped."""
+
+T2222_LINE_2_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "t2222_line_2_days_checked", non_negative=True
+)
+"""The days of line 2 once checked against the days of line 1: the same count, produced when it is
+at most the days of line 1. Not a line of the form; line 2 multiplies it by the amount per day."""
 
 T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
 """Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount

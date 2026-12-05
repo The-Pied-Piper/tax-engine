@@ -1,10 +1,20 @@
 # T2222 (2025) line 2: "Enter the number of days you qualify for the additional residency amount in
-# 2025. multiplied by $11.00" The days are the input `ca/t2222_line_2_days`, taken as the filer
-# gives them (t2222.yaml gives the dwelling condition); the $11.00 is the same dataset as line 1
-# (`ca/northern_residency_amount_per_day`).
+# 2025. multiplied by $11.00" The days are the input `ca/t2222_line_2_days` (t2222.yaml gives the
+# dwelling condition). The guide to the form says the additional residency amount is claimed "for the
+# days you used to calculate your basic residency amount", so step 1 (not a line of the form, so it
+# has no reference) checks the days of line 2 against the days of line 1 through core/count_at_most:
+# days above line 1's are refused, not capped. Step 2 is line 2: the checked days times the $11.00,
+# the same dataset as line 1 (`ca/northern_residency_amount_per_day`).
 form:
   name: ca/t2222
 capabilities:
+  - name: core/count_at_most
+    title: "Days for the additional residency amount, at most the days of the basic residency amount"
+    consumes:
+      count: ca/t2222_line_2_days
+      maximum: ca/t2222_line_1_days
+    produces:
+      output: ca/t2222_line_2_days_checked
   - name: core/per_unit_amount
     title: "Additional residency amount"
     reference: "2"
@@ -12,6 +22,6 @@ capabilities:
     params:
       amount: ca/northern_residency_amount_per_day
     consumes:
-      count: ca/t2222_line_2_days
+      count: ca/t2222_line_2_days_checked
     produces:
       output: ca/t2222_line_2

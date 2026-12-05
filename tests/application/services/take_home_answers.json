@@ -2987,7 +2987,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -3022,7 +3022,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "7fac818e899625c8fa8b89951864540f22ed738d897316292886eb7d3ddbd593"
+  "trace_sha256": "b6538c98161654e3d88ab00423edcd169b8c5204ae3f000db505119f3d2a996c"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3197,7 +3197,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -3232,7 +3232,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "c1537de048cc706a59102cf4bb93466fd52ba7b98f24b83723d48ffdf855df06"
+  "trace_sha256": "253c022858d05e6efc5baa249f962712174d880b80ffe8bc32b816af7cd17cde"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3407,7 +3407,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -3446,7 +3446,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "e3e01843f18f71fb72c14813986ec943bd9cc3ea9a32e343334a882001725869"
+  "trace_sha256": "0b236d79d9a06b80b0138cd0baf33fb1809934edeba69f45a9f0b4ff0aab74e0"
  },
  {
   "jurisdiction": "CA-NU",
@@ -3621,7 +3621,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -3660,7 +3660,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "8eeb0e983fdb8519c5d94251fff4733cbc1b73056f152b630fdc9d90068d1981"
+  "trace_sha256": "a93e2691b1eb78da0889e22e4234084a4dbd166045d619dae9d21c47ef07c6c4"
  },
  {
   "jurisdiction": "CA-NU",
@@ -4627,7 +4627,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -4662,7 +4662,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "5167532328e51f7152fb745827985ee445df6db6ee9c7f28da9a2fa48affefc7"
+  "trace_sha256": "17e7a1807c0b7089565c3c2db09cba08999b03b6f6509eb9aba78c33a43ba314"
  },
  {
   "jurisdiction": "CA-YT",
@@ -4837,7 +4837,7 @@
    },
    {
     "form": "ca/t2222",
-    "lines": 15
+    "lines": 16
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -4872,7 +4872,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "2754a6408d0e5742fc2249a45b8df001d742e7e8efa33f76afcfe12bf67c93a9"
+  "trace_sha256": "0a8b9e196747036a352fa02c0fa2c60419356b4fbe1443ef9b75690b3853679d"
  },
  {
   "jurisdiction": "CA-YT",
