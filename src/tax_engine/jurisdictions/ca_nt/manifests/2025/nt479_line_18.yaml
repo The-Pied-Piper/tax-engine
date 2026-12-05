@@ -1,0 +1,22 @@
+# Form NT479 (2025, CRA 5012-TC) line 18. Line 18: "Line 18 and line 62480: If you had a spouse or
+# common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479. If
+# not, enter "0"." The amount entered (`nt479_line_18_input.yaml`, a blank read as 0) is the line
+# only when the line 15 answer says there was a spouse or common-law partner: core/times_count
+# multiplies it by the checked line 15 answer (1 or 0), so an amount given with the line 15 answer
+# blank or 0 is line 18 = 0.00 ("If not, enter 0").
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/times_count
+    title: "Basic credit for self from the spouse's Form NT479"
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_spouse_basic_credit_entered
+      count: ca-nt/nt479_spouse_or_common_law_partner_checked_line_15
+    blank:
+      amount: "0"
+    produces:
+      output: ca-nt/nt479_spouse_basic_credit_line_18

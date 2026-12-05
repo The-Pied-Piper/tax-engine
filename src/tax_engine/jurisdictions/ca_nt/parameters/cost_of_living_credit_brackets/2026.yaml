@@ -1,0 +1,21 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Northwest Territories cost of living tax credit brackets, 2026 tax year, Form NT479 (CRA 5012-TC) lines 6 to 12, columns 1 to 3. Column
+# headings: "Column 1: Line 5 is $12,000 or less"; "Column 2: Line 5 is more than $12,000 but not more
+# than $48,000"; "Column 3: Line 5 is more than $48,000". In every column: line 7 the column's lower bound (0.00,
+# 12,000.00, 48,000.00); line 9 the rate (2.6%, 1.25%, 1%); line 11 the printed constant (0.00,
+# 312.00, 762.00). Lines 7, 9 and 11 are the printed figures; lines 8, 10 and 12 are computed.
+# Each bracket's `tax_at_start` is the line 11 figure of its column, taken as printed, not rounded.
+# This dataset has no rounding rule, as the form states none: the form's lines round half-up to the
+# cent through `ca-nt/cent_rounding`. There is no `up_to`: column 3 is unbounded ("more than
+# $48,000"), so every line 5 falls in a column.
+family: ca-nt/cost_of_living_credit_brackets
+tax_year: 2026
+kind: brackets
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-tc/5012-tc-25e.txt
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.026", tax_at_start: "0.00"}
+  - {from: "12000.00", rate: "0.0125", tax_at_start: "312.00"}
+  - {from: "48000.00", rate: "0.01", tax_at_start: "762.00"}

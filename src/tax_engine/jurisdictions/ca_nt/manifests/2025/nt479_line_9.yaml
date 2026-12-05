@@ -1,0 +1,15 @@
+# Form NT479 (2025, CRA 5012-TC) line 9. Each of the three columns prints "Line 9:" with its rate:
+# "Rate 2.6%", "Rate 1.25%" and "Rate 1%". Line 9 is the printed rate of the column that line 5 falls
+# in, and a line 5 exactly at a column's upper bound falls in the lower column.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/bracket_column_rate
+    title: "Rate"
+    reference: "9"
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_adjusted_net_income_line_5
+    produces:
+      output: ca-nt/nt479_bracket_rate_line_9

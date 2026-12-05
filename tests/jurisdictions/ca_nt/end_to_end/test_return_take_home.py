@@ -4,7 +4,7 @@ from the salary alone, with the real Northwest Territories manifest composed end
 The registered engine (`build_tax_computation`) runs over the real Northwest Territories 2025
 manifest, with the gross salary (`ca/employment_income`) the only input and every optional input
 left blank. The return sheet (`ca-nt/return`) holds T1 line 167 at salaries of $20,000, $70,000 and
-$200,000: -1,633.00 / 8,498.24 / 54,375.27 (positive is a balance owing, negative a refund).
+$200,000: -2,042.94 / 7,556.24 / 53,433.27 (positive is a balance owing, negative a refund).
 
 Form text (T1 General 5006-R): "Line 147 and line 42800: Provincial or territorial tax", "Line 148
 and line 43500: Add lines 143 to 147. Total payable", "Line 166 and line 48200: Add lines 150 to
@@ -12,7 +12,9 @@ and line 43500: Add lines 143 to 147. Total payable", "Line 166 and line 48200: 
 being "Enter the amount from line 148 of the previous page.". So line 167 is the total payable
 (line 148) less the total credits (line 166); the tests tie it to the T1 form's own sheet, to NT428
 line 66 (T1 line 42800) and, at $70,000, to a take-home worked from the printed CPP and EI figures.
-No Northwest Territories credits form is built (NT479 is not), so T1 line 47900 is blank. The line
+NT479 (the cost of living tax credit) supplies T1 line 47900, after line 43500, so line 166 and
+line 167 include it (409.94 at $20,000, 942.00 at $70,000 and $200,000: NT479 has its own end-to-end
+test) while the take-home basis does not. The line
 143 figure (net federal tax, line 42000) is read from the T1 sheet: it is pinned by the federal
 tests, and it is the same figure every province's return reads at the same salaries.
 """
@@ -45,6 +47,7 @@ LINE_148 = "ca/total_payable"
 LINE_166 = "ca/total_credits"
 LINE_45000 = "ca/ei_overpayment_line_45000"
 LINE_45300 = "ca/cwb_line_45300"
+LINE_47900 = "ca/provincial_credits_line_47900"
 SALARIES = ["20000", "70000", "200000"]
 
 
@@ -64,7 +67,13 @@ def _worksheets(salary: str) -> dict[str, tuple[Worksheet, ...]]:
 
 @pytest.mark.parametrize(
     ("salary", "refund_or_balance_owing"),
-    [("20000", "-1633.00"), ("70000", "8498.24"), ("200000", "54375.27")],
+    [
+        # Line 166 is the Canada workers benefit plus NT479 line 21 (T1 line 47900): 1,633.00 +
+        # 409.94, 0.00 + 942.00 and 0.00 + 942.00 (the maximum) against the tax.
+        ("20000", "-2042.94"),
+        ("70000", "7556.24"),
+        ("200000", "53433.27"),
+    ],
 )
 def test_t1_line_167_is_the_refund_or_balance_owing(
     salary: str, refund_or_balance_owing: str
@@ -82,7 +91,7 @@ def test_line_167_is_line_149_minus_line_166(salary: str) -> None:
     line_143 = _figure(t1, LINE_143)
     line_147 = _figure(t1, LINE_147)
     line_148 = _figure(t1, LINE_148)
-    line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300)
+    line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300) + _figure(t1, LINE_47900)
 
     assert line_148 == line_143 + line_147
     assert _figure(t1, LINE_166) == line_166
@@ -108,7 +117,8 @@ def test_the_70000_take_home_follows_from_the_printed_figures() -> None:
     take_home = D("70000") - cpp - ei - total_payable
 
     assert cpp == D("3956.75")
-    assert _figure(summary, LINE_167) == total_payable
+    # NT479 line 21 (942.00, the maximum, at the net income 69,335.00) comes off line 167.
+    assert _figure(summary, LINE_167) == total_payable - D("942.00")
     assert total_payable == D("8498.24")
     assert take_home == D("56467.53")
-    assert D("70000") - cpp - ei - _figure(summary, LINE_167) == take_home
+    assert D("70000") - cpp - ei - _figure(t1, LINE_148) == take_home

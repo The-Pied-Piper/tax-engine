@@ -177,6 +177,12 @@ the provinces copy from the year of birth (`ca/birth_year`) and read by the Mani
 renters affordability tax credits, which a filer under 16 cannot claim. Blank when the year is
 blank."""
 
+AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
+"""Aged 18 or older at the end of the tax year: 1 or 0, worked out once by the T1 form of the lines
+the provinces copy from the year of birth (`ca/birth_year`) and read by the Northwest Territories
+cost of living tax credit supplement (NT479 line 20), which a filer under 18 cannot claim. Blank
+when the year is blank."""
+
 T1_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "t1_age_65_or_older", non_negative=True)
 """The T1's `ca/age_65_or_older` as read by the T1 tax and credits form for line 78 (line 30100)."""
 

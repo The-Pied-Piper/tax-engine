@@ -34,6 +34,7 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/age_65_or_older": None,
     "ca/age_19_or_older": None,
     "ca/age_16_or_older": None,
+    "ca/age_18_or_older": None,
     "ca/t1_age_65_or_older": None,
     "ca/schedule_8_birth_year": None,
     "ca/cpp_not_under_18_all_year": None,
