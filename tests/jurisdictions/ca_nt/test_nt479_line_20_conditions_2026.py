@@ -75,6 +75,13 @@ def test_the_dataset_cites_the_form_and_does_not_round() -> None:
     assert data.rounding == NO_ROUNDING
 
 
+def test_2026_line_20_conditions_read_two_counts_and_no_amount() -> None:
+    values = SOURCE.get(FAMILY, 2026, CONDITIONS).values
+
+    assert values.amount_positions_read == frozenset()
+    assert values.count_positions_read == frozenset({1, 2})
+
+
 @pytest.mark.parametrize(
     ("aged_18", "claimed", "count"), [(1, 0, 1), (0, 0, 0), (1, 1, 0), (0, 1, 0)]
 )
