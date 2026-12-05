@@ -54,8 +54,10 @@ class TakeHomeService:
         """The take-home answer for `request`.
 
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no take-home
-        figures, and InvalidManifestError when a declared figure is not a decimal, its form has not
-        one worksheet, a rate has no unit or the figures taken off do not share one unit.
+        figures, the engine's own errors for an `inputs` name that is not an input of the return or
+        a value of the wrong type, and InvalidManifestError when a declared figure is not a decimal,
+        its form has not one worksheet, a rate has no unit or the figures taken off do not share one
+        unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
         manifest = self._manifest(request.jurisdiction, request.tax_year)
@@ -64,8 +66,9 @@ class TakeHomeService:
             raise NotFoundError(f"no take-home figures for jurisdiction {who}")
         kinds = manifest.kinds
         salary = Artifact(kinds.kind(declared.salary), request.salary)
+        answers = tuple(Artifact(kinds.kind(name), value) for name, value in request.inputs.items())
         sheets = self._computation.compute(
-            TaxCalculationRequest(request.jurisdiction, request.tax_year, (salary,))
+            TaxCalculationRequest(request.jurisdiction, request.tax_year, (salary, *answers))
         )
         read = [(name, reference.read(sheets, kinds)) for name, reference in declared.figures]
         unit = shared_unit(who, (value for _, value in read))
