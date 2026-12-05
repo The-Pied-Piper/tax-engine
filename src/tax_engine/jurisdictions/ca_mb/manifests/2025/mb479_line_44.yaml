@@ -1,0 +1,34 @@
+# MB479 (2025) line 44. Form MB479 (CRA 5007-TC): "Line 42: Amount from line 22 from page 2";
+# "Line 43: Amount from line 26 of page 2"; "Line 44: Line 42 minus line 43 (if negative, enter "0")
+# (maximum $235) =". Lines 42 and 43 are pure copies of lines 22 and 26, so they are not steps and
+# lines 22 and 26 are read directly. Guide 5007-PC adds the community revitalization levy amounts
+# in lieu of school taxes to line 42; that is not modelled. The maximum is printed after the
+# subtraction, so it bounds the line's result, as line 61 (fertility) does. Two steps, line 22
+# minus line 26 not below 0, then at most the maximum 235 from the
+# `ca-mb/seniors_school_tax_rebate_maximum` dataset; a figure above it is claimed at the maximum,
+# not refused, because line 44 is calculated (school taxes of 3,000 give 1,500), not entered.
+form:
+  name: ca-mb/mb479
+capabilities:
+  # Line 44, first operation: line 42 minus line 43, not below 0, to the cent.
+  - name: core/subtract_not_below_zero
+    title: "School taxes over the homeowners credit before the maximum"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_school_taxes_plus_advance_line_22
+      less: ca-mb/mb479_homeowners_credit_before_advance_line_26
+    produces:
+      output: ca-mb/mb479_school_taxes_over_credit_before_maximum_line_44
+  # Line 44, second operation: "(maximum $235)", at most the printed maximum.
+  - name: core/capped_amount
+    title: "School taxes over the homeowners credit"
+    reference: "44"
+    unit: ca/cad
+    params:
+      cap: ca-mb/seniors_school_tax_rebate_maximum
+    consumes:
+      base: ca-mb/mb479_school_taxes_over_credit_before_maximum_line_44
+    produces:
+      output: ca-mb/mb479_school_taxes_over_credit_line_44

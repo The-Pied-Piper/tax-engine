@@ -1163,6 +1163,87 @@ MB479_HOMEOWNERS_AND_RENTERS_CREDITS_LINE_40 = AmountKind.declare(
 """Homeowners and renters credits, MB479 line 40 "Line 40: Line 29 plus line 39 =": line 29 (a
 copy of line 28, the homeowners affordability tax credit) plus line 39, rounded to the cent."""
 
+MB479_SCHOOL_TAXES_OVER_CREDIT_BEFORE_MAXIMUM_LINE_44 = AmountKind.declare(
+    CATALOG, "mb479_school_taxes_over_credit_before_maximum_line_44", non_negative=True
+)
+"""School taxes over the homeowners credit before its maximum, MB479 line 44 "Line 42 minus line 43
+(if negative, enter "0") (maximum $235) =" before the maximum: line 42 (a copy of line 22) less
+line 43 (a copy of line 26), not below 0, to the cent."""
+
+MB479_SCHOOL_TAXES_OVER_CREDIT_LINE_44 = AmountKind.declare(
+    CATALOG, "mb479_school_taxes_over_credit_line_44", non_negative=True
+)
+"""School taxes over the homeowners credit, MB479 line 44 "Line 44: Line 42 minus line 43 (if
+negative, enter "0") (maximum $235) =": line 42 minus line 43, not below 0, then at most the printed
+maximum of $235, claimed at the maximum and not refused above it."""
+
+MB479_SENIORS_REBATE_BASE_AMOUNT_LINE_46 = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_base_amount_line_46", non_negative=True
+)
+"""Base amount, MB479 line 46 "Line 46: Base amount 40,000.00": the printed 40,000.00, from the
+`ca-mb/seniors_school_tax_rebate_base_amount` dataset."""
+
+MB479_SENIORS_REBATE_INCOME_OVER_BASE_LINE_47 = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_income_over_base_line_47", non_negative=True
+)
+"""Family income over the base amount, MB479 line 47 "Line 47: Line 45 minus line 46 (if negative,
+enter "0") =": line 45 (a copy of line 6) minus line 46, not below 0, rounded to the cent."""
+
+MB479_SENIORS_REBATE_INCOME_REDUCTION_LINE_49 = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_income_reduction_line_49", non_negative=True
+)
+"""Seniors school tax rebate income reduction, MB479 line 49 "Line 49: Line 47 multiplied by the
+percentage from line 48 =": line 47 multiplied by the printed 1% of line 48, rounded to the cent."""
+
+MB479_SENIORS_REBATE_BEFORE_DAYS_LINE_50 = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_before_days_line_50", non_negative=True
+)
+"""Seniors school tax rebate before the days at address, MB479 line 50 "Line 50: Line 44 minus line
+49 (if negative, enter "0") =": line 44 minus line 49, not below 0, rounded to the cent."""
+
+MB479_SENIORS_REBATE_INCOME_LIMIT = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_income_limit", non_negative=True
+)
+"""Family income limit of the seniors school tax rebate, printed on MB479 page 4 "Your family income
+(line 6) is less than $63,500": the printed 63,500, from the
+`ca-mb/seniors_school_tax_rebate_income_limit` dataset."""
+
+MB479_SENIORS_REBATE_INCOME_UNDER_LIMIT = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_income_under_limit", non_negative=True
+)
+"""Family income limit less family income, MB479 page 4 "Your family income (line 6) is less than
+$63,500": the limit minus line 6, not below 0, rounded to the cent; 0.00 when family income is not
+less than the limit."""
+
+MB479_SENIORS_REBATE_INCOME_GATE = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_income_gate", non_negative=True
+)
+"""Family income gate of the seniors school tax rebate, MB479 page 4 "Your family income (line 6) is
+less than $63,500": 1 where the limit less line 6 is at least one cent, 0 where it is 0.00, from
+the `ca-mb/seniors_school_tax_rebate_income_gate` dataset."""
+
+MB479_SENIORS_REBATE_BEFORE_CONDITIONS = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_before_conditions", non_negative=True
+)
+"""Seniors school tax rebate before the conditions, MB479 line 52 "Line 52: Line 50 multiplied by
+line 51 Seniors school tax rebate =": line 50 multiplied by line 51 (a copy of line 24), rounded to
+the cent."""
+
+MB479_SENIORS_REBATE_AFTER_INCOME_CONDITION = AmountKind.declare(
+    CATALOG, "mb479_seniors_rebate_after_income_condition", non_negative=True
+)
+"""Seniors school tax rebate after the family income condition, MB479 line 52 "Complete lines 42 to
+52 if all of the following conditions are met: ... Your family income (line 6) is less than
+$63,500": the figure before the conditions times the income gate, rounded to the cent."""
+
+MB479_SENIORS_SCHOOL_TAX_REBATE_LINE_52 = AmountKind.declare(
+    CATALOG, "mb479_seniors_school_tax_rebate_line_52", non_negative=True
+)
+"""Seniors school tax rebate, MB479 line 52 "Line 52: Line 50 multiplied by line 51 Seniors school
+tax rebate =": calculated, line 50 multiplied by line 51 (a copy of line 24), 0 unless family income
+is under $63,500 and the filer is 65 or older at the end of the year (blank read as 0), rounded to
+the cent."""
+
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,
     "mb479_rental_housing_construction_incentive_tax_credit_line_80",

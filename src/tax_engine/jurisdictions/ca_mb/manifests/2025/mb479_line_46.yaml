@@ -1,0 +1,14 @@
+# MB479 (2025) line 46. Form MB479 (CRA 5007-TC): "Line 46: Base amount 40,000.00". One step,
+# core/credit_amount, the printed 40,000.00 from the `ca-mb/seniors_school_tax_rebate_base_amount`
+# dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "46"
+    unit: ca/cad
+    params:
+      amount: ca-mb/seniors_school_tax_rebate_base_amount
+    produces:
+      output: ca-mb/mb479_seniors_rebate_base_amount_line_46

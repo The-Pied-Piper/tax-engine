@@ -1,0 +1,18 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Seniors school tax rebate income gate, 2026 (Form MB479 page 4: "Your family income (line 6) is
+# less than $63,500"). Not a CRA figure and not printed on any form: the rows are a switch that
+# gives 0 where the base is 0.00 and 1 where it is one cent or more. The base is the printed limit
+# minus family income (line 6), not below 0, so the gate is 1 exactly when family income is less
+# than the limit. A base exactly at a row's `over` is in the lower band, so the second row starts
+# above 0.005.
+# The 2026 MB428/MB479 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-mb/seniors_school_tax_rebate_income_gate
+tax_year: 2026
+kind: amount_by_band
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: none
+rows:
+  - {over: "0", amount: "0"}
+  - {over: "0.005", amount: "1"}
