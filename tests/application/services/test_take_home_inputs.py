@@ -1,4 +1,4 @@
-"""A take-home request carries optional inputs beside the salary: any optional input of the return."""
+"""A take-home request carries optional inputs beside the salary: any optional input of it."""
 
 from __future__ import annotations
 
