@@ -7,10 +7,10 @@ is less: amount from line 22 or line 25."; "Line 27: Amount from line 21"; "Line
 line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 
 One step per line: line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the
-1,500 dataset); line 25 core/apply_ratio, line 23 times the days of line 24 over the 365 dataset,
-one exact fraction rounded once to the cent (a `core/credit_amount` step first supplies the 365);
-line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21 read 0). Lines 24 and
-27 have no step: line 24 would round 182 / 365 before the product, and line 27 copies line 21.
+1,500 dataset); line 24 core/divide, the days checked against the 365 dataset (core/credit_amount,
+core/at_most) and divided by it, rounded to the millionth; line 25 core/multiply, line 23 times line 24 to the
+cent; line 26 core/lesser_of; line 28 core/subtract_not_below_zero (blank line 21 read 0). Line 27
+has no step: it copies line 21.
 
 The input part and the five line parts are loaded under a test-local header and form declaration,
 over the Manitoba package list of `support.py`. The figures are hand-computed from the printed

@@ -998,7 +998,7 @@ MB479_DAYS_AT_ADDRESS_LINE_24 = AmountKind.declare(
 )
 """Number of days at address, MB479 line 24 "Line 24: Number of days at address (total of column B
 above) Line 61163 divided by 365 =": the column total as the filer gives it, an optional input
-that is 0 when left out; line 25 divides it by 365 in one step, not rounding the quotient first."""
+that is 0 when left out; line 24's own step checks it against the 365 and divides it."""
 
 MB479_SCHOOL_TAXES_PLUS_ADVANCE_LINE_22 = AmountKind.declare(
     CATALOG, "mb479_school_taxes_plus_advance_line_22", non_negative=True
