@@ -245,7 +245,8 @@ def test_line_52_is_line_50_times_line_24_rounded_once_to_the_cent(tmp_path: Pat
 @pytest.mark.parametrize(
     ("birth_year", "school"),
     [
-        (1970, "3000"),  # born after 1960: not 65 at the end of 2025
+        (1961, "3000"),  # born after 1960: not 65 at the end of 2025
+        (1970, "3000"),
         (None, "3000"),  # blank birth year is read as not 65
         (1960, "0"),  # no school taxes: line 44 is 0 by the form's own arithmetic
     ],
@@ -268,6 +269,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/subtract_not_below_zero",
             None,
+            title="School taxes over the homeowners credit before the maximum",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"amount": LINE_22, "less": LINE_26},
@@ -276,6 +278,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/capped_amount",
             "44",
+            title="School taxes over the homeowners credit",
             unit="ca/cad",
             params={"cap": "ca-mb/seniors_school_tax_rebate_maximum"},
             consumes={"base": BEFORE_MAXIMUM_44},
@@ -286,6 +289,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/credit_amount",
             "46",
+            title="Base amount",
             unit="ca/cad",
             params={"amount": "ca-mb/seniors_school_tax_rebate_base_amount"},
             produces={"output": LINE_46},
@@ -295,6 +299,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/subtract_not_below_zero",
             "47",
+            title="Family income over the base amount",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"amount": LINE_6, "less": LINE_46},
@@ -305,6 +310,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/apply_rate",
             "49",
+            title="Seniors school tax rebate income reduction",
             unit="ca/cad",
             params={"rate": "ca-mb/seniors_school_tax_rebate_rate"},
             consumes={"base": LINE_47},
@@ -315,6 +321,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/subtract_not_below_zero",
             "50",
+            title="Seniors school tax rebate before the days at address",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"amount": LINE_44, "less": LINE_49},
@@ -325,6 +332,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/credit_amount",
             None,
+            title="Seniors school tax rebate family income limit",
             unit="ca/cad",
             params={"amount": "ca-mb/seniors_school_tax_rebate_income_limit"},
             produces={"output": INCOME_LIMIT},
@@ -332,6 +340,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/subtract_not_below_zero",
             None,
+            title="Family income limit less family income",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"amount": INCOME_LIMIT, "less": LINE_6},
@@ -340,6 +349,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/amount_by_band",
             None,
+            title="Multiplier that is 0 when family income is not less than the limit",
             unit="ca/cad",
             params={"table": "ca-mb/seniors_school_tax_rebate_income_gate"},
             consumes={"base": UNDER_LIMIT},
@@ -348,6 +358,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/multiply",
             None,
+            title="Seniors school tax rebate before the conditions",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"multiplicand": LINE_50, "multiplier": LINE_24},
@@ -356,6 +367,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/multiply",
             None,
+            title="Seniors school tax rebate after the family income condition",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"multiplicand": BEFORE_CONDITIONS, "multiplier": GATE},
@@ -364,6 +376,7 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
         _step(
             "core/times_count",
             "52",
+            title="Seniors school tax rebate",
             unit="ca/cad",
             params={"rounding": CENT},
             consumes={"amount": AFTER_INCOME, "count": AGE_65},
@@ -380,12 +393,7 @@ def test_each_part_is_as_the_form_prints_it(name: str) -> None:
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM_NAME}
-    # Titles are the implementer's wording: only that each step has one is pinned.
-    assert all(
-        isinstance(step.get("title"), str) and step["title"] for step in part["capabilities"]
-    )
-    untitled = [{k: v for k, v in step.items() if k != "title"} for step in part["capabilities"]]
-    assert untitled == EXPECTED_PARTS[name]
+    assert part["capabilities"] == EXPECTED_PARTS[name]
 
 
 def test_each_new_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:

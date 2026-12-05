@@ -2,7 +2,7 @@
 # conditions are met: You (or your spouse or common-law partner) were a homeowner; You (or your
 # spouse or common-law partner) were65 years of age or older at the end of the year; Your family
 # income (line 6) is less than $63,500 Otherwise, enter "0" on line 52 and continue at line 53.";
-# "Line 51: Amount from line 24 from page 2"; "Line 52: Line 50 multiplied by line 51 Seniors school
+# "Line 51: Amount from line 24 of page 2"; "Line 52: Line 50 multiplied by line 51 Seniors school
 # tax rebate =". Line 51 is a pure copy of line 24, so it is not a step and line 24 is read
 # directly. Built as line 28 is, helper steps and the final step carries the reference. Six steps:
 # 1. core/credit_amount: the printed family income limit 63,500 (not a line of the form).
