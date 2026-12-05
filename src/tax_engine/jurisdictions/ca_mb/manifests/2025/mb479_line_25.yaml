@@ -1,38 +1,17 @@
-# MB479 (2025) line 25. Form MB479 (CRA 5007-TC): "Line 24: Number of days at address (total of
-# column B above) Line 61163 divided by 365 ="; "Line 25: Line 23 multiplied by line 24 =". Line
-# 24 has no step of its own: its quotient (182 / 365) is inexact, and rounding it first would change
-# line 25 (0.4986 gives 747.90, the exact product 747.95). Two steps. The first, core/credit_amount,
-# supplies the printed 365 from the `ca-mb/homeowners_credit_days_in_year` dataset; it is not a line
-# of the form, so it has no title and no reference. The second, core/apply_ratio, is line 25: line 23
-# times the days of line 24 (mb479_lines_20_21_24_inputs.yaml) over the 365, one exact fraction
-# rounded once, half-up to the cent. Note 1 of the form counts "the number of days in the year that
-# you qualified", so between them the days cannot exceed the days of the year: core/at_most checks
-# the days entered against the 365 and refuses a figure above it (not capped), between the two steps.
+# MB479 (2025) line 25. Form MB479 (CRA 5007-TC): "Line 25: Line 23 multiplied by line 24 =". One
+# step, core/multiply: line 23 (the base amount) times line 24 (the days at address divided by 365),
+# rounded once to the cent through `ca-mb/cent_rounding`. The form prints no title for the line, so
+# the step is untitled.
 form:
   name: ca-mb/mb479
 capabilities:
-  - name: core/credit_amount
-    title: "Days in the year"
-    unit: ca/cad
-    params:
-      amount: ca-mb/homeowners_credit_days_in_year
-    produces:
-      output: ca-mb/mb479_days_in_year
-  - name: core/at_most
-    unit: ca/cad
-    consumes:
-      amount: ca-mb/mb479_days_at_address_line_24
-      bound: ca-mb/mb479_days_in_year
-    produces:
-      output: ca-mb/mb479_days_at_address_checked_line_24
-  - name: core/apply_ratio
+  - name: core/multiply
     reference: "25"
     unit: ca/cad
     params:
       rounding: ca-mb/cent_rounding
     consumes:
-      amount: ca-mb/mb479_homeowners_base_amount_line_23
-      numerator: ca-mb/mb479_days_at_address_checked_line_24
-      denominator: ca-mb/mb479_days_in_year
+      multiplicand: ca-mb/mb479_homeowners_base_amount_line_23
+      multiplier: ca-mb/mb479_days_divided_by_365_line_24
     produces:
       output: ca-mb/mb479_homeowners_credit_by_days_line_25

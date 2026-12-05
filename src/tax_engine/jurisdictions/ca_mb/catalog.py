@@ -1023,11 +1023,18 @@ MB479_DAYS_AT_ADDRESS_CHECKED_LINE_24 = AmountKind.declare(
 Line 61163" with Note 1 "Enter the number of days in the year that you qualified": the days
 entered, passed on unchanged when at most the 365 days of the year, refused above it."""
 
+MB479_DAYS_DIVIDED_BY_365_LINE_24 = AmountKind.declare(
+    CATALOG, "mb479_days_divided_by_365_line_24", non_negative=True
+)
+"""Number of days at address divided by 365, MB479 line 24 "Number of days at address (total of
+column B above) Line 61163 divided by 365 =": the checked days over the 365 days of the year,
+rounded through the `ca-mb/homeowners_credit_days_ratio_rounding` dataset."""
+
 MB479_HOMEOWNERS_CREDIT_BY_DAYS_LINE_25 = AmountKind.declare(
     CATALOG, "mb479_homeowners_credit_by_days_line_25", non_negative=True
 )
 """Homeowners credit by days, MB479 line 25 "Line 25: Line 23 multiplied by line 24 =": line 23
-multiplied by the days of line 24 over 365, one exact fraction rounded once to the cent."""
+multiplied by line 24 (the days at address divided by 365), rounded to the cent."""
 
 MB479_HOMEOWNERS_CREDIT_BEFORE_ADVANCE_LINE_26 = AmountKind.declare(
     CATALOG, "mb479_homeowners_credit_before_advance_line_26", non_negative=True

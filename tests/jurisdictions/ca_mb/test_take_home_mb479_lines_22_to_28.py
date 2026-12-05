@@ -57,6 +57,7 @@ DAYS_CHECKED = "ca-mb/mb479_days_at_address_checked_line_24"
 LINE_22 = "ca-mb/mb479_school_taxes_plus_advance_line_22"
 LINE_23 = "ca-mb/mb479_homeowners_base_amount_line_23"
 DAYS_IN_YEAR = "ca-mb/mb479_days_in_year"
+LINE_24 = "ca-mb/mb479_days_divided_by_365_line_24"
 LINE_25 = "ca-mb/mb479_homeowners_credit_by_days_line_25"
 LINE_26 = "ca-mb/mb479_homeowners_credit_before_advance_line_26"
 LINE_28 = "ca-mb/mb479_homeowners_affordability_credit_line_28"
@@ -65,6 +66,7 @@ INPUTS = "mb479_lines_20_21_24_inputs.yaml"
 LINE_PARTS = (
     "mb479_line_22.yaml",
     "mb479_line_23.yaml",
+    "mb479_line_24.yaml",
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
@@ -85,6 +87,7 @@ FORM = dedent(f"""\
       exports:
         - {LINE_22}
         - {LINE_23}
+        - {LINE_24}
         - {LINE_25}
         - {LINE_26}
         - {LINE_28}
@@ -186,10 +189,9 @@ EXPECTED_PARTS = {
             "produces": {"output": LINE_23},
         }
     ],
-    "mb479_line_25.yaml": [
+    "mb479_line_24.yaml": [
         {
             "name": "core/credit_amount",
-            "title": "Days in the year",
             "unit": "ca/cad",
             "params": {"amount": "ca-mb/homeowners_credit_days_in_year"},
             "produces": {"output": DAYS_IN_YEAR},
@@ -200,14 +202,23 @@ EXPECTED_PARTS = {
             "consumes": {"amount": DAYS, "bound": DAYS_IN_YEAR},
             "produces": {"output": DAYS_CHECKED},
         },
+        {
+            "name": "core/divide",
+            "reference": "24",
+            "params": {"rounding": "ca-mb/homeowners_credit_days_ratio_rounding"},
+            "consumes": {"dividend": DAYS_CHECKED, "divisor": DAYS_IN_YEAR},
+            "produces": {"output": LINE_24},
+        },
+    ],
+    "mb479_line_25.yaml": [
         _step(
-            "core/apply_ratio",
+            "core/multiply",
             "25",
             unit="ca/cad",
             params={"rounding": CENT},
-            consumes={"amount": LINE_23, "numerator": DAYS_CHECKED, "denominator": DAYS_IN_YEAR},
+            consumes={"multiplicand": LINE_23, "multiplier": LINE_24},
             produces={"output": LINE_25},
-        ),
+        )
     ],
     "mb479_line_26.yaml": [
         _step(
@@ -243,7 +254,16 @@ def test_each_part_is_as_the_form_prints_it(name: str) -> None:
 
 
 def test_each_new_kind_is_a_registered_non_negative_decimal_amount_kind() -> None:
-    for identifier in (LINE_22, LINE_23, DAYS_IN_YEAR, DAYS_CHECKED, LINE_25, LINE_26, LINE_28):
+    for identifier in (
+        LINE_22,
+        LINE_23,
+        DAYS_IN_YEAR,
+        DAYS_CHECKED,
+        LINE_24,
+        LINE_25,
+        LINE_26,
+        LINE_28,
+    ):
         kind = manitoba_kinds().kind(identifier)
 
         assert isinstance(kind, AmountKind), identifier
@@ -255,3 +275,9 @@ def test_each_new_kind_is_a_registered_non_negative_decimal_amount_kind() -> Non
 def test_a_day_above_the_days_of_the_year_is_refused_not_capped(tmp_path: Path) -> None:
     with pytest.raises(InputAboveBoundError):
         _sheet(tmp_path, school="2000", advance="0", days="366")
+
+
+def test_line_24_is_the_days_divided_by_365_to_the_millionth(tmp_path: Path) -> None:
+    sheet = _sheet(tmp_path, school="2000", advance="0", days="182")
+
+    assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.498630"
