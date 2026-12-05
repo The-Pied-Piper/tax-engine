@@ -1014,7 +1014,7 @@ MB479_HOMEOWNERS_BASE_AMOUNT_LINE_23 = AmountKind.declare(
 
 MB479_DAYS_IN_YEAR = AmountKind.declare(CATALOG, "mb479_days_in_year", non_negative=True)
 """Days in the year, printed on MB479 line 24 "Line 61163 divided by 365 =": the printed 365, from
-the `ca-mb/homeowners_credit_days_in_year` dataset; the divisor line 25 uses."""
+the `ca-mb/homeowners_credit_days_in_year` dataset; the bound and the divisor of line 24."""
 
 MB479_DAYS_AT_ADDRESS_CHECKED_LINE_24 = AmountKind.declare(
     CATALOG, "mb479_days_at_address_checked_line_24", non_negative=True

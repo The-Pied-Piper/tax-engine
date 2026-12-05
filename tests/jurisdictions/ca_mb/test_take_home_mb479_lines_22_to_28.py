@@ -14,7 +14,7 @@ read 0). Line 27 has no step: it copies line 21.
 
 The input part and the five line parts are loaded under a test-local header and form declaration,
 over the Manitoba package list of `support.py`. The figures are hand-computed from the printed
-form, not a CRA example. Line 53's wiring is another ticket and is not tested here.
+form, not a CRA example. Line 53's wiring is not tested here.
 """
 
 from __future__ import annotations
@@ -141,7 +141,7 @@ def _figures(sheet: Worksheet) -> tuple[str, ...]:
         # line 22, line 25, line 26, line 28
         ("2000", "0", "365", ("2000.00", "1500.00", "1500.00", "1500.00")),
         ("1200", "800", "365", ("2000.00", "1500.00", "1500.00", "700.00")),
-        # 1,500 x 182 / 365 = 747.945..., rounded once (0.4986 first would give 747.90).
+        # Line 24 is 182 / 365 = 0.498630 (millionth); 1,500 x 0.498630 = 747.945, half-up 747.95.
         ("2000", "0", "182", ("2000.00", "747.95", "747.95", "747.95")),
         ("400", "0", "365", ("400.00", "1500.00", "400.00", "400.00")),
         # The advance (1,600) is above line 26 (1,500), so line 28 stops at 0.
