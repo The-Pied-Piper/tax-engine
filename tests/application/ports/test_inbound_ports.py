@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+from tax_engine.application.models.take_home_inputs import TakeHomeInputsRequest
+
 from tax_engine import build_take_home, build_tax_computation
 from tax_engine.adapters.inbound.take_home_text import EnglishTakeHomeText
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
@@ -26,6 +28,8 @@ def test_the_services_are_the_ports_the_factory_builds() -> None:
     assert take_home.compute(TakeHomeRequest(ON, 2025, Decimal(70000))).take_home == Decimal(
         "53468.68"
     )
+    (salary, *_) = take_home.inputs(TakeHomeInputsRequest(ON, 2025)).inputs
+    assert salary.name == "ca/employment_income"
 
 
 class _Counting:

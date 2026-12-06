@@ -8,7 +8,12 @@ from typing import Any
 import pytest
 
 from tax_engine.domain.errors import InvalidManifestError
-from tax_engine.domain.take_home import FigureReference, TakeHomeFigures
+from tax_engine.domain.take_home import (
+    Bound,
+    FigureReference,
+    TakeHomeFigures,
+    TakeHomeInputReference,
+)
 from tests.manifest_support import real_manifest
 
 ON = real_manifest("CA-ON")
@@ -84,3 +89,38 @@ def test_a_benefit_naming_what_is_missing_is_refused(
 ) -> None:
     with pytest.raises(InvalidManifestError, match=message):
         dataclasses.replace(ON, take_home=_with(**{key: (reference,)}))
+
+
+def test_the_ontario_declaration_lists_the_birth_year_with_its_range() -> None:
+    (birth_year,) = DECLARED.inputs
+    assert birth_year.kind == "ca/birth_year"
+    assert birth_year.minimum is not None and birth_year.maximum is not None
+    assert birth_year.minimum.at(2025) == 1900
+    assert birth_year.maximum.at(2025) == 2025
+
+
+def test_a_dollar_input_declares_a_minimum_and_no_maximum() -> None:
+    declared = real_manifest("CA-MB").take_home
+    assert declared is not None
+    rent = {i.kind: i for i in declared.inputs}["ca-mb/mb479_rent_paid_line_30"]
+    assert rent.minimum is not None
+    assert rent.minimum.at(2025) == 0
+    assert rent.maximum is None
+
+
+@pytest.mark.parametrize(
+    ("kind", "message"),
+    [
+        ("ca/nothing", "take_home"),
+        ("ca/total_payable", "not an input"),
+    ],
+)
+def test_an_input_naming_an_unknown_or_a_non_input_kind_is_refused(kind: str, message: str) -> None:
+    with pytest.raises(InvalidManifestError, match=message):
+        dataclasses.replace(ON, take_home=_with(inputs=(TakeHomeInputReference(kind, None, None),)))
+
+
+def test_an_input_named_twice_is_refused() -> None:
+    entry = TakeHomeInputReference("ca/birth_year", Bound.of("1900"), Bound.of("tax_year"))
+    with pytest.raises(InvalidManifestError, match="named twice"):
+        _with(inputs=(entry, entry))

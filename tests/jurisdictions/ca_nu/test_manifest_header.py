@@ -61,6 +61,11 @@ def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rate
             {"form": "ca/t1_tax_and_credits", "kind": "ca/cwb_line_45300"},
             {"form": "ca/t1_tax_and_credits", "kind": "ca/provincial_credits_line_47900"},
         ],
+        "inputs": [
+            {"input": "ca/birth_year", "minimum": "1900", "maximum": "tax_year"},
+            {"input": "ca/t2222_line_1_days", "minimum": "0", "maximum": "days_in_tax_year"},
+            {"input": "ca/t2222_line_2_days", "minimum": "0", "maximum": "days_in_tax_year"},
+        ],
     }
 
 

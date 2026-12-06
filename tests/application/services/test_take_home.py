@@ -16,6 +16,11 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from tax_engine.application.models.take_home_inputs import (
+    InputKind,
+    TakeHomeInputsRequest,
+    TakeHomeInputsResult,
+)
 
 from tax_engine import build_take_home, build_tax_computation
 from tax_engine.adapters.inbound.take_home_text import EnglishTakeHomeText
@@ -36,6 +41,7 @@ from tax_engine.domain.jurisdiction import Jurisdiction
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.registrations import JURISDICTIONS, artifact_kinds, units
+from tests.manifest_support import real_manifest
 
 ANSWERS: list[dict[str, Any]] = json.loads(
     (Path(__file__).parent / "take_home_answers.json").read_text()
@@ -554,3 +560,168 @@ def test_concurrent_callers_of_a_cold_key_read_once() -> None:
         results = list(pool.map(run, range(workers)))
     assert results == [Decimal("53468.68")] * workers
     assert counting.calls == [JurisdictionCode("CA-ON")]
+
+
+SALARY = "ca/employment_income"
+BIRTH = "ca/birth_year"
+BC_MONTHS = "ca-bc/bc479_renters_months_line_37"
+DAYS_1 = "ca/t2222_line_1_days"
+DAYS_2 = "ca/t2222_line_2_days"
+MB_RENT = "ca-mb/mb479_rent_paid_line_30"
+MB_MONTHS = "ca-mb/mb479_months_rented_line_37"
+MB_SCHOOL = "ca-mb/mb479_school_taxes_line_20"
+MB_DAYS = "ca-mb/mb479_days_at_address_line_24"
+
+_Row = tuple[str, str, str | None, InputKind, str | None, Decimal | None, Decimal | None, bool]
+
+
+def _row(got: Any) -> _Row:
+    unit = None if got.unit is None else got.unit.name
+    return (
+        got.name,
+        got.title,
+        got.reference,
+        got.kind,
+        unit,
+        got.minimum,
+        got.maximum,
+        got.optional,
+    )
+
+
+_D = Decimal
+_SALARY_ROW: _Row = (
+    SALARY,
+    "Employment income",
+    "10100",
+    InputKind.AMOUNT,
+    "ca/cad",
+    None,
+    None,
+    False,
+)
+_BIRTH_ROW: _Row = (BIRTH, "Year of birth", None, InputKind.COUNT, None, _D(1900), _D(2025), True)
+_BC_MONTHS_ROW: _Row = (
+    BC_MONTHS,
+    "Number of months rent was paid for all rental units",
+    "37",
+    InputKind.COUNT,
+    None,
+    _D(0),
+    _D(12),
+    True,
+)
+_DAYS_1_ROW: _Row = (
+    DAYS_1,
+    "Enter the number of days you lived in a prescribed northern zone in 2025.",
+    "1",
+    InputKind.COUNT,
+    None,
+    _D(0),
+    _D(365),
+    True,
+)
+_DAYS_2_ROW: _Row = (
+    DAYS_2,
+    "Enter the number of days you qualify for the additional residency amount in 2025.",
+    "2",
+    InputKind.COUNT,
+    None,
+    _D(0),
+    _D(365),
+    True,
+)
+_MB_ROWS: list[_Row] = [
+    (MB_RENT, "Rent paid", "30", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
+    (MB_MONTHS, "Number of months", "37", InputKind.AMOUNT, "ca/cad", _D(0), _D(12), True),
+    (MB_SCHOOL, "School taxes", "20", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
+    (MB_DAYS, "Number of days at address", "24", InputKind.AMOUNT, "ca/cad", _D(0), _D(365), True),
+]
+_EXPECTED: dict[str, list[_Row]] = {
+    "CA-ON": [_SALARY_ROW, _BIRTH_ROW],
+    "CA-BC": [_SALARY_ROW, _BIRTH_ROW, _BC_MONTHS_ROW],
+    "CA-YT": [_SALARY_ROW, _BIRTH_ROW, _DAYS_1_ROW, _DAYS_2_ROW],
+    "CA-NU": [_SALARY_ROW, _BIRTH_ROW, _DAYS_1_ROW, _DAYS_2_ROW],
+    "CA-NT": [_SALARY_ROW, _BIRTH_ROW, _DAYS_1_ROW, _DAYS_2_ROW],
+    "CA-MB": [_SALARY_ROW, _BIRTH_ROW, *_MB_ROWS],
+}
+
+
+@pytest.mark.parametrize("code", list(_EXPECTED))
+def test_the_inputs_of_a_return_are_listed_in_full(service: TakeHomeService, code: str) -> None:
+    got = service.inputs(TakeHomeInputsRequest(JurisdictionCode(code), 2025))
+    assert isinstance(got, TakeHomeInputsResult)
+    assert [_row(i) for i in got.inputs] == _EXPECTED[code]
+
+
+def test_the_days_maximum_is_the_days_in_the_tax_year(service: TakeHomeService) -> None:
+    got = service.inputs(TakeHomeInputsRequest(JurisdictionCode("CA-YT"), 2024))
+    by_name = {i.name: i for i in got.inputs}
+    assert by_name[DAYS_1].maximum == Decimal(366)
+    assert by_name[BIRTH].maximum == Decimal(2024)
+
+
+@pytest.mark.parametrize("code", ["CA-AB", "CA-NB", "CA-NL", "CA-NS", "CA-PE", "CA-QC", "CA-SK"])
+def test_the_other_jurisdictions_list_the_salary_and_the_birth_year(
+    service: TakeHomeService, code: str
+) -> None:
+    got = service.inputs(TakeHomeInputsRequest(JurisdictionCode(code), 2025))
+    assert [_row(i) for i in got.inputs] == [_SALARY_ROW, _BIRTH_ROW]
+
+
+@pytest.mark.parametrize(
+    "code", sorted(["CA-AB", "CA-NB", "CA-NL", "CA-NS", "CA-PE", "CA-QC", "CA-SK", *_EXPECTED])
+)
+def test_every_listed_name_is_accepted_by_compute_and_the_salary_is_the_salary(
+    service: TakeHomeService, code: str
+) -> None:
+    jurisdiction = JurisdictionCode(code)
+    listed = service.inputs(TakeHomeInputsRequest(jurisdiction, 2025)).inputs
+    declared = real_manifest(code).take_home
+    assert declared is not None
+    assert listed[0].name == declared.salary
+    assert [i.optional for i in listed] == [False] + [True] * (len(listed) - 1)
+    answers: dict[str, int | Decimal] = {}
+    for item in listed[1:]:
+        top = item.maximum if item.maximum is not None else item.minimum
+        number = Decimal(0) if top is None else top
+        answers[item.name] = int(number) if item.kind is InputKind.COUNT else number
+    got = service.compute(TakeHomeRequest(jurisdiction, 2025, Decimal(70000), inputs=answers))
+    assert got.salary == Decimal("70000.00")
+
+
+class _SalaryOnly:
+    """The real jurisdictions, each take-home declaration as if it listed no optional answers."""
+
+    def __init__(self, source: JurisdictionSource) -> None:
+        self._source = source
+
+    def get_jurisdiction(self, code: JurisdictionCode) -> Jurisdiction:
+        found = self._source.get_jurisdiction(code)
+        manifests = []
+        for manifest in found.manifests:
+            assert manifest.take_home is not None
+            manifests.append(replace(manifest, take_home=replace(manifest.take_home, inputs=())))
+        return Jurisdiction(found.code, tuple(manifests))
+
+
+def test_a_jurisdiction_with_only_the_salary_still_lists_it() -> None:
+    source = YamlJurisdictionSource(JURISDICTIONS.roots(), artifact_kinds(), units())
+    bare = TakeHomeService(_SalaryOnly(source), build_tax_computation(), EnglishTakeHomeText())
+    got = bare.inputs(TakeHomeInputsRequest(JurisdictionCode("CA-BC"), 2025))
+    assert [_row(i) for i in got.inputs] == [_SALARY_ROW]
+
+
+@pytest.mark.parametrize(("code", "year"), [("CA-ON", 2019), ("CA-ZZ", 2025), ("EX-AA", 2025)])
+def test_an_unsupported_jurisdiction_or_year_is_not_found(
+    service: TakeHomeService, code: str, year: int
+) -> None:
+    with pytest.raises(NotFoundError):
+        service.inputs(TakeHomeInputsRequest(JurisdictionCode(code), year))
+
+
+def test_a_jurisdiction_that_declares_no_take_home_figures_has_no_inputs_to_list() -> None:
+    source = YamlJurisdictionSource(JURISDICTIONS.roots(), artifact_kinds(), units())
+    bare = TakeHomeService(_WithoutTakeHome(source), build_tax_computation(), EnglishTakeHomeText())
+    with pytest.raises(NotFoundError, match="CA-ON 2025"):
+        bare.inputs(TakeHomeInputsRequest(JurisdictionCode("CA-ON"), 2025))
