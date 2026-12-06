@@ -184,6 +184,7 @@ Each entry of `inputs` (and of a form's `fields`) is a mapping:
 | `reference` | What the form prints beside the figure, such as `10400` or `Box 14`. Optional, for either kind. |
 | `unit` | The full identifier of the figure's unit, such as `core/months`; see Units. Optional, for either kind. |
 | `position` | Where the form prints the figure, counted from 1 (see Printed position). Optional, for either kind. |
+| `minimum`, `maximum` | A limit the form itself prints on the figure, listed with the input in the take-home inputs answer and never enforced by the loader: a quoted decimal, or `tax_year` or `days_in_tax_year` (365, or 366 in a leap year). Optional; no limit when left out. |
 | `whole_cents` | Input only; a field refuses it. `true` for an input a caller keys in from a slip that prints dollars and cents: a value with a fraction of a cent is refused, not rounded. Optional; `false` when left out. |
 
 A required input takes neither `default` nor `basis`. By convention an entry writes `name`, `title`,
@@ -274,7 +275,6 @@ application layer names none, the manifest does. It is a mapping with all of the
 | `marginal_tax_rate` | Optional: the marginal rate of the take-home basis (income tax, CPP, CPP2 and EI), which must have a unit. It is a step of the return (a `core/sum` of the part rates, rounded by `ca/take_home_average_rate_rounding` like the average rate). A jurisdiction whose return does not compute it leaves it out, and its answer has none. |
 | `return_benefits` | Optional: this jurisdiction's own list of the parts of its return that are money paid to the person (T1 line 48200's lines 45000, 45300 and 47900; Quebec's lines 159 to 161 and the work premium), each a figure. Every figure is listed with its title and line as its form prints them, at 0.00 when the person gets nothing (a blank line included). Nothing in it is taken off the salary or counts toward the take-home. Each jurisdiction defines its own; a jurisdiction that leaves it out has an empty list. |
 | `other_benefits` | Optional: the same, for money paid outside the return (Quebec's solidarity credit). |
-| `inputs` | Optional: the optional answers this jurisdiction takes beside the salary, in the order they are listed, each `{input: <identifier>, minimum: <bound>, maximum: <bound>}`. The input must be one a form of the manifest declares, named once; its title, line, unit and kind are that declaration's, and it is listed as optional (the salary, listed first from its own declaration, is the one required input). `minimum` and `maximum` are each optional, and left out mean no limit; a bound is declared only where a form prints the limit: a bound is a quoted decimal or a named value resolved for the tax year, `tax_year` or `days_in_tax_year` (365, or 366 in a leap year). A jurisdiction that leaves `inputs` out lists the salary alone. |
 
 A figure is `{form: <form name>, kind: <artifact identifier>}`: the form whose worksheet holds it and
 its kind. The form must be one of the manifest's, the kinds registered, and the salary an amount;

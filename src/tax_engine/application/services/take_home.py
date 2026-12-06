@@ -19,10 +19,7 @@ from tax_engine.application.models.take_home import (
     TakeHomeResult,
     TraceEntry,
 )
-from tax_engine.application.models.take_home_inputs import (
-    TakeHomeInput,
-    TakeHomeInputsResult,
-)
+from tax_engine.application.models.take_home_inputs import TakeHomeInput, TakeHomeInputsResult
 from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
@@ -32,13 +29,7 @@ from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import NotFoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.manifest import Manifest
-from tax_engine.domain.take_home import (
-    FigureReference,
-    TakeHomeInputReference,
-    Totals,
-    rate_unit,
-    shared_unit,
-)
+from tax_engine.domain.take_home import FigureReference, Totals, rate_unit, shared_unit
 from tax_engine.domain.trace import TraceLine
 from tax_engine.domain.worksheet import Worksheet
 
@@ -108,48 +99,38 @@ class TakeHomeService:
         )
 
     def inputs(self, request: TakeHomeInputsRequest) -> TakeHomeInputsResult:
-        """Every input of the take-home return for `request`: the salary, then the optional answers.
+        """Every input of the return for `request`, each with whether it is optional.
 
-        Each is listed with the title, line and unit its form declares, the range the manifest
-        declares resolved for the tax year, and whether it is optional (the salary is not).
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no
         take-home figures.
         """
         manifest = self._manifest(request.jurisdiction, request.tax_year)
-        declared = manifest.take_home
-        if declared is None:
+        if manifest.take_home is None:
             raise NotFoundError(
                 f"no take-home figures for jurisdiction {request.jurisdiction} {request.tax_year}"
             )
-        salary = TakeHomeInputReference(declared.salary, None, None)
-        read = (
-            self._input(manifest, reference, request.tax_year)
-            for reference in (salary, *declared.inputs)
+        listed = (
+            declaration.read(
+                manifest.kinds.kind(declaration.name),
+                None if declaration.unit is None else manifest.units_by_name[declaration.unit],
+                request.tax_year,
+            )
+            for declaration in manifest.inputs
         )
-        return TakeHomeInputsResult(tuple(read))
-
-    def _input(
-        self, manifest: Manifest, reference: TakeHomeInputReference, tax_year: int
-    ) -> TakeHomeInput:
-        declaration = manifest.input_declaration(reference.kind)
-        unit = None if declaration.unit is None else manifest.units_by_name[declaration.unit]
-        value = reference.read(
-            manifest.kinds,
-            title=declaration.title,
-            reference=declaration.reference,
-            required=declaration.required,
-            unit=unit,
-            tax_year=tax_year,
-        )
-        return TakeHomeInput(
-            name=value.name,
-            title=value.title,
-            reference=value.reference,
-            kind="count" if value.is_count else "amount",
-            unit=None if value.unit is None else self._text.unit(value.unit),
-            minimum=value.minimum,
-            maximum=value.maximum,
-            optional=value.optional,
+        return TakeHomeInputsResult(
+            tuple(
+                TakeHomeInput(
+                    name=value.name,
+                    title=value.title,
+                    reference=value.reference,
+                    kind=value.answer,
+                    unit=None if value.unit is None else self._text.unit(value.unit),
+                    minimum=value.minimum,
+                    maximum=value.maximum,
+                    optional=value.optional,
+                )
+                for value in listed
+            )
         )
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:

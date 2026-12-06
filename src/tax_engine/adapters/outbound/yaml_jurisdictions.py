@@ -35,12 +35,7 @@ from tax_engine.domain.manifest import (
     Manifest,
 )
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import (
-    Bound,
-    FigureReference,
-    TakeHomeFigures,
-    TakeHomeInputReference,
-)
+from tax_engine.domain.take_home import Bound, FigureReference, TakeHomeFigures
 from tax_engine.domain.unit import Unit, UnitRegistry
 
 _MANIFEST_KEYS = frozenset(
@@ -66,7 +61,17 @@ _OPTIONAL_FORM_KEYS = frozenset(
 )
 _IMPORTED_PART_KEYS = frozenset({"form", "capabilities", "inputs"})
 _OPTIONAL_INPUT_KEYS = frozenset(
-    {"default", "basis", "title", "reference", "unit", "position", "whole_cents"}
+    {
+        "default",
+        "basis",
+        "title",
+        "reference",
+        "unit",
+        "position",
+        "whole_cents",
+        "minimum",
+        "maximum",
+    }
 )
 _DEFAULT_FORM = "return"
 _CAPABILITY_KEYS = frozenset({"name", "produces"})
@@ -660,17 +665,11 @@ class YamlJurisdictionSource:
     def _take_home(node: YamlNode) -> TakeHomeFigures:
         """The take-home declaration: the salary kind, the income tax, the other deductions by
         name, the two rates and the two benefit lists, each figure as the form that exports it
-        and its kind, and the optional answers it takes with their ranges."""
+        and its kind."""
         node.require_mapping(
             frozenset({"salary", "income_tax", "deductions"}),
             optional=frozenset(
-                {
-                    "average_tax_rate",
-                    "marginal_tax_rate",
-                    "return_benefits",
-                    "other_benefits",
-                    "inputs",
-                }
+                {"average_tax_rate", "marginal_tax_rate", "return_benefits", "other_benefits"}
             ),
         )
 
@@ -689,21 +688,6 @@ class YamlJurisdictionSource:
             found = node.optional_field(key)
             return () if found is None else tuple(reference(entry) for entry in found.items())
 
-        def input_reference(entry: YamlNode) -> TakeHomeInputReference:
-            entry.require_mapping(frozenset({"input"}), optional=frozenset({"minimum", "maximum"}))
-
-            def bound(key: str) -> Bound | None:
-                found = entry.optional_field(key)
-                return None if found is None else Bound.of(found.require_non_empty_string())
-
-            return TakeHomeInputReference(
-                entry.field("input").require_non_empty_string(), bound("minimum"), bound("maximum")
-            )
-
-        def optional_inputs() -> tuple[TakeHomeInputReference, ...]:
-            found = node.optional_field("inputs")
-            return () if found is None else tuple(input_reference(e) for e in found.items())
-
         return TakeHomeFigures(
             salary=node.field("salary").require_non_empty_string(),
             income_tax=reference(node.field("income_tax")),
@@ -714,7 +698,6 @@ class YamlJurisdictionSource:
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
             return_benefits=optional_references("return_benefits"),
             other_benefits=optional_references("other_benefits"),
-            inputs=optional_inputs(),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:
@@ -821,6 +804,8 @@ class YamlJurisdictionSource:
         unit = fields.optional_field("unit")
         position = fields.optional_field("position")
         whole_cents = fields.optional_field("whole_cents")
+        minimum = fields.optional_field("minimum")
+        maximum = fields.optional_field("maximum")
         return InputDeclaration(
             name=name,
             required=required.require_boolean(),
@@ -831,6 +816,8 @@ class YamlJurisdictionSource:
             unit=None if unit is None else unit.require_non_empty_string(),
             position=None if position is None else position.require_integer(),
             whole_cents=False if whole_cents is None else whole_cents.require_boolean(),
+            minimum=None if minimum is None else Bound.of(minimum.require_non_empty_string()),
+            maximum=None if maximum is None else Bound.of(maximum.require_non_empty_string()),
         )
 
     @staticmethod

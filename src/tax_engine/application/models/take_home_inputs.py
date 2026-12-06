@@ -4,26 +4,25 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Literal
 
 from tax_engine.application.models.take_home import UnitDescription
+from tax_engine.domain.take_home import AnswerType
 
 
 @dataclass(frozen=True, slots=True)
 class TakeHomeInput:
     """One input of a take-home return, as its form declares it.
 
-    `kind` is `count` for a whole number and `amount` for an exact decimal. `name` is what
-    `TakeHomeRequest` takes (the salary is its own field). `title` and `reference` are the figure's
-    printed title and line (`reference` is `None` for none); `unit` is `None` for a figure with
-    none. `minimum` and `maximum` are the range its form prints, resolved for the tax year, `None`
-    for no limit on that end. `optional` is false only for the salary.
+    `name` is the kind's identifier. `kind` is what it takes (a whole number, an exact decimal,
+    and so on). `title` and `reference` are the figure's printed title and line, `unit` its unit
+    (`None` for none of each). `minimum` and `maximum` are a limit its form itself prints, resolved
+    for the tax year, `None` for no limit on that end. `optional` is false for a required input.
     """
 
     name: str
-    title: str
+    title: str | None
     reference: str | None
-    kind: Literal["count", "amount"]
+    kind: AnswerType
     unit: UnitDescription | None
     minimum: Decimal | None
     maximum: Decimal | None
@@ -32,7 +31,6 @@ class TakeHomeInput:
 
 @dataclass(frozen=True, slots=True)
 class TakeHomeInputsResult:
-    """Every input of the take-home return: the salary first, then each optional answer in the
-    order the jurisdiction declares them."""
+    """Every input the forms of the return declare, in declaration order."""
 
     inputs: tuple[TakeHomeInput, ...]

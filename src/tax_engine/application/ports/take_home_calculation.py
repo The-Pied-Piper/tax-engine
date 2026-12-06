@@ -20,7 +20,7 @@ class TakeHomeCalculation(Protocol):
         ...
 
     def inputs(self, request: TakeHomeInputsRequest) -> TakeHomeInputsResult:
-        """Every input of the take-home return for `request`: the salary, then the optional answers.
+        """Every input of the return for `request`, each flagged optional or not.
 
         Raises NotFoundError when the jurisdiction declares no take-home figures for the tax year.
         """

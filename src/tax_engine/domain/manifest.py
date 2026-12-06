@@ -26,9 +26,9 @@ from tax_engine.domain.errors import (
     UnknownRegistrationError,
 )
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind, CountKind, RecordListKind
+from tax_engine.domain.kinds import AmountKind, RecordListKind
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import TakeHomeFigures
+from tax_engine.domain.take_home import Bound, InputValue, TakeHomeFigures, answer_type
 from tax_engine.domain.unit import Unit
 
 
@@ -142,7 +142,8 @@ class InputDeclaration:
     `title` and `reference` are the figure's printed title and line label (`None` for none); `unit`
     names its unit, as a manifest writes it; `position` is its place on the printed form, counted
     from 1 (`None` for none). A `whole_cents` input is a figure a caller keys in from a slip that
-    prints dollars and cents, so a fraction of a cent is refused, not rounded.
+    prints dollars and cents, so a fraction of a cent is refused, not rounded. `minimum` and
+    `maximum` are a limit the form itself prints on the figure (`None` for none).
     """
 
     name: str
@@ -154,6 +155,8 @@ class InputDeclaration:
     unit: str | None = None
     position: int | None = None
     whole_cents: bool = False
+    minimum: Bound | None = None
+    maximum: Bound | None = None
 
     def __post_init__(self) -> None:
         Form.check_identifier("input", self.name)
@@ -169,6 +172,20 @@ class InputDeclaration:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a default")
         if not self.basis:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a basis")
+
+    def read(self, kind: ArtifactKind[Any], unit: Unit | None, tax_year: int) -> InputValue:
+        """The input as listed for `tax_year`: its declaration with `kind`'s answer type, its
+        `unit` looked up and its printed limits resolved."""
+        return InputValue(
+            name=self.name,
+            title=self.title,
+            reference=self.reference,
+            answer=answer_type(kind),
+            unit=unit,
+            minimum=None if self.minimum is None else self.minimum.at(tax_year),
+            maximum=None if self.maximum is None else self.maximum.at(tax_year),
+            optional=not self.required,
+        )
 
     def check_given(self, given: Artifact[Any]) -> None:
         """Refuse `given` if this input is `whole_cents` and it has a fraction of a cent.
@@ -467,40 +484,24 @@ class Manifest:
                 raise InvalidManifestError(f"{self.take_home.salary!r} is not an amount")
             for reference in self.take_home.references:
                 kinds.kind(reference.kind)
-            for entry in self.take_home.inputs:
-                kinds.kind(entry.kind)
         except (UnknownRegistrationError, InvalidManifestError) as exc:
             raise InvalidManifestError(f"take_home: {exc}") from None
         names = {form.name for form in self.forms}
         for reference in self.take_home.references:
             if reference.form not in names:
                 raise InvalidManifestError(f"take_home: no form {reference.form!r}")
-        declared = {d.name: d for form in self.forms for d in form.inputs}
-        listed = [(self.take_home.salary, True), *((e.kind, False) for e in self.take_home.inputs)]
-        for name, required in listed:
-            found = declared.get(name)
-            if found is None:
-                raise InvalidManifestError(f"take_home: {name!r} is not an input")
-            if not isinstance(kinds.kind(name), CountKind | AmountKind):
-                raise InvalidManifestError(
-                    f"take_home: input {name!r} is neither a count nor an amount"
-                )
-            if not found.title:
-                raise InvalidManifestError(f"take_home: input {name!r} has no title")
-            if found.required != required:
-                state = "required" if required else "optional"
-                raise InvalidManifestError(f"take_home: input {name!r} must be {state}")
 
-    def input_declaration(self, name: str) -> InputDeclaration:
-        """The declaration of the input `name`, found on the form of this manifest that owns it.
+    @property
+    def inputs(self) -> tuple[InputDeclaration, ...]:
+        """Every input the forms of this manifest declare, in form and declaration order.
 
-        Raises InvalidManifestError if no form declares it.
+        An input declared by more than one form is listed once, at its first declaration.
         """
+        found: dict[str, InputDeclaration] = {}
         for form in self.forms:
             for declaration in form.inputs:
-                if declaration.name == name:
-                    return declaration
-        raise InvalidManifestError(f"no form declares the input {name!r}")
+                found.setdefault(declaration.name, declaration)
+        return tuple(found.values())
 
     def __hash__(self) -> int:
         """Hash by value, like the frozen dataclass it is; the read-only mapping is unhashable."""

@@ -13,15 +13,24 @@ from calendar import isleap
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Literal
 
-from tax_engine.domain.artifact import Artifact, ArtifactRegistry
+from tax_engine.domain.artifact import Artifact, ArtifactKind, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
-from tax_engine.domain.kinds import CountKind
+from tax_engine.domain.kinds import (
+    AmountKind,
+    CountKind,
+    DigitsKind,
+    RateKind,
+    RecordListKind,
+    TextKind,
+)
 from tax_engine.domain.unit import Unit
 from tax_engine.domain.worksheet import Worksheet
 
 CENTS = Decimal("0.01")
+
+AnswerType = Literal["count", "amount", "rate", "text", "digits", "record_list"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,8 +129,7 @@ class Bound:
         number = Decimal(text) if re.fullmatch(r"[0-9]+(\.[0-9]+)?", text) else None
         if number is None:
             raise InvalidManifestError(
-                f"take_home: bound {text!r} is neither a decimal nor {cls.TAX_YEAR} "
-                f"or {cls.DAYS_IN_TAX_YEAR}"
+                f"bound {text!r} is neither a decimal nor {cls.TAX_YEAR} or {cls.DAYS_IN_TAX_YEAR}"
             )
         return cls(number, None)
 
@@ -134,58 +142,38 @@ class Bound:
         return Decimal(366 if isleap(tax_year) else 365)
 
 
+def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
+    """The name of the kind of value `kind` takes, as an input lists it."""
+    names: tuple[tuple[type[ArtifactKind[Any]], AnswerType], ...] = (
+        (CountKind, "count"),
+        (AmountKind, "amount"),
+        (RateKind, "rate"),
+        (TextKind, "text"),
+        (DigitsKind, "digits"),
+        (RecordListKind, "record_list"),
+    )
+    for found, name in names:
+        if isinstance(kind, found):
+            return name
+    raise InvalidManifestError(f"{kind.identifier!r} is not a kind an input can take")
+
+
 @dataclass(frozen=True, slots=True)
 class InputValue:
-    """An input as listed: what its form declares of it, with its range resolved for a tax year."""
+    """An input as listed: what its form declares of it, with its range resolved for a tax year.
+
+    `answer` is the kind of value it takes: `count`, `amount`, `rate`, `text`, `digits` or
+    `record_list`.
+    """
 
     name: str
-    title: str
+    title: str | None
     reference: str | None
-    is_count: bool
+    answer: AnswerType
     unit: Unit | None
     minimum: Decimal | None
     maximum: Decimal | None
     optional: bool
-
-
-@dataclass(frozen=True, slots=True)
-class TakeHomeInputReference:
-    """An optional answer the take-home takes: the input's kind, by identifier, and its range.
-
-    The title, line, unit and optional flag are the input's own declaration in the manifest's
-    forms. A bound left out (`None`) is no limit on that end.
-    """
-
-    kind: str
-    minimum: Bound | None
-    maximum: Bound | None
-
-    def read(
-        self,
-        kinds: ArtifactRegistry,
-        *,
-        title: str | None,
-        reference: str | None,
-        required: bool,
-        unit: Unit | None,
-        tax_year: int,
-    ) -> InputValue:
-        """The input as listed, from its declaration (`title`, `reference`, `required`, `unit`).
-
-        Raises InvalidManifestError if the form gives the input no title.
-        """
-        if not title:
-            raise InvalidManifestError(f"take_home: input {self.kind!r} has no title")
-        return InputValue(
-            name=self.kind,
-            title=title,
-            reference=reference,
-            is_count=isinstance(kinds.kind(self.kind), CountKind),
-            unit=unit,
-            minimum=None if self.minimum is None else self.minimum.at(tax_year),
-            maximum=None if self.maximum is None else self.maximum.at(tax_year),
-            optional=not required,
-        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,9 +189,6 @@ class TakeHomeFigures:
     person (parts of the return's refundable credits, and benefits paid outside the return), each
     entry listed with its title and line. Nothing in them is taken off the salary or counts toward
     the take-home.
-
-    `inputs` are the optional answers the jurisdiction takes beside the salary, in the order they
-    are listed, each an input of one of the manifest's forms named once.
     """
 
     salary: str
@@ -213,7 +198,6 @@ class TakeHomeFigures:
     marginal_tax_rate: FigureReference | None = None
     return_benefits: tuple[FigureReference, ...] = ()
     other_benefits: tuple[FigureReference, ...] = ()
-    inputs: tuple[TakeHomeInputReference, ...] = ()
 
     INCOME_TAX = "income_tax"
 
@@ -221,11 +205,6 @@ class TakeHomeFigures:
         object.__setattr__(self, "deductions", tuple(self.deductions))
         object.__setattr__(self, "return_benefits", tuple(self.return_benefits))
         object.__setattr__(self, "other_benefits", tuple(self.other_benefits))
-        object.__setattr__(self, "inputs", tuple(self.inputs))
-        kinds = [entry.kind for entry in self.inputs]
-        for kind in kinds:
-            if kinds.count(kind) > 1:
-                raise InvalidManifestError(f"take_home: input {kind!r} is named twice")
         names = [name for name, _ in self.deductions]
         for name in names:
             if names.count(name) > 1 or name == self.INCOME_TAX:

@@ -105,6 +105,7 @@ def test_the_part_declares_the_three_optional_inputs_of_lines_20_21_and_24() -> 
             "name": DAYS,
             "title": "Number of days at address",
             "reference": "24",
+            "maximum": "days_in_tax_year",
             "required": False,
             "default": "0",
             "basis": "Line 24: Number of days at address (total of column B above) Line 61163",

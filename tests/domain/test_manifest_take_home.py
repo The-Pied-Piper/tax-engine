@@ -8,12 +8,7 @@ from typing import Any
 import pytest
 
 from tax_engine.domain.errors import InvalidManifestError
-from tax_engine.domain.take_home import (
-    Bound,
-    FigureReference,
-    TakeHomeFigures,
-    TakeHomeInputReference,
-)
+from tax_engine.domain.take_home import FigureReference, TakeHomeFigures
 from tests.manifest_support import real_manifest
 
 ON = real_manifest("CA-ON")
@@ -91,39 +86,35 @@ def test_a_benefit_naming_what_is_missing_is_refused(
         dataclasses.replace(ON, take_home=_with(**{key: (reference,)}))
 
 
-def test_the_ontario_declaration_lists_the_birth_year_with_no_range() -> None:
-    (birth_year,) = DECLARED.inputs
-    assert birth_year == TakeHomeInputReference("ca/birth_year", None, None)
+def test_a_manifest_lists_every_input_of_its_forms_once() -> None:
+    declared = [d.name for form in ON.forms for d in form.inputs]
+    assert [d.name for d in ON.inputs] == list(dict.fromkeys(declared))
+    assert "ca/employment_income" in declared
+    assert "ca/birth_year" in declared
 
 
-def test_a_printed_maximum_is_declared() -> None:
-    declared = real_manifest("CA-MB").take_home
-    assert declared is not None
-    months = {i.kind: i for i in declared.inputs}["ca-mb/mb479_months_rented_line_37"]
-    assert months.minimum is None
-    assert months.maximum is not None
-    assert months.maximum.at(2025) == 12
+def test_an_input_is_read_as_listed_for_a_tax_year() -> None:
+    mb = real_manifest("CA-MB")
+    days = {d.name: d for d in mb.inputs}["ca-mb/mb479_days_at_address_line_24"]
+    got = days.read(mb.kinds.kind(days.name), None, 2024)
+    assert (got.name, got.title, got.reference, got.answer, got.optional) == (
+        "ca-mb/mb479_days_at_address_line_24",
+        "Number of days at address",
+        "24",
+        "amount",
+        True,
+    )
+    assert got.minimum is None
+    assert got.maximum == 366
 
 
 @pytest.mark.parametrize(
-    ("kind", "message"),
+    ("name", "want"),
     [
-        ("ca/nothing", "take_home"),
-        ("ca/total_payable", "not an input"),
+        ("ca/birth_year", "count"),
+        ("ca/employment_income", "amount"),
     ],
 )
-def test_an_input_naming_an_unknown_or_a_non_input_kind_is_refused(kind: str, message: str) -> None:
-    with pytest.raises(InvalidManifestError, match=message):
-        dataclasses.replace(ON, take_home=_with(inputs=(TakeHomeInputReference(kind, None, None),)))
-
-
-def test_an_input_named_twice_is_refused() -> None:
-    entry = TakeHomeInputReference("ca/birth_year", Bound.of("1900"), Bound.of("tax_year"))
-    with pytest.raises(InvalidManifestError, match="named twice"):
-        _with(inputs=(entry, entry))
-
-
-def test_a_required_input_listed_as_an_optional_answer_is_refused() -> None:
-    salary = TakeHomeInputReference(DECLARED.salary, None, None)
-    with pytest.raises(InvalidManifestError, match="must be optional"):
-        dataclasses.replace(ON, take_home=_with(inputs=(salary,)))
+def test_an_input_lists_the_kind_of_value_it_takes(name: str, want: str) -> None:
+    declared = {d.name: d for d in ON.inputs}[name]
+    assert declared.read(ON.kinds.kind(name), None, 2025).answer == want

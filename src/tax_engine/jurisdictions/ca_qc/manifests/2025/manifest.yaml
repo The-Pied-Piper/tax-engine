@@ -33,9 +33,6 @@ capabilities: []
 # is T2204 at the Quebec rate; the QPIP premium is 5005-R line 91. The marginal tax rate is the return's own (see `return.yaml`).
 # The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
 # counts toward the take-home.
-# The optional answers the take-home takes beside the salary (`inputs`, listed after it in this
-# order, each with the range its form prints, where it prints one): the title, line and unit are the input's own
-# declaration in the forms.
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca-qc/return, kind: ca-qc/income_tax_after_abatement}
@@ -54,8 +51,6 @@ take_home:
     - {form: ca-qc/tp1_totals, kind: ca-qc/tp1_work_premium_tax_credits_line_456}
   other_benefits:
     - {form: ca-qc/return, kind: ca-qc/solidarity_credit}
-  inputs:
-    - {input: ca/birth_year}
 imports:
   # Quebec prints its own Schedule 8 (5005-S8): the shared form reads the Quebec line 11 dataset
   # (5.4%, maximum $3,661.20) instead of the federal one, and the age test of line A condition c)
