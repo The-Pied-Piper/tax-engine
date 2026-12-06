@@ -173,15 +173,15 @@ class InputDeclaration:
         if not self.basis:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a basis")
 
-    def read(self, kind: ArtifactKind[Any], unit: Unit | None, tax_year: int) -> InputValue:
-        """The input as listed for `tax_year`: its declaration with `kind`'s answer type, its
-        `unit` looked up and its printed limits resolved."""
+    def read(self, kinds: ArtifactRegistry, units: Mapping[str, Unit], tax_year: int) -> InputValue:
+        """The input as listed for `tax_year`: its declaration with its kind's answer type read
+        from `kinds`, its unit looked up in `units` and its printed limits resolved."""
         return InputValue(
             name=self.name,
             title=self.title,
             reference=self.reference,
-            answer=answer_type(kind),
-            unit=unit,
+            answer=answer_type(kinds.kind(self.name)),
+            unit=None if self.unit is None else units[self.unit],
             minimum=None if self.minimum is None else self.minimum.at(tax_year),
             maximum=None if self.maximum is None else self.maximum.at(tax_year),
             optional=not self.required,
@@ -493,15 +493,8 @@ class Manifest:
 
     @property
     def inputs(self) -> tuple[InputDeclaration, ...]:
-        """Every input the forms of this manifest declare, in form and declaration order.
-
-        An input declared by more than one form is listed once, at its first declaration.
-        """
-        found: dict[str, InputDeclaration] = {}
-        for form in self.forms:
-            for declaration in form.inputs:
-                found.setdefault(declaration.name, declaration)
-        return tuple(found.values())
+        """Every input the forms of this manifest declare, in form and declaration order."""
+        return tuple(declaration for form in self.forms for declaration in form.inputs)
 
     def __hash__(self) -> int:
         """Hash by value, like the frozen dataclass it is; the read-only mapping is unhashable."""

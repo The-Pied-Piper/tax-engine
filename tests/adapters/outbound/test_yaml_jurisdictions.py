@@ -39,6 +39,7 @@ from tax_engine.domain.manifest import (
     Manifest,
 )
 from tax_engine.domain.registry import Namespace
+from tax_engine.domain.take_home import Bound
 from tests.kinds import AutoKinds
 from tests.manifest_support import input_named, inputs_of, required_inputs
 
@@ -2137,6 +2138,43 @@ def test_an_input_may_be_declared_whole_cents(tmp_path: Path) -> None:
         "ex/income", True, whole_cents=True
     )
     assert input_named(manifest, "ex/credit").whole_cents is False
+
+
+def test_an_input_may_declare_the_limits_its_form_prints(tmp_path: Path) -> None:
+    manifest = load_parts(
+        tmp_path,
+        {
+            "01-inputs.yaml": (
+                "inputs:\n"
+                '  - {name: ex/months, required: true, minimum: "1", maximum: "12"}\n'
+                "  - {name: ex/days, required: true, maximum: days_in_tax_year}\n"
+                "  - {name: ex/credit, required: true}\n"
+            )
+        },
+    )
+
+    assert input_named(manifest, "ex/months") == InputDeclaration(
+        "ex/months", True, minimum=Bound.of("1"), maximum=Bound.of("12")
+    )
+    assert input_named(manifest, "ex/days").maximum == Bound.of("days_in_tax_year")
+    assert input_named(manifest, "ex/credit").minimum is None
+    assert input_named(manifest, "ex/credit").maximum is None
+
+
+@pytest.mark.parametrize("key", ["minimum", "maximum"])
+@pytest.mark.parametrize("given", ['"-1"', '"1e3"', '"yesterday"', '""', "null", "5", "[]"])
+def test_an_input_limit_must_be_a_decimal_or_a_named_value(
+    tmp_path: Path, key: str, given: str
+) -> None:
+    with pytest.raises(InvalidManifestError, match="bound|string|empty"):
+        load_parts(
+            tmp_path,
+            {
+                "01-inputs.yaml": (
+                    f"inputs:\n  - {{name: ex/income, required: true, {key}: {given}}}\n"
+                )
+            },
+        )
 
 
 @pytest.mark.parametrize("given", ['"yes"', "null", "5", "[]"])

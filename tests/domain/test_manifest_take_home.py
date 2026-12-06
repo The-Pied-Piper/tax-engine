@@ -96,7 +96,7 @@ def test_a_manifest_lists_every_input_of_its_forms_once() -> None:
 def test_an_input_is_read_as_listed_for_a_tax_year() -> None:
     mb = real_manifest("CA-MB")
     days = {d.name: d for d in mb.inputs}["ca-mb/mb479_days_at_address_line_24"]
-    got = days.read(mb.kinds.kind(days.name), None, 2024)
+    got = days.read(mb.kinds, mb.units_by_name, 2024)
     assert (got.name, got.title, got.reference, got.answer, got.optional) == (
         "ca-mb/mb479_days_at_address_line_24",
         "Number of days at address",
@@ -117,4 +117,4 @@ def test_an_input_is_read_as_listed_for_a_tax_year() -> None:
 )
 def test_an_input_lists_the_kind_of_value_it_takes(name: str, want: str) -> None:
     declared = {d.name: d for d in ON.inputs}[name]
-    assert declared.read(ON.kinds.kind(name), None, 2025).answer == want
+    assert declared.read(ON.kinds, ON.units_by_name, 2025).answer == want

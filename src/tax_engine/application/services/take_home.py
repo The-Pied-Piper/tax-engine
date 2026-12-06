@@ -29,7 +29,7 @@ from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import NotFoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.manifest import Manifest
-from tax_engine.domain.take_home import FigureReference, Totals, rate_unit, shared_unit
+from tax_engine.domain.take_home import FigureReference, InputValue, Totals, rate_unit, shared_unit
 from tax_engine.domain.trace import TraceLine
 from tax_engine.domain.worksheet import Worksheet
 
@@ -109,28 +109,25 @@ class TakeHomeService:
             raise NotFoundError(
                 f"no take-home figures for jurisdiction {request.jurisdiction} {request.tax_year}"
             )
-        listed = (
-            declaration.read(
-                manifest.kinds.kind(declaration.name),
-                None if declaration.unit is None else manifest.units_by_name[declaration.unit],
-                request.tax_year,
-            )
-            for declaration in manifest.inputs
-        )
         return TakeHomeInputsResult(
             tuple(
-                TakeHomeInput(
-                    name=value.name,
-                    title=value.title,
-                    reference=value.reference,
-                    kind=value.answer,
-                    unit=None if value.unit is None else self._text.unit(value.unit),
-                    minimum=value.minimum,
-                    maximum=value.maximum,
-                    optional=value.optional,
+                self._input(
+                    declaration.read(manifest.kinds, manifest.units_by_name, request.tax_year)
                 )
-                for value in listed
+                for declaration in manifest.inputs
             )
+        )
+
+    def _input(self, value: InputValue) -> TakeHomeInput:
+        return TakeHomeInput(
+            name=value.name,
+            title=value.title,
+            reference=value.reference,
+            kind=value.answer,
+            unit=None if value.unit is None else self._text.unit(value.unit),
+            minimum=value.minimum,
+            maximum=value.maximum,
+            optional=value.optional,
         )
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:
