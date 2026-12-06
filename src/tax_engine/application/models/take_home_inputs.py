@@ -1,8 +1,4 @@
-"""The take-home inputs use case: the request, and the answer listing every input of the return.
-
-The ranges and the optional flag are the domain's declarations (`tax_engine.domain.take_home`);
-these are the use case's input and output, with the unit text a `TakeHomeText` port supplies.
-"""
+"""The answer to a take-home inputs request: every input of the return, as its form declares it."""
 
 from __future__ import annotations
 
@@ -11,7 +7,6 @@ from decimal import Decimal
 from enum import Enum
 
 from tax_engine.application.models.take_home import UnitDescription
-from tax_engine.domain.jurisdiction_code import JurisdictionCode
 
 
 class InputKind(Enum):
@@ -19,14 +14,6 @@ class InputKind(Enum):
 
     COUNT = "count"
     AMOUNT = "amount"
-
-
-@dataclass(frozen=True, slots=True)
-class TakeHomeInputsRequest:
-    """The jurisdiction and tax year whose take-home inputs are asked for."""
-
-    jurisdiction: JurisdictionCode
-    tax_year: int
 
 
 @dataclass(frozen=True, slots=True)

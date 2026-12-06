@@ -28,9 +28,9 @@ from tax_engine.application.models.take_home import (
 )
 from tax_engine.application.models.take_home_inputs import (
     InputKind,
-    TakeHomeInputsRequest,
     TakeHomeInputsResult,
 )
+from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
 from tax_engine.application.ports.tax_calculation import TaxCalculation
@@ -570,6 +570,7 @@ DAYS_2 = "ca/t2222_line_2_days"
 MB_RENT = "ca-mb/mb479_rent_paid_line_30"
 MB_MONTHS = "ca-mb/mb479_months_rented_line_37"
 MB_SCHOOL = "ca-mb/mb479_school_taxes_line_20"
+MB_ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 MB_DAYS = "ca-mb/mb479_days_at_address_line_24"
 
 _Row = tuple[str, str, str | None, InputKind, str | None, Decimal | None, Decimal | None, bool]
@@ -633,9 +634,19 @@ _DAYS_2_ROW: _Row = (
 )
 _MB_ROWS: list[_Row] = [
     (MB_RENT, "Rent paid", "30", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
-    (MB_MONTHS, "Number of months", "37", InputKind.AMOUNT, "ca/cad", _D(0), _D(12), True),
+    (MB_MONTHS, "Number of months", "37", InputKind.AMOUNT, None, _D(0), _D(12), True),
     (MB_SCHOOL, "School taxes", "20", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
-    (MB_DAYS, "Number of days at address", "24", InputKind.AMOUNT, "ca/cad", _D(0), _D(365), True),
+    (
+        MB_ADVANCE,
+        "Homeowners affordability tax credit advance",
+        "21",
+        InputKind.AMOUNT,
+        "ca/cad",
+        _D(0),
+        None,
+        True,
+    ),
+    (MB_DAYS, "Number of days at address", "24", InputKind.AMOUNT, None, _D(0), _D(365), True),
 ]
 _EXPECTED: dict[str, list[_Row]] = {
     "CA-ON": [_SALARY_ROW, _BIRTH_ROW],

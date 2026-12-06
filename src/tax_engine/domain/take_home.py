@@ -8,10 +8,11 @@ figures taken off share one unit, and the total and the take-home are plain sums
 
 from __future__ import annotations
 
+import re
 from calendar import isleap
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import Any, ClassVar
 
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
@@ -115,11 +116,8 @@ class Bound:
         """
         if text in (cls.TAX_YEAR, cls.DAYS_IN_TAX_YEAR):
             return cls(None, text)
-        try:
-            number = Decimal(text)
-        except InvalidOperation:
-            number = None
-        if number is None or not number.is_finite():
+        number = Decimal(text) if re.fullmatch(r"\d+(\.\d+)?", text) else None
+        if number is None:
             raise InvalidManifestError(
                 f"take_home: bound {text!r} is neither a decimal nor {cls.TAX_YEAR} "
                 f"or {cls.DAYS_IN_TAX_YEAR}"

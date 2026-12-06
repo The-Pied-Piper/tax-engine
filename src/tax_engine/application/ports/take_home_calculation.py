@@ -5,10 +5,8 @@ from __future__ import annotations
 from typing import Protocol
 
 from tax_engine.application.models.take_home import TakeHomeResult
-from tax_engine.application.models.take_home_inputs import (
-    TakeHomeInputsRequest,
-    TakeHomeInputsResult,
-)
+from tax_engine.application.models.take_home_inputs import TakeHomeInputsResult
+from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 
 
@@ -24,7 +22,6 @@ class TakeHomeCalculation(Protocol):
     def inputs(self, request: TakeHomeInputsRequest) -> TakeHomeInputsResult:
         """Every input of the take-home return for `request`: the salary, then the optional answers.
 
-        Raises NotFoundError when the jurisdiction declares no take-home figures for the tax year,
-        and InvalidManifestError when a declared input cannot be listed as declared.
+        Raises NotFoundError when the jurisdiction declares no take-home figures for the tax year.
         """
         ...

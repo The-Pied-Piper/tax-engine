@@ -700,7 +700,10 @@ class YamlJurisdictionSource:
                 entry.field("input").require_non_empty_string(), bound("minimum"), bound("maximum")
             )
 
-        listed = node.optional_field("inputs")
+        def optional_inputs() -> tuple[TakeHomeInputReference, ...]:
+            found = node.optional_field("inputs")
+            return () if found is None else tuple(input_reference(e) for e in found.items())
+
         return TakeHomeFigures(
             salary=node.field("salary").require_non_empty_string(),
             income_tax=reference(node.field("income_tax")),
@@ -711,7 +714,7 @@ class YamlJurisdictionSource:
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
             return_benefits=optional_references("return_benefits"),
             other_benefits=optional_references("other_benefits"),
-            inputs=() if listed is None else tuple(input_reference(e) for e in listed.items()),
+            inputs=optional_inputs(),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:

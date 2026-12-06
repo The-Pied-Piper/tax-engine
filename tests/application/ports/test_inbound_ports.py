@@ -9,7 +9,7 @@ from tax_engine.adapters.inbound.take_home_text import EnglishTakeHomeText
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.models.calculation_result import TaxCalculationResult
-from tax_engine.application.models.take_home_inputs import TakeHomeInputsRequest
+from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.take_home_calculation import TakeHomeCalculation
 from tax_engine.application.ports.tax_calculation import TaxCalculation

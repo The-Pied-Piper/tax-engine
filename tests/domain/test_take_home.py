@@ -148,7 +148,7 @@ def test_a_bound_that_is_neither_a_decimal_nor_a_named_value_is_refused() -> Non
         Bound.of("days_in_year")
 
 
-@pytest.mark.parametrize("text", ["NaN", "Infinity", "-Infinity"])
+@pytest.mark.parametrize("text", ["NaN", "Infinity", "-Infinity", "1e5", "+5", " 5 ", "1_0"])
 def test_a_bound_that_is_not_a_finite_decimal_is_refused(text: str) -> None:
     with pytest.raises(InvalidManifestError, match="take_home"):
         Bound.of(text)

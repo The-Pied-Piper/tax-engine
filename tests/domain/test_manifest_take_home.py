@@ -124,3 +124,9 @@ def test_an_input_named_twice_is_refused() -> None:
     entry = TakeHomeInputReference("ca/birth_year", Bound.of("1900"), Bound.of("tax_year"))
     with pytest.raises(InvalidManifestError, match="named twice"):
         _with(inputs=(entry, entry))
+
+
+def test_a_required_input_listed_as_an_optional_answer_is_refused() -> None:
+    salary = TakeHomeInputReference(DECLARED.salary, None, None)
+    with pytest.raises(InvalidManifestError, match="must be optional"):
+        dataclasses.replace(ON, take_home=_with(inputs=(salary,)))

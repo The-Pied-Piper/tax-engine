@@ -58,6 +58,7 @@ take_home:
     - {input: ca-mb/mb479_rent_paid_line_30, minimum: "0"}
     - {input: ca-mb/mb479_months_rented_line_37, minimum: "0", maximum: "12"}
     - {input: ca-mb/mb479_school_taxes_line_20, minimum: "0"}
+    - {input: ca-mb/mb479_homeowners_advance_line_21, minimum: "0"}
     - {input: ca-mb/mb479_days_at_address_line_24, minimum: "0", maximum: days_in_tax_year}
 imports:
   - ca/t1_employment_income

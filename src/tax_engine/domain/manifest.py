@@ -26,7 +26,7 @@ from tax_engine.domain.errors import (
     UnknownRegistrationError,
 )
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind, RecordListKind
+from tax_engine.domain.kinds import AmountKind, CountKind, RecordListKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.take_home import TakeHomeFigures
 from tax_engine.domain.unit import Unit
@@ -475,10 +475,21 @@ class Manifest:
         for reference in self.take_home.references:
             if reference.form not in names:
                 raise InvalidManifestError(f"take_home: no form {reference.form!r}")
-        declared = {d.name for form in self.forms for d in form.inputs}
-        for entry in self.take_home.inputs:
-            if entry.kind not in declared:
-                raise InvalidManifestError(f"take_home: {entry.kind!r} is not an input")
+        declared = {d.name: d for form in self.forms for d in form.inputs}
+        listed = [(self.take_home.salary, True), *((e.kind, False) for e in self.take_home.inputs)]
+        for name, required in listed:
+            found = declared.get(name)
+            if found is None:
+                raise InvalidManifestError(f"take_home: {name!r} is not an input")
+            if not isinstance(kinds.kind(name), CountKind | AmountKind):
+                raise InvalidManifestError(
+                    f"take_home: input {name!r} is neither a count nor an amount"
+                )
+            if not found.title:
+                raise InvalidManifestError(f"take_home: input {name!r} has no title")
+            if found.required != required:
+                state = "required" if required else "optional"
+                raise InvalidManifestError(f"take_home: input {name!r} must be {state}")
 
     def input_declaration(self, name: str) -> InputDeclaration:
         """The declaration of the input `name`, found on the form of this manifest that owns it.
