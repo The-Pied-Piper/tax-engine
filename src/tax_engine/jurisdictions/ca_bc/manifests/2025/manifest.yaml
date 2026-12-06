@@ -29,6 +29,9 @@ capabilities: []
 # income tax is T1 line 43500, CPP and EI come from their own forms, and the rates are this return's.
 # The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
 # counts toward the take-home.
+# The optional answers the take-home takes beside the salary (`inputs`, listed after it in this
+# order, each with the range its form prints): the title, line and unit are the input's own
+# declaration in the forms.
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca/t1_tax_and_credits, kind: ca/total_payable}
@@ -43,6 +46,9 @@ take_home:
     - {form: ca/t1_tax_and_credits, kind: ca/ei_overpayment_line_45000}
     - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
     - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
+  inputs:
+    - {input: ca/birth_year, minimum: "1900", maximum: tax_year}
+    - {input: ca-bc/bc479_renters_months_line_37, minimum: "0", maximum: "12"}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income

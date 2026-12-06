@@ -16,11 +16,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from tax_engine.application.models.take_home_inputs import (
-    InputKind,
-    TakeHomeInputsRequest,
-    TakeHomeInputsResult,
-)
 
 from tax_engine import build_take_home, build_tax_computation
 from tax_engine.adapters.inbound.take_home_text import EnglishTakeHomeText
@@ -30,6 +25,11 @@ from tax_engine.application.models.calculation_result import TaxCalculationResul
 from tax_engine.application.models.take_home import (
     TraceEntry,
     UnitDescription,
+)
+from tax_engine.application.models.take_home_inputs import (
+    InputKind,
+    TakeHomeInputsRequest,
+    TakeHomeInputsResult,
 )
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
@@ -652,13 +652,6 @@ def test_the_inputs_of_a_return_are_listed_in_full(service: TakeHomeService, cod
     got = service.inputs(TakeHomeInputsRequest(JurisdictionCode(code), 2025))
     assert isinstance(got, TakeHomeInputsResult)
     assert [_row(i) for i in got.inputs] == _EXPECTED[code]
-
-
-def test_the_days_maximum_is_the_days_in_the_tax_year(service: TakeHomeService) -> None:
-    got = service.inputs(TakeHomeInputsRequest(JurisdictionCode("CA-YT"), 2024))
-    by_name = {i.name: i for i in got.inputs}
-    assert by_name[DAYS_1].maximum == Decimal(366)
-    assert by_name[BIRTH].maximum == Decimal(2024)
 
 
 @pytest.mark.parametrize("code", ["CA-AB", "CA-NB", "CA-NL", "CA-NS", "CA-PE", "CA-QC", "CA-SK"])

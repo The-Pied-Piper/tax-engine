@@ -8,10 +8,11 @@ figures taken off share one unit, and the total and the take-home are plain sums
 
 from __future__ import annotations
 
+from calendar import isleap
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from decimal import Decimal
-from typing import Any
+from decimal import Decimal, InvalidOperation
+from typing import Any, ClassVar
 
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
@@ -94,6 +95,57 @@ class FigureReference:
 
 
 @dataclass(frozen=True, slots=True)
+class Bound:
+    """One end of an input's range: a decimal, or a named value resolved for the tax year.
+
+    The named values are `tax_year` and `days_in_tax_year` (365, or 366 in a leap year).
+    """
+
+    value: Decimal | None
+    name: str | None
+
+    TAX_YEAR: ClassVar[str] = "tax_year"
+    DAYS_IN_TAX_YEAR: ClassVar[str] = "days_in_tax_year"
+
+    @classmethod
+    def of(cls, text: str) -> Bound:
+        """The bound written as `text`: a decimal, or one of the two named values.
+
+        Raises InvalidManifestError for anything else.
+        """
+        if text in (cls.TAX_YEAR, cls.DAYS_IN_TAX_YEAR):
+            return cls(None, text)
+        try:
+            return cls(Decimal(text), None)
+        except InvalidOperation:
+            raise InvalidManifestError(
+                f"take_home: bound {text!r} is neither a decimal nor {cls.TAX_YEAR} "
+                f"or {cls.DAYS_IN_TAX_YEAR}"
+            ) from None
+
+    def at(self, tax_year: int) -> Decimal:
+        """The number this bound is in `tax_year`."""
+        if self.value is not None:
+            return self.value
+        if self.name == self.TAX_YEAR:
+            return Decimal(tax_year)
+        return Decimal(366 if isleap(tax_year) else 365)
+
+
+@dataclass(frozen=True, slots=True)
+class TakeHomeInputReference:
+    """An optional answer the take-home takes: the input's kind, by identifier, and its range.
+
+    The title, line, unit and optional flag are the input's own declaration in the manifest's
+    forms. A bound left out (`None`) is no limit on that end.
+    """
+
+    kind: str
+    minimum: Bound | None
+    maximum: Bound | None
+
+
+@dataclass(frozen=True, slots=True)
 class TakeHomeFigures:
     """The figures a jurisdiction's take-home answer is made of, by identifier.
 
@@ -106,6 +158,9 @@ class TakeHomeFigures:
     person (parts of the return's refundable credits, and benefits paid outside the return), each
     entry listed with its title and line. Nothing in them is taken off the salary or counts toward
     the take-home.
+
+    `inputs` are the optional answers the jurisdiction takes beside the salary, in the order they
+    are listed, each an input of one of the manifest's forms named once.
     """
 
     salary: str
@@ -115,6 +170,7 @@ class TakeHomeFigures:
     marginal_tax_rate: FigureReference | None = None
     return_benefits: tuple[FigureReference, ...] = ()
     other_benefits: tuple[FigureReference, ...] = ()
+    inputs: tuple[TakeHomeInputReference, ...] = ()
 
     INCOME_TAX = "income_tax"
 
@@ -122,6 +178,11 @@ class TakeHomeFigures:
         object.__setattr__(self, "deductions", tuple(self.deductions))
         object.__setattr__(self, "return_benefits", tuple(self.return_benefits))
         object.__setattr__(self, "other_benefits", tuple(self.other_benefits))
+        object.__setattr__(self, "inputs", tuple(self.inputs))
+        kinds = [entry.kind for entry in self.inputs]
+        for kind in kinds:
+            if kinds.count(kind) > 1:
+                raise InvalidManifestError(f"take_home: input {kind!r} is named twice")
         names = [name for name, _ in self.deductions]
         for name in names:
             if names.count(name) > 1 or name == self.INCOME_TAX:

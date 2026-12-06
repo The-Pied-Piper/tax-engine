@@ -35,7 +35,12 @@ from tax_engine.domain.manifest import (
     Manifest,
 )
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import FigureReference, TakeHomeFigures
+from tax_engine.domain.take_home import (
+    Bound,
+    FigureReference,
+    TakeHomeFigures,
+    TakeHomeInputReference,
+)
 from tax_engine.domain.unit import Unit, UnitRegistry
 
 _MANIFEST_KEYS = frozenset(
@@ -655,11 +660,17 @@ class YamlJurisdictionSource:
     def _take_home(node: YamlNode) -> TakeHomeFigures:
         """The take-home declaration: the salary kind, the income tax, the other deductions by
         name, the two rates and the two benefit lists, each figure as the form that exports it
-        and its kind."""
+        and its kind, and the optional answers it takes with their ranges."""
         node.require_mapping(
             frozenset({"salary", "income_tax", "deductions"}),
             optional=frozenset(
-                {"average_tax_rate", "marginal_tax_rate", "return_benefits", "other_benefits"}
+                {
+                    "average_tax_rate",
+                    "marginal_tax_rate",
+                    "return_benefits",
+                    "other_benefits",
+                    "inputs",
+                }
             ),
         )
 
@@ -678,6 +689,18 @@ class YamlJurisdictionSource:
             found = node.optional_field(key)
             return () if found is None else tuple(reference(entry) for entry in found.items())
 
+        def input_reference(entry: YamlNode) -> TakeHomeInputReference:
+            entry.require_mapping(frozenset({"input"}), optional=frozenset({"minimum", "maximum"}))
+
+            def bound(key: str) -> Bound | None:
+                found = entry.optional_field(key)
+                return None if found is None else Bound.of(found.require_non_empty_string())
+
+            return TakeHomeInputReference(
+                entry.field("input").require_non_empty_string(), bound("minimum"), bound("maximum")
+            )
+
+        listed = node.optional_field("inputs")
         return TakeHomeFigures(
             salary=node.field("salary").require_non_empty_string(),
             income_tax=reference(node.field("income_tax")),
@@ -688,6 +711,7 @@ class YamlJurisdictionSource:
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
             return_benefits=optional_references("return_benefits"),
             other_benefits=optional_references("other_benefits"),
+            inputs=() if listed is None else tuple(input_reference(e) for e in listed.items()),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:

@@ -19,15 +19,28 @@ from tax_engine.application.models.take_home import (
     TakeHomeResult,
     TraceEntry,
 )
+from tax_engine.application.models.take_home_inputs import (
+    InputKind,
+    TakeHomeInput,
+    TakeHomeInputsRequest,
+    TakeHomeInputsResult,
+)
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
 from tax_engine.application.ports.take_home_text import TakeHomeText
 from tax_engine.application.ports.tax_calculation import TaxCalculation
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
-from tax_engine.domain.errors import NotFoundError
+from tax_engine.domain.errors import InvalidManifestError, NotFoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.domain.take_home import FigureReference, Totals, rate_unit, shared_unit
+from tax_engine.domain.take_home import (
+    Bound,
+    FigureReference,
+    Totals,
+    rate_unit,
+    shared_unit,
+)
 from tax_engine.domain.trace import TraceLine
 from tax_engine.domain.worksheet import Worksheet
 
@@ -94,6 +107,61 @@ class TakeHomeService:
             return_benefits=self._benefits(sheets, kinds, declared.return_benefits),
             other_benefits=self._benefits(sheets, kinds, declared.other_benefits),
             trace=self._trace(sheets) if request.include_trace else None,
+        )
+
+    def inputs(self, request: TakeHomeInputsRequest) -> TakeHomeInputsResult:
+        """Every input of the take-home return for `request`: the salary, then the optional answers.
+
+        Each is listed with the title, line and unit its form declares, the range the manifest
+        declares resolved for the tax year, and whether it is optional (the salary is not).
+        Raises NotFoundError when the jurisdiction's manifest for the tax year declares no
+        take-home figures, and InvalidManifestError when a declared input is neither a count nor an
+        amount.
+        """
+        manifest = self._manifest(request.jurisdiction, request.tax_year)
+        declared = manifest.take_home
+        if declared is None:
+            raise NotFoundError(
+                f"no take-home figures for jurisdiction {request.jurisdiction} {request.tax_year}"
+            )
+        salary = self._input(manifest, declared.salary, None, None, request.tax_year, False)
+        listed = (
+            self._input(manifest, e.kind, e.minimum, e.maximum, request.tax_year, True)
+            for e in declared.inputs
+        )
+        return TakeHomeInputsResult((salary, *listed))
+
+    def _input(
+        self,
+        manifest: Manifest,
+        name: str,
+        minimum: Bound | None,
+        maximum: Bound | None,
+        tax_year: int,
+        optional: bool,
+    ) -> TakeHomeInput:
+        declaration = manifest.input_declaration(name)
+        kind = manifest.kinds.kind(name)
+        if isinstance(kind, CountKind):
+            shape = InputKind.COUNT
+        elif isinstance(kind, AmountKind):
+            shape = InputKind.AMOUNT
+        else:
+            raise InvalidManifestError(
+                f"take_home: input {name!r} is neither a count nor an amount"
+            )
+        if not declaration.title:
+            raise InvalidManifestError(f"take_home: input {name!r} has no title")
+        unit = None if declaration.unit is None else manifest.units_by_name[declaration.unit]
+        return TakeHomeInput(
+            name=name,
+            title=declaration.title,
+            reference=declaration.reference,
+            kind=shape,
+            unit=None if unit is None else self._text.unit(unit),
+            minimum=None if minimum is None else minimum.at(tax_year),
+            maximum=None if maximum is None else maximum.at(tax_year),
+            optional=optional,
         )
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:

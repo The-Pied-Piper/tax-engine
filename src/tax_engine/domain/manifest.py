@@ -467,12 +467,29 @@ class Manifest:
                 raise InvalidManifestError(f"{self.take_home.salary!r} is not an amount")
             for reference in self.take_home.references:
                 kinds.kind(reference.kind)
+            for entry in self.take_home.inputs:
+                kinds.kind(entry.kind)
         except (UnknownRegistrationError, InvalidManifestError) as exc:
             raise InvalidManifestError(f"take_home: {exc}") from None
         names = {form.name for form in self.forms}
         for reference in self.take_home.references:
             if reference.form not in names:
                 raise InvalidManifestError(f"take_home: no form {reference.form!r}")
+        declared = {d.name for form in self.forms for d in form.inputs}
+        for entry in self.take_home.inputs:
+            if entry.kind not in declared:
+                raise InvalidManifestError(f"take_home: {entry.kind!r} is not an input")
+
+    def input_declaration(self, name: str) -> InputDeclaration:
+        """The declaration of the input `name`, found on the form of this manifest that owns it.
+
+        Raises InvalidManifestError if no form declares it.
+        """
+        for form in self.forms:
+            for declaration in form.inputs:
+                if declaration.name == name:
+                    return declaration
+        raise InvalidManifestError(f"no form declares the input {name!r}")
 
     def __hash__(self) -> int:
         """Hash by value, like the frozen dataclass it is; the read-only mapping is unhashable."""
