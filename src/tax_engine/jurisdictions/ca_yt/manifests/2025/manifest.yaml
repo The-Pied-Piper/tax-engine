@@ -35,6 +35,11 @@ capabilities: []
 # The optional answers the take-home takes beside the salary (`inputs`, listed after it in this
 # order, each with the range its form prints, where it prints one): the title, line and unit are the input's own
 # declaration in the forms.
+# Maximums are declared only where the form prints the limit: the days lines at most the days in the
+# tax year (T2222: "Claim this amount for the number of days in the year that you lived in a
+# prescribed zone"; MB479 Note 1: "Enter the number of days in the year that you qualified to claim
+# the credit for this property"), and Manitoba's months at most 12 (MB479 line 34: "Number of months
+# in the year 12").
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca/t1_tax_and_credits, kind: ca/total_payable}
