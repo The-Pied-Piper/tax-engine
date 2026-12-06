@@ -116,12 +116,15 @@ class Bound:
         if text in (cls.TAX_YEAR, cls.DAYS_IN_TAX_YEAR):
             return cls(None, text)
         try:
-            return cls(Decimal(text), None)
+            number = Decimal(text)
         except InvalidOperation:
+            number = None
+        if number is None or not number.is_finite():
             raise InvalidManifestError(
                 f"take_home: bound {text!r} is neither a decimal nor {cls.TAX_YEAR} "
                 f"or {cls.DAYS_IN_TAX_YEAR}"
-            ) from None
+            )
+        return cls(number, None)
 
     def at(self, tax_year: int) -> Decimal:
         """The number this bound is in `tax_year`."""
