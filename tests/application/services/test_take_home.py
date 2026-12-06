@@ -27,7 +27,6 @@ from tax_engine.application.models.take_home import (
     UnitDescription,
 )
 from tax_engine.application.models.take_home_inputs import (
-    InputKind,
     TakeHomeInputsResult,
 )
 from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
@@ -573,7 +572,7 @@ MB_SCHOOL = "ca-mb/mb479_school_taxes_line_20"
 MB_ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 MB_DAYS = "ca-mb/mb479_days_at_address_line_24"
 
-_Row = tuple[str, str, str | None, InputKind, str | None, Decimal | None, Decimal | None, bool]
+_Row = tuple[str, str, str | None, str, str | None, Decimal | None, Decimal | None, bool]
 
 
 def _row(got: Any) -> _Row:
@@ -595,30 +594,30 @@ _SALARY_ROW: _Row = (
     SALARY,
     "Employment income",
     "10100",
-    InputKind.AMOUNT,
+    "amount",
     "ca/cad",
     None,
     None,
     False,
 )
-_BIRTH_ROW: _Row = (BIRTH, "Year of birth", None, InputKind.COUNT, None, _D(1900), _D(2025), True)
+_BIRTH_ROW: _Row = (BIRTH, "Year of birth", None, "count", None, None, None, True)
 _BC_MONTHS_ROW: _Row = (
     BC_MONTHS,
     "Number of months rent was paid for all rental units",
     "37",
-    InputKind.COUNT,
+    "count",
     None,
-    _D(0),
-    _D(12),
+    None,
+    None,
     True,
 )
 _DAYS_1_ROW: _Row = (
     DAYS_1,
     "Enter the number of days you lived in a prescribed northern zone in 2025.",
     "1",
-    InputKind.COUNT,
+    "count",
     None,
-    _D(0),
+    None,
     _D(365),
     True,
 )
@@ -626,27 +625,27 @@ _DAYS_2_ROW: _Row = (
     DAYS_2,
     "Enter the number of days you qualify for the additional residency amount in 2025.",
     "2",
-    InputKind.COUNT,
+    "count",
     None,
-    _D(0),
+    None,
     _D(365),
     True,
 )
 _MB_ROWS: list[_Row] = [
-    (MB_RENT, "Rent paid", "30", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
-    (MB_MONTHS, "Number of months", "37", InputKind.AMOUNT, None, _D(0), _D(12), True),
-    (MB_SCHOOL, "School taxes", "20", InputKind.AMOUNT, "ca/cad", _D(0), None, True),
+    (MB_RENT, "Rent paid", "30", "amount", "ca/cad", None, None, True),
+    (MB_MONTHS, "Number of months", "37", "amount", None, None, _D(12), True),
+    (MB_SCHOOL, "School taxes", "20", "amount", "ca/cad", None, None, True),
     (
         MB_ADVANCE,
         "Homeowners affordability tax credit advance",
         "21",
-        InputKind.AMOUNT,
+        "amount",
         "ca/cad",
-        _D(0),
+        None,
         None,
         True,
     ),
-    (MB_DAYS, "Number of days at address", "24", InputKind.AMOUNT, None, _D(0), _D(365), True),
+    (MB_DAYS, "Number of days at address", "24", "amount", None, None, _D(365), True),
 ]
 _EXPECTED: dict[str, list[_Row]] = {
     "CA-ON": [_SALARY_ROW, _BIRTH_ROW],
@@ -687,9 +686,8 @@ def test_every_listed_name_is_accepted_by_compute_and_the_salary_is_the_salary(
     assert [i.optional for i in listed] == [False] + [True] * (len(listed) - 1)
     answers: dict[str, int | Decimal] = {}
     for item in listed[1:]:
-        top = item.maximum if item.maximum is not None else item.minimum
-        number = Decimal(0) if top is None else top
-        answers[item.name] = int(number) if item.kind is InputKind.COUNT else number
+        number = Decimal(1) if item.maximum is None else item.maximum
+        answers[item.name] = int(number) if item.kind == "count" else number
     got = service.compute(TakeHomeRequest(jurisdiction, 2025, Decimal(70000), inputs=answers))
     assert got.salary == Decimal("70000.00")
 

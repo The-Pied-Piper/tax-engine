@@ -152,3 +152,8 @@ def test_a_bound_that_is_neither_a_decimal_nor_a_named_value_is_refused() -> Non
 def test_a_bound_that_is_not_a_finite_decimal_is_refused(text: str) -> None:
     with pytest.raises(InvalidManifestError, match="take_home"):
         Bound.of(text)
+
+
+def test_a_bound_written_in_other_digits_is_refused() -> None:
+    with pytest.raises(InvalidManifestError, match="take_home"):
+        Bound.of("٣")

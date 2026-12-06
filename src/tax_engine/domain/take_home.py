@@ -17,6 +17,7 @@ from typing import Any, ClassVar
 
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
+from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.unit import Unit
 from tax_engine.domain.worksheet import Worksheet
 
@@ -116,7 +117,7 @@ class Bound:
         """
         if text in (cls.TAX_YEAR, cls.DAYS_IN_TAX_YEAR):
             return cls(None, text)
-        number = Decimal(text) if re.fullmatch(r"\d+(\.\d+)?", text) else None
+        number = Decimal(text) if re.fullmatch(r"[0-9]+(\.[0-9]+)?", text) else None
         if number is None:
             raise InvalidManifestError(
                 f"take_home: bound {text!r} is neither a decimal nor {cls.TAX_YEAR} "
@@ -134,6 +135,20 @@ class Bound:
 
 
 @dataclass(frozen=True, slots=True)
+class InputValue:
+    """An input as listed: what its form declares of it, with its range resolved for a tax year."""
+
+    name: str
+    title: str
+    reference: str | None
+    is_count: bool
+    unit: Unit | None
+    minimum: Decimal | None
+    maximum: Decimal | None
+    optional: bool
+
+
+@dataclass(frozen=True, slots=True)
 class TakeHomeInputReference:
     """An optional answer the take-home takes: the input's kind, by identifier, and its range.
 
@@ -144,6 +159,33 @@ class TakeHomeInputReference:
     kind: str
     minimum: Bound | None
     maximum: Bound | None
+
+    def read(
+        self,
+        kinds: ArtifactRegistry,
+        *,
+        title: str | None,
+        reference: str | None,
+        required: bool,
+        unit: Unit | None,
+        tax_year: int,
+    ) -> InputValue:
+        """The input as listed, from its declaration (`title`, `reference`, `required`, `unit`).
+
+        Raises InvalidManifestError if the form gives the input no title.
+        """
+        if not title:
+            raise InvalidManifestError(f"take_home: input {self.kind!r} has no title")
+        return InputValue(
+            name=self.kind,
+            title=title,
+            reference=reference,
+            is_count=isinstance(kinds.kind(self.kind), CountKind),
+            unit=unit,
+            minimum=None if self.minimum is None else self.minimum.at(tax_year),
+            maximum=None if self.maximum is None else self.maximum.at(tax_year),
+            optional=not required,
+        )
 
 
 @dataclass(frozen=True, slots=True)

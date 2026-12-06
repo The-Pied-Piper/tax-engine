@@ -20,7 +20,6 @@ from tax_engine.application.models.take_home import (
     TraceEntry,
 )
 from tax_engine.application.models.take_home_inputs import (
-    InputKind,
     TakeHomeInput,
     TakeHomeInputsResult,
 )
@@ -32,11 +31,10 @@ from tax_engine.application.ports.tax_calculation import TaxCalculation
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import NotFoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.domain.take_home import (
-    Bound,
     FigureReference,
+    TakeHomeInputReference,
     Totals,
     rate_unit,
     shared_unit,
@@ -123,33 +121,35 @@ class TakeHomeService:
             raise NotFoundError(
                 f"no take-home figures for jurisdiction {request.jurisdiction} {request.tax_year}"
             )
-        salary = self._input(manifest, declared.salary, None, None, request.tax_year)
-        listed = (
-            self._input(manifest, e.kind, e.minimum, e.maximum, request.tax_year)
-            for e in declared.inputs
+        salary = TakeHomeInputReference(declared.salary, None, None)
+        read = (
+            self._input(manifest, reference, request.tax_year)
+            for reference in (salary, *declared.inputs)
         )
-        return TakeHomeInputsResult((salary, *listed))
+        return TakeHomeInputsResult(tuple(read))
 
     def _input(
-        self,
-        manifest: Manifest,
-        name: str,
-        minimum: Bound | None,
-        maximum: Bound | None,
-        tax_year: int,
+        self, manifest: Manifest, reference: TakeHomeInputReference, tax_year: int
     ) -> TakeHomeInput:
-        declaration = manifest.input_declaration(name)
+        declaration = manifest.input_declaration(reference.kind)
         unit = None if declaration.unit is None else manifest.units_by_name[declaration.unit]
-        is_count = isinstance(manifest.kinds.kind(name), CountKind)
-        return TakeHomeInput(
-            name=name,
-            title=declaration.title or "",
+        value = reference.read(
+            manifest.kinds,
+            title=declaration.title,
             reference=declaration.reference,
-            kind=InputKind.COUNT if is_count else InputKind.AMOUNT,
-            unit=None if unit is None else self._text.unit(unit),
-            minimum=None if minimum is None else minimum.at(tax_year),
-            maximum=None if maximum is None else maximum.at(tax_year),
-            optional=not declaration.required,
+            required=declaration.required,
+            unit=unit,
+            tax_year=tax_year,
+        )
+        return TakeHomeInput(
+            name=value.name,
+            title=value.title,
+            reference=value.reference,
+            kind="count" if value.is_count else "amount",
+            unit=None if value.unit is None else self._text.unit(value.unit),
+            minimum=value.minimum,
+            maximum=value.maximum,
+            optional=value.optional,
         )
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:

@@ -91,21 +91,18 @@ def test_a_benefit_naming_what_is_missing_is_refused(
         dataclasses.replace(ON, take_home=_with(**{key: (reference,)}))
 
 
-def test_the_ontario_declaration_lists_the_birth_year_with_its_range() -> None:
+def test_the_ontario_declaration_lists_the_birth_year_with_no_range() -> None:
     (birth_year,) = DECLARED.inputs
-    assert birth_year.kind == "ca/birth_year"
-    assert birth_year.minimum is not None and birth_year.maximum is not None
-    assert birth_year.minimum.at(2025) == 1900
-    assert birth_year.maximum.at(2025) == 2025
+    assert birth_year == TakeHomeInputReference("ca/birth_year", None, None)
 
 
-def test_a_dollar_input_declares_a_minimum_and_no_maximum() -> None:
+def test_a_printed_maximum_is_declared() -> None:
     declared = real_manifest("CA-MB").take_home
     assert declared is not None
-    rent = {i.kind: i for i in declared.inputs}["ca-mb/mb479_rent_paid_line_30"]
-    assert rent.minimum is not None
-    assert rent.minimum.at(2025) == 0
-    assert rent.maximum is None
+    months = {i.kind: i for i in declared.inputs}["ca-mb/mb479_months_rented_line_37"]
+    assert months.minimum is None
+    assert months.maximum is not None
+    assert months.maximum.at(2025) == 12
 
 
 @pytest.mark.parametrize(

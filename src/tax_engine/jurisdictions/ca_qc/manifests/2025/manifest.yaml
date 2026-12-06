@@ -34,7 +34,7 @@ capabilities: []
 # The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
 # counts toward the take-home.
 # The optional answers the take-home takes beside the salary (`inputs`, listed after it in this
-# order, each with the range its form prints): the title, line and unit are the input's own
+# order, each with the range its form prints, where it prints one): the title, line and unit are the input's own
 # declaration in the forms.
 take_home:
   salary: ca/employment_income
@@ -55,7 +55,7 @@ take_home:
   other_benefits:
     - {form: ca-qc/return, kind: ca-qc/solidarity_credit}
   inputs:
-    - {input: ca/birth_year, minimum: "1900", maximum: tax_year}
+    - {input: ca/birth_year}
 imports:
   # Quebec prints its own Schedule 8 (5005-S8): the shared form reads the Quebec line 11 dataset
   # (5.4%, maximum $3,661.20) instead of the federal one, and the age test of line A condition c)

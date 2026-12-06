@@ -43,7 +43,7 @@ capabilities: []
 # The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
 # counts toward the take-home.
 # The optional answers the take-home takes beside the salary (`inputs`, listed after it in this
-# order, each with the range its form prints): the title, line and unit are the input's own
+# order, each with the range its form prints, where it prints one): the title, line and unit are the input's own
 # declaration in the forms.
 take_home:
   salary: ca/employment_income
@@ -60,9 +60,9 @@ take_home:
     - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
     - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
   inputs:
-    - {input: ca/birth_year, minimum: "1900", maximum: tax_year}
-    - {input: ca/t2222_line_1_days, minimum: "0", maximum: days_in_tax_year}
-    - {input: ca/t2222_line_2_days, minimum: "0", maximum: days_in_tax_year}
+    - {input: ca/birth_year}
+    - {input: ca/t2222_line_1_days, maximum: days_in_tax_year}
+    - {input: ca/t2222_line_2_days, maximum: days_in_tax_year}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income
