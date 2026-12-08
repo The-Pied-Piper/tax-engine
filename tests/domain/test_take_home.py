@@ -128,9 +128,6 @@ def test_a_benefit_the_form_gives_no_title_is_refused() -> None:
         )
 
 
-ON = real_manifest("CA-ON")
-
-
 def test_an_input_is_read_as_listed() -> None:
     mb = real_manifest("CA-MB")
     days = {d.name: d for d in mb.inputs}["ca-mb/mb479_days_at_address_line_24"]
@@ -153,8 +150,9 @@ def test_an_input_is_read_as_listed() -> None:
     ],
 )
 def test_an_input_lists_the_kind_of_value_it_takes(name: str, want: str) -> None:
-    declared = {d.name: d for d in ON.inputs}[name]
-    assert declared.read(ON.kinds, ON.units_by_name).answer == want
+    manifest = real_manifest("CA-ON")
+    declared = {d.name: d for d in manifest.inputs}[name]
+    assert declared.read(manifest.kinds, manifest.units_by_name).answer == want
 
 
 def test_a_kind_an_input_cannot_take_is_refused() -> None:

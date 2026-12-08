@@ -50,6 +50,22 @@ class BenefitValue:
 
 
 @dataclass(frozen=True, slots=True)
+class InputValue:
+    """An input as listed: what its form declares of it.
+
+    `answer` is the kind of value it takes: `count`, `amount`, `rate`, `text`, `digits` or
+    `record_list`.
+    """
+
+    name: str
+    title: str | None
+    reference: str | None
+    answer: AnswerType
+    unit: Unit | None
+    optional: bool
+
+
+@dataclass(frozen=True, slots=True)
 class FigureReference:
     """Where a figure is read: the form whose worksheet holds it and its kind, by identifier."""
 
@@ -101,38 +117,6 @@ class FigureReference:
         if value.unit is None:
             raise InvalidManifestError(f"take_home: {self.kind!r} has no unit")
         return BenefitValue(title, sheet.reference(label), value.amount, value.unit)
-
-
-def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
-    """The name of the kind of value `kind` takes, as an input lists it."""
-    names: tuple[tuple[type[ArtifactKind[Any]], AnswerType], ...] = (
-        (CountKind, "count"),
-        (AmountKind, "amount"),
-        (RateKind, "rate"),
-        (TextKind, "text"),
-        (DigitsKind, "digits"),
-        (RecordListKind, "record_list"),
-    )
-    for found, name in names:
-        if isinstance(kind, found):
-            return name
-    raise InvalidManifestError(f"{kind.identifier!r} is not a kind an input can take")
-
-
-@dataclass(frozen=True, slots=True)
-class InputValue:
-    """An input as listed: what its form declares of it.
-
-    `answer` is the kind of value it takes: `count`, `amount`, `rate`, `text`, `digits` or
-    `record_list`.
-    """
-
-    name: str
-    title: str | None
-    reference: str | None
-    answer: AnswerType
-    unit: Unit | None
-    optional: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -204,6 +188,22 @@ def rate_unit(who: str, value: FigureValue) -> Unit:
     if value.unit is None:
         raise InvalidManifestError(f"{who}: the rate has no unit")
     return value.unit
+
+
+def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
+    """The name of the kind of value `kind` takes, as an input lists it."""
+    names: tuple[tuple[type[ArtifactKind[Any]], AnswerType], ...] = (
+        (CountKind, "count"),
+        (AmountKind, "amount"),
+        (RateKind, "rate"),
+        (TextKind, "text"),
+        (DigitsKind, "digits"),
+        (RecordListKind, "record_list"),
+    )
+    for found, name in names:
+        if isinstance(kind, found):
+            return name
+    raise InvalidManifestError(f"{kind.identifier!r} is not a kind an input can take")
 
 
 @dataclass(frozen=True, slots=True)
