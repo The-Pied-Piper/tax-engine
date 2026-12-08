@@ -680,3 +680,24 @@ def test_the_canada_workers_benefit_is_paid_only_from_age_19(
     assert _cwb(service, code, year, year - 19) == full
     assert _cwb(service, code, year, year - 18) == Decimal("0.00")
     assert _cwb(service, code, year, year - 17) == Decimal("0.00")
+
+
+@pytest.mark.parametrize(
+    "code", ["ON", "AB", "BC", "MB", "SK", "NL", "NS", "NT", "NU", "PE", "NB", "YT"]
+)
+@pytest.mark.parametrize(
+    "answer",
+    ["ca/spouse_or_common_law_partner_on_december_31", "ca/parent_of_a_child"],
+)
+def test_an_under_19_filer_with_a_spouse_or_a_child_is_paid_the_canada_workers_benefit(
+    service: TakeHomeService, code: str, answer: str
+) -> None:
+    full = _cwb(service, code, 2025, None)
+    request = TakeHomeRequest(
+        JurisdictionCode(f"CA-{code}"),
+        2025,
+        Decimal(20000),
+        inputs={BIRTH: 2007, answer: 1},
+    )
+    (cwb,) = (b for b in service.compute(request).return_benefits if b.reference == "45300")
+    assert cwb.amount == full

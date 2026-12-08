@@ -4,9 +4,13 @@
 #
 # The schedule's opening conditions (page 1) say "Complete this schedule if you met all of the
 # following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or
-# you resided with your spouse or common-law partner or your child". The engine models a filer with
-# no spouse, partner or child, so a filer under 19 at the end of the year does not complete the
-# schedule and has no benefit. Built as MB479 line 7 is:
+# you resided with your spouse or common-law partner or your child". The shared aged 19 or older
+# flag (`ca/age_19_or_older`) is the test: it passes a filer under 19 only when they answer yes to
+# having a spouse or common-law partner on 31 December or to being a parent of a child (the T1
+# form's two optional inputs; Quebec takes no such answers). Otherwise a filer under 19 does not
+# complete the schedule and has no benefit. The flag's wording ("had a spouse", "parent") is wider
+# than the form's "resided with", and the engine always takes the $1,633 branch of line 21. Built as
+# MB479 line 7 is:
 # 1. core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`,
 #    worked out once from the year of birth; blank passes on and is read as 1 by step 3, so a request
 #    that leaves the year out keeps the benefit; not a line of the form).
