@@ -13,7 +13,6 @@ inputs:
   - name: ca-mb/mb479_disabled_dependants_number_line_15
     title: "Number of disabled dependants"
     reference: "15 box A"
-    unit: ca/cad
     required: false
     default: "0"
     basis: 'Credit for disabled dependants born in 2007 or earlier. Line 15: Number of disabled dependants'

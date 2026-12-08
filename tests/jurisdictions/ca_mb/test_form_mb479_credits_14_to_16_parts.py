@@ -104,7 +104,7 @@ def test_the_input_part_declares_only_the_optional_number_defaulting_to_0(line: 
     assert declared["reference"] == f"{line} box A"
     assert declared["required"] is False
     assert declared["default"] == "0"
-    assert declared["unit"] == "ca/cad"
+    assert "unit" not in declared
 
 
 def test_the_old_product_inputs_are_gone_from_the_line_17_inputs_part() -> None:
