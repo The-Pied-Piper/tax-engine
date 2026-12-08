@@ -3439,12 +3439,26 @@ MARGINAL_PREMIUM_MAXIMUM_GATE = AmountKind.declare(
 """Premium maximum gate: 1 while Schedule K line 86 is under line 89 and 0 once it is not, from the
 `ca/marginal_rate_gate` dataset. A plain figure, not printed on any form."""
 
+MARGINAL_PREMIUM_RATE_ON_INCOME_BEFORE_PAYABLE_GATE = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_on_income_before_payable_gate", non_negative=True
+)
+"""Schedule K premium rate on a further dollar of premium income before the premium payable gate:
+the column rate (line 80) counted only above a line 48 of 0 and below the maximum premium. An exact
+product, not printed on any form."""
+
+MARGINAL_PREMIUM_PAYABLE_GATE = AmountKind.declare(
+    CATALOG, "marginal_premium_payable_gate", non_negative=True
+)
+"""Premium payable gate: 0 where Schedule K line 86, the premium left after the months covered by a
+group plan, is 0.00 and 1 where it is at least one cent, from the `ca/marginal_rate_gate` dataset.
+A plain figure, not printed on any form."""
+
 MARGINAL_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
     CATALOG, "marginal_premium_rate_on_income", non_negative=True
 )
 """Schedule K premium rate on a further dollar of premium income: the column rate (line 80) counted
-only above a line 48 of 0 and below the maximum premium. An exact product, not printed on any
-form."""
+only above a line 48 of 0, below the maximum premium and while a premium is payable (line 86 above
+0). An exact product, not printed on any form."""
 
 MARGINAL_PREMIUM_RATE = AmountKind.declare(CATALOG, "marginal_premium_rate", non_negative=True)
 """Prescription drug insurance premium (TP-1 line 447) on a further dollar of salary: the premium
