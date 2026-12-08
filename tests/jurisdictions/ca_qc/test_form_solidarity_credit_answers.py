@@ -43,7 +43,7 @@ def test_the_part_declares_the_three_answers_with_their_defaults() -> None:
     assert part["inputs"] == [
         {
             "name": ALONE,
-            "title": "Did you live alone in a dwelling throughout 2025?",
+            "title": "Did you live alone in a dwelling throughout the year?",
             "reference": "12",
             "required": False,
             "default": "0",

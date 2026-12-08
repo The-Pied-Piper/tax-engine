@@ -5,7 +5,7 @@ form:
   name: ca-bc/bc479
 inputs:
   - name: ca-bc/bc479_venture_capital_credit_line_21
-    title: "Tax credit amount, shares acquired March 4 to December 31, 2025"
+    title: "Tax credit amount, shares acquired March 4 to December 31"
     reference: "21"
     unit: ca/cad
     required: false

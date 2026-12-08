@@ -8,7 +8,7 @@ form:
   name: ca-nl/nl428_credits
 inputs:
   - name: ca/under_18_on_december_31
-    title: "Disability amount for self (if you were under 18 years of age on December 31, 2025)"
+    title: "Disability amount for self (if you were under 18 years of age on December 31 of the tax year)"
     reference: "58440"
     required: false
     default: null
