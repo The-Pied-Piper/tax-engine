@@ -3,13 +3,13 @@ salary, the year of birth and the two optional answers.
 
 Form text: CRA 5005-S6 (2025), page 1, raw text under
 canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/: "Complete this schedule if you met all of
-the following conditions in 2025: ... You were, at the
-end of the year, 19 years of age or older, or you resided with your spouse or common-law partner
-or your child". The Quebec T1 form takes the same two optional yes or no answers as the federal one
-(a spouse or common-law partner on 31 December, a parent of a child), so a filer born after 2006
-(under 19 on 31 December 2025) who answers yes to either is paid as a filer 19 or older, and one
-who answers no to both, or leaves them out, has no benefit. At $20,000 the benefit of a filer 19
-or older is 2,679.07 (the Quebec figures of lines 17 to 26, see `test_schedule_6.py`).
+the following conditions in 2025: ... You were, at the end of the year, 19 years of age or older,
+or you resided with your spouse or common-law partner or your child". The Quebec T1 form takes the
+same two optional yes or no answers as the federal one (a spouse or common-law partner on 31
+December, a parent of a child), so a filer born after 2006 (under 19 on 31 December 2025) who
+answers yes to either is paid as a filer 19 or older, and one who answers no to both, or leaves
+them out, has no benefit. At $20,000 the benefit of a filer 19 or older is 2,679.07 (the Quebec
+figures of lines 17 to 26, see `test_schedule_6.py`).
 """
 
 from __future__ import annotations
