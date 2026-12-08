@@ -102,7 +102,6 @@ def test_line_20_multiplies_line_18_by_line_19() -> None:
 @pytest.mark.parametrize(
     ("part", "line", "family", "kind"),
     [
-        ("schedule_6_line_21.yaml", "21", "cwb_maximum", "cwb_maximum_line_21"),
         (
             "schedule_6_line_24.yaml",
             "24",
@@ -139,5 +138,52 @@ def test_lines_21_and_24_choose_the_printed_amount_by_the_answer(
                 "when_any": f"ca-qc/{family}_with_eligible_dependant",
             },
             "produces": {"output": f"ca-qc/{kind}"},
+        },
+    ]
+
+
+def test_line_21_chooses_the_printed_maximum_then_applies_the_age_19_test() -> None:
+    assert _steps("schedule_6_line_21.yaml") == [
+        {
+            "name": "core/first_record_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
+            "produces": {"output": "ca-qc/cwb_age_19_or_older"},
+        },
+        {
+            "name": "core/credit_amount",
+            "reference": None,
+            "params": {"amount": "ca-qc/cwb_maximum"},
+            "consumes": None,
+            "produces": {"output": "ca-qc/cwb_maximum"},
+        },
+        {
+            "name": "core/credit_amount",
+            "reference": None,
+            "params": {"amount": "ca-qc/cwb_maximum_with_eligible_dependant"},
+            "consumes": None,
+            "produces": {"output": "ca-qc/cwb_maximum_with_eligible_dependant"},
+        },
+        {
+            "name": "core/choose_by_count",
+            "reference": None,
+            "params": None,
+            "consumes": {
+                "count": CHECKED,
+                "when_none": "ca-qc/cwb_maximum",
+                "when_any": "ca-qc/cwb_maximum_with_eligible_dependant",
+            },
+            "produces": {"output": "ca-qc/cwb_maximum_claim"},
+        },
+        {
+            "name": "core/times_count",
+            "reference": "21",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/cwb_maximum_claim",
+                "count": "ca-qc/cwb_age_19_or_older",
+            },
+            "produces": {"output": "ca-qc/cwb_maximum_line_21"},
         },
     ]

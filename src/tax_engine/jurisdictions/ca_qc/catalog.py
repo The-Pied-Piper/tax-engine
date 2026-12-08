@@ -1946,12 +1946,26 @@ eligible dependant, enter $5,943.38. If you had an eligible dependant but did no
 spouse, enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter
 $3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
 
+CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
+"""Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
+of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
+child"): Quebec's `ca/age_19_or_older` flag, worked out once from the year of birth, taken by
+`core/first_record_count`: 1 or 0, blank when the year is blank. Quebec's flag takes no spouse or
+child answers; not a line of the form."""
+
+CWB_MAXIMUM_CLAIM = AmountKind.declare(CATALOG, "cwb_maximum_claim", non_negative=True)
+"""Maximum benefit claim, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
+eligible dependant, enter $3,812.06. ... If you had an eligible dependant but did not have an
+eligible spouse, enter $2,044.00. ...": the $2,044.00 when the checked answer of line 38100 is yes,
+else the $3,812.06, before the age test; not a line of the form."""
+
 CWB_MAXIMUM_LINE_21 = AmountKind.declare(CATALOG, "cwb_maximum_line_21", non_negative=True)
 """Maximum benefit, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
 eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible
 dependant, enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse,
 enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23.":
-the $2,044.00 when the checked answer of line 38100 is yes, else the $3,812.06.
+the $2,044.00 when the checked answer of line 38100 is yes, else the $3,812.06, times the aged 19
+or older flag: 0.00 for a filer under 19.
 
 The $5,943.38 and $3,808.23 (an eligible spouse) are not triggered: spouse lines are left out."""
 
