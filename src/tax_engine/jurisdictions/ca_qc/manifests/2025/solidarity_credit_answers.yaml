@@ -12,7 +12,7 @@ form:
   name: ca-qc/solidarity_credit
 inputs:
   - name: ca-qc/solidarity_lived_alone_line_12
-    title: "Did you live alone in a dwelling throughout 2025?"
+    title: "Did you live alone in a dwelling throughout the year?"
     reference: "12"
     required: false
     default: "0"

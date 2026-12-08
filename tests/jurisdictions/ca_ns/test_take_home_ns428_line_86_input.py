@@ -30,7 +30,7 @@ def test_the_part_declares_only_the_line_86_input() -> None:
     assert part["inputs"] == [
         {
             "name": IDENTIFIER,
-            "title": "Total political contributions made in 2025",
+            "title": "Total political contributions made in the year",
             "reference": "86",
             "unit": "ca/cad",
             "required": False,
