@@ -57,7 +57,10 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
-from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_B_LINE_33
+from tax_engine.jurisdictions.ca_qc.catalog import (
+    SCHEDULE_B_LINE_33,
+    SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50,
+)
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -163,16 +166,26 @@ CAREER_TERM = "ca-qc/marginal_tp1_career_extension_credit_rate"
 BRACKET_TERM = "ca-qc/marginal_tp1_bracket_rate_on_taxable_income"
 BEFORE_GATE = "ca-qc/marginal_tp1_rate_before_gate"
 QUEBEC_RATE = "ca-qc/marginal_tp1_income_tax_rate"
+PREMIUM_LINE_86 = "ca-qc/marginal_premium_line_86"
+PREMIUM_PAYABLE_GATE = "ca-qc/marginal_premium_payable_gate"
+PREMIUM_RATE = "ca-qc/marginal_premium_rate"
+MARGINAL_RATE = "ca-qc/marginal_tax_rate"
 
 
 def _summary(
-    year: int, salary: str, birth_year: int | None, spouse_line_33: str | None = None
+    year: int,
+    salary: str,
+    birth_year: int | None,
+    spouse_line_33: str | None = None,
+    group_plan: bool = False,
 ) -> Worksheet:
     given: tuple[Artifact[Decimal] | Artifact[int], ...] = (Artifact(EMPLOYMENT_INCOME, D(salary)),)
     if birth_year is not None:
         given = (*given, Artifact(BIRTH_YEAR, birth_year))
     if spouse_line_33 is not None:
         given = (*given, Artifact(SCHEDULE_B_LINE_33, D(spouse_line_33)))
+    if group_plan:
+        given = (*given, Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1))
     worksheets = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, year, given))
     (summary,) = worksheets["ca-qc/return"]
     return summary
@@ -287,3 +300,41 @@ def test_the_spouses_line_33_does_not_change_the_age_term(spouse_line_33: str) -
     summary = _summary(2025, "50000", 1955, spouse_line_33)
 
     assert _value(summary, AGE_TERM) == D("0.0259875")
+
+
+# A filer covered by a group drug plan all year: Schedule K line 88 is 6 x 62.00 + 6 x 63.83 =
+# 754.98 against the printed maximum of line 87, 755.00, so line 89 is 0.02 while line 86 (the
+# premium after the months covered) is 0.00. No premium is payable, so the premium term is 0 at
+# every salary, and the marginal rate is the one of a filer with no premium: 2025, $22,000 is
+# 0.3963 less the premium row 0.072912, and $40,000 is 0.3318 (not 0.4482).
+GROUP_PLAN_RATES = [
+    (2025, "10000", "0.0820"),
+    (2025, "22000", "0.3234"),
+    (2025, "40000", "0.3318"),
+    (2025, "70000", "0.4194"),
+    (2026, "22000", "0.3180"),
+    (2026, "40000", "0.3264"),
+    (2026, "70000", "0.4182"),
+]
+
+
+@pytest.mark.parametrize(("year", "salary", "rate"), GROUP_PLAN_RATES)
+def test_a_group_plan_filer_has_no_premium_term_because_no_premium_is_payable(
+    year: int, salary: str, rate: str
+) -> None:
+    summary = _summary(year, salary, None, group_plan=True)
+
+    assert _value(summary, PREMIUM_LINE_86) == D("0")
+    assert _value(summary, PREMIUM_PAYABLE_GATE) == D("0")
+    assert _value(summary, PREMIUM_RATE) == D("0")
+    assert _value(summary, MARGINAL_RATE) == D(rate)
+
+
+@pytest.mark.parametrize("salary", ["22000", "25000"])
+def test_a_filer_with_no_group_plan_keeps_the_premium_term_while_a_premium_is_payable(
+    salary: str,
+) -> None:
+    summary = _summary(2025, salary, None)
+
+    assert _value(summary, PREMIUM_PAYABLE_GATE) == D("1")
+    assert _value(summary, PREMIUM_RATE) > D("0")

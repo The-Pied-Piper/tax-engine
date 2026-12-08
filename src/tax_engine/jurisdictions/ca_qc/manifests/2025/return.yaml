@@ -603,6 +603,23 @@ capabilities:
       base: ca-qc/marginal_premium_rate_on_income_before_maximum
       rate: ca-qc/marginal_premium_maximum_gate
     produces:
+      output: ca-qc/marginal_premium_rate_on_income_before_payable_gate
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_premium_line_86
+    produces:
+      output: ca-qc/marginal_premium_payable_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_premium_rate_on_income_before_payable_gate
+      rate: ca-qc/marginal_premium_payable_gate
+    produces:
       output: ca-qc/marginal_premium_rate_on_income
   - name: core/multiply_by_rate
     unit: core/percent
