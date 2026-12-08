@@ -3,7 +3,8 @@
 # personal tax credit (MB479 line 7) are not claimable by a filer under 19 unless they had a spouse
 # or common-law partner or a child (BC guide 5010-PC; Manitoba guide 5007-PC), so the test is made
 # here, exported as `ca/age_19_or_older` (1 or 0; blank when the year is blank) and read by each of
-# those forms; the cutoff year is the dataset's, 2006 for 2025 and 2007 for 2026. Not a line of the form.
+# those forms and by Schedule 6 line 21 (the Canada workers benefit is for a filer 19 or older at the end
+# of the year, or one living with a spouse, partner or child); the cutoff year is the dataset's, 2006 for 2025 and 2007 for 2026. Not a line of the form.
 form:
   name: ca/t1_lines_copied_by_provinces
 capabilities:

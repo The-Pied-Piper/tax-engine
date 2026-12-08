@@ -23,14 +23,20 @@ from decimal import Decimal
 from textwrap import dedent
 
 import pytest
+import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import CWB_MAXIMUM
+from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
+    CWB_AGE_19_OR_OLDER,
+    CWB_MAXIMUM,
+    CWB_MAXIMUM_CLAIM,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
-from tests.federal_forms import form_part_names
+from tests.federal_forms import FEDERAL_FORMS, form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
+from tests.kinds import non_negative
 
 D = Decimal
 
@@ -77,3 +83,30 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     value = line_21(take_home_service, year)
     assert value == D("0.00")
     assert value.as_tuple().exponent == -2
+
+
+def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:
+    path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
+    part = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    assert part["form"] == {"name": "ca/schedule_6"}
+    flag, claim, line = part["capabilities"]
+    assert flag["name"] == "core/first_record_count"
+    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
+    assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
+    assert claim["name"] == "core/credit_amount"
+    assert claim["params"] == {"amount": "ca/cwb_maximum"}
+    assert claim["produces"] == {"output": "ca/cwb_maximum_claim"}
+    assert line["name"] == "core/times_count"
+    assert line["title"] == "Maximum benefit"
+    assert line["reference"] == "21"
+    assert line["unit"] == "ca/cad"
+    assert line["blank"] == {"count": "1"}
+    assert line["produces"] == {"output": "ca/cwb_maximum"}
+
+
+def test_the_claim_and_the_line_are_non_negative_amount_kinds_and_the_flag_a_count() -> None:
+    assert non_negative(CWB_MAXIMUM_CLAIM)
+    assert non_negative(CWB_MAXIMUM)
+    assert non_negative(CWB_AGE_19_OR_OLDER)
+    assert CWB_AGE_19_OR_OLDER.value_type is int
