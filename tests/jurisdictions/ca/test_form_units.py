@@ -36,6 +36,11 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cwb_age_19_or_older": None,
     "ca/age_16_or_older": None,
     "ca/age_18_or_older": None,
+    # The yes or no answers (1 or 0) that let a filer under 19 claim, counts with no unit.
+    "ca/spouse_or_common_law_partner_on_december_31": None,
+    "ca/spouse_or_common_law_partner_on_december_31_checked": None,
+    "ca/parent_of_a_child": None,
+    "ca/parent_of_a_child_checked": None,
     "ca/t1_age_65_or_older": None,
     "ca/schedule_8_birth_year": None,
     "ca/cpp_not_under_18_all_year": None,

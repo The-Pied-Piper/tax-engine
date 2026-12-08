@@ -73,7 +73,9 @@ def test_the_part_declares_only_this_optional_input() -> None:
     assert part["inputs"] == [
         {
             "name": "ca-bc/bc479_venture_capital_credit_line_23",
-            "title": "Tax credit amount, shares acquired in the first 60 days of 2026",
+            "title": (
+                "Tax credit amount, shares acquired in the first 60 days of the following year"
+            ),
             "reference": "23",
             "unit": "ca/cad",
             "required": False,

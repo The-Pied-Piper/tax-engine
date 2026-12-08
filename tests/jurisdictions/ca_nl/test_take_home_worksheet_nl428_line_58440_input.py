@@ -49,7 +49,7 @@ outputs: []
 capabilities: []
 """
 UNDER_18_TITLE = (
-    "Disability amount for self (if you were under 18 years of age on December 31, 2025)"
+    "Disability amount for self (if you were under 18 years of age on December 31 of the tax year)"
 )
 UNDER_18_BASIS = "Complete this calculation if you were under 18 years of age on December 31, 2025."
 CARE_TITLE = (
