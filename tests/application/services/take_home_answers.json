@@ -923,7 +923,7 @@
    },
    {
     "form": "ca-bc/bc479",
-    "lines": 50
+    "lines": 53
    },
    {
     "form": "ca/schedule_6",
@@ -966,7 +966,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "ac3faedfa308decc260dc8a258227118e810fac21aec4995e60de2e2e1c5fd24"
+  "trace_sha256": "44ce06e2f494fbdc2594227146a5454396f9145629fc3be00aeddf7f829a6815"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1121,7 +1121,7 @@
    },
    {
     "form": "ca-bc/bc479",
-    "lines": 50
+    "lines": 53
    },
    {
     "form": "ca/schedule_6",
@@ -1164,7 +1164,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "eaa55f257c909fca66e1709073845a9bbd7661a7e11152890d2ec6560d18ddb5"
+  "trace_sha256": "2ff0b149e4648bdaff2f5b1c42ad0b896164a26a5361c1e043c6890c801048e7"
  },
  {
   "jurisdiction": "CA-BC",

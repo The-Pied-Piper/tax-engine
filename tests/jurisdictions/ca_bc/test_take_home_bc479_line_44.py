@@ -30,6 +30,7 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.domain.trace import ChosenByCountLine
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_bc.support import (
     british_columbia_capabilities,
@@ -43,6 +44,8 @@ from tests.kinds import non_negative
 D = Decimal
 LINE_44 = "ca-bc/bc479_renters_credit_line_44"
 LINE_BEFORE = "ca-bc/bc479_renters_credit_before_months_check"
+CLAIM = "ca-bc/bc479_renters_credit_claim_line_44"
+AGE_19 = "ca-bc/bc479_renters_age_19_or_older"
 ENOUGH = "ca-bc/bc479_renters_months_enough"
 LINE_41 = "ca-bc/bc479_renters_income_over_threshold_line_41"
 LINE_43 = "ca-bc/bc479_renters_reduction_line_43"
@@ -184,6 +187,27 @@ def test_line_44_is_the_credit_for_six_months_or_more_and_zero_for_fewer(
     assert str(_value(sheet, LINE_44)) == ("400.00" if months >= 6 else "0.00")
 
 
+@pytest.mark.parametrize("age", [0, 5, 16, 17, 18])
+def test_line_44_is_zero_for_a_filer_under_19_at_the_end_of_the_year(
+    tmp_path: Path, age: int
+) -> None:
+    sheet = _sheet(tmp_path, "17000", Artifact(MONTHS, 12), Artifact(BIRTH_YEAR, 2025 - age))
+
+    assert _value(sheet, LINE_BEFORE) == D("400.00")
+    assert str(_value(sheet, LINE_44)) == "0.00"
+
+
+@pytest.mark.parametrize("birth_year", [2006, 2005, 1990, 1955])
+def test_line_44_is_the_credit_for_a_filer_19_or_older(tmp_path: Path, birth_year: int) -> None:
+    sheet = _sheet(tmp_path, "17000", Artifact(MONTHS, 12), Artifact(BIRTH_YEAR, birth_year))
+
+    assert str(_value(sheet, LINE_44)) == "400.00"
+
+
+def test_line_44_is_the_credit_when_the_year_of_birth_is_left_out(tmp_path: Path) -> None:
+    assert str(_value(_sheet(tmp_path, "17000", Artifact(MONTHS, 12)), LINE_44)) == "400.00"
+
+
 def test_the_subtraction_is_still_shown_when_the_gate_gives_zero(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, "70000")
 
@@ -197,7 +221,7 @@ def test_the_gate_is_traced_with_the_months_and_the_chosen_amount(tmp_path: Path
     (line,) = (
         each
         for each in sheet.trace
-        if isinstance(each, ChosenByCountLine) and each.output is _kind(LINE_44)
+        if isinstance(each, ChosenByCountLine) and each.output is _kind(CLAIM)
     )
     assert line.count == 1
     assert line.chosen_kind is _kind(LINE_BEFORE)
@@ -235,14 +259,30 @@ def test_line_44_part_has_the_subtraction_the_months_count_then_the_gate_with_th
     }
     assert _step("bc479_line_44.yaml", 3) == {
         "name": "core/choose_by_count",
-        "title": "British Columbia renter's tax credit",
-        "reference": "44",
+        "title": "Renter's tax credit claim",
         "unit": "ca/cad",
         "consumes": {
             "count": ENOUGH,
             "when_none": "ca-bc/bc479_renters_zero",
             "when_any": LINE_BEFORE,
         },
+        "produces": {"output": CLAIM},
+    }
+    assert _step("bc479_line_44.yaml", 4) == {
+        "name": "core/first_record_count",
+        "title": "Aged 19 or older at the end of the year",
+        "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
+        "blank": {"records": {"ca/age_19_or_older": "pass_on"}},
+        "produces": {"output": AGE_19},
+    }
+    assert _step("bc479_line_44.yaml", 5) == {
+        "name": "core/times_count",
+        "title": "British Columbia renter's tax credit",
+        "reference": "44",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-bc/cent_rounding"},
+        "consumes": {"amount": CLAIM, "count": AGE_19},
+        "blank": {"count": "1"},
         "produces": {"output": LINE_44},
     }
 

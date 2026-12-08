@@ -751,11 +751,26 @@ BC479_RENTERS_ZERO = AmountKind.declare(CATALOG, "bc479_renters_zero", non_negat
 """The printed "0" of the renter's tax credit, the form's own figure when rent was not paid for six
 months."""
 
+BC479_RENTERS_CREDIT_CLAIM_LINE_44 = AmountKind.declare(
+    CATALOG, "bc479_renters_credit_claim_line_44", non_negative=True
+)
+"""BC479 line 44 before the age test: "0" when line 37 is under six months (blank read as 0), else
+"Line 38 minus line 43 (if negative, enter "0")"."""
+
+BC479_RENTERS_AGE_19_OR_OLDER = CountKind.declare(
+    CATALOG, "bc479_renters_age_19_or_older", non_negative=True
+)
+"""Aged 19 or older at the end of the year as the renter's tax credit reads it: the T1's
+`ca/age_19_or_older`, taken from the export of `ca/t1_lines_copied_by_provinces` by
+`core/first_record_count`: 1 or 0, blank when the year is blank. The BC guide 5010-PC: the credit is
+for a filer who was 19 or older, married or in a common-law partnership, or a parent of a child."""
+
 BC479_RENTERS_CREDIT_LINE_44 = AmountKind.declare(
     CATALOG, "bc479_renters_credit_line_44", non_negative=True
 )
 """British Columbia renter's tax credit, BC479 line 44 (line 60576): "0" when line 37 is under six
-months (blank read as 0), else "Line 38 minus line 43 (if negative, enter "0")"."""
+months (blank read as 0) or the filer was under 19 at the end of the year, else "Line 38 minus line
+43 (if negative, enter "0")"."""
 
 BC479_CREDIT_BEFORE_REDUCTION_LINE_11 = AmountKind.declare(
     CATALOG, "bc479_credit_before_reduction_line_11", non_negative=True
