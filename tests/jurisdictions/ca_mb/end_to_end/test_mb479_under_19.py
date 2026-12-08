@@ -5,11 +5,13 @@ Form MB479 (CRA 5007-TC) line 7 prints no age condition. The Manitoba guide, CRA
 MB479, Personal tax credit): "If you were under 19 years of age at the end of the year, you can
 only claim this credit if one of the following applies to you: You had a spouse or common-law
 partner / You were a parent / You can claim the Manitoba homeowners affordability tax credit on
-your 2025 return". The engine models no spouse or child, so a filer under 19 has no basic credit and
-line 81 (the Manitoba credits) is 0.00, unless the homeowners condition holds: a filer aged 16 to 18
-with school tax paid on a principal residence (MB479 line 20 and days at the address on line 24, so
-line 26 above 0) has the basic credit of 195.00 on line 7; under 16 does not (the guide's
-homeowners credit needs "You were 16 years of age or older at the end of the year"). A filer 19 or
+your 2025 return". A filer under 19 with no spouse and no child has no basic credit and line 81
+(the Manitoba credits) is 0.00, unless the optional spouse or parent answers say otherwise or the
+homeowners condition holds: a filer aged 16 to 18 with school tax paid on a principal residence
+(MB479 line 20 and days at the address on line 24, so line 26 above 0) has the basic credit of
+195.00 on line 7; under 16 does not (the guide's homeowners credit needs "You were 16 years of age
+or older at the end of the year").
+A filer 19 or
 older (born 1980) is unchanged,
 and one born in 1955 still has the basic line: the basic credit of 195.00 less 1% of the family
 income over the threshold, 95.65 at a salary of $10,000 and 0.00 at $20,000. The 2026 datasets are
@@ -29,6 +31,10 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    PARENT_OF_A_CHILD,
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.registrations import artifact_kinds
 
@@ -47,8 +53,16 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _mb479(year: int, salary: str, birth_year: int, **homeowner: str) -> Worksheet:
-    """The MB479 sheet; `homeowner` gives lines 20, 21 and 24 by the keys school, advance, days."""
+def _mb479(
+    year: int,
+    salary: str,
+    birth_year: int,
+    spouse: int | None = None,
+    parent: int | None = None,
+    **homeowner: str,
+) -> Worksheet:
+    """The MB479 sheet; `homeowner` gives lines 20, 21 and 24 by the keys school, advance, days;
+    `spouse` and `parent` are the T1's optional yes or no answers."""
     identifiers = {"school": SCHOOL_TAXES, "advance": ADVANCE, "days": DAYS}
     artifacts: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
@@ -58,6 +72,10 @@ def _mb479(year: int, salary: str, birth_year: int, **homeowner: str) -> Workshe
         kind = artifact_kinds().kind(identifiers[key])
         assert isinstance(kind, AmountKind)
         artifacts.append(Artifact(kind, D(value)))
+    if spouse is not None:
+        artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+    if parent is not None:
+        artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-MB"), year, tuple(artifacts))
     )
@@ -123,3 +141,23 @@ def test_a_homeowner_aged_17_whose_advance_paid_the_full_1500_still_has_the_basi
     sheet = _mb479(2025, "10000", 2008, school="2000", advance="1500", days="365")
 
     assert _figure(sheet, LINE_7) == D("195.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (None, 1), (1, 1)])
+def test_a_filer_under_19_with_a_spouse_or_a_parent_has_the_credits_of_a_filer_19_or_older(
+    year: int, spouse: int | None, parent: int | None
+) -> None:
+    sheet = _mb479(year, "10000", year - 17, spouse, parent)
+
+    # Under 18 pays no CPP, so the family income is the whole salary: 195.00 less 1% of 10,000.00.
+    assert _figure(sheet, LINE_7) == D("195.00")
+    assert _figure(sheet, LINE_81) == D("95.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_a_filer_under_19_who_answers_no_to_both_has_no_credits(year: int) -> None:
+    sheet = _mb479(year, "10000", year - 17, 0, 0)
+
+    assert _figure(sheet, LINE_7) == D("0.00")
+    assert _figure(sheet, LINE_81) == D("0.00")

@@ -172,18 +172,16 @@ SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
 )
 """Spouse or common-law partner on December 31, 2025, T1 "Marital status on December 31, 2025" Box 1
 Married, Box 2 Living common-law: the caller's count, 1 for box 1 or box 2 and 0 for any other. It
-is also Schedule ON428-A's "spouse or common-law partner at the end of the year" (Part A or Part B),
-so it is entered once, in the form `ca/spouse_on_december_31`. A spouse or common-law partner who
-died in the year is entered as 0 ("complete Part A as if you were single")."""
+is entered once, in the form `ca/t1_lines_copied_by_provinces`, and read by every form that asks
+whether the filer had a spouse or common-law partner at the end of the year."""
 
 SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31_CHECKED = CountKind.declare(
     CATALOG, "spouse_or_common_law_partner_on_december_31_checked", non_negative=True
 )
 """Spouse or common-law partner on December 31, 2025, T1 "Marital status on December 31, 2025" Box 1
 Married, Box 2 Living common-law: the answer of `ca/spouse_or_common_law_partner_on_december_31`
-after the check that it is 0 or 1 (`ca/yes_or_no_count`), a count of 1 or 0. A count of 2 or more
-is refused, not capped. It is the export of the form `ca/spouse_on_december_31` and is read only
-there."""
+after the check that it is 0 or 1 (`ca/yes_or_no_count`), a count of 1 or 0, a blank read as 0. A
+count of 2 or more is refused, not capped."""
 
 SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31_TOTAL = CountKind.declare(
     CATALOG, "spouse_or_common_law_partner_on_december_31_total", non_negative=True
@@ -193,6 +191,20 @@ Married, Box 2 Living common-law: the export of the form `ca/spouse_on_december_
 of `ca/spouse_or_common_law_partner_on_december_31_checked`) read as a count, 1 or 0, by
 `core/first_record_count`. ON428 (before lines 75 and 76) and Schedule ON428-A (Part A or Part B)
 read it."""
+
+PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "parent_of_a_child", non_negative=True)
+"""Parent of a child, BC guide 5010-PC (Form BC479, Sales tax credit) "You were a parent of a child"
+and Manitoba guide 5007-PC (Form MB479, Personal tax credit) "You were a parent": the caller's
+count, 1 when the filer was a parent and 0 otherwise. Entered once, in the form
+`ca/t1_lines_copied_by_provinces`, and read by every form that asks whether the filer was a
+parent."""
+
+PARENT_OF_A_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "parent_of_a_child_checked", non_negative=True
+)
+"""Parent of a child: the answer of `ca/parent_of_a_child` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a count of 1 or 0, a blank read as 0. A count of 2 or more is refused, not
+capped."""
 
 SPECIFIED_FOREIGN_PROPERTY_OVER_100K = CountKind.declare(
     CATALOG, "specified_foreign_property_over_100k", non_negative=True

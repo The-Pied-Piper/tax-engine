@@ -37,7 +37,7 @@ EXPECTED: dict[str, Any] = {
     "count_when_any_applies": "1",
     "conditions": [
         {
-            "text": "You were 19 years of age or older",
+            "text": "You were 19 or older, had a spouse or partner, or were a parent",
             "parts": [
                 {
                     "tests": [

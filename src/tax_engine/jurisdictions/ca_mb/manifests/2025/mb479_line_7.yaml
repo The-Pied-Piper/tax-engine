@@ -3,8 +3,8 @@
 # (Form MB479, Personal tax credit) does: "If you were under 19 years of age at the end of the year, you can only claim this
 # credit if one of the following applies to you: You had a spouse or common-law partner / You were a parent / You can claim
 # the Manitoba homeowners affordability tax credit on your 2025 return".
-# The engine models a filer with no spouse or child, so a filer under 19 can claim only with the homeowners
-# credit. Built as MB479 line 28 and BC479 line 44 are, four steps:
+# A filer under 19 can claim with the homeowners credit, or when the T1's optional spouse and parent answers
+# (folded into the flag below) say they had a spouse or were a parent. Built as MB479 line 28 and BC479 line 44 are, four steps:
 # 1. core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`,
 #    worked out once from the year of birth; blank passes on; not a line of the form).
 # 2. ca/count_by_conditions: 1 when aged 19 or older, or when the homeowners credit can be claimed (aged 16 or

@@ -25,13 +25,13 @@ form:
   name: ca/t2222
 inputs:
   - name: ca/t2222_line_1_days
-    title: "Enter the number of days you lived in a prescribed northern zone in 2025."
+    title: "Enter the number of days you lived in a prescribed northern zone."
     reference: "1"
     required: false
     default: "365"
     basis: "Line 1: Enter the number of days you lived in a prescribed northern zone in 2025. multiplied by $11.00"
   - name: ca/t2222_line_2_days
-    title: "Enter the number of days you qualify for the additional residency amount in 2025."
+    title: "Enter the number of days you qualify for the additional residency amount."
     reference: "2"
     required: false
     default: "365"

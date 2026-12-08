@@ -5,7 +5,7 @@ form:
   name: ca-ns/ns428
 inputs:
   - name: ca-ns/ns428_political_contributions_line_86
-    title: "Total political contributions made in 2025"
+    title: "Total political contributions made in the year"
     reference: "86"
     unit: ca/cad
     required: false

@@ -11,6 +11,8 @@ from tax_engine.jurisdictions.ca.catalog import (
     AGED_18_OR_OLDER_AT_END_OF_2025,
     AGED_18_OR_OLDER_AT_END_OF_2025_CHECKED,
     OTHER_EMPLOYMENT_EXPENSES,
+    PARENT_OF_A_CHILD,
+    PARENT_OF_A_CHILD_CHECKED,
     POLITICAL_CONTRIBUTIONS,
     RESIDENT_IN_CANADA_THROUGHOUT_2025,
     RESIDENT_IN_CANADA_THROUGHOUT_2025_CHECKED,
@@ -79,6 +81,16 @@ def test_the_other_inputs_kinds_are_money() -> None:
         SPOUSE_RDSP_INCOME,
     ):
         assert kind.value_type is Decimal, kind.identifier
+
+
+def test_the_parent_of_a_child_kinds_are_registered_non_negative_counts(
+    registry: ArtifactRegistry,
+) -> None:
+    assert registry.get("ca/parent_of_a_child") is PARENT_OF_A_CHILD
+    assert registry.get("ca/parent_of_a_child_checked") is PARENT_OF_A_CHILD_CHECKED
+    for kind in (PARENT_OF_A_CHILD, PARENT_OF_A_CHILD_CHECKED):
+        assert kind.value_type is int
+        assert non_negative(kind) is True
 
 
 def test_the_spouse_or_common_law_partner_on_december_31_is_a_non_negative_count() -> None:

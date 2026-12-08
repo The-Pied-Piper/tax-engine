@@ -12,7 +12,7 @@ form:
   name: ca-qc/tp1_schedule_f
 inputs:
   - name: ca-qc/tp1_schedule_f_line_41
-    title: "Amounts you repaid in 2025 because you received an overpayment (line 246)"
+    title: "Amounts you repaid in the year because you received an overpayment (line 246)"
     reference: "41"
     unit: ca/cad
     required: false

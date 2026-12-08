@@ -99,7 +99,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -115,7 +115,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -154,7 +154,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "65f9c54c289f4bb6ee160d265d00489ea777279d4fb88fd3e2de8fac68a09d76"
+  "trace_sha256": "7897c170c1d879f4f79abcfcc50400f154e310c26e3f611f3936cb5b173f9b67"
  },
  {
   "jurisdiction": "CA-ON",
@@ -301,7 +301,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -317,7 +317,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -356,7 +356,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "ce58ff928cb0dfd4102fffe891267a02074a169411d1ef45a2c62a028f21b168"
+  "trace_sha256": "a3cd7e9db9f82040ecebea1ba35aded07654f8cc30afd3f00cdd8b696d72cade"
  },
  {
   "jurisdiction": "CA-ON",
@@ -503,7 +503,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -515,7 +515,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -562,7 +562,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "b89019f2d13beb99abd0af026b3581cd5c35737f017f91ff326f3cf1853b0fe9"
+  "trace_sha256": "10f09d71803b9ecac9b2dda5781c3992b5bf75d28333df19e7a0497f60347811"
  },
  {
   "jurisdiction": "CA-AB",
@@ -709,7 +709,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -721,7 +721,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -768,7 +768,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "d8d01233c22488cc599b5089d6b37ef932288ff3495bfa3a9eb7fa31d1896e11"
+  "trace_sha256": "06ec9fd9a4dd9c85e9fd51951150033de06fae755821d5fa6505814515825d98"
  },
  {
   "jurisdiction": "CA-AB",
@@ -911,7 +911,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -927,7 +927,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -966,7 +966,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "69eed8448d156c0464889ead04fbef158ddbc91083de2dad8f5ba29ee30168c5"
+  "trace_sha256": "f673f08642916542df09928d6df87ad1c405da55003cc6bfc116c70246594584"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1109,7 +1109,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -1125,7 +1125,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -1164,7 +1164,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "40c541b3b201f16c97765d72b51e9b0b9b2cd689a19c0d4e0ec9fcb30716a66c"
+  "trace_sha256": "3f72d7d23ab16a5cccf07d764da22a14a3999c27a31916adb721bdace7fb2393"
  },
  {
   "jurisdiction": "CA-BC",
@@ -1315,7 +1315,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -1339,7 +1339,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -1382,7 +1382,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "f75f8815d3717348bd66e6ff42bb62ea7fa86c6480a52525f860433f09d07f8a"
+  "trace_sha256": "d44ff2eaccfa8a2a6b759346bb0dd43862e5186b641cfbe843eec2fef0e99d01"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1533,7 +1533,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -1557,7 +1557,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -1600,7 +1600,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "0ead7c06ccc28a8003acf275acc718275d436edfd2aef53b985c55602fa85ba1"
+  "trace_sha256": "89f829b0cd53ffc4b56df9ccb1a98a3354522e0a1ad3991ec574882bb029b2c3"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1747,7 +1747,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -1759,7 +1759,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -1802,7 +1802,7 @@
     "lines": 25
    }
   ],
-  "trace_sha256": "af91c944276b24c655aa99adcdc89ff39c95569b34088f6cc65713f3bec578b0"
+  "trace_sha256": "b5566a9fc74accacb43ebf96d6e2401b01c798e8cd3fff62eebce65aaa02d8a1"
  },
  {
   "jurisdiction": "CA-SK",
@@ -1949,7 +1949,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -1961,7 +1961,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -2004,7 +2004,7 @@
     "lines": 25
    }
   ],
-  "trace_sha256": "36c67e19298d1c1c25b02660e2ba4cc0421afa3f5522f682716c4204a54b730b"
+  "trace_sha256": "b7503559f53dd68a1022de37ae65e0146ac84d1aa8f012ddb3851a636438b3fd"
  },
  {
   "jurisdiction": "CA-SK",
@@ -2151,7 +2151,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -2167,7 +2167,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -2210,7 +2210,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "a0d6f6d9e2851d2b9222cdefba411efabad8bd0c01185b0e837d98b48f896a56"
+  "trace_sha256": "2dc91c0fcd2688e13c1386cd5c8494705716ba0bc8b6f45156cc5ed0b287c36b"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2357,7 +2357,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -2373,7 +2373,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -2416,7 +2416,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "8fdf8b02e52d36f7def3fe0810727a4f4d595d9548743d891125217cff14e7db"
+  "trace_sha256": "ee27d0a23889564ff62c7f9ecd39d542eec11956944d8cafa48f309549d03c23"
  },
  {
   "jurisdiction": "CA-NL",
@@ -2563,7 +2563,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -2575,7 +2575,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -2614,7 +2614,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "f36b35abff86fef45e89397652827b642b9a9336913fb07e98a8fd5b2ac1e801"
+  "trace_sha256": "81e96f57e8a8a0a018cac427060f2f7be452aeb6710da25db0a49191b8103f7a"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2761,7 +2761,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -2773,7 +2773,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -2812,7 +2812,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "c0145d4764e735b90bc8c422aff520f90fd0b4397a5fd79c8585821ab51260d5"
+  "trace_sha256": "c9538617bfb4cd5776a2c615fabb4fe2cf87c066bce7325e7e2fc3abfcffce20"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2959,7 +2959,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -2971,7 +2971,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -3026,7 +3026,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "587a9e42332439ae3718b4b77fd19257757c9a6372a74849a704b3937d48ae68"
+  "trace_sha256": "56b1042caadb6282555ca4834e87d650b8a0765b16690b5c9aa10cb69bf0639f"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3173,7 +3173,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -3185,7 +3185,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -3240,7 +3240,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "f419304000d79cbdf9c5c54d90bfeb5780f6902b5c337c646748c3e533069646"
+  "trace_sha256": "f0e24d945121eecc64ef124914f1d5b10f1dd91bbf8b42ac5c72411130782f61"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3387,7 +3387,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -3399,7 +3399,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -3454,7 +3454,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "2e0f19d636b045a3ad2108d29f3f5277aed7ff7d56c9957cfda46fec2e4cdd9c"
+  "trace_sha256": "7c76f6d1a67a976d2f00938ffb20991ca680f0ea4d93a9097c716d114ee473d0"
  },
  {
   "jurisdiction": "CA-NU",
@@ -3601,7 +3601,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -3613,7 +3613,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -3668,7 +3668,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "9fec88d7835da653fa074e85363ababa878d9d2b9983027f6b97c75651b80af7"
+  "trace_sha256": "c6f397d806edddf60d3fdb6877fab956479eb60655233460885960c37c3ce604"
  },
  {
   "jurisdiction": "CA-NU",
@@ -3815,7 +3815,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -3827,7 +3827,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -3866,7 +3866,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "2ddaf90af7ac47b5f121b195bc06a52bcea3e8975c4bdce45ad255fe34980500"
+  "trace_sha256": "e3be1ead12d8f4d32f4aa1f712eaaa096e832a2f8089c9949f91e7e7d2532f61"
  },
  {
   "jurisdiction": "CA-PE",
@@ -4013,7 +4013,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -4025,7 +4025,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -4064,7 +4064,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "d75520be0a2f272316660448300c3027f979d9710468c18043e75aa9ae38fb61"
+  "trace_sha256": "b96426b0c6e7209ce551d30e8545ff95559c3769d7d9889b47f065ea851738f7"
  },
  {
   "jurisdiction": "CA-PE",
@@ -4211,7 +4211,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -4223,7 +4223,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -4262,7 +4262,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "804dbe47267b75f66ee8a8342f82aad66c0823869a22102e91aa8a1cb934063d"
+  "trace_sha256": "a7a534ae8d4c39e8a1e9816f3eec4e79e77b7cf80cf62aa4e0f074637c591bd8"
  },
  {
   "jurisdiction": "CA-NB",
@@ -4409,7 +4409,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -4421,7 +4421,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_deductions_from_net_income",
@@ -4460,7 +4460,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "21bb0dea71b9f6849f40910b47bf299fdae956c3b106d9a9665b7ff2e2e36c45"
+  "trace_sha256": "af39c04f95dd4e8c2f6b6e3ea0e825a68f72791af0340142a50055d24210023a"
  },
  {
   "jurisdiction": "CA-NB",
@@ -4607,7 +4607,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -4619,7 +4619,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -4670,7 +4670,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "d950be133e54f505cc622e205863b3812bca9ec6aa3ee8f4200aa1f517dd0254"
+  "trace_sha256": "b56131bd3d3ff454b4f90376722cd32a95abf49b712e85b4576d00ad8e6f8f5b"
  },
  {
   "jurisdiction": "CA-YT",
@@ -4817,7 +4817,7 @@
    },
    {
     "form": "ca/t1_lines_copied_by_provinces",
-    "lines": 16
+    "lines": 20
    },
    {
     "form": "ca/schedule_8",
@@ -4829,7 +4829,7 @@
    },
    {
     "form": "ca/schedule_6",
-    "lines": 26
+    "lines": 29
    },
    {
     "form": "ca/t1_personal_amounts_copied_by_provinces",
@@ -4880,7 +4880,7 @@
     "lines": 37
    }
   ],
-  "trace_sha256": "5981d7a3ff3f941798e242af63d65f6575578d8a0cd542faae40f672bc2c212a"
+  "trace_sha256": "fb006a4cfb1266ccd58eb4016d6626c82def5e0834f4d798ea3e686d88ba41e1"
  },
  {
   "jurisdiction": "CA-YT",

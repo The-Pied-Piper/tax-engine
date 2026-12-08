@@ -43,6 +43,11 @@ BASES = {
         "Deductions claimed on line 297, except those claimed for the amount on line 12 or 26 above"
     ),
 }
+# Each title is the printed wording, except line 41, whose "2025" a title never carries.
+TITLES = {
+    **BASES,
+    "41": "Amounts you repaid in the year because you received an overpayment (line 246)",
+}
 HEADER = """\
 jurisdiction: CA-QC
 version: 1
@@ -81,7 +86,7 @@ def test_a_request_that_leaves_out_the_line_is_read_as_blank(
     default = declaration.default_artifact(quebec_kinds().kind(NAMES[line]))
 
     assert not declaration.required
-    assert declaration.title == BASES[line]
+    assert declaration.title == TITLES[line]
     assert declaration.basis == BASES[line]
     assert declaration.reference == line.replace("_", ".")
     assert default is not None and default.is_blank

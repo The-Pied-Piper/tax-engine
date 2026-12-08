@@ -1618,6 +1618,8 @@ REGISTERED = frozenset(
         "ca/spouse_or_common_law_partner_on_december_31",
         "ca/spouse_or_common_law_partner_on_december_31_checked",
         "ca/spouse_or_common_law_partner_on_december_31_total",
+        "ca/parent_of_a_child",
+        "ca/parent_of_a_child_checked",
         "ca/itc_recapture_at_15_percent",
         "ca/itc_recapture_at_20_percent",
         "ca/first_nations_abatement",
@@ -1728,6 +1730,8 @@ REGISTERED = frozenset(
         "ca/cwb_benefit_line_28",
         "ca/cwb_family_net_income_line_13",
         "ca/cwb_secondary_earner_exemption",
+        "ca/cwb_maximum_claim",
+        "ca/cwb_age_19_or_older",
         "ca/cwb_maximum",
         "ca/canada_training_credit",
         "ca/provincial_credits",
@@ -2721,6 +2725,7 @@ SIGNED = frozenset(
 
 COUNTS = frozenset(
     {
+        "ca/cwb_age_19_or_older",
         "ca/t2222_line_1_days",
         "ca/t2222_line_2_days",
         "ca/t2222_line_2_days_checked",
@@ -2911,6 +2916,8 @@ COUNTS = frozenset(
         "ca/spouse_or_common_law_partner_on_december_31",
         "ca/spouse_or_common_law_partner_on_december_31_checked",
         "ca/spouse_or_common_law_partner_on_december_31_total",
+        "ca/parent_of_a_child",
+        "ca/parent_of_a_child_checked",
         "ca/t777_lease_days",
         "ca/t777_lease_year",
         "ca/t777_passenger_vehicle",

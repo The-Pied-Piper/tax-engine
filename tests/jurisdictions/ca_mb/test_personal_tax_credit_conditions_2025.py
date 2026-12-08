@@ -11,7 +11,7 @@ The dataset holds two conditions, in the guide's order. A filer aged 19 or older
 the aged-19 flag) can claim. A filer who can claim the homeowners credit can claim: aged 16 or
 older (the second count, the aged-16 flag) and school tax paid, MB479 line 26 above 0 (the first
 amount). The count is 1 when any applies and 0 when none does. It is a count, so nothing is
-rounded. The spouse and parent conditions are not modelled (ticket #2243).
+rounded. The first condition's flag also counts the spouse and parent answers.
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ def test_2025_conditions_are_aged_19_or_homeowners_credit_and_count_1_when_any_a
         1,
         (
             Condition(
-                "You were 19 years of age or older",
+                "You were 19 or older, had a spouse or partner, or were a parent",
                 (ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),),
             ),
             Condition(
