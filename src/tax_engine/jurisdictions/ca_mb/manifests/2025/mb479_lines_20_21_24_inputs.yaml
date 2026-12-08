@@ -27,7 +27,6 @@ inputs:
   - name: ca-mb/mb479_days_at_address_line_24
     title: "Number of days at address"
     reference: "24"
-    unit: ca/cad
     required: false
     default: "0"
     basis: 'Line 24: Number of days at address (total of column B above) Line 61163'

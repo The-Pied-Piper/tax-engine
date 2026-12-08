@@ -13,7 +13,6 @@ inputs:
   - name: ca-mb/mb479_disability_claims_number_line_14
     title: "Number of disability claims"
     reference: "14 box A"
-    unit: ca/cad
     required: false
     default: "0"
     basis: 'Disability credit for self or for a dependant other than your spouse or common-law partner. Line 14: Number of disability claims'

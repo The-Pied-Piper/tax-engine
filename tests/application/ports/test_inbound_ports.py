@@ -9,6 +9,7 @@ from tax_engine.adapters.inbound.take_home_text import EnglishTakeHomeText
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.models.calculation_result import TaxCalculationResult
+from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.take_home_calculation import TakeHomeCalculation
 from tax_engine.application.ports.tax_calculation import TaxCalculation
@@ -26,6 +27,8 @@ def test_the_services_are_the_ports_the_factory_builds() -> None:
     assert take_home.compute(TakeHomeRequest(ON, 2025, Decimal(70000))).take_home == Decimal(
         "53468.68"
     )
+    (salary, *_) = take_home.inputs(TakeHomeInputsRequest(ON, 2025)).inputs
+    assert salary.name == "ca/employment_income"
 
 
 class _Counting:

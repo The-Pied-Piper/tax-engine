@@ -19,6 +19,8 @@ from tax_engine.application.models.take_home import (
     TakeHomeResult,
     TraceEntry,
 )
+from tax_engine.application.models.take_home_inputs import TakeHomeInput, TakeHomeInputsResult
+from tax_engine.application.models.take_home_inputs_request import TakeHomeInputsRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.ports.jurisdiction_source import JurisdictionSource
 from tax_engine.application.ports.take_home_text import TakeHomeText
@@ -27,7 +29,14 @@ from tax_engine.domain.artifact import Artifact, ArtifactRegistry
 from tax_engine.domain.errors import NotFoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.manifest import Manifest
-from tax_engine.domain.take_home import FigureReference, Totals, rate_unit, shared_unit
+from tax_engine.domain.take_home import (
+    FigureReference,
+    InputValue,
+    TakeHomeFigures,
+    Totals,
+    rate_unit,
+    shared_unit,
+)
 from tax_engine.domain.trace import TraceLine
 from tax_engine.domain.worksheet import Worksheet
 
@@ -61,10 +70,7 @@ class TakeHomeService:
         unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
-        manifest = self._manifest(request.jurisdiction, request.tax_year)
-        declared = manifest.take_home
-        if declared is None:
-            raise NotFoundError(f"no take-home figures for jurisdiction {who}")
+        manifest, declared = self._declared(request.jurisdiction, request.tax_year)
         kinds = manifest.kinds
         salary = Artifact(kinds.kind(declared.salary), request.salary)
         answers = tuple(Artifact(kinds.kind(name), value) for name, value in request.inputs.items())
@@ -95,6 +101,36 @@ class TakeHomeService:
             other_benefits=self._benefits(sheets, kinds, declared.other_benefits),
             trace=self._trace(sheets) if request.include_trace else None,
         )
+
+    def inputs(self, request: TakeHomeInputsRequest) -> TakeHomeInputsResult:
+        """Every input of the return for `request`, each with whether it is optional.
+
+        Raises NotFoundError when the jurisdiction's manifest for the tax year declares no
+        take-home figures.
+        """
+        manifest, _ = self._declared(request.jurisdiction, request.tax_year)
+        return TakeHomeInputsResult(
+            tuple(
+                self._input(declaration.read(manifest.kinds, manifest.units_by_name))
+                for declaration in manifest.inputs
+            )
+        )
+
+    def _input(self, value: InputValue) -> TakeHomeInput:
+        return TakeHomeInput(
+            name=value.name,
+            title=value.title,
+            reference=value.reference,
+            kind=value.answer,
+            unit=None if value.unit is None else self._text.unit(value.unit),
+            optional=value.optional,
+        )
+
+    def _declared(self, code: JurisdictionCode, tax_year: int) -> tuple[Manifest, TakeHomeFigures]:
+        manifest = self._manifest(code, tax_year)
+        if manifest.take_home is None:
+            raise NotFoundError(f"no take-home figures for jurisdiction {code} {tax_year}")
+        return manifest, manifest.take_home
 
     def _manifest(self, code: JurisdictionCode, tax_year: int) -> Manifest:
         """The manifest that applies to `tax_year` in `code`, cached per jurisdiction and tax year.

@@ -84,3 +84,10 @@ def test_a_benefit_naming_what_is_missing_is_refused(
 ) -> None:
     with pytest.raises(InvalidManifestError, match=message):
         dataclasses.replace(ON, take_home=_with(**{key: (reference,)}))
+
+
+def test_a_manifest_lists_every_input_of_its_forms_once() -> None:
+    declared = [d.name for form in ON.forms for d in form.inputs]
+    assert [d.name for d in ON.inputs] == list(dict.fromkeys(declared))
+    assert "ca/employment_income" in declared
+    assert "ca/birth_year" in declared

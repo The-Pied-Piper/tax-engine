@@ -11,14 +11,24 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 
-from tax_engine.domain.artifact import Artifact, ArtifactRegistry
+from tax_engine.domain.artifact import Artifact, ArtifactKind, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
+from tax_engine.domain.kinds import (
+    AmountKind,
+    CountKind,
+    DigitsKind,
+    RateKind,
+    RecordListKind,
+    TextKind,
+)
 from tax_engine.domain.unit import Unit
 from tax_engine.domain.worksheet import Worksheet
 
 CENTS = Decimal("0.01")
+
+AnswerType = Literal["count", "amount", "rate", "text", "digits", "record_list"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +47,22 @@ class BenefitValue:
     reference: str | None
     amount: Decimal
     unit: Unit
+
+
+@dataclass(frozen=True, slots=True)
+class InputValue:
+    """An input as listed: what its form declares of it.
+
+    `answer` is the kind of value it takes: `count`, `amount`, `rate`, `text`, `digits` or
+    `record_list`.
+    """
+
+    name: str
+    title: str | None
+    reference: str | None
+    answer: AnswerType
+    unit: Unit | None
+    optional: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -162,6 +188,22 @@ def rate_unit(who: str, value: FigureValue) -> Unit:
     if value.unit is None:
         raise InvalidManifestError(f"{who}: the rate has no unit")
     return value.unit
+
+
+def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
+    """The name of the kind of value `kind` takes, as an input lists it."""
+    names: tuple[tuple[type[ArtifactKind[Any]], AnswerType], ...] = (
+        (CountKind, "count"),
+        (AmountKind, "amount"),
+        (RateKind, "rate"),
+        (TextKind, "text"),
+        (DigitsKind, "digits"),
+        (RecordListKind, "record_list"),
+    )
+    for found, name in names:
+        if isinstance(kind, found):
+            return name
+    raise InvalidManifestError(f"{kind.identifier!r} is not a kind an input can take")
 
 
 @dataclass(frozen=True, slots=True)

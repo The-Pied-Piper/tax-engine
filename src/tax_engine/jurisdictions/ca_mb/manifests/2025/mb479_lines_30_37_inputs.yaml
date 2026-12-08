@@ -17,7 +17,6 @@ inputs:
   - name: ca-mb/mb479_months_rented_line_37
     title: "Number of months"
     reference: "37"
-    unit: ca/cad
     required: false
     default: "0"
     basis: 'Line 37 and line 61167: Number of months (total of column C above)'

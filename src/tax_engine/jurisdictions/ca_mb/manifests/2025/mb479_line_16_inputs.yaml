@@ -13,7 +13,6 @@ inputs:
   - name: ca-mb/mb479_dependent_children_number_line_16
     title: "Number of dependent children"
     reference: "16 box A"
-    unit: ca/cad
     required: false
     default: "0"
     basis: 'Credit for dependent children born in 2007 or later. Line 16: Number of dependent children'

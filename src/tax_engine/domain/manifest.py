@@ -28,7 +28,7 @@ from tax_engine.domain.errors import (
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, RecordListKind
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import TakeHomeFigures
+from tax_engine.domain.take_home import InputValue, TakeHomeFigures, answer_type
 from tax_engine.domain.unit import Unit
 
 
@@ -169,6 +169,18 @@ class InputDeclaration:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a default")
         if not self.basis:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a basis")
+
+    def read(self, kinds: ArtifactRegistry, units: Mapping[str, Unit]) -> InputValue:
+        """The input as listed: its declaration with its kind's answer type read from `kinds` and
+        its unit looked up in `units`."""
+        return InputValue(
+            name=self.name,
+            title=self.title,
+            reference=self.reference,
+            answer=answer_type(kinds.kind(self.name)),
+            unit=None if self.unit is None else units[self.unit],
+            optional=not self.required,
+        )
 
     def check_given(self, given: Artifact[Any]) -> None:
         """Refuse `given` if this input is `whole_cents` and it has a fraction of a cent.
@@ -473,6 +485,11 @@ class Manifest:
         for reference in self.take_home.references:
             if reference.form not in names:
                 raise InvalidManifestError(f"take_home: no form {reference.form!r}")
+
+    @property
+    def inputs(self) -> tuple[InputDeclaration, ...]:
+        """Every input the forms of this manifest declare, in form and declaration order."""
+        return tuple(declaration for form in self.forms for declaration in form.inputs)
 
     def __hash__(self) -> int:
         """Hash by value, like the frozen dataclass it is; the read-only mapping is unhashable."""

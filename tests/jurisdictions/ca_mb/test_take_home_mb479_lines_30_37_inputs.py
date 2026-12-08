@@ -86,7 +86,6 @@ def test_the_part_declares_the_two_optional_inputs_of_lines_30_and_37() -> None:
             "name": MONTHS,
             "title": "Number of months",
             "reference": "37",
-            "unit": "ca/cad",
             "required": False,
             "default": "0",
             "basis": "Line 37 and line 61167: Number of months (total of column C above)",
