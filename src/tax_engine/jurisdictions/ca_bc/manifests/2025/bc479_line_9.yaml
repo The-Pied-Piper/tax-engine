@@ -1,8 +1,8 @@
 # Form BC479 (2025, CRA 5010-TC) line 9. "Line 9 and line 60330: Basic sales tax credit Claim $75".
 # The form prints no age condition; the BC guide 5010-PC (Form BC479, Sales tax credit) does: "You can claim this credit if, on
 # December 31, 2025, you were a resident of British Columbia and you met any of the following conditions: You were 19 years of
-# age or older / You had a spouse or common-law partner / You were a parent of a child". The engine models a filer with no
-# spouse or child, so a filer under 19 gets 0.00. Built as MB479 line 8 is:
+# age or older / You had a spouse or common-law partner / You were a parent of a child". A filer under 19 gets 0.00 unless the
+# T1's optional spouse and parent answers (folded into the flag below) say they had a spouse or were a parent. Built as MB479 line 8 is:
 # 1. core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`, worked out once
 #    from the year of birth; blank passes on and is read as 1 by step 3, so a request that leaves the year out claims the credit;
 #    not a line of the form).
