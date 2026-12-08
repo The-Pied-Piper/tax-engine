@@ -5,7 +5,7 @@ The Canada workers benefit lines.
 
 from __future__ import annotations
 
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
@@ -176,7 +176,22 @@ CWB_BENEFIT_LINE_28 = AmountKind.declare(CATALOG, "cwb_benefit_line_28", non_neg
 (`ca/cwb_basic_benefit_line_22`) less line 27 (`ca/cwb_reduction_line_27`), floored at zero. If
 you are not completing Step 3, the form has this amount go to T1 line 45300."""
 
+CWB_MAXIMUM_CLAIM = AmountKind.declare(CATALOG, "cwb_maximum_claim", non_negative=True)
+"""The $1,633 of Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter
+$2,813. If not, enter $1,633." for a filer with no eligible spouse or dependant, claimed whole, a
+dataset figure (`ca/cwb_maximum`); not a line of the form."""
+
+CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
+"""Aged 19 or older at the end of the year as Schedule 6 reads it ("You were, at the end of the
+year, 19 years of age or older, or you resided with your spouse or common-law partner or your
+child"): the T1's `ca/age_19_or_older` (worked out once there from the year of birth), taken from
+the export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, blank when
+the year is blank. The flag also passes a filer under 19 who answers that they have a spouse or
+common-law partner or are a parent (a little wider than "resided with"); Quebec's flag takes no such
+answers. Not a line of the form."""
+
 CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 """Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter $2,813. If not,
-enter $1,633.": the $1,633 maximum benefit for a filer with no eligible spouse or dependant, claimed
-whole, a dataset figure."""
+enter $1,633.": the $1,633 maximum benefit (`ca/cwb_maximum_claim`) for a filer with no eligible
+spouse or dependant, times the aged 19 or older flag (`ca/cwb_age_19_or_older`): 0 for a filer under
+19 at the end of the year, who does not complete the schedule."""

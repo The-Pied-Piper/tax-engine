@@ -28,6 +28,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import CWB_BENEFIT_LINE_28
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME, OTHER_EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
@@ -74,10 +75,17 @@ FORM = dedent("""\
     """)
 
 
-def line_28(take_home_service: TakeHomeService, salary: str, other: str | None = None) -> Decimal:
-    artifacts = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+def line_28(
+    take_home_service: TakeHomeService,
+    salary: str,
+    other: str | None = None,
+    year: int | None = None,
+) -> Decimal:
+    artifacts: list[Artifact[Decimal] | Artifact[int]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if other is not None:
         artifacts.append(Artifact(OTHER_EMPLOYMENT_INCOME, D(other)))
+    if year is not None:
+        artifacts.append(Artifact(BIRTH_YEAR, year))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
     )
@@ -125,3 +133,12 @@ def test_schedule_6_line_28_counts_other_employment_income(
     value = line_28(take_home_service, "20000", "10000")
     assert value == D("1186.00")
     assert value.as_tuple().exponent == -2
+
+
+@pytest.mark.parametrize("year", [2007, 2008])
+def test_schedule_6_line_28_is_zero_for_a_filer_under_19_at_the_end_of_2025(
+    take_home_service: TakeHomeService, year: int
+) -> None:
+    # Born 2007 or 2008 the filer is 18 or 17 on 31 December 2025, so line 21 is $0.00, line 22 is
+    # $0.00 and line 28 is $0.00 though the same salary gives $1,201.00 at 19 or older.
+    assert line_28(take_home_service, "30000", year=year) == D("0.00")

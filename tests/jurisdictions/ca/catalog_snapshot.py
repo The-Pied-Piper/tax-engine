@@ -1730,6 +1730,8 @@ REGISTERED = frozenset(
         "ca/cwb_benefit_line_28",
         "ca/cwb_family_net_income_line_13",
         "ca/cwb_secondary_earner_exemption",
+        "ca/cwb_maximum_claim",
+        "ca/cwb_age_19_or_older",
         "ca/cwb_maximum",
         "ca/canada_training_credit",
         "ca/provincial_credits",
@@ -2723,6 +2725,7 @@ SIGNED = frozenset(
 
 COUNTS = frozenset(
     {
+        "ca/cwb_age_19_or_older",
         "ca/t2222_line_1_days",
         "ca/t2222_line_2_days",
         "ca/t2222_line_2_days_checked",
