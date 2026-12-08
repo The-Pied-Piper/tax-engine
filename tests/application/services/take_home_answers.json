@@ -1331,7 +1331,7 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 123
+    "lines": 127
    },
    {
     "form": "ca-mb/worksheet_mb428",
@@ -1382,7 +1382,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "b0bc9ce832674a7215026046c3613c6e47f1d40bc5dc675aa5d4b68ff8b3ad66"
+  "trace_sha256": "f75f8815d3717348bd66e6ff42bb62ea7fa86c6480a52525f860433f09d07f8a"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1549,7 +1549,7 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 123
+    "lines": 127
    },
    {
     "form": "ca-mb/worksheet_mb428",
@@ -1600,7 +1600,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "e7ca5f4916d2213069726a984b0be98097978e0cc31c408be211b664467f2f42"
+  "trace_sha256": "0ead7c06ccc28a8003acf275acc718275d436edfd2aef53b985c55602fa85ba1"
  },
  {
   "jurisdiction": "CA-MB",
