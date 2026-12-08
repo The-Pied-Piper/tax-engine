@@ -1,0 +1,13 @@
+# Schedule 8 (5000-S8) Part 2 line A, 2025, condition f): "f) You turned 70 years of age in 2025 and did not elect to stop paying CPP contributions. Enter the number of months in the year, up to and including the month you turned 70 years of age, on line A". The filer turned 70 in 2025 when born in 1955: the year is equal to 1955, the count is 1 (the condition applies), else 0. The month is worked out by the capability that reads this count; the form prints no line for the flag.
+family: ca/cpp_turned_70_in_year_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You were born in 1955
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1955"}

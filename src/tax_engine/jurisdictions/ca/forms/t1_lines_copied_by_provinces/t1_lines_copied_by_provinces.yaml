@@ -22,6 +22,8 @@
 #   - The year of birth (`ca/birth_year`), the T1's Step 1 date of birth reduced to the year: the
 #     age lines of the T1 and of every provincial form read it, as a record list of one count, blank when
 #     left out.
+#   - The month of birth (`ca/birth_month`), optional beside it: Schedule 8 line A reads it, as a record
+#     list of one count, blank when left out.
 #   - Aged 65 or older at the end of the tax year (`ca/age_65_or_older`, 1 or 0, blank when the year
 #     is blank), worked out from it once for every age line.
 #   - Aged 19 or older at the end of the tax year (`ca/age_19_or_older`, 1 or 0, blank when the year
@@ -45,6 +47,7 @@ form:
     - ca/other_dependants_medical_expenses_line_33199
     - ca/minimum_tax_carryover_line_40427
     - ca/birth_year
+    - ca/birth_month
     - ca/age_65_or_older
     - ca/age_19_or_older
     - ca/age_16_or_older

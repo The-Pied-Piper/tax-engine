@@ -159,6 +159,11 @@ BIRTH_YEAR = CountKind.declare(CATALOG, "birth_year", non_negative=True)
 worked out (Umar, 27 Nov 2026: the engine takes the birth year). A whole year such as 1958; left
 out, it is blank."""
 
+BIRTH_MONTH = CountKind.declare(CATALOG, "birth_month", non_negative=True)
+"""Month of birth, 1 to 12, the optional answer beside the year of birth (`ca/birth_year`) for the
+conditions that count months from the month of birth (Schedule 8 Part 2 line A conditions a) and
+f)). Left out, it is blank. A month outside 1 to 12 is refused by the lines that read it."""
+
 AGE_65_OR_OLDER = CountKind.declare(CATALOG, "age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the tax year: 1 or 0, worked out once by the T1 form of the lines
 the provinces copy from the year of birth (`ca/birth_year`) and read by every age line that prints

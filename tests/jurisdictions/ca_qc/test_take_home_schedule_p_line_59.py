@@ -1,5 +1,5 @@
 """Quebec Schedule P (TP-1.D.P-V, 2025) Part D line 59, "Number from line 57 or line 58, whichever
-is less", as the Quebec take-home manifest wires it: one `ca-qc/lesser_of_counts` of line 57 and
+is less", as the Quebec take-home manifest wires it: one `core/lesser_of_counts` of line 57 and
 line 58, each blank read as 0.
 
 Part D matters only to former recipients of last-resort financial assistance, so every figure of a
