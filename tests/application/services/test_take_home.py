@@ -599,13 +599,12 @@ def test_the_salary_is_listed_as_the_form_prints_it(service: TakeHomeService) ->
     )
     assert salary.unit is not None
     assert salary.unit.name == "ca/cad"
-    assert (salary.minimum, salary.maximum) == (None, None)
 
 
 def test_the_birth_year_is_an_optional_count_with_no_limit(service: TakeHomeService) -> None:
     birth = _inputs_of(service, "ON")[BIRTH]
     assert (birth.title, birth.kind, birth.optional) == ("Year of birth", "count", True)
-    assert (birth.unit, birth.minimum, birth.maximum) == (None, None, None)
+    assert birth.unit is None
 
 
 @pytest.mark.parametrize("code", ["BC"])
@@ -617,18 +616,13 @@ def test_an_input_of_one_jurisdiction_is_not_listed_for_the_others(
 
 
 @pytest.mark.parametrize("code", ["NT", "NU", "YT"])
-def test_the_territories_list_both_days_lines_with_the_days_in_the_year(
-    service: TakeHomeService, code: str
-) -> None:
+def test_the_territories_list_both_days_lines(service: TakeHomeService, code: str) -> None:
     listed = _inputs_of(service, code)
-    assert [listed[name].maximum for name in (DAYS_1, DAYS_2)] == [Decimal(365)] * 2
     assert [listed[name].reference for name in (DAYS_1, DAYS_2)] == ["1", "2"]
 
 
-def test_manitoba_lists_its_printed_limits(service: TakeHomeService) -> None:
+def test_manitoba_months_and_days_carry_no_unit(service: TakeHomeService) -> None:
     listed = _inputs_of(service, "MB")
-    assert listed[MB_MONTHS].maximum == Decimal(12)
-    assert listed[MB_DAYS].maximum == Decimal(365)
     assert (listed[MB_MONTHS].unit, listed[MB_DAYS].unit) == (None, None)
 
 

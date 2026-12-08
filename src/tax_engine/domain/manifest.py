@@ -28,7 +28,7 @@ from tax_engine.domain.errors import (
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, RecordListKind
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import Bound, InputValue, TakeHomeFigures, answer_type
+from tax_engine.domain.take_home import InputValue, TakeHomeFigures, answer_type
 from tax_engine.domain.unit import Unit
 
 
@@ -142,8 +142,7 @@ class InputDeclaration:
     `title` and `reference` are the figure's printed title and line label (`None` for none); `unit`
     names its unit, as a manifest writes it; `position` is its place on the printed form, counted
     from 1 (`None` for none). A `whole_cents` input is a figure a caller keys in from a slip that
-    prints dollars and cents, so a fraction of a cent is refused, not rounded. `minimum` and
-    `maximum` are a limit the form itself prints on the figure (`None` for none).
+    prints dollars and cents, so a fraction of a cent is refused, not rounded.
     """
 
     name: str
@@ -155,8 +154,6 @@ class InputDeclaration:
     unit: str | None = None
     position: int | None = None
     whole_cents: bool = False
-    minimum: Bound | None = None
-    maximum: Bound | None = None
 
     def __post_init__(self) -> None:
         Form.check_identifier("input", self.name)
@@ -173,17 +170,15 @@ class InputDeclaration:
         if not self.basis:
             raise InvalidManifestError(f"input {self.name!r}: an optional input needs a basis")
 
-    def read(self, kinds: ArtifactRegistry, units: Mapping[str, Unit], tax_year: int) -> InputValue:
-        """The input as listed for `tax_year`: its declaration with its kind's answer type read
-        from `kinds`, its unit looked up in `units` and its printed limits resolved."""
+    def read(self, kinds: ArtifactRegistry, units: Mapping[str, Unit]) -> InputValue:
+        """The input as listed: its declaration with its kind's answer type read from `kinds` and
+        its unit looked up in `units`."""
         return InputValue(
             name=self.name,
             title=self.title,
             reference=self.reference,
             answer=answer_type(kinds.kind(self.name)),
             unit=None if self.unit is None else units[self.unit],
-            minimum=None if self.minimum is None else self.minimum.at(tax_year),
-            maximum=None if self.maximum is None else self.maximum.at(tax_year),
             optional=not self.required,
         )
 

@@ -6,9 +6,7 @@
 # column B above) Line 61163 divided by 365 =". Each is taken as the form takes it, a column total.
 # Lines 20 and 21 are left blank when not given, and the steps that read them take blank as 0 (line
 # 21 as the form says, "if not received, enter 0"). Line 24 is 0 when not given, as the other count
-# inputs are, so a filer who gives school taxes but no days claims nothing. Line 24 prints at most
-# the days in the year: Note 1, "Enter the number of days in the year that you qualified to claim the
-# credit for this property".
+# inputs are, so a filer who gives school taxes but no days claims nothing.
 form:
   name: ca-mb/mb479
 inputs:
@@ -29,7 +27,6 @@ inputs:
   - name: ca-mb/mb479_days_at_address_line_24
     title: "Number of days at address"
     reference: "24"
-    maximum: days_in_tax_year
     required: false
     default: "0"
     basis: 'Line 24: Number of days at address (total of column B above) Line 61163'

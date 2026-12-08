@@ -12,7 +12,6 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InvalidManifestError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.take_home import (
-    Bound,
     FigureReference,
     FigureValue,
     Totals,
@@ -126,34 +125,3 @@ def test_a_benefit_the_form_gives_no_title_is_refused() -> None:
         FigureReference("ca-on/return", "ca-on/average_tax_rate").read_benefit(
             sheets, manifest.kinds
         )
-
-
-@pytest.mark.parametrize(
-    ("text", "tax_year", "want"),
-    [
-        ("1900", 2025, "1900"),
-        ("0.5", 2025, "0.5"),
-        ("tax_year", 2025, "2025"),
-        ("tax_year", 2024, "2024"),
-        ("days_in_tax_year", 2025, "365"),
-        ("days_in_tax_year", 2024, "366"),
-    ],
-)
-def test_a_bound_is_resolved_for_the_tax_year(text: str, tax_year: int, want: str) -> None:
-    assert Bound.of(text).at(tax_year) == D(want)
-
-
-def test_a_bound_that_is_neither_a_decimal_nor_a_named_value_is_refused() -> None:
-    with pytest.raises(InvalidManifestError, match="bound"):
-        Bound.of("days_in_year")
-
-
-@pytest.mark.parametrize("text", ["NaN", "Infinity", "-Infinity", "1e5", "+5", " 5 ", "1_0"])
-def test_a_bound_that_is_not_a_finite_decimal_is_refused(text: str) -> None:
-    with pytest.raises(InvalidManifestError, match="bound"):
-        Bound.of(text)
-
-
-def test_a_bound_written_in_other_digits_is_refused() -> None:
-    with pytest.raises(InvalidManifestError, match="bound"):
-        Bound.of("٣")

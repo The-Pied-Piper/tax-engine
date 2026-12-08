@@ -35,7 +35,7 @@ from tax_engine.domain.manifest import (
     Manifest,
 )
 from tax_engine.domain.registry import Namespace
-from tax_engine.domain.take_home import Bound, FigureReference, TakeHomeFigures
+from tax_engine.domain.take_home import FigureReference, TakeHomeFigures
 from tax_engine.domain.unit import Unit, UnitRegistry
 
 _MANIFEST_KEYS = frozenset(
@@ -61,17 +61,7 @@ _OPTIONAL_FORM_KEYS = frozenset(
 )
 _IMPORTED_PART_KEYS = frozenset({"form", "capabilities", "inputs"})
 _OPTIONAL_INPUT_KEYS = frozenset(
-    {
-        "default",
-        "basis",
-        "title",
-        "reference",
-        "unit",
-        "position",
-        "whole_cents",
-        "minimum",
-        "maximum",
-    }
+    {"default", "basis", "title", "reference", "unit", "position", "whole_cents"}
 )
 _DEFAULT_FORM = "return"
 _CAPABILITY_KEYS = frozenset({"name", "produces"})
@@ -804,8 +794,6 @@ class YamlJurisdictionSource:
         unit = fields.optional_field("unit")
         position = fields.optional_field("position")
         whole_cents = fields.optional_field("whole_cents")
-        minimum = fields.optional_field("minimum")
-        maximum = fields.optional_field("maximum")
         return InputDeclaration(
             name=name,
             required=required.require_boolean(),
@@ -816,8 +804,6 @@ class YamlJurisdictionSource:
             unit=None if unit is None else unit.require_non_empty_string(),
             position=None if position is None else position.require_integer(),
             whole_cents=False if whole_cents is None else whole_cents.require_boolean(),
-            minimum=None if minimum is None else Bound.of(minimum.require_non_empty_string()),
-            maximum=None if maximum is None else Bound.of(maximum.require_non_empty_string()),
         )
 
     @staticmethod

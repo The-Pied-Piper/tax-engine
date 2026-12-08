@@ -111,9 +111,7 @@ class TakeHomeService:
             )
         return TakeHomeInputsResult(
             tuple(
-                self._input(
-                    declaration.read(manifest.kinds, manifest.units_by_name, request.tax_year)
-                )
+                self._input(declaration.read(manifest.kinds, manifest.units_by_name))
                 for declaration in manifest.inputs
             )
         )
@@ -125,8 +123,6 @@ class TakeHomeService:
             reference=value.reference,
             kind=value.answer,
             unit=None if value.unit is None else self._text.unit(value.unit),
-            minimum=value.minimum,
-            maximum=value.maximum,
             optional=value.optional,
         )
 

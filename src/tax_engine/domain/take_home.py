@@ -8,12 +8,10 @@ figures taken off share one unit, and the total and the take-home are plain sums
 
 from __future__ import annotations
 
-import re
-from calendar import isleap
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Any, ClassVar, Literal
+from typing import Any, Literal
 
 from tax_engine.domain.artifact import Artifact, ArtifactKind, ArtifactRegistry
 from tax_engine.domain.errors import InvalidManifestError
@@ -105,43 +103,6 @@ class FigureReference:
         return BenefitValue(title, sheet.reference(label), value.amount, value.unit)
 
 
-@dataclass(frozen=True, slots=True)
-class Bound:
-    """One end of an input's range: a decimal, or a named value resolved for the tax year.
-
-    The named values are `tax_year` and `days_in_tax_year` (365, or 366 in a leap year).
-    """
-
-    value: Decimal | None
-    name: str | None
-
-    TAX_YEAR: ClassVar[str] = "tax_year"
-    DAYS_IN_TAX_YEAR: ClassVar[str] = "days_in_tax_year"
-
-    @classmethod
-    def of(cls, text: str) -> Bound:
-        """The bound written as `text`: a decimal, or one of the two named values.
-
-        Raises InvalidManifestError for anything else.
-        """
-        if text in (cls.TAX_YEAR, cls.DAYS_IN_TAX_YEAR):
-            return cls(None, text)
-        number = Decimal(text) if re.fullmatch(r"[0-9]+(\.[0-9]+)?", text) else None
-        if number is None:
-            raise InvalidManifestError(
-                f"bound {text!r} is neither a decimal nor {cls.TAX_YEAR} or {cls.DAYS_IN_TAX_YEAR}"
-            )
-        return cls(number, None)
-
-    def at(self, tax_year: int) -> Decimal:
-        """The number this bound is in `tax_year`."""
-        if self.value is not None:
-            return self.value
-        if self.name == self.TAX_YEAR:
-            return Decimal(tax_year)
-        return Decimal(366 if isleap(tax_year) else 365)
-
-
 def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
     """The name of the kind of value `kind` takes, as an input lists it."""
     names: tuple[tuple[type[ArtifactKind[Any]], AnswerType], ...] = (
@@ -160,7 +121,7 @@ def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
 
 @dataclass(frozen=True, slots=True)
 class InputValue:
-    """An input as listed: what its form declares of it, with its range resolved for a tax year.
+    """An input as listed: what its form declares of it.
 
     `answer` is the kind of value it takes: `count`, `amount`, `rate`, `text`, `digits` or
     `record_list`.
@@ -171,8 +132,6 @@ class InputValue:
     reference: str | None
     answer: AnswerType
     unit: Unit | None
-    minimum: Decimal | None
-    maximum: Decimal | None
     optional: bool
 
 

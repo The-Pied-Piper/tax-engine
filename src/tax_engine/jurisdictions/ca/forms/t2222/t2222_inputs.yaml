@@ -9,9 +9,6 @@
 # resident living alone in their own dwelling, with no trips, which is what a salary-only caller from
 # a territory is. The guide limits line 2 to "the days you used to calculate your basic residency
 # amount", so line 2 days above line 1 days are refused (t2222_line_2.yaml), never capped.
-# The form prints the days as days "in the year" ("Claim this amount for the number of days in the
-# year that you lived in a prescribed zone"), so both inputs print the days in the tax year as their
-# maximum.
 # Line 4 and line 67507: "If you worked at a special work site, enter the amount from box 31 of your
 # T4 slip or box 124 of your T4A slip that represents the non-taxable benefits for board and lodging
 # at the special work site. The special work site must be located within 30 kilometres from the
@@ -30,14 +27,12 @@ inputs:
   - name: ca/t2222_line_1_days
     title: "Enter the number of days you lived in a prescribed northern zone in 2025."
     reference: "1"
-    maximum: days_in_tax_year
     required: false
     default: "365"
     basis: "Line 1: Enter the number of days you lived in a prescribed northern zone in 2025. multiplied by $11.00"
   - name: ca/t2222_line_2_days
     title: "Enter the number of days you qualify for the additional residency amount in 2025."
     reference: "2"
-    maximum: days_in_tax_year
     required: false
     default: "365"
     basis: "Line 2: Enter the number of days you qualify for the additional residency amount in 2025. multiplied by $11.00. Additional residency amount: Claim this amount for the days you used to calculate your basic residency amount if you maintained and lived in a dwelling in the prescribed zone during that time and you are the only person claiming the basic residency amount for living in that same dwelling for that period"
