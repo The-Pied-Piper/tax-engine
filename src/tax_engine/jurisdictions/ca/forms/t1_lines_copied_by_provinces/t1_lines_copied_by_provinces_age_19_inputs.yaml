@@ -1,0 +1,21 @@
+# T1 (5006-R, 2025) inputs a salary-only caller does not give: whether the filer had a spouse or
+# common-law partner at the end of the year (T1 "Marital status on December 31, 2025", Box 1
+# Married, Box 2 Living common-law) and whether they were a parent. A filer under 19 can still
+# claim the BC sales tax credit (BC479 line 9) and the Manitoba personal tax credit (MB479 line 7)
+# when either applies (BC guide 5010-PC: "You are 19 years of age or older, or married or in a
+# common-law partnership, or a parent of a child"; Manitoba guide 5007-PC: "You had a spouse or common-law
+# partner / You were a parent"). Each is a yes or no, 1 or 0, entered once here and read by every
+# form that asks; a blank is read as 0.
+form:
+  name: ca/t1_lines_copied_by_provinces
+inputs:
+  - name: ca/spouse_or_common_law_partner_on_december_31
+    title: "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; BC guide 5010-PC: "You had a spouse or common-law partner"; Manitoba guide 5007-PC: "You had a spouse or common-law partner".'
+  - name: ca/parent_of_a_child
+    title: "Parent of a child (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'BC guide 5010-PC: "You were a parent of a child"; Manitoba guide 5007-PC: "You were a parent".'

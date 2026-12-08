@@ -22,8 +22,8 @@
 # couple, no months paid to a non-arm's length party) are answered by the filer in the months entered on line 37. A
 # salary-only caller gives no months, so line 44 is 0.00 at every salary.
 # Steps 4 and 5 count the guide's age rule, the same one line 9 reads: "You are 19 years of age or older, or married or in a
-# common-law partnership, or a parent of a child" (CRA 5010-PC). The engine models a filer with no spouse or child, so a
-# filer under 19 gets 0.00 (spouse and parent are not modelled). Step 4 is core/first_record_count: the T1's "aged 19 or
+# common-law partnership, or a parent of a child" (CRA 5010-PC). A filer under 19 gets 0.00 unless the T1's
+# optional spouse and parent answers (folded into the flag) say they had a spouse or were a parent. Step 4 is core/first_record_count: the T1's "aged 19 or
 # older" flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`, worked out once from the year of birth; blank passes on and
 # is read as 1 by step 5, so a request that leaves the year out is unchanged; not a line of the form). Step 5 is
 # core/times_count: the result of step 3 times the flag is line 44.
