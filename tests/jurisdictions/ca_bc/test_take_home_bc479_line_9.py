@@ -7,8 +7,9 @@ core/credit_amount.
 The form prints no age condition. The BC guide, CRA 5010-PC (Form BC479, Sales tax credit): "You
 can claim this credit if, on December 31, 2025, you were a resident of British Columbia and you
 met any of the following conditions: You were 19 years of age or older / You had a spouse or
-common-law partner / You were a parent of a child". The engine models a filer with no spouse or
-child, so a filer under 19 at the end of the year has no credit: line 9 is 0.00. The year of birth
+common-law partner / You were a parent of a child". A filer under 19 at
+the end of the year has no credit, line 9 is 0.00, unless the optional answers say they had a
+spouse or common-law partner or were a parent. The year of birth
 is the T1's optional `ca/birth_year`; a request that leaves it out claims the credit in full. The
 cutoff year is 2006 for 2025 and 2007 for 2026 (age 19 on 31 December; 2026 is provisional).
 
@@ -26,7 +27,12 @@ import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    PARENT_OF_A_CHILD,
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_BASIC_SALES_TAX_CREDIT_LINE_9
 from tests.federal_forms import form_part_names
@@ -53,8 +59,18 @@ FORM = dedent("""\
     """)
 
 
-def _line_9(take_home_service: TakeHomeService, year: int, birth_year: int | None) -> Decimal:
+def _line_9(
+    take_home_service: TakeHomeService,
+    year: int,
+    birth_year: int | None,
+    spouse: int | None = None,
+    parent: int | None = None,
+) -> Decimal:
     given = () if birth_year is None else (Artifact(BIRTH_YEAR, birth_year),)
+    if spouse is not None:
+        given = (*given, Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+    if parent is not None:
+        given = (*given, Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-BC"), year, given)
     )
@@ -91,6 +107,26 @@ def test_the_cutoff_year_moves_with_the_tax_year(
     take_home_service: TakeHomeService, year: int, birth_year: int, expected: str
 ) -> None:
     assert _line_9(take_home_service, year, birth_year) == D(expected)
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (None, 1), (1, 1), (1, 0)])
+def test_line_9_is_the_printed_claim_for_a_filer_under_19_with_a_spouse_or_a_child(
+    take_home_service: TakeHomeService, year: int, spouse: int | None, parent: int | None
+) -> None:
+    assert _line_9(take_home_service, year, year - 17, spouse, parent) == D("75.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_line_9_is_zero_for_a_filer_under_19_who_answers_no_to_both(
+    take_home_service: TakeHomeService, year: int
+) -> None:
+    assert _line_9(take_home_service, year, year - 17, 0, 0) == D("0.00")
+
+
+def test_line_9_refuses_a_spouse_answer_above_1(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _line_9(take_home_service, 2025, 2008, 2, None)
 
 
 def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:

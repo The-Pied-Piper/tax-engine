@@ -6,10 +6,11 @@ Form text (CRA 5007-tc-25e.txt): "Line 7: Basic credit 195.00". The amount is th
 The form prints no age condition. The Manitoba guide, CRA 5007-PC (Form MB479, Personal tax
 credit): "If you were under 19 years of age at the end of the year, you can only claim this credit
 if one of the following applies to you: You had a spouse or common-law partner / You were a parent
-/ You can claim the Manitoba homeowners affordability tax credit on your 2025 return". The engine
-models a filer with no spouse, child or property, so a filer under 19 at the end of the year has no
-credit: line 7 is 0.00. The year of birth is the T1's optional `ca/birth_year`; a request that
-leaves it out claims the credit in full. The cutoff year is 2006 (age 19 on 31 December 2025);
+/ You can claim the Manitoba homeowners affordability tax credit on your 2025 return". A filer under
+19 at the end of the year has no credit, line 7 is 0.00, unless the optional answers say they had a
+spouse or common-law partner or were a parent (the homeowners credit is not modelled here). The
+year of birth is the T1's optional `ca/birth_year`; a request that leaves it out claims the credit
+in full. The cutoff year is 2006 (age 19 on 31 December 2025);
 the 2026 cutoff is in the end-to-end test.
 
 The test composes the real line 7 part and the T1 forms it reads over a test-local form declaration
@@ -25,6 +26,10 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    PARENT_OF_A_CHILD,
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_mb.catalog import MB479_BASIC_CREDIT_LINE_7
 from tests.jurisdictions.ca_mb import age_support as s
@@ -37,8 +42,18 @@ LINES = ("mb479_line_7.yaml",)
 LINE_7 = "ca-mb/mb479_basic_credit_line_7"
 
 
-def _line_7(tmp_path: Path, salary: str, year: int | None) -> Decimal:
+def _line_7(
+    tmp_path: Path,
+    salary: str,
+    year: int | None,
+    spouse: int | None = None,
+    parent: int | None = None,
+) -> Decimal:
     given = () if year is None else (Artifact(BIRTH_YEAR, year),)
+    if spouse is not None:
+        given = (*given, Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+    if parent is not None:
+        given = (*given, Artifact(PARENT_OF_A_CHILD, parent))
     return s.value(s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_7,), given), LINE_7)
 
 
@@ -56,6 +71,17 @@ def test_line_7_is_zero_when_under_19_at_the_end_of_2025(
     tmp_path: Path, salary: str, year: int
 ) -> None:
     assert _line_7(tmp_path, salary, year) == D("0.00")
+
+
+@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (None, 1), (1, 1), (1, 0)])
+def test_line_7_is_the_printed_claim_for_a_filer_under_19_with_a_spouse_or_a_parent(
+    tmp_path: Path, spouse: int | None, parent: int | None
+) -> None:
+    assert _line_7(tmp_path, "10000", 2009, spouse, parent) == D("195.00")
+
+
+def test_line_7_is_zero_for_a_filer_under_19_who_answers_no_to_both(tmp_path: Path) -> None:
+    assert _line_7(tmp_path, "10000", 2009, 0, 0) == D("0.00")
 
 
 def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:
