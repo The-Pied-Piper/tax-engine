@@ -165,7 +165,7 @@ def _benefits(salary: str, dependant: int, child: int) -> tuple[Decimal, Decimal
     return cwb, premium
 
 
-# Hand-computed from the printed lines, 2025 (ticket #2245). Net income for 5005-S6 line 23 is the
+# Hand-computed from the printed lines, 2025. Net income for 5005-S6 line 23 is the
 # salary less the enhanced QPP deduction (1% of the salary over 3,500): 4,985.00, 14,885.00 and
 # 29,735.00. Schedule P line 52 (TP-1 line 275) also takes off the work deduction (6% of the salary,
 # at most 1,420): 4,685.00, 13,985.00 and 28,315.00.
