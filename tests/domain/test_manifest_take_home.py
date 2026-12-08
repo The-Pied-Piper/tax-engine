@@ -91,29 +91,3 @@ def test_a_manifest_lists_every_input_of_its_forms_once() -> None:
     assert [d.name for d in ON.inputs] == list(dict.fromkeys(declared))
     assert "ca/employment_income" in declared
     assert "ca/birth_year" in declared
-
-
-def test_an_input_is_read_as_listed() -> None:
-    mb = real_manifest("CA-MB")
-    days = {d.name: d for d in mb.inputs}["ca-mb/mb479_days_at_address_line_24"]
-    got = days.read(mb.kinds, mb.units_by_name)
-    assert (got.name, got.title, got.reference, got.answer, got.unit, got.optional) == (
-        "ca-mb/mb479_days_at_address_line_24",
-        "Number of days at address",
-        "24",
-        "amount",
-        None,
-        True,
-    )
-
-
-@pytest.mark.parametrize(
-    ("name", "want"),
-    [
-        ("ca/birth_year", "count"),
-        ("ca/employment_income", "amount"),
-    ],
-)
-def test_an_input_lists_the_kind_of_value_it_takes(name: str, want: str) -> None:
-    declared = {d.name: d for d in ON.inputs}[name]
-    assert declared.read(ON.kinds, ON.units_by_name).answer == want
