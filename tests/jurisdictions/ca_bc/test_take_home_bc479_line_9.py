@@ -129,6 +129,11 @@ def test_line_9_refuses_a_spouse_answer_above_1(take_home_service: TakeHomeServi
         _line_9(take_home_service, 2025, 2008, 2, None)
 
 
+def test_line_9_refuses_a_parent_answer_above_1(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _line_9(take_home_service, 2025, 2008, None, 2)
+
+
 def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:
     part = yaml.safe_load((BC_PARTS / "bc479_line_9.yaml").read_text(encoding="utf-8"))
 

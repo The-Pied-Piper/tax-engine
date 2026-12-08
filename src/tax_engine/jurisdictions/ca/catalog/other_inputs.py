@@ -173,8 +173,7 @@ SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
 """Spouse or common-law partner on December 31, 2025, T1 "Marital status on December 31, 2025" Box 1
 Married, Box 2 Living common-law: the caller's count, 1 for box 1 or box 2 and 0 for any other. It
 is entered once, in the form `ca/t1_lines_copied_by_provinces`, and read by every form that asks
-whether the filer had a spouse or common-law partner at the end of the year. A spouse or
-common-law partner who died in the year is entered as 0."""
+whether the filer had a spouse or common-law partner at the end of the year."""
 
 SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31_CHECKED = CountKind.declare(
     CATALOG, "spouse_or_common_law_partner_on_december_31_checked", non_negative=True
