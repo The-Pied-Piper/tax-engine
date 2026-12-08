@@ -15,16 +15,16 @@
 # itself prints no such number). ca/count_by_conditions reads the months of line 37 against the
 # `ca-bc/renters_credit_conditions` dataset, a blank read as 0 months, and gives 1 for six months or
 # more, else 0.
-# Step 3 is the form's own gate: a filer under six months does not qualify, so line 44 is the printed
+# Step 3 is the form's own gate (its result is the claim; step 5 gives line 44): a filer under six months does not qualify, so line 44 is the printed
 # "0" (the `ca-bc/renters_credit_zero` dataset, through core/credit_amount) and the amount of step 1
 # is not claimed. core/choose_by_count chooses by the count of step 2. The count and the "0" have
 # plain-words titles, as the sentence of line 44 names them. The guide's other eligibility
-# rules (age, residence at the end of December, one claim for a couple, no months paid to a
+# rules (residence at the end of December, one claim for a couple, no months paid to a
 # non-arm's length party) are answered by the filer in the months entered on line 37. A salary-only
 # caller gives no months, so line 44 is 0.00 at every salary.
 # Step 4 and 5 count the guide's age rule, the same one line 9 reads: "You are 19 years of age or older, or married or in a
 # common-law partnership, or a parent of a child" (CRA 5010-PC). The engine models a filer with no spouse or child, so a filer
-# under 19 gets 0.00. Step 4 is core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.
+# under 19 gets 0.00 (spouse and parent are not modelled). Step 4 is core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.
 # age_19_or_older`, worked out once from the year of birth; blank passes on and is read as 1 by step 5, so a request that leaves
 # the year out is unchanged; not a line of the form). Step 5 is core/times_count: the result of step 3 times the flag is line 44.
 form:

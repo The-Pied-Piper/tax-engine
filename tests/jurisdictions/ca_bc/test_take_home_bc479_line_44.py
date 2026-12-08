@@ -197,10 +197,8 @@ def test_line_44_is_zero_for_a_filer_under_19_at_the_end_of_the_year(
     assert str(_value(sheet, LINE_44)) == "0.00"
 
 
-@pytest.mark.parametrize("birth_year", [2006 - 1, 1990, 1955])
-def test_line_44_is_the_credit_for_a_filer_19_or_older_and_for_a_blank_year(
-    tmp_path: Path, birth_year: int
-) -> None:
+@pytest.mark.parametrize("birth_year", [2006, 2005, 1990, 1955])
+def test_line_44_is_the_credit_for_a_filer_19_or_older(tmp_path: Path, birth_year: int) -> None:
     sheet = _sheet(tmp_path, "17000", Artifact(MONTHS, 12), Artifact(BIRTH_YEAR, birth_year))
 
     assert str(_value(sheet, LINE_44)) == "400.00"
