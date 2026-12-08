@@ -5,9 +5,10 @@
 #
 # Quebec has two returns: the federal T1 for Quebec residents (CRA 5005-R, whose line numbers shift
 # by one after line 49) and Revenu Quebec's TP-1. Both are built as Quebec's own form parts, so
-# `ca/t1_taxable_income` and `ca/t1_tax_and_credits` are not imported. Schedules 8 and 6 and the EI
+# `ca/t1_taxable_income` and `ca/t1_tax_and_credits` are not imported. Schedule 8 and the EI
 # form (T2204) are the shared federal forms; each gets its Quebec `datasets` swap from its own
-# ticket (Schedule 8's is in place below).
+# ticket (Schedule 8's is in place below). Schedule 6 (5005-S6) is Quebec's own form
+# (`ca-qc/schedule_6`, the `schedule_6*.yaml` parts beside this one), not an import.
 #
 # The `outputs` list is set by the Quebec return summary ticket (`return.yaml`). Quebec is listed in
 # `registrations.JURISDICTIONS`: every listed jurisdiction is composed by
@@ -59,15 +60,6 @@ imports:
     datasets:
       ca/cpp_line_11_base_contribution: ca-qc/qpp_line_11_base_contribution
       ca/cpp_not_70_or_older_all_year_conditions: ca-qc/qpp_not_73_or_older_conditions
-  # Quebec prints its own Schedule 6 (5005-S6): the shared form reads the Quebec figures of lines 17,
-  # 19, 21, 24 and 26 (no eligible spouse or dependant) instead of the federal ones.
-  - form: ca/schedule_6
-    datasets:
-      ca/cwb_base_amount: ca-qc/cwb_base_amount
-      ca/cwb_rate: ca-qc/cwb_rate
-      ca/cwb_maximum: ca-qc/cwb_maximum
-      ca/cwb_reduction_threshold: ca-qc/cwb_reduction_threshold
-      ca/cwb_reduction_rate: ca-qc/cwb_reduction_rate
   # Quebec's EI rate is 1.31% (T2204 line 11, 5005-S10 line 19): the shared T2204 reads the Quebec dataset.
   - form: ca/t2204
     datasets:

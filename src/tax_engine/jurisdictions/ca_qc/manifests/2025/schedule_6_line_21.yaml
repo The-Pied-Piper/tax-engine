@@ -1,0 +1,35 @@
+# Schedule 6 (5005-S6, 2025) line 21: "If you did not have an eligible spouse or an eligible
+# dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible dependant,
+# enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse, enter
+# $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23." The
+# spouse columns are left out (owner ruling, 19 Nov 2026), so the two printed figures that apply are
+# $3,812.06 and $2,044.00. Each is a dataset figure claimed whole by core/credit_amount;
+# core/choose_by_count picks the $2,044.00 when the checked answer of line 38100 is 1, else the
+# $3,812.06. No salary reaches this line. Line 22 takes the lesser of line 20 and it.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/credit_amount
+    title: "Maximum with no eligible dependant"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_maximum
+    produces:
+      output: ca-qc/cwb_maximum
+  - name: core/credit_amount
+    title: "Maximum with an eligible dependant"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_maximum_with_eligible_dependant
+    produces:
+      output: ca-qc/cwb_maximum_with_eligible_dependant
+  - name: core/choose_by_count
+    title: "Maximum benefit"
+    reference: "21"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      when_none: ca-qc/cwb_maximum
+      when_any: ca-qc/cwb_maximum_with_eligible_dependant
+    produces:
+      output: ca-qc/cwb_maximum_line_21

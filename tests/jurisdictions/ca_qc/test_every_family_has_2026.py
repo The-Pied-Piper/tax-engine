@@ -27,6 +27,7 @@ CARRIED_FORWARD_FAMILIES = [
     "cent_rounding",
     "cwb_base_amount",
     "cwb_rate",
+    "cwb_rate_with_eligible_dependant",
     "cwb_reduction_rate",
     "exact_rounding",
     "schedule_b_line_20_conditions",
@@ -56,6 +57,7 @@ CARRIED_FORWARD_FAMILIES = [
     "tp1_zero_line_474_475",
     "work_chart_201_rate",
     "work_premium_rate",
+    "work_premium_rate_designated_child",
     "work_premium_reduction_rate",
     "work_premium_supplement_amount",
 ]

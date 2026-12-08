@@ -5,7 +5,8 @@ https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-25e.txt):
 "Line 161 and line 45300: Canada workers benefit (CWB) (complete Schedule 6)"; Schedule 6 (5005-S6)
 line 28: "Line 22 minus line 27 (if negative, enter "0") If you are not completing Step 3, enter
 this amount on line 45300 of your return."
-The amount is Schedule 6 line 28 with the Quebec dataset swaps, read by one core/record_total. The
+The amount is line 28 of Quebec's own Schedule 6 (`ca-qc/schedule_6`), read by one
+core/record_total. The
 figures at 20,000, 70,000 and 200,000 are hand-computed from the printed forms, not a CRA example.
 """
 
@@ -14,10 +15,11 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
+import yaml
 
 from tax_engine.jurisdictions.ca_qc.catalog import CWB_LINE_161
 from tests.jurisdictions.ca_qc.basic_personal_amount_support import sheets
-from tests.jurisdictions.ca_qc.conftest import TakeHomeService
+from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.kinds import non_negative
 
 D = Decimal
@@ -44,3 +46,13 @@ def test_a_low_salary_gets_the_working_income_part(take_home_service: TakeHomeSe
 
 def test_the_line_161_kind_is_non_negative() -> None:
     assert non_negative(CWB_LINE_161) is True
+
+
+def test_line_161_reads_line_28_of_the_quebec_schedule_6() -> None:
+    part = yaml.safe_load(
+        (QUEBEC_PARTS / "t1_tax_and_credits_line_45300.yaml").read_text(encoding="utf-8")
+    )
+
+    (step,) = part["capabilities"]
+    assert step["consumes"] == {"records": "ca-qc/schedule_6.cwb_benefit_line_28"}
+    assert step["produces"] == {"output": "ca-qc/cwb_line_161"}

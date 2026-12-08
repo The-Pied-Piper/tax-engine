@@ -1,0 +1,14 @@
+# Schedule 6 (5005-S6, 2025) line 38100's input, the eligible dependant answer, which a salary-only
+# caller may leave out. Step 2 prints: "Line 38100: Do you have an eligible dependant? 1 Yes or
+# 2 No". The answer is a count, 1 for yes and 0 for no, taken as the form takes it: it is not the
+# Schedule P designated child (line 50) and not the Schedule K dependent child count, whose sets of
+# children differ. A caller who gives no answer gets the default 0, no eligible dependant.
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_eligible_dependant_line_38100
+    title: "Do you have an eligible dependant?"
+    reference: "38100"
+    required: false
+    default: "0"
+    basis: "Line 38100: Do you have an eligible dependant? 1 Yes or 2 No"

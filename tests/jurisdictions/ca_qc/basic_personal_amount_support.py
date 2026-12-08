@@ -16,7 +16,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import real_import
+from tests.jurisdictions.ca_qc.support import real_import, schedule_6_parts
 
 D = Decimal
 T1_FORM = "ca-qc/t1_taxable_income"
@@ -178,6 +178,7 @@ STEP_4_PARTS = (
 )
 PARTS = (
     *PPIP_PARTS,
+    *schedule_6_parts(),
     "t1_taxable_income.yaml",
     *STEP_3_PARTS,
     *STEP_4_PARTS,
@@ -197,7 +198,6 @@ HEADER = (
     imports:
     """)
     + real_import("ca/schedule_8")
-    + real_import("ca/schedule_6")
     + real_import("ca/t2204")
 )
 # The real tax and credits declaration is the form; the real T1 declaration is the first part.

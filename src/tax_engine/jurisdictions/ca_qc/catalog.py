@@ -1775,6 +1775,274 @@ REFUNDABLE_QUEBEC_ABATEMENT_LINE_156 = AmountKind.declare(
 (`t1_tax_and_credits_line_44000.yaml`); the total credits of line 171 add it, and the Quebec return
 summary reads it."""
 
+CWB_ELIGIBLE_DEPENDANT_LINE_38100 = CountKind.declare(
+    CATALOG, "cwb_eligible_dependant_line_38100", non_negative=True
+)
+"""Eligible dependant answer, Schedule 6 (5005-S6) line 38100 "Do you have an eligible dependant? 1
+Yes or 2 No": 1 for yes, 0 for no, read as 0 (no eligible dependant) when the caller gives no
+answer.
+
+It is not the Schedule P designated child (line 50) nor the Schedule K dependent child count: the
+sets of children differ."""
+
+CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
+    CATALOG, "cwb_eligible_dependant_checked_line_38100", non_negative=True
+)
+"""Eligible dependant answer, checked, Schedule 6 (5005-S6) line 38100 "Do you have an eligible
+dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
+19, 21 and 24 choose by it."""
+
+CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
+"""Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income
+from line 10100 and line 10400 of the return": the employment income and the other employment income
+added (line 10400 reads as 0 when the filer has none)."""
+
+CWB_EMPLOYMENT_INCOME_LINE_10100 = AmountKind.declare(
+    CATALOG, "cwb_employment_income_line_10100", non_negative=True
+)
+"""Employment income from line 10100, Schedule 6 (5005-S6) line 1 "Employment income and other
+employment income from line 10100 and line 10400 of the return": the T1 line, read as the form's
+export."""
+
+CWB_OTHER_EMPLOYMENT_INCOME_LINE_10400 = AmountKind.declare(
+    CATALOG, "cwb_other_employment_income_line_10400", non_negative=True
+)
+"""Other employment income from line 10400, Schedule 6 (5005-S6) line 1 "Employment income and other
+employment income from line 10100 and line 10400 of the return": the T1 line, read as the form's
+export."""
+
+CWB_UCCB_INCOME_LINE_11700 = AmountKind.declare(
+    CATALOG, "cwb_uccb_income_line_11700", non_negative=True
+)
+"""UCCB income from line 11700, Schedule 6 (5005-S6) line 11 "Total of UCCB (line 11700 of the
+return) and RDSP income (line 12500 of the return)": the T1 line, read as the form's export."""
+
+CWB_RDSP_INCOME_LINE_12500 = AmountKind.declare(
+    CATALOG, "cwb_rdsp_income_line_12500", non_negative=True
+)
+"""RDSP income from line 12500, Schedule 6 (5005-S6) line 11 "Total of UCCB (line 11700 of the
+return) and RDSP income (line 12500 of the return)": the T1 line, read as the form's export."""
+
+CWB_UCCB_REPAYMENT_LINE_21300 = AmountKind.declare(
+    CATALOG, "cwb_uccb_repayment_line_21300", non_negative=True
+)
+"""UCCB repayment from line 21300, Schedule 6 (5005-S6) line 9 "Total of universal child care
+benefit (UCCB) repayment (line 21300 of the return) and registered disability savings plan (RDSP)
+income repayment (included on line 23200 of the return)": the T1 line, read as the form's export."""
+
+CWB_RDSP_INCOME_REPAYMENT_LINE_23200 = AmountKind.declare(
+    CATALOG, "cwb_rdsp_income_repayment_line_23200", non_negative=True
+)
+"""RDSP income repayment from line 23200, Schedule 6 (5005-S6) line 9 "Total of universal child care
+benefit (UCCB) repayment (line 21300 of the return) and registered disability savings plan (RDSP)
+income repayment (included on line 23200 of the return)": the T1 line, read as the form's export."""
+
+CWB_UCCB_AND_RDSP_REPAYMENT_LINE_9 = AmountKind.declare(
+    CATALOG, "cwb_uccb_and_rdsp_repayment_line_9", non_negative=True
+)
+"""Repayments, Schedule 6 (5005-S6) line 9 "Total of universal child care benefit (UCCB) repayment
+(line 21300 of the return) and registered disability savings plan (RDSP) income repayment (included
+on line 23200 of the return)": the sum of the two T1 line exports, added into line 10."""
+
+UCCB_AND_RDSP_INCOME = AmountKind.declare(CATALOG, "uccb_and_rdsp_income", non_negative=True)
+"""UCCB and RDSP income, Schedule 6 (5005-S6) line 11 "Total of UCCB (line 11700 of the return) and
+RDSP income (line 12500 of the return)": the sum of the two T1 line exports, added into line 12."""
+
+WORKING_INCOME = AmountKind.declare(CATALOG, "working_income", non_negative=True)
+"""Working income, Schedule 6 (5005-S6) line 5 "Add lines 1 to 4. Enter the result, even if it is
+"0". Working income": column 1 ("You") only, with line 1 alone; lines 2 to 4 are not built.
+
+Column 2 (the eligible spouse) is left out with the spouse lines."""
+
+CWB_NET_INCOME_LINE_7 = AmountKind.declare(CATALOG, "cwb_net_income_line_7")
+"""Net income, Schedule 6 (5005-S6) line 7 "Net income from line 23600 of the return (or the amount
+you would have entered if the instructions on line 23600 said "if negative, show in brackets")": the
+Quebec T1 net income before its floor, so the kind is signed. Column 1 ("You") only."""
+
+CWB_NET_INCOME_TOTAL_LINE_10 = AmountKind.declare(CATALOG, "cwb_net_income_total_line_10")
+"""Total of net incomes, Schedule 6 (5005-S6) line 10 "Add lines 7 to 9.": line 7 plus line 9 (line
+8, the net exempt income earned on a reserve, is not built). The form prints no floor, so the kind
+is signed."""
+
+CWB_NET_INCOME_LESS_UCCB_RDSP_LINE_12 = AmountKind.declare(
+    CATALOG, "cwb_net_income_less_uccb_rdsp_line_12", non_negative=True
+)
+"""Net income less UCCB and RDSP, Schedule 6 (5005-S6) line 12 "Line 10 minus line 11 (if negative,
+enter "0")": line 11 is the total of the UCCB and the RDSP income of the T1."""
+
+CWB_FAMILY_WORKING_INCOME = AmountKind.declare(
+    CATALOG, "cwb_family_working_income", non_negative=True
+)
+"""Family working income, Schedule 6 (5005-S6) line 6 "Add the amounts from line 5 in columns 1 and
+2. Enter this amount on line 16. Family working income": line 5 of column 1 alone; column 2 is left
+out with the spouse lines."""
+
+CWB_FAMILY_NET_INCOME_LINE_13 = AmountKind.declare(
+    CATALOG, "cwb_family_net_income_line_13", non_negative=True
+)
+"""Family net income, Schedule 6 (5005-S6) line 13 "Add the amounts from line 12 in columns 1 and 2.
+If you had an eligible spouse, continue at line 14; if not, continue at line 15.": line 12 of column
+1 alone; column 2 is left out with the spouse lines."""
+
+ADJUSTED_FAMILY_NET_INCOME = AmountKind.declare(CATALOG, "adjusted_family_net_income")
+"""Adjusted family net income, Schedule 6 (5005-S6) line 15 "Line 13 minus line 14 Enter this amount
+on line 23 and line 35. Adjusted family net income": line 13, as line 14 (secondary earner
+exemption) needs an eligible spouse and is left out. Signed: the form prints no "if negative, enter
+0" on this line."""
+
+CWB_BASE_AMOUNT = AmountKind.declare(CATALOG, "cwb_base_amount", non_negative=True)
+"""Base amount, Schedule 6 (5005-S6) line 17 "If you had an eligible spouse or you had both an
+eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.": the printed $2,400
+(the same with or without an eligible dependant when there is no spouse), a dataset figure, claimed
+whole."""
+
+CWB_WORKING_INCOME_OVER_BASE_AMOUNT = AmountKind.declare(
+    CATALOG, "cwb_working_income_over_base_amount", non_negative=True
+)
+"""Working income over the base amount, Schedule 6 (5005-S6) line 18 "Line 16 minus line 17 (if
+negative, enter "0")": line 16 (a copy of line 6) less line 17, floored at zero."""
+
+CWB_RATE = AmountKind.declare(CATALOG, "cwb_rate", non_negative=True)
+"""Rate with no eligible dependant, Schedule 6 (5005-S6) line 19 "If you had an eligible dependant
+but did not have an eligible spouse, enter 20%. If you had both an eligible spouse and an eligible
+dependant, enter 23.9%. If not, enter 37.3%.": the printed 37.3%, read as a rate; line 19 chooses it
+when the answer to line 38100 is no."""
+
+CWB_RATE_WITH_ELIGIBLE_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_rate_with_eligible_dependant", non_negative=True
+)
+"""Rate with an eligible dependant, Schedule 6 (5005-S6) line 19 "If you had an eligible dependant
+but did not have an eligible spouse, enter 20%. If you had both an eligible spouse and an eligible
+dependant, enter 23.9%. If not, enter 37.3%.": the printed 20%, read as a rate; line 19 chooses it
+when the answer to line 38100 is yes."""
+
+CWB_RATE_LINE_19 = AmountKind.declare(CATALOG, "cwb_rate_line_19", non_negative=True)
+"""Rate, Schedule 6 (5005-S6) line 19 "If you had an eligible dependant but did not have an eligible
+spouse, enter 20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If
+not, enter 37.3%.": the 20% when the checked answer of line 38100 is yes, else the 37.3%.
+
+The 23.9% (an eligible spouse and an eligible dependant) is not triggered: spouse lines are left
+out."""
+
+CWB_WORKING_INCOME_RATE_LINE_20 = AmountKind.declare(
+    CATALOG, "cwb_working_income_rate_line_20", non_negative=True
+)
+"""Working income rate amount, Schedule 6 (5005-S6) line 20 "Line 18 multiplied by the percentage
+from line 19": line 18 times the rate of line 19, to the cent."""
+
+CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
+"""Maximum with no eligible dependant, Schedule 6 (5005-S6) line 21 "If you did not have an eligible
+spouse or an eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an
+eligible dependant, enter $5,943.38. If you had an eligible dependant but did not have an eligible
+spouse, enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter
+$3,808.23.": the printed $3,812.06, claimed whole, a dataset figure."""
+
+CWB_MAXIMUM_WITH_ELIGIBLE_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_maximum_with_eligible_dependant", non_negative=True
+)
+"""Maximum with an eligible dependant, Schedule 6 (5005-S6) line 21 "If you did not have an eligible
+spouse or an eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an
+eligible dependant, enter $5,943.38. If you had an eligible dependant but did not have an eligible
+spouse, enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter
+$3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
+
+CWB_MAXIMUM_LINE_21 = AmountKind.declare(CATALOG, "cwb_maximum_line_21", non_negative=True)
+"""Maximum benefit, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
+eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible
+dependant, enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse,
+enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23.":
+the $2,044.00 when the checked answer of line 38100 is yes, else the $3,812.06.
+
+The $5,943.38 and $3,808.23 (an eligible spouse) are not triggered: spouse lines are left out."""
+
+CWB_BASIC_BENEFIT_LINE_22 = AmountKind.declare(
+    CATALOG, "cwb_basic_benefit_line_22", non_negative=True
+)
+"""Basic benefit, Schedule 6 (5005-S6) line 22 "Enter whichever is less: amount from line 20 or line
+21.": the lesser of line 20 and line 21, the basic CWB before reduction."""
+
+CWB_REDUCTION_THRESHOLD = AmountKind.declare(CATALOG, "cwb_reduction_threshold", non_negative=True)
+"""Reduction threshold with no eligible dependant, Schedule 6 (5005-S6) line 24 "If you did not have
+an eligible spouse or an eligible dependant, enter $14,170.05. If you had an eligible spouse but did
+not have an eligible dependant, enter $21,787.19. If you had an eligible dependant but did not have
+an eligible spouse, enter $14,341.56. If you had both an eligible spouse and an eligible dependant,
+enter $22,007.75.": the printed $14,170.05, claimed whole, a dataset figure."""
+
+CWB_REDUCTION_THRESHOLD_WITH_ELIGIBLE_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_with_eligible_dependant", non_negative=True
+)
+"""Reduction threshold with an eligible dependant, Schedule 6 (5005-S6) line 24 "If you did not have
+an eligible spouse or an eligible dependant, enter $14,170.05. If you had an eligible spouse but did
+not have an eligible dependant, enter $21,787.19. If you had an eligible dependant but did not have
+an eligible spouse, enter $14,341.56. If you had both an eligible spouse and an eligible dependant,
+enter $22,007.75.": the printed $14,341.56, claimed whole, a dataset figure."""
+
+CWB_REDUCTION_THRESHOLD_LINE_24 = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_line_24", non_negative=True
+)
+"""Reduction threshold, Schedule 6 (5005-S6) line 24 "If you did not have an eligible spouse or an
+eligible dependant, enter $14,170.05. If you had an eligible spouse but did not have an eligible
+dependant, enter $21,787.19. If you had an eligible dependant but did not have an eligible spouse,
+enter $14,341.56. If you had both an eligible spouse and an eligible dependant, enter $22,007.75.":
+the $14,341.56 when the checked answer of line 38100 is yes, else the $14,170.05.
+
+The $21,787.19 and $22,007.75 (an eligible spouse) are not triggered: spouse lines are left out."""
+
+CWB_NET_INCOME_OVER_BASE_AMOUNT = AmountKind.declare(
+    CATALOG, "cwb_net_income_over_base_amount", non_negative=True
+)
+"""Net income over the threshold, Schedule 6 (5005-S6) line 25 "Line 23 minus line 24 (if negative,
+enter "0")": line 23 (a copy of line 15) less line 24, floored at zero."""
+
+CWB_REDUCTION_LINE_27 = AmountKind.declare(CATALOG, "cwb_reduction_line_27", non_negative=True)
+"""Reduction, Schedule 6 (5005-S6) line 27 "Line 25 multiplied by the percentage from line 26": line
+25 times the 20% of line 26, to the cent."""
+
+CWB_BENEFIT_LINE_28 = AmountKind.declare(CATALOG, "cwb_benefit_line_28", non_negative=True)
+"""Canada workers benefit, Schedule 6 (5005-S6) line 28 "Line 22 minus line 27 (if negative, enter
+"0") If you are not completing Step 3, enter this amount on line 45300 of your return.": line 22
+less line 27, floored at zero; T1 line 45300 reads it."""
+
+SCHEDULE_P_DESIGNATED_CHILD_LINE_50 = CountKind.declare(
+    CATALOG, "schedule_p_designated_child_line_50", non_negative=True
+)
+"""Designated dependent child answer, Schedule P Part B line 50 "Information about a designated
+dependent child. If applicable, enter the last name and first name of the designated dependent child
+(see the definition at line 456 in the guide)": the number of designated children, 1 for yes and 0
+for no, read as 0 (no child designated) when the caller gives no answer. The child's name and social
+insurance number are not taken.
+
+It is not the 5005-S6 eligible dependant (line 38100) nor the Schedule K dependent child count: the
+sets of children differ."""
+
+SCHEDULE_P_DESIGNATED_CHILD_CHECKED_LINE_50 = CountKind.declare(
+    CATALOG, "schedule_p_designated_child_checked_line_50", non_negative=True
+)
+"""Designated dependent child answer, checked, Schedule P Part B line 50 "Information about a
+designated dependent child.": the answer, refused above 1 so that it cannot be answered twice. Line
+74 chooses by it."""
+
+SCHEDULE_P_WORK_PREMIUM_RATE_NO_DESIGNATED_CHILD = AmountKind.declare(
+    CATALOG, "schedule_p_work_premium_rate_no_designated_child", non_negative=True
+)
+"""Work premium rate with no designated child, Schedule P line 74 "If you designated a child on line
+50, enter 30%. Otherwise, enter 11.6%.": the printed 11.6%, read as a rate; line 74 chooses it when
+the checked answer of line 50 is no."""
+
+SCHEDULE_P_WORK_PREMIUM_RATE_DESIGNATED_CHILD = AmountKind.declare(
+    CATALOG, "schedule_p_work_premium_rate_designated_child", non_negative=True
+)
+"""Work premium rate with a designated child, Schedule P line 74 "If you designated a child on line
+50, enter 30%. Otherwise, enter 11.6%.": the printed 30%, read as a rate; line 74 chooses it when
+the checked answer of line 50 is yes."""
+
+SCHEDULE_P_WORK_PREMIUM_RATE_LINE_74 = AmountKind.declare(
+    CATALOG, "schedule_p_work_premium_rate_line_74", non_negative=True
+)
+"""Work premium rate, Schedule P Part E, section 2, line 74 "If you designated a child on line 50,
+enter 30%. Otherwise, enter 11.6%.": the 30% when the checked answer of line 50 is yes, else the
+11.6%. Line 76 multiplies line 72 by it."""
+
 EI_OVERPAYMENT_LINE_157 = AmountKind.declare(CATALOG, "ei_overpayment_line_157", non_negative=True)
 """Employment insurance (EI) overpayment, 5005-R line 157 and line 45000: the T2204 line 15 amount
 (0 when line 15 is not more than $1), read from the T2204 export by one core/record_total
