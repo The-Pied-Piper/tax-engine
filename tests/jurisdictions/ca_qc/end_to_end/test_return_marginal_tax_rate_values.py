@@ -166,16 +166,26 @@ CAREER_TERM = "ca-qc/marginal_tp1_career_extension_credit_rate"
 BRACKET_TERM = "ca-qc/marginal_tp1_bracket_rate_on_taxable_income"
 BEFORE_GATE = "ca-qc/marginal_tp1_rate_before_gate"
 QUEBEC_RATE = "ca-qc/marginal_tp1_income_tax_rate"
+PREMIUM_LINE_86 = "ca-qc/marginal_premium_line_86"
+PREMIUM_PAYABLE_GATE = "ca-qc/marginal_premium_payable_gate"
+PREMIUM_RATE = "ca-qc/marginal_premium_rate"
+MARGINAL_RATE = "ca-qc/marginal_tax_rate"
 
 
 def _summary(
-    year: int, salary: str, birth_year: int | None, spouse_line_33: str | None = None
+    year: int,
+    salary: str,
+    birth_year: int | None,
+    spouse_line_33: str | None = None,
+    group_plan: bool = False,
 ) -> Worksheet:
     given: tuple[Artifact[Decimal] | Artifact[int], ...] = (Artifact(EMPLOYMENT_INCOME, D(salary)),)
     if birth_year is not None:
         given = (*given, Artifact(BIRTH_YEAR, birth_year))
     if spouse_line_33 is not None:
         given = (*given, Artifact(SCHEDULE_B_LINE_33, D(spouse_line_33)))
+    if group_plan:
+        given = (*given, Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1))
     worksheets = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, year, given))
     (summary,) = worksheets["ca-qc/return"]
     return summary
@@ -312,22 +322,12 @@ GROUP_PLAN_RATES = [
 def test_a_group_plan_filer_has_no_premium_term_because_no_premium_is_payable(
     year: int, salary: str, rate: str
 ) -> None:
-    worksheets = build_tax_computation().compute(
-        TaxCalculationRequest(
-            QUEBEC,
-            year,
-            (
-                Artifact(EMPLOYMENT_INCOME, D(salary)),
-                Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1),
-            ),
-        )
-    )
-    (summary,) = worksheets["ca-qc/return"]
+    summary = _summary(year, salary, None, group_plan=True)
 
-    assert _value(summary, "ca-qc/marginal_premium_line_86") == D("0")
-    assert _value(summary, "ca-qc/marginal_premium_payable_gate") == D("0")
-    assert _value(summary, "ca-qc/marginal_premium_rate") == D("0")
-    assert _value(summary, "ca-qc/marginal_tax_rate") == D(rate)
+    assert _value(summary, PREMIUM_LINE_86) == D("0")
+    assert _value(summary, PREMIUM_PAYABLE_GATE) == D("0")
+    assert _value(summary, PREMIUM_RATE) == D("0")
+    assert _value(summary, MARGINAL_RATE) == D(rate)
 
 
 @pytest.mark.parametrize("salary", ["22000", "25000"])
@@ -336,5 +336,5 @@ def test_a_filer_with_no_group_plan_keeps_the_premium_term_while_a_premium_is_pa
 ) -> None:
     summary = _summary(2025, salary, None)
 
-    assert _value(summary, "ca-qc/marginal_premium_payable_gate") == D("1")
-    assert _value(summary, "ca-qc/marginal_premium_rate") > D("0")
+    assert _value(summary, PREMIUM_PAYABLE_GATE) == D("1")
+    assert _value(summary, PREMIUM_RATE) > D("0")
