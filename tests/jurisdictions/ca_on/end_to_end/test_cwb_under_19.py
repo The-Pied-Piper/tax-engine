@@ -26,6 +26,7 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import CWB_BENEF
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import PARENT_OF_A_CHILD
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca_qc.catalog import CWB_BENEFIT_LINE_28 as QUEBEC_CWB_BENEFIT_LINE_28
 
 D = Decimal
 FULL = {("CA-ON", 2025): D("1633.00"), ("CA-ON", 2026): D("1665.00")}
@@ -40,6 +41,9 @@ def _line_28(code: str, year: int, birth_year: int | None, parent: int | None = 
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode(code), year, tuple(artifacts))
     )
+    if code == "CA-QC":
+        (quebec_sheet,) = worksheets["ca-qc/schedule_6"]
+        return quebec_sheet.get(QUEBEC_CWB_BENEFIT_LINE_28).value
     (sheet,) = worksheets["ca/schedule_6"]
     return sheet.get(CWB_BENEFIT_LINE_28).value
 
