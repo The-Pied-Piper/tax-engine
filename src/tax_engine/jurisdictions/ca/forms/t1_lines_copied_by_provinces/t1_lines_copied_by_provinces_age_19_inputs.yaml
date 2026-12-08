@@ -13,7 +13,7 @@ inputs:
     title: "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)"
     required: false
     default: null
-    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; BC guide 5010-PC: "You had a spouse or common-law partner".'
+    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; BC guide 5010-PC: "You had a spouse or common-law partner"; Manitoba guide 5007-PC: "You had a spouse or common-law partner".'
   - name: ca/parent_of_a_child
     title: "Parent of a child (1 for yes, 0 for no)"
     required: false
