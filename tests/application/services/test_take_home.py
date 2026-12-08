@@ -658,3 +658,25 @@ def test_a_jurisdiction_that_declares_no_take_home_figures_has_no_inputs_to_list
     bare = TakeHomeService(_WithoutTakeHome(source), build_tax_computation(), EnglishTakeHomeText())
     with pytest.raises(NotFoundError, match="CA-ON 2025"):
         bare.inputs(TakeHomeInputsRequest(JurisdictionCode("CA-ON"), 2025))
+
+
+def _cwb(service: TakeHomeService, code: str, year: int, born: int | None) -> Decimal:
+    inputs = {} if born is None else {BIRTH: born}
+    request = TakeHomeRequest(JurisdictionCode(f"CA-{code}"), year, Decimal(20000), inputs=inputs)
+    (cwb,) = (b for b in service.compute(request).return_benefits if b.reference == "45300")
+    return cwb.amount
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(
+    "code", ["ON", "AB", "BC", "MB", "SK", "NL", "NS", "NT", "NU", "PE", "NB", "YT", "QC"]
+)
+def test_the_canada_workers_benefit_is_paid_only_from_age_19(
+    service: TakeHomeService, code: str, year: int
+) -> None:
+    full = _cwb(service, code, year, None)
+    assert full > 0
+    assert _cwb(service, code, year, 1980) == full
+    assert _cwb(service, code, year, year - 19) == full
+    assert _cwb(service, code, year, year - 18) == Decimal("0.00")
+    assert _cwb(service, code, year, year - 17) == Decimal("0.00")

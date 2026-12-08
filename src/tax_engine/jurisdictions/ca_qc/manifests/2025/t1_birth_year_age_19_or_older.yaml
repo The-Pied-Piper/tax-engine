@@ -1,0 +1,16 @@
+# Aged 19 or older at the end of the tax year, worked out once from the year of birth (`ca/birth_year`, this form's input). Schedule 6 (5005-S6, the Canada workers benefit) is for a filer who "was, at the end of the year, 19 years of age or older, or resided with your spouse or common-law partner or your child". The shared Schedule 6 reads the flag from the federal T1 form of the lines the provinces copy; the Quebec return does not use that form, so Quebec works the test out here, with the federal conditions dataset (the cutoff is the same: born 2006 or earlier for 2025, 2007 for 2026), and supplies it under the federal name. Not a line of the form.
+form:
+  name: ca-qc/t1_birth_year
+capabilities:
+  - name: ca/count_by_conditions
+    title: Aged 19 or older at the end of the year
+    params:
+      conditions: ca/age_19_or_older_conditions
+    consumes:
+      counts:
+        - ca/birth_year
+      amounts: []
+    blank:
+      counts: pass_on
+    produces:
+      output: ca/age_19_or_older
