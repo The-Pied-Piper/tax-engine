@@ -626,6 +626,15 @@ MB479_BASIC_CREDIT_CLAIM_LINE_7 = AmountKind.declare(
 """Basic credit claim, MB479 line 7 "Basic credit 195.00": the printed figure, from the
 `ca-mb/personal_tax_credit_basic` dataset."""
 
+MB479_BASIC_CREDIT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb479_basic_credit_can_claim", non_negative=True
+)
+"""Whether the basic credit can be claimed, as the Manitoba guide 5007-PC (Form MB479, Personal tax
+credit) puts it: 1 when the filer was 19 or older at the end of the year, or can claim the
+homeowners affordability tax credit (16 or older, with school tax paid on a principal residence,
+MB479 line 26 above 0), else 0. A blank year of birth reads as 1. Line 7 multiplies the claim by
+it."""
+
 MB479_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Form MB479 line 7 reads it: the T1's
 `ca/age_19_or_older` (worked out once there from the year of birth), taken from the export of

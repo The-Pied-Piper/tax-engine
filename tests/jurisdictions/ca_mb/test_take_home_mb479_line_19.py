@@ -80,6 +80,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-mb/mb479_personal_tax_credit_line_19
+        - ca-mb/mb479_homeowners_affordability_credit_line_28
     capabilities: []
     """)
 
@@ -123,6 +124,14 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_5.yaml"
     yield MB_PARTS / "mb479_line_5_column_2_input.yaml"
     yield MB_PARTS / "mb479_line_6.yaml"
+    # Line 7 reads line 26 and the aged-16 flag, so the lines 20 to 28 parts it needs come too.
+    yield MB_PARTS / "mb479_lines_20_21_24_inputs.yaml"
+    yield MB_PARTS / "mb479_line_22.yaml"
+    yield MB_PARTS / "mb479_line_23.yaml"
+    yield MB_PARTS / "mb479_line_24.yaml"
+    yield MB_PARTS / "mb479_line_25.yaml"
+    yield MB_PARTS / "mb479_line_26.yaml"
+    yield MB_PARTS / "mb479_line_28.yaml"
     yield MB_PARTS / "mb479_line_7.yaml"
     yield MB_PARTS / "mb479_line_8.yaml"
     yield MB_PARTS / "mb479_line_17_inputs.yaml"

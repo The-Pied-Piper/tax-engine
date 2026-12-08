@@ -5,8 +5,12 @@ Form MB479 (CRA 5007-TC) line 7 prints no age condition. The Manitoba guide, CRA
 MB479, Personal tax credit): "If you were under 19 years of age at the end of the year, you can
 only claim this credit if one of the following applies to you: You had a spouse or common-law
 partner / You were a parent / You can claim the Manitoba homeowners affordability tax credit on
-your 2025 return". The engine models a filer with none of those, so a filer under 19 has no basic
-credit and line 81 (the Manitoba credits) is 0.00. A filer 19 or older (born 1980) is unchanged,
+your 2025 return". The engine models no spouse or child, so a filer under 19 has no basic credit and
+line 81 (the Manitoba credits) is 0.00, unless the homeowners condition holds: a filer aged 16 to 18
+with school tax paid on a principal residence (MB479 line 20 and days at the address on line 24, so
+line 26 above 0) has the basic credit of 195.00 on line 7; under 16 does not (the guide's
+homeowners credit needs "You were 16 years of age or older at the end of the year"). A filer 19 or
+older (born 1980) is unchanged,
 and one born in 1955 still has the basic line: the basic credit of 195.00 less 1% of the family
 income over the threshold, 95.65 at a salary of $10,000 and 0.00 at $20,000. The 2026 datasets are
 provisional (the 2026 guide is not yet published)."""
@@ -14,6 +18,7 @@ provisional (the 2026 guide is not yet published)."""
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -31,6 +36,9 @@ D = Decimal
 MB479 = "ca-mb/mb479"
 LINE_7 = "ca-mb/mb479_basic_credit_line_7"
 LINE_81 = "ca-mb/mb479_manitoba_credits_line_81"
+SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
+ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
+DAYS = "ca-mb/mb479_days_at_address_line_24"
 
 
 def _figure(sheet: Worksheet, name: str) -> Decimal:
@@ -39,13 +47,19 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _mb479(year: int, salary: str, birth_year: int) -> Worksheet:
+def _mb479(year: int, salary: str, birth_year: int, **homeowner: str) -> Worksheet:
+    """The MB479 sheet; `homeowner` gives lines 20, 21 and 24 by the keys school, advance, days."""
+    identifiers = {"school": SCHOOL_TAXES, "advance": ADVANCE, "days": DAYS}
+    artifacts: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(BIRTH_YEAR, birth_year),
+    ]
+    for key, value in homeowner.items():
+        kind = artifact_kinds().kind(identifiers[key])
+        assert isinstance(kind, AmountKind)
+        artifacts.append(Artifact(kind, D(value)))
     worksheets = build_tax_computation().compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-MB"),
-            year,
-            (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(BIRTH_YEAR, birth_year)),
-        )
+        TaxCalculationRequest(JurisdictionCode("CA-MB"), year, tuple(artifacts))
     )
     (mb479,) = worksheets[MB479]
     return mb479
@@ -86,3 +100,26 @@ def test_a_filer_born_in_1955_still_has_the_basic_line(year: int, salary: str) -
 )
 def test_the_cutoff_year_moves_with_the_tax_year(year: int, birth_year: int, expected: str) -> None:
     assert _figure(_mb479(year, "10000", birth_year), LINE_7) == D(expected)
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("age", [16, 17, 18])
+def test_a_homeowner_aged_16_to_18_has_the_basic_credit(year: int, age: int) -> None:
+    sheet = _mb479(year, "10000", year - age, school="1800", days="200")
+
+    assert _figure(sheet, LINE_7) == D("195.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("age", [10, 15])
+def test_a_homeowner_under_16_has_no_basic_credit(year: int, age: int) -> None:
+    sheet = _mb479(year, "10000", year - age, school="1800", days="200")
+
+    assert _figure(sheet, LINE_7) == D("0.00")
+    assert _figure(sheet, LINE_81) == D("0.00")
+
+
+def test_a_homeowner_aged_17_whose_advance_paid_the_full_1500_still_has_the_basic_credit() -> None:
+    sheet = _mb479(2025, "10000", 2008, school="2000", advance="1500", days="365")
+
+    assert _figure(sheet, LINE_7) == D("195.00")

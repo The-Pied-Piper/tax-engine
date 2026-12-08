@@ -7,10 +7,20 @@ The form prints no age condition. The Manitoba guide, CRA 5007-PC (Form MB479, P
 credit): "If you were under 19 years of age at the end of the year, you can only claim this credit
 if one of the following applies to you: You had a spouse or common-law partner / You were a parent
 / You can claim the Manitoba homeowners affordability tax credit on your 2025 return". The engine
-models a filer with no spouse, child or property, so a filer under 19 at the end of the year has no
-credit: line 7 is 0.00. The year of birth is the T1's optional `ca/birth_year`; a request that
-leaves it out claims the credit in full. The cutoff year is 2006 (age 19 on 31 December 2025);
-the 2026 cutoff is in the end-to-end test.
+models no spouse or child, so a filer under 19 at the end of the year has no credit unless the
+homeowners condition holds: line 7 is 0.00. The year of birth is the T1's optional `ca/birth_year`;
+a request that leaves it out claims the credit in full. The cutoff year is 2006 (age 19 on 31
+December 2025); the 2026 cutoff is in the end-to-end test.
+
+A filer under 19 can claim when "You can claim the Manitoba homeowners affordability tax credit on
+your 2025 return": the guide's conditions for that credit are 16 years of age or older at the end
+of the year and school tax paid on a principal residence (MB479 line 26 above 0, the lesser of the
+school taxes and the base amount by the days at the address; 0 when there is no school tax or no
+days). Line 26, not line 28, is read, so a filer whose advance (line 21) already paid the full
+1,500 still counts as a homeowner. The conditions are the `ca-mb/personal_tax_credit_conditions`
+dataset, counted by `ca/count_by_conditions` (the dataset's own tests pin its figures). The spouse
+and parent conditions are not modelled (ticket #2243), nor the other printed non-qualifying
+conditions.
 
 The test composes the real line 7 part and the T1 forms it reads over a test-local form declaration
 (`age_support`), and types in only the salary and, in some tests, the year of birth.
@@ -20,11 +30,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_mb.catalog import MB479_BASIC_CREDIT_LINE_7
 from tests.jurisdictions.ca_mb import age_support as s
@@ -33,13 +45,42 @@ from tests.kinds import non_negative
 
 D = Decimal
 FORM_NAME = "ca-mb/mb479"
-LINES = ("mb479_line_7.yaml",)
+# Line 7 reads line 26 and the aged-16 flag (a step of line 28), so the lines 20 to 28 parts come.
+LINES = (
+    "mb479_lines_20_21_24_inputs.yaml",
+    "mb479_line_22.yaml",
+    "mb479_line_23.yaml",
+    "mb479_line_24.yaml",
+    "mb479_line_25.yaml",
+    "mb479_line_26.yaml",
+    "mb479_line_28.yaml",
+    "mb479_line_7.yaml",
+)
 LINE_7 = "ca-mb/mb479_basic_credit_line_7"
+AGE_19 = "ca-mb/mb479_age_19_or_older"
+AGE_16 = "ca-mb/mb479_age_16_or_older"
+LINE_26 = "ca-mb/mb479_homeowners_credit_before_advance_line_26"
+CLAIM = "ca-mb/mb479_basic_credit_claim_line_7"
+CAN_CLAIM = "ca-mb/mb479_basic_credit_can_claim"
+LINE_28 = (
+    "ca-mb/mb479_homeowners_affordability_credit_line_28"  # an output, so the form must list it
+)
+SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
+ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
+DAYS = "ca-mb/mb479_days_at_address_line_24"
 
 
-def _line_7(tmp_path: Path, salary: str, year: int | None) -> Decimal:
-    given = () if year is None else (Artifact(BIRTH_YEAR, year),)
-    return s.value(s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_7,), given), LINE_7)
+def _line_7(
+    tmp_path: Path, salary: str, year: int | None, homeowner: dict[str, str] | None = None
+) -> Decimal:
+    """Line 7; `homeowner` gives lines 20, 21 and 24 by the keys school, advance, days."""
+    identifiers = {"school": SCHOOL_TAXES, "advance": ADVANCE, "days": DAYS}
+    given: list[Artifact[Any]] = [] if year is None else [Artifact(BIRTH_YEAR, year)]
+    for key, amount in (homeowner or {}).items():
+        given.append(Artifact(manitoba_kinds().kind(identifiers[key]), D(amount)))
+    return s.value(
+        s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_7, LINE_28), tuple(given)), LINE_7
+    )
 
 
 @pytest.mark.parametrize("salary", ["10000", "200000"])
@@ -58,27 +99,81 @@ def test_line_7_is_zero_when_under_19_at_the_end_of_2025(
     assert _line_7(tmp_path, salary, year) == D("0.00")
 
 
-def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:
+@pytest.mark.parametrize(
+    ("year", "homeowner", "expected"),
+    [
+        # Aged 18, 17 and 16 at the end of 2025 with school tax paid and days at the address: line
+        # 26 is the lesser of 1,800.00 and 1,500 x 200 / 365 = 821.92, so above 0 and it claims.
+        (2007, {"school": "1800", "days": "200"}, "195.00"),
+        (2008, {"school": "1800", "days": "200"}, "195.00"),
+        (2009, {"school": "1800", "days": "200"}, "195.00"),
+        # The advance of the full 1,500 makes line 28 0, but line 26 is still 1,500: a homeowner.
+        (2008, {"school": "2000", "advance": "1500", "days": "365"}, "195.00"),
+        # Aged 15 with school tax and days: not 16, so not a homeowner under the guide.
+        (2010, {"school": "1800", "days": "200"}, "0.00"),
+        # Aged 17 with no school tax, or with school tax and no days: line 26 is 0.
+        (2008, {"days": "200"}, "0.00"),
+        (2008, {"school": "1800"}, "0.00"),
+        # 19 or older, and a blank year, are unchanged whatever the homeowner lines hold.
+        (2006, {"school": "1800", "days": "200"}, "195.00"),
+        (None, {"school": "1800", "days": "200"}, "195.00"),
+    ],
+)
+def test_line_7_for_a_filer_under_19_reads_the_homeowners_credit_conditions(
+    tmp_path: Path, year: int | None, homeowner: dict[str, str], expected: str
+) -> None:
+    assert _line_7(tmp_path, "10000", year, homeowner) == D(expected)
+
+
+def test_the_part_is_the_flag_the_conditions_the_claim_and_the_product() -> None:
     part = yaml.safe_load((s.MB_PARTS / "mb479_line_7.yaml").read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": FORM_NAME}
-    flag, claim, line = part["capabilities"]
-    assert flag["name"] == "core/first_record_count"
-    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
-    assert flag["produces"] == {"output": "ca-mb/mb479_age_19_or_older"}
-    assert claim["name"] == "core/credit_amount"
-    assert claim["params"] == {"amount": "ca-mb/personal_tax_credit_basic"}
-    assert claim["produces"] == {"output": "ca-mb/mb479_basic_credit_claim_line_7"}
-    assert line["name"] == "core/times_count"
-    assert line["title"] == "Basic credit"
-    assert line["reference"] == "7"
-    assert line["unit"] == "ca/cad"
-    assert line["blank"] == {"count": "1"}
-    assert line["produces"] == {"output": LINE_7}
+    assert part["capabilities"] == [
+        {
+            "name": "core/first_record_count",
+            "title": "Aged 19 or older at the end of the year",
+            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
+            "blank": {"records": {"ca/age_19_or_older": "pass_on"}},
+            "produces": {"output": AGE_19},
+        },
+        {
+            "name": "ca/count_by_conditions",
+            "title": "Can claim the basic credit",
+            "params": {"conditions": "ca-mb/personal_tax_credit_conditions"},
+            "consumes": {"counts": [AGE_19, AGE_16], "amounts": [LINE_26]},
+            "blank": {"counts": "1"},
+            "produces": {"output": CAN_CLAIM},
+        },
+        {
+            "name": "core/credit_amount",
+            "title": "Basic credit claim",
+            "unit": "ca/cad",
+            "params": {"amount": "ca-mb/personal_tax_credit_basic"},
+            "produces": {"output": CLAIM},
+        },
+        {
+            "name": "core/times_count",
+            "title": "Basic credit",
+            "reference": "7",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-mb/cent_rounding"},
+            "consumes": {"amount": CLAIM, "count": CAN_CLAIM},
+            "produces": {"output": LINE_7},
+        },
+    ]
 
 
 def test_the_basic_credit_is_a_non_negative_amount_kind() -> None:
     kind = manitoba_kinds().kind(LINE_7)
 
     assert kind is MB479_BASIC_CREDIT_LINE_7
+    assert non_negative(kind)
+
+
+def test_the_can_claim_count_is_a_registered_non_negative_count_kind() -> None:
+    kind = manitoba_kinds().kind(CAN_CLAIM)
+
+    assert isinstance(kind, CountKind)
+    assert kind.identifier == CAN_CLAIM
     assert non_negative(kind)

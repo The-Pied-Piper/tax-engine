@@ -1,0 +1,29 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not yet published.
+# Manitoba personal tax credit: who can claim it (MB479 line 7)
+# Manitoba guide 5007-PC (Form MB479, Personal tax credit): "If you were under 19 years of age at the
+# end of the year, you can only claim this credit if one of the following applies to you: You had a
+# spouse or common-law partner / You were a parent / You can claim the Manitoba homeowners
+# affordability tax credit on your 2025 return". A filer 19 or older is not restricted. The first
+# condition is the age-19 flag (count 1), the second is the homeowners credit: aged 16 or older (count
+# 2, the guide: "You were 16 years of age or older at the end of the year") and school tax paid on a
+# principal residence (amount 1, MB479 line 26 above 0). Spouse and parent are not modelled here. The
+# count is 1 when any applies, else 0; nothing is rounded.
+family: ca-mb/personal_tax_credit_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You were 19 years of age or older
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: You can claim the Manitoba homeowners affordability tax credit on your 2025 return
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}

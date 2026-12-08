@@ -60,6 +60,14 @@ MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / 
 LINE_PART = MB_PARTS / "mb479_line_17.yaml"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
+    # Line 7 reads line 26 and the aged-16 flag, so the lines 20 to 28 parts it needs come first.
+    MB_PARTS / "mb479_lines_20_21_24_inputs.yaml",
+    MB_PARTS / "mb479_line_22.yaml",
+    MB_PARTS / "mb479_line_23.yaml",
+    MB_PARTS / "mb479_line_24.yaml",
+    MB_PARTS / "mb479_line_25.yaml",
+    MB_PARTS / "mb479_line_26.yaml",
+    MB_PARTS / "mb479_line_28.yaml",
     MB_PARTS / "mb479_line_7.yaml",
     MB_PARTS / "mb479_line_8.yaml",
     MB_PARTS / "mb479_line_17_inputs.yaml",
@@ -104,6 +112,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-mb/mb479_total_credits_line_17
+        - ca-mb/mb479_homeowners_affordability_credit_line_28
     """)
 
 SALARIES = ["10000", "200000"]
@@ -198,7 +207,9 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 5
+    # Five inputs of line 17, and three more of the lines 22 and 28 parts that line 7 now needs
+    # (line 20 and line 21 in the line 22 sum, line 21 in the line 28 subtraction).
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
 
 
 def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> None:
@@ -209,7 +220,7 @@ def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> No
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 4
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 7
 
 
 def _part() -> dict[str, Any]:
