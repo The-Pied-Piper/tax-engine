@@ -10,7 +10,6 @@ form:
 inputs:
   - name: ca-mb/mb479_eia_mspd_number_line_56
     reference: "56"
-    unit: ca/cad
     required: false
     default: "1"
     basis: >-

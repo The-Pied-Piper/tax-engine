@@ -86,7 +86,6 @@ def test_the_part_declares_only_the_untitled_line_56_input() -> None:
         {
             "name": IDENTIFIER,
             "reference": "56",
-            "unit": "ca/cad",
             "required": False,
             "default": "1",
             "basis": PRINTED_BASIS,
@@ -96,7 +95,6 @@ def test_the_part_declares_only_the_untitled_line_56_input() -> None:
     assert list(part["inputs"][0]) == [
         "name",
         "reference",
-        "unit",
         "required",
         "default",
         "basis",
