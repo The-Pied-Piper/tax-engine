@@ -1,4 +1,9 @@
-# T1 (5005-R, 2025) input a salary-only caller does not give: the filer's year of birth.
+# T1 (5005-R, 2025) inputs a salary-only caller does not give: the filer's year of birth, and whether
+# they had a spouse or common-law partner at the end of the year and whether they were a parent, the
+# optional answers that let a filer under 19 claim Schedule 6 (5005-S6: "You were, at the end of the
+# year, 19 years of age or older, or you resided with your spouse or common-law partner or your child").
+# Each is a yes or no, 1 or 0, the same two answers the federal T1 form takes (`ca/t1_lines_copied_by_provinces`),
+# entered once here and read by the aged 19 or older test; a blank is read as 0.
 # The T1 asks for the date of birth in "Step 1 - Identification and other information" (guide 5000-G, "Line 30100 - Age amount": "Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return."). The engine takes the year (Umar, 27 Nov 2026) and works out each form's "if you were born in 19xx or earlier" from it. The Quebec return does not import the federal T1 forms, so this form owns the year and exports it (`ca/birth_year`, one count, blank when left out): 5005-R line 79 and Schedule B line 22 read the export and never ask again (Umar, 20 Nov 2026: a line is an input only for the form it belongs to).
 form:
   name: ca-qc/t1_birth_year
@@ -8,3 +13,13 @@ inputs:
     required: false
     default: null
     basis: 'Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return.'
+  - name: ca/spouse_or_common_law_partner_on_december_31
+    title: "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
+  - name: ca/parent_of_a_child
+    title: "Parent of a child (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5005-S6): "you resided with ... your child".'
