@@ -38,7 +38,10 @@ import yaml
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
-from tax_engine.jurisdictions.ca_mb.catalog import MB479_BASIC_CREDIT_LINE_7
+from tax_engine.jurisdictions.ca_mb.catalog import (
+    MB479_BASIC_CREDIT_CAN_CLAIM,
+    MB479_BASIC_CREDIT_LINE_7,
+)
 from tests.jurisdictions.ca_mb import age_support as s
 from tests.jurisdictions.ca_mb.support import manitoba_kinds
 from tests.kinds import non_negative
@@ -174,6 +177,6 @@ def test_the_basic_credit_is_a_non_negative_amount_kind() -> None:
 def test_the_can_claim_count_is_a_registered_non_negative_count_kind() -> None:
     kind = manitoba_kinds().kind(CAN_CLAIM)
 
+    assert kind is MB479_BASIC_CREDIT_CAN_CLAIM
     assert isinstance(kind, CountKind)
-    assert kind.identifier == CAN_CLAIM
     assert non_negative(kind)
