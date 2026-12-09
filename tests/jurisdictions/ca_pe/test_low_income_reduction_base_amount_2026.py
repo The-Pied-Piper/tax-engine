@@ -30,7 +30,8 @@ PROVISIONAL_HEADER = (
     " fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: the 2026 low-income tax reduction threshold, $23,000, is printed on the page named in sources"
+    "# Derivation: the 2026 low-income tax reduction threshold, $23,000, "
+    "is printed on the page named in sources"
     ' (2025 form, line 83: "Base amount 22,650.00").'
 )
 

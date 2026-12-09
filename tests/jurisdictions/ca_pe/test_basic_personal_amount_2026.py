@@ -29,7 +29,10 @@ PROVISIONAL_HEADER = (
     ' "Provincial personal income tax" (Budget 2026 changes effective 1 Jan 2026,'
     " fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it."
 )
-DERIVATION_HEADER = "# Derivation: the 2026 basic personal amount, $15,000, is printed on the page named in sources."
+DERIVATION_HEADER = (
+    "# Derivation: the 2026 basic personal amount, $15,000, "
+    "is printed on the page named in sources."
+)
 
 
 def test_2026_basic_personal_amount_value() -> None:
