@@ -1,0 +1,14 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 181440.00 as published for 2026 on the CRA page, row "Taxable income above which the 29% bracket begins" (the 2025 file's 177,882.00 equals the 2025 start of the 29% bracket, and the 2026 start is 181,440) (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 177882.00 carried forward; the 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
+# Basic exemption of the alternative minimum tax, 2025 tax year (Form T691 Part 1 line 94): "Basic
+# exemption" "177,882.00", deducted on line 95 "Line 93 minus line 94 (if negative, enter "0")". The
+# amount is a printed figure of the form, claimed whole. Line 94 is a dollars-and-cents box, so the
+# amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca/amt_basic_exemption
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "181440.00"
