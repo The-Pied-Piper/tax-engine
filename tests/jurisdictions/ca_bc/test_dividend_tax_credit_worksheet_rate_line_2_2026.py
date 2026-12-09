@@ -23,14 +23,17 @@ SOURCE = YamlParameterSource(
 FAMILY = "ca-bc/dividend_tax_credit_worksheet_rate_line_2"
 
 
-def test_2026_rate_is_carried_forward_unchanged_from_2025() -> None:
+def test_2026_rate_is_the_same_as_2025() -> None:
     carried = SOURCE.get(FAMILY, 2026, RATE)
     original = SOURCE.get(FAMILY, 2025, RATE)
 
     assert carried.values == Rate(D("0.12"))
     assert carried.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert carried.values == original.values
-    assert carried.sources == original.sources
+    assert carried.sources == (
+        *original.sources,
+        "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+    )
 
 
 def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
@@ -42,10 +45,12 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     )
 
     assert lines[0] == (
-        "# Provisional: taken from the 2025 form text named in sources; to be confirmed against "
-        "the 2026 form text when CRA publishes it."
+        "# Provisional: taken from the Government of British Columbia page "
+        '"B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, '
+        "fetched 9 Dec 2026); "
+        "to be confirmed against the 2026 form text when CRA publishes it."
     )
     assert lines[1] == (
-        "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet "
-        "published."
+        "# Derivation: the BC page prints the 2026 credit "
+        "rate for eligible dividends as 12% (same as 2025)."
     )

@@ -1,7 +1,7 @@
-"""The 2026 `ca-bc/medical_expense_dollar_limit` dataset: $2,689, printed on Form BC428 line 50 (CRA
-5010). It is a dollars-and-cents or rate figure, so it rounds half-up to the cent, the project's
-choice, as the form states no rounding rule. Provisional: the 2026 form is not published, so the
-2025 figure is carried forward.
+"""The 2026 `ca-bc/medical_expense_dollar_limit` dataset: $2,748, published on the Government of
+British Columbia basic tax credits page (the 2025 form prints $2,689 on Form BC428 line 50). It
+rounds half-up to the cent, the project's choice, as the form states no rounding rule. Provisional:
+the 2026 form is not published.
 """
 
 from __future__ import annotations
@@ -27,10 +27,10 @@ SOURCE = YamlParameterSource(
 )
 
 
-def test_2026_figure_is_2689() -> None:
+def test_2026_figure_is_2748() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
-    assert data.values == Amount(D("2689"))
+    assert data.values == Amount(D("2748"))
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.tax_year == 2026
 
@@ -40,14 +40,13 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     lines = (root / "parameters" / FAMILY.split("/")[1] / "2026.yaml").read_text().splitlines()
 
     assert lines[0] == (
-        "# Provisional: taken from the 2025 form text named in sources; to be confirmed against "
-        "the 2026 form text when CRA publishes it."
+        "# Provisional: taken from the Government of British Columbia page "
+        '"B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, '
+        "fetched 9 Dec 2026); "
+        "to be confirmed against the 2026 form text when CRA publishes it."
     )
-    assert lines[1] == (
-        "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet "
-        "published."
-    )
+    assert lines[1].startswith("# Derivation: the BC page's medical expense row prints")
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    assert SOURCE.get(FAMILY, 2026, AMOUNT).values == SOURCE.get(FAMILY, 2025, AMOUNT).values
+def test_2025_figure_stays_2689() -> None:
+    assert SOURCE.get(FAMILY, 2025, AMOUNT).values == Amount(D("2689"))

@@ -24,10 +24,13 @@ SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
 FAMILY = "ca-bc/credit_rate"
+BC_PAGE = "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates"
 T4127_URL = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf"
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from T4127 (Jul 2026); to be confirmed against the 2026 form text "
-    "when CRA publishes it."
+    "# Provisional: taken from the Government of British Columbia page "
+    '"B.C. personal income tax rates" (2026 table, updated 17 April 2026, '
+    "fetched 9 Dec 2026); "
+    "to be confirmed against the 2026 form text when CRA publishes it."
 )
 
 
@@ -48,10 +51,10 @@ def test_2026_credit_rate_rounds_half_up_to_the_cent() -> None:
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_credit_rate_cites_the_july_t4127_only() -> None:
+def test_2026_credit_rate_cites_the_july_t4127_and_the_bc_page() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.sources == (T4127_URL,)
+    assert data.sources == (T4127_URL, BC_PAGE)
 
 
 def test_2026_credit_rate_is_for_tax_year_2026() -> None:

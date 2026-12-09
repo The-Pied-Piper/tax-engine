@@ -24,14 +24,17 @@ SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
 FAMILY = "ca-bc/basic_personal_amount"
+BC_PAGE = "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic"
 T4127_URL = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf"
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from T4127 (Jul 2026); to be confirmed against the 2026 form text "
-    "when CRA publishes it."
+    "# Provisional: taken from the Government of British Columbia page "
+    '"B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, '
+    "fetched 9 Dec 2026); "
+    "to be confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: figure as printed in T4127 Table 8.2, British Columbia row (13,216); no "
-    "rounding applied here."
+    "# Derivation: the BC page prints the 2026 basic personal amount as "
+    "$13,216 (2025: $12,932); T4127 Table 8.2 agrees; no rounding applied here."
 )
 
 
@@ -50,7 +53,7 @@ def test_2026_amount_rounds_half_up_to_the_cent() -> None:
 def test_2026_amount_cites_the_july_t4127_only() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.sources == (T4127_URL,)
+    assert data.sources == (T4127_URL, BC_PAGE)
 
 
 def test_2026_amount_is_for_tax_year_2026() -> None:

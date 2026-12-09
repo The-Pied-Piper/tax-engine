@@ -20,10 +20,15 @@ SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
 FAMILY = "ca-bc/tax_reduction_rate"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.txt",
+    "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed against the "
-    "2026 form text when CRA publishes it."
+    "# Provisional: taken from the Government of British Columbia page "
+    '"B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, '
+    "fetched 9 Dec 2026); "
+    "to be confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_PREFIX = "# Derivation: "
 

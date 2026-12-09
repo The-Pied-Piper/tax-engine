@@ -24,17 +24,17 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-bc/age_maximum"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-d/5010-d-25e.txt"
+BC_PAGE = "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic"
 YEAR = 2026
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the Government of British Columbia page "
+    '"B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, '
+    "fetched 9 Dec 2026); "
+    "to be confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: the 2025 figure 5,799 indexed by BC's 2026 index rate 1.022 "
-    "(T4127 Table 8.2; BC's basic personal amount moved 12,932 to 13,216 by the "
-    "same factor): 5,799 x 1.022 = 5,926.58, rounded to the nearest dollar, halves "
-    "up, 5,927. T4127 does not print this figure and the 2026 form is not yet "
-    "published, so it is unconfirmed."
+    "# Derivation: the BC page prints the 2026 age amount base as "
+    "$5,927 (2025: $5,799), indexed at BC's 2.2%; T4127 does not print it."
 )
 
 
@@ -53,7 +53,7 @@ def test_2026_age_maximum_rounds_half_up_to_the_cent() -> None:
 def test_2026_age_maximum_cites_the_form() -> None:
     data = SOURCE.get(FAMILY, YEAR, CREDIT)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (CRA_FORM_TEXT, BC_PAGE)
 
 
 def test_2026_age_maximum_is_for_tax_year_2026() -> None:
