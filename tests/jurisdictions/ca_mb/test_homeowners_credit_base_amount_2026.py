@@ -18,9 +18,9 @@ SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_par
 FAMILY = "ca-mb/homeowners_credit_base_amount"
 SOURCES = ("https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, Homeowners "
-    "Affordability Tax Credit), fetched 9 Dec 2026; to be confirmed against the 2026 form "
-    "text when CRA publishes it."
+    "# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, "
+    "Homeowners Affordability Tax Credit), fetched 9 Dec 2026; to be confirmed against "
+    "the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: the budget states the credit was increased to $1,600 in 2026 (1,700 is "

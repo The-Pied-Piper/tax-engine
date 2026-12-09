@@ -42,8 +42,8 @@ def test_2026_renters_credit_income_maximum_cites_the_budget() -> None:
 
 PROVISIONAL_HEADER = (
     "# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, "
-    "Renters Affordability     "Tax Credit seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 form "
-    "text when CRA publishes it."
+    "Renters Affordability Tax Credit seniors top-up), fetched 9 Dec 2026; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: the budget states the seniors top-up is up to $357.14 for the 2026 tax "
