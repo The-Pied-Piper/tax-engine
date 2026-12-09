@@ -142,7 +142,7 @@ def test_every_step_is_a_percent_except_the_dollar_figures_it_reads() -> None:
     }
 
 
-def test_the_cpp_rates_read_the_signed_schedule_8_figures() -> None:
+def test_the_cpp_rates_read_the_signed_pension_plan_figures() -> None:
     # Schedule 8 line 5 less the basic exemption (line 7 before its floor and maximum) and line 2
     # less the maximum pensionable earnings (line 4 before its floor) are signed, so a rate is 0
     # below its band and not 0 at the band's start.
@@ -150,15 +150,17 @@ def test_the_cpp_rates_read_the_signed_schedule_8_figures() -> None:
     cpp = [step for step in steps if step[3]["output"].startswith("ca/marginal_cpp_")]
 
     assert cpp == [
-        _record_total("ca/schedule_8.cpp_part_3_line_2", "ca/marginal_cpp_line_2"),
-        _record_total("ca/schedule_8.cpp_part_3_line_5", "ca/marginal_cpp_line_5"),
-        _record_total("ca/schedule_8.cpp_basic_exemption", "ca/marginal_cpp_basic_exemption"),
+        _record_total("ca/pension_plan_contributions.part_3_line_2", "ca/marginal_cpp_line_2"),
+        _record_total("ca/pension_plan_contributions.part_3_line_5", "ca/marginal_cpp_line_5"),
         _record_total(
-            "ca/schedule_8.cpp_maximum_pensionable_earnings",
+            "ca/pension_plan_contributions.basic_exemption", "ca/marginal_cpp_basic_exemption"
+        ),
+        _record_total(
+            "ca/pension_plan_contributions.maximum_pensionable_earnings",
             "ca/marginal_cpp_maximum_pensionable_earnings",
         ),
         _record_total(
-            "ca/schedule_8.cpp_additional_maximum_pensionable_earnings",
+            "ca/pension_plan_contributions.additional_maximum_pensionable_earnings",
             "ca/marginal_cpp_additional_maximum_pensionable_earnings",
         ),
         _subtract(

@@ -7,6 +7,9 @@
 # 36 and 48 when it is "0"; for a salary-only caller line 24 is "0", so the form's own route is
 # Part 3b. Both routes give the same figures, so this part builds the shorter Part 3a lines (25
 # and 28); Part 3b is not modelled.
+# The take-home rate forms read the pension plan figures through the neutral names it supplies
+# (`ca/pension_plan_contributions.*`), so a province with its own pension plan schedule supplies the
+# same names.
 form:
   name: ca/schedule_8
   title: "Schedule 8: Canada Pension Plan Contributions and Overpayment"
@@ -23,4 +26,12 @@ form:
     - ca/cpp_basic_exemption
     - ca/cpp_maximum_pensionable_earnings
     - ca/cpp_additional_maximum_pensionable_earnings
+  supplies:
+    ca/pension_plan_contributions.part_3_line_2: ca/cpp_part_3_line_2
+    ca/pension_plan_contributions.part_3_line_5: ca/cpp_part_3_line_5
+    ca/pension_plan_contributions.basic_exemption: ca/cpp_basic_exemption
+    ca/pension_plan_contributions.maximum_pensionable_earnings: ca/cpp_maximum_pensionable_earnings
+    ca/pension_plan_contributions.additional_maximum_pensionable_earnings: ca/cpp_additional_maximum_pensionable_earnings
+    ca/pension_plan_contributions.base_contributions_on_return: ca/schedule_8_cpp_base_contributions_on_return
+    ca/pension_plan_contributions.enhanced_contributions_on_return: ca/schedule_8_cpp_enhanced_contributions_on_return
 capabilities: []
