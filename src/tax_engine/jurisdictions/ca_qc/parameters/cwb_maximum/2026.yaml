@@ -1,9 +1,8 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: 2025 amount 3,812.06 x 1.02 (the federal 2026 factor) = 3,888.3012, rounded to the nearest dollar, halves up, to 3,888.
 # Quebec Schedule 6 (5005-S6, 2025 edition) line 21: Line 21: If you did not have an eligible spouse or an eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible dependant, enter $5,943.38. ...
-# The filer takes the "If not" branch (no eligible spouse, no eligible dependant): the printed $3,812.06 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line
-# 21 has no step of its own; line 22 takes the lesser of line 20 and it. It replaces `ca/cwb_maximum` in the Quebec manifest's import of
-# Schedule 6. The cent rounding of the file changes nothing on a whole-dollar figure.
+# The filer without an eligible dependant (answer no to line 38100) takes this figure: the printed $3,812.06 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line
+# 21 chooses it by the answer to line 38100; line 22 takes the lesser of line 20 and it. It is the figure of Quebec's own Schedule 6 (`ca-qc/schedule_6`). The cent rounding of the file changes nothing on a whole-dollar figure.
 # The 2026 form is not yet published, so the figure is not yet confirmed against it.
 # Doubt: it is not confirmed that the federal 2% is the factor Quebec Schedule 6 uses. Quebec's own 2026 indexation rate is 2.05% (Quebec Finance,
 # Parameters of the Personal Income Tax System for 2026, Nov 2025), and the 2025 figure is tied to Quebec's work premium reduction threshold:

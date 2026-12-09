@@ -1,0 +1,32 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 2, column 1 "Work premium", line 74: "If you
+# designated a child on line 50, enter 30%. Otherwise, enter 11.6%." Each printed rate is a dataset
+# figure read as a rate by core/rate_figure (`ca-qc/work_premium_rate`, 11.6%, and
+# `ca-qc/work_premium_rate_designated_child`, 30%); core/choose_by_count picks the 30% when the
+# checked answer of line 50 is 1, else the 11.6%. No salary reaches this line. Line 76 multiplies
+# line 72 by it.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/rate_figure
+    title: "Rate with no designated child"
+    unit: core/percent
+    params:
+      rate: ca-qc/work_premium_rate
+    produces:
+      output: ca-qc/schedule_p_work_premium_rate_no_designated_child
+  - name: core/rate_figure
+    title: "Rate with a designated child"
+    unit: core/percent
+    params:
+      rate: ca-qc/work_premium_rate_designated_child
+    produces:
+      output: ca-qc/schedule_p_work_premium_rate_designated_child
+  - name: core/choose_by_count
+    reference: "74"
+    unit: core/percent
+    consumes:
+      count: ca-qc/schedule_p_designated_child_checked_line_50
+      when_none: ca-qc/schedule_p_work_premium_rate_no_designated_child
+      when_any: ca-qc/schedule_p_work_premium_rate_designated_child
+    produces:
+      output: ca-qc/schedule_p_work_premium_rate_line_74

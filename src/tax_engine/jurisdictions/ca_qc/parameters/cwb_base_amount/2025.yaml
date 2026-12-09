@@ -1,7 +1,5 @@
 # Quebec Schedule 6 (5005-S6, 2025 edition) line 17: Line 17: If you had an eligible spouse or you had both an eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.
-# The filer takes the "If not" branch (no eligible spouse, no eligible dependant): the printed $2,400 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line
-# 17 has no step of its own; line 18 subtracts it from line 16. It replaces `ca/cwb_base_amount` in the Quebec manifest's import of
-# Schedule 6. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+# The filer without a spouse takes this figure, with or without an eligible dependant: the printed $2,400 for a filer with no eligible spouse and no eligible dependant, claimed whole, so line 17 has no step of its own; line 18 subtracts it from line 16. It is the figure of Quebec's own Schedule 6 (`ca-qc/schedule_6`). A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
 family: ca-qc/cwb_base_amount
 tax_year: 2025
 kind: credit

@@ -5,12 +5,12 @@
 #   - The social benefits repayment (`ca/social_benefits_repayment`, line 56 and line 23500, an input),
 #     which Step 6 line 149 copies.
 #   - Line 23600 before its floor (`ca-qc/net_income_signed`, line 55 less line 56, not floored) is
-#     read by the shared Schedule 6 line 7, which reads it from the neutral name below, as the form's
+#     read by Quebec's Schedule 6 line 7, which reads it from the neutral name below, as the form's
 #     "if negative, show in brackets" wording asks.
 #   - Lines 10100 and 10400 are not here: they are the `ca-qc/t1_employment_income` form's, which line 21 and
 #     the shared forms that read them import.
 #   - Lines 11700, 12500, 21300 and 23200 (UCCB income, RDSP income, UCCB repayment, RDSP income repayment)
-#     are the same lines as the federal T1's, with the same inputs. The shared Schedule 6 line 11 reads them
+#     are the same lines as the federal T1's, with the same inputs. Quebec's Schedule 6 line 11 reads them
 #     through the neutral names below. Lines 11700 and 12500 are added into line 21 (so line 33), lines 21300 and 23200 into line 54.
 # Lines 33 (line 15000), 48 (line 22215), 54 (line 23300) and 55 (line 23400) are read inside the
 # form and are not exported.

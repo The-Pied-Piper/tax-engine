@@ -115,6 +115,12 @@ T2204_T1_PARTS = (
 )
 
 
+def schedule_6_parts() -> tuple[str, ...]:
+    """The file names of Quebec's own Schedule 6 (5005-S6, form `ca-qc/schedule_6`): the form
+    declaration and every line part beside the manifest, in file-name order."""
+    return tuple(sorted(path.name for path in MANIFEST.parent.glob("schedule_6*.yaml")))
+
+
 def real_import(form: str) -> str:
     """The real Quebec manifest's `imports` entry for `form`, as indented YAML for a test header."""
     entries: list[Any] = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))["imports"]

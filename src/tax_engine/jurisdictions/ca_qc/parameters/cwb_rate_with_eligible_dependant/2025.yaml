@@ -1,0 +1,9 @@
+# Quebec Schedule 6 (5005-S6, 2025 edition) line 19: "If you had an eligible dependant but did not have an eligible spouse, enter 20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If not, enter 37.3%."
+# The printed 20% for a filer with an eligible dependant and no eligible spouse, read as a rate by core/rate_figure; line 19 chooses it when the answer to line 38100 is yes. A dollars-and-cents line follows (line 20), so it rounds half-up to the cent.
+family: ca-qc/cwb_rate_with_eligible_dependant
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.2"
