@@ -1,12 +1,13 @@
-"""Schedule 8 (Quebec edition 5005-S8, 2025, QPP contributions) from the salary alone: the shared
-federal form composed with the Quebec dataset swap, one test per printed line.
+"""Schedule 8 (Quebec edition 5005-S8, 2025, QPP contributions) from the salary alone: Quebec's own
+form (`ca-qc/schedule_8`, the `schedule_8*.yaml` parts beside the manifest), one test per printed
+line.
 
-The Quebec manifest imports `ca/schedule_8` with `datasets` that read the Quebec figure of line 11
-in place of the federal one. This module composes a test-only Quebec header (the real header's
-other forms are not built yet) that imports Schedule 8 with the same swap and types in only the
-gross salary (`ca/employment_income`). The service is built over the Quebec package list of
-`tests/jurisdictions/ca_qc/support.py`, as Quebec is not in `registrations.JURISDICTIONS`. This is
-not a worked return: no return file, no slips, one form. The shared form keeps the federal titles
+Line 11 reads the Quebec figure and line A condition c) the Quebec 73 or older test. This module
+composes a test-only Quebec header (the real header's other forms are not built yet) with the real
+Schedule 8 parts and types in only the gross salary (`ca/employment_income`). The service is
+built over the Quebec package list of `tests/jurisdictions/ca_qc/support.py`, as Quebec is not
+in `registrations.JURISDICTIONS`. This is not a worked return: no return file, no slips, one form.
+The form keeps the federal titles
 ("Required base contributions on CPP pensionable earnings"); the Quebec edition prints "QPP", and
 the owner accepted the shared wording for 2025. A filer who lived alone, or is a
 tenant, gets the same figures: these lines do not read those answers. Lines 25 and 28 are the Part
@@ -60,36 +61,25 @@ from tax_engine.jurisdictions.ca.catalog.rc381_cpp_qpp import (
 )
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, schedule_8_parts
 
 D = Decimal
-HEADER_TEMPLATE = dedent("""\
+HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
-    imports:
-      - {schedule_8}
     """)
-SWAPPED = (
-    "form: ca/schedule_8\n"
-    "    datasets:\n"
-    "      ca/cpp_line_11_base_contribution: ca-qc/qpp_line_11_base_contribution\n"
-    "      ca/cpp_not_70_or_older_all_year_conditions: ca-qc/qpp_not_73_or_older_conditions"
-)
-HEADER = HEADER_TEMPLATE.replace("{schedule_8}", SWAPPED)
-# The composed folder needs a form declaration beside the header; Schedule 8 is the imported form.
+# The composed folder needs a form declaration beside the header; Schedule 8's own parts follow.
 FORM_PART = "capabilities: []\n"
 # The real Quebec T1 employment income parts: Schedule 8 line 1 reads line 10100 from that form.
 T1_EMPLOYMENT_INCOME_PARTS = form_part_names("t1_employment_income")
-BARE_HEADER = HEADER_TEMPLATE.replace("{schedule_8}", "ca/schedule_8")
 
 
 def schedule_8(
     take_home_service: TakeHomeService,
     salary: str,
-    header: str = HEADER,
     months: int | None = None,
     birth_year: int | None = None,
 ) -> Worksheet:
@@ -99,9 +89,9 @@ def schedule_8(
     if birth_year is not None:
         given.append(Artifact(BIRTH_YEAR, birth_year))
     worksheets = take_home_service(
-        header, FORM_PART, *T1_EMPLOYMENT_INCOME_PARTS, *T1_BIRTH_YEAR_PARTS
+        HEADER, FORM_PART, *T1_EMPLOYMENT_INCOME_PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
-    (sheet,) = worksheets["ca/schedule_8"]
+    (sheet,) = worksheets["ca-qc/schedule_8"]
     return sheet
 
 
@@ -223,14 +213,6 @@ def test_line_28_matches_the_printed_form(
     sheet = schedule_8(take_home_service, salary)
 
     assert sheet.get(SCHEDULE_8_CPP_ENHANCED_CONTRIBUTIONS_ON_RETURN).value == D(expected)
-
-
-def test_line_11_without_the_swap_is_the_federal_figure(take_home_service: TakeHomeService) -> None:
-    # The shared form's own files still read the federal dataset: a manifest that imports
-    # `ca/schedule_8` bare gets 4.95% of 66,500.00 = 3,291.75, so the swap is local to Quebec.
-    sheet = schedule_8(take_home_service, "70000", BARE_HEADER)
-
-    assert sheet.get(CPP_PART_3_LINE_11).value == D("3291.75")
 
 
 @pytest.mark.parametrize(("year", "line_11"), [(1952, "0.00"), (1930, "0.00")])
