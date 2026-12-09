@@ -1,4 +1,4 @@
-# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, Renters Affordability Tax Credit and seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it.
+# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, Renters Affordability Tax Credit and seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: 625 + 357.14 = 982.14. The budget fixes the 2026 renters credit at 625 and the seniors top-up at 357.14, and the 2025 form has line 31 as their sum (575 + 328.57 = 903.57), so line 33 (base minus line 32 at its maximum) is the published 625.
 # Form MB479 line 31: base amount of the renters affordability tax credit, 2026 (CRA 5007-TC).
 # The 2025 form prints "Line 31: Base amount 903.57"; the amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.

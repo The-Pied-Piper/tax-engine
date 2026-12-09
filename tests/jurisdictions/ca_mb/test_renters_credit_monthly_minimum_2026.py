@@ -41,8 +41,8 @@ def test_2026_renters_credit_monthly_minimum_cites_the_budget() -> None:
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, Renters Affordability "
-    "Tax Credit), fetched 9 Dec 2026; to be confirmed against the 2026 form text when CRA "
+    "# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, "
+    "Renters Affordability     "Tax Credit), fetched 9 Dec 2026; to be confirmed against the 2026 form text when CRA "
     "publishes it."
 )
 DERIVATION_HEADER = (
