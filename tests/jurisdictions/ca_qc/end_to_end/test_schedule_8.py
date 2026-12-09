@@ -34,15 +34,18 @@ The expected figures are hand-computed from the printed lines for a full year (1
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 from textwrap import dedent
 
 import pytest
+import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions import ca_qc
 from tax_engine.jurisdictions.ca.catalog.deductions import (
     CPP_MONTHS,
     CPP_MONTHS_LINE_A,
@@ -319,3 +322,45 @@ def test_a_month_of_birth_outside_1_to_12_is_refused(
 ) -> None:
     with pytest.raises(ValidationError, match="birth_month"):
         schedule_8(take_home_service, "70000", birth_year=2007, birth_month=13)
+
+
+@pytest.mark.parametrize(("year", "month", "months"), [(1952, 3, 0), (1953, 1, 12), (2008, 3, 0)])
+def test_a_whole_year_case_decides_line_a_whatever_the_month_of_birth(
+    take_home_service: TakeHomeService, year: int, month: int, months: int
+) -> None:
+    sheet = schedule_8(take_home_service, "70000", birth_year=year, birth_month=month)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == months
+
+
+def test_a_filer_turning_18_may_type_the_full_12_months_with_a_month_of_birth(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = schedule_8(take_home_service, "70000", months=12, birth_year=2007, birth_month=7)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == 5
+
+
+def test_the_part_has_one_step_for_each_condition_and_ends_at_line_a() -> None:
+    path = Path(ca_qc.__file__).parent / "manifests" / "2025" / "schedule_8_line_a.yaml"
+    part = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    assert part["form"] == {"name": "ca-qc/schedule_8"}
+    steps = part["capabilities"]
+    assert [(step["name"], step["produces"]["output"]) for step in steps] == [
+        ("core/count_at_most_figure", "ca/cpp_months_checked"),
+        ("core/first_record_count", "ca/schedule_8_birth_year"),
+        ("core/first_record_count", "ca/schedule_8_birth_month"),
+        ("ca/count_by_conditions", "ca/cpp_not_under_18_all_year"),
+        ("ca/count_by_conditions", "ca/cpp_not_70_or_older_all_year"),
+        ("ca/count_by_conditions", "ca/cpp_turned_18_in_year"),
+        ("ca/months_after_birth_month", "ca/cpp_months_after_birth_month"),
+        ("core/multiply_counts", "ca/cpp_months_by_whole_year_conditions"),
+        ("core/lesser_of_counts", "ca/cpp_months_line_a"),
+    ]
+    assert steps[4]["params"] == {"conditions": "ca-qc/qpp_not_73_or_older_conditions"}
+    assert steps[-1]["reference"] == "A"
+    assert steps[-1]["consumes"] == {
+        "counts": ["ca/cpp_months_by_whole_year_conditions", "ca/cpp_months_after_birth_month"]
+    }
+    assert [step.get("reference") for step in steps[:-1]] == [None] * 8

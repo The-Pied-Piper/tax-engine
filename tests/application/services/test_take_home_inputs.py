@@ -140,6 +140,17 @@ def test_a_manitoba_rent_answer_reaches_the_form_but_not_take_home(
     }
 
 
+def test_a_quebec_filer_turning_18_pays_qpp_only_for_the_months_after_the_month_of_birth(
+    service: TakeHomeService,
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-QC"), 2025, Decimal(70000), inputs={BIRTH_YEAR: 2007, BIRTH_MONTH: 7}
+    )
+    figures = {figure.name: figure.amount for figure in service.compute(request).figures}
+
+    assert figures["qpp_base"] == Decimal("1525.50")
+
+
 def test_a_filer_turning_70_with_a_birth_month_cannot_give_part_year_cpp_months(
     service: TakeHomeService,
 ) -> None:
