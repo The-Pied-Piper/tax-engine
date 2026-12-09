@@ -1,0 +1,15 @@
+# Schedule 8 (form 5005-S8, 2025) Part 1 line E: "Your maximum basic exemption for 2025 (maximum
+# $3,500)", the row of the "Monthly proration for 2025" table for the months on line A.
+form:
+  name: ca-qc/schedule_8
+capabilities:
+  - name: ca/amount_by_count
+    title: "Maximum basic exemption"
+    reference: "E"
+    unit: ca/cad
+    params:
+      table: ca/cpp_basic_exemption
+    consumes:
+      count: ca/cpp_months_line_a
+    produces:
+      output: ca/cpp_basic_exemption

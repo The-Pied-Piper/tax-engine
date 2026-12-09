@@ -1,6 +1,6 @@
 """Shared set-up of the 5005-R line 78 tests: the real Step 3 chain, the real form declarations
-and the real Schedule 8 and Schedule 6 imports, so line 23600 is read from the salary through the
-real lines. The header is made up."""
+and Quebec's own Schedule 8 parts and the real Schedule 6 import, so line 23600 is read from the
+salary through the real lines. The header is made up."""
 
 from __future__ import annotations
 
@@ -16,12 +16,13 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import real_import, schedule_6_parts
+from tests.jurisdictions.ca_qc.support import real_import, schedule_6_parts, schedule_8_parts
 
 D = Decimal
 T1_FORM = "ca-qc/t1_taxable_income"
 TAX_FORM = "ca-qc/t1_tax_and_credits"
 STEP_3_PARTS = (
+    *schedule_8_parts(),
     "t1_employment_income_line_10400_inputs.yaml",
     "t1_employment_income.yaml",
     *form_part_names("t1_employment_income"),
@@ -189,18 +190,14 @@ PARTS = (
     *PART_A_PARTS,
     *PART_C_PARTS,
 )
-HEADER = (
-    dedent("""\
+HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
     imports:
-    """)
-    + real_import("ca/schedule_8")
-    + real_import("ca/t2204")
-)
+    """) + real_import("ca/t2204")
 # The real tax and credits declaration is the form; the real T1 declaration is the first part.
 FORM = (QUEBEC_PARTS / "t1_tax_and_credits.yaml").read_text(encoding="utf-8")
 

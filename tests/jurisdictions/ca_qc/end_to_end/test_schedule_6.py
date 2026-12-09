@@ -5,7 +5,7 @@ Quebec prints its own version of the form with a column for a filer with an elig
 no eligible spouse. The form is Quebec's own (`ca-qc/schedule_6`, the `schedule_6*.yaml` parts
 beside the manifest), not the shared `ca/schedule_6` with dataset swaps, because lines 19, 21 and
 24 choose their figure by the answer to line 38100. This module composes a test-only Quebec header
-(the real header's other forms are not built yet) that imports Schedule 8, the real Schedule 6
+(the real header's other forms are not built yet) that composes Schedule 8, the real Schedule 6
 parts and the real Quebec T1 parts (5005-R Steps 2 and 3) that supply line 7's net income, and
 types in the gross salary (`ca/employment_income`) and, where a case says so, the answer to line
 38100. The service is built over the Quebec package list of
@@ -55,8 +55,8 @@ from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.support import (
     T1_BIRTH_YEAR_PARTS,
     quebec_kinds,
-    real_import,
     schedule_6_parts,
+    schedule_8_parts,
 )
 
 D = Decimal
@@ -66,8 +66,7 @@ HEADER = dedent("""\
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
-    imports:
-    """) + real_import("ca/schedule_8")
+    """)
 # The real Quebec T1 parts that give Schedule 6 line 7 its net income. Every other T1 input is blank
 # for a salary-only filer. Schedule 6 is Quebec's own form, composed from its real parts.
 T1_PARTS = sorted(
@@ -100,7 +99,7 @@ def schedule_6(
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
     worksheets = take_home_service(
-        HEADER, FORM_PART, *schedule_6_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
+        HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
     (sheet,) = worksheets[FORM]
     return sheet

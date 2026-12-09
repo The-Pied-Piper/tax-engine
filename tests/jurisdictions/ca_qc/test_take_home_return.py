@@ -298,11 +298,11 @@ STEPS = {
         "ca/t1_employment_income.employment_income_line_10100", "ca/return_employment_income"
     ),
     "ca/return_cpp_base_contributions": _read(
-        "ca/schedule_8.schedule_8_cpp_base_contributions_on_return",
+        "ca-qc/schedule_8.schedule_8_cpp_base_contributions_on_return",
         "ca/return_cpp_base_contributions",
     ),
     "ca/return_cpp_enhanced_contributions": _read(
-        "ca/schedule_8.schedule_8_cpp_enhanced_contributions_on_return",
+        "ca-qc/schedule_8.schedule_8_cpp_enhanced_contributions_on_return",
         "ca/return_cpp_enhanced_contributions",
     ),
     "ca/return_ei_premium": _read("ca/t2204.t2204_line_16", "ca/return_ei_premium"),

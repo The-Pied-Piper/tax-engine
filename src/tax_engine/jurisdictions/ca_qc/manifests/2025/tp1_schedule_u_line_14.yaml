@@ -7,7 +7,7 @@
 # income. No such deduction exists: the QPP contribution is nil on earnings at or under the basic
 # exemption. Act respecting the Quebec Pension Plan, s. 42 (the Basic Exemption is $3,500), s. 43 (the
 # personal exemption equals it) and s. 44 (contributory earnings are the maximum pensionable earnings
-# less the personal exemption); the federal Schedule 8 (5005-S8), Part 2 line 7, floors the same
+# less the personal exemption); Quebec's Schedule 8 (5005-S8), Part 2 line 7, floors the same
 # subtraction ("Line 5 minus line 6 (if negative, enter "0")"); and Schedule U itself floors lines
 # 14.3, 17.3, 18.7 and 19. So the step is `core/subtract_not_below_zero`, rounded to the cent by
 # `ca-qc/cent_rounding`. The form prints no label for the line, so the step is untitled.

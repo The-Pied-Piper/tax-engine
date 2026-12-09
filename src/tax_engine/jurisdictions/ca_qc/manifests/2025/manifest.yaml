@@ -5,10 +5,11 @@
 #
 # Quebec has two returns: the federal T1 for Quebec residents (CRA 5005-R, whose line numbers shift
 # by one after line 49) and Revenu Quebec's TP-1. Both are built as Quebec's own form parts, so
-# `ca/t1_taxable_income` and `ca/t1_tax_and_credits` are not imported. Schedule 8 and the EI
-# form (T2204) are the shared federal forms; each gets its Quebec `datasets` swap from its own
-# ticket (Schedule 8's is in place below). Schedule 6 (5005-S6) is Quebec's own form
-# (`ca-qc/schedule_6`, the `schedule_6*.yaml` parts beside this one), not an import.
+# `ca/t1_taxable_income` and `ca/t1_tax_and_credits` are not imported. The EI form
+# (T2204) is a shared federal form, which gets its Quebec `datasets` swap below.
+# Schedule 6 (5005-S6) and Schedule 8 (5005-S8) are Quebec's own forms (`ca-qc/schedule_6` and
+# `ca-qc/schedule_8`, the `schedule_6*.yaml` and `schedule_8*.yaml` parts beside this one), not
+# imports.
 #
 # The `outputs` list is set by the Quebec return summary ticket (`return.yaml`). Quebec is listed in
 # `registrations.JURISDICTIONS`: every listed jurisdiction is composed by
@@ -38,9 +39,9 @@ take_home:
   salary: ca/employment_income
   income_tax: {form: ca-qc/return, kind: ca-qc/income_tax_after_abatement}
   deductions:
-    qpp_base: {form: ca/schedule_8, kind: ca/schedule_8_cpp_base_contributions_on_return}
-    qpp_enhanced: {form: ca/schedule_8, kind: ca/cpp_part_3_line_12}
-    qpp2: {form: ca/schedule_8, kind: ca/cpp_part_3_line_22}
+    qpp_base: {form: ca-qc/schedule_8, kind: ca/schedule_8_cpp_base_contributions_on_return}
+    qpp_enhanced: {form: ca-qc/schedule_8, kind: ca/cpp_part_3_line_12}
+    qpp2: {form: ca-qc/schedule_8, kind: ca/cpp_part_3_line_22}
     ei: {form: ca/t2204, kind: ca/t2204_line_16}
     qpip: {form: ca-qc/ppip_premium, kind: ca-qc/ppip_premiums_paid}
   average_tax_rate: {form: ca-qc/return, kind: ca-qc/average_tax_rate}
@@ -53,13 +54,6 @@ take_home:
   other_benefits:
     - {form: ca-qc/return, kind: ca-qc/solidarity_credit}
 imports:
-  # Quebec prints its own Schedule 8 (5005-S8): the shared form reads the Quebec line 11 dataset
-  # (5.4%, maximum $3,661.20) instead of the federal one, and the age test of line A condition c)
-  # (73 or older at the end of the year, not the federal 70); every other figure is the same.
-  - form: ca/schedule_8
-    datasets:
-      ca/cpp_line_11_base_contribution: ca-qc/qpp_line_11_base_contribution
-      ca/cpp_not_70_or_older_all_year_conditions: ca-qc/qpp_not_73_or_older_conditions
   # Quebec's EI rate is 1.31% (T2204 line 11, 5005-S10 line 19): the shared T2204 reads the Quebec dataset.
   - form: ca/t2204
     datasets:
