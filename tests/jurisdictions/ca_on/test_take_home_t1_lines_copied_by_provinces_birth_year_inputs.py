@@ -17,24 +17,33 @@ def _part(name: str) -> dict[str, Any]:
     return part
 
 
-def test_the_t1_declares_the_optional_year_of_birth_left_blank_by_a_salary_only_caller() -> None:
+BASIS = (
+    'Enter your date of birth in the "Step 1 - Identification and other information" '
+    "area on page 1 of your return."
+)
+
+
+def test_the_t1_declares_the_optional_year_and_month_of_birth_left_blank_by_a_caller() -> None:
     part = _part("t1_lines_copied_by_provinces_birth_year_inputs.yaml")
 
     assert part["form"] == {"name": "ca/t1_lines_copied_by_provinces"}
-    (declaration,) = part["inputs"]
-    assert declaration == {
-        "name": "ca/birth_year",
-        "title": "Year of birth",
-        "required": False,
-        "default": None,
-        "basis": (
-            'Enter your date of birth in the "Step 1 - Identification and other information" '
-            "area on page 1 of your return."
-        ),
-    }
+    assert part["inputs"] == [
+        {
+            "name": name,
+            "title": title,
+            "required": False,
+            "default": None,
+            "basis": BASIS,
+        }
+        for name, title in (
+            ("ca/birth_year", "Year of birth"),
+            ("ca/birth_month", "Month of birth"),
+        )
+    ]
 
 
-def test_the_form_exports_the_year_of_birth_for_the_provinces_to_read() -> None:
+def test_the_form_exports_the_year_and_month_of_birth_for_the_provinces_to_read() -> None:
     form = _part("t1_lines_copied_by_provinces.yaml")["form"]
 
     assert "ca/birth_year" in form["exports"]
+    assert "ca/birth_month" in form["exports"]

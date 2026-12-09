@@ -9,10 +9,12 @@ import pytest
 from tax_engine import build_take_home
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.services.take_home import TakeHomeService
-from tax_engine.domain.errors import DomainError
+from tax_engine.domain.errors import DomainError, ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 
 BIRTH_YEAR = "ca/birth_year"
+BIRTH_MONTH = "ca/birth_month"
+CPP_MONTHS = "ca/cpp_months"
 BC_MONTHS = "ca-bc/bc479_renters_months_line_37"
 DAYS_1 = "ca/t2222_line_1_days"
 DAYS_2 = "ca/t2222_line_2_days"
@@ -26,6 +28,15 @@ CASES: list[tuple[str, dict[str, int | Decimal], str, str, str, str, str]] = [
     ("CA-ON", {}, "16531.32", "11497.09", "53468.68", "0.2362", "0.3434"),
     ("CA-ON", {BIRTH_YEAR: 1950}, "12503.66", "11426.18", "57496.34", "0.1786", "0.3258"),
     ("CA-ON", {BIRTH_YEAR: 1955}, "15600.19", "10565.96", "54399.81", "0.2229", "0.3724"),
+    (
+        "CA-ON",
+        {BIRTH_YEAR: 1955, BIRTH_MONTH: 1},
+        "12789.00",
+        "11342.34",
+        "57211.00",
+        "0.1827",
+        "0.3258",
+    ),
     ("CA-BC", {BC_MONTHS: 12}, "15782.26", "10748.03", "54217.74", "0.2255", "0.3290"),
     ("CA-BC", {BC_MONTHS: 6}, "15782.26", "10748.03", "54217.74", "0.2255", "0.3290"),
     ("CA-NU", {DAYS_1: 200, DAYS_2: 200}, "13676.38", "8642.15", "56323.62", "0.1954", "0.3226"),
@@ -127,3 +138,42 @@ def test_a_manitoba_rent_answer_reaches_the_form_but_not_take_home(
     assert {line.reference: line.amount for line in form.lines if line.reference == "53"} == {
         "53": Decimal("574.92")
     }
+
+
+def test_a_filer_turning_70_with_a_birth_month_cannot_give_part_year_cpp_months(
+    service: TakeHomeService,
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-ON"),
+        2025,
+        Decimal(70000),
+        inputs={BIRTH_YEAR: 1955, BIRTH_MONTH: 1, CPP_MONTHS: 3},
+    )
+    with pytest.raises(ValidationError, match="cannot also give part-year CPP months"):
+        service.compute(request)
+
+
+def test_the_refusal_names_the_input_the_caller_typed(service: TakeHomeService) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-ON"),
+        2025,
+        Decimal(70000),
+        inputs={BIRTH_YEAR: 1955, BIRTH_MONTH: 1, CPP_MONTHS: 6},
+    )
+    with pytest.raises(ValidationError, match="cannot also give part-year CPP months") as raised:
+        service.compute(request)
+
+    assert f"{CPP_MONTHS} 6, not 12" in str(raised.value)
+    assert "cpp_months_checked" not in str(raised.value)
+
+
+def test_a_filer_70_all_year_may_still_give_part_year_cpp_months(
+    service: TakeHomeService,
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-ON"),
+        2025,
+        Decimal(70000),
+        inputs={BIRTH_YEAR: 1950, BIRTH_MONTH: 1, CPP_MONTHS: 3},
+    )
+    assert service.compute(request).take_home == Decimal("57496.34")

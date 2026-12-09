@@ -1,8 +1,8 @@
 """LesserOfCounts: the least of a list of count artifacts.
 
-Schedule P Part D line 59 "Number from line 57 or line 58, whichever is less": no capability takes
-the lesser of two counts (`core/lesser_of` takes money). Of equal counts the first listed is
-produced. A `pass_on` blank blanks the output.
+The counts version of `core/lesser_of`, which takes the least of money amounts. The least of whole
+numbers is exact, so nothing is rounded. A blank count takes a fallback or `pass_on`, one rule for
+each kind.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Any, ClassVar
 from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.capability import Capability, CapabilityResult, capability
 from tax_engine.domain.errors import InvalidCapabilityError
-from tax_engine.jurisdictions.ca_qc.trace import LesserOfCountsLine
+from tax_engine.domain.trace import LesserOfCountsLine
 
 
 @capability(identifier="lesser_of_counts")
@@ -23,9 +23,10 @@ class LesserOfCounts(Capability):
     CONSUMES: ClassVar[Mapping[str, type]] = {"counts": list[int]}
     PRODUCES: ClassVar[Mapping[str, type]] = {"output": int}
     BLANK_ALLOWED: ClassVar[frozenset[str]] = frozenset({"counts"})
+    BLANK_PER_ITEM: ClassVar[frozenset[str]] = frozenset({"counts"})
 
     def __init__(self, counts: tuple[ArtifactKind[int], ...], output: ArtifactKind[int]) -> None:
-        """Wire the capability: the kinds it compares, in manifest order, and the kind it produces.
+        """Wire the capability: the kinds it compares, in manifest order, and the kind produced.
 
         Raises InvalidCapabilityError when `counts` is empty: there is no lesser of nothing.
         """
@@ -40,9 +41,8 @@ class LesserOfCounts(Capability):
 
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
         parts = tuple((kind, self._input(inputs, kind).value) for kind in self._counts)
-        # `min` keeps the first of equal values, so the first listed wins a tie.
-        _kind, lesser = min(parts, key=lambda part: part[1])
+        result = min(count for _kind, count in parts)
         return CapabilityResult(
-            outputs=(Artifact(self._output, lesser),),
-            trace=(LesserOfCountsLine(self._output, parts, lesser),),
+            outputs=(Artifact(self._output, result),),
+            trace=(LesserOfCountsLine(self._output, parts, result),),
         )

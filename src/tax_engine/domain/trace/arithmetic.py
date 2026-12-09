@@ -34,6 +34,7 @@ __all__ = [
     "CreditAmountLine",
     "CappedAmountLine",
     "LesserOfLine",
+    "LesserOfCountsLine",
     "LesserOfWithMaximumLine",
     "GreaterOfLine",
     "PerUnitAmountLine",
@@ -52,6 +53,7 @@ __all__ = [
     "AmountOrDividedByRateLine",
     "CountAtLeastLine",
     "CountAtMostLine",
+    "CountAtMostFigureLine",
     "CountNotRefusedLine",
     "MoreThanPerUnitLine",
     "YesOrNoCountLine",
@@ -356,6 +358,25 @@ class LesserOfLine(TraceLine):
     def amount(self) -> Decimal:
         """The least of the parts."""
         return self.result
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class LesserOfCountsLine(TraceLine):
+    """The `result` produced as `output`: the least of `parts`, each a count kind and its count."""
+
+    output: ArtifactKind[int]
+    parts: tuple[tuple[ArtifactKind[int], int], ...]
+    result: int
+
+    @property
+    def amount(self) -> Decimal:
+        """The least of the counts."""
+        return Decimal(self.result)
 
     @property
     def label(self) -> str | None:
@@ -830,6 +851,30 @@ class CountAtMostLine(TraceLine):
     count: int
     maximum_kind: ArtifactKind[int]
     maximum: int
+
+    @property
+    def amount(self) -> Decimal:
+        """The count, as produced."""
+        return Decimal(self.count)
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class CountAtMostFigureLine(TraceLine):
+    """`output` = `count_kind` (worth `count`), unchanged, being at most the `maximum` dataset's
+    figure.
+
+    A count above the figure is an error and records no line.
+    """
+
+    output: ArtifactKind[int]
+    count_kind: ArtifactKind[int]
+    count: int
+    maximum: ParameterDataset[Amount]
 
     @property
     def amount(self) -> Decimal:

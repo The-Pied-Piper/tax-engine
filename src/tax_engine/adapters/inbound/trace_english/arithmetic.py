@@ -14,6 +14,7 @@ from tax_engine.domain.trace.arithmetic import (
     CappedAmountLine,
     ClaimAtMostLine,
     CountAtLeastLine,
+    CountAtMostFigureLine,
     CountAtMostLine,
     CountNotRefusedLine,
     CountWithoutRecordsLine,
@@ -21,6 +22,7 @@ from tax_engine.domain.trace.arithmetic import (
     DividedByRateLine,
     FractionAppliedLine,
     GreaterOfLine,
+    LesserOfCountsLine,
     LesserOfLine,
     LesserOfRateLine,
     LesserOfWhenPositiveLine,
@@ -274,6 +276,21 @@ class LesserOfRenderer:
     def render(self, line: LesserOfLine, names: EnglishNames) -> str:
         """The English sentence for `line`."""
         terms = EnglishFigures.listing([names.figure(kind, amount) for kind, amount in line.parts])
+        word = "Lesser" if len(line.parts) == 2 else "Least"
+        if len(line.parts) == 1:
+            return f"{terms} gives {names.shown(line.label, line.result)}"
+        return f"{word} of {terms} gives {names.shown(line.label, line.result)}"
+
+
+@english_renderer
+class LesserOfCountsRenderer:
+    """English text for LesserOfCountsLine."""
+
+    line_class = LesserOfCountsLine
+
+    def render(self, line: LesserOfCountsLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        terms = EnglishFigures.listing([names.figure(kind, count) for kind, count in line.parts])
         word = "Lesser" if len(line.parts) == 2 else "Least"
         if len(line.parts) == 1:
             return f"{terms} gives {names.shown(line.label, line.result)}"
@@ -603,6 +620,19 @@ class CountAtMostRenderer:
         return (
             f"{names.figure(line.count_kind, line.count)}, at most "
             f"{names.figure(line.maximum_kind, line.maximum)}"
+        )
+
+
+@english_renderer
+class CountAtMostFigureRenderer:
+    """English text for CountAtMostFigureLine."""
+
+    line_class = CountAtMostFigureLine
+
+    def render(self, line: CountAtMostFigureLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        return (
+            f"{names.figure(line.count_kind, line.count)}, at most {names.parameter(line.maximum)}"
         )
 
 

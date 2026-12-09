@@ -1,0 +1,15 @@
+# Provisional: moved on by one year from 2025; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the same age test applied to 2026 (turned 18 in 2026 is born in 2008); the 2026 Schedule 8 is not yet published, so it is unconfirmed.
+# Schedule 8 Part 2 line A, 2026, condition a) (2025 form text, expected unchanged: "a) You turned 18 years of age in 2025. Enter the number of months in the year after the month you turned 18 on line A"). The year is equal to 2008, the count is 1 (the condition applies), else 0.
+family: ca/cpp_turned_18_in_year_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You were born in 2008
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "2008"}

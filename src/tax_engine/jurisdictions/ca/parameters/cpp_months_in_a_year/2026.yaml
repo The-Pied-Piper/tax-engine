@@ -1,0 +1,14 @@
+# Provisional: moved on by one year from 2025; to be confirmed against the 2026 form text when CRA publishes it.
+# Schedule 8 (5000-S8, 2026) Part 2 line A: "Enter "12" on line A below unless any of the following
+# conditions apply". The 12 months of a year are the most the typed months (`ca/cpp_months`) may be,
+# the last row of the "Monthly proration for 2025" table on line B (2025 table, expected unchanged
+# for 2026). Taken as printed; whole months.
+family: ca/cpp_months_in_a_year
+tax_year: 2026
+kind: amount
+title: "months in a year"
+unit: core/months
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-25e.txt
+rounding: none
+amount: "12"

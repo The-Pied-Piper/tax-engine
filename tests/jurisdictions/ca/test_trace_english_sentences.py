@@ -6,16 +6,24 @@ from decimal import Decimal
 
 import tax_engine.jurisdictions.ca.trace_english  # noqa: F401  (registers the renderers)
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
+from tax_engine.domain.blank import BLANK
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.parameters.rate import Rate
 from tax_engine.domain.parameters.rounding import NO_ROUNDING, RoundingMode, RoundTo
 from tax_engine.jurisdictions.ca.parameter_shapes.contribution_tier import ContributionTier
-from tax_engine.jurisdictions.ca.trace import AmountByCountLine, ContributionTierLine
+from tax_engine.jurisdictions.ca.trace import (
+    AmountByCountLine,
+    ContributionTierLine,
+    MonthsFromBirthMonthLine,
+)
 
 D = Decimal
 OUT = AmountKind("ex/contribution")
 EARNINGS = AmountKind("ex/earnings")
 CHILDREN = CountKind("ex/children")
+MONTHS = CountKind("ex/months")
+FLAG = CountKind("ex/flag")
+BIRTH_MONTH = CountKind("ex/birth_month")
 CENT = RoundTo(increment=D("0.01"), mode=RoundingMode.HALF_UP)
 
 
@@ -34,4 +42,29 @@ def test_an_amount_by_count() -> None:
 
     assert EnglishTraceRenderer().render(line) == (
         "Looking up children (3) in the table gives 1200.00 for contribution (not rounded)."
+    )
+
+
+def test_the_months_after_the_birth_month_when_the_flag_applies() -> None:
+    line = MonthsFromBirthMonthLine(MONTHS, FLAG, 1, BIRTH_MONTH, 7, False, 5)
+
+    assert (
+        EnglishTraceRenderer().render(line)
+        == "Birth month (7), because flag (1) applies, leaves 5 months after it."
+    )
+
+
+def test_the_months_after_are_12_when_the_flag_does_not_apply_or_the_month_is_blank() -> None:
+    no_flag = MonthsFromBirthMonthLine(MONTHS, FLAG, 0, BIRTH_MONTH, 7, False, 12)
+    no_month = MonthsFromBirthMonthLine(MONTHS, FLAG, 1, BIRTH_MONTH, BLANK, False, 12)
+
+    assert EnglishTraceRenderer().render(no_flag) == "12, because flag (0) does not apply."
+    assert EnglishTraceRenderer().render(no_month) == "12, because birth month is blank."
+
+
+def test_the_months_up_to_and_including_the_birth_month() -> None:
+    line = MonthsFromBirthMonthLine(MONTHS, FLAG, 1, BIRTH_MONTH, 7, True, 7)
+
+    assert EnglishTraceRenderer().render(line) == (
+        "Birth month (7), because flag (1) applies, leaves 7 months up to and including it."
     )

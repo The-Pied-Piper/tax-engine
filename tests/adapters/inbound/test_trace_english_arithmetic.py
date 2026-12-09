@@ -25,11 +25,13 @@ from tax_engine.domain.trace import (
     CappedAmountLine,
     ClaimAtMostLine,
     CountAtLeastLine,
+    CountAtMostFigureLine,
     CountAtMostLine,
     CountNotRefusedLine,
     CountWithoutRecordsLine,
     DividedByRateLine,
     GreaterOfLine,
+    LesserOfCountsLine,
     LesserOfLine,
     LesserOfRateLine,
     LesserOfWhenPositiveLine,
@@ -64,6 +66,7 @@ LOSS = AmountKind("ex/loss")
 CHILDREN = CountKind("ex/children")
 FLAG = CountKind("ex/flag")
 MINIMUM = CountKind("ex/minimum")
+BIRTH_MONTH = CountKind("ex/birth_month")
 ROWS = RecordListKind("ex/rows", fields=())
 CENT = RoundTo(increment=D("0.01"), mode=RoundingMode.HALF_UP)
 DOWN_TENTH = RoundTo(increment=D("0.001"), mode=RoundingMode.DOWN)
@@ -327,6 +330,14 @@ def test_a_count_at_least_and_at_most() -> None:
     )
 
 
+def test_a_count_at_most_a_dataset_figure() -> None:
+    cap = amount_dataset("ex/most_children", "5")
+
+    assert render(CountAtMostFigureLine(MINIMUM, CHILDREN, 3, cap)) == (
+        "Children (3), at most the most children (5.00)."
+    )
+
+
 def test_a_total_more_than_an_amount_for_each_unit() -> None:
     line = MoreThanPerUnitLine(
         OUT, WAGES, D("500"), CHILDREN, 2, Amount(D("200")), NO_ROUNDING, D("400")
@@ -482,3 +493,11 @@ def test_a_percentage_applied_prints_the_percentage_as_stored() -> None:
     assert render(line) == (
         "Bonus (25%) of wages (200.00) gives 50.00 (rounded to the nearest cent)."
     )
+
+
+def test_the_lesser_of_counts_and_the_least_of_more() -> None:
+    two = LesserOfCountsLine(MINIMUM, ((CHILDREN, 12), (FLAG, 1)), 1)
+    three = LesserOfCountsLine(MINIMUM, ((CHILDREN, 12), (FLAG, 1), (BIRTH_MONTH, 7)), 1)
+
+    assert render(two) == "Lesser of children (12) and flag (1) gives 1."
+    assert render(three) == "Least of children (12), flag (1) and birth month (7) gives 1."

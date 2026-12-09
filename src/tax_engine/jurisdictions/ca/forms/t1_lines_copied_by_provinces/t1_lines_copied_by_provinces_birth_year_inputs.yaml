@@ -1,9 +1,11 @@
-# T1 (5006-R, 2025) input a salary-only caller does not give: the filer's year of birth.
+# T1 (5006-R, 2025) input a salary-only caller does not give: the filer's year and month of birth.
 # The T1 asks for the date of birth in "Step 1 - Identification and other information" (guide 5000-G,
 # "Line 30100 - Age amount": "Enter your date of birth in the "Step 1 - Identification and other
 # information" area on page 1 of your return."). The engine takes the year (Umar, 27 Nov 2026) and
-# works out each form's "if you were born in 19xx or earlier" from it. The year is the T1's input,
-# so this form owns it and exports it (`ca/birth_year`, one count, blank when left out): the T1
+# works out each form's "if you were born in 19xx or earlier" from it; the month is optional and
+# only Schedule 8 Part 2 line A conditions a) and f), which count months from the month of birth,
+# read it. The year and the month are the T1's inputs, so this form owns them and exports them
+# (`ca/birth_year` and `ca/birth_month`, one count each, blank when left out): the T1
 # forms and every provincial form read the export and never ask again (Umar, 20 Nov 2026: a line is
 # an input only for the form it belongs to).
 form:
@@ -11,6 +13,11 @@ form:
 inputs:
   - name: ca/birth_year
     title: "Year of birth"
+    required: false
+    default: null
+    basis: 'Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return.'
+  - name: ca/birth_month
+    title: "Month of birth"
     required: false
     default: null
     basis: 'Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return.'
