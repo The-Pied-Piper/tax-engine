@@ -1,5 +1,6 @@
 # Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: the BC page's medical expense row prints "Credit reduced by lesser of 3% of net income or $2,748 (2026) or $2,689 (2025)", so 2026 is 2,748, indexed at BC's 2.2%.
+# The comment below describes the earlier source the 2025 figure came from.
 # British Columbia medical expenses dollar limit, 2026 tax year (Form BC428 line 50): the 2025 form
 # prints "Enter whichever is less: $2,689 or the amount from line 49."; for 2026 the BC page prints
 # $2,748. It is a plain cap, not a credit. Line 50 is a dollars-and-cents
@@ -11,7 +12,6 @@ kind: amount
 title: "medical expense dollar limit"
 unit: ca/cad
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.txt
   - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
 rounding: {increment: "0.01", mode: half_up}
 amount: "2748"
