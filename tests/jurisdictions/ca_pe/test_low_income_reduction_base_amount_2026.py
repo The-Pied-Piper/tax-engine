@@ -29,7 +29,10 @@ PROVISIONAL_HEADER = (
     ' "Provincial personal income tax" (Budget 2026 changes effective 1 Jan 2026,'
     " fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it."
 )
-DERIVATION_HEADER = '# Derivation: the 2026 low-income tax reduction threshold, $23,000, is printed on the page named in sources (2025 form, line 83: "Base amount 22,650.00").'
+DERIVATION_HEADER = (
+    "# Derivation: the 2026 low-income tax reduction threshold, $23,000, is printed on the page named in sources"
+    ' (2025 form, line 83: "Base amount 22,650.00").'
+)
 
 
 def test_2026_low_income_reduction_base_amount_value() -> None:
