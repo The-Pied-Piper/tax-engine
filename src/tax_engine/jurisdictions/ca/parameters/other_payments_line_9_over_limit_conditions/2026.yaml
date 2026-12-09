@@ -1,4 +1,5 @@
-# Provisional: the limit is CRA's published 2026 old age security repayment threshold, $95,323 ($93,454 for 2025), from the CRA indexation page "Indexation adjustment for personal income tax and benefit amounts" (a published government figure, not a form quote); to be confirmed against the 2026 Federal Worksheet 5000-D1 when CRA publishes it.
+# Provisional: the limit is CRA's published 2026 old age security repayment threshold, $95,323 ($93,454 for 2025); to be confirmed against the 2026 Federal Worksheet 5000-D1 when CRA publishes it.
+# Derivation: the figure is taken as published from the CRA indexation page "Indexation adjustment for personal income tax and benefit amounts" (a published government figure, not a form quote).
 # Limit of the Federal Worksheet "Line 25000 - Other payments deduction" (form 5000-D1): "If the amount on line 9 is more than $93,454, go to canada.ca/line-25000 ..." (2025 text). The 2026 limit is the indexed threshold, so the count is 1 when line 9 is more than $95,323 and 0 when it is not. Line 9 is signed (the form prints no floor on it), so a negative line 9 is not over the limit. The one amount read is line 9. The result is a count, so there is no rounding.
 family: ca/other_payments_line_9_over_limit_conditions
 tax_year: 2026
