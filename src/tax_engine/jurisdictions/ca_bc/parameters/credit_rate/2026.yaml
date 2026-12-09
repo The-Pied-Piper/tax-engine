@@ -1,5 +1,5 @@
 # Provisional: taken from the Government of British Columbia page "Personal income tax rates" (2026 table, updated 17 April 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: the BC rates page prints the 2026 lowest rate as 5.60% (up from 5.06% in 2025),, the rate the basic credits are multiplied by; T4127 (Jul 2026) agrees.
+# Derivation: the BC rates page prints the 2026 lowest rate as 5.60% (up from 5.06% in 2025), the rate the basic credits are multiplied by; T4127 (Jul 2026) agrees.
 # British Columbia non-refundable tax credit rate, 2026 tax year (Form BC428 line 55): 5.60%, the
 # lowest bracket rate. The line 56 product is a dollars-and-cents box, so it rounds half-up to the
 # cent, the project's choice, as the form states no rounding rule.
