@@ -69,7 +69,7 @@ The datasets:
 - 2025: threshold 46,330, maximum 6,223 (zero at net income 46,330 + 6,223 / 0.15 = 87,816.67);
   CPP 4.95% base and 1% first additional up to the $71,300 maximum, 4% second additional from
   $71,300 to $81,200; EI 1.64% up to $65,700; brackets 5.05% to $52,886, then 9.15%.
-- 2026: threshold 47,210, maximum 6,341 (zero at net income 47,210 + 6,341 / 0.15 = 89,483.33);
+- 2026: threshold 47,210, maximum 6,342 (zero at net income 47,210 + 6,342 / 0.15 = 89,490);
   EI 1.63% up to $68,900; brackets 5.05% to $53,891, then 9.15%. A filer born 1955 has no CPP in
   2026 (past 70 all year), so N is 1.
 
@@ -77,8 +77,8 @@ Each worksheet line rounds half-up to the cent, so the last salary with an age a
 where line 7 is still 0.01 or more: 2025 salary $88,890 is net income $87,816 (the first and the
 second additional CPP, $678 + $396, come off a salary over $81,200): line 4 is 41,486, line 6 is
 6,222.90, line 7 is 0.10; one more dollar gives line 4 41,487, line 6 6,223.05 and line 7 0. 2026
-salary $89,483 is net income $89,483: line 4 is 42,273, line 6 is 6,340.95, line 7 is 0.05; one
-more dollar gives line 4 42,274, line 6 6,341.10 and line 7 0. The first dollar over the threshold:
+salary $89,489 is net income $89,489: line 4 is 42,279, line 6 is 6,341.85, line 7 is 0.15; one
+more dollar gives line 4 42,280, line 6 6,342.00 and line 7 0. The first dollar over the threshold:
 2025 salary $46,763 has the first additional CPP 0.01 x (46,763 - 3,500) = 432.63 off it, net
 income 46,330.37, line 4 0.37; salary $46,762 gives net income 46,329.38 and line 4 0. 2026 salary
 $47,210 is net income 47,210 (line 4 0) and $47,211 is line 4 1.
@@ -128,8 +128,8 @@ CPP_FILER = {
     (2026, "47210"): ("0.99", "0.0658", "0.0505"),
     (2026, "47211"): ("0.99", "0.0658", "0.0505"),
     (2026, "60000"): ("0.99", "0.0658", "0.0915"),
-    (2026, "89483"): ("1", "0", "0.0915"),
-    (2026, "89484"): ("1", "0", "0.0915"),
+    (2026, "89489"): ("1", "0", "0.0915"),
+    (2026, "89490"): ("1", "0", "0.0915"),
 }
 # The 2026 filer born 1955 pays no CPP: N is 1 and only the EI (to $68,900) earns a credit.
 NO_CPP_2026 = {
@@ -137,8 +137,8 @@ NO_CPP_2026 = {
     (2026, "47210"): ("1", "0.0163", "0.0505"),
     (2026, "47211"): ("1", "0.0163", "0.0505"),
     (2026, "60000"): ("1", "0.0163", "0.0915"),
-    (2026, "89483"): ("1", "0", "0.0915"),
-    (2026, "89484"): ("1", "0", "0.0915"),
+    (2026, "89489"): ("1", "0", "0.0915"),
+    (2026, "89490"): ("1", "0", "0.0915"),
 }
 # The salaries whose net income is in the LIFT credit's phase-out ($32,500 to $50,000).
 IN_LIFT_PHASE_OUT = {"46762", "46763", "47210", "47211"}
@@ -149,7 +149,7 @@ FALLING = {
     (2025, "88890"),
     (2026, "47211"),
     (2026, "60000"),
-    (2026, "89483"),
+    (2026, "89489"),
 }
 # Net income over the threshold (worksheet line 4) of the born 1955 filer, and the age amount
 # claimed before the printed maximum (line 7).
@@ -160,12 +160,12 @@ LINE_4_1955 = {
     (2025, "60000"): ("13105.00", "4257.25"),
     (2025, "88890"): ("41486.00", "0.10"),
     (2025, "88891"): ("41487.00", "0.00"),
-    (2026, "0"): ("0.00", "6341.00"),
-    (2026, "47210"): ("0.00", "6341.00"),
-    (2026, "47211"): ("1.00", "6340.85"),
-    (2026, "60000"): ("12790.00", "4422.50"),
-    (2026, "89483"): ("42273.00", "0.05"),
-    (2026, "89484"): ("42274.00", "0.00"),
+    (2026, "0"): ("0.00", "6342.00"),
+    (2026, "47210"): ("0.00", "6342.00"),
+    (2026, "47211"): ("1.00", "6341.85"),
+    (2026, "60000"): ("12790.00", "4423.50"),
+    (2026, "89489"): ("42279.00", "0.15"),
+    (2026, "89490"): ("42280.00", "0.00"),
 }
 
 
