@@ -50,31 +50,31 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_part_3_line_2
+      records: ca/pension_plan_contributions.part_3_line_2
     produces:
       output: ca/marginal_cpp_line_2
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_part_3_line_5
+      records: ca/pension_plan_contributions.part_3_line_5
     produces:
       output: ca/marginal_cpp_line_5
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_basic_exemption
+      records: ca/pension_plan_contributions.basic_exemption
     produces:
       output: ca/marginal_cpp_basic_exemption
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_maximum_pensionable_earnings
+      records: ca/pension_plan_contributions.maximum_pensionable_earnings
     produces:
       output: ca/marginal_cpp_maximum_pensionable_earnings
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_additional_maximum_pensionable_earnings
+      records: ca/pension_plan_contributions.additional_maximum_pensionable_earnings
     produces:
       output: ca/marginal_cpp_additional_maximum_pensionable_earnings
   - name: core/subtract
