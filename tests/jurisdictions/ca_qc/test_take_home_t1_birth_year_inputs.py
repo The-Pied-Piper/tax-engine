@@ -37,6 +37,16 @@ def test_the_part_declares_the_birth_year_and_the_two_age_19_answers() -> None:
             ),
         },
         {
+            "name": "ca/birth_month",
+            "title": "Month of birth",
+            "required": False,
+            "default": None,
+            "basis": (
+                'Enter your date of birth in the "Step 1 - Identification and other information" '
+                "area on page 1 of your return."
+            ),
+        },
+        {
             "name": "ca/spouse_or_common_law_partner_on_december_31",
             "title": "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)",
             "required": False,
@@ -60,9 +70,15 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
     form = _part("t1_birth_year.yaml")["form"]
 
     assert form["name"] == "ca-qc/t1_birth_year"
-    assert form["exports"] == ["ca/birth_year", "ca/age_65_or_older", "ca/age_19_or_older"]
+    assert form["exports"] == [
+        "ca/birth_year",
+        "ca/birth_month",
+        "ca/age_65_or_older",
+        "ca/age_19_or_older",
+    ]
     assert form["supplies"] == {
         "ca/t1_lines_copied_by_provinces.birth_year": "ca/birth_year",
+        "ca/t1_lines_copied_by_provinces.birth_month": "ca/birth_month",
         "ca/t1_lines_copied_by_provinces.age_65_or_older": "ca/age_65_or_older",
         "ca/t1_lines_copied_by_provinces.age_19_or_older": "ca/age_19_or_older",
     }
