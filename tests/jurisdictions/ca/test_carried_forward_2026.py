@@ -44,7 +44,6 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca/donations_and_gifts_line_13_limit", CREDIT),
     ("ca/donation_net_income_rate", RATE),
     ("ca/medical_net_income_rate", RATE),
-    ("ca/medical_threshold_ceiling", AMOUNT),
     ("ca-on/farmers_food_donation_rate", RATE),
     ("ca-on/on428_line_80_conditions", CONDITIONS),
     ("ca-on/lift_maximum", AMOUNT),

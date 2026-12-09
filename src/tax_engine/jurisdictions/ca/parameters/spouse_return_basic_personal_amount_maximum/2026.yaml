@@ -1,0 +1,16 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 16452 as published for 2026 on the CRA page, row "Basic personal amount (maximum) for individuals whose net income is less than or equal to the amount at which the 29% bracket begins" (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 16129 carried forward; the 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
+# Largest spouse's basic personal amount, 2025 tax year (T1 line 77 and line 30000, "Basic personal
+# amount: Line 77 and line 30000: ... (maximum $16,129)"), the most Schedule 2 line 8 "Amount from
+# line 30000 of their return." can carry. It borrows the credit kind because the figure is claimed
+# whole, as the basic personal amount is.
+# The T1 states no rounding rule, so the figure rounds half-up to the cent, the project's choice,
+# the repo convention.
+family: ca/spouse_return_basic_personal_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "16452"
