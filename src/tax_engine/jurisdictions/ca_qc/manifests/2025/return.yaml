@@ -115,13 +115,13 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.schedule_8_cpp_base_contributions_on_return
+      records: ca-qc/schedule_8.schedule_8_cpp_base_contributions_on_return
     produces:
       output: ca/return_cpp_base_contributions
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.schedule_8_cpp_enhanced_contributions_on_return
+      records: ca-qc/schedule_8.schedule_8_cpp_enhanced_contributions_on_return
     produces:
       output: ca/return_cpp_enhanced_contributions
   - name: core/record_total

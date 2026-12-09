@@ -1,0 +1,24 @@
+# Form Schedule 8, Quebec Pension Plan Contributions (ca-qc/schedule_8), Part 2a
+# line 25. The form's declaration and exports are a part of the manifest's own, not this one.
+form:
+  name: ca-qc/schedule_8
+capabilities:
+  # Line 25 is "Enter the amount from line 15. Enter this amount (in dollars and cents) on line
+  # 30800 of your return." Line 15 is "Amount from line 11". No
+  # capability copies an amount, so a one-part sum carries line 11 on (a sum is built even with
+  # one part).
+  # Route: the form prints line 25 only when line 24 is positive. A salary-only caller has no T4,
+  # so actual equals required, line 24 is "0" and the form's own route is Part 2b, where line 35
+  # (line 29 = line 15, plus lines 31 and 34, both 0) goes to line 30800. Same
+  # figure, so this part builds the shorter Part 2a line; Part 2b is not modelled.
+  - name: core/sum
+    title: "Base CPP contributions through employment income"
+    reference: "25"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca/cpp_part_3_line_11
+    produces:
+      output: ca/schedule_8_cpp_base_contributions_on_return
