@@ -1,0 +1,15 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 6032.00 as published for 2026 on the CRA page, row "Supplement for children with disabilities (maximum)" (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 5914.00 carried forward; the 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
+# Maximum supplement for the disability amount for self, 2025 tax year (Federal Worksheet, form
+# 5000-D1): "Line 31600 - Disability amount for self", line 2 "Maximum supplement 5,914.00". Line 6
+# of the worksheet is this maximum less the care expenses over the threshold.
+# Line 2 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's
+# choice, as the form states no rounding rule.
+family: ca/disability_self_supplement_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "6032.00"

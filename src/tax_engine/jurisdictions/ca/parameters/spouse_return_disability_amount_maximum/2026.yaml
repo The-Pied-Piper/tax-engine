@@ -1,0 +1,16 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 16373 = the 2026 disability amount 10,341 plus the 2026 maximum supplement for children with disabilities 6,032, both published on the CRA page (page dated 2026-11-26, fetched 9 Dec 2026), the way the 2025 figure 16,052 is 10,138 + 5,914; replaces the 2025 figure carried forward; the 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
+# Largest spouse's disability amount, 2025 tax year (Federal Worksheet 5000-D1 line 7, "Enter this
+# amount on line 31600 of your return. (maximum $16,052)"), the most Schedule 2 line 4 "Enter the
+# amount from line 31600 of their return. (Note 1)" can carry. It borrows the credit kind because
+# the figure is claimed whole, as the basic personal amount is.
+# The worksheet states no rounding rule, so the figure rounds half-up to the cent, the project's
+# choice, the repo convention.
+family: ca/spouse_return_disability_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "16373"
