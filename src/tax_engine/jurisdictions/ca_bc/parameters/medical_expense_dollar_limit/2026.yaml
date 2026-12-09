@@ -2,8 +2,8 @@
 # Derivation: the BC page's medical expense row prints "Credit reduced by lesser of 3% of net income or $2,748 (2026) or $2,689 (2025)", so 2026 is 2,748, indexed at BC's 2.2%.
 # British Columbia medical expenses dollar limit, 2026 tax year (Form BC428 line 50): the 2025 form
 # prints "Enter whichever is less: $2,689 or the amount from line 49."; for 2026 the BC page prints
-# $2,748. It is a plain cap, not a credit. Line 50 is a
-# dollars-and-cents line, so the amount rounds half-up to the cent, the project's choice, as the form
+# $2,748. It is a plain cap, not a credit. Line 50 is a dollars-and-cents
+# line, so the amount rounds half-up to the cent, the project's choice, as the form
 # states no rounding rule.
 family: ca-bc/medical_expense_dollar_limit
 tax_year: 2026

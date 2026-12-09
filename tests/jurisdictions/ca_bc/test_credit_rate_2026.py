@@ -28,7 +28,7 @@ BC_PAGE = "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-ra
 T4127_URL = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf"
 PROVISIONAL_HEADER = (
     "# Provisional: taken from the Government of British Columbia page "
-    '"B.C. personal income tax rates" (2026 table, updated 17 April 2026, '
+    '"Personal income tax rates" (2026 table, updated 17 April 2026, '
     "fetched 9 Dec 2026); "
     "to be confirmed against the 2026 form text when CRA publishes it."
 )

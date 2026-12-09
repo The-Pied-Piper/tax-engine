@@ -1,5 +1,5 @@
 # Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: the BC page prints the 2026 tax reduction credit base amount as $690 (Budget 2026 raised it from $575 for 2026 to 2030); T4127 (Jul 2026) agrees. Not the prorated 805, the payroll catch-up for the second half of 2026.
+# Derivation: the BC page prints the 2026 tax reduction credit base amount as $690 (Budget 2026 raised the annual credit to $690 for the 2026 to 2030 tax years); T4127 (Jul 2026) agrees. Not the prorated 805, the payroll catch-up for the second half of 2026.
 # British Columbia basic tax reduction, 2026 tax year (Form BC428 line 73). Claimed whole, and
 # line 79 takes it down to 0 from net income 44,952, so it is a plain `credit` dataset here.
 # Line 73 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's

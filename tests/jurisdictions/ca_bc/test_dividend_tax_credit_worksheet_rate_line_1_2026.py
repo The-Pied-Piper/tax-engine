@@ -1,7 +1,8 @@
-"""The 2026 `ca-bc/dividend_tax_credit_worksheet_rate_line_1` dataset, carried forward from 2025.
+"""The 2026 `ca-bc/dividend_tax_credit_worksheet_rate_line_1` dataset, published forward from 2025.
 
 Worksheet 5010-D (2025) line 1: "... multiplied by 1.96% =". Provisional: the 2026 form is not
-published, so the 2025 printed figure, rounding and source are carried forward and the file says so.
+published, so the 2025 printed figure, rounding and source also hold for 2026, as the BC
+page confirms.
 """
 
 from __future__ import annotations
@@ -21,18 +22,19 @@ SOURCE = YamlParameterSource(
     tax_engine.registrations.units(),
 )
 FAMILY = "ca-bc/dividend_tax_credit_worksheet_rate_line_1"
+BC_PAGE = "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic"
 
 
 def test_2026_rate_is_the_same_as_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
+    published = SOURCE.get(FAMILY, 2026, RATE)
     original = SOURCE.get(FAMILY, 2025, RATE)
 
-    assert carried.values == Rate(D("0.0196"))
-    assert carried.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
-    assert carried.values == original.values
-    assert carried.sources == (
+    assert published.values == Rate(D("0.0196"))
+    assert published.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
+    assert published.values == original.values
+    assert published.sources == (
         *original.sources,
-        "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic",
+        BC_PAGE,
     )
 
 

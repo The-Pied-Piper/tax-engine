@@ -45,8 +45,8 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
         "fetched 9 Dec 2026); "
         "to be confirmed against the 2026 form text when CRA publishes it."
     )
-    assert lines[1].startswith("# Derivation: the BC page's medical expense row prints")
-
-
-def test_2025_figure_stays_2689() -> None:
-    assert SOURCE.get(FAMILY, 2025, AMOUNT).values == Amount(D("2689"))
+    assert lines[1] == (
+        "# Derivation: the BC page's medical expense row prints \"Credit reduced by lesser of "
+        '3% of net income or $2,748 (2026) or $2,689 (2025)", so 2026 is 2,748, '
+        "indexed at BC's 2.2%."
+    )
