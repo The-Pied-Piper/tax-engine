@@ -22,7 +22,7 @@ SOURCE = YamlParameterSource(
     prince_edward_island_parameter_parsers(),
 )
 FAMILY = "ca-pe/age_income_threshold"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-d/5002-d-25e.txt"
+PEI_PAGE = "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax"
 YEAR = 2026
 
 
@@ -38,7 +38,7 @@ def test_2026_age_income_threshold_rounds_half_up_to_the_cent() -> None:
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_age_income_threshold_cites_the_form() -> None:
+def test_2026_age_income_threshold_cites_the_pei_page() -> None:
     data = SOURCE.get(FAMILY, YEAR, CREDIT)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (PEI_PAGE,)

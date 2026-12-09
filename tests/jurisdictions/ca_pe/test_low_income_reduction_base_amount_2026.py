@@ -21,17 +21,15 @@ SOURCE = YamlParameterSource(
     prince_edward_island_packages().roots(), prince_edward_island_parameter_parsers()
 )
 FAMILY = "ca-pe/low_income_reduction_base_amount"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt",)
+SOURCES = (
+    "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the province's published 2026 change (Income Tax Act amendment,"
-    " Bill 21 of 2025); to be confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the Government of Prince Edward Island page"
+    ' "Provincial personal income tax" (Budget 2026 changes effective 1 Jan 2026,'
+    " fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it."
 )
-DERIVATION_HEADER = (
-    "# Derivation: the province raised the low-income tax reduction income threshold from"
-    ' $22,650 (2025 form, line 83, "Base amount 22,650.00") to $23,000 from January 1, 2026'
-    " (clause 32(2)(g) of the Income Tax Act as amended by Bill 21, and the province's"
-    " personal income tax page); the 2026 form is not yet published, so it is unconfirmed."
-)
+DERIVATION_HEADER = '# Derivation: the 2026 low-income tax reduction threshold, $23,000, is printed on the page named in sources (2025 form, line 83: "Base amount 22,650.00").'
 
 
 def test_2026_low_income_reduction_base_amount_value() -> None:

@@ -22,20 +22,14 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-pe/basic_personal_amount"
 SOURCES = (
-    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
-    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf",
+    "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
 )
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 "
-    "form text when CRA publishes it."
+    "# Provisional: taken from the Government of Prince Edward Island page"
+    ' "Provincial personal income tax" (Budget 2026 changes effective 1 Jan 2026,'
+    " fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it."
 )
-DERIVATION_HEADER = (
-    "# Derivation: figure as printed in T4127 (Jan 2026) Prince Edward Island "
-    "change notice (the Government of Prince Edward Island announced on April 10, "
-    "2025 an increase of the basic personal amount from 14,650 to 15,000 effective "
-    "January 1, 2026) and in T4127 (Jul 2026) as the total claim amount when Form "
-    "TD1PE is not filed (15,000); no rounding applied here."
-)
+DERIVATION_HEADER = "# Derivation: the 2026 basic personal amount, $15,000, is printed on the page named in sources."
 
 
 def test_2026_basic_personal_amount_value() -> None:
