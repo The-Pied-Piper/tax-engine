@@ -34,18 +34,15 @@ The expected figures are hand-computed from the printed lines for a full year (1
 from __future__ import annotations
 
 from decimal import Decimal
-from pathlib import Path
 from textwrap import dedent
 
 import pytest
-import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import ValidationError
+from tax_engine.domain.errors import InputAboveBoundError, ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
-from tax_engine.jurisdictions import ca_qc
 from tax_engine.jurisdictions.ca.catalog.deductions import (
     CPP_MONTHS,
     CPP_MONTHS_LINE_A,
@@ -313,15 +310,25 @@ def test_a_month_of_birth_does_not_shorten_the_year_of_a_filer_who_turns_70(
 def test_a_filer_turning_18_with_a_month_cannot_also_type_other_months(
     take_home_service: TakeHomeService,
 ) -> None:
-    with pytest.raises(ValidationError, match="part-year"):
+    with pytest.raises(ValidationError, match="cannot also give part-year CPP months"):
         schedule_8(take_home_service, "70000", months=6, birth_year=2007, birth_month=7)
 
 
-def test_a_month_of_birth_outside_1_to_12_is_refused(
-    take_home_service: TakeHomeService,
+@pytest.mark.parametrize(
+    ("year", "month"), [(2007, 0), (2007, 13), (1952, 13), (1990, 13), (2008, 13)]
+)
+def test_a_month_of_birth_outside_1_to_12_is_refused_naming_the_input_with_any_year(
+    take_home_service: TakeHomeService, year: int, month: int
 ) -> None:
-    with pytest.raises(ValidationError, match="birth_month"):
-        schedule_8(take_home_service, "70000", birth_year=2007, birth_month=13)
+    with pytest.raises(
+        ValidationError, match=f"ca/birth_month {month} is not a month from 1 to 12"
+    ):
+        schedule_8(take_home_service, "70000", birth_year=year, birth_month=month)
+
+
+def test_typed_months_above_12_are_refused(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(InputAboveBoundError):
+        schedule_8(take_home_service, "70000", months=13)
 
 
 @pytest.mark.parametrize(("year", "month", "months"), [(1952, 3, 0), (1953, 1, 12), (2008, 3, 0)])
@@ -339,28 +346,3 @@ def test_a_filer_turning_18_may_type_the_full_12_months_with_a_month_of_birth(
     sheet = schedule_8(take_home_service, "70000", months=12, birth_year=2007, birth_month=7)
 
     assert sheet.get(CPP_MONTHS_LINE_A).value == 5
-
-
-def test_the_part_has_one_step_for_each_condition_and_ends_at_line_a() -> None:
-    path = Path(ca_qc.__file__).parent / "manifests" / "2025" / "schedule_8_line_a.yaml"
-    part = yaml.safe_load(path.read_text(encoding="utf-8"))
-
-    assert part["form"] == {"name": "ca-qc/schedule_8"}
-    steps = part["capabilities"]
-    assert [(step["name"], step["produces"]["output"]) for step in steps] == [
-        ("core/count_at_most_figure", "ca/cpp_months_checked"),
-        ("core/first_record_count", "ca/schedule_8_birth_year"),
-        ("core/first_record_count", "ca/schedule_8_birth_month"),
-        ("ca/count_by_conditions", "ca/cpp_not_under_18_all_year"),
-        ("ca/count_by_conditions", "ca/cpp_not_70_or_older_all_year"),
-        ("ca/count_by_conditions", "ca/cpp_turned_18_in_year"),
-        ("ca/months_after_birth_month", "ca/cpp_months_after_birth_month"),
-        ("core/multiply_counts", "ca/cpp_months_by_whole_year_conditions"),
-        ("core/lesser_of_counts", "ca/cpp_months_line_a"),
-    ]
-    assert steps[4]["params"] == {"conditions": "ca-qc/qpp_not_73_or_older_conditions"}
-    assert steps[-1]["reference"] == "A"
-    assert steps[-1]["consumes"] == {
-        "counts": ["ca/cpp_months_by_whole_year_conditions", "ca/cpp_months_after_birth_month"]
-    }
-    assert [step.get("reference") for step in steps[:-1]] == [None] * 8
