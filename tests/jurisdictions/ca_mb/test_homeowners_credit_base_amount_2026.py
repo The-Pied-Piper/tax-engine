@@ -16,21 +16,18 @@ from tests.jurisdictions.ca_mb.support import manitoba_packages, manitoba_parame
 D = Decimal
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 FAMILY = "ca-mb/homeowners_credit_base_amount"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt",)
+SOURCES = ("https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
-)
-DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not"
-    " yet published."
+    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, "
+    "Homeowners Affordability Tax Credit), fetched "
+    "9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it."
 )
 
 
 def test_2026_homeowners_credit_base_amount_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.values == Credit(amount=D("1500"))
+    assert data.values == Credit(amount=D("1600"))
 
 
 def test_2026_homeowners_credit_base_amount_rounding() -> None:
@@ -60,13 +57,4 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     )
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, CREDIT)
-    original = SOURCE.get(FAMILY, 2025, CREDIT)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert lines[1].startswith("# Derivation: ")
