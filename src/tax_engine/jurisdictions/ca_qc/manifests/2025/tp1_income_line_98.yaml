@@ -15,14 +15,14 @@ capabilities:
     title: "Required base contributions on QPP pensionable earnings"
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_part_3_line_11
+      records: ca-qc/schedule_8.cpp_part_3_line_11
     produces:
       output: ca-qc/tp1_base_qpp_for_line_98
   - name: core/record_total
     title: "Required first additional contributions on QPP pensionable earnings"
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_part_3_line_12
+      records: ca-qc/schedule_8.cpp_part_3_line_12
     produces:
       output: ca-qc/tp1_first_additional_qpp_for_line_98
   - name: core/sum

@@ -6,7 +6,7 @@ Form text (CRA 5000-D1, https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/
 net income export of the Quebec T1 taxable-income form (`ca-qc/t1_taxable_income.net_income`).
 
 The parts are the real ones: the Step 3 chain from the salary to line 23600, the real form
-declarations and the real Schedule 8 import. The header is made up.
+declarations and Quebec's own Schedule 8 parts. The header is made up.
 """
 
 from __future__ import annotations

@@ -31,7 +31,12 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.end_to_end.test_schedule_6 import FORM, FORM_PART, HEADER
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds, schedule_6_parts
+from tests.jurisdictions.ca_qc.support import (
+    T1_BIRTH_YEAR_PARTS,
+    quebec_kinds,
+    schedule_6_parts,
+    schedule_8_parts,
+)
 
 D = Decimal
 T1_PARTS = sorted(
@@ -56,7 +61,7 @@ def _benefit(
     if parent is not None:
         answers.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = take_home_service(
-        HEADER, FORM_PART, *schedule_6_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
+        HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(answers)))
     (sheet,) = worksheets[FORM]
     benefit: Decimal = sheet.get(quebec_kinds().kind("ca-qc/cwb_benefit_line_28")).value

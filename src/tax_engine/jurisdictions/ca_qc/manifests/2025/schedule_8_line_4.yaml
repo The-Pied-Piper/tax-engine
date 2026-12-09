@@ -1,0 +1,17 @@
+# Schedule 8 (form 5005-S8, 2025) Part 2 line 4: "Line 2 minus line 3 (if negative, enter "0")",
+# the earnings subject to second additional contributions. Line 3 is the amount from line B of
+# Part 1, read from its source line, not copied.
+form:
+  name: ca-qc/schedule_8
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Earnings subject to second additional contributions"
+    reference: "4"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca/cpp_part_3_line_2
+      less: ca/cpp_maximum_pensionable_earnings
+    produces:
+      output: ca/cpp_part_3_line_4

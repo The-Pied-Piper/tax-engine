@@ -6,8 +6,8 @@ Form text (CRA 5005-R page 4, https://www.canada.ca/content/dam/cra-arc/formspub
 "Line 56 and line 23500: If not, enter "0" on line 23500." and "Line 57 and line 23600: Line 55
 minus line 56 (if negative, enter "0")".
 
-The chain runs the real parts and the real form declaration, with the real Schedule 8 import (and
-its Quebec dataset swap) and the real Schedule 6, whose line 7 reads the form's signed net income
+The chain runs the real parts and the real form declaration, with Quebec's own Schedule 8 parts
+and the real Schedule 6, whose line 7 reads the form's signed net income
 through the neutral name the declaration supplies. The header is made up. The expected figures are
 computed here from the printed lines (hand figures, not a CRA example).
 """
@@ -34,7 +34,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
 )
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, schedule_8_parts
 
 D = Decimal
 PARTS = (
@@ -77,7 +77,6 @@ HEADER = (
     capabilities: []
     imports:
     """)
-    + real_import("ca/schedule_8")
     + "  - ca/schedule_6\n"
 )
 # The real form declaration: its exports and its `supplies`.
@@ -95,7 +94,9 @@ FORM = (QUEBEC_PARTS / "t1_taxable_income.yaml").read_text(encoding="utf-8")
 def test_the_chain_of_a_salary_only_filer_ends_in_net_income(
     take_home_service: TakeHomeService, salary: str, line_48: str, line_57: str
 ) -> None:
-    worksheets = take_home_service(HEADER, FORM, *PARTS, *T1_BIRTH_YEAR_PARTS).compute(
+    worksheets = take_home_service(
+        HEADER, FORM, *PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS
+    ).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-QC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
         )
@@ -116,7 +117,9 @@ def test_the_chain_of_a_salary_only_filer_ends_in_net_income(
 
 
 def test_schedule_6_line_7_reads_the_signed_net_income(take_home_service: TakeHomeService) -> None:
-    worksheets = take_home_service(HEADER, FORM, *PARTS, *T1_BIRTH_YEAR_PARTS).compute(
+    worksheets = take_home_service(
+        HEADER, FORM, *PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS
+    ).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-QC"), 2025, (Artifact(EMPLOYMENT_INCOME, D("70000")),)
         )

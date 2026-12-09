@@ -2,7 +2,7 @@
 # (2025-12), Part B, section 1): the months of the half in which line 50 applied, from the
 # `ca-qc/schedule_k_months_box_60` dataset by the checked answer to line 50 through
 # ca/amount_by_count. The months are a figure in months, not dollars. Mirrors Schedule 8 line B
-# (`ca/forms/schedule_8/schedule_8_line_b.yaml`).
+# (`schedule_8_line_b.yaml`).
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
