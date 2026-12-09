@@ -20,6 +20,15 @@ SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
 FAMILY = "ca-on/pension_income_amount_maximum"
+PROVISIONAL_HEADER = (
+    '# Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax '
+    'Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be '
+    "confirmed against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: the 2026 indexed amount, as published by Ontario, replaces "
+    "the 2025 figure (1,762)."
+)
 FALL_STATEMENT = "https://budget.ontario.ca/2026/fallstatement/provisions.html"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.txt"
 
@@ -41,4 +50,5 @@ def test_2026_pension_income_amount_maximum_is_a_provisional_file() -> None:
         .splitlines()
     )
 
-    assert lines[0].startswith("# Provisional: taken from the Ontario 2026 Fall Statement page")
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER

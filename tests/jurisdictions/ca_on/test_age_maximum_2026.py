@@ -20,6 +20,15 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-on/age_maximum"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.txt"
+PROVISIONAL_HEADER = (
+    '# Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax '
+    'Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be '
+    "confirmed against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: the 2026 indexed amount, as published by Ontario, replaces the 2025 figure "
+    "(6,223) indexed by 1.019 (6,341)."
+)
 FALL_STATEMENT = "https://budget.ontario.ca/2026/fallstatement/provisions.html"
 YEAR = 2026
 
@@ -46,7 +55,8 @@ def test_the_2026_file_is_provisional() -> None:
     root = tax_engine.registrations.JURISDICTIONS.roots()[Namespace("ca-on")]
     lines = (root / "parameters" / "age_maximum" / "2026.yaml").read_text().splitlines()
 
-    assert lines[0].startswith("# Provisional: taken from the Ontario 2026 Fall Statement page")
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER
 
 
 def test_2025_age_maximum_is_unchanged() -> None:

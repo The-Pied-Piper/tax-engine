@@ -19,6 +19,16 @@ from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tax_engine.domain.registry import Namespace
 
 D = Decimal
+PROVISIONAL_HEADER = (
+    '# Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax '
+    'Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be '
+    "confirmed against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: the 2026 indexed amount, as published by Ontario, replaces "
+    "the 2025 figure (2,885)."
+)
+CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.txt"
 FALL_STATEMENT = "https://budget.ontario.ca/2026/fallstatement/provisions.html"
 SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(),
@@ -42,7 +52,11 @@ def test_2026_medical_expense_dollar_limit_is_a_provisional_file() -> None:
         .splitlines()
     )
 
-    assert lines[0].startswith("# Provisional: taken from the Ontario 2026 Fall Statement page")
-    assert FALL_STATEMENT in (
-        SOURCE.get("ca-on/medical_expense_dollar_limit", 2026, AMOUNT).sources
-    )
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_medical_expense_dollar_limit_cites_the_fall_statement_and_the_form() -> None:
+    data = SOURCE.get("ca-on/medical_expense_dollar_limit", 2026, AMOUNT)
+
+    assert data.sources == (FALL_STATEMENT, CRA_FORM_TEXT)
