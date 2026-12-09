@@ -4,7 +4,8 @@
 The figure is a dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as
 the form states no rounding rule.
 
-Provisional: the 2026 Form ON428 is not published, so the 2025 printed figure is carried forward.
+Provisional: the 2026 Form ON428 is not published, so the figure is the 2026 indexed amount that
+Ontario published in its 2026 Fall Statement (2,940), which replaces the 2025 printed 2,885.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tax_engine.domain.registry import Namespace
 
 D = Decimal
+FALL_STATEMENT = "https://budget.ontario.ca/2026/fallstatement/provisions.html"
 SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(),
     tax_engine.registrations.parameter_parsers(),
@@ -25,10 +27,10 @@ SOURCE = YamlParameterSource(
 )
 
 
-def test_2026_medical_expense_dollar_limit_is_2885() -> None:
+def test_2026_medical_expense_dollar_limit_is_2940() -> None:
     data = SOURCE.get("ca-on/medical_expense_dollar_limit", 2026, AMOUNT)
 
-    assert data.values == Amount(D("2885"))
+    assert data.values == Amount(D("2940"))
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
@@ -40,11 +42,7 @@ def test_2026_medical_expense_dollar_limit_is_a_provisional_file() -> None:
         .splitlines()
     )
 
-    assert lines[0] == (
-        "# Provisional: taken from the 2025 form text named in sources; to be confirmed against "
-        "the 2026 form text when CRA publishes it."
-    )
-    assert lines[1] == (
-        "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet "
-        "published."
+    assert lines[0].startswith("# Provisional: taken from the Ontario 2026 Fall Statement page")
+    assert FALL_STATEMENT in (
+        SOURCE.get("ca-on/medical_expense_dollar_limit", 2026, AMOUNT).sources
     )
