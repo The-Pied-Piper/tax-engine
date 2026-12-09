@@ -50,7 +50,7 @@ def test_2026_amount_rounds_half_up_to_the_cent() -> None:
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_amount_cites_the_july_t4127_only() -> None:
+def test_2026_amount_cites_the_july_t4127_and_the_bc_page() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
     assert data.sources == (T4127_URL, BC_PAGE)
