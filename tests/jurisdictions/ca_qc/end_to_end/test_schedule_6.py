@@ -1,95 +1,113 @@
-"""Schedule 6 (Quebec edition 5005-S6, 2025, Canada workers benefit) from the salary alone: the
-shared federal form composed with the Quebec dataset swaps, one test per printed line.
+"""Quebec's own Schedule 6 (5005-S6, 2025, Canada workers benefit, Step 2) from the salary and the
+eligible dependant answer: the real `ca-qc/schedule_6` parts, one test per printed line.
 
-The Quebec manifest imports `ca/schedule_6` with `datasets` that read the Quebec figures of lines
-17, 19, 21, 24 and 26 in place of the federal ones. This module composes a test-only Quebec header
-(the real header's other forms are not built yet) that imports Schedule 6 and Schedule 8 with the
-same swaps, and the real Quebec T1 parts (5005-R Steps 2 and 3) that supply line 7's net income,
-and types in only the gross salary (`ca/employment_income`). The service is built over the Quebec
-package list of `tests/jurisdictions/ca_qc/support.py`, as Quebec is not in
-`registrations.JURISDICTIONS`. This is not a worked return: no return file, no slips, one form. A
-filer who lived alone, or is a tenant, gets the same figures: these lines do not read those answers.
+Quebec prints its own version of the form with a column for a filer with an eligible dependant and
+no eligible spouse. The form is Quebec's own (`ca-qc/schedule_6`, the `schedule_6*.yaml` parts
+beside the manifest), not the shared `ca/schedule_6` with dataset swaps, because lines 19, 21 and
+24 choose their figure by the answer to line 38100. This module composes a test-only Quebec header
+(the real header's other forms are not built yet) that imports Schedule 8, the real Schedule 6
+parts and the real Quebec T1 parts (5005-R Steps 2 and 3) that supply line 7's net income, and
+types in the gross salary (`ca/employment_income`) and, where a case says so, the answer to line
+38100. The service is built over the Quebec package list of
+`tests/jurisdictions/ca_qc/support.py`, as Quebec is not in `registrations.JURISDICTIONS`. This is
+not a worked return: no return file, no slips, one form. A filer who lived alone, or is a tenant,
+gets the same figures: these lines do not read those answers.
+Spouse columns are left out (owner ruling, 19 Nov 2026).
 
 Form text: CRA 5005-S6 (2025), Schedule 6, Canada Workers Benefit (pages 4 and 5), raw text under
 canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/:
 "Line 17: If you had an eligible spouse or you had both an eligible spouse and an eligible
 dependant, enter $3,600. If not, enter $2,400."; "Line 18: Line 16 minus line 17 (if negative,
-enter "0")"; "Line 19: ... If not, enter 37.3%."; "Line 20: Line 18 multiplied by the percentage
-from line 19"; "Line 21: If you did not have an eligible spouse or an eligible dependant, enter
-$3,812.06. ..."; "Line 22: Enter whichever is less: amount from line 20 or line 21."; "Line 24: If
-you did not have an eligible spouse or an eligible dependant, enter $14,170.05. ..."; "Line 25:
-Line 23 minus line 24 (if negative, enter "0")"; "Line 26: Rate 20%"; "Line 27: Line 25
-multiplied by the percentage from line 26"; "Line 28: Line 22 minus line 27 (if negative, enter
-"0") If you are not completing Step 3, enter this amount on line 45300 of your return."
+enter "0")"; "Line 19: If you had an eligible dependant but did not have an eligible spouse, enter
+20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If not, enter
+37.3%."; "Line 20: Line 18 multiplied by the percentage from line 19"; "Line 21: If you did not
+have an eligible spouse or an eligible dependant, enter $3,812.06. If you had an eligible spouse
+but did not have an eligible dependant, enter $5,943.38. If you had an eligible dependant but did
+not have an eligible spouse, enter $2,044.00. ..."; "Line 22: Enter whichever is less: amount from
+line 20 or line 21."; "Line 24: If you did not have an eligible spouse or an eligible dependant,
+enter $14,170.05. If you had an eligible spouse but did not have an eligible dependant, enter
+$21,787.19. If you had an eligible dependant but did not have an eligible spouse, enter
+$14,341.56. ..."; "Line 25: Line 23 minus line 24 (if negative, enter "0")"; "Line 26: Rate 20%";
+"Line 27: Line 25 multiplied by the percentage from line 26"; "Line 28: Line 22 minus line 27 (if
+negative, enter "0") If you are not completing Step 3, enter this amount on line 45300 of your
+return."
 
 The expected figures are hand-computed from the printed lines (line 23, the adjusted family net
 income, is the net income of 5005-R line 23600: the salary less the Schedule 8 enhanced QPP
-deduction, 165.00 at $20,000, 665.00 at $70,000 and 1,074.00 at $200,000), not from a CRA example.
+deduction, 15.00 at $5,000, 165.00 at $20,000, 665.00 at $70,000 and 1,074.00 at $200,000), not
+from a CRA example. Line 20 and line 27 round half-up to the cent.
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
-from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
-    CWB_BASE_AMOUNT,
-    CWB_BASIC_BENEFIT_LINE_22,
-    CWB_BENEFIT_LINE_28,
-    CWB_MAXIMUM,
-    CWB_NET_INCOME_OVER_BASE_AMOUNT,
-    CWB_REDUCTION_LINE_27,
-    CWB_REDUCTION_THRESHOLD,
-    CWB_WORKING_INCOME_OVER_BASE_AMOUNT,
-    CWB_WORKING_INCOME_RATE_LINE_20,
-)
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import
+from tests.jurisdictions.ca_qc.support import (
+    T1_BIRTH_YEAR_PARTS,
+    quebec_kinds,
+    real_import,
+    schedule_6_parts,
+)
 
 D = Decimal
-HEADER_TEMPLATE = dedent("""\
+HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
     imports:
-    """)
-# The real Quebec manifest's imports of Schedules 8 and 6, with their dataset swaps.
-HEADER = HEADER_TEMPLATE + real_import("ca/schedule_8") + real_import("ca/schedule_6")
-BARE_HEADER = HEADER_TEMPLATE + "  - ca/schedule_8\n  - ca/schedule_6\n"
-# The real Quebec T1 parts that give Schedule 6 line 7 its net income; the form declaration is the
-# first of them. Every other T1 input is blank for a salary-only filer.
+    """) + real_import("ca/schedule_8")
+# The real Quebec T1 parts that give Schedule 6 line 7 its net income. Every other T1 input is blank
+# for a salary-only filer. Schedule 6 is Quebec's own form, composed from its real parts.
 T1_PARTS = sorted(
     path.name
     for pattern in ("t1_employment_income*.yaml", "t1_taxable_income*.yaml")
     for path in QUEBEC_PARTS.glob(pattern)
 )
 FORM_PART = "capabilities: []\n"
-
-AMOUNT_LINES: dict[str, AmountKind] = {
-    "17": CWB_BASE_AMOUNT,
-    "21": CWB_MAXIMUM,
-    "24": CWB_REDUCTION_THRESHOLD,
+FORM = "ca-qc/schedule_6"
+DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
+# The Quebec kind of each printed line (every `ca/cwb_*` kind of the shared form, as `ca-qc/cwb_*`).
+LINES = {
+    "17": "ca-qc/cwb_base_amount",
+    "18": "ca-qc/cwb_working_income_over_base_amount",
+    "19": "ca-qc/cwb_rate_line_19",
+    "20": "ca-qc/cwb_working_income_rate_line_20",
+    "21": "ca-qc/cwb_maximum_line_21",
+    "22": "ca-qc/cwb_basic_benefit_line_22",
+    "24": "ca-qc/cwb_reduction_threshold_line_24",
+    "25": "ca-qc/cwb_net_income_over_base_amount",
+    "27": "ca-qc/cwb_reduction_line_27",
+    "28": "ca-qc/cwb_benefit_line_28",
 }
 
 
-def schedule_6(take_home_service: TakeHomeService, salary: str, header: str = HEADER) -> Worksheet:
-    worksheets = take_home_service(header, FORM_PART, *T1_PARTS, *T1_BIRTH_YEAR_PARTS).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-QC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
-        )
-    )
-    (sheet,) = worksheets["ca/schedule_6"]
+def schedule_6(
+    take_home_service: TakeHomeService, salary: str, dependant: int | None = None
+) -> Worksheet:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if dependant is not None:
+        given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
+    worksheets = take_home_service(
+        HEADER, FORM_PART, *schedule_6_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
+    ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
+    (sheet,) = worksheets[FORM]
     return sheet
+
+
+def figure(sheet: Worksheet, line: str) -> Any:
+    return sheet.get(quebec_kinds().kind(LINES[line])).value
 
 
 @pytest.mark.parametrize(
@@ -106,7 +124,7 @@ def test_line_18_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_WORKING_INCOME_OVER_BASE_AMOUNT).value == D(expected)
+    assert figure(sheet, "18") == D(expected)
 
 
 @pytest.mark.parametrize(
@@ -123,7 +141,7 @@ def test_line_20_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_WORKING_INCOME_RATE_LINE_20).value == D(expected)
+    assert figure(sheet, "20") == D(expected)
 
 
 @pytest.mark.parametrize(
@@ -140,7 +158,7 @@ def test_line_22_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_BASIC_BENEFIT_LINE_22).value == D(expected)
+    assert figure(sheet, "22") == D(expected)
 
 
 @pytest.mark.parametrize(
@@ -157,7 +175,7 @@ def test_line_25_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_NET_INCOME_OVER_BASE_AMOUNT).value == D(expected)
+    assert figure(sheet, "25") == D(expected)
 
 
 @pytest.mark.parametrize(
@@ -174,7 +192,7 @@ def test_line_27_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_REDUCTION_LINE_27).value == D(expected)
+    assert figure(sheet, "27") == D(expected)
 
 
 @pytest.mark.parametrize(
@@ -191,29 +209,87 @@ def test_line_28_matches_the_printed_form(
 ) -> None:
     sheet = schedule_6(take_home_service, salary)
 
-    assert sheet.get(CWB_BENEFIT_LINE_28).value == D(expected)
+    assert figure(sheet, "28") == D(expected)
 
 
-@pytest.mark.parametrize("salary", ["20000", "70000", "200000"])
-def test_the_swapped_lines_read_the_quebec_figures(
-    take_home_service: TakeHomeService, salary: str
+@pytest.mark.parametrize("answer", [None, 0])
+def test_lines_17_19_21_and_24_print_the_no_dependant_figures(
+    take_home_service: TakeHomeService, answer: int | None
 ) -> None:
-    # Lines 17, 21 and 24 print a figure that the Quebec datasets hold as printed.
-    sheet = schedule_6(take_home_service, salary)
+    # No answer to line 38100 is read as no eligible dependant.
+    sheet = schedule_6(take_home_service, "20000", answer)
 
-    assert {line: sheet.get(kind).value for line, kind in AMOUNT_LINES.items()} == {
+    assert {line: figure(sheet, line) for line in ("17", "19", "21", "24")} == {
         "17": D("2400.00"),
+        "19": D("0.373"),
         "21": D("3812.06"),
         "24": D("14170.05"),
     }
 
 
-def test_the_same_salary_without_the_swaps_still_gets_the_federal_figures(
+def test_lines_19_21_and_24_print_the_eligible_dependant_figures(
     take_home_service: TakeHomeService,
 ) -> None:
-    # The shared form's own files still read the federal datasets (3,000, 27%, 1,633, 26,855, 15%):
-    # a manifest that imports `ca/schedule_6` bare gets 1,633.00 at $20,000, so the swap is local.
-    sheet = schedule_6(take_home_service, "20000", BARE_HEADER)
+    # Line 17 prints the same $2,400 for a filer with a dependant and no spouse.
+    sheet = schedule_6(take_home_service, "20000", 1)
 
-    assert sheet.get(CWB_BASE_AMOUNT).value == D("3000.00")
-    assert sheet.get(CWB_BENEFIT_LINE_28).value == D("1633.00")
+    assert {line: figure(sheet, line) for line in ("17", "19", "21", "24")} == {
+        "17": D("2400.00"),
+        "19": D("0.2"),
+        "21": D("2044.00"),
+        "24": D("14341.56"),
+    }
+
+
+@pytest.mark.parametrize(
+    ("salary", "expected"),
+    [
+        # Line 18 is 2,600.00; line 20 is 20% of it; line 21 does not bind; line 23 (4,985.00) is
+        # under line 24, so line 25 is 0 and nothing is reduced.
+        (
+            "5000",
+            {
+                "18": "2600.00",
+                "20": "520.00",
+                "22": "520.00",
+                "25": "0.00",
+                "27": "0.00",
+                "28": "520.00",
+            },
+        ),
+        # Line 18 is 17,600.00; line 20 is 3,520.00, over line 21 (2,044.00). Line 25 is 19,835.00
+        # less 14,341.56 = 5,493.44; line 27 is 1,098.688, so 1,098.69; line 28 is 945.31.
+        (
+            "20000",
+            {
+                "18": "17600.00",
+                "20": "3520.00",
+                "22": "2044.00",
+                "25": "5493.44",
+                "27": "1098.69",
+                "28": "945.31",
+            },
+        ),
+        # Line 25 is 69,335.00 less 14,341.56 = 54,993.44; line 27 is 10,998.688, so 10,998.69,
+        # over line 22, so line 28 is 0.
+        (
+            "70000",
+            {
+                "18": "67600.00",
+                "20": "13520.00",
+                "22": "2044.00",
+                "25": "54993.44",
+                "27": "10998.69",
+                "28": "0.00",
+            },
+        ),
+    ],
+)
+def test_the_eligible_dependant_column_matches_the_printed_form(
+    take_home_service: TakeHomeService, salary: str, expected: dict[str, str]
+) -> None:
+    sheet = schedule_6(take_home_service, salary, 1)
+
+    assert {line: figure(sheet, line) for line in expected} == {
+        line: D(value) for line, value in expected.items()
+    }

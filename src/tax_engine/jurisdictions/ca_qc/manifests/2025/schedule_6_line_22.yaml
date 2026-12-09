@@ -1,0 +1,18 @@
+# Schedule 6 (5005-S6, 2025) line 22, the basic CWB before reduction. The form prints:
+# "Line 22: Enter whichever is less: amount from line 20 or line 21."
+#
+# Line 20 is `ca-qc/cwb_working_income_rate_line_20` (from schedule_6_line_20.yaml). Line 21 is the
+# chosen maximum, `ca-qc/cwb_maximum_line_21` (from schedule_6_line_21.yaml). The lesser of the two is
+# the output; a tie keeps the first amount listed, line 20, in form order.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/lesser_of
+    reference: "22"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-qc/cwb_working_income_rate_line_20
+        - ca-qc/cwb_maximum_line_21
+    produces:
+      output: ca-qc/cwb_basic_benefit_line_22

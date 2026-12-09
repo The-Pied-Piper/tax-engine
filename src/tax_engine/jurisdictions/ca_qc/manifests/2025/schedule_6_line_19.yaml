@@ -1,0 +1,32 @@
+# Schedule 6 (5005-S6, 2025) line 19: "If you had an eligible dependant but did not have an eligible
+# spouse, enter 20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If
+# not, enter 37.3%." The spouse columns are left out (owner ruling, 19 Nov 2026), so the two printed
+# rates that apply are 37.3% (no eligible dependant) and 20% (an eligible dependant). Each is a
+# dataset figure read as a rate by core/rate_figure; core/choose_by_count picks the 20% when the
+# checked answer of line 38100 is 1, else the 37.3%. Line 20 multiplies by the chosen rate.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/rate_figure
+    title: "Rate with no eligible dependant"
+    unit: core/percent
+    params:
+      rate: ca-qc/cwb_rate
+    produces:
+      output: ca-qc/cwb_rate
+  - name: core/rate_figure
+    title: "Rate with an eligible dependant"
+    unit: core/percent
+    params:
+      rate: ca-qc/cwb_rate_with_eligible_dependant
+    produces:
+      output: ca-qc/cwb_rate_with_eligible_dependant
+  - name: core/choose_by_count
+    reference: "19"
+    unit: core/percent
+    consumes:
+      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      when_none: ca-qc/cwb_rate
+      when_any: ca-qc/cwb_rate_with_eligible_dependant
+    produces:
+      output: ca-qc/cwb_rate_line_19

@@ -1,0 +1,14 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part B line 50, the designated dependent child. The optional
+# answer (schedule_p_line_50_inputs.yaml, a blank is read as 0, no child designated) is checked by
+# ca/yes_or_no_count, which refuses a count above 1. Line 74 chooses its rate by the checked answer.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Designated dependent child answer"
+    consumes:
+      count: ca-qc/schedule_p_designated_child_line_50
+    blank:
+      count: "0"
+    produces:
+      output: ca-qc/schedule_p_designated_child_checked_line_50
