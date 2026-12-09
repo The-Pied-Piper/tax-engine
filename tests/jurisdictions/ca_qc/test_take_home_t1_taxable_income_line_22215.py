@@ -3,10 +3,10 @@
 Form text (CRA 5005-R page 4, https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-25e.txt):
 "Line 48 and line 22215: Deduction for CPP or QPP enhanced contributions on employment income
 (complete Schedule 8 or Form RC381, whichever applies) (maximum $1,074.00)". The figure is Schedule
-8 line 28, which the shared form exports as a record list of one amount; the step is one
+8 line 28, which Quebec's own Schedule 8 exports as a record list of one amount; the step is one
 core/record_total over it.
 
-The real Schedule 8 is imported with the real Quebec dataset swap, so the figure comes from the
+Quebec's own Schedule 8 parts are composed as they are, so the figure comes from the
 salary alone through the real engine. The header and the form's export are made up here. The
 expected figures are hand-computed from the printed Schedule 8 lines (not a CRA example)."""
 
@@ -24,7 +24,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_qc.catalog import T1_LINE_48
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, schedule_8_parts
 
 D = Decimal
 PART = "t1_taxable_income_line_22215.yaml"
@@ -37,8 +37,7 @@ HEADER = dedent("""\
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
-    imports:
-    """) + real_import("ca/schedule_8")
+    """)
 FORM = dedent("""\
     form:
       name: ca-qc/t1_taxable_income
@@ -51,7 +50,7 @@ FORM = dedent("""\
 
 def line_48(take_home_service: TakeHomeService, salary: str) -> Decimal:
     worksheets = take_home_service(
-        HEADER, FORM, *T1_EMPLOYMENT_INCOME_PARTS, *T1_BIRTH_YEAR_PARTS, PART
+        HEADER, FORM, *T1_EMPLOYMENT_INCOME_PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS, PART
     ).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-QC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)

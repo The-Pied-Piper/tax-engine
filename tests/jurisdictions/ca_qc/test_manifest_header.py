@@ -1,7 +1,8 @@
-"""The header of the Quebec 2025 manifest: the return's identity and its federal imports (Schedule
-8 and T2204; T2204 reads the Quebec EI premium dataset, 5005-S10; Schedule 6 is Quebec's own form,
-`ca-qc/schedule_6`, so it is not imported). It declares no inputs; its
-outputs are the three figures of the return summary (`return.yaml`)."""
+"""The header of the Quebec 2025 manifest: the return's identity and its federal imports (T2204,
+which reads the Quebec EI premium dataset, 5005-S10; Schedule 6 and Schedule 8 are Quebec's own
+forms, `ca-qc/schedule_6` and `ca-qc/schedule_8`, so they are not
+imported). It declares no inputs; its outputs are the three figures of the return summary
+(`return.yaml`)."""
 
 from __future__ import annotations
 
@@ -47,15 +48,6 @@ def test_the_return_declares_no_capabilities_and_its_outputs() -> None:
 
 def test_the_federal_forms_are_imported_in_order_and_read_the_quebec_datasets() -> None:
     assert _header()["imports"] == [
-        {
-            "form": "ca/schedule_8",
-            "datasets": {
-                "ca/cpp_line_11_base_contribution": "ca-qc/qpp_line_11_base_contribution",
-                "ca/cpp_not_70_or_older_all_year_conditions": (
-                    "ca-qc/qpp_not_73_or_older_conditions"
-                ),
-            },
-        },
         {"form": "ca/t2204", "datasets": {"ca/ei_premium": "ca-qc/ei_premium"}},
         {
             "form": "ca/take_home_marginal_rates",

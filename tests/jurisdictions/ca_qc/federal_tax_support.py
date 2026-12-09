@@ -1,6 +1,6 @@
 """Shared set-up of the 5005-R Step 5 Part A tests (lines 71 to 77): the real Steps 3 and 4 chain,
-the real form declarations and the real Schedule 8 and Schedule 6 imports, so taxable income is
-read from the salary through the real lines. The header is made up."""
+the real form declarations, Quebec's own Schedule 8 parts and the real Schedule 6 import, so
+taxable income is read from the salary through the real lines. The header is made up."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from tests.jurisdictions.ca_qc.basic_personal_amount_support import (
     TAX_FORM,
 )
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS
 
 D = Decimal
 HEADER = (
@@ -31,7 +31,6 @@ HEADER = (
     capabilities: []
     imports:
     """)
-    + real_import("ca/schedule_8")
     + "  - ca/schedule_6\n"
 )
 

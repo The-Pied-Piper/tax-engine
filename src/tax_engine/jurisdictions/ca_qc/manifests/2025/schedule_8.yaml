@@ -1,0 +1,38 @@
+# Quebec's own Schedule 8 (QPP contributions), form 5005-S8, Part 2, copied from the federal one with
+# Quebec's line 11 dataset and line A condition c) (73 or older) in place of the federal ones. This part names the form and its exports;
+# each line's capability goes in a part of its own with the same `form.name`.
+# Exports: the form's on-return kinds, the base contributions for T1 line 30800 and the provincial tax form
+# and the deduction for the enhanced contributions for T1 line 22215. They are Part 4's lines when
+# Part 4 is completed and the Part 2 lines otherwise; a take-home caller never completes Part 4.
+# The form prints them on Part 2a lines 25 and 28 when line 24 is positive and on Part 2b line 35
+# and Part 2 line 47 when it is "0"; for a salary-only caller line 24 is "0", so the form's own route is
+# Part 2b. Both routes give the same figures, so this part builds the shorter Part 2a lines (25
+# and 28); Part 2b is not modelled.
+# The take-home rate forms read the pension plan figures through the neutral names it supplies
+# (`ca/pension_plan_contributions.*`), so a province with its own pension plan schedule supplies the
+# same names.
+form:
+  name: ca-qc/schedule_8
+  title: "Schedule 8: Canada Pension Plan Contributions and Overpayment"
+  required: true
+  exports:
+    - ca/schedule_8_cpp_base_contributions_on_return
+    - ca/schedule_8_cpp_enhanced_contributions_on_return
+    - ca/cpp_part_3_line_2
+    - ca/cpp_part_3_line_4
+    - ca/cpp_part_3_line_5
+    - ca/cpp_part_3_line_7
+    - ca/cpp_part_3_line_11
+    - ca/cpp_part_3_line_12
+    - ca/cpp_basic_exemption
+    - ca/cpp_maximum_pensionable_earnings
+    - ca/cpp_additional_maximum_pensionable_earnings
+  supplies:
+    ca/pension_plan_contributions.part_3_line_2: ca/cpp_part_3_line_2
+    ca/pension_plan_contributions.part_3_line_5: ca/cpp_part_3_line_5
+    ca/pension_plan_contributions.basic_exemption: ca/cpp_basic_exemption
+    ca/pension_plan_contributions.maximum_pensionable_earnings: ca/cpp_maximum_pensionable_earnings
+    ca/pension_plan_contributions.additional_maximum_pensionable_earnings: ca/cpp_additional_maximum_pensionable_earnings
+    ca/pension_plan_contributions.base_contributions_on_return: ca/schedule_8_cpp_base_contributions_on_return
+    ca/pension_plan_contributions.enhanced_contributions_on_return: ca/schedule_8_cpp_enhanced_contributions_on_return
+capabilities: []

@@ -1,0 +1,15 @@
+# Schedule 8 (form 5005-S8, 2025) Part 1 line B: "Your maximum pensionable earnings for 2025
+# (maximum $71,300)", the row of the "Monthly proration for 2025" table for the months on line A.
+form:
+  name: ca-qc/schedule_8
+capabilities:
+  - name: ca/amount_by_count
+    title: "Maximum pensionable earnings"
+    reference: "B"
+    unit: ca/cad
+    params:
+      table: ca/cpp_maximum_pensionable_earnings
+    consumes:
+      count: ca/cpp_months_line_a
+    produces:
+      output: ca/cpp_maximum_pensionable_earnings
