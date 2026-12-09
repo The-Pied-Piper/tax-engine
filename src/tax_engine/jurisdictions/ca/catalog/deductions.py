@@ -24,6 +24,10 @@ SCHEDULE_8_BIRTH_YEAR = CountKind.declare(CATALOG, "schedule_8_birth_year", non_
 """Year of birth, read by Schedule 8 Part 2 line A from the T1's `ca/birth_year`: blank when the
 filer left it out."""
 
+SCHEDULE_8_BIRTH_MONTH = CountKind.declare(CATALOG, "schedule_8_birth_month", non_negative=True)
+"""Month of birth, read by Schedule 8 Part 2 line A from the T1's `ca/birth_month`: blank when the
+filer left it out."""
+
 CPP_NOT_UNDER_18_ALL_YEAR = CountKind.declare(
     CATALOG, "cpp_not_under_18_all_year", non_negative=True
 )
@@ -38,10 +42,47 @@ CPP_NOT_70_OR_OLDER_ALL_YEAR = CountKind.declare(
 were 70 years of age or older for all of 2025. Enter "0" on line A", else 1: from the year of
 birth, through `ca/count_by_conditions`. Not a line of the form."""
 
+CPP_TURNED_18_IN_YEAR = CountKind.declare(CATALOG, "cpp_turned_18_in_year", non_negative=True)
+"""1 when the filer turned 18 in the tax year, Schedule 8 Part 2 condition a) "You turned 18 years
+of age in 2025", else 0: from the year of birth, through `ca/count_by_conditions`. Not a line of
+the form."""
+
+CPP_MONTHS_CHECKED = CountKind.declare(CATALOG, "cpp_months_checked", non_negative=True)
+"""The typed `ca/cpp_months`, unchanged, once checked to be at most the 12 months of a year: the
+check that keeps the lesser-of below from capping months above 12. Not a line of the form."""
+
+CPP_MONTHS_AFTER_BIRTH_MONTH = CountKind.declare(
+    CATALOG, "cpp_months_after_birth_month", non_negative=True
+)
+"""Months of the tax year after the month the filer turned 18, Schedule 8 Part 2 condition a)
+"Enter the number of months in the year after the month you turned 18 on line A"; 12 when the
+condition does not apply or the month of birth is blank. Not a line of the form."""
+
+CPP_TURNED_70_IN_YEAR = CountKind.declare(CATALOG, "cpp_turned_70_in_year", non_negative=True)
+"""1 when the filer turned 70 in the tax year, Schedule 8 Part 2 condition f) "You turned 70 years
+of age in 2025 and did not elect to stop paying CPP contributions", else 0: from the year of birth,
+through `ca/count_by_conditions`. Not a line of the form."""
+
+CPP_MONTHS_UP_TO_BIRTH_MONTH = CountKind.declare(
+    CATALOG, "cpp_months_up_to_birth_month", non_negative=True
+)
+"""Months of the tax year up to and including the month the filer turned 70, Schedule 8 Part 2
+condition f) "Enter the number of months in the year, up to and including the month you turned 70
+years of age, on line A"; 12 when the condition does not apply or the month of birth is blank. Not
+a line of the form."""
+
+CPP_MONTHS_BY_WHOLE_YEAR_CONDITIONS = CountKind.declare(
+    CATALOG, "cpp_months_by_whole_year_conditions", non_negative=True
+)
+"""The months in `ca/cpp_months` (12 unless typed) times the two whole-year flags above, so 0 when
+the year of birth shows 0 months and the typed or printed months otherwise. Not a line of the
+form."""
+
 CPP_MONTHS_LINE_A = CountKind.declare(CATALOG, "cpp_months_line_a", non_negative=True)
 """Months that CPP applied, Schedule 8 Part 2 line A "Enter "12" on line A below unless any of the
-following conditions apply": the months in `ca/cpp_months` (12 unless typed) times the two flags
-above, so 0 when the year of birth shows 0 months and the typed or printed months otherwise."""
+following conditions apply": "If more than one condition above applies to you, calculate the number
+of months based on the combined conditions", taken as the lesser of the months by the whole-year
+conditions and the months after the month of turning 18 and up to the month of turning 70."""
 
 
 CPP_MAXIMUM_PENSIONABLE_EARNINGS = AmountKind.declare(
