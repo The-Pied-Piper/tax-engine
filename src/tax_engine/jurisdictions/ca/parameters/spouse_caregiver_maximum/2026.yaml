@@ -1,0 +1,16 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 8773 as published for 2026 on the CRA page, row "Canada caregiver amount for other infirm dependants age 18 or older (maximum amount)" (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 8601 carried forward; the 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
+# Canada caregiver amount for a spouse, maximum, 2025 tax year (Schedule 5, form
+# 5000-S5): "Line 30425", line 3 "Line 1 minus line 2 (if negative, enter "0") (maximum
+# $8,601)". It is a plain cap, not a credit.
+# Line 3 is a dollars-and-cents box, so the capped amount rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+family: ca/spouse_caregiver_maximum
+tax_year: 2026
+kind: amount
+unit: ca/cad
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "8773"
