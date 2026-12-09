@@ -1,8 +1,8 @@
 """The 2026 `ca-mb/renters_credit_income_maximum` dataset, checked against Form MB479 (5007-TC,
 2025).
 
-Form MB479 line 32: "(maximum $328.57)", the printed maximum of the family income amount.
-Provisional: carried forward unchanged from the 2025 file.
+Form MB479 line 32: the printed maximum of the family income amount.
+Provisional: the 2026 figure is the one Manitoba Budget 2026 publishes (see the dataset header).
 """
 
 from __future__ import annotations
@@ -18,13 +18,13 @@ from tests.jurisdictions.ca_mb.support import manitoba_packages, manitoba_parame
 D = Decimal
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 FAMILY = "ca-mb/renters_credit_income_maximum"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt"
+BUDGET = "https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf"
 
 
 def test_2026_renters_credit_income_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.values == Credit(amount=D("328.57"))
+    assert data.values == Credit(amount=D("357.14"))
     assert data.tax_year == 2026
 
 
@@ -34,19 +34,21 @@ def test_2026_renters_credit_income_maximum_rounding() -> None:
     assert data.rounding == RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_renters_credit_income_maximum_cites_the_form() -> None:
+def test_2026_renters_credit_income_maximum_cites_the_budget() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (BUDGET,)
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from Manitoba Budget 2026 (Tax Measures, pages 144 to 145, "
+    "Renters Affordability Tax Credit seniors top-up), fetched 9 Dec 2026; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not"
-    " yet published."
+    "# Derivation: the budget states the seniors top-up is up to $357.14 for the 2026 tax "
+    "year; the 2025 form printed 328.57, which is the same top-up (the budget table lists "
+    "328.57 for 2025)."
 )
 
 
@@ -60,12 +62,3 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, CREDIT)
-    original = SOURCE.get(FAMILY, 2025, CREDIT)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
