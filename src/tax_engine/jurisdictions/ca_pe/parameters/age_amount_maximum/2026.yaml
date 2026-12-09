@@ -1,11 +1,11 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 form (line 10, "(maximum $6,510)"); T4127 (Jan 2026) states "No indexing applies to Prince Edward Island" and T4127 (Jul 2026) prints none of these figures, and the 2026 form is not yet published, so it is unconfirmed.
+# Provisional: taken from the Government of Prince Edward Island page "Provincial personal income tax" (Budget 2026 changes effective 1 Jan 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the 2026 age amount maximum, $6,510, is printed on the page named in sources (2025 form, line 10: "(maximum $6,510)").
 # Prince Edward Island age amount maximum, 2026 tax year (Form PE428 line 10). The line prints a
 # maximum that the claim cannot pass and is claimed whole, so it is a credit dataset, as in 2025.
 family: ca-pe/age_amount_maximum
 tax_year: 2026
 kind: credit
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt
+  - https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax
 rounding: {increment: "0.01", mode: half_up}
 amount: "6510"
