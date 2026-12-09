@@ -7,7 +7,7 @@
 # you resided with your spouse or common-law partner or your child". The shared aged 19 or older
 # flag (`ca/age_19_or_older`) is the test: it passes a filer under 19 only when they answer yes to
 # having a spouse or common-law partner on 31 December or to being a parent of a child (the T1
-# form's two optional inputs; Quebec takes no such answers). Otherwise a filer under 19 does not
+# form's two optional inputs, which the Quebec T1 form takes as well). Otherwise a filer under 19 does not
 # complete the schedule and has no benefit. The flag's wording ("had a spouse", "parent") is wider
 # than the form's "resided with", and the engine always takes the $1,633 branch of line 21. Built as
 # MB479 line 7 is:

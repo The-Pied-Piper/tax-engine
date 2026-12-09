@@ -1,14 +1,42 @@
-# Aged 19 or older at the end of the tax year, worked out once from the year of birth (`ca/birth_year`, this form's input). Schedule 6 (5005-S6, the Canada workers benefit) is for a filer who "was, at the end of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your child". The shared Schedule 6 reads the flag from the federal T1 form of the lines the provinces copy; the Quebec return does not use that form, so Quebec works the test out here, with its own birth-year-only conditions dataset (born 2006 or earlier for 2025, 2007 for 2026; unlike the federal flag it takes no spouse or child answers), and supplies it under the federal name. Not a line of the form.
+# Aged 19 or older at the end of the tax year, or with a spouse or common-law partner or a child,
+# worked out once from the year of birth (`ca/birth_year`) and the yes or no answers of
+# `ca/spouse_or_common_law_partner_on_december_31` and `ca/parent_of_a_child` (this form's inputs).
+# Schedule 6 (5005-S6, the Canada workers benefit) is for a filer who "was, at the end of the year, 19
+# years of age or older, or you resided with your spouse or common-law partner or your child". The
+# shared Schedule 6 reads the flag from the federal T1 form of the lines the provinces copy; the
+# Quebec return does not use that form, so Quebec works the test out here, as that form does, with
+# the same shared conditions dataset (`ca/age_19_or_older_conditions`; the cutoff year is the
+# dataset's, 2006 for 2025 and 2007 for 2026), and supplies it under the federal name. The two
+# answers are checked as yes or no through ca/yes_or_no_count, a blank read as 0. Not a line of the
+# form.
 form:
   name: ca-qc/t1_birth_year
 capabilities:
+  - name: ca/yes_or_no_count
+    title: Spouse or common-law partner at the end of the year
+    consumes:
+      count: ca/spouse_or_common_law_partner_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca/spouse_or_common_law_partner_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: Parent of a child
+    consumes:
+      count: ca/parent_of_a_child
+    blank:
+      count: "0"
+    produces:
+      output: ca/parent_of_a_child_checked
   - name: ca/count_by_conditions
     title: Aged 19 or older at the end of the year
     params:
-      conditions: ca-qc/age_19_or_older_conditions
+      conditions: ca/age_19_or_older_conditions
     consumes:
       counts:
         - ca/birth_year
+        - ca/spouse_or_common_law_partner_on_december_31_checked
+        - ca/parent_of_a_child_checked
       amounts: []
     blank:
       counts: pass_on

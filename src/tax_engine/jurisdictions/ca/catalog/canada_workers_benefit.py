@@ -187,8 +187,8 @@ year, 19 years of age or older, or you resided with your spouse or common-law pa
 child"): the T1's `ca/age_19_or_older` (worked out once there from the year of birth), taken from
 the export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, blank when
 the year is blank. The flag also passes a filer under 19 who answers that they have a spouse or
-common-law partner or are a parent (a little wider than "resided with"); Quebec's flag takes no such
-answers. Not a line of the form."""
+common-law partner or are a parent (a little wider than "resided with"); the Quebec T1 form takes
+the same two answers. Not a line of the form."""
 
 CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 """Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter $2,813. If not,

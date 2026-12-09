@@ -10,8 +10,8 @@
 # The schedule's opening conditions (page 1) say "Complete this schedule if you met all of the
 # following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or
 # you resided with your spouse or common-law partner or your child". Quebec's aged 19 or older flag
-# (`ca/age_19_or_older`, from the year of birth alone; Quebec takes no spouse or child answers for
-# it) is the test, so a filer under 19 does not complete the schedule and has no benefit, as on the
+# (`ca/age_19_or_older`, from the year of birth and the two optional answers of the Quebec T1 form, a
+# spouse or common-law partner and a parent of a child) is the test, so a filer under 19 does not complete the schedule and has no benefit, as on the
 # shared Schedule 6 line 21 and MB479 line 7:
 # 1. core/first_record_count: the flag (blank passes on and is read as 1 by the last step, so a
 #    request that leaves the year out keeps the benefit; not a line of the form).

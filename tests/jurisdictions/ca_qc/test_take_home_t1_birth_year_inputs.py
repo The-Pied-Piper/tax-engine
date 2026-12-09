@@ -1,7 +1,8 @@
-"""5005-R (2025) Step 1 year of birth input, as the Quebec take-home manifest part declares it:
-the filer's year of birth, the federal count `ca/birth_year` (a shared fact), entered once on
-the T1 and exported from there. A request that leaves it out is read as blank; the lines that
-depend on it read that blank as 0.
+"""5005-R (2025) Step 1 inputs, as the Quebec take-home manifest part declares them: the filer's
+year of birth, the federal count `ca/birth_year` (a shared fact), entered once on the T1 and
+exported from there, and the two optional yes or no answers (a spouse or common-law partner on 31
+December, a parent of a child) that the aged 19 or older test of Schedule 6 reads. A request that
+leaves one out is read as blank; the lines that depend on it read that blank as 0.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ def _part(name: str) -> dict[str, Any]:
     return part
 
 
-def test_the_part_declares_only_the_birth_year_input() -> None:
+def test_the_part_declares_the_birth_year_and_the_two_age_19_answers() -> None:
     part = _part("t1_birth_year_inputs.yaml")
 
     assert list(part) == ["form", "inputs"]
@@ -34,7 +35,24 @@ def test_the_part_declares_only_the_birth_year_input() -> None:
                 'Enter your date of birth in the "Step 1 - Identification and other information" '
                 "area on page 1 of your return."
             ),
-        }
+        },
+        {
+            "name": "ca/spouse_or_common_law_partner_on_december_31",
+            "title": "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)",
+            "required": False,
+            "default": None,
+            "basis": (
+                'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; '
+                'Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
+            ),
+        },
+        {
+            "name": "ca/parent_of_a_child",
+            "title": "Parent of a child (1 for yes, 0 for no)",
+            "required": False,
+            "default": None,
+            "basis": 'Schedule 6 (5005-S6): "you resided with ... your child".',
+        },
     ]
 
 
@@ -62,13 +80,32 @@ def test_the_age_65_part_works_out_the_flag_from_the_year_with_the_tax_year_cuto
     assert step["produces"] == {"output": "ca/age_65_or_older"}
 
 
-def test_the_age_19_part_works_out_the_flag_from_the_year_with_its_own_conditions() -> None:
+def test_the_age_19_part_works_out_the_flag_from_the_year_and_the_two_answers() -> None:
     part = _part("t1_birth_year_age_19_or_older.yaml")
 
     assert part["form"] == {"name": "ca-qc/t1_birth_year"}
-    (step,) = part["capabilities"]
-    assert step["name"] == "ca/count_by_conditions"
-    assert step["params"] == {"conditions": "ca-qc/age_19_or_older_conditions"}
-    assert step["consumes"] == {"counts": ["ca/birth_year"], "amounts": []}
-    assert step["blank"] == {"counts": "pass_on"}
-    assert step["produces"] == {"output": "ca/age_19_or_older"}
+    spouse, parent, flag = part["capabilities"]
+    for step, consumed, checked in (
+        (
+            spouse,
+            "ca/spouse_or_common_law_partner_on_december_31",
+            "ca/spouse_or_common_law_partner_on_december_31_checked",
+        ),
+        (parent, "ca/parent_of_a_child", "ca/parent_of_a_child_checked"),
+    ):
+        assert step["name"] == "ca/yes_or_no_count"
+        assert step["consumes"] == {"count": consumed}
+        assert step["blank"] == {"count": "0"}
+        assert step["produces"] == {"output": checked}
+    assert flag["name"] == "ca/count_by_conditions"
+    assert flag["params"] == {"conditions": "ca/age_19_or_older_conditions"}
+    assert flag["consumes"] == {
+        "counts": [
+            "ca/birth_year",
+            "ca/spouse_or_common_law_partner_on_december_31_checked",
+            "ca/parent_of_a_child_checked",
+        ],
+        "amounts": [],
+    }
+    assert flag["blank"] == {"counts": "pass_on"}
+    assert flag["produces"] == {"output": "ca/age_19_or_older"}
