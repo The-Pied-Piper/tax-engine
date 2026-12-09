@@ -16,7 +16,7 @@ capabilities:
     title: "Pensionable earnings"
     unit: ca/cad
     consumes:
-      records: ca/schedule_8.cpp_part_3_line_2
+      records: ca-qc/schedule_8.cpp_part_3_line_2
     produces:
       output: ca-qc/tp1_pensionable_earnings_for_line_98_1
   - name: ca/given_or_contribution_tier

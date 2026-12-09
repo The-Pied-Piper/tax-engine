@@ -5,9 +5,9 @@ Form text (CRA 5005-R page 5, https://www.canada.ca/content/dam/cra-arc/formspub
 59 to 68." and "Line 70 and line 26000: Line 58 minus line 69 (if negative, enter "0") Taxable
 income =".
 
-The chain runs the real parts (Steps 2 and 3 included) and the real form declaration, with the real
-Schedule 8 import and Schedule 6. The header is made up. The expected figures are computed here from
-the printed lines (hand figures, not a CRA example).
+The chain runs the real parts (Steps 2 and 3 included) and the real form declaration, with
+Quebec's own Schedule 8 parts and the Schedule 6 import. The header is made up. The expected
+figures are computed here from the printed lines (hand figures, not a CRA example).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
 )
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, schedule_8_parts
 
 D = Decimal
 PARTS = (
@@ -70,7 +70,6 @@ HEADER = (
     capabilities: []
     imports:
     """)
-    + real_import("ca/schedule_8")
     + "  - ca/schedule_6\n"
 )
 # The real form declaration: its exports and its `supplies`.
@@ -88,7 +87,9 @@ FORM = (QUEBEC_PARTS / "t1_taxable_income.yaml").read_text(encoding="utf-8")
 def test_the_chain_of_a_salary_only_filer_ends_in_taxable_income(
     take_home_service: TakeHomeService, salary: str, line_57: str, line_70: str
 ) -> None:
-    worksheets = take_home_service(HEADER, FORM, *PARTS, *T1_BIRTH_YEAR_PARTS).compute(
+    worksheets = take_home_service(
+        HEADER, FORM, *PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS
+    ).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-QC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
         )

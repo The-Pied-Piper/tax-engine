@@ -51,9 +51,9 @@ TOLERANCE = D("0.001")
 # The take-home deductions, as the manifest's `take_home` block names them.
 DEDUCTIONS = (
     ("ca-qc/return", "ca-qc/income_tax_after_abatement"),
-    ("ca/schedule_8", "ca/schedule_8_cpp_base_contributions_on_return"),
-    ("ca/schedule_8", "ca/cpp_part_3_line_12"),
-    ("ca/schedule_8", "ca/cpp_part_3_line_22"),
+    ("ca-qc/schedule_8", "ca/schedule_8_cpp_base_contributions_on_return"),
+    ("ca-qc/schedule_8", "ca/cpp_part_3_line_12"),
+    ("ca-qc/schedule_8", "ca/cpp_part_3_line_22"),
     ("ca/t2204", "ca/t2204_line_16"),
     ("ca-qc/ppip_premium", "ca-qc/ppip_premiums_paid"),
 )

@@ -6,7 +6,7 @@
 # Exports: a line is an input only for the form it belongs to, and every other form imports it from here.
 #   - Lines 10100 and 10400 (`ca-qc/employment_income_line_10100`, `ca-qc/other_employment_income_line_10400`)
 #     are read by line 21 of the Quebec T1 taxable income form and, through the neutral names below, by the
-#     shared Schedule 8 line 1, Schedule 6 line 1, T2204 line 1 and the Quebec line 31260.
+#     Quebec's Schedule 8 line 1, Schedule 6 line 1, T2204 line 1 and the Quebec line 31260.
 form:
   name: ca-qc/t1_employment_income
   title: "T1 Income Tax and Benefit Return"
