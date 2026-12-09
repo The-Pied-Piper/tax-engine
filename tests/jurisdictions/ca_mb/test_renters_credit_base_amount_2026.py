@@ -1,6 +1,6 @@
 """The 2026 `ca-mb/renters_credit_base_amount` dataset, checked against Form MB479 (5007-TC, 2025).
 
-Form MB479 line 31: "Base amount 903.57", the base amount of the renters affordability tax credit.
+Form MB479 line 31: the base amount of the renters affordability tax credit.
 Provisional: the 2026 figure is the one Manitoba Budget 2026 publishes (see the dataset header).
 """
 
@@ -40,9 +40,14 @@ def test_2026_renters_credit_base_amount_cites_the_budget() -> None:
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, "
-    "Renters Affordability Tax Credit and seniors top-up), fetched "
-    "9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, Renters Affordability "
+    "Tax Credit and seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 "
+    "form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: 625 + 357.14 = 982.14. The budget fixes the 2026 renters credit at 625 "
+    "and the seniors top-up at 357.14, and the 2025 form has line 31 as their sum (575 + "
+    "328.57 = 903.57), so line 33 (base minus line 32 at its maximum) is the published 625."
 )
 
 
@@ -53,4 +58,4 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     )
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1].startswith("# Derivation: ")
+    assert lines[1] == DERIVATION_HEADER

@@ -18,9 +18,13 @@ SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_par
 FAMILY = "ca-mb/homeowners_credit_base_amount"
 SOURCES = ("https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, "
-    "Homeowners Affordability Tax Credit), fetched "
-    "9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, Homeowners "
+    "Affordability Tax Credit), fetched 9 Dec 2026; to be confirmed against the 2026 form "
+    "text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: the budget states the credit was increased to $1,600 in 2026 (1,700 is "
+    "for 2027, not used); the 2025 form printed 1,500 on line 23."
 )
 
 
@@ -57,4 +61,4 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     )
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1].startswith("# Derivation: ")
+    assert lines[1] == DERIVATION_HEADER

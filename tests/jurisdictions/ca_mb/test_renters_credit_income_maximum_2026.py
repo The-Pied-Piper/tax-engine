@@ -1,7 +1,7 @@
 """The 2026 `ca-mb/renters_credit_income_maximum` dataset, checked against Form MB479 (5007-TC,
 2025).
 
-Form MB479 line 32: "(maximum $328.57)", the printed maximum of the family income amount.
+Form MB479 line 32: the printed maximum of the family income amount.
 Provisional: the 2026 figure is the one Manitoba Budget 2026 publishes (see the dataset header).
 """
 
@@ -41,9 +41,14 @@ def test_2026_renters_credit_income_maximum_cites_the_budget() -> None:
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, "
-    "Renters Affordability Tax Credit seniors top-up), fetched "
-    "9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from Manitoba Budget 2026 (pages 41 to 42, Renters Affordability "
+    "Tax Credit seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 form "
+    "text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: the budget states the seniors top-up is up to $357.14 for the 2026 tax "
+    "year; the 2025 form printed 328.57, which is the same top-up (the budget chart shows "
+    "329 for 2025)."
 )
 
 
@@ -56,4 +61,4 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     )
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1].startswith("# Derivation: ")
+    assert lines[1] == DERIVATION_HEADER
