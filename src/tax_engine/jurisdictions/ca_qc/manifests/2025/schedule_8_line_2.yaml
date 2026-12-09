@@ -1,0 +1,16 @@
+# Schedule 8 (QPP) Part 2, line 2, T1-2025 form 5005-S8:
+# "Line 2: Enter whichever is less: amount from line D of Part 1 or line 1."
+# Line D is the additional maximum pensionable earnings; line 1 is the total QPP pensionable
+# earnings of the T4 slips. The lesser of the two is the output.
+form:
+  name: ca-qc/schedule_8
+capabilities:
+  - name: core/lesser_of
+    reference: "2"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca/cpp_additional_maximum_pensionable_earnings
+        - ca/t4_cpp_pensionable_earnings_outside_quebec
+    produces:
+      output: ca/cpp_part_3_line_2
