@@ -2,11 +2,11 @@
 deduction in the take-home marginal rate.
 
 Form T2222 line 13 "Enter whichever is less: amount from line 11 or line 12." is the deduction,
-line 11 is line 5 (Zone B is not built) and line 12 is "Enter your net income from line 23600 of
-your return. multiplied by 20%". Line 5 does not move with salary, so a further dollar of salary
-changes the deduction only where line 12 is the lesser, by 20% of the part of the dollar that stays
-in the net income (the federal marginal rate form's net income rate). The form exports that slope as
-`ca/marginal_northern_deduction_rate`.
+line 11 is line 5 plus Zone B (none here, so line 5) and line 12 is "Enter your net income from
+line 23600 of your return. multiplied by 20%". Line 5 does not move with salary, so a further
+dollar of salary changes the deduction only where line 12 is the lesser, by 20% of the part of the
+dollar that stays in the net income (the federal marginal rate form's net income rate). The form
+exports that slope as `ca/marginal_northern_deduction_rate`.
 
 The shape tests pin the form's layout, its steps in order and that it holds no provincial fact. The
 value tests compose the real Ontario return with `ca/t2222` and the form added (no province imports
@@ -19,7 +19,7 @@ them yet), 365 days and 365 additional days as the owner decided, and are worked
 - Net income 40,149.00 (salary 40,519.19): line 12 is 8,029.80, 0.20 below line 5: 0.198.
 - Net income 40,150.00 (salary 40,520.20) and 40,151.00 (salary 40,521.21): line 12 is not below
   line 5, the deduction is line 5 and does not grow: 0.
-- Salary 70,000: 0. No days: line 5 is 0.00 and the deduction never grows: 0.
+- Salary 70,000: 0. No days: line 11 is 0.00 and the deduction never grows: 0.
 The last test runs the return twice a dollar apart and reads the change in line 13 itself.
 """
 
@@ -95,15 +95,15 @@ def test_the_header_names_a_required_form_that_exports_the_deduction_rate() -> N
     assert header["capabilities"] == []
 
 
-def test_the_steps_read_line_5_and_line_12_and_the_net_income_rate_in_order() -> None:
+def test_the_steps_read_line_11_and_line_12_and_the_net_income_rate_in_order() -> None:
     part = FOLDER / "take_home_marginal_rates_northern_residents_deduction.yaml"
 
     assert _steps((part,)) == [
         (
             "core/record_total",
             {},
-            {"records": "ca/t2222.t2222_line_5"},
-            {"output": "ca/marginal_t2222_line_5"},
+            {"records": "ca/t2222.t2222_line_11"},
+            {"output": "ca/marginal_t2222_line_11"},
             "ca/cad",
         ),
         (
@@ -116,7 +116,7 @@ def test_the_steps_read_line_5_and_line_12_and_the_net_income_rate_in_order() ->
         (
             "core/subtract_not_below_zero",
             EXACT,
-            {"amount": "ca/marginal_t2222_line_5", "less": "ca/marginal_t2222_line_12"},
+            {"amount": "ca/marginal_t2222_line_11", "less": "ca/marginal_t2222_line_12"},
             {"output": "ca/marginal_t2222_cap_excess"},
             "ca/cad",
         ),
@@ -200,7 +200,7 @@ def test_the_limit_binds_below_net_income_40150_and_the_slope_is_0_198_there(
     sheets = northern_worksheets(tmp_path, salary)
     sheet = northern_sheet(sheets)
 
-    assert figure(sheet, "ca/marginal_t2222_line_5") == D("8030.00")
+    assert figure(sheet, "ca/marginal_t2222_line_11") == D("8030.00")
     assert figure(sheet, "ca/marginal_t2222_line_12") == D(line_12)
     assert figure(sheet, "ca/marginal_t2222_cap_excess") == D(excess)
     assert figure(sheet, "ca/marginal_t2222_cap_gate") == D(gate)
@@ -218,10 +218,10 @@ def test_the_slope_takes_the_part_of_a_dollar_left_in_the_net_income(tmp_path: P
 
 
 def test_a_filer_with_no_days_has_no_slope_at_any_salary(tmp_path: Path) -> None:
-    # No days: line 5 is 0.00, line 12 is not below it, so the limit never applies.
+    # No days: line 11 is 0.00, line 12 is not below it, so the limit never applies.
     sheet = northern_sheet(northern_worksheets(tmp_path, "30000", 0, 0))
 
-    assert figure(sheet, "ca/marginal_t2222_line_5") == D("0.00")
+    assert figure(sheet, "ca/marginal_t2222_line_11") == D("0.00")
     assert figure(sheet, "ca/marginal_northern_deduction_rate") == D("0")
 
 

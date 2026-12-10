@@ -1,11 +1,11 @@
-"""Registered kinds of Form T2222 "Northern Residents Deductions" (2025), Zone A only, in the
+"""Registered kinds of Form T2222 "Northern Residents Deductions" (2025), in the
 federal catalog (`tax_engine/jurisdictions/ca/catalog/t2222.py`).
 
 The form `ca/t2222` runs once. Its starting figures are the days of line 1 and line 2 (counts),
 the special work site benefits of line 4, line 14 and the box B total (amounts). The steps compute
-lines 1, 2, 3, 5, 12 (and the copy of net income it reads), 13, 15 (50% of the box B total), 16
-and 19. Lines 11, 17 and 18 print another line unchanged, so each is read where it is used and has
-no kind. Zone B (lines 6 to 10) is not built. The kinds are looked up by identifier, so a missing
+lines 1, 2, 3, 5, 6, 7, 8, 10, 11, 12 (and the copy of net income it reads), 13, 15 (50% of the
+box B total), 16 and 19. Lines 17 and 18 print another line unchanged, so each is read where it
+is used and has no kind. The kinds are looked up by identifier, so a missing
 kind fails the test that names it.
 """
 
@@ -24,6 +24,10 @@ DAY_COUNTS = (
     "ca/t2222_line_1_days_checked",
     "ca/t2222_line_2_days",
     "ca/t2222_line_2_days_checked",
+    "ca/t2222_line_6_days",
+    "ca/t2222_line_6_days_checked",
+    "ca/t2222_line_7_days",
+    "ca/t2222_line_7_days_checked",
 )
 MONEY = (
     "ca/t2222_line_4",
@@ -33,6 +37,12 @@ MONEY = (
     "ca/t2222_line_2",
     "ca/t2222_line_3",
     "ca/t2222_line_5",
+    "ca/t2222_line_6",
+    "ca/t2222_line_7",
+    "ca/t2222_line_8",
+    "ca/t2222_line_9",
+    "ca/t2222_line_10",
+    "ca/t2222_line_11",
     "ca/t2222_net_income_line_23600",
     "ca/t2222_line_12",
     "ca/t2222_line_13",

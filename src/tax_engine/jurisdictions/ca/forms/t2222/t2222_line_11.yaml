@@ -1,0 +1,17 @@
+# T2222 (2025) line 11: "Line 5 plus line 10." Line 13 reads this line, and the form exports it for
+# the northern residents take-home marginal rate.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/sum
+    title: "Line 5 plus line 10"
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/t2222_line_5
+        - ca/t2222_line_10
+    produces:
+      output: ca/t2222_line_11
