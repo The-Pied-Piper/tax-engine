@@ -99,6 +99,11 @@ def test_a_count_below_the_figure_is_an_input_below_bound_error_naming_both() ->
         compute(4, "5")
 
 
+def test_a_count_below_a_zero_figure_is_refused() -> None:
+    with pytest.raises(InputBelowBoundError, match=r"ex/months_claimed -1 .*ex/year_months 0"):
+        compute(-1, "0")
+
+
 def test_an_input_below_bound_error_is_a_validation_error() -> None:
     assert issubclass(InputBelowBoundError, ValidationError)
 

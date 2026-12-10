@@ -1,4 +1,4 @@
-# The year of birth (`ca/birth_year`, this form's input) checked once to be no earlier than the tax year less 120 (`ca/earliest_birth_year`): an earlier year (0, 1800, 1900) is refused naming `ca/birth_year`, not read as aged 70 or older. Blank passes on. It reads the year once the latest-year check (`t1_birth_year_checked.yaml`) has passed it, and its result, `ca/birth_year_checked`, is what the age lines read, so both checks run before any age line. Not a line of the form.
+# The year of birth (`ca/birth_year`, this form's input) checked once to be no earlier than the tax year less 120 (`ca/earliest_birth_year`): an earlier year (0, 1800, 1900) is refused, not read as aged 70 or older; the message names the checked year (`ca/birth_year_not_too_late`), the same year of birth after the latest-year check. Blank passes on. It reads the year once the latest-year check (`t1_birth_year_checked.yaml`) has passed it, and its result, `ca/birth_year_checked`, is what the age lines read, so both checks run before any age line. Not a line of the form.
 form:
   name: ca-qc/t1_birth_year
 capabilities:

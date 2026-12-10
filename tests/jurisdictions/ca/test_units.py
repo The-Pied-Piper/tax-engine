@@ -68,16 +68,16 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     ]
 
     assert amounts
-    # The figures that are not dollars are whole-number maximums on counts: the 12 months of a year
-    # (`ca/cpp_months_in_a_year`, in `core/months`), the latest year of birth
-    # (`ca/latest_birth_year`, in `core/years`) and the days of the tax year
-    # (`ca/t2222_days_in_year`, in `core/days`), and the earliest year of birth
-    # (`ca/earliest_birth_year`, a year, with no unit).
+    # The figures that are not dollars are whole-number bounds on counts: the 12 months of a year
+    # (`ca/cpp_months_in_a_year`, in `core/months`), the latest and earliest year of birth
+    # (`ca/latest_birth_year`, `ca/earliest_birth_year`, in `core/years`) and the days of the tax
+    # year
+    # (`ca/t2222_days_in_year`, in `core/days`).
     counts = {
         "cpp_months_in_a_year",
         "latest_birth_year",
-        "t2222_days_in_year",
         "earliest_birth_year",
+        "t2222_days_in_year",
     }
     assert [
         p
