@@ -1,15 +1,15 @@
 """BC428 (2025) line 58, line 56 plus line 57, from the salary alone, real parts.
 
 Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 58: Line 56 plus line 57 = ^". Line 57
-(donations and gifts) is an optional input a salary-only caller leaves out, read as blank and then
-as 0 by the step's own blank rule, as Alberta line 58 reads its line 57; line 58 is one core/sum
-over line 56 and line 57.
+(donations and gifts) is worksheet line 10 of Worksheet BC428, built from Schedule 9 line 12 and
+0.00 for a salary-only caller, so line 58 is one core/sum over line 56 and line 57, no blank rule.
 
-The test composes the T1 employment income form, the real Schedule 8 and T2204 parts, the
-real line 16, 25, 27, 29, 33, 35, 37, 40, 45, 54 and 56 parts, the line 36, line 53 and line 57
-input parts and the new `bc428_line_58.yaml`, and types in only the salary (and, in one test, line
-57). The form declaration is made up here, exporting only line 58. The figures are hand-computed
-from the printed forms (not a CRA example): with line 57 blank, line 58 is line 56.
+The test composes the T1 employment income form, the real Schedule 8, Schedule 9 and T2204 parts,
+the real line 1, 16, 25, 27, 29, 33, 35, 37, 40, 45, 54 and 56 parts, the line 36 and line 53 input
+parts, the Worksheet BC428 donations parts and the new `bc428_line_58.yaml`, and types in only the
+salary (and, in one test, Schedule 9 line 12). The form declaration is made up here, exporting only
+line 58. The figures are hand-computed from the printed forms (not a CRA example): with no
+donations, line 58 is line 56.
 """
 
 from __future__ import annotations
@@ -35,7 +35,6 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_bc.catalog import (
-    BC428_DONATIONS_AND_GIFTS_LINE_57,
     BC428_SUBTOTAL_LINE_58,
 )
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
@@ -83,6 +82,7 @@ CASES = [
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
+    yield from form_parts("schedule_9")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield BC_PARTS / "bc428_line_16.yaml"
@@ -98,6 +98,7 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc428_line_36.yaml"
     yield BC_PARTS / "bc428_line_37.yaml"
     yield BC_PARTS / "bc428_line_40.yaml"
+    yield BC_PARTS / "bc428_line_41.yaml"
     yield BC_PARTS / "bc428_line_45.yaml"
     yield BC_PARTS / "bc428_line_46.yaml"
     yield BC_PARTS / "bc428_line_47.yaml"
@@ -108,7 +109,9 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc428_line_53.yaml"
     yield BC_PARTS / "bc428_line_54.yaml"
     yield BC_PARTS / "bc428_line_56.yaml"
-    yield BC_PARTS / "bc428_line_57_input.yaml"
+    yield BC_PARTS / "bc428_line_1.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_1_to_6.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_7_to_10.yaml"
     yield LINE_PART
 
 
@@ -150,10 +153,12 @@ def test_line_58_is_line_56_when_line_57_is_blank(
     assert _sheet(tmp_path, salary).get(BC428_SUBTOTAL_LINE_58).value == D(expected)
 
 
-def test_line_58_adds_line_57_when_it_is_given(tmp_path: Path) -> None:
-    sheet = _sheet(tmp_path, "70000", Artifact(BC428_DONATIONS_AND_GIFTS_LINE_57, D("100.00")))
+def test_line_58_adds_line_57_when_schedule_9_has_donations(tmp_path: Path) -> None:
+    # Schedule 9 line 12 of 1,000 gives line 57 of 144.52 (worksheet line 10), so 875.44 + 144.52.
+    line_12 = Artifact(british_columbia_kinds().kind("ca/donations_and_gifts_line_12"), D("1000"))
+    sheet = _sheet(tmp_path, "70000", line_12)
 
-    assert sheet.get(BC428_SUBTOTAL_LINE_58).value == D("975.44")
+    assert sheet.get(BC428_SUBTOTAL_LINE_58).value == D("1019.96")
 
 
 def _part() -> dict[str, object]:
@@ -177,7 +182,6 @@ def test_the_part_names_the_form_and_has_one_sum_step_over_line_56_and_line_57()
         "unit",
         "params",
         "consumes",
-        "blank",
         "produces",
     ]
     assert step == {
@@ -188,10 +192,9 @@ def test_the_part_names_the_form_and_has_one_sum_step_over_line_56_and_line_57()
         "consumes": {
             "parts": [
                 "ca-bc/bc428_at_rate_line_56",
-                "ca-bc/bc428_donations_and_gifts_line_57",
+                "ca-bc/worksheet_bc428_donations_line_10",
             ]
         },
-        "blank": {"ca-bc/bc428_donations_and_gifts_line_57": "0"},
         "produces": {"output": IDENTIFIER},
     }
 

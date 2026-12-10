@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jul 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the 2026 BC428 is not yet published. The threshold is the lower bound of the top (20.5%) bracket in T4127 Table 8.1, 265,545, as the 2025 figure 259,829 is the lower bound of the top bracket on the 2025 form.
+# Donations and gifts worksheet income threshold, 2026 (Worksheet BC428, CRA 5010-D): line 5 "Income threshold 259,829.00" on the 2025 form. Claimed whole: the credit kind.
+family: ca-bc/donations_income_threshold_line_5
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-07-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+amount: "265545.00"
