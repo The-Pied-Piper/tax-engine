@@ -1,13 +1,13 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Provisional: derived from Manitoba Budget 2026 (Tax Measures, page 144, Renters Affordability Tax Credit seniors top-up), fetched 9 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the budget prints the 2026 maximum 357.14 and the cutoff "family net income of less than $40,000" but no rate. In 2025 the form's rate is the maximum over the cutoff (328.57 / 40,000 = 0.8214%), so 2026 is 357.14 / 40,000 = 0.89285%, held at the form's four decimals of a percent: 0.8929%.
 # Form MB479 line 32: the rate of the family income, 2026 (CRA 5007-TC). The form prints "Line 32: Amount
-# from line 6 multiplied by 0.8214% (maximum $328.57) =", a dollars-and-cents line, so the product rounds
-# half-up to the cent, the project's choice, as the form states no rounding rule.
+# from line 6 multiplied by 0.8214% (maximum $328.57) =" for 2025, a dollars-and-cents line, so the product
+# rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 # The 2026 MB428/MB479 text is not yet published, so the figure is not yet confirmed against it.
 family: ca-mb/renters_credit_income_rate
 tax_year: 2026
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+  - https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.008214"
+rate: "0.008929"

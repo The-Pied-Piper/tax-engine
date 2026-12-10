@@ -1,7 +1,7 @@
 """The 2026 `ca-mb/renters_credit_income_rate` dataset, checked against Form MB479 (5007-TC, 2025).
 
-Form MB479 line 32: "Amount from line 6 multiplied by 0.8214% (maximum $328.57)", the 0.8214%
-rate. Provisional: carried forward unchanged from the 2025 file.
+Form MB479 line 32: "Amount from line 6 multiplied by 0.8214% (maximum $328.57)". Provisional: the
+2026 rate is the budget's maximum 357.14 over its $40,000 cutoff, at the form's four decimals.
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ from tests.jurisdictions.ca_mb.support import manitoba_packages, manitoba_parame
 D = Decimal
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 FAMILY = "ca-mb/renters_credit_income_rate"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt"
+BUDGET = "https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf"
 
 
 def test_2026_renters_credit_income_rate_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(D("0.008214"))
+    assert data.values == Rate(D("0.008929"))
     assert data.tax_year == 2026
 
 
@@ -33,36 +33,25 @@ def test_2026_renters_credit_income_rate_rounding() -> None:
     assert data.rounding == RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_renters_credit_income_rate_cites_the_form() -> None:
+def test_2026_renters_credit_income_rate_cites_the_budget() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (BUDGET,)
 
 
-PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
-)
-DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not"
-    " yet published."
-)
+def test_the_top_up_reaches_its_maximum_by_the_budget_cutoff() -> None:
+    rate = SOURCE.get(FAMILY, 2026, RATE).values.value
+    maximum = Decimal("357.14")
+
+    assert Decimal("40000") * rate >= maximum
+    assert Decimal("39900") * rate < maximum
 
 
-def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
+def test_the_2026_file_is_provisional_and_names_the_budget() -> None:
     root = manitoba_packages().roots()[Namespace("ca-mb")]
     lines = (
         (root / "parameters" / "renters_credit_income_rate" / "2026.yaml").read_text().splitlines()
     )
 
-    assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert lines[0].startswith("# Provisional: derived from Manitoba Budget 2026")
+    assert "357.14 / 40,000" in lines[1]
