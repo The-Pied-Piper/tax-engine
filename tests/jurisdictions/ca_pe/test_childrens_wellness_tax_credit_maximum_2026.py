@@ -32,7 +32,11 @@ PROVISIONAL_HEADER = (
     '(5002-PC page 5: "You can claim up to $1,000 per child for fees paid in 2025 ..."); to be '
     "confirmed against the 2026 form text when CRA publishes it."
 )
-DERIVATION_HEADER = '# Derivation: the page\'s table labels the credit "New" for 2026, which conflicts with its own text ("Effective January 1, 2024 ... $1,000") and the 2025 guide, so 2026 carries the 2025 figure forward.'
+DERIVATION_HEADER = (
+    '# Derivation: the page\'s table labels the credit "New" for 2026, which '
+    'conflicts with its own text ("Effective January 1, 2024 ... $1,000") and the '
+    "2025 guide, so 2026 carries the 2025 figure forward."
+)
 SOURCES = (
     "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt",
