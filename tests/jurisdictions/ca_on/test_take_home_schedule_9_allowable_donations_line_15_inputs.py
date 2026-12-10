@@ -22,7 +22,7 @@ def test_the_part_declares_the_form_line() -> None:
     assert part["inputs"] == [
         {
             "name": "ca/ecological_gifts_before_2016",
-            "title": "Ecological gifts made after February 10, 2014, and before 2016",
+            "title": "Earlier ecological gifts included in the amount on line 11",
             "reference": "15",
             "unit": "ca/cad",
             "required": False,

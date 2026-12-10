@@ -35,6 +35,7 @@ capabilities:
     produces:
       output: ca/top_up_threshold
   - name: core/subtract_not_below_zero
+    title: "Credits over the top-up threshold"
     unit: ca/cad
     params:
       rounding: ca/cent_rounding

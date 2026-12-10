@@ -39,6 +39,7 @@ def test_the_part_declares_the_form_line() -> None:
         },
         {
             "name": "core/subtract_not_below_zero",
+            "title": "Credits over the top-up threshold",
             "unit": "ca/cad",
             "params": {"rounding": "ca/cent_rounding"},
             "consumes": {"amount": "ca/top_up_credits_base", "less": "ca/top_up_threshold"},
