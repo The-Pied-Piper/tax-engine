@@ -1,5 +1,4 @@
-# T2222 (2025) line 13: "Enter whichever is less: amount from line 11 or line 12." Line 11 ("Line 5
-# plus line 10") is line 5 because Zone B is not built, so this step reads line 5. Line 17 ("Enter the
+# T2222 (2025) line 13: "Enter whichever is less: amount from line 11 or line 12." Line 17 ("Enter the
 # amount from line 13 in Step 2") is a pure copy of this line and has no part of its own.
 form:
   name: ca/t2222
@@ -10,7 +9,7 @@ capabilities:
     unit: ca/cad
     consumes:
       amounts:
-        - ca/t2222_line_5
+        - ca/t2222_line_11
         - ca/t2222_line_12
     produces:
       output: ca/t2222_line_13

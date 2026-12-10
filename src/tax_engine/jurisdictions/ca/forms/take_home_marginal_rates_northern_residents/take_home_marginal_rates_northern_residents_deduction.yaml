@@ -1,7 +1,7 @@
-# Take-home marginal rates, northern residents: the deduction. T2222 line 5 (the most the residency
+# Take-home marginal rates, northern residents: the deduction. T2222 line 11 (the most the residency
 # deduction can be) and line 12 (20% of the net income) are read from the T2222's exports. Where
-# line 12 is below line 5 the deduction (line 13) is line 12, so line 5 less line 12 is above 0 and
-# the `ca/marginal_rate_gate` dataset gives 1; otherwise the deduction is line 5, which does not
+# line 12 is below line 11 the deduction (line 13) is line 12, so line 11 less line 12 is above 0 and
+# the `ca/marginal_rate_gate` dataset gives 1; otherwise the deduction is line 11, which does not
 # move with salary, and the gate is 0. The 20% is the `ca/northern_residency_rate` dataset line 12
 # reads. The part of a further dollar that stays in the net income is the federal marginal rate
 # form's `ca/marginal_net_income_rate`, read from its export.
@@ -11,9 +11,9 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/t2222.t2222_line_5
+      records: ca/t2222.t2222_line_11
     produces:
-      output: ca/marginal_t2222_line_5
+      output: ca/marginal_t2222_line_11
   - name: core/record_total
     unit: ca/cad
     consumes:
@@ -25,7 +25,7 @@ capabilities:
     params:
       rounding: ca/exact_rounding
     consumes:
-      amount: ca/marginal_t2222_line_5
+      amount: ca/marginal_t2222_line_11
       less: ca/marginal_t2222_line_12
     produces:
       output: ca/marginal_t2222_cap_excess
