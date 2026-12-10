@@ -18,6 +18,7 @@ form:
   exports:
     - ca/schedule_8_cpp_base_contributions_on_return
     - ca/schedule_8_cpp_enhanced_contributions_on_return
+    - ca/cpp_months_line_a
     - ca/cpp_part_3_line_2
     - ca/cpp_part_3_line_4
     - ca/cpp_part_3_line_5
