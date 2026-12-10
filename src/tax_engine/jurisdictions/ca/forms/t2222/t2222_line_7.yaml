@@ -1,0 +1,26 @@
+# T2222 (2025) line 7: "Enter the number of days you qualify for the additional residency amount in
+# 2025. multiplied by $5.50" The days are the input `ca/t2222_line_7_days`. As for line 2, the guide
+# says the additional residency amount is claimed "for the days you used to calculate your basic
+# residency amount", so step 1 (not a line of the form, so it has no reference) checks the days of
+# line 7 against the days of line 6 through core/count_at_most: days above line 6's are refused, not
+# capped. Step 2 is line 7: the checked days times the $5.50 of `ca/northern_intermediate_residency_amount_per_day`.
+form:
+  name: ca/t2222
+capabilities:
+  - name: core/count_at_most
+    title: "Days for the additional residency amount, intermediate zone, at most the days of the basic residency amount"
+    consumes:
+      count: ca/t2222_line_7_days
+      maximum: ca/t2222_line_6_days
+    produces:
+      output: ca/t2222_line_7_days_checked
+  - name: core/per_unit_amount
+    title: "Additional residency amount, intermediate zone"
+    reference: "7"
+    unit: ca/cad
+    params:
+      amount: ca/northern_intermediate_residency_amount_per_day
+    consumes:
+      count: ca/t2222_line_7_days_checked
+    produces:
+      output: ca/t2222_line_7

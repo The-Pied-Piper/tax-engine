@@ -1,6 +1,5 @@
 # T2222 (2025) line 5: "Line 3 minus line 4 (if negative, enter "0")." A blank line 4 (no special
-# work site) is read as 0. Zone B (lines 6 to 10) is not built, so line 11 ("Line 5 plus line 10") is
-# this line and line 13 reads it.
+# work site) is read as 0. Line 11 ("Line 5 plus line 10") adds Zone B to it.
 form:
   name: ca/t2222
 capabilities:

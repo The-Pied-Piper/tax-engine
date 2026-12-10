@@ -1,8 +1,8 @@
-"""The federal catalog: Form T2222, Northern Residents Deductions (2025), Zone A only.
+"""The federal catalog: Form T2222, Northern Residents Deductions (2025).
 
 The form `ca/t2222` runs once. Its starting figures are the days of lines 1 and 2 and the amounts of
-line 4, line 14 and the box B total; the steps compute the other lines, and line 19 is sent to T1
-line 25500. Zone B (lines 6 to 10) is not built.
+line 4, line 14 and the box B total, plus the days of lines 6 and 7 and the amount of line 9 for
+Zone B; the steps compute the other lines, and line 19 is sent to T1 line 25500.
 """
 
 from __future__ import annotations
@@ -37,6 +37,36 @@ T2222_LINE_2_DAYS_CHECKED = CountKind.declare(
 """The days of line 2 once checked against the days of line 1: the same count, produced when it is
 at most the days of line 1. Not a line of the form; line 2 multiplies it by the amount per day."""
 
+T2222_LINE_6_DAYS = CountKind.declare(CATALOG, "t2222_line_6_days", non_negative=True)
+"""Days in an intermediate zone, T2222 line 6 "Enter the number of days you lived in an intermediate
+zone in 2025. multiplied by $5.50": the days the filer enters, a starting count, left out as 0 (no
+Zone B)."""
+
+T2222_LINE_6_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "t2222_line_6_days_checked", non_negative=True
+)
+"""The days of line 6 once checked against the days of the tax year: the same count, produced when
+it is at most the days in the year. Not a line of the form; line 6 multiplies it by the amount per
+day."""
+
+T2222_LINE_7_DAYS = CountKind.declare(CATALOG, "t2222_line_7_days", non_negative=True)
+"""Days for the additional residency amount in an intermediate zone, T2222 line 7 "Enter the number
+of days you qualify for the additional residency amount in 2025. multiplied by $5.50": the days the
+filer enters, a starting count, left out as 0. As for line 2, they may not exceed the days of
+line 6; a count above them is refused, not capped."""
+
+T2222_LINE_7_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "t2222_line_7_days_checked", non_negative=True
+)
+"""The days of line 7 once checked against the days of line 6: the same count, produced when it is
+at most the days of line 6. Not a line of the form; line 7 multiplies it by the amount per day."""
+
+T2222_LINE_9 = AmountKind.declare(CATALOG, "t2222_line_9", non_negative=True)
+"""Special work site benefits, Zone B, T2222 line 9 "If you worked at a special work site, enter the
+amount from box 31 of your T4 slip or box 124 of your T4A slip that represents the non-taxable
+benefits for board and lodging at the special work site.": the amount the filer enters, a starting
+amount, left blank and read as 0 by line 10."""
+
 T2222_LINE_4 = AmountKind.declare(CATALOG, "t2222_line_4", non_negative=True)
 """Special work site benefits, T2222 line 4 "If you worked at a special work site, enter the amount
 from box 31 of your T4 slip or box 124 of your T4A slip that represents the non-taxable benefits for
@@ -69,8 +99,28 @@ added."""
 
 T2222_LINE_5 = AmountKind.declare(CATALOG, "t2222_line_5", non_negative=True)
 """Line 5 of Form T2222, "Line 3 minus line 4 (if negative, enter "0")": line 3 less the special
-work site benefits of line 4, read as 0 when line 4 is blank. Line 11 ("Line 5 plus line 10") is
-this amount, as Zone B is not built."""
+work site benefits of line 4, read as 0 when line 4 is blank."""
+
+T2222_LINE_6 = AmountKind.declare(CATALOG, "t2222_line_6", non_negative=True)
+"""Basic residency amount, intermediate zone, T2222 line 6 "Enter the number of days you lived in an
+intermediate zone in 2025. multiplied by $5.50": the days of line 6 times the amount per day."""
+
+T2222_LINE_7 = AmountKind.declare(CATALOG, "t2222_line_7", non_negative=True)
+"""Additional residency amount, intermediate zone, T2222 line 7 "Enter the number of days you
+qualify for the additional residency amount in 2025. multiplied by $5.50": the days of line 7 times
+the amount per day."""
+
+T2222_LINE_8 = AmountKind.declare(CATALOG, "t2222_line_8", non_negative=True)
+"""Line 8 of Form T2222, "Line 6 plus line 7": the basic and the additional residency amounts of the
+intermediate zone added."""
+
+T2222_LINE_10 = AmountKind.declare(CATALOG, "t2222_line_10", non_negative=True)
+"""Line 10 of Form T2222, "Line 8 minus line 9 (if negative, enter "0")": line 8 less the special
+work site benefits of line 9, read as 0 when line 9 is blank."""
+
+T2222_LINE_11 = AmountKind.declare(CATALOG, "t2222_line_11", non_negative=True)
+"""Line 11 of Form T2222, "Line 5 plus line 10": the Zone A and Zone B amounts added, the most the
+residency deduction can be before the 20% limit of line 12."""
 
 T2222_NET_INCOME_LINE_23600 = AmountKind.declare(
     CATALOG, "t2222_net_income_line_23600", non_negative=True
@@ -84,7 +134,7 @@ net income times 20%, the most the residency deduction can be."""
 
 T2222_LINE_13 = AmountKind.declare(CATALOG, "t2222_line_13", non_negative=True)
 """Residency deduction, T2222 line 13 "Enter whichever is less: amount from line 11 or line 12.":
-the lesser of line 11 (line 5, as Zone B is not built) and line 12. Line 17 ("Enter the amount from
+the lesser of line 11 and line 12. Line 17 ("Enter the amount from
 line 13 in Step 2") is this amount."""
 
 T2222_LINE_15 = AmountKind.declare(CATALOG, "t2222_line_15", non_negative=True)

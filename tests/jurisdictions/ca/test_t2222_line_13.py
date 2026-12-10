@@ -1,8 +1,8 @@
 """Form T2222 (2025) line 11 and line 13: "Line 11: Line 5 plus line 10" and "Line 13: Enter
 whichever is less: amount from line 11 or line 12".
 
-Zone B (line 10) is not built, so line 11 is line 5 and has no part: line 13 reads line 5. The form
-is composed by `tests/t2222_support.py`.
+Line 11 is its own step (`t2222_line_11.yaml`, tested in `test_t2222_zone_b.py`); line 13 reads
+it. The form is composed by `tests/t2222_support.py`.
 """
 
 from __future__ import annotations
@@ -20,13 +20,13 @@ D = Decimal
 TABLE = [("20000", "3967.00"), ("30000", "5947.00"), ("70000", "8030.00"), ("200000", "8030.00")]
 
 
-def test_line_13_is_the_lesser_of_line_5_read_as_line_11_and_line_12() -> None:
+def test_line_13_is_the_lesser_of_line_11_and_line_12_in_order() -> None:
     assert steps("t2222_line_13.yaml") == [
         {
             "name": "core/lesser_of",
             "reference": "13",
             "unit": "ca/cad",
-            "consumes": {"amounts": ["ca/t2222_line_5", "ca/t2222_line_12"]},
+            "consumes": {"amounts": ["ca/t2222_line_11", "ca/t2222_line_12"]},
             "produces": {"output": "ca/t2222_line_13"},
         }
     ]
@@ -41,8 +41,8 @@ def test_line_13_is_the_lesser_of_line_11_and_line_12(
     assert figure(sheet, "ca/t2222_line_13") == D(line_13)
 
 
-def test_line_11_is_line_5_so_line_13_reads_line_5(tmp_path: Path) -> None:
+def test_line_11_without_zone_b_is_line_5_so_line_13_follows_it(tmp_path: Path) -> None:
     # Line 4 of 1,500 makes line 5 6,530.00; the cap (13,867.00) does not bind at 70,000.
     sheet = t2222(worksheets(tmp_path, "70000", *days(365, 365), amount("ca/t2222_line_4", "1500")))
 
-    assert figure(sheet, "ca/t2222_line_13") == figure(sheet, "ca/t2222_line_5") == D("6530.00")
+    assert figure(sheet, "ca/t2222_line_13") == figure(sheet, "ca/t2222_line_11") == D("6530.00")
