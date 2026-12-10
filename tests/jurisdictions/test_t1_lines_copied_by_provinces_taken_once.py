@@ -182,6 +182,14 @@ def test_ab428_line_40_is_the_amount_given_on_t1_line_31900() -> None:
     assert _figure(_compute("CA-AB", {}), "ca-ab/ab428_credits", line_40) == D("0.00")
 
 
+def test_on428_line_32_is_the_amount_given_on_t1_line_31900() -> None:
+    worksheets = _compute("CA-ON", {STUDENT_LOAN_INTEREST: "222.22"})
+    line_32 = "ca-on/on428_student_loan_interest_line_32"
+
+    assert _figure(worksheets, "ca-on/on428", line_32) == D("222.22")
+    assert _figure(_compute("CA-ON", {}), "ca-on/on428", line_32) == D("0.00")
+
+
 def test_line_31217_given_once_raises_nl428_line_35_and_t1_line_96_by_that_amount() -> None:
     # $70,000, 400.00 on line 31217. NL428 line 35 is line 27 (3,291.75) plus line 29 (1,077.48) =
     # 4,369.23 without it, 4,769.23 with it; T1 line 96 is 5,840.23 without it (3,291.75 + 1,077.48
