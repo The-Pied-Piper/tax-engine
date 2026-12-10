@@ -8,7 +8,7 @@
 # (`ca/birth_year` and `ca/birth_month`, one count each, blank when left out): the T1
 # forms and every provincial form read the export and never ask again (Umar, 20 Nov 2026: a line is
 # an input only for the form it belongs to).
-# A year after the tax year is refused before any age line reads it (`t1_lines_copied_by_provinces_birth_year.yaml`).
+# A year after the tax year is refused before any age line reads it (`t1_lines_copied_by_provinces_birth_year_checked.yaml`).
 form:
   name: ca/t1_lines_copied_by_provinces
 inputs:

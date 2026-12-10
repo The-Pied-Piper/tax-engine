@@ -1,4 +1,4 @@
-# The T1's year of birth (`ca/birth_year`, this form's input) checked before any age line reads it, as the federal T1 form of the lines the provinces copy checks it (`t1_lines_copied_by_provinces_birth_year.yaml`): a year after the tax year is refused naming `ca/birth_year`, not read as under 18. Blank passes on. Not a line of the form.
+# The T1's year of birth (`ca/birth_year`, this form's input) checked before any age line reads it, as the federal T1 form of the lines the provinces copy checks it (`t1_lines_copied_by_provinces_birth_year_checked.yaml`): a year after the tax year is refused naming `ca/birth_year`, not read as under 18. Blank passes on. Not a line of the form.
 form:
   name: ca-qc/t1_birth_year
 capabilities:
