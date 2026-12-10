@@ -1,4 +1,4 @@
-# Aged 18 or older at the end of the tax year, or with a spouse or common-law partner or a child, worked out once from the year of birth (`ca/birth_year`) and the two yes or no answers already checked by `t1_birth_year_age_19_or_older.yaml` (`ca/spouse_or_common_law_partner_on_december_31_checked`, `ca/parent_of_a_child_checked`), as that part works out the age 19 flag. Quebec's work premium (guide TP-1.G-V, line 456, "Basic requirements") and solidarity tax credit (Schedule D, eligibility requirements) are paid from 18, or under 18 with a spouse or a child; the cutoff year is the dataset's (`ca-qc/age_18_or_older_conditions`), 2007 for 2025 and 2008 for 2026. Exported as `ca-qc/age_18_or_older` (1 or 0; blank when the year is blank) and read by `schedule_p_age_18_or_older.yaml` and `solidarity_credit_age_18_or_older.yaml`. Not a line of the form.
+# Aged 18 or older at the end of the tax year, or with a spouse or common-law partner or a child, worked out once from the year of birth (`ca/birth_year_checked`) and the two yes or no answers already checked by `t1_birth_year_age_19_or_older.yaml` (`ca/spouse_or_common_law_partner_on_december_31_checked`, `ca/parent_of_a_child_checked`), as that part works out the age 19 flag. Quebec's work premium (guide TP-1.G-V, line 456, "Basic requirements") and solidarity tax credit (Schedule D, eligibility requirements) are paid from 18, or under 18 with a spouse or a child; the cutoff year is the dataset's (`ca-qc/age_18_or_older_conditions`), 2007 for 2025 and 2008 for 2026. Exported as `ca-qc/age_18_or_older` (1 or 0; blank when the year is blank) and read by `schedule_p_line_90.yaml` and `solidarity_credit_reduction.yaml`. Not a line of the form.
 form:
   name: ca-qc/t1_birth_year
 capabilities:
@@ -8,7 +8,7 @@ capabilities:
       conditions: ca-qc/age_18_or_older_conditions
     consumes:
       counts:
-        - ca/birth_year
+        - ca/birth_year_checked
         - ca/spouse_or_common_law_partner_on_december_31_checked
         - ca/parent_of_a_child_checked
       amounts: []

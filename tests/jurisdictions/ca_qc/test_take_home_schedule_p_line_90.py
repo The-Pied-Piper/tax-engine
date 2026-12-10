@@ -1,7 +1,7 @@
 """Quebec Schedule P (TP-1.D.P-V, 2025) Part F line 90, "Add lines 88 and 89", "Tax credits
-respecting the work premium", as the Quebec take-home manifest wires it: one `core/sum` of line 60
+respecting the work premium", as the Quebec take-home manifest wires it: a `core/sum` of line 60
 (line 88 is its copy) and line 87 (line 89 is its copy), rounded half-up to the cent, which the form
-exports for TP-1 line 456.
+exports for TP-1 line 456, times the age 18 flag (guide TP-1.G-V line 456).
 
 The chains of lines 52 and 56 to 60 and 66 to 87 run for real, over the real TP-1 income parts. The
 expected figures of a salary-only filer are hand-computed from the printed lines (the Quebec 2025
@@ -105,3 +105,25 @@ def test_the_form_part_names_titles_and_exports_line_90() -> None:
     assert part["form"]["title"] == "Schedule P: Tax Credits Respecting the Work Premium"
     assert part["form"]["exports"] == ["ca-qc/schedule_p_tax_credits_line_90"]
     assert part["capabilities"] == []
+
+
+def test_line_90_is_the_sum_times_the_age_18_flag() -> None:
+    part = yaml.safe_load((QUEBEC_PARTS / "schedule_p_line_90.yaml").read_text(encoding="utf-8"))
+    steps = {step["produces"]["output"]: step for step in part["capabilities"]}
+
+    flag = steps["ca-qc/schedule_p_age_18_or_older"]
+    assert flag["name"] == "core/first_record_count"
+    assert flag["consumes"] == {"records": "ca-qc/t1_birth_year.age_18_or_older"}
+    assert flag["blank"] == {"records": {"ca-qc/age_18_or_older": "pass_on"}}
+    total = steps["ca-qc/schedule_p_tax_credits_before_age_test"]
+    assert total["name"] == "core/sum"
+    assert "reference" not in total
+    gate = steps["ca-qc/schedule_p_tax_credits_line_90"]
+    assert gate["name"] == "core/times_count"
+    assert gate["reference"] == "90"
+    assert gate["params"] == {"rounding": "ca-qc/cent_rounding"}
+    assert gate["consumes"] == {
+        "amount": "ca-qc/schedule_p_tax_credits_before_age_test",
+        "count": "ca-qc/schedule_p_age_18_or_older",
+    }
+    assert gate["blank"] == {"count": "1"}
