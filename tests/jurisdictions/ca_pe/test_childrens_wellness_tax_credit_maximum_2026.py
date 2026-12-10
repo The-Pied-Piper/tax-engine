@@ -2,7 +2,7 @@
 
 The Government of Prince Edward Island page (provincial personal income tax) says "up to $1,000
 per child" for 2026, the same as 2025; the 2026 forms are not out, so the figure is provisional.
-Pins the 2026 figure, rounding and tax year.
+Pins the 2026 figure, rounding, sources and tax year.
 """
 
 from __future__ import annotations
@@ -25,6 +25,10 @@ SOURCE = YamlParameterSource(
     prince_edward_island_units(),
 )
 FAMILY = "ca-pe/childrens_wellness_tax_credit_maximum"
+SOURCES = (
+    "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt",
+)
 
 
 def test_2026_childrens_wellness_tax_credit_maximum_value() -> None:
@@ -38,3 +42,9 @@ def test_2026_childrens_wellness_tax_credit_maximum_rounding_and_tax_year() -> N
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.tax_year == 2026
+
+
+def test_2026_childrens_wellness_tax_credit_maximum_sources() -> None:
+    data = SOURCE.get(FAMILY, 2026, AMOUNT)
+
+    assert data.sources == SOURCES

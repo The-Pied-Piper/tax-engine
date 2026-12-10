@@ -243,8 +243,12 @@ CHILDRENS_WELLNESS_TAX_CREDIT_FEES_PAID = AmountKind.declare(
 paid in 2025 relating to the cost of registration or membership for your (or your spouse's or
 common-law partner's) child in a prescribed program", the field of each child's record.
 
-Only an eligible child's fees are listed (under 18 at the start of the year); the engine does not
-check that."""
+The caller lists only fees the guide allows, and the engine does not check them: the child was
+under 18 at the start of the year; the program is a prescribed program (ongoing, supervised,
+suitable for children, and not part of a school curriculum); the part reimbursed is left out
+(unless the reimbursement is reported as income); no amount already claimed as a tax credit is
+listed; and no other person claims the same fees (the total claimed by two people is at most the
+one-person maximum)."""
 
 CHILDRENS_WELLNESS_TAX_CREDIT_CLAIM = AmountKind.declare(
     CATALOG, "childrens_wellness_tax_credit_claim", non_negative=True
