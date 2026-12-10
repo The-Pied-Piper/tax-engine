@@ -1,0 +1,13 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; a rate is not indexed, and the 2026 Federal Worksheet 5000-D1 is not yet published, so it is unconfirmed.
+# Federal dividend tax credit worksheet rate for line 6, 2026 tax year (Federal Worksheet, form 5000-D1,
+# "Line 40425 - Federal dividend tax credit"): 9.0301%. Line 6 "Amount from line 12010 of your return Line B Multiplied by 9.0301% =".
+# The product is a dollars-and-cents figure, so it rounds half-up to the cent, the project's choice,
+# as the form states no rounding rule.
+family: ca/federal_dividend_tax_credit_rate_line_6
+tax_year: 2026
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.090301"
