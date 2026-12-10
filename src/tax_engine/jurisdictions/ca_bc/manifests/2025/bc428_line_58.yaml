@@ -1,8 +1,8 @@
 # Form BC428 (CRA 5010-C) line 58: "Line 58: Line 56 plus line 57 = ^". It sums the credit amounts
 # at the credit rate (line 56, `ca-bc/bc428_at_rate_line_56`) and the donations and gifts (line 57,
-# `ca-bc/worksheet_bc428_donations_line_10`). Line 57 is a copy of worksheet line 10 of Worksheet BC428
-# (bc428_line_57_worksheet_lines_7_to_10.yaml), so this step reads worksheet line 10, always a figure (0.00 for a salary-only filer), so
-# the step has no blank rule.
+# `ca-bc/worksheet_bc428_donations_line_10`). Line 57 is a copy of worksheet line 10 of Worksheet
+# BC428 (bc428_line_57_worksheet_lines_7_to_10.yaml), so this step reads worksheet line 10, always a
+# figure (0.00 for a salary-only filer), and has no blank rule.
 form:
   name: ca-bc/bc428
 capabilities:
