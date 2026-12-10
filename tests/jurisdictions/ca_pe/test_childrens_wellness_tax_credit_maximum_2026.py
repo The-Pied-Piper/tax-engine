@@ -49,11 +49,10 @@ def test_2026_childrens_wellness_tax_credit_maximum_value() -> None:
     assert data.values == Amount(D("1000"))
 
 
-def test_2026_childrens_wellness_tax_credit_maximum_rounding_and_tax_year() -> None:
+def test_2026_childrens_wellness_tax_credit_maximum_rounding() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
-    assert data.tax_year == 2026
 
 
 def test_2026_childrens_wellness_tax_credit_maximum_sources() -> None:
@@ -70,3 +69,9 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_2026_childrens_wellness_tax_credit_maximum_is_for_tax_year_2026() -> None:
+    data = SOURCE.get(FAMILY, 2026, AMOUNT)
+
+    assert data.tax_year == 2026
