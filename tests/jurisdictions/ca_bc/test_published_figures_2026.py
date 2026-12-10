@@ -49,6 +49,7 @@ FIGURES: list[tuple[str, ParameterKind[Any], str, str]] = [
     ("dividend_tax_credit_worksheet_rate_line_1", RATE, "0.0196", CREDITS_PAGE),
     ("dividend_tax_credit_worksheet_rate_line_2", RATE, "0.12", CREDITS_PAGE),
     ("credit_rate", RATE, "0.056", BUDGET_PAGE),
+    ("donations_rate_line_9", RATE, "0.056", BUDGET_PAGE),
 ]
 
 

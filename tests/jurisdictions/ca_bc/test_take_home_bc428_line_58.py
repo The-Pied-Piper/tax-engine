@@ -191,7 +191,7 @@ def test_the_part_names_the_form_and_has_one_sum_step_over_line_56_and_line_57()
         "consumes": {
             "parts": [
                 "ca-bc/bc428_at_rate_line_56",
-                "ca-bc/bc428_donations_and_gifts_line_57",
+                "ca-bc/worksheet_bc428_donations_line_10",
             ]
         },
         "produces": {"output": IDENTIFIER},

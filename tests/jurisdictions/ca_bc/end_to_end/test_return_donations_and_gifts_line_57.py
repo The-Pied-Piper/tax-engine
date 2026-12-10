@@ -41,7 +41,7 @@ def _line_57(year: int, salary: str, line_12: str | None) -> Decimal:
         TaxCalculationRequest(JurisdictionCode("CA-BC"), year, tuple(given))
     )
     (sheet,) = sheets["ca-bc/bc428"]
-    value = sheet.get(kinds.kind("ca-bc/bc428_donations_and_gifts_line_57")).value
+    value = sheet.get(kinds.kind("ca-bc/worksheet_bc428_donations_line_10")).value
     assert isinstance(value, Decimal)
     return value
 

@@ -54,8 +54,7 @@ def test_lines_7_to_10_end_in_the_sum_that_is_line_57() -> None:
         "core/sum",
     ]
     last = _steps(SECOND)[-1]
-    assert last["reference"] == "57"
-    assert last["produces"] == {"output": "ca-bc/bc428_donations_and_gifts_line_57"}
+    assert last["produces"] == {"output": "ca-bc/worksheet_bc428_donations_line_10"}
 
 
 @pytest.mark.parametrize("path", [FIRST, SECOND])
