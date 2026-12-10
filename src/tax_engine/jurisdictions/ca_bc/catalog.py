@@ -463,9 +463,16 @@ BC428_SUBTOTAL_LINE_40 = AmountKind.declare(CATALOG, "bc428_subtotal_line_40", n
 """Subtotal, BC428 line 40 "Line 40: Add lines 37 to 39. = ^": the sum of line 37. Lines 38 and 39
 are the disability amounts, not built: a salary-only filer has none."""
 
+BC428_STUDENT_LOAN_INTEREST_LINE_41 = AmountKind.declare(
+    CATALOG, "bc428_student_loan_interest_line_41", non_negative=True
+)
+"""Interest paid on your student loans, BC428 line 41 (line 58520) "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
 BC428_SUBTOTAL_LINE_45 = AmountKind.declare(CATALOG, "bc428_subtotal_line_45", non_negative=True)
-"""Subtotal, BC428 line 45 "Line 45: Add lines 40 to 44. = ^": the sum of line 40. Lines 41 to 44
-are student loan interest, tuition and transfers, not built: a salary-only filer has none."""
+"""Subtotal, BC428 line 45 "Line 45: Add lines 40 to 44. = ^": the sum of line 40 and the line 41
+student loan interest. Lines 42 to 44 are tuition and transfers, not built."""
 
 BC428_TOTAL_LINE_54 = AmountKind.declare(CATALOG, "bc428_total_line_54", non_negative=True)
 """Total, BC428 line 54 and line 58800 "Line 45 plus line 53 = ^": line 45 plus line 53, the medical
