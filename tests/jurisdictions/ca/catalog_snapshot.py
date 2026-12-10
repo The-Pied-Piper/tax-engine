@@ -987,6 +987,7 @@ REGISTERED = frozenset(
         "ca/t1_line_25500",
         "ca/t1_line_25600",
         "ca/t2222_line_1_days",
+        "ca/t2222_line_1_days_checked",
         "ca/t2222_line_2_days",
         "ca/t2222_line_2_days_checked",
         "ca/t2222_line_4",
@@ -2736,6 +2737,7 @@ COUNTS = frozenset(
     {
         "ca/cwb_age_19_or_older",
         "ca/t2222_line_1_days",
+        "ca/t2222_line_1_days_checked",
         "ca/t2222_line_2_days",
         "ca/t2222_line_2_days_checked",
         "ca/t1139_line",

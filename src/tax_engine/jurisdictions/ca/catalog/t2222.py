@@ -14,6 +14,13 @@ T2222_LINE_1_DAYS = CountKind.declare(CATALOG, "t2222_line_1_days", non_negative
 """Days in the zone, T2222 line 1 "Enter the number of days you lived in a prescribed northern zone
 in 2025. multiplied by $11.00": the days the filer enters, a starting count, left out as 365."""
 
+T2222_LINE_1_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "t2222_line_1_days_checked", non_negative=True
+)
+"""The days of line 1 once checked against the days of the tax year: the same count, produced when
+it is at most the days in the year. Not a line of the form; line 1 multiplies it by the amount per
+day."""
+
 T2222_LINE_2_DAYS = CountKind.declare(CATALOG, "t2222_line_2_days", non_negative=True)
 """Days for the additional residency amount, T2222 line 2 "Enter the number of days you qualify for
 the additional residency amount in 2025. multiplied by $11.00": the days the filer enters, a
