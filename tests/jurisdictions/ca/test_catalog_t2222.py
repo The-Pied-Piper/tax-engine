@@ -21,6 +21,7 @@ from tests.kinds import non_negative
 
 DAY_COUNTS = (
     "ca/t2222_line_1_days",
+    "ca/t2222_line_1_days_checked",
     "ca/t2222_line_2_days",
     "ca/t2222_line_2_days_checked",
 )
