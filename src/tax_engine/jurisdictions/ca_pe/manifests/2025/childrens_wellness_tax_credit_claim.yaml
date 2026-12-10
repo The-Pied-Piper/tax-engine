@@ -1,0 +1,15 @@
+# CRA 5002-PC page 5, line 58365: "You can claim up to $1,000 per child for fees paid in 2025 ...".
+# One core/capped_amount step for one child's column: the fees paid, at most the per-child maximum
+# (the `ca-pe/childrens_wellness_tax_credit_maximum` dataset, $1,000). The form prints no line number
+# for the claim, so the step has no reference and no title.
+form:
+  name: ca-pe/childrens_wellness_tax_credit
+capabilities:
+  - name: core/capped_amount
+    unit: ca/cad
+    params:
+      cap: ca-pe/childrens_wellness_tax_credit_maximum
+    consumes:
+      base: ca-pe/childrens_wellness_tax_credit_fees_paid
+    produces:
+      output: ca-pe/childrens_wellness_tax_credit_claim

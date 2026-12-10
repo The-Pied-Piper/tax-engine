@@ -1,0 +1,14 @@
+# CRA 5002-PC (Prince Edward Island Tax Information) page 5, line 58365, PE428 line 28: "Line 58365 -
+# Children's wellness tax credit. You can claim up to $1,000 per child for fees paid in 2025 ...".
+# The per-child maximum, a plain cap on each child's fees paid: the amount kind, as the equity tax
+# credit maximum is. The text states no rounding rule, so the figure rounds half-up to the cent,
+# the project's choice.
+family: ca-pe/childrens_wellness_tax_credit_maximum
+tax_year: 2025
+kind: amount
+title: "children's wellness tax credit maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1000"
