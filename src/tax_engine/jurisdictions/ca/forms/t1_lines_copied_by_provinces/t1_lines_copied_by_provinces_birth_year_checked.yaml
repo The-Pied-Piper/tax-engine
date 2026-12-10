@@ -1,0 +1,17 @@
+# The T1's year of birth (`ca/birth_year`, this form's input) checked before any age line reads it:
+# a year after the tax year is refused naming `ca/birth_year`, not read as under 18. T1 5006-R Step 1
+# prints no maximum for the date of birth, so the bound is the dataset `ca/latest_birth_year` (the tax
+# year), the engine's own guard (Umar, 10 Dec 2026). Blank passes on. Not a line of the form.
+form:
+  name: ca/t1_lines_copied_by_provinces
+capabilities:
+  - name: core/count_at_most_figure
+    title: Year of birth, at most the latest year of birth
+    params:
+      maximum: ca/latest_birth_year
+    consumes:
+      count: ca/birth_year
+    blank:
+      count: pass_on
+    produces:
+      output: ca/birth_year_checked
