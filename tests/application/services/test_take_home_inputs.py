@@ -188,3 +188,20 @@ def test_a_filer_70_all_year_may_still_give_part_year_cpp_months(
         inputs={BIRTH_YEAR: 1950, BIRTH_MONTH: 1, CPP_MONTHS: 3},
     )
     assert service.compute(request).take_home == Decimal("57496.34")
+
+
+@pytest.mark.parametrize(("code", "year", "earliest"), [("ON", 2025, 1905), ("QC", 2026, 1906)])
+def test_a_year_of_birth_more_than_120_years_back_is_refused_naming_the_input(
+    service: TakeHomeService, code: str, year: int, earliest: int
+) -> None:
+    def compute(born: int) -> None:
+        request = TakeHomeRequest(
+            JurisdictionCode(f"CA-{code}"), year, Decimal(70000), inputs={BIRTH_YEAR: born}
+        )
+        service.compute(request)
+
+    compute(earliest)
+    with pytest.raises(ValidationError, match=f"{BIRTH_YEAR} {earliest - 1} is below"):
+        compute(earliest - 1)
+    with pytest.raises(ValidationError, match=f"{BIRTH_YEAR} 0 is below"):
+        compute(0)

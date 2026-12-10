@@ -164,6 +164,10 @@ BIRTH_MONTH = CountKind.declare(CATALOG, "birth_month", non_negative=True)
 conditions that count months from the month of birth (Schedule 8 Part 2 line A conditions a) and
 f)). Left out, it is blank. A month outside 1 to 12 is refused by the lines that read it."""
 
+BIRTH_YEAR_CHECKED = CountKind.declare(CATALOG, "birth_year_checked", non_negative=True)
+"""The year of birth (`ca/birth_year`) once checked to be no earlier than `ca/earliest_birth_year`,
+the tax year less 120. Blank when the year is blank."""
+
 AGE_65_OR_OLDER = CountKind.declare(CATALOG, "age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the tax year: 1 or 0, worked out once by the T1 form of the lines
 the provinces copy from the year of birth (`ca/birth_year`) and read by every age line that prints
