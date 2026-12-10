@@ -11,10 +11,10 @@ years of age, on line A" (MonthsUpToBirthMonth: the month itself, born in July 7
 when the filer left it out), `month` (the month of birth, 1 to 12, blank when the filer left it
 out) and `typed` (the typed months), one produced slot `output`, no parameters and no dataset. The
 output is 12 when the flag is 0 or the month is blank (the form's "12"), and when the year is
-blank, whatever the month. A month outside 1 to 12 is refused with a `ValidationError` naming the
-filer's input `ca/birth_month` and the value, whatever the flag, unless the year is blank (a month
-with no year of birth has nothing to apply to). Each records one `MonthsFromBirthMonthLine`. Only
-`year` and `month` may be blank; their blank reaches `compute` under the `COMPUTE` rule.
+blank. A month outside 1 to 12 is refused with a `ValidationError` naming the filer's input
+`ca/birth_month` and the value, whatever the flag, and so is a month given with a blank year.
+Each records one `MonthsFromBirthMonthLine`. Only `year` and `month` may be blank; their blank
+reaches `compute` under the `COMPUTE` rule.
 """
 
 from __future__ import annotations
@@ -160,9 +160,19 @@ def test_a_month_outside_1_to_12_is_refused_naming_the_kind_and_value(
         months(MonthsAfterBirthMonth, flag, month)
 
 
-@pytest.mark.parametrize("month", [None, 7, 13])
-def test_a_month_is_ignored_when_the_year_is_blank(month: int | None) -> None:
-    assert months(MonthsUpToBirthMonth, 1, month, year=None) == 12
+def test_a_blank_month_and_a_blank_year_give_12() -> None:
+    assert months(MonthsUpToBirthMonth, 1, None, year=None) == 12
+
+
+@pytest.mark.parametrize("flag", [0, 1])
+@pytest.mark.parametrize("month", [7, 13])
+def test_a_month_given_without_a_year_is_refused_naming_the_kind_and_value(
+    flag: int, month: int
+) -> None:
+    with pytest.raises(
+        ValidationError, match=rf"ca/birth_month {month} was given without a year of birth"
+    ):
+        months(MonthsUpToBirthMonth, flag, month, year=None)
 
 
 # --- a blank -----------------------------------------------------------------------------------
@@ -217,7 +227,7 @@ def test_typed_months_other_than_12_are_refused_when_the_flag_applies(cls: Cls, 
     assert f"ca/cpp_months {typed}, not 12" in str(raised.value)
 
 
-@pytest.mark.parametrize(("flag", "month", "year"), [(0, 7, 2007), (1, None, 2007), (1, 7, None)])
+@pytest.mark.parametrize(("flag", "month", "year"), [(0, 7, 2007), (1, None, 2007)])
 @pytest.mark.parametrize("typed", [0, 5])
 def test_typed_months_are_not_read_without_a_flag_a_month_or_a_year(
     flag: int, month: int | None, year: int | None, typed: int
