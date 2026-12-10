@@ -1,0 +1,63 @@
+# Worksheet BC428 (CRA 5010-D) section "Line 58969 - Donations and gifts", lines 7 to 10: "Line 7: Enter whichever is less: amount from line 3 or line 6. Line B multiplied by 20.5% =", "Line 8: Amount A minus amount B, Line C multiplied by 16.8% =", "Line 9: Enter the amount from line 2. Line D multiplied by 5.06% =" and "Line 10: Add lines 7 to 9. Enter this amount on line 58969 of your Form BC428. Donations and gifts =". Amount A is line 3 (a copy, no step of its own) and amount D is line 2. Lines 7 and 8 each have two boxes (the amount, then the multiplied result); the form names them B and C, and the result is the line's own figure. The printed rates are datasets, rounded half-up to the cent by the rate datasets' rule (the form states none). Line 10 is BC428 line 57 ("Donations and gifts (use Worksheet BC428)"), so its step produces that line's kind, which line 58 reads. Always a figure, 0.00 for a salary-only filer, since line 1 is read as 0 when Schedule 9 line 12 is blank.
+form:
+  name: ca-bc/bc428
+capabilities:
+- name: core/lesser_of
+  title: 'Worksheet BC428 donations and gifts line 7: amount B, lesser of line 3 and line 6'
+  unit: ca/cad
+  consumes:
+    amounts:
+    - ca-bc/worksheet_bc428_donations_line_3
+    - ca-bc/worksheet_bc428_donations_line_6
+  produces:
+    output: ca-bc/worksheet_bc428_donations_amount_b_line_7
+- name: core/apply_rate
+  title: Worksheet BC428 donations and gifts line 7
+  unit: ca/cad
+  params:
+    rate: ca-bc/donations_rate_line_7
+  consumes:
+    base: ca-bc/worksheet_bc428_donations_amount_b_line_7
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_7
+- name: core/subtract
+  title: 'Worksheet BC428 donations and gifts line 8: amount C, amount A minus amount B'
+  unit: ca/cad
+  params:
+    rounding: ca-bc/cent_rounding
+  consumes:
+    amount: ca-bc/worksheet_bc428_donations_line_3
+    less: ca-bc/worksheet_bc428_donations_amount_b_line_7
+  produces:
+    output: ca-bc/worksheet_bc428_donations_amount_c_line_8
+- name: core/apply_rate
+  title: Worksheet BC428 donations and gifts line 8
+  unit: ca/cad
+  params:
+    rate: ca-bc/donations_rate_line_8
+  consumes:
+    base: ca-bc/worksheet_bc428_donations_amount_c_line_8
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_8
+- name: core/apply_rate
+  title: Worksheet BC428 donations and gifts line 9
+  unit: ca/cad
+  params:
+    rate: ca-bc/donations_rate_line_9
+  consumes:
+    base: ca-bc/worksheet_bc428_donations_line_2
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_9
+- name: core/sum
+  title: Donations and gifts
+  reference: '57'
+  unit: ca/cad
+  params:
+    rounding: ca-bc/cent_rounding
+  consumes:
+    parts:
+    - ca-bc/worksheet_bc428_donations_line_7
+    - ca-bc/worksheet_bc428_donations_line_8
+    - ca-bc/worksheet_bc428_donations_line_9
+  produces:
+    output: ca-bc/bc428_donations_and_gifts_line_57

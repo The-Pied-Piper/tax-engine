@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jul 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: T4127 (Jul 2026) Table 8.1 prints the 2026 top two BC bracket rates as 16.8% and 20.5%, unchanged from 2025, which are the rates this worksheet prints.
+# Donations and gifts worksheet rate, line 8, 2026 (Worksheet BC428, CRA 5010-D): "Line 58969 - Donations and gifts", line 8 "multiplied by 16.8%". A dollars-and-cents product, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/donations_rate_line_8
+tax_year: 2026
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-07-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.168"

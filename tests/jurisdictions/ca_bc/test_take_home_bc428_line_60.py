@@ -37,7 +37,6 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_bc.catalog import (
-    BC428_DONATIONS_AND_GIFTS_LINE_57,
     BC428_NON_REFUNDABLE_CREDITS_LINE_60,
     BC428_QUALIFYING_GIFTS_LINE_59,
 )
@@ -88,6 +87,7 @@ CASES = [
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
+    yield from form_parts("schedule_9")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield BC_PARTS / "bc428_line_16.yaml"
@@ -113,7 +113,9 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc428_line_53.yaml"
     yield BC_PARTS / "bc428_line_54.yaml"
     yield BC_PARTS / "bc428_line_56.yaml"
-    yield BC_PARTS / "bc428_line_57_input.yaml"
+    yield BC_PARTS / "bc428_line_1.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_1_to_6.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_7_to_10.yaml"
     yield BC_PARTS / "bc428_line_58.yaml"
     yield BC_PARTS / "bc428_line_59_input.yaml"
     yield BC_PARTS / "bc428_line_59.yaml"
@@ -169,12 +171,12 @@ def test_line_60_adds_line_57_through_line_58_as_well_as_line_59(tmp_path: Path)
     sheet = _sheet(
         tmp_path,
         "70000",
-        Artifact(BC428_DONATIONS_AND_GIFTS_LINE_57, D("100.00")),
+        Artifact(british_columbia_kinds().kind("ca/donations_and_gifts_line_12"), D("1000")),
         Artifact(BC428_QUALIFYING_GIFTS_LINE_59, D("100.00")),
     )
 
-    # Line 58 is 975.44 with the line 57 gifts; line 59 is 25.00.
-    assert sheet.get(BC428_NON_REFUNDABLE_CREDITS_LINE_60).value == D("1000.44")
+    # Line 57 is 144.52 from Schedule 9 line 12 of 1,000, so line 58 is 1,019.96; line 59 is 25.00.
+    assert sheet.get(BC428_NON_REFUNDABLE_CREDITS_LINE_60).value == D("1044.96")
 
 
 def _part() -> dict[str, object]:
