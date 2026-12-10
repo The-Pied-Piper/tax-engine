@@ -1846,6 +1846,7 @@ REGISTERED = frozenset(
         "ca/donations_and_gifts_credit",
         "ca/donations_and_gifts_line_34900",
         "ca/credit_amounts_at_credit_rate",
+        "ca/top_up_schedule_9_line_22",
         "ca/top_up_credits_base",
         "ca/top_up_threshold",
         "ca/top_up_excess",

@@ -71,6 +71,7 @@ PARTS = (
     "t1_tax_and_credits_line_33500.yaml",
     "t1_tax_and_credits_line_33800.yaml",
     "t1_tax_and_credits_line_34900.yaml",
+    "t1_tax_and_credits_line_34990.yaml",
     "t1_tax_and_credits_line_35000.yaml",
 )
 HEADER = dedent("""\
@@ -149,13 +150,14 @@ def test_line_35000_adds_line_34900_to_line_33800(
     )
 
 
-def test_line_35000_names_lines_33800_and_34900_and_its_rounding_in_the_trace(
+def test_line_35000_names_lines_33800_34900_and_34990_and_its_rounding_in_the_trace(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 33800 (CA$3185.54) plus line 34900 (CA$0.00) gives CA$3185.54 "
+        "Line 33800 (CA$3185.54) plus line 34900 (CA$0.00) plus line 34990 "
+        "(CA$0.00) gives CA$3185.54 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 

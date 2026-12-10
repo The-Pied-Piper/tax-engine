@@ -15,6 +15,7 @@ import pytest
 
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.rate import RATE, Rate
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 
@@ -45,3 +46,10 @@ def test_the_rate_is_the_one_printed_on_the_line_rounded_to_the_cent(
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.tax_year == year
     assert SCHEDULE_9_TEXT in data.sources
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_the_top_up_rate_and_threshold_are_the_worksheet_figures(year: int) -> None:
+    # Federal Worksheet 5000-D1, "Line 34990 - Top-up tax credit": lines 4 and 6.
+    assert SOURCE.get("ca/top_up_rate", year, RATE).values == Rate(D("0.0345"))
+    assert SOURCE.get("ca/top_up_threshold", year, CREDIT).values == Credit(amount=D("8319.38"))

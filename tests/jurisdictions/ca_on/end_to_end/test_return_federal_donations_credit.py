@@ -89,3 +89,37 @@ def test_a_salary_only_caller_gets_no_donations_credit() -> None:
 
     assert figures["donations_and_gifts_line_34900"] == D("0.00")
     assert figures["non_refundable_tax_credits"] == D("3185.54")
+
+
+def test_the_top_up_tax_credit_reaches_line_35000_when_line_33800_is_large() -> None:
+    """Federal Worksheet 5000-D1 "Line 34990 - Top-up tax credit", hand-computed.
+
+    A $70,000 salary with 100,000 of medical expenses and line 12 of 1,000: line 33800 is 17,383.93
+    and Schedule 9 line 22 is 29.00, so worksheet line 3 is 17,412.93, line 5 is
+    17,412.93 - 8,319.38 = 9,093.55 and line 7 is 9,093.55 x 3.45% = 313.73. Line 35000 is 17,383.93 + 261.00 + 313.73.
+    """
+    kinds = artifact_kinds()
+    given = (
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(kinds.kind("ca/medical_expenses"), D("100000")),
+        Artifact(kinds.kind("ca/donations_and_gifts_line_12"), D("1000")),
+    )
+    sheets = build_tax_computation().compute(
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, given)
+    )
+    (t1,) = sheets[T1]
+
+    assert t1.get(kinds.kind("ca/top_up_tax_credit")).value == D("313.73")
+    assert t1.get(kinds.kind("ca/non_refundable_tax_credits")).value == D("17958.66")
+
+
+def test_the_top_up_tax_credit_is_zero_below_the_threshold() -> None:
+    kinds = artifact_kinds()
+    sheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D("70000")),)
+        )
+    )
+    (t1,) = sheets[T1]
+
+    assert t1.get(kinds.kind("ca/top_up_tax_credit")).value == D("0.00")

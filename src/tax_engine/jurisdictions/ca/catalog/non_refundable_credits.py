@@ -795,6 +795,12 @@ CREDIT_AMOUNTS_AT_CREDIT_RATE = AmountKind.declare(
 percentage from line 114": the total of the credit amounts times the credit rate, the first of the
 three lines that line 35000 adds and line 1 of the top-up tax credit worksheet."""
 
+TOP_UP_SCHEDULE_9_LINE_22 = AmountKind.declare(
+    CATALOG, "top_up_schedule_9_line_22", non_negative=True
+)
+"""Schedule 9 line 22 for the top-up tax credit, Federal Worksheet "Line 34990 - Top-up tax credit",
+line 2 "Amount from line 22 of your Schedule 9": a copy of Schedule 9 line 22."""
+
 TOP_UP_CREDITS_BASE = AmountKind.declare(CATALOG, "top_up_credits_base", non_negative=True)
 """Credits for the top-up tax credit, Federal Worksheet "Line 34990 - Top-up tax credit", line 3
 "Line 1 plus line 2": line 1 "Amount from line 33800 of your return" plus line 2 "Amount from line

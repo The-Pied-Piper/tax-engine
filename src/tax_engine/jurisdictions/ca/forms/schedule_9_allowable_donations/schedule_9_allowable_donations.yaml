@@ -4,11 +4,13 @@
 # this part reads lines 13 and 14 and the taxable income (`ca/t1_deductions_from_net_income`), and the T1
 # reads its result, so no form reads one that reads it. Both are parts of the one printed schedule and share
 # its title. Line 15 is an optional input, read as 0 when blank.
-# Exports: line 23 (`ca/donations_and_gifts_credit`, "Allowable donations"), read by T1 line 116 (line 34900).
+# Exports: line 23 (`ca/donations_and_gifts_credit`, "Allowable donations"), read by T1 line 116 (line 34900),
+# and line 22 (`ca/first_tier_donation_credit`), read by line 2 of the top-up worksheet (line 34990).
 form:
   name: ca/schedule_9_allowable_donations
   title: "Schedule 9: Donations and Gifts"
   required: true
   exports:
     - ca/donations_and_gifts_credit
+    - ca/first_tier_donation_credit
 capabilities: []

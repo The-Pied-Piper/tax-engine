@@ -65,6 +65,7 @@ PARTS = (
     "t1_tax_and_credits_line_33500.yaml",
     "t1_tax_and_credits_line_33800.yaml",
     "t1_tax_and_credits_line_34900.yaml",
+    "t1_tax_and_credits_line_34990.yaml",
     "t1_tax_and_credits_line_35000.yaml",
     "t1_tax_and_credits_line_125.yaml",
 )
