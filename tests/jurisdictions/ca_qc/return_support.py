@@ -35,6 +35,7 @@ SOLIDARITY_PARTS = (
     "solidarity_credit_maximum.yaml",
     "solidarity_credit_family_income.yaml",
     "solidarity_credit_reduction.yaml",
+    "solidarity_credit_age_18_or_older.yaml",
 )
 # The T1 chain, the TP-1 totals chain, the solidarity chain and the return part, each part once.
 PARTS = tuple(

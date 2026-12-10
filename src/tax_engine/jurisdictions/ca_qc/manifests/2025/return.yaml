@@ -162,7 +162,7 @@ capabilities:
     title: "Solidarity Tax Credit"
     unit: ca/cad
     consumes:
-      records: ca-qc/solidarity_credit.solidarity_credit_after_reduction
+      records: ca-qc/solidarity_credit.solidarity_credit_paid
     produces:
       output: ca-qc/solidarity_credit
   - name: core/record_total

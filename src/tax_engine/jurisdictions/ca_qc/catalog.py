@@ -3778,3 +3778,34 @@ MARGINAL_PPIP_UNDER_THRESHOLD_COUNT = CountKind.declare(
 )
 """The `ppip_premium` form's earnings test (1 while the PPIP insurable earnings are under $2,000),
 read into the return summary's own artifact, so the QPIP rate is 0 where line 91 is 0."""
+
+
+AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
+"""Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
+year of birth and the two optional answers (the work premium guide TP-1.G-V line 456 "Basic
+requirements" and Schedule D eligibility requirements): 1 or 0, blank when the year is blank; not a
+line of the form."""
+
+SCHEDULE_P_AGE_18_OR_OLDER = CountKind.declare(
+    CATALOG, "schedule_p_age_18_or_older", non_negative=True
+)
+"""The work premium's age 18 test: Quebec's `ca-qc/age_18_or_older` flag taken by
+`core/first_record_count`, 1 or 0, blank when the year is blank; not a line of the form."""
+
+SCHEDULE_P_TAX_CREDITS_PAID = AmountKind.declare(
+    CATALOG, "schedule_p_tax_credits_paid", non_negative=True
+)
+"""Schedule P line 90, "Tax credits respecting the work premium", paid only when the age 18 test of
+guide TP-1.G-V line 456 is met: line 90 times the flag, rounded half-up to the cent. Carried to
+line 456 of the TP-1; not a line of the form."""
+
+SOLIDARITY_AGE_18_OR_OLDER = CountKind.declare(
+    CATALOG, "solidarity_age_18_or_older", non_negative=True
+)
+"""The solidarity tax credit's age 18 test (Schedule D eligibility requirements): Quebec's
+`ca-qc/age_18_or_older` flag taken by `core/first_record_count`, 1 or 0, blank when the year is
+blank; not a line of the form."""
+
+SOLIDARITY_CREDIT_PAID = AmountKind.declare(CATALOG, "solidarity_credit_paid", non_negative=True)
+"""Solidarity tax credit after the reduction, paid only when the age 18 test of Schedule D is met:
+the credit times the flag, rounded half-up to the cent; not a line of the form."""

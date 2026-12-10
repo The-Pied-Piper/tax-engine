@@ -65,6 +65,7 @@ PARTS = (
     "solidarity_credit_maximum.yaml",
     "solidarity_credit_family_income.yaml",
     "solidarity_credit_reduction.yaml",
+    "solidarity_credit_age_18_or_older.yaml",
 )
 # The real form declaration: it exports the printed amounts and the credit after the reduction.
 FORM_PART = (QUEBEC_PARTS / "solidarity_credit.yaml").read_text(encoding="utf-8")

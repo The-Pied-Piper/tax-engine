@@ -1,0 +1,18 @@
+# Aged 18 or older on 31 December 2025, the age test of the Quebec work premium and the solidarity tax credit for a filer with no spouse, no child and no emancipated-minor ruling. Work premium, Revenu Quebec guide TP-1.G-V (2025-12), line 456, "Basic requirements": "You were born before January 1, 2008 (or you were born after December 31, 2007, and one of the following applies to your situation: you had a spouse on December 31; you were the father or mother of a child who lived with you; or you were recognized as an emancipated minor by a competent authority such as a court)." Solidarity credit, Schedule D (TP-1.D.D-V, 2025-12), eligibility requirements: "You were 18 or older or, if you were younger than 18, you: had a spouse; were the mother or father of a child who lived with you; or were recognized as an emancipated minor by a competent authority (such as a court)." The filer gives a birth year, and whether they had a spouse or common-law partner and whether they were a parent (each 1 or 0); the emancipated minor case has no input and is not modelled. One condition, in the forms' wording turned round: the birth year is more than 2007 (under 18 on 31 December 2025), the spouse answer is 0 and the parent answer is 0, in which case the count is 0, else 1. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca-qc/age_18_or_older_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - Revenu Quebec TP-1.G-V (2025-12), line 456, Basic requirements
+  - Revenu Quebec TP-1.D.D-V (2025-12), Schedule D, eligibility requirements
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Born after 2007, with no spouse and not a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: more_than, than: "2007"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}

@@ -1,7 +1,7 @@
 # TP-1 (2025) line 456: "Tax credits respecting the work premium. Complete Schedule P. + 456" (page
 # 5). The figure is Schedule P line 90 ("Carry the result to line 456 of your return"), which that
 # form exports; another form reads an export only as a record list
-# (`ca-qc/schedule_p.schedule_p_tax_credits_line_90`), so the one step is core/record_total over
+# (`ca-qc/schedule_p.schedule_p_tax_credits_paid`), so the one step is core/record_total over
 # those records (as line 406 reads the credits form). Line 90 is always computed (0.00 when there
 # is no work premium), so there is no blank rule.
 form:
@@ -12,6 +12,6 @@ capabilities:
     reference: "456"
     unit: ca/cad
     consumes:
-      records: ca-qc/schedule_p.schedule_p_tax_credits_line_90
+      records: ca-qc/schedule_p.schedule_p_tax_credits_paid
     produces:
       output: ca-qc/tp1_work_premium_tax_credits_line_456

@@ -54,7 +54,7 @@ def solidarity_header() -> str:
 def solidarity_form_part(identifier: str) -> str:
     """The real form part with `identifier` and the unconsumed chain outputs added as exports."""
     form = yaml.safe_load((QUEBEC_PARTS / "solidarity_credit.yaml").read_text("utf-8"))["form"]
-    exports = list(form["exports"])
+    exports = [name for name in form["exports"] if name != "ca-qc/solidarity_credit_paid"]
     consumed = _consumed()
     unconsumed = [
         step["produces"]["output"]
@@ -85,7 +85,9 @@ def amounts_form_part() -> str:
     amounts part alone (the credit after the reduction is produced by the reduction part)."""
     form = yaml.safe_load((QUEBEC_PARTS / "solidarity_credit.yaml").read_text("utf-8"))["form"]
     exports = [
-        name for name in form["exports"] if name != "ca-qc/solidarity_credit_after_reduction"
+        name
+        for name in form["exports"]
+        if name not in ("ca-qc/solidarity_credit_after_reduction", "ca-qc/solidarity_credit_paid")
     ]
     lines = "".join(f"    - {name}\n" for name in exports)
     return f"form:\n  name: {FORM}\n  required: true\n  exports:\n{lines}"

@@ -1,0 +1,28 @@
+# Quebec solidarity tax credit, Schedule D (TP-1.D.D-V, 2025-12), eligibility requirements: "You were 18 or older or, if you were younger than 18, you: had a spouse; were the mother or father of a child who lived with you; or ..." The credit after the reduction is paid only when the test is met:
+# 1. core/first_record_count reads the "aged 18 or older" flag of the T1 identification form (`ca-qc/t1_birth_year.age_18_or_older`; blank passes on and is read as 1 by the last step, so a request that leaves the year out keeps the credit).
+# 2. core/times_count of the credit after the reduction by the flag: the credit when 18 or older (or with a spouse or a child), 0.00 otherwise. The return reads this figure.
+# Neither step is a line of the form, so neither has a reference.
+form:
+  name: ca-qc/solidarity_credit
+capabilities:
+  - name: core/first_record_count
+    title: Aged 18 or older at the end of the year
+    consumes:
+      records: ca-qc/t1_birth_year.age_18_or_older
+    blank:
+      records:
+        ca-qc/age_18_or_older: pass_on
+    produces:
+      output: ca-qc/solidarity_age_18_or_older
+  - name: core/times_count
+    title: "Solidarity tax credit, paid"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_credit_after_reduction
+      count: ca-qc/solidarity_age_18_or_older
+    blank:
+      count: "1"
+    produces:
+      output: ca-qc/solidarity_credit_paid

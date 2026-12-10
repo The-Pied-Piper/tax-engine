@@ -1,0 +1,20 @@
+# Provisional: moved on by one year from 2025; to be confirmed against the 2026 guide TP-1.G-V and Schedule D when Revenu Quebec publishes them.
+# Derivation: the cutoff is age 18 on 31 December of the tax year, so the 2025 year 2007 moves to 2008 for 2026 (a filer born in 2008 turns 18 in 2026); the 2026 forms are not yet published, so it is unconfirmed.
+# Aged 18 or older on 31 December 2026, the age test of the Quebec work premium and the solidarity tax credit for a filer with no spouse and no child (2025 wording: work premium "You were born before January 1, 2008 (or ...)", solidarity credit "You were 18 or older or, if you were younger than 18, you: had a spouse; ..."). The filer gives a birth year, and whether they had a spouse or common-law partner and whether they were a parent (each 1 or 0). One condition, in the forms' wording turned round: the birth year is more than 2008, the spouse answer is 0 and the parent answer is 0, in which case the count is 0, else 1. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca-qc/age_18_or_older_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - Revenu Quebec TP-1.G-V (2025-12), line 456, Basic requirements
+  - Revenu Quebec TP-1.D.D-V (2025-12), Schedule D, eligibility requirements
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Born after 2008, with no spouse and not a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: more_than, than: "2008"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}

@@ -11,5 +11,5 @@ form:
   title: "Schedule P: Tax Credits Respecting the Work Premium"
   required: true
   exports:
-    - ca-qc/schedule_p_tax_credits_line_90
+    - ca-qc/schedule_p_tax_credits_paid
 capabilities: []

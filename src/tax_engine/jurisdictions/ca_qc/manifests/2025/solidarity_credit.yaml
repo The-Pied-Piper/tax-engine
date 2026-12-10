@@ -15,5 +15,5 @@ form:
     - ca-qc/solidarity_housing_single_amount
     - ca-qc/solidarity_housing_multiple_amount
     - ca-qc/solidarity_reduction_threshold
-    - ca-qc/solidarity_credit_after_reduction
+    - ca-qc/solidarity_credit_paid
 capabilities: []

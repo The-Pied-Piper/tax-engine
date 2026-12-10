@@ -1,0 +1,28 @@
+# Quebec work premium, "Basic requirements" (guide TP-1.G-V (2025-12), line 456): "You were born before January 1, 2008 (or you were born after December 31, 2007, and one of the following applies to your situation: you had a spouse on December 31; you were the father or mother of a child who lived with you; ...)" for 2025. Schedule P has no line for it, so it is checked after line 90, which stays as printed:
+# 1. core/first_record_count reads the "aged 18 or older" flag of the T1 identification form (`ca-qc/t1_birth_year.age_18_or_older`; blank passes on and is read as 1 by the last step, so a request that leaves the year out keeps the credit).
+# 2. core/times_count of line 90 by the flag: line 90 when 18 or older (or with a spouse or a child), 0.00 otherwise. Line 456 reads this figure.
+# Neither step is a line of the form, so neither has a reference.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/first_record_count
+    title: Aged 18 or older at the end of the year
+    consumes:
+      records: ca-qc/t1_birth_year.age_18_or_older
+    blank:
+      records:
+        ca-qc/age_18_or_older: pass_on
+    produces:
+      output: ca-qc/schedule_p_age_18_or_older
+  - name: core/times_count
+    title: "Tax credits respecting the work premium, paid"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_p_tax_credits_line_90
+      count: ca-qc/schedule_p_age_18_or_older
+    blank:
+      count: "1"
+    produces:
+      output: ca-qc/schedule_p_tax_credits_paid

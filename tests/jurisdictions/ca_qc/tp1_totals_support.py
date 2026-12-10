@@ -105,6 +105,7 @@ SCHEDULE_P_PARTS = (
     "schedule_p_line_83.yaml",
     "schedule_p_line_84.yaml",
     "schedule_p_line_90.yaml",
+    "schedule_p_age_18_or_older.yaml",
 )
 # Every part the chain over lines 432, 446, 447 and 456 needs besides the totals parts under test;
 # a part shared by two forms is listed once.

@@ -8,6 +8,7 @@ form:
     - ca/birth_month
     - ca/age_65_or_older
     - ca/age_19_or_older
+    - ca-qc/age_18_or_older
   supplies:
     ca/t1_lines_copied_by_provinces.birth_year: ca/birth_year
     ca/t1_lines_copied_by_provinces.birth_month: ca/birth_month

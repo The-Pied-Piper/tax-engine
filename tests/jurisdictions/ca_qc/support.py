@@ -38,6 +38,7 @@ T1_BIRTH_YEAR_PARTS = (
     "t1_birth_year_checked.yaml",
     "t1_birth_year_age_65_or_older.yaml",
     "t1_birth_year_age_19_or_older.yaml",
+    "t1_birth_year_age_18_or_older.yaml",
 )
 
 
