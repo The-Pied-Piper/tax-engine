@@ -94,6 +94,7 @@ CASES = [
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
+    yield from form_parts("schedule_9")
     yield from form_parts("t1_lines_copied_by_provinces")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
@@ -121,7 +122,9 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc428_line_53.yaml"
     yield BC_PARTS / "bc428_line_54.yaml"
     yield BC_PARTS / "bc428_line_56.yaml"
-    yield BC_PARTS / "bc428_line_57_input.yaml"
+    yield BC_PARTS / "bc428_line_1.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_1_to_6.yaml"
+    yield BC_PARTS / "bc428_line_57_worksheet_lines_7_to_10.yaml"
     yield BC_PARTS / "bc428_line_58.yaml"
     yield BC_PARTS / "bc428_line_59_input.yaml"
     yield BC_PARTS / "bc428_line_59.yaml"

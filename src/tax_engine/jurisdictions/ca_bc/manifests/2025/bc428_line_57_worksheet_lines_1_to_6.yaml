@@ -1,0 +1,54 @@
+# Worksheet BC428 (CRA 5010-D) section "Line 58969 - Donations and gifts", lines 1 to 6: "Line 1: Enter the amount from line 12 of your federal Schedule 9.", "Line 2: Enter whichever is less: amount from line 1 or $200.", "Line 3: Line 1 minus line 2 =", "Line 4: Enter your taxable income from line 26000 of your return.", "Line 5: Income threshold 259,829.00" and "Line 6: Line 4 minus line 5 (if negative enter 0) =". One step per worksheet line; the worksheet is built inside form ca-bc/bc428 as the age amount worksheet is (bc428_line_17_worksheet_lines_1_to_3.yaml), so its steps carry plain-words titles and no reference (the numbers are also BC428 line numbers). Line 1 reads the Schedule 9 line 12 export (another form's export is read only as a record list). The $200 on line 2 and the threshold on line 5 are printed dataset figures. Line 4 is a copy of BC428 line 1 (the T1 taxable income, bc428_line_1.yaml) and has no step of its own: line 6 reads it directly. Line 3 prints no floor, so it is core/subtract.
+form:
+  name: ca-bc/bc428
+capabilities:
+- name: core/record_total
+  title: 'Worksheet BC428 donations and gifts line 1: amount from line 12 of Schedule 9'
+  unit: ca/cad
+  consumes:
+    records: ca/schedule_9.donations_and_gifts_amount_line_12
+  produces:
+    output: ca-bc/worksheet_bc428_donations_amount_line_1
+- name: core/credit_amount
+  title: 'Worksheet BC428 donations and gifts line 2: the $200'
+  unit: ca/cad
+  params:
+    amount: ca-bc/donations_limit_line_2
+  produces:
+    output: ca-bc/worksheet_bc428_donations_limit_line_2
+- name: core/lesser_of
+  title: 'Worksheet BC428 donations and gifts line 2: lesser of line 1 and $200'
+  unit: ca/cad
+  consumes:
+    amounts:
+    - ca-bc/worksheet_bc428_donations_amount_line_1
+    - ca-bc/worksheet_bc428_donations_limit_line_2
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_2
+- name: core/subtract
+  title: Worksheet BC428 donations and gifts line 3
+  unit: ca/cad
+  params:
+    rounding: ca-bc/cent_rounding
+  consumes:
+    amount: ca-bc/worksheet_bc428_donations_amount_line_1
+    less: ca-bc/worksheet_bc428_donations_line_2
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_3
+- name: core/credit_amount
+  title: 'Worksheet BC428 donations and gifts line 5: income threshold'
+  unit: ca/cad
+  params:
+    amount: ca-bc/donations_income_threshold_line_5
+  produces:
+    output: ca-bc/worksheet_bc428_donations_income_threshold_line_5
+- name: core/subtract_not_below_zero
+  title: Worksheet BC428 donations and gifts line 6
+  unit: ca/cad
+  params:
+    rounding: ca-bc/cent_rounding
+  consumes:
+    amount: ca-bc/bc428_taxable_income_line_1
+    less: ca-bc/worksheet_bc428_donations_income_threshold_line_5
+  produces:
+    output: ca-bc/worksheet_bc428_donations_line_6

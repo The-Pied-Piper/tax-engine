@@ -288,11 +288,72 @@ BC428_ADDITIONAL_MINIMUM_TAX_LINE_69 = AmountKind.declare(
 """British Columbia additional tax for minimum tax purposes, BC428 line 69 "Amount from line 14 of
 Part 7 of Form T691 multiplied by 34.9% =": calculated, the Form T691 amount multiplied by 34.9%."""
 
-BC428_DONATIONS_AND_GIFTS_LINE_57 = AmountKind.declare(
-    CATALOG, "bc428_donations_and_gifts_line_57", non_negative=True
+WORKSHEET_BC428_DONATIONS_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_amount_line_1", non_negative=True
 )
-"""Donations and gifts, BC428 line 57 and line 58969 "Donations and gifts (use Worksheet BC428)":
-the amount the filer claims, a caller input that is read as blank when left out."""
+"""Worksheet BC428 donations and gifts Line 1 "Enter the amount from line 12 of your federal
+Schedule 9."."""
+
+WORKSHEET_BC428_DONATIONS_LIMIT_LINE_2 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_limit_line_2", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 2's printed $200 ("Enter whichever is less: amount from
+line 1 or $200."), claimed whole."""
+
+WORKSHEET_BC428_DONATIONS_LINE_2 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_2", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 2 "Enter whichever is less: amount from line 1 or
+$200."."""
+
+WORKSHEET_BC428_DONATIONS_LINE_3 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_3", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 3 "Line 1 minus line 2 ="."""
+
+WORKSHEET_BC428_DONATIONS_INCOME_THRESHOLD_LINE_5 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_income_threshold_line_5", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 5 "Income threshold 259,829.00"."""
+
+WORKSHEET_BC428_DONATIONS_LINE_6 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_6", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 6 "Line 4 minus line 5 (if negative enter \"0\") ="."""
+
+WORKSHEET_BC428_DONATIONS_AMOUNT_B_LINE_7 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_amount_b_line_7", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 7 amount B, "Enter whichever is less: amount from line
+3 or line 6."."""
+
+WORKSHEET_BC428_DONATIONS_LINE_7 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_7", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 7, amount B "multiplied by 20.5% ="."""
+
+WORKSHEET_BC428_DONATIONS_AMOUNT_C_LINE_8 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_amount_c_line_8", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 8 amount C, "Amount A minus amount B"."""
+
+WORKSHEET_BC428_DONATIONS_LINE_8 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_8", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 8, amount C "multiplied by 16.8% ="."""
+
+WORKSHEET_BC428_DONATIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_10", non_negative=True
+)
+"""Worksheet BC428 donations and gifts line 10 "Add lines 7 to 9. Enter this amount on line 58969
+of your Form BC428": BC428 line 57 "Donations and gifts (use Worksheet BC428)" is a copy of it, 0.00
+when Schedule 9 has no donations."""
+
+WORKSHEET_BC428_DONATIONS_LINE_9 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_9", non_negative=True
+)
+"""Worksheet BC428 donations and gifts Line 9 amount D, "Enter the amount from line 2." "multiplied
+by 5.06% ="."""
 
 BC428_EI_PREMIUMS_LINE_29 = AmountKind.declare(
     CATALOG, "bc428_ei_premiums_line_29", non_negative=True
