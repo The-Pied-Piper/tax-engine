@@ -1,9 +1,8 @@
 """BC428 (2025) line 45, add lines 40 to 44, from the salary alone, real parts.
 
-Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 45: Add lines 40 to 44. = ^". Lines 41
-to 44 (student loan interest, tuition and transfers) are not built, so line 45 is one core/sum over
-line 40 alone, as Alberta line 43 is over its built lines only; the sum of one part reads it back
-unchanged, the trace recording the step.
+Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 45: Add lines 40 to 44. = ^". Lines 42
+to 44 (tuition and transfers) are not built, so line 45 is one core/sum over line 40 and the line 41
+student loan interest, as Alberta line 43 is over its built lines only.
 
 The test composes the T1 employment income form, the real Schedule 8 and T2204 parts, the
 real line 16, 25, 27, 29, 33, 35, 37 and 40 parts, the line 36 input part and the new
@@ -94,6 +93,7 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc428_line_36.yaml"
     yield BC_PARTS / "bc428_line_37.yaml"
     yield BC_PARTS / "bc428_line_40.yaml"
+    yield BC_PARTS / "bc428_line_41.yaml"
     yield LINE_PART
 
 
@@ -140,7 +140,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_has_one_sum_step_over_line_40_alone() -> None:
+def test_the_part_names_the_form_and_has_one_sum_step_over_lines_40_and_41() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
@@ -152,7 +152,9 @@ def test_the_part_names_the_form_and_has_one_sum_step_over_line_40_alone() -> No
         "reference": "45",
         "unit": "ca/cad",
         "params": {"rounding": "ca-bc/cent_rounding"},
-        "consumes": {"parts": ["ca-bc/bc428_subtotal_line_40"]},
+        "consumes": {
+            "parts": ["ca-bc/bc428_subtotal_line_40", "ca-bc/bc428_student_loan_interest_line_41"]
+        },
         "produces": {"output": IDENTIFIER},
     }
 
