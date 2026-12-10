@@ -24,7 +24,6 @@ def test_line_1_is_the_days_times_the_amount_per_day() -> None:
     assert steps("t2222_line_1.yaml") == [
         {
             "name": "core/count_at_most_figure",
-            "title": "Days in the zone, at most the days in the tax year",
             "params": {"maximum": "ca/t2222_days_in_year"},
             "consumes": {"count": "ca/t2222_line_1_days"},
             "produces": {"output": "ca/t2222_line_1_days_checked"},

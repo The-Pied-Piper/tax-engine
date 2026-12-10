@@ -1,6 +1,7 @@
-# Form T2222 line 1 (Northern Residents Deductions, 2025): "Enter the number of days you lived in a
-# prescribed northern zone in 2025. multiplied by $11.00" The days of the tax year are the most the
-# days of line 1 may be, so more are refused, not capped. 2025 has 365 days (not a leap year). Whole days.
+# Form T2222 line 1 (Northern Residents Deductions), 2025: the guide says of the basic residency
+# amount "Claim this amount for the number of days in the year that you lived in a prescribed zone"
+# (the form text), so the days of line 1 may not exceed the days in the tax year; more are refused, not
+# capped. The form prints no 365: it is the length of 2025, which is not a leap year. Whole days.
 family: ca/t2222_days_in_year
 tax_year: 2025
 kind: amount

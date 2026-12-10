@@ -53,7 +53,7 @@ def test_a_negative_canadian_dollar_amount_has_its_sign_first() -> None:
 def test_every_registered_unit_has_english_text() -> None:
     units = tax_engine.registrations.units().units
 
-    assert len(units) == 4
+    assert len(units) == 5
     EnglishUnitTextRegistry.shared().require(units)
 
 
