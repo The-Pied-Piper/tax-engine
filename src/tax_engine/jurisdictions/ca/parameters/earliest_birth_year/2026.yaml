@@ -4,7 +4,6 @@ family: ca/earliest_birth_year
 tax_year: 2026
 kind: amount
 title: "earliest year of birth"
-unit: core/years
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-g/5000-g-25e.txt
 rounding: none

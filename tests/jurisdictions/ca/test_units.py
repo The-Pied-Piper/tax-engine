@@ -70,7 +70,7 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     assert amounts
     # The figures that are not dollars are whole-number bounds on a count: the 12 months of a year,
     # a maximum on the months line A counts (`ca/cpp_months_in_a_year`, `core/months`), and the
-    # earliest year of birth (`ca/earliest_birth_year`, `core/years`).
+    # earliest year of birth (`ca/earliest_birth_year`, a year, with no unit).
     not_dollars = {"cpp_months_in_a_year", "earliest_birth_year"}
     assert [
         p

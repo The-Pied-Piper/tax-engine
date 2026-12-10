@@ -1,4 +1,4 @@
-# The year of birth (`ca/birth_year`, this form's input), checked once to be no earlier than the tax year less 120 (`ca/earliest_birth_year`): an earlier year (0, 1800, 1900) is refused naming `ca/birth_year`, not read as aged 70 or older. Blank passes on. The aged 65 or older flag reads the checked year, so the check runs before every age line. Not a line of the form.
+# The year of birth (`ca/birth_year`, this form's input), checked once to be no earlier than the tax year less 120 (`ca/earliest_birth_year`): an earlier year (0, 1800, 1900) is refused naming `ca/birth_year`, not read as aged 70 or older. Blank passes on. The aged 65 or older flag reads the checked year, so the check runs with every return. Not a line of the form.
 form:
   name: ca-qc/t1_birth_year
 capabilities:
