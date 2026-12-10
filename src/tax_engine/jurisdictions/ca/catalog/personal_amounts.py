@@ -159,6 +159,11 @@ BIRTH_YEAR = CountKind.declare(CATALOG, "birth_year", non_negative=True)
 worked out (Umar, 27 Nov 2026: the engine takes the birth year). A whole year such as 1958; left
 out, it is blank."""
 
+BIRTH_YEAR_CHECKED = CountKind.declare(CATALOG, "birth_year_checked", non_negative=True)
+"""The typed `ca/birth_year`, unchanged, once checked to be at most the latest year of birth
+(`ca/latest_birth_year`, the tax year): a year after the tax year is refused. Blank when the year
+is blank. Not a line of the form."""
+
 BIRTH_MONTH = CountKind.declare(CATALOG, "birth_month", non_negative=True)
 """Month of birth, 1 to 12, the optional answer beside the year of birth (`ca/birth_year`) for the
 conditions that count months from the month of birth (Schedule 8 Part 2 line A conditions a) and

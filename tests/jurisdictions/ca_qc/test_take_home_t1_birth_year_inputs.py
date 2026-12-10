@@ -91,7 +91,7 @@ def test_the_age_65_part_works_out_the_flag_from_the_year_with_the_tax_year_cuto
     (step,) = part["capabilities"]
     assert step["name"] == "ca/count_by_conditions"
     assert step["params"] == {"conditions": "ca-qc/age_65_or_older_conditions"}
-    assert step["consumes"] == {"counts": ["ca/birth_year"], "amounts": []}
+    assert step["consumes"] == {"counts": ["ca/birth_year_checked"], "amounts": []}
     assert step["blank"] == {"counts": "pass_on"}
     assert step["produces"] == {"output": "ca/age_65_or_older"}
 
@@ -117,7 +117,7 @@ def test_the_age_19_part_works_out_the_flag_from_the_year_and_the_two_answers() 
     assert flag["params"] == {"conditions": "ca/age_19_or_older_conditions"}
     assert flag["consumes"] == {
         "counts": [
-            "ca/birth_year",
+            "ca/birth_year_checked",
             "ca/spouse_or_common_law_partner_on_december_31_checked",
             "ca/parent_of_a_child_checked",
         ],

@@ -14,7 +14,7 @@ capabilities:
       conditions: ca/age_18_or_older_conditions
     consumes:
       counts:
-        - ca/birth_year
+        - ca/birth_year_checked
       amounts: []
     blank:
       counts: pass_on
