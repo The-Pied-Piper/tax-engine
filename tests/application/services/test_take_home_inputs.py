@@ -201,7 +201,9 @@ def test_a_year_of_birth_more_than_120_years_back_is_refused_naming_the_input(
         service.compute(request)
 
     compute(earliest)
-    with pytest.raises(ValidationError, match=f"{BIRTH_YEAR} {earliest - 1} is below"):
+    with pytest.raises(
+        ValidationError, match=f"{earliest - 1} is below ca/earliest_birth_year {earliest}"
+    ):
         compute(earliest - 1)
-    with pytest.raises(ValidationError, match=f"{BIRTH_YEAR} 0 is below"):
+    with pytest.raises(ValidationError, match="0 is below ca/earliest_birth_year"):
         compute(0)

@@ -10,8 +10,8 @@ capabilities:
     params:
       maximum: ca/latest_birth_year
     consumes:
-      count: ca/birth_year_not_too_early
+      count: ca/birth_year
     blank:
       count: pass_on
     produces:
-      output: ca/birth_year_checked
+      output: ca/birth_year_not_too_late
