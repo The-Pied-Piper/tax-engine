@@ -53,7 +53,7 @@ def test_a_negative_canadian_dollar_amount_has_its_sign_first() -> None:
 def test_every_registered_unit_has_english_text() -> None:
     units = tax_engine.registrations.units().units
 
-    assert len(units) == 4
+    assert len(units) == 5
     EnglishUnitTextRegistry.shared().require(units)
 
 
@@ -68,12 +68,19 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     ]
 
     assert amounts
-    # The figures that are not dollars are whole-number bounds on a count: the 12 months of a year,
-    # a maximum on the months line A counts (`ca/cpp_months_in_a_year`, `core/months`), and the
-    # earliest year of birth (`ca/earliest_birth_year`, a year, with no unit).
-    not_dollars = {"cpp_months_in_a_year", "earliest_birth_year"}
+    # The figures that are not dollars are whole-number maximums on counts: the 12 months of a year
+    # (`ca/cpp_months_in_a_year`, in `core/months`), the latest year of birth
+    # (`ca/latest_birth_year`, in `core/years`) and the days of the tax year
+    # (`ca/t2222_days_in_year`, in `core/days`), and the earliest year of birth
+    # (`ca/earliest_birth_year`, a year, with no unit).
+    counts = {
+        "cpp_months_in_a_year",
+        "latest_birth_year",
+        "t2222_days_in_year",
+        "earliest_birth_year",
+    }
     assert [
         p
         for p in amounts
-        if "\nunit: ca/cad\n" not in p.read_text() and p.parent.name not in not_dollars
+        if "\nunit: ca/cad\n" not in p.read_text() and p.parent.name not in counts
     ] == []
