@@ -464,3 +464,50 @@ MINIMUM_TAX_CARRYOVER_LINE_124 = AmountKind.declare(
 40427, read from the T1 lines copied by provinces export (`ca/minimum_tax_carryover_line_40427`)
 into Step 5 Part C, line 125.
 """
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_A = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_a", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line A "Amount from line 12000 of your return (Note 1)": the T1 line 12000 total."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_B = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_b", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line B "Amount from line 12010 of your return (Note 1)": the T1 line 12010 total."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_6 = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_6", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line 6 "Amount from line 12010 of your return Line B Multiplied by 9.0301% =": line B
+at the first printed rate, rounded half-up to the cent."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_C = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_c", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line C "Amount A minus amount B": line A less line B."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_7 = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_7", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line 7 "Amount A minus amount B Line C = multiplied by 15.0198% =": line C at the
+second printed rate, rounded half-up to the cent."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_WORKSHEET_LINE_8 = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_worksheet_line_8", non_negative=True
+)
+"""Federal dividend tax credit worksheet, Federal Worksheet 5000-D1 "Line 40425 - Federal dividend
+tax credit", Line 8 "Line 6 plus line 7": line 6 plus line 7."""
+
+FEDERAL_DIVIDEND_TAX_CREDIT_LINE_40425 = AmountKind.declare(
+    CATALOG, "federal_dividend_tax_credit_line_40425", non_negative=True
+)
+"""Federal dividend tax credit, T1 line 123 and line 40425 "Federal dividend tax credit (use Federal
+Worksheet)": Federal Worksheet 5000-D1 line 9 "Line 5 plus line 8 Enter this amount on line 40425
+of your return." Line 5, the credits shown on the information slips, is not built (see
+`t1_tax_and_credits_line_40425.yaml`), so this is line 8 over the whole of lines 12000 and 12010.
+A caller who gives neither line 12000 nor line 12010 has a credit of 0.00."""

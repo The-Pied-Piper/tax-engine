@@ -1,4 +1,4 @@
-"""The twenty-two 2026 datasets carried forward unchanged from 2025 (structure or a rule, not an
+"""The twenty-four 2026 datasets carried forward unchanged from 2025 (structure or a rule, not an
 indexed dollar amount): each equals its 2025 file apart from the year, and its 2026 file opens
 with the provisional and derivation header lines.
 """
@@ -54,6 +54,8 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca/marginal_rate_gate", AMOUNT_BY_BAND),
     ("ca-on/marginal_rate_gate", AMOUNT_BY_BAND),
     ("ca-on/minimum_tax_rate", RATE),
+    ("ca/federal_dividend_tax_credit_rate_line_6", RATE),
+    ("ca/federal_dividend_tax_credit_rate_line_7", RATE),
 ]
 
 

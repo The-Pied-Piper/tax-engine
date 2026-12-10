@@ -2,10 +2,11 @@
 
 Line 125 is "Add lines 122 to 124" (T1 General 5006-R, CRA 5006-R-25E, confirmed). Line 122 is
 "Amount from line 35000" (`ca/non_refundable_tax_credits`), a pure copy with no step. Line 123
-(line 40425, the federal dividend tax credit, a Federal Worksheet) is not built and is left out.
+(line 40425, the federal dividend tax credit, a Federal Worksheet) is a copy of the worksheet's
+line 9 (`ca/federal_dividend_tax_credit_line_40425`), which the part reads.
 Line 124 (line 40427, the minimum tax carryover) is a copy of line 40427 from the T1 lines copied
 by provinces form (0 when blank), a `core/record_total` (`ca/minimum_tax_carryover_line_124`). Line
-125 is one `core/sum` over lines 122 and 124, rounded half-up to the cent with the shared
+125 is one `core/sum` over lines 122, 123 and 124, rounded half-up to the cent with the shared
 `ca/cent_rounding` dataset, and produces `ca/credits_against_basic_federal_tax`, a non-negative
 kind.
 
@@ -31,7 +32,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.credits_against_federal_tax import MINIMUM_TAX_CARRYOVER
-from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME, TAXABLE_DIVIDENDS
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 from tests.kinds import bundled_kinds, non_negative
@@ -67,6 +68,7 @@ PARTS = (
     "t1_tax_and_credits_line_34900.yaml",
     "t1_tax_and_credits_line_34990.yaml",
     "t1_tax_and_credits_line_35000.yaml",
+    "t1_tax_and_credits_line_40425.yaml",
     "t1_tax_and_credits_line_125.yaml",
 )
 HEADER = dedent("""\
@@ -121,7 +123,8 @@ def test_line_125_names_lines_35000_and_40427_and_its_rounding_in_the_trace(
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
     assert (
-        "Line 35000 (CA$3185.54) plus line 40427 (CA$0.00) gives CA$3185.54 "
+        "Line 35000 (CA$3185.54) plus line 40425 (CA$0.00) plus line 40427 (CA$0.00) gives "
+        "CA$3185.54 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 
@@ -143,6 +146,23 @@ def test_line_125_adds_line_124_the_minimum_tax_carryover(
     assert sheet.get(kinds.kind("ca/minimum_tax_carryover_line_124")).value == D("200.00")
     assert sheet.get(kinds.kind(LINE_125)).value == D("3385.54")
     assert (
-        "Line 35000 (CA$3185.54) plus line 40427 (CA$200.00) gives CA$3385.54 "
+        "Line 35000 (CA$3185.54) plus line 40425 (CA$0.00) plus line 40427 (CA$200.00) gives "
+        "CA$3385.54 "
         "(rounded to the nearest cent)."
+    ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
+
+
+def test_line_125_adds_line_123_the_federal_dividend_tax_credit(
+    take_home_service: TakeHomeService,
+) -> None:
+    # $70,000 and 1,000.00 of line 12000: line 123 is 150.20 (the first rate on line C), added to
+    # line 35000 of 3,185.54.
+    sheet = _sheet(take_home_service, "70000", Artifact(TAXABLE_DIVIDENDS, D("1000")))
+    kinds = bundled_kinds()
+
+    assert sheet.get(kinds.kind("ca/federal_dividend_tax_credit_line_40425")).value == D("150.20")
+    assert sheet.get(kinds.kind(LINE_125)).value == D("3335.74")
+    assert (
+        "Line 35000 (CA$3185.54) plus line 40425 (CA$150.20) plus line 40427 (CA$0.00) gives "
+        "CA$3335.74 (rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
