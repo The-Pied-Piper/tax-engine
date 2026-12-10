@@ -1,0 +1,15 @@
+# Form PE428 (CRA 5002-C) line 28: "Line 28 and line 58365: Children's wellness tax credit". The form
+# prints no worksheet; the guide (CRA 5002-PC page 5) says "You can claim up to $1,000 per child for
+# fees paid in 2025 ...", so the one step is core/record_total over the claim of each child's column
+# (`childrens_wellness_tax_credit_claim.yaml`). A caller who lists no child has 0.00 on the line.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/record_total
+    title: "Children's wellness tax credit"
+    reference: "28"
+    unit: ca/cad
+    consumes:
+      records: ca-pe/childrens_wellness_tax_credit.childrens_wellness_tax_credit_claim
+    produces:
+      output: ca-pe/pe428_childrens_wellness_tax_credit_line_28
