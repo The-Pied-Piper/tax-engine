@@ -75,6 +75,7 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/birth_month",
         "ca/age_65_or_older",
         "ca/age_19_or_older",
+        "ca-qc/age_18_or_older",
     ]
     assert form["supplies"] == {
         "ca/t1_lines_copied_by_provinces.birth_year": "ca/birth_year",
@@ -125,3 +126,22 @@ def test_the_age_19_part_works_out_the_flag_from_the_year_and_the_two_answers() 
     }
     assert flag["blank"] == {"counts": "pass_on"}
     assert flag["produces"] == {"output": "ca/age_19_or_older"}
+
+
+def test_the_age_18_part_works_out_the_flag_from_the_year_and_the_two_answers() -> None:
+    part = _part("t1_birth_year_age_18_or_older.yaml")
+
+    assert part["form"] == {"name": "ca-qc/t1_birth_year"}
+    (flag,) = part["capabilities"]
+    assert flag["name"] == "ca/count_by_conditions"
+    assert flag["params"] == {"conditions": "ca-qc/age_18_or_older_conditions"}
+    assert flag["consumes"] == {
+        "counts": [
+            "ca/birth_year_checked",
+            "ca/spouse_or_common_law_partner_on_december_31_checked",
+            "ca/parent_of_a_child_checked",
+        ],
+        "amounts": [],
+    }
+    assert flag["blank"] == {"counts": "pass_on"}
+    assert flag["produces"] == {"output": "ca-qc/age_18_or_older"}

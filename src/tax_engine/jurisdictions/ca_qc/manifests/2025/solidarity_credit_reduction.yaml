@@ -6,6 +6,14 @@
 # reduction, the QST component amount and the housing yes/no count are consumed by name; the
 # solidarity wiring produces them. Steps mirror Schedule 6 lines 18 to 28 (excess, rate, subtract not
 # below zero) and the NL428 line 20 greater/lesser-of construction.
+#
+# Schedule D (TP-1.D.D-V, 2025-12), eligibility requirements: "You were 18 or older or, if you were
+# younger than 18, you: had a spouse; were the mother or father of a child who lived with you; or
+# ..." The credit after the reduction is paid only when the test is met, as Schedule 6 line 21 is
+# its figure times the age 19 flag: core/first_record_count reads the age 18 flag of the T1
+# identification form (`ca-qc/t1_birth_year.age_18_or_older`; blank passes on and is read as 1, so a
+# request that leaves the year out keeps the credit), and the last core/times_count of the greater
+# of the two figures by the flag is the credit after the reduction. Neither is a line of the form.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
@@ -66,5 +74,24 @@ capabilities:
       amounts:
         - ca-qc/solidarity_maximum_less_reduction
         - ca-qc/solidarity_qst_component_less_reduction
+    produces:
+      output: ca-qc/solidarity_credit_before_age_test
+  - name: core/first_record_count
+    consumes:
+      records: ca-qc/t1_birth_year.age_18_or_older
+    blank:
+      records:
+        ca-qc/age_18_or_older: pass_on
+    produces:
+      output: ca-qc/solidarity_age_18_or_older
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_credit_before_age_test
+      count: ca-qc/solidarity_age_18_or_older
+    blank:
+      count: "1"
     produces:
       output: ca-qc/solidarity_credit_after_reduction

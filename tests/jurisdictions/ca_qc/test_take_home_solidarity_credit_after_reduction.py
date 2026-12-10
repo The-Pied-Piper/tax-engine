@@ -68,16 +68,28 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
     part = _part()
 
     assert part["form"] == {"name": FORM}
-    (step,) = [step for step in part["capabilities"] if step["produces"] == {"output": IDENTIFIER}]
-    assert step["name"] == "core/greater_of"
-    assert step["unit"] == "ca/cad"
-    assert "params" not in step
-    assert step["consumes"] == {
+    steps = {step["produces"]["output"]: step for step in part["capabilities"]}
+    greater = steps["ca-qc/solidarity_credit_before_age_test"]
+    assert greater["name"] == "core/greater_of"
+    assert greater["consumes"] == {
         "amounts": [
             "ca-qc/solidarity_maximum_less_reduction",
             "ca-qc/solidarity_qst_component_less_reduction",
         ]
     }
+    flag = steps["ca-qc/solidarity_age_18_or_older"]
+    assert flag["name"] == "core/first_record_count"
+    assert flag["consumes"] == {"records": "ca-qc/t1_birth_year.age_18_or_older"}
+    assert flag["blank"] == {"records": {"ca-qc/age_18_or_older": "pass_on"}}
+    step = steps[IDENTIFIER]
+    assert step["name"] == "core/times_count"
+    assert step["unit"] == "ca/cad"
+    assert step["params"] == {"rounding": "ca-qc/cent_rounding"}
+    assert step["consumes"] == {
+        "amount": "ca-qc/solidarity_credit_before_age_test",
+        "count": "ca-qc/solidarity_age_18_or_older",
+    }
+    assert step["blank"] == {"count": "1"}
     assert "reference" not in step
     assert "title" not in step
 
