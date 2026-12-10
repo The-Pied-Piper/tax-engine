@@ -1,0 +1,14 @@
+# Provisional: moved on by one year from 2025; the rule (no birth after the tax year) does not depend on the 2026 form text.
+# The latest year of birth the engine accepts for the 2026 tax year: the tax year itself. A filer cannot
+# be born after the year they file for, and the T1 (5006-R) Step 1 date of birth prints no maximum, so
+# the bound is the engine's own guard on the caller's input (Umar, 10 Dec 2026), not a printed form
+# figure. A year of birth above it is refused, not capped.
+family: ca/latest_birth_year
+tax_year: 2026
+kind: amount
+title: "latest year of birth"
+unit: core/years
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-25e.txt
+rounding: none
+amount: "2026"
