@@ -45,6 +45,7 @@ LINE_128 = "ca/federal_tax_with_surtax"
 PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     *form_part_names("schedule_8"),
+    *form_part_names("schedule_9_allowable_donations"),
     *form_part_names("t2204"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
@@ -62,6 +63,7 @@ PARTS = (
     "t1_tax_and_credits_line_33200.yaml",
     "t1_tax_and_credits_line_33500.yaml",
     "t1_tax_and_credits_line_33800.yaml",
+    "t1_tax_and_credits_line_34900.yaml",
     "t1_tax_and_credits_line_35000.yaml",
     "t1_tax_and_credits_line_125.yaml",
     "t1_tax_and_credits_line_40400.yaml",

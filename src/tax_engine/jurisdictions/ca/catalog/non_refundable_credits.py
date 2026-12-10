@@ -733,6 +733,10 @@ DONATIONS_OVER_FIRST_TIER_AFTER_2016_GIFTS = AmountKind.declare(
 """Donations over the first tier less the ecological gifts before 2016, Schedule 9 line 16 "Line 14
 minus line 15 (if negative, enter "0")": line 14 less line 15, not below zero."""
 
+TAXABLE_INCOME_LINE_17 = AmountKind.declare(CATALOG, "taxable_income_line_17", non_negative=True)
+"""Taxable income, Schedule 9 line 17 "Enter your taxable income from line 26000 of your return.":
+a copy of line 26000 (`schedule_9_line_17.yaml`)."""
+
 DONATION_HIGH_INCOME_THRESHOLD = AmountKind.declare(
     CATALOG, "donation_high_income_threshold", non_negative=True
 )
@@ -777,6 +781,12 @@ DONATIONS_AND_GIFTS_CREDIT = AmountKind.declare(
 """Donations and gifts credit, Schedule 9 line 23 "Add lines 20 to 22. Enter this amount on line
 34900 of your return. Allowable donations for 2025", T1 line 116 (line 34900) "Donations and gifts
 (complete Schedule 9)": lines 20, 21 and 22 added."""
+
+DONATIONS_AND_GIFTS_LINE_34900 = AmountKind.declare(
+    CATALOG, "donations_and_gifts_line_34900", non_negative=True
+)
+"""Donations and gifts, T1 line 116 and line 34900 "Donations and gifts (complete Schedule 9)"
+(`t1_tax_and_credits_line_34900.yaml`): a copy of Schedule 9 line 23, which line 35000 adds."""
 
 CREDIT_AMOUNTS_AT_CREDIT_RATE = AmountKind.declare(
     CATALOG, "credit_amounts_at_credit_rate", non_negative=True

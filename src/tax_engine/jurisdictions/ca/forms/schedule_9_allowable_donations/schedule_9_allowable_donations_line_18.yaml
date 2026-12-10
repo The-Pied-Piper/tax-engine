@@ -1,0 +1,13 @@
+# Schedule 9 (5000-S9, 2025) line 18: "Income threshold 253,414.00". The printed figure, a dataset figure,
+# so this step claims it whole through core/credit_amount and no income reaches it. Line 19 takes it off
+# the taxable income.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/credit_amount
+    reference: "18"
+    unit: ca/cad
+    params:
+      amount: ca/donation_high_income_threshold
+    produces:
+      output: ca/donation_high_income_threshold

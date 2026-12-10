@@ -32,7 +32,7 @@ LINE_42800 = "ca/provincial_tax_line_42800"
 LINE_43500 = "ca/total_payable"
 LINE_79 = "ca-yt/yt428_yukon_tax_line_79"
 T1_PARTS = (
-    *form_part_names("schedule_9", "t691"),
+    *form_part_names("schedule_9", "schedule_9_allowable_donations", "t691"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
     "t1_tax_and_credits_line_76.yaml",
     "t1_tax_and_credits_line_84.yaml",
@@ -48,6 +48,7 @@ T1_PARTS = (
     "t1_tax_and_credits_line_33200.yaml",
     "t1_tax_and_credits_line_33500.yaml",
     "t1_tax_and_credits_line_33800.yaml",
+    "t1_tax_and_credits_line_34900.yaml",
     "t1_tax_and_credits_line_35000.yaml",
     "t1_tax_and_credits_line_125.yaml",
     "t1_tax_and_credits_line_40400.yaml",

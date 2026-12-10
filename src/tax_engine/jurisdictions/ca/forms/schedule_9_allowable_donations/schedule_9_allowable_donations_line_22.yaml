@@ -1,0 +1,15 @@
+# Schedule 9 (5000-S9, 2025) line 22: "Amount from line 13 of the previous page Line H multiplied by 14.5% =".
+# Line H is the copy of line 13 (schedule_9_allowable_donations_line_h.yaml). The 14.5% is held in the
+# `ca/donations_credit_rate_line_22` dataset and the product rounds half-up to the cent.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/apply_rate
+    reference: "22"
+    unit: ca/cad
+    params:
+      rate: ca/donations_credit_rate_line_22
+    consumes:
+      base: ca/donations_first_tier
+    produces:
+      output: ca/first_tier_donation_credit

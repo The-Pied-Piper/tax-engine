@@ -22,6 +22,7 @@ FEDERAL_FORMS = Path(tax_engine.jurisdictions.ca.__file__).parent / "forms"
 READS_FORMS = {
     "schedule_8": "t1_lines_copied_by_provinces",
     "t1_taxable_income": "t1_deductions_from_net_income",
+    "schedule_9_allowable_donations": "schedule_9",
 }
 
 

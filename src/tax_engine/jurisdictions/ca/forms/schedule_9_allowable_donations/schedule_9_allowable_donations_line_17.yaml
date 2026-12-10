@@ -1,0 +1,14 @@
+# Schedule 9 (5000-S9, 2025) line 17: "Enter your taxable income from line 26000 of your return." A copy of
+# line 26000. Taxable income is another form's export (`ca/t1_deductions_from_net_income.taxable_income`),
+# read only as a record list, so the copy is a step of its own: core/record_total totals the one amount,
+# as T1 line 57 does for line 23600.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/record_total
+    reference: "17"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_deductions_from_net_income.taxable_income
+    produces:
+      output: ca/taxable_income_line_17
