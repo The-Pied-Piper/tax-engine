@@ -1,9 +1,20 @@
 # T2222 (2025) line 1: "Enter the number of days you lived in a prescribed northern zone in 2025.
 # multiplied by $11.00" The days are the input `ca/t2222_line_1_days` and the $11.00 is the dataset
 # `ca/northern_residency_amount_per_day`; the product rounds half-up to the cent by that dataset.
+# Step 1 (not a line of the form, so it has no reference) checks the days against the days of the tax
+# year, a dataset figure (`ca/t2222_days_in_year`, core/count_at_most_figure): more days than the year
+# has are refused, not capped. Step 2 is line 1.
 form:
   name: ca/t2222
 capabilities:
+  - name: core/count_at_most_figure
+    title: "Days in the zone, at most the days in the tax year"
+    params:
+      maximum: ca/t2222_days_in_year
+    consumes:
+      count: ca/t2222_line_1_days
+    produces:
+      output: ca/t2222_line_1_days_checked
   - name: core/per_unit_amount
     title: "Basic residency amount"
     reference: "1"
@@ -11,6 +22,6 @@ capabilities:
     params:
       amount: ca/northern_residency_amount_per_day
     consumes:
-      count: ca/t2222_line_1_days
+      count: ca/t2222_line_1_days_checked
     produces:
       output: ca/t2222_line_1

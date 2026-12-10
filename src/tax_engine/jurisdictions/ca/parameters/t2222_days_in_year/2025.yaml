@@ -1,0 +1,13 @@
+# Form T2222 line 1 (Northern Residents Deductions), 2025: the guide says of the basic residency
+# amount "Claim this amount for the number of days in the year that you lived in a prescribed zone"
+# (the form text), so the days of line 1 may not exceed the days in the tax year; more are refused, not
+# capped. The form prints no 365: it is the length of 2025, which is not a leap year. Whole days.
+family: ca/t2222_days_in_year
+tax_year: 2025
+kind: amount
+title: "days in the tax year"
+unit: core/days
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2222/t2222-25e.txt
+rounding: none
+amount: "365"
