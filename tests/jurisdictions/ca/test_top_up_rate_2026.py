@@ -1,8 +1,7 @@
 """The 2026 `ca/top_up_rate` dataset,
-Federal Worksheet (5000-D1) "Line 34990 - Top-up tax credit" line 6: "Applicable rate 3.45%".
+Federal Worksheet 5000-D1 "Line 34990 - Top-up tax credit" line 6 "Applicable rate 3.45%".
 
-The figure is a dollars-and-cents figure, so it rounds half-up to the cent, the project's choice,
-as the form states no rounding rule.
+Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 """
 
 from __future__ import annotations
@@ -18,10 +17,23 @@ D = Decimal
 SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
+FAMILY = "ca/top_up_rate"
+CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt"
 
 
 def test_2026_top_up_rate_is_0_0345() -> None:
-    data = SOURCE.get("ca/top_up_rate", 2026, RATE)
+    data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.values == Rate(D("0.0345"))
+
+
+def test_2026_top_up_rate_rounds_half_up_to_the_cent() -> None:
+    data = SOURCE.get(FAMILY, 2026, RATE)
+
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
+
+
+def test_2026_top_up_rate_cites_the_form() -> None:
+    data = SOURCE.get(FAMILY, 2026, RATE)
+
+    assert data.sources == (CRA_FORM_TEXT,)
