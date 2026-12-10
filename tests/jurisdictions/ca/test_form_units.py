@@ -32,6 +32,8 @@ EXCEPTIONS: dict[str, str | None] = {
     # The year of birth, a calendar year the T1 asks for, is a count with no unit.
     "ca/birth_year": None,
     "ca/birth_year_checked": None,
+    "ca/birth_year_not_too_late": None,
+    "ca/birth_year_not_too_early": None,
     "ca/birth_month": None,
     "ca/age_65_or_older": None,
     "ca/age_19_or_older": None,

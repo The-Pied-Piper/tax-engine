@@ -1,0 +1,25 @@
+# The year of birth (`ca/birth_year`, this form's input) checked once to be no earlier than the tax year less 120 (`ca/earliest_birth_year`): an earlier year (0, 1800, 1900) is refused naming `ca/birth_year`, not read as aged 70 or older. Blank passes on. It runs beside the check of the latest year of birth (`t1_lines_copied_by_provinces_birth_year_checked.yaml`), both reading the typed year; the lesser of the two results, equal to the typed year, is `ca/birth_year_checked`, which the age lines read, so both checks run before any age line. Not a line of the form.
+form:
+  name: ca/t1_lines_copied_by_provinces
+capabilities:
+  - name: core/count_at_least_figure
+    title: Year of birth, no earlier than 120 years before the tax year
+    params:
+      minimum: ca/earliest_birth_year
+    consumes:
+      count: ca/birth_year
+    blank:
+      count: pass_on
+    produces:
+      output: ca/birth_year_not_too_early
+  - name: core/lesser_of_counts
+    title: Year of birth, within both bounds
+    consumes:
+      counts:
+        - ca/birth_year_not_too_late
+        - ca/birth_year_not_too_early
+    blank:
+      ca/birth_year_not_too_late: pass_on
+      ca/birth_year_not_too_early: pass_on
+    produces:
+      output: ca/birth_year_checked

@@ -13,6 +13,7 @@ from tax_engine.domain.trace.arithmetic import (
     AtMostLine,
     CappedAmountLine,
     ClaimAtMostLine,
+    CountAtLeastFigureLine,
     CountAtLeastLine,
     CountAtMostFigureLine,
     CountAtMostLine,
@@ -633,6 +634,19 @@ class CountAtMostFigureRenderer:
         """The English sentence for `line`."""
         return (
             f"{names.figure(line.count_kind, line.count)}, at most {names.parameter(line.maximum)}"
+        )
+
+
+@english_renderer
+class CountAtLeastFigureRenderer:
+    """English text for CountAtLeastFigureLine."""
+
+    line_class = CountAtLeastFigureLine
+
+    def render(self, line: CountAtLeastFigureLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        return (
+            f"{names.figure(line.count_kind, line.count)}, at least {names.parameter(line.minimum)}"
         )
 
 

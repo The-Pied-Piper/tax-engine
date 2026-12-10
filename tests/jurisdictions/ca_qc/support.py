@@ -35,6 +35,7 @@ from tax_engine.jurisdictions.ca.catalog.refund import T2204_PREMIUMS_DEDUCTED_G
 T1_BIRTH_YEAR_PARTS = (
     "t1_birth_year.yaml",
     "t1_birth_year_inputs.yaml",
+    "t1_birth_year_earliest.yaml",
     "t1_birth_year_checked.yaml",
     "t1_birth_year_age_65_or_older.yaml",
     "t1_birth_year_age_19_or_older.yaml",

@@ -54,6 +54,7 @@ __all__ = [
     "CountAtLeastLine",
     "CountAtMostLine",
     "CountAtMostFigureLine",
+    "CountAtLeastFigureLine",
     "CountNotRefusedLine",
     "MoreThanPerUnitLine",
     "YesOrNoCountLine",
@@ -875,6 +876,30 @@ class CountAtMostFigureLine(TraceLine):
     count_kind: ArtifactKind[int]
     count: int
     maximum: ParameterDataset[Amount]
+
+    @property
+    def amount(self) -> Decimal:
+        """The count, as produced."""
+        return Decimal(self.count)
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class CountAtLeastFigureLine(TraceLine):
+    """`output` = `count_kind` (worth `count`), unchanged, being at least the `minimum` dataset's
+    figure.
+
+    A count below the figure is an error and records no line.
+    """
+
+    output: ArtifactKind[int]
+    count_kind: ArtifactKind[int]
+    count: int
+    minimum: ParameterDataset[Amount]
 
     @property
     def amount(self) -> Decimal:

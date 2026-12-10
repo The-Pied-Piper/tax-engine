@@ -98,8 +98,12 @@ class InputAboveBoundError(ValidationError):
     """
 
 
-class InputBelowBoundError(DomainError):
-    """An amount was given below the bound it may not fall under."""
+class InputBelowBoundError(ValidationError):
+    """An amount was given below the bound it may not fall under.
+
+    A ValidationError like `InputAboveBoundError`: the amount is the caller's input, so it is
+    mapped to 422 with no entry of its own.
+    """
 
 
 class InputOutOfRangeError(ValidationError):

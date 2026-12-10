@@ -11,4 +11,4 @@ capabilities:
     blank:
       count: pass_on
     produces:
-      output: ca/birth_year_checked
+      output: ca/birth_year_not_too_late

@@ -1,0 +1,11 @@
+# Provisional: moved on by one year from 2025; to be confirmed against the 2026 form text when CRA publishes it.
+# The earliest year of birth the engine accepts for the 2026 tax year: 120 years before the tax year. The T1 only asks for the date of birth (guide 5000-G, "Line 30100 - Age amount": "Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return."), so the bound is a figure of the engine, not a printed form figure, and the source listed is the guide sentence quoted, not a figure CRA prints (Umar, 10 Dec 2026). A year of birth before it is refused, not capped, instead of being read as aged 70 or older. Whole year.
+family: ca/earliest_birth_year
+tax_year: 2026
+kind: amount
+title: "earliest year of birth"
+unit: core/years
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-g/5000-g-25e.txt
+rounding: none
+amount: "1906"
