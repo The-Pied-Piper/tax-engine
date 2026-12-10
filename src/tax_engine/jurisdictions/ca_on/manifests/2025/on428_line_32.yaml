@@ -1,0 +1,16 @@
+# Form ON428 (CRA 5006-c) line 32 and line 58520: "Interest paid on your student loans (amount from
+# line 31900 of your return)". A copy of T1 line 31900, which the T1 owns and exports
+# (`ca/student_loan_interest_line_31900`), so the one step is core/record_total over that export (a
+# form reads another form's export only as a record list), as AB428 line 40 is. A salary-only caller
+# has no such amount, so the total is 0. Line 35 adds it; line 44 and the Ontario credit follow.
+form:
+  name: ca-on/on428
+capabilities:
+  - name: core/record_total
+    title: "Interest paid on your student loans (amount from line 31900 of your return)"
+    reference: "32"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.student_loan_interest_line_31900
+    produces:
+      output: ca-on/on428_student_loan_interest_line_32

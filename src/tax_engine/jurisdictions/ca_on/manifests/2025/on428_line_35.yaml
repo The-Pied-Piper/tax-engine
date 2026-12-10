@@ -1,6 +1,7 @@
 # Form ON428 (2025, CRA 5006-c-25e) line 35, "Line 35: Add lines 31 to 34.": the credits with
-# transfers. It sums line 31 alone, `ca-on/on428_credits_with_disability_line_31`, read from the
-# part that computes it. Lines 32 to 34 are left out because the take-home filer never has them.
+# transfers. It sums line 31 (`ca-on/on428_credits_with_disability_line_31`) and line 32, the student
+# loan interest (`ca-on/on428_student_loan_interest_line_32`), each read from the part that computes
+# it. Lines 33 and 34 are left out because they are not built.
 # Line 35 is the output `ca-on/on428_credits_with_transfers_line_35`.
 form:
   name: ca-on/on428
@@ -12,6 +13,7 @@ capabilities:
       rounding: ca-on/cent_rounding
     consumes:
       parts:
-        [ca-on/on428_credits_with_disability_line_31]
+        - ca-on/on428_credits_with_disability_line_31
+        - ca-on/on428_student_loan_interest_line_32
     produces:
       output: ca-on/on428_credits_with_transfers_line_35

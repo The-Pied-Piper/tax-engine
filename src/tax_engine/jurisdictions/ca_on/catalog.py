@@ -118,11 +118,19 @@ ON428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """ON428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet ON428)
 (maximum $6,223)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
 
+ON428_STUDENT_LOAN_INTEREST_LINE_32 = AmountKind.declare(
+    CATALOG, "on428_student_loan_interest_line_32", non_negative=True
+)
+"""Interest paid on your student loans, ON428 line 32 (line 58520) "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
 ON428_CREDITS_WITH_TRANSFERS_LINE_35 = AmountKind.declare(
     CATALOG, "on428_credits_with_transfers_line_35", non_negative=True
 )
 """Total of the credits with the student loan, tuition and transfer amounts, ON428 line 35 "Add
-lines 31 to 34.": the sum of line 31 with lines 32 to 34."""
+lines 31 to 34.": line 33 and line 34 are not built, so the sum adds line 31 and the line 32 student
+loan interest."""
 
 ON428_MEDICAL_EXPENSES_LINE_36 = AmountKind.declare(
     CATALOG, "on428_medical_expenses_line_36", non_negative=True
