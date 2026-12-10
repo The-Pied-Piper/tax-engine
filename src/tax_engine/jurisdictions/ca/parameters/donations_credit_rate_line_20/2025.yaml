@@ -1,4 +1,5 @@
-# Federal donations credit rate, 2025 tax year (Schedule 9, form 5000-S9) line 20: "Line F multiplied by 33% =". Line 20 multiplies
+# Federal donations credit rate, 2025 tax year (Schedule 9, form 5000-S9) line 20: "Line F multiplied by
+# 33% =". Line 20 multiplies
 # its amount by it. The product is a dollars-and-cents box, so it rounds half-up to the cent, the
 # project's choice, as the form states no rounding rule.
 family: ca/donations_credit_rate_line_20

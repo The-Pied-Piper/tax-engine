@@ -1,6 +1,7 @@
 # Northwest Territories 2025 take-home manifest: the return's identity. The caller gives the
 # gross salary and nothing else. The territory's own forms are in parts beside this one, so a line
-# ticket adds only its own part file; the federal forms are imported by name below, their parts in the `ca` package
+# ticket adds only its own part file; the federal forms are imported by name below, their parts in the
+# `ca` package
 # (`ca/forms/<name>/`).
 #
 # The default form's export is T1 line 167, refund or balance owing (positive is owing, negative

@@ -3,7 +3,8 @@
 # line:
 #   Line 1 "Amount from line 33800 of your return" is `ca/credit_amounts_at_credit_rate`, read directly.
 #   Line 2 "Amount from line 22 of your Schedule 9" is another form's export
-#     (`ca/schedule_9_allowable_donations.first_tier_donation_credit`), read only as a record list, so the copy
+#     (`ca/schedule_9_allowable_donations.first_tier_donation_credit`), read only as a record list, so
+# the copy
 #     is a step of its own: core/record_total totals the one amount.
 #   Line 3 "Line 1 plus line 2" adds the two, rounded to the cent.
 #   Line 4 "8,319.38" is the printed figure, a dataset figure (`ca/top_up_threshold`), claimed whole.

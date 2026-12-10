@@ -1,6 +1,8 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form
+# text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
-# Federal donations credit rate, 2026 tax year (Schedule 9, form 5000-S9) line 20: "Line F multiplied by 33% =". Line 20 multiplies
+# Federal donations credit rate, 2026 tax year (Schedule 9, form 5000-S9) line 20: "Line F multiplied by
+# 33% =". Line 20 multiplies
 # its amount by it. The product is a dollars-and-cents box, so it rounds half-up to the cent, the
 # project's choice, as the form states no rounding rule.
 family: ca/donations_credit_rate_line_20

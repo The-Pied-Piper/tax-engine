@@ -1,6 +1,7 @@
 # T1 General 2025 (form 5006-R), Step 5 line 116 / line 34900 "Donations and gifts (complete Schedule 9)"
 # (CRA 5006-R-25E). The amount is Schedule 9 line 23 ("Enter this amount on line 34900 of your return"),
-# another form's export (`ca/schedule_9_allowable_donations.donations_and_gifts_credit`), read only as a record list, so the line
+# another form's export (`ca/schedule_9_allowable_donations.donations_and_gifts_credit`), read only as a
+# record list, so the line
 # is a step of its own: core/record_total totals the one amount. Line 35000 adds it.
 form:
   name: ca/t1_tax_and_credits

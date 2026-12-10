@@ -1,26 +1,23 @@
 """T1 General 2025 (5006-R, Ontario) line 118 / line 35000 "Add lines 115 to 117. Total federal
-non-refundable tax credits", from the salary alone.
+non-refundable tax credits", from the salary alone and with donations.
 
 Line 35000 is "Add lines 115 to 117" (T1 General 5006-R, CRA 5006-R-25E, confirmed). Line 115 is
-line 33800 (`ca/credit_amounts_at_credit_rate`).
-Line 116 is line 34900 (`ca/donations_and_gifts_line_34900`, donations and gifts), 0 for a filer
-with
-no donations. Line 117 (line 34990, the top-up tax credit) is 0 because the top-up only applies
-above
-8,319.38 of line 33800, which a salary-only line 33800 never reaches, so it is left out. Line
-35000 is
-therefore one `core/sum` over lines 33800 and 34900, rounded half-up to the cent with the shared
-`ca/cent_rounding` dataset, and produces `ca/non_refundable_tax_credits`, a non-negative kind.
+line 33800 (`ca/credit_amounts_at_credit_rate`), line 116 is line 34900
+(`ca/donations_and_gifts_line_34900`, donations and gifts) and line 117 is line 34990
+(`ca/top_up_tax_credit`, the Federal Worksheet). Line 35000 is one `core/sum` over the three,
+rounded half-up to the cent with the shared `ca/cent_rounding` dataset, and produces
+`ca/non_refundable_tax_credits`, a non-negative kind. Lines 34900 and 34990 are 0 for a salary-only
+filer.
 
 The real parts are composed beside a test-local header: the salary, the real Schedule 8 and T2204
 parts, the real T1 taxable-income lines and inputs (line 23600 feeds line 30000), line 30000, line
-84, line 31260, line 96, line 98, line 101, line 106, line 33500, line 33800, line 34900, Schedule 9
-and its allowable donations part, and the part under test. The form declaration of line 35000 is
-test-local: its one export is line 35000.
+84, line 31260, line 96, line 98, line 101, line 106, line 33500, line 33800, line 34900, line
+34990, Schedule 9 and its allowable donations part, and the part under test. The form declaration
+of line 35000 is test-local: its one export is line 35000.
 
 The salary is the only input the caller gives, except in the donations cases, which add Schedule 9
-line 12. Ontario resident, single filer, salary the only
-income, tax withheld 0, basic credits only, as the take-home calculator states them.
+line 12. Ontario resident, single filer, salary the only income, tax withheld 0, basic credits
+only, as the take-home calculator states them.
 """
 
 from __future__ import annotations
@@ -108,7 +105,7 @@ def _sheet(
 @pytest.mark.parametrize(
     ("salary", "expected"),
     [
-        # $70,000: line 33800 alone (14.5% of 21,969.23), line 34900 being 0.
+        # $70,000: line 33800 alone (14.5% of 21,969.23), lines 34900 and 34990 being 0.
         ("70000", "3185.54"),
         # $20,000: line 33800 alone (14.5% of 18,744.75).
         ("20000", "2717.99"),

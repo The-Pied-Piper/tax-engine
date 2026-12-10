@@ -1,4 +1,5 @@
-# Schedule 9 (5000-S9, 2025) line 16: "Line 14 minus line 15 (if negative, enter "0") =". Line 14 (read as amount E, line_e.yaml) less
+# Schedule 9 (5000-S9, 2025) line 16: "Line 14 minus line 15 (if negative, enter "0") =". Line 14 (read
+# as amount E, line_e.yaml) less
 # line 15, kept at or above 0, rounded to the cent. Line 15 is an optional input, read as 0 when blank.
 form:
   name: ca/schedule_9_allowable_donations
