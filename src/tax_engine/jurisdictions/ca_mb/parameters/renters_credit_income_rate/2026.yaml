@@ -3,7 +3,6 @@
 # Form MB479 line 32: the rate of the family income, 2026 (CRA 5007-TC). The form prints "Line 32: Amount
 # from line 6 multiplied by 0.8214% (maximum $328.57) =" for 2025, a dollars-and-cents line, so the product
 # rounds half-up to the cent, the project's choice, as the form states no rounding rule.
-# The 2026 MB428/MB479 text is not yet published, so the figure is not yet confirmed against it.
 family: ca-mb/renters_credit_income_rate
 tax_year: 2026
 kind: rate
