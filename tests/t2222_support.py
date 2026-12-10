@@ -91,6 +91,14 @@ def days(line_1: int, line_2: int = 0) -> tuple[Artifact[Any], ...]:
     )
 
 
+def zone_b_days(line_6: int, line_7: int = 0) -> tuple[Artifact[Any], ...]:
+    """The starting artifacts for the days of T2222 lines 6 and 7 (Zone B)."""
+    return (
+        Artifact(kind("ca/t2222_line_6_days"), line_6),
+        Artifact(kind("ca/t2222_line_7_days"), line_7),
+    )
+
+
 def amount(identifier: str, figure: str) -> Artifact[Any]:
     """A starting amount for an input line, for example `ca/t2222_line_4`."""
     return Artifact(kind(identifier), D(figure))

@@ -4,7 +4,7 @@
 # beside `ca/take_home_marginal_rates`, which does not read T2222; only a territory's return imports
 # this form, so every province is unchanged.
 # The deduction is line 13 of T2222, "Enter whichever is less: amount from line 11 or line 12." Line
-# 11 (line 5, as Zone B is not built) does not move with salary, so a further dollar changes the
+# 11 (line 5 plus Zone B) does not move with salary, so a further dollar changes the
 # deduction only where line 12 ("Enter your net income from line 23600 of your return. multiplied by
 # 20%") is the lesser, and then by 20% of the part of the dollar that stays in the net income.
 # No form prints any of these figures, so the steps have no title and no line reference.
