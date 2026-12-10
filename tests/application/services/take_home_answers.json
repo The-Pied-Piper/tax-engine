@@ -531,7 +531,7 @@
    },
    {
     "form": "ca-ab/ab428_credits",
-    "lines": 56
+    "lines": 57
    },
    {
     "form": "ca-ab/worksheet_ab428",
@@ -562,7 +562,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "0b677ba32eb52fefea358c460bd48eda49011076220d9500013781d89886885f"
+  "trace_sha256": "f62b593dc0e6a44f783692db1c863a2cbc41830339b09b7307649794df345f38"
  },
  {
   "jurisdiction": "CA-AB",
@@ -737,7 +737,7 @@
    },
    {
     "form": "ca-ab/ab428_credits",
-    "lines": 56
+    "lines": 57
    },
    {
     "form": "ca-ab/worksheet_ab428",
@@ -768,7 +768,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "fa3b68b8b788182d067ebda817e4677ce4bd4bc4e2a87c0d52da1bf244e3340d"
+  "trace_sha256": "2cf7c1d99e2f8ffb9ec263dc968bb654ba417e6fdd15288cf994a3c4174bd674"
  },
  {
   "jurisdiction": "CA-AB",

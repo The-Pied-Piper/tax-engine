@@ -1,7 +1,9 @@
 # Form AB428 (CRA 5009-c) line 43: "Line 43: Add lines 39 to 42. = ^". It sums the credits subtotal
-# (line 39, `ca-ab/ab428_credits_subtotal_line_39`) and the unused tuition and education amounts
-# (line 41, rounded to the cent as `ca-ab/ab428_unused_tuition_rounded_line_41`). Lines 40 and 42
-# are not built. The line 41 part has already read a blank as 0, so this step has no blank rule.
+# (line 39, `ca-ab/ab428_credits_subtotal_line_39`), the student loan interest (line 40,
+# `ca-ab/ab428_student_loan_interest_line_40`) and the unused tuition and education amounts (line
+# 41, rounded to the cent as `ca-ab/ab428_unused_tuition_rounded_line_41`). Line 42 is not built.
+# Line 40 is a record total and the line 41 part has already read a blank as 0, so this step has no
+# blank rule.
 # Line 43 is the output `ca-ab/ab428_credits_subtotal_line_43`.
 form:
   name: ca-ab/ab428_credits
@@ -12,6 +14,9 @@ capabilities:
     params:
       rounding: ca-ab/cent_rounding
     consumes:
-      parts: [ca-ab/ab428_credits_subtotal_line_39, ca-ab/ab428_unused_tuition_rounded_line_41]
+      parts:
+        - ca-ab/ab428_credits_subtotal_line_39
+        - ca-ab/ab428_student_loan_interest_line_40
+        - ca-ab/ab428_unused_tuition_rounded_line_41
     produces:
       output: ca-ab/ab428_credits_subtotal_line_43
