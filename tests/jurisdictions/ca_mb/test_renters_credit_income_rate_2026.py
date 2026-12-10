@@ -40,9 +40,9 @@ def test_2026_renters_credit_income_rate_cites_the_act() -> None:
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the Manitoba Income Tax Act as in force for 2026, as printed in "
-    "the amending Act S.M. 2026, c. 44, s. 5(3)(b), fetched 10 Dec 2026; to be confirmed against "
-    "the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the Manitoba Income Tax Act, subsection 5.6.1(4), in the text that "
+    "S.M. 2026, c. 44, s. 5(3)(b) replaces from January 1, 2027, fetched 10 Dec 2026; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: the Act prints the seniors top-up in the description of A in the formula of "
