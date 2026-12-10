@@ -1,0 +1,23 @@
+# CRA 5002-PC (Prince Edward Island Tax Information) page 5, "Line 58365 - Children's wellness tax
+# credit. You can claim up to $1,000 per child for fees paid in 2025 relating to the cost of
+# registration or membership for your (or your spouse's or common-law partner's) child in a
+# prescribed program of artistic, cultural, recreational, developmental, or physical activity." Form
+# PE428 line 28 prints "Line 28 and line 58365: Children's wellness tax credit" with no worksheet. The
+# credit is priced per child, so this column form runs once for each child the caller lists, and a
+# caller with no child lists none (`min_instances: 0`). Its one field is the fees paid for the child;
+# its export is that child's claim (`childrens_wellness_tax_credit_claim.yaml`), which PE428 line 28
+# adds up (`pe428_line_28.yaml`). Only an eligible child's fees are listed: the engine takes no birth
+# year here.
+form:
+  name: ca-pe/childrens_wellness_tax_credit
+  required: true
+  instances: ca-pe/childrens_wellness_tax_credit
+  min_instances: 0
+  exports:
+    - ca-pe/childrens_wellness_tax_credit_claim
+  fields:
+    - name: ca-pe/childrens_wellness_tax_credit_fees_paid
+      title: "Fees paid for the child"
+      unit: ca/cad
+      required: true
+capabilities: []

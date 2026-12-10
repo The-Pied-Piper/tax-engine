@@ -3,8 +3,8 @@
 Form text (Form PE428, CRA 5002-c-25e.txt): "Line 30: Add lines 26 to 29. = ^". Line 26 is a copy
 of line 25 and has no step of its own; lines 27 to 29 are optional lines a salary-only filer
 leaves blank, read as 0, so line 30 equals line 25 (15,794.75 at $20,000, 16,453.75 at $30,000,
-19,019.23 at $70,000). With a pension income amount of 1,000.00, a children's wellness tax credit
-of 100.10 and a caregiver amount of 200.20 at $20,000 the sum is 15,794.75 + 1,300.30 = 17,095.05.
+19,019.23 at $70,000). With a pension income amount of 1,000.00 and a caregiver amount of 200.20
+at $20,000 the sum is 15,794.75 + 1,200.20 = 16,994.95 (line 28 is owned by its own module).
 The form prints no label for line 30, so the step has no title.
 
 The test builds the engine over the real federal parts and the real parts of lines 9 to 30 through
@@ -48,10 +48,9 @@ CASES = [
         "20000",
         {
             "ca-pe/pe428_pension_income_amount_claimed_line_27": "1000",
-            "ca-pe/pe428_childrens_wellness_tax_credit_line_28": "100.10",
             "ca-pe/pe428_caregiver_amount_line_29": "200.20",
         },
-        {"ca-pe/pe428_credits_subtotal_line_30": "17095.05"},
+        {"ca-pe/pe428_credits_subtotal_line_30": "16994.95"},
     ),
 ]
 

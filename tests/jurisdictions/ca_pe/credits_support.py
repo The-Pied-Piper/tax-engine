@@ -89,7 +89,10 @@ CHAIN_30 = (
     *BASE_PARTS,
     "pe428_line_27_input.yaml",
     "pe428_line_27.yaml",
-    "pe428_line_28_input.yaml",
+    "childrens_wellness_tax_credit.yaml",
+    "childrens_wellness_tax_credit_inputs.yaml",
+    "childrens_wellness_tax_credit_claim.yaml",
+    "pe428_line_28.yaml",
     "pe428_line_29_input.yaml",
     "pe428_line_30.yaml",
 )
