@@ -40,7 +40,6 @@ take_home:
   average_tax_rate: {form: ca-nb/return, kind: ca-nb/average_tax_rate}
   marginal_tax_rate: {form: ca-nb/return, kind: ca-nb/marginal_tax_rate}
   return_benefits:
-    - {form: ca/t1_tax_and_credits, kind: ca/ei_overpayment_line_45000}
     - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
     - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
 imports:
