@@ -96,7 +96,8 @@ def test_the_top_up_tax_credit_reaches_line_35000_when_line_33800_is_large() -> 
 
     A $70,000 salary with 100,000 of medical expenses and line 12 of 1,000: line 33800 is 17,383.93
     and Schedule 9 line 22 is 29.00, so worksheet line 3 is 17,412.93, line 5 is
-    17,412.93 - 8,319.38 = 9,093.55 and line 7 is 9,093.55 x 3.45% = 313.73. Line 35000 is 17,383.93 + 261.00 + 313.73.
+    17,412.93 - 8,319.38 = 9,093.55 and line 7 is 9,093.55 x 3.45% = 313.73. Line 35000 is
+    17,383.93 + 261.00 + 313.73.
     """
     kinds = artifact_kinds()
     given = (
