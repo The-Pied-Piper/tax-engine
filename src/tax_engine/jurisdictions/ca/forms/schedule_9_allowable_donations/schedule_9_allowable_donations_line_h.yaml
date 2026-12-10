@@ -1,0 +1,13 @@
+# Schedule 9 (5000-S9, 2025) back page, line 22's box H: "Amount from line 13 of the previous page". A copy of
+# line 13. Line 13 is another form's export (`ca/schedule_9.donations_and_gifts_line_13`), read only as a
+# record list, so the copy is a step of its own: core/record_total totals the one amount.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/record_total
+    reference: "H"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_9.donations_and_gifts_line_13
+    produces:
+      output: ca/donations_first_tier

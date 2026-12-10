@@ -1,0 +1,56 @@
+# T1 General 2025 (form 5006-R), Step 5 line 117 / line 34990 "Top-up tax credit (use Federal Worksheet)",
+# worked on the Federal Worksheet of form 5000-D1, "Line 34990 - Top-up tax credit", one step per worksheet
+# line:
+#   Line 1 "Amount from line 33800 of your return" is `ca/credit_amounts_at_credit_rate`, read directly.
+#   Line 2 "Amount from line 22 of your Schedule 9" is another form's export
+#     (`ca/schedule_9_allowable_donations.first_tier_donation_credit`), read only as a record list, so
+# the copy
+#     is a step of its own: core/record_total totals the one amount.
+#   Line 3 "Line 1 plus line 2" adds the two, rounded to the cent.
+#   Line 4 "8,319.38" is the printed figure, a dataset figure (`ca/top_up_threshold`), claimed whole.
+#   Line 5 "Line 3 minus line 4 (if negative, enter "0")" is line 3 less line 4, not below 0.
+#   Line 6 "Applicable rate 3.45%" is a dataset (`ca/top_up_rate`), so it has no step.
+#   Line 7 "Line 5 multiplied by the percentage from line 6" is the result, line 34990; line 35000 adds it.
+form:
+  name: ca/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_9_allowable_donations.first_tier_donation_credit
+    produces:
+      output: ca/top_up_schedule_9_line_22
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts: [ca/credit_amounts_at_credit_rate, ca/top_up_schedule_9_line_22]
+    produces:
+      output: ca/top_up_credits_base
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca/top_up_threshold
+    produces:
+      output: ca/top_up_threshold
+  - name: core/subtract_not_below_zero
+    title: "Credits over the top-up threshold"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/top_up_credits_base
+      less: ca/top_up_threshold
+    produces:
+      output: ca/top_up_excess
+  - name: core/apply_rate
+    title: "Top-up tax credit"
+    reference: "34990"
+    unit: ca/cad
+    params:
+      rate: ca/top_up_rate
+    consumes:
+      base: ca/top_up_excess
+    produces:
+      output: ca/top_up_tax_credit

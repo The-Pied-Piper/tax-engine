@@ -1,0 +1,19 @@
+# Schedule 9 (5000-S9, 2025) line 23: "Add lines 20 to 22. Enter this amount on line 34900 of your return.
+# Allowable donations for 2025 =". The three credits in line order, rounded to the cent. Exported: T1 line 116
+# (line 34900) reads it.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/sum
+    title: "Allowable donations"
+    reference: "23"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/high_income_donation_credit
+        - ca/regular_rate_donation_credit
+        - ca/first_tier_donation_credit
+    produces:
+      output: ca/donations_and_gifts_credit

@@ -1,0 +1,23 @@
+# Schedule 9 (5000-S9, 2025) line 20: "Enter whichever is less: amount from line 16 or line 19. Line F
+# multiplied by 33% =". Two steps, as the line has two boxes: the lesser of line 16 and line 19 (line F,
+# the first step) and line F multiplied by the printed 33% (this line's result, the second step). The 33% is
+# held in the `ca/donations_credit_rate_line_20` dataset and the product rounds half-up to the cent.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/lesser_of
+    reference: "F"
+    unit: ca/cad
+    consumes:
+      amounts: [ca/donations_over_first_tier_after_2016_gifts, ca/taxable_income_over_donation_threshold]
+    produces:
+      output: ca/high_income_donations
+  - name: core/apply_rate
+    reference: "20"
+    unit: ca/cad
+    params:
+      rate: ca/donations_credit_rate_line_20
+    consumes:
+      base: ca/high_income_donations
+    produces:
+      output: ca/high_income_donation_credit
