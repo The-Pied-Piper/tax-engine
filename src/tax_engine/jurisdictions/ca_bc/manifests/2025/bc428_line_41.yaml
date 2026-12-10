@@ -1,8 +1,8 @@
-# BC428 (2025) line 41. Form BC428 (CRA 5010-C): "Line 41 and line 58520: Interest paid on your student loans (amount
-# from line 31900 of your return)". The amount is T1 line 31900, which the T1 owns and exports
+# BC428 (2025) line 41. Form BC428 (CRA 5010-C): "Line 41 and line 58520: Interest paid on your
+# student loans (amount from line 31900 of your return)". The amount is T1 line 31900, which the T1 owns and exports
 # (`ca/student_loan_interest_line_31900`), so this form has no input for it. Another form reads an
-# export only as a record list, so the one step is core/record_total, as AB428 line 40 and BC428 line 46 are. A
-# salary-only caller has none, so it is 0. Line 45 adds it.
+# export only as a record list, so the one step is core/record_total, as AB428 line 40 and BC428
+# line 46 are. A salary-only caller has none, so it is 0. Line 45 adds it.
 form:
   name: ca-bc/bc428
 capabilities:

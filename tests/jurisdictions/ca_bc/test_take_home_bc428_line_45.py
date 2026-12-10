@@ -36,6 +36,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_bc.catalog import (
     BC428_SUBTOTAL_LINE_45,
 )
+from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_bc.support import (
     british_columbia_capabilities,
@@ -67,8 +68,8 @@ FORM = dedent("""\
     capabilities: []
     """)
 
-# salary, line 40 (line 37, line 35 plus a blank line 36). At $200,000 lines 27 and 29 are at their
-# maximums.
+# salary, line 45: line 40 (line 37, line 35 plus a blank line 36) and a line 41 of 0. At $200,000
+# lines 27 and 29 are at their maximums.
 CASES = [
     ("17000", "13879.05"),
     ("200000", "17365.58"),
@@ -119,10 +120,10 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _line_45(tmp_path: Path, salary: str) -> Decimal:
+def _line_45(tmp_path: Path, salary: str, *extra: Artifact[Any]) -> Decimal:
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(
-            JurisdictionCode("CA-BC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
+            JurisdictionCode("CA-BC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)), *extra)
         )
     )
     (sheet,) = worksheets["ca-bc/bc428"]
@@ -130,8 +131,18 @@ def _line_45(tmp_path: Path, salary: str) -> Decimal:
 
 
 @pytest.mark.parametrize(("salary", "expected"), CASES)
-def test_line_45_reads_line_40_back_unchanged(tmp_path: Path, salary: str, expected: str) -> None:
+def test_line_45_is_line_40_when_there_is_no_student_loan_interest(
+    tmp_path: Path, salary: str, expected: str
+) -> None:
     assert _line_45(tmp_path, salary) == D(expected)
+
+
+def test_line_45_adds_line_41_the_student_loan_interest(tmp_path: Path) -> None:
+    # T1 line 31900 is asked once as `ca/student_loan_interest`, and line 41 is that amount.
+    kind = artifact_kinds().kind("ca/student_loan_interest")
+    assert isinstance(kind, AmountKind)
+
+    assert _line_45(tmp_path, "17000", Artifact(kind, D("500.00"))) == D("14379.05")
 
 
 def _part() -> dict[str, Any]:
