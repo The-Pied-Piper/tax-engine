@@ -245,3 +245,23 @@ def test_the_deduction_of_a_filer_who_turned_18_in_january_uses_the_11_month_fig
     assert str(sheet.get(SCHEDULE_U_LINE_20).value) == "7141.67"
     assert str(sheet.get(SCHEDULE_U_LINE_21).value) == "285.67"
     assert str(sheet.get(SCHEDULE_U_LINE_23).value) == "907.17"
+
+
+@pytest.mark.parametrize(("birth_year", "birth_month"), [(1950, None), (2007, 12)])
+def test_a_filer_with_no_qpp_months_has_a_zero_deduction(
+    take_home_service: TakeHomeService, birth_year: int, birth_month: int | None
+) -> None:
+    # 73 or older (born 1950) and turned 18 in December (0 months) both have Schedule 8 line A of
+    # 0, so lines 13, 14.1 and 18.8 read the table's 0 row and every deduction line is 0.
+    given: list[Artifact[Decimal] | Artifact[int]] = [
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(BIRTH_YEAR, birth_year),
+    ]
+    if birth_month is not None:
+        given.append(Artifact(BIRTH_MONTH, birth_month))
+    (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)),
+    )["ca-qc/tp1_schedule_u"]
+
+    assert str(sheet.get(SCHEDULE_U_PERSONAL_QPP_EXEMPTION_LINE_13).value) == "0.00"
+    assert str(sheet.get(SCHEDULE_U_LINE_23).value) == "0.00"
