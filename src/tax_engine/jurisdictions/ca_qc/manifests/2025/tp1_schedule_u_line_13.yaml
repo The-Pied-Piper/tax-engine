@@ -1,16 +1,19 @@
 # Schedule U (Revenu Quebec TP-1.D.U-V, 2025-12), Part B, line 13 "Personal QPP exemption. See the
-# instructions for Part B." The instructions for line 13 say "enter $3,500". A take-home filer is a
-# single filer with a salary only, so none of the situations of Table 1 applies; the printed $3,500
-# is the `ca-qc/schedule_u_line_13_personal_qpp_exemption` dataset figure, claimed whole. Line 14.2
-# copies this line, so it has no step.
+# instructions for Part B." The instructions say to determine the months to consider (column C of
+# Table 1) and to enter the amount of column B of Table 2 for that number of months; with none of
+# the Table 1 situations the full-year figure stands, which is Table 2's 12-month row. The months
+# are read by `tp1_schedule_u_months_base.yaml` (Schedule 8's line A), and the Table 2 rows are the
+# `ca-qc/schedule_u_line_13_personal_qpp_exemption` dataset.
 form:
   name: ca-qc/tp1_schedule_u
 capabilities:
-  - name: core/credit_amount
+  - name: ca/amount_by_count
     title: "Personal QPP exemption"
     reference: "13"
     unit: ca/cad
     params:
-      amount: ca-qc/schedule_u_line_13_personal_qpp_exemption
+      table: ca-qc/schedule_u_line_13_personal_qpp_exemption
+    consumes:
+      count: ca-qc/schedule_u_months_to_consider
     produces:
       output: ca-qc/schedule_u_personal_qpp_exemption_line_13

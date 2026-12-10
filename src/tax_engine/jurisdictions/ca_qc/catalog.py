@@ -342,11 +342,17 @@ SCHEDULE_U_LINE_98_1_FOR_LINE_12 = AmountKind.declare(
 """The TP-1 line 98.1 figure that Schedule U line 12 caps at its printed maximum, read from the TP-1
 income form. The form prints no line of its own for it."""
 
+SCHEDULE_U_MONTHS_TO_CONSIDER = CountKind.declare(
+    CATALOG, "schedule_u_months_to_consider", non_negative=True
+)
+"""The months Schedule U Part B lines 13, 14.1 and 18.8 take to their Table 2 row (column C of Table
+1): Schedule 8's line A, read from that form's export. The form prints no line of its own for it."""
+
 SCHEDULE_U_PERSONAL_QPP_EXEMPTION_LINE_13 = AmountKind.declare(
     CATALOG, "schedule_u_personal_qpp_exemption_line_13", non_negative=True
 )
-"""Schedule U line 13 "Personal QPP exemption": the printed $3,500 of the instructions for Part B
-("enter $3,500", when none of the situations of Table 1 applied), claimed whole."""
+"""Schedule U line 13 "Personal QPP exemption": the Table 2 amount of column B for the months to
+consider, which is the printed $3,500 when none of the situations of Table 1 applied."""
 
 SCHEDULE_U_LINE_14 = AmountKind.declare(CATALOG, "schedule_u_line_14", non_negative=True)
 """Schedule U line 14 "Subtract line 13 from line 12": the pensionable salary (TP-1 line 98.1) less
@@ -356,8 +362,8 @@ ruling (QPP Act ss. 42 to 44; 5005-S8 line 7)."""
 SCHEDULE_U_MAXIMUM_PENSIONABLE_EARNINGS_LINE_14_1 = AmountKind.declare(
     CATALOG, "schedule_u_maximum_pensionable_earnings_line_14_1", non_negative=True
 )
-"""Schedule U line 14.1 "Maximum pensionable earnings": the printed $71,300 of the instructions for
-Part B ("enter $71,300", when none of the situations of Table 1 applied), claimed whole."""
+"""Schedule U line 14.1 "Maximum pensionable earnings": the Table 2 amount of column C for the
+months to consider, which is the printed $71,300 when none of the situations of Table 1 applied."""
 
 SCHEDULE_U_LINE_14_3 = AmountKind.declare(CATALOG, "schedule_u_line_14_3", non_negative=True)
 """Schedule U line 14.3 "Subtract line 14.2 from line 14.1. If the result is negative, enter 0": the
@@ -406,9 +412,9 @@ pensionable salary (TP-1 line 98.1) less the maximum pensionable earnings, not b
 SCHEDULE_U_ADDITIONAL_MAXIMUM_PENSIONABLE_EARNINGS_LINE_18_8 = AmountKind.declare(
     CATALOG, "schedule_u_additional_maximum_pensionable_earnings_line_18_8", non_negative=True
 )
-"""Schedule U line 18.8 "Additional maximum pensionable earnings": the printed $81,200 of the
-instructions for Part B ("enter $81,200", when none of the situations of Table 1 applied), claimed
-whole."""
+"""Schedule U line 18.8 "Additional maximum pensionable earnings": the Table 2 amount of column D
+for the months to consider, which is the printed $81,200 when none of the situations of Table 1
+applied."""
 
 SCHEDULE_U_LINE_19 = AmountKind.declare(CATALOG, "schedule_u_line_19", non_negative=True)
 """Schedule U line 19 "Subtract line 18.9 from line 18.8. If the result is negative, enter 0": the
