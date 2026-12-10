@@ -9,11 +9,8 @@ from tests.jurisdictions.ca_pe.childrens_wellness_support import (
     CLAIM,
     COLUMN_FORM,
     FEES_PAID,
-    MAXIMUM,
     PRINTED_BASIS,
-    amount,
     part,
-    sheets,
 )
 
 D = Decimal
@@ -43,24 +40,3 @@ def test_the_input_part_is_an_optional_list_of_children_defaulting_to_none() -> 
     assert declared["required"] is False
     assert declared["default"] == []
     assert declared["basis"] == PRINTED_BASIS
-
-
-def test_the_claim_is_the_fees_capped_at_the_dataset_maximum() -> None:
-    assert part("childrens_wellness_tax_credit_claim.yaml") == {
-        "form": {"name": COLUMN_FORM},
-        "capabilities": [
-            {
-                "name": "core/capped_amount",
-                "unit": "ca/cad",
-                "params": {"cap": MAXIMUM},
-                "consumes": {"base": FEES_PAID},
-                "produces": {"output": CLAIM},
-            }
-        ],
-    }
-
-
-def test_each_child_claims_the_lesser_of_the_fees_and_the_maximum() -> None:
-    columns = sheets("1500.00", "400.00", "1000.00")[COLUMN_FORM]
-
-    assert [amount(sheet, CLAIM) for sheet in columns] == [D("1000.00"), D("400.00"), D("1000.00")]

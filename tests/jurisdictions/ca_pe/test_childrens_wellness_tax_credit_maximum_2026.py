@@ -12,6 +12,7 @@ from decimal import Decimal
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
+from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_pe.support import (
     prince_edward_island_packages,
     prince_edward_island_parameter_parsers,
@@ -25,6 +26,12 @@ SOURCE = YamlParameterSource(
     prince_edward_island_units(),
 )
 FAMILY = "ca-pe/childrens_wellness_tax_credit_maximum"
+PROVISIONAL_HEADER = (
+    "# Provisional: the 2026 forms are not out. The Government of Prince Edward Island page "
+    '(provincial personal income tax) says "up to $1,000 per child", the same as the 2025 guide '
+    '(5002-PC page 5: "You can claim up to $1,000 per child for fees paid in 2025 ..."); to be '
+    "confirmed against the 2026 form text when CRA publishes it."
+)
 SOURCES = (
     "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt",
@@ -48,3 +55,10 @@ def test_2026_childrens_wellness_tax_credit_maximum_sources() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.sources == SOURCES
+
+
+def test_the_2026_file_is_provisional() -> None:
+    root = prince_edward_island_packages().roots()[Namespace("ca-pe")]
+    path = root / "parameters" / "childrens_wellness_tax_credit_maximum" / "2026.yaml"
+
+    assert path.read_text().splitlines()[0] == PROVISIONAL_HEADER
