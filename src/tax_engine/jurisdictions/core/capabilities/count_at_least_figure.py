@@ -2,7 +2,7 @@
 
 The mirror of `core/count_at_most_figure`, for a lower bound given as a figure. A count at or above
 the figure is produced as is. A count below it is an
-`InputBelowBoundError`, not raised to it. A blank `count` is allowed: under a `pass_on` rule it
+`InputBelowBoundError`, not raised up to the figure. A blank `count` is allowed: under a `pass_on` rule it
 blanks the output and the minimum is not checked; without a rule it is refused. A figure that is not
 a whole number is refused when wired. Records one `CountAtLeastFigureLine`.
 """
