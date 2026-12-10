@@ -1,13 +1,29 @@
 # Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when Revenu Quebec publishes it.
-# Derivation: figure as printed in T4127 (Jan 2026): maximum pensionable earnings 74,600; no rounding applied here.
-# Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B, line 14.1. The printed figure
-# is $71,300, taken as printed. Claimed whole; half-up to the cent changes nothing.
-# The description above is of the 2025 form line; the figures of this file are 2026. The 2026 form is not yet published, so they are not yet confirmed against it.
+# Derivation: calculated: annual figure x n/12, rounded half-up to the cent; reproduces the 2025 rows.
+# Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B, line 14.1. The instructions say to find the
+# months to consider (column C of Table 1) in Table 2 "Monthly proportions" and enter the amount of column C
+# (Maximum pensionable earnings); with none of the Table 1 situations that is the 12-month row, $71,300.
+# The rows are the table's, one for each number of months from 1 to 12. The table prints no row for 0 months; the "0" row
+# is 0 of 12 months of the printed amount, added for a filer whose months are 0 (not a printed figure).
+# The description above is of the 2025 form line; the figures of this file are 2026, not yet confirmed against the 2026 form.
 family: ca-qc/schedule_u_line_14_1_maximum_pensionable_earnings
 tax_year: 2026
-kind: credit
+kind: amount_by_count
 sources:
-  - Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B
+  - Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B and Table 2
   - Revenu Quebec, Maximum Pensionable Earnings and Quebec Pension Plan Contribution Rate (web page, 2026 row; CRA T4127 (Jan 2026) Tables 8.3 to 8.6, QPP rows)
 rounding: {increment: "0.01", mode: half_up}
-amount: "74600"
+amounts:
+  "0": "0.00"
+  "1": "6216.67"
+  "2": "12433.33"
+  "3": "18650.00"
+  "4": "24866.67"
+  "5": "31083.33"
+  "6": "37300.00"
+  "7": "43516.67"
+  "8": "49733.33"
+  "9": "55950.00"
+  "10": "62166.67"
+  "11": "68383.33"
+  "12": "74600.00"

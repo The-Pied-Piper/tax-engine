@@ -16,6 +16,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_MONTH, BIRTH_YEAR
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_U_ADDITIONAL_MAXIMUM_PENSIONABLE_EARNINGS_LINE_18_8,
     SCHEDULE_U_LINE_11,
@@ -188,3 +189,59 @@ def test_lines_11_to_23_at_each_salary(take_home_service: TakeHomeService, salar
         SCHEDULE_U_LINE_23,
     )
     assert [str(sheet.get(kind).value) for kind in late_kinds] == list(late)
+
+
+@pytest.mark.parametrize(
+    ("month", "line_13", "line_14_1", "line_18_8"),
+    [
+        (1, "3208.33", "65358.33", "74433.33"),
+        (7, "1458.33", "29708.33", "33833.33"),
+    ],
+)
+def test_lines_13_14_1_and_18_8_use_the_table_2_row_for_the_months_after_turning_18(
+    take_home_service: TakeHomeService,
+    month: int,
+    line_13: str,
+    line_14_1: str,
+    line_18_8: str,
+) -> None:
+    # Table 1 situation 1 "You turned 18": born in 2007, the months considered are the months after
+    # the month of birth (Schedule 8 line A), 11 for January and 5 for July, and Table 2 gives
+    # the amounts of columns B, C and D for that number of months.
+    given = (
+        Artifact(EMPLOYMENT_INCOME, D("72500")),
+        Artifact(BIRTH_YEAR, 2007),
+        Artifact(BIRTH_MONTH, month),
+    )
+    (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, given),
+    )["ca-qc/tp1_schedule_u"]
+
+    assert str(sheet.get(SCHEDULE_U_PERSONAL_QPP_EXEMPTION_LINE_13).value) == line_13
+    assert str(sheet.get(SCHEDULE_U_MAXIMUM_PENSIONABLE_EARNINGS_LINE_14_1).value) == line_14_1
+    assert (
+        str(sheet.get(SCHEDULE_U_ADDITIONAL_MAXIMUM_PENSIONABLE_EARNINGS_LINE_18_8).value)
+        == line_18_8
+    )
+
+
+def test_the_deduction_of_a_filer_who_turned_18_in_january_uses_the_11_month_figures(
+    take_home_service: TakeHomeService,
+) -> None:
+    # Hand-checked: line 14.1 is 65,358.33, so line 18.7 is 72,500 less that, 7,141.67, and line 19
+    # is 9,075.00 (the 11-month line 18.8 of 74,433.33 less line 14.1 is 9,075.00 at most).
+    # Line 20 is 7,141.67, line 21 is 4% of it, 285.67, and line 23 is 621.50 plus 285.67.
+    given = (
+        Artifact(EMPLOYMENT_INCOME, D("72500")),
+        Artifact(BIRTH_YEAR, 2007),
+        Artifact(BIRTH_MONTH, 1),
+    )
+    (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, given),
+    )["ca-qc/tp1_schedule_u"]
+
+    assert str(sheet.get(SCHEDULE_U_LINE_18_7).value) == "7141.67"
+    assert str(sheet.get(SCHEDULE_U_LINE_19).value) == "9075.00"
+    assert str(sheet.get(SCHEDULE_U_LINE_20).value) == "7141.67"
+    assert str(sheet.get(SCHEDULE_U_LINE_21).value) == "285.67"
+    assert str(sheet.get(SCHEDULE_U_LINE_23).value) == "907.17"

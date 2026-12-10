@@ -1,0 +1,15 @@
+# Schedule U (Revenu Quebec TP-1.D.U-V, 2025-12), Part B, lines 13, 14.1 and 18.8 each take the
+# months to consider (column C of Table 1: for a filer who turned 18, the months between the birthday
+# and the end of the year) and read their Table 2 row. Those months are Schedule 8's line A, the
+# count of months that QPP applied. Schedule 8 is its own form, so line A arrives as that form's
+# export, a record list of one count; this step is `core/first_record_count` over it. It prints no
+# line of its own, so it has no reference and a plain-words title.
+form:
+  name: ca-qc/tp1_schedule_u
+capabilities:
+  - name: core/first_record_count
+    title: "Months to consider"
+    consumes:
+      records: ca-qc/schedule_8.cpp_months_line_a
+    produces:
+      output: ca-qc/schedule_u_months_to_consider

@@ -14,6 +14,7 @@ from tax_engine.application.services.tax_computation import TaxComputationServic
 from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_qc.support import (
     T1_BIRTH_YEAR_PARTS,
+    T1_SALARY_PARTS,
     quebec_capabilities,
     quebec_kinds,
     quebec_packages,
@@ -23,6 +24,14 @@ from tests.jurisdictions.ca_qc.support import (
 )
 
 QUEBEC_PARTS = Path(tax_engine.jurisdictions.ca_qc.__file__).parent / "manifests" / "2025"
+
+
+SCHEDULE_U_MONTHS_READERS = (
+    "tp1_schedule_u_line_13.yaml",
+    "tp1_schedule_u_line_14_1.yaml",
+    "tp1_schedule_u_line_18_8.yaml",
+)
+SCHEDULE_8_READERS = ("tp1_income_line_98", *SCHEDULE_U_MONTHS_READERS)
 
 
 class TakeHomeService(Protocol):
@@ -45,10 +54,13 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
     """
 
     def build(header: str, form: str, *parts: str) -> TaxComputationService:
-        # TP-1 lines 98, 98.1 and 98.2 read Schedule 8 (the months of line A), so a test that
-        # composes them gets Quebec's real Schedule 8 parts and the birth year parts it reads.
-        if any(part.startswith("tp1_income_line_98") for part in parts):
+        # TP-1 lines 98, 98.1 and 98.2 and Schedule U lines 13, 14.1 and 18.8 read Schedule 8 (the
+        # months of line A), so a test that composes them gets Quebec's real Schedule 8 parts and
+        # the birth year parts it reads.
+        if any(part.startswith(SCHEDULE_8_READERS) for part in parts):
             parts = (*parts, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS)
+        if any(part in SCHEDULE_U_MONTHS_READERS for part in parts):
+            parts = (*parts, *T1_SALARY_PARTS, "tp1_schedule_u_months_base.yaml")
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
