@@ -11,7 +11,7 @@
 # Exports: each line, read by the provincial forms as a record list.
 #   - Line 31000 (`ca/self_employment_cpp_qpp_contributions_line_31000`): NL428 line 28.
 #   - Line 31217 (`ca/ei_premiums_on_self_employment_line_31217`): T1 line 89 and NL428 line 30.
-#   - Line 31900 (`ca/student_loan_interest_line_31900`): AB428 line 40, NL428 line 43 and ON428 line 32.
+#   - Line 31900 (`ca/student_loan_interest_line_31900`): NL428 line 43.
 #   - Line 33099 (`ca/medical_expenses_line_33099`): AB428 line 44, BC428 line 46, MB428 line 43,
 #     NL428 line 48 and SK428 line 43.
 #   - Line 33199 (`ca/other_dependants_medical_expenses_line_33199`): T1 line 111 and SK428 line 49.
