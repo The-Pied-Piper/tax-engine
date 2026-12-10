@@ -509,5 +509,5 @@ FEDERAL_DIVIDEND_TAX_CREDIT_LINE_40425 = AmountKind.declare(
 """Federal dividend tax credit, T1 line 123 and line 40425 "Federal dividend tax credit (use Federal
 Worksheet)": Federal Worksheet 5000-D1 line 9 "Line 5 plus line 8 Enter this amount on line 40425
 of your return." Line 5, the credits shown on the information slips, is not built (see
-`t1_tax_and_credits_line_40425.yaml`), so this is line 8. A caller who gives neither line 12000
-nor line 12010 has a credit of 0.00."""
+`t1_tax_and_credits_line_40425.yaml`), so this is line 8 over the whole of lines 12000 and 12010.
+A caller who gives neither line 12000 nor line 12010 has a credit of 0.00."""

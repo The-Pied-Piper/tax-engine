@@ -36,8 +36,6 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca/take_home_average_rate_rounding", ROUNDING_ONLY),
     ("ca-on/cent_rounding", ROUNDING_ONLY),
     ("ca/cwb_rate", RATE),
-    ("ca/federal_dividend_tax_credit_rate_line_6", RATE),
-    ("ca/federal_dividend_tax_credit_rate_line_7", RATE),
     ("ca/cwb_reduction_rate", RATE),
     ("ca/t2204_exemption", CREDIT),
     ("ca/t2204_line_1_conditions", CONDITIONS),
@@ -56,6 +54,8 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca/marginal_rate_gate", AMOUNT_BY_BAND),
     ("ca-on/marginal_rate_gate", AMOUNT_BY_BAND),
     ("ca-on/minimum_tax_rate", RATE),
+    ("ca/federal_dividend_tax_credit_rate_line_6", RATE),
+    ("ca/federal_dividend_tax_credit_rate_line_7", RATE),
 ]
 
 

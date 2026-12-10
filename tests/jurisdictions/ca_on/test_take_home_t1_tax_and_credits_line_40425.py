@@ -5,8 +5,10 @@ Federal Worksheet 5000-D1 (2025), "Line 40425 - Federal dividend tax credit": "L
 line 12000 of your return", "Line 6: Amount from line 12010 of your return Line B Multiplied by
 9.0301% =", "Line 2: Amount A minus amount B Line C = multiplied by 15.0198% =" (line 7), "Line 8:
 Line 6 plus line 7" and "Line 9: Line 5 plus line 8 Enter this amount on line 40425 of your return."
-Lines 1 to 5, the credits shown on the information slips, are not built, so line 9 is line 8. The
-real Alberta manifest is run with the two T1 dividend inputs; T1 line 125 adds the credit to the
+Lines 1 to 5, the credits shown on the information slips, and Note 1 are not built: lines A and B
+take the whole of T1 lines 12000 and 12010, so the credit is those dividends at the two printed
+rates, and line 9 is line 8. The
+real Ontario manifest is run with the two T1 dividend inputs; T1 line 125 adds the credit to the
 credits against basic federal tax, so the total payable falls by it.
 """
 
@@ -48,7 +50,7 @@ def _figure(name: str, dividends: str | None, other: str | None, salary: str = "
     if other is not None:
         given.append(Artifact(kinds.kind(OTHER_THAN_ELIGIBLE), D(other)))
     worksheets = build_tax_computation().compute(
-        TaxCalculationRequest(JurisdictionCode("CA-AB"), 2025, tuple(given))
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
     (sheet,) = worksheets[FORM]
     kind = kinds.kind(name)
@@ -92,7 +94,7 @@ def test_a_caller_who_gives_line_12000_alone_has_all_of_it_at_the_second_rate() 
     ("amount", "expected"),
     [
         # With line 12000 equal to line 12010, line C is 0, so line 6 alone: 9.0301% of 25 is
-        # 2.257525, a tie-free case; 5.5 gives 0.4966555, rounded to the cent.
+        # 2.257525 and of 5.5 is 0.4966555, each rounded to the cent.
         ("25", "2.26"),
         ("5.5", "0.50"),
     ],

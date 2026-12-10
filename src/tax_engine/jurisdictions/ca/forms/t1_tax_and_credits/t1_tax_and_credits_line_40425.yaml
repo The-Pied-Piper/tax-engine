@@ -4,8 +4,11 @@
 # return", "Line B" the amount from line 12010, "Line 6: Amount from line 12010 of your return Line B
 # Multiplied by 9.0301% =", "Line 2: Amount A minus amount B Line C = multiplied by 15.0198% =" (line
 # C, then line 7), "Line 8: Line 6 plus line 7" and "Line 9: Line 5 plus line 8".
-# Lines 1 to 5, the credits shown on the information slips (T3, T4PS, T5 and T5013), are not built: a
-# caller who gives dividends is taken as having no slip credit, so line 5 is 0 and line 9 is line 8.
+# Lines 1 to 5, the credits shown on the information slips (T3, T4PS, T5 and T5013), and Note 1 ("Enter
+# only the amount of dividends that were not shown on an information slip") are not built: lines A and
+# B take the whole of T1 lines 12000 and 12010, slip dividends included, so the credit is those
+# dividends at the two printed rates, not the slip credits. Line 5 is taken as 0 and line 9 is line 8.
+# The result differs from the slip credits only where a slip credit is not at the printed rate.
 # The two amounts are the T1's lines 12000 and 12010: the T1 taxable income form owns the inputs and
 # exports the lines, so the first two steps total those exports (a form reads another form's export
 # only as a record list). Each printed rate is held in its own dataset and each product rounds
