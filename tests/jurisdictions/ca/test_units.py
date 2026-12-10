@@ -68,11 +68,12 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     ]
 
     assert amounts
-    # The one figure that is not dollars is the 12 months of a year, a whole-number maximum on the
-    # months line A counts (`ca/cpp_months_in_a_year`), measured in `core/months`.
-    months = "ca/cpp_months_in_a_year"
+    # The figures that are not dollars are whole-number maximums on a count: the 12 months of a year
+    # on the months line A counts (`ca/cpp_months_in_a_year`, `core/months`) and the latest year of
+    # birth (`ca/latest_birth_year`, `core/years`).
+    counts = {"cpp_months_in_a_year", "latest_birth_year"}
     assert [
         p
         for p in amounts
-        if "\nunit: ca/cad\n" not in p.read_text() and p.parent.name != months.split("/")[1]
+        if "\nunit: ca/cad\n" not in p.read_text() and p.parent.name not in counts
     ] == []

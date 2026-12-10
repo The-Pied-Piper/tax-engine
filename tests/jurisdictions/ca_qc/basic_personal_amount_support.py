@@ -51,6 +51,7 @@ PPIP_PARTS = (
 LINE_85_INPUT_PARTS = (
     "t1_birth_year.yaml",
     "t1_birth_year_inputs.yaml",
+    "t1_birth_year_checked.yaml",
     "t1_birth_year_age_65_or_older.yaml",
     "t1_birth_year_age_19_or_older.yaml",
     "t1_tax_and_credits_line_79_worksheet_lines_1_to_3.yaml",
