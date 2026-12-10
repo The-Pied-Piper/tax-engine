@@ -8,7 +8,7 @@ Amounts are `Decimal`, non-negative unless the form prints no floor. Federal kin
 from __future__ import annotations
 
 from tax_engine.domain.artifact import ArtifactCatalog
-from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.domain.kinds import AmountKind, CountKind, RecordListKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_pe import NAMESPACE
 
@@ -236,12 +236,39 @@ PE428_PENSION_INCOME_AMOUNT_LINE_27 = AmountKind.declare(
 amount, passed on unchanged when it is at most the printed maximum, blank when left out; above
 the maximum it is refused, not capped."""
 
+CHILDRENS_WELLNESS_TAX_CREDIT_FEES_PAID = AmountKind.declare(
+    CATALOG, "childrens_wellness_tax_credit_fees_paid", non_negative=True
+)
+"""Fees paid for one child, CRA 5002-PC page 5, line 58365 "Children's wellness tax credit": "fees
+paid in 2025 relating to the cost of registration or membership for your (or your spouse's or
+common-law partner's) child in a prescribed program", the field of each child's record.
+
+Only an eligible child's fees are listed (under 18 at the start of the year); the engine does not
+check that."""
+
+CHILDRENS_WELLNESS_TAX_CREDIT_CLAIM = AmountKind.declare(
+    CATALOG, "childrens_wellness_tax_credit_claim", non_negative=True
+)
+"""Claim for one child, CRA 5002-PC page 5, line 58365 "You can claim up to $1,000 per child for
+fees paid": the child's fees paid, at most the per-child maximum, the export of the column form."""
+
+CHILDRENS_WELLNESS_TAX_CREDIT = RecordListKind.declare(
+    CATALOG,
+    "childrens_wellness_tax_credit",
+    fields=(CHILDRENS_WELLNESS_TAX_CREDIT_FEES_PAID,),
+)
+"""Children of PE428 line 28 "Line 28 and line 58365: Children's wellness tax credit": a starting
+list with one record for each child, holding the fees paid. The column form
+`ca-pe/childrens_wellness_tax_credit` runs once for each record.
+
+Not triggered with no child listed: line 28 is then 0.00."""
+
 PE428_CHILDRENS_WELLNESS_TAX_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "pe428_childrens_wellness_tax_credit_line_28", non_negative=True
 )
 """Children's wellness tax credit, PE428 line 28 "Line 28 and line 58365: Children's wellness tax
-credit": the amount as the filer gives it, an optional input; a blank input is read as blank,
-and the sum that reads it reads it as 0."""
+credit": the total of the children's claims, each capped at the per-child maximum, 0 with no
+child listed."""
 
 PE428_CAREGIVER_AMOUNT_LINE_29 = AmountKind.declare(
     CATALOG, "pe428_caregiver_amount_line_29", non_negative=True
