@@ -1,0 +1,27 @@
+# Schedule 9 (5000-S9, 2025) line 21: "Amount E minus amount F Line G multiplied by 29% =". Amount E is the
+# copy of line 14 (schedule_9_allowable_donations_line_e.yaml). Two steps, as the
+# line has two boxes: amount E less line F (line G, the first step) and line G multiplied by the printed 29%
+# (this line's result, the second step). The 29% is held in the `ca/donations_credit_rate_line_21` dataset
+# and the product rounds half-up to the cent.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/subtract
+    reference: "G"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/donations_over_first_tier
+      less: ca/high_income_donations
+    produces:
+      output: ca/regular_rate_donations
+  - name: core/apply_rate
+    reference: "21"
+    unit: ca/cad
+    params:
+      rate: ca/donations_credit_rate_line_21
+    consumes:
+      base: ca/regular_rate_donations
+    produces:
+      output: ca/regular_rate_donation_credit

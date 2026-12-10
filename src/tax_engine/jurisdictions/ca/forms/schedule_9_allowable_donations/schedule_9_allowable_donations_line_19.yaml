@@ -1,0 +1,15 @@
+# Schedule 9 (5000-S9, 2025) line 19: "Line 17 minus line 18 (if negative, enter "0") =". The taxable income
+# of line 17 less the threshold of line 18, kept at or above 0, rounded to the cent.
+form:
+  name: ca/schedule_9_allowable_donations
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "19"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/taxable_income_line_17
+      less: ca/donation_high_income_threshold
+    produces:
+      output: ca/taxable_income_over_donation_threshold

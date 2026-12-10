@@ -1,0 +1,16 @@
+# Provisional: derived from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA
+# publishes it.
+# Derivation: line 22 prints the lowest federal credit rate (14.5% in 2025, the blended rate); for 2026 the
+# lowest federal bracket is 14% (T4127, 122nd edition), the same figure as `ca/credit_rate` 2026.
+# Federal donations credit rate, 2026 tax year (Schedule 9, form 5000-S9) line 22: "Line H multiplied by
+# 14.5% =". Line 22 multiplies
+# its amount by it. The product is a dollars-and-cents box, so it rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+family: ca/donations_credit_rate_line_22
+tax_year: 2026
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s9/5000-s9-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.14"

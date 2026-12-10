@@ -1,0 +1,16 @@
+# Schedule 9 (Donations and gifts, form 5000-S9) 2025, lines 15 to 23 (the back of the printed form and the
+# front page's lines 15 to 19). Schedule 9 is split in two so that the provincial forms can import its
+# lines 13 and 14 (`ca/schedule_9`) without reading the taxable income, which they read as their own line 1:
+# this part reads lines 13 and 14 and the taxable income (`ca/t1_deductions_from_net_income`), and the T1
+# reads its result, so no form reads one that reads it. Both are parts of the one printed schedule and share
+# its title. Line 15 is an optional input, read as 0 when blank.
+# Exports: line 23 (`ca/donations_and_gifts_credit`, "Allowable donations"), read by T1 line 116 (line 34900),
+# and line 22 (`ca/first_tier_donation_credit`), read by line 2 of the top-up worksheet (line 34990).
+form:
+  name: ca/schedule_9_allowable_donations
+  title: "Schedule 9: Donations and Gifts"
+  required: true
+  exports:
+    - ca/donations_and_gifts_credit
+    - ca/first_tier_donation_credit
+capabilities: []

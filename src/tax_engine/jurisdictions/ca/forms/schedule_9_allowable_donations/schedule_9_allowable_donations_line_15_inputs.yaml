@@ -1,0 +1,15 @@
+# Schedule 9 (5000-S9, 2025) line 15's input: "Line 15 and line 34210: Total ecological gifts made after
+# February 10, 2014, and before 2016 included in the amount on line 11". The figure is the filer's own
+# (it is part of line 11, which is typed in as a total inside line 12), so it is an optional input; a
+# salary-only caller has none, so a request that leaves the line out is read as blank, and line 16
+# reads that blank as 0.
+form:
+  name: ca/schedule_9_allowable_donations
+inputs:
+  - name: ca/ecological_gifts_before_2016
+    title: "Earlier ecological gifts included in the amount on line 11"
+    reference: "15"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 15 and line 34210: Total ecological gifts made after February 10, 2014, and before 2016 included in the amount on line 11"
