@@ -2,7 +2,7 @@
 
 The Government of Prince Edward Island page (provincial personal income tax) says "up to $1,000
 per child" for 2026, the same as 2025; the 2026 forms are not out, so the figure is provisional.
-Pins the 2026 figure, rounding, sources and tax year.
+Pins the 2026 figure, rounding, sources, tax year and the two header comment lines of the file.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ PROVISIONAL_HEADER = (
     '(5002-PC page 5: "You can claim up to $1,000 per child for fees paid in 2025 ..."); to be '
     "confirmed against the 2026 form text when CRA publishes it."
 )
+DERIVATION_HEADER = '# Derivation: the page\'s table labels the credit "New" for 2026, which conflicts with its own text ("Effective January 1, 2024 ... $1,000") and the 2025 guide, so 2026 carries the 2025 figure forward.'
 SOURCES = (
     "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt",
@@ -57,8 +58,11 @@ def test_2026_childrens_wellness_tax_credit_maximum_sources() -> None:
     assert data.sources == SOURCES
 
 
-def test_the_2026_file_is_provisional() -> None:
+def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     root = prince_edward_island_packages().roots()[Namespace("ca-pe")]
     path = root / "parameters" / "childrens_wellness_tax_credit_maximum" / "2026.yaml"
 
-    assert path.read_text().splitlines()[0] == PROVISIONAL_HEADER
+    lines = path.read_text().splitlines()
+
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER
