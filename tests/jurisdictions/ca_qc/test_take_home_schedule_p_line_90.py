@@ -103,5 +103,5 @@ def test_the_form_part_names_titles_and_exports_line_90() -> None:
     assert list(part["form"]) == ["name", "title", "required", "exports"]
     assert part["form"]["name"] == "ca-qc/schedule_p"
     assert part["form"]["title"] == "Schedule P: Tax Credits Respecting the Work Premium"
-    assert part["form"]["exports"] == ["ca-qc/schedule_p_tax_credits_paid"]
+    assert part["form"]["exports"] == ["ca-qc/schedule_p_tax_credits_line_90"]
     assert part["capabilities"] == []

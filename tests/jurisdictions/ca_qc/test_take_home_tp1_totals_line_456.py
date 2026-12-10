@@ -55,7 +55,7 @@ def test_the_part_is_one_record_total_over_the_export_with_the_printed_title() -
         "title": "Tax credits respecting the work premium",
         "reference": "456",
         "unit": "ca/cad",
-        "consumes": {"records": "ca-qc/schedule_p.schedule_p_tax_credits_paid"},
+        "consumes": {"records": "ca-qc/schedule_p.schedule_p_tax_credits_line_90"},
         "produces": {"output": IDENTIFIER},
     }
 

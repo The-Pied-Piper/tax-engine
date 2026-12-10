@@ -3792,12 +3792,12 @@ SCHEDULE_P_AGE_18_OR_OLDER = CountKind.declare(
 """The work premium's age 18 test: Quebec's `ca-qc/age_18_or_older` flag taken by
 `core/first_record_count`, 1 or 0, blank when the year is blank; not a line of the form."""
 
-SCHEDULE_P_TAX_CREDITS_PAID = AmountKind.declare(
-    CATALOG, "schedule_p_tax_credits_paid", non_negative=True
+SCHEDULE_P_TAX_CREDITS_BEFORE_AGE_TEST = AmountKind.declare(
+    CATALOG, "schedule_p_tax_credits_before_age_test", non_negative=True
 )
-"""Schedule P line 90, "Tax credits respecting the work premium", paid only when the age 18 test of
-guide TP-1.G-V line 456 is met: line 90 times the flag, rounded half-up to the cent. Carried to
-line 456 of the TP-1; not a line of the form."""
+"""Schedule P line 90 as the form adds it (lines 88 and 89), before the age 18 test of guide
+TP-1.G-V line 456 "Basic requirements"; line 90 is this figure times the flag; not a line of the
+form."""
 
 SOLIDARITY_AGE_18_OR_OLDER = CountKind.declare(
     CATALOG, "solidarity_age_18_or_older", non_negative=True
@@ -3806,6 +3806,8 @@ SOLIDARITY_AGE_18_OR_OLDER = CountKind.declare(
 `ca-qc/age_18_or_older` flag taken by `core/first_record_count`, 1 or 0, blank when the year is
 blank; not a line of the form."""
 
-SOLIDARITY_CREDIT_PAID = AmountKind.declare(CATALOG, "solidarity_credit_paid", non_negative=True)
-"""Solidarity tax credit after the reduction, paid only when the age 18 test of Schedule D is met:
-the credit times the flag, rounded half-up to the cent; not a line of the form."""
+SOLIDARITY_CREDIT_BEFORE_AGE_TEST = AmountKind.declare(
+    CATALOG, "solidarity_credit_before_age_test", non_negative=True
+)
+"""Solidarity tax credit after the reduction, before the age 18 test of Schedule D; the credit after
+the reduction is this figure times the flag; not a line of the form."""

@@ -19,7 +19,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import quebec_kinds
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds
 
 FORM = "ca-qc/solidarity_credit"
 INPUTS = [
@@ -54,7 +54,7 @@ def solidarity_header() -> str:
 def solidarity_form_part(identifier: str) -> str:
     """The real form part with `identifier` and the unconsumed chain outputs added as exports."""
     form = yaml.safe_load((QUEBEC_PARTS / "solidarity_credit.yaml").read_text("utf-8"))["form"]
-    exports = [name for name in form["exports"] if name != "ca-qc/solidarity_credit_paid"]
+    exports = list(form["exports"])
     consumed = _consumed()
     unconsumed = [
         step["produces"]["output"]
@@ -85,9 +85,7 @@ def amounts_form_part() -> str:
     amounts part alone (the credit after the reduction is produced by the reduction part)."""
     form = yaml.safe_load((QUEBEC_PARTS / "solidarity_credit.yaml").read_text("utf-8"))["form"]
     exports = [
-        name
-        for name in form["exports"]
-        if name not in ("ca-qc/solidarity_credit_after_reduction", "ca-qc/solidarity_credit_paid")
+        name for name in form["exports"] if name != "ca-qc/solidarity_credit_after_reduction"
     ]
     lines = "".join(f"    - {name}\n" for name in exports)
     return f"form:\n  name: {FORM}\n  required: true\n  exports:\n{lines}"
@@ -111,6 +109,7 @@ def solidarity_figure(
         solidarity_form_part(identifier),
         "solidarity_credit_amounts.yaml",
         "solidarity_credit_reduction.yaml",
+        *T1_BIRTH_YEAR_PARTS,
     )
     values: dict[str, Any] = {
         "ca-qc/solidarity_family_income": Decimal(income),
