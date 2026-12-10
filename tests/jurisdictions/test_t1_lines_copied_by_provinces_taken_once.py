@@ -6,12 +6,12 @@ earnings), line 31900 (line 102, student loan interest), line 33099 (line 107,
 medical expenses), line 33199 (line 111, allowable medical expenses for other dependants) and line
 40427 (line 124, minimum tax carryover). AB428 line 64, BC428 line 66, MB428 line 63, NL428 line 68
 and SK428 line 65 print "amount from line 40427 of your return", as does ON428 line 59 (whose line
-60 is the lesser of line 58 and that amount at 24.63%), NL428 lines 28, 30, 43 and 48 print the
-amounts from lines 31000, 31217, 31900 and 33099, AB428 line 44, BC428 line 46, MB428 line 43 and
-SK428 line 43 print "amount from line 33099 of your return", and SK428 line 49 prints the amount
-from line 33199, so each of those is a total of the T1 export and none of them has an input of its
-own. A caller who
-gives a T1 line once reaches every one of those forms; a caller who gives none reads each as 0.00.
+60 is the lesser of line 58 and that amount at 24.63%), AB428 line 40, ON428 line 32 and NL428 lines
+28, 30, 43 and 48 print the amounts from lines 31000, 31217, 31900 and 33099, AB428 line 44, BC428
+line 46, MB428 line 43 and SK428 line 43 print "amount from line 33099 of your return", and SK428
+line 49 prints the amount from line 33199, so each of those is a total of the T1 export and none of
+them has an input of its own. A caller who gives a T1 line once reaches every one of those forms; a
+caller who gives none reads each as 0.00.
 AB428 line 50, BC428 line 52 and ON428 line 42 (other dependants) and ON428 line 36 are not copies
 of the T1 and keep their own inputs.
 
@@ -188,6 +188,22 @@ def test_on428_line_32_is_the_amount_given_on_t1_line_31900() -> None:
 
     assert _figure(worksheets, "ca-on/on428", line_32) == D("222.22")
     assert _figure(_compute("CA-ON", {}), "ca-on/on428", line_32) == D("0.00")
+
+
+def test_on428_line_32_raises_line_35_and_lowers_the_tax_by_the_ontario_rate() -> None:
+    # $70,000, 1,000.00 on line 31900: line 35 rises by 1,000.00, line 46 by 5.05% of it, and
+    # line 69 (the tax after the surtax, nil at this salary) falls by that amount.
+    without = _compute("CA-ON", {})
+    with_interest = _compute("CA-ON", {STUDENT_LOAN_INTEREST: "1000.00"})
+    expected = {
+        "ca-on/on428_credits_with_transfers_line_35": D("1000.00"),
+        "ca-on/on428_credit_amounts_at_credit_rate_line_46": D("50.50"),
+        "ca-on/on428_tax_with_surtax_line_69": D("-50.50"),
+    }
+
+    for name, change in expected.items():
+        before = _figure(without, "ca-on/on428", name)
+        assert _figure(with_interest, "ca-on/on428", name) - before == change, name
 
 
 def test_line_31217_given_once_raises_nl428_line_35_and_t1_line_96_by_that_amount() -> None:
