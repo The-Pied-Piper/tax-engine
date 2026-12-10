@@ -70,8 +70,5 @@ def test_a_filer_under_18_with_no_answers_is_paid_neither() -> None:
 def test_a_filer_under_18_with_a_spouse_or_a_child_is_paid(
     spouse: int | None, parent: int | None
 ) -> None:
-    # The answers also change the work premium itself (567.52 at $20,000), so the figure is the one
-    # a filer born in 2007 gets with the same answers.
-    assert _paid(2008, spouse, parent) == _paid(2007, spouse, parent)
-    assert _paid(2008, spouse, parent)[0] > D("0.00")
-    assert _paid(2008, spouse, parent)[1] > D("0.00")
+    # Paid as before this gate: 567.52 for a filer born in 2008 (584.02 for one born in 2007).
+    assert _paid(2008, spouse, parent) == (D("567.52"), SOLIDARITY)
