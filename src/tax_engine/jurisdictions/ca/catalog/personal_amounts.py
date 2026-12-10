@@ -164,10 +164,15 @@ BIRTH_YEAR_NOT_TOO_LATE = CountKind.declare(CATALOG, "birth_year_not_too_late", 
 (`ca/latest_birth_year`, the tax year): a year after the tax year is refused. Blank when the year
 is blank. Not a line of the form."""
 
+BIRTH_YEAR_NOT_TOO_EARLY = CountKind.declare(CATALOG, "birth_year_not_too_early", non_negative=True)
+"""The typed `ca/birth_year`, unchanged, once checked to be no earlier than `ca/earliest_birth_year`
+(the tax year less 120): an earlier year is refused. Blank when the year is blank. Not a line of the
+form."""
+
 BIRTH_YEAR_CHECKED = CountKind.declare(CATALOG, "birth_year_checked", non_negative=True)
-"""The typed `ca/birth_year`, unchanged, once also checked to be no earlier than
-`ca/earliest_birth_year` (the tax year less 120): a year before it is refused. Every age line reads
-it. Blank when the year is blank. Not a line of the form."""
+"""The typed `ca/birth_year`, unchanged, once checked against both bounds (the latest and the
+earliest year of birth): the lesser of the two checked years, which are the same year. Every age
+line reads it. Blank when the year is blank. Not a line of the form."""
 
 BIRTH_MONTH = CountKind.declare(CATALOG, "birth_month", non_negative=True)
 """Month of birth, 1 to 12, the optional answer beside the year of birth (`ca/birth_year`) for the
