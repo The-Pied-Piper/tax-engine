@@ -4,12 +4,17 @@
 # year, 19 years of age or older, or you resided with your spouse or common-law partner or your child").
 # Each is a yes or no, 1 or 0, the same two answers the federal T1 form takes (`ca/t1_lines_copied_by_provinces`),
 # entered once here and read by the aged 19 or older test; a blank is read as 0.
-# The T1 asks for the date of birth in "Step 1 - Identification and other information" (guide 5000-G, "Line 30100 - Age amount": "Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return."). The engine takes the year (Umar, 27 Nov 2026) and works out each form's "if you were born in 19xx or earlier" from it. The Quebec return does not import the federal T1 forms, so this form owns the year and exports it (`ca/birth_year`, one count, blank when left out): 5005-R line 79 and Schedule B line 22 read the export and never ask again (Umar, 20 Nov 2026: a line is an input only for the form it belongs to).
+# The T1 asks for the date of birth in "Step 1 - Identification and other information" (guide 5000-G, "Line 30100 - Age amount": "Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return."). The engine takes the year (Umar, 27 Nov 2026) and works out each form's "if you were born in 19xx or earlier" from it. The Quebec return does not import the federal T1 forms, so this form owns the year and exports it (`ca/birth_year` and the optional `ca/birth_month`, one count each, blank when left out): 5005-R line 79 and Schedule B line 22 read the export and never ask again (Umar, 20 Nov 2026: a line is an input only for the form it belongs to).
 form:
   name: ca-qc/t1_birth_year
 inputs:
   - name: ca/birth_year
     title: "Year of birth"
+    required: false
+    default: null
+    basis: 'Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return.'
+  - name: ca/birth_month
+    title: "Month of birth"
     required: false
     default: null
     basis: 'Enter your date of birth in the "Step 1 - Identification and other information" area on page 1 of your return.'

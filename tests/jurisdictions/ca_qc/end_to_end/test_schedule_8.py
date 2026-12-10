@@ -40,10 +40,12 @@ import pytest
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError, ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.deductions import (
     CPP_MONTHS,
+    CPP_MONTHS_LINE_A,
     CPP_PART_3_LINE_2,
     CPP_PART_3_LINE_4,
     CPP_PART_3_LINE_5,
@@ -55,7 +57,7 @@ from tax_engine.jurisdictions.ca.catalog.deductions import (
     SCHEDULE_8_CPP_ENHANCED_CONTRIBUTIONS_ON_RETURN,
 )
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_MONTH, BIRTH_YEAR
 from tax_engine.jurisdictions.ca.catalog.rc381_cpp_qpp import (
     T4_CPP_PENSIONABLE_EARNINGS_OUTSIDE_QUEBEC,
 )
@@ -82,12 +84,15 @@ def schedule_8(
     salary: str,
     months: int | None = None,
     birth_year: int | None = None,
+    birth_month: int | None = None,
 ) -> Worksheet:
     given: list[Artifact[Decimal] | Artifact[int]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if months is not None:
         given.append(Artifact(CPP_MONTHS, months))
     if birth_year is not None:
         given.append(Artifact(BIRTH_YEAR, birth_year))
+    if birth_month is not None:
+        given.append(Artifact(BIRTH_MONTH, birth_month))
     worksheets = take_home_service(
         HEADER, FORM_PART, *T1_EMPLOYMENT_INCOME_PARTS, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -274,3 +279,70 @@ def test_the_birth_year_decides_the_whole_year_cases_over_typed_months(
     sheet = schedule_8(take_home_service, "70000", months=12, birth_year=1952)
 
     assert sheet.get(CPP_PART_3_LINE_11).value == D("0.00")
+
+
+@pytest.mark.parametrize(
+    ("month", "months", "line_11"),
+    [(1, 11, "3356.10"), (7, 5, "1525.50"), (11, 1, "305.10"), (12, 0, "0.00")],
+)
+def test_a_filer_born_in_2007_pays_the_months_after_the_month_of_birth(
+    take_home_service: TakeHomeService, month: int, months: int, line_11: str
+) -> None:
+    # 5005-S8 Part 1 condition a): "Enter the number of months in the year after the month you
+    # turned 18 on line A". Born in July 2007 is August to December, 5 months: line B 29,708.33,
+    # line E 1,458.33, line 7 is 28,250.00 and 5.4% of it is 1,525.50. Each month is 305.10.
+    sheet = schedule_8(take_home_service, "70000", birth_year=2007, birth_month=month)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == months
+    assert sheet.get(CPP_PART_3_LINE_11).value == D(line_11)
+
+
+@pytest.mark.parametrize("month", [1, 12])
+def test_a_month_of_birth_does_not_shorten_the_year_of_a_filer_who_turns_70(
+    take_home_service: TakeHomeService, month: int
+) -> None:
+    # The Quebec form has no turn-70 condition, so born in 1955 is the full 12 months.
+    sheet = schedule_8(take_home_service, "70000", birth_year=1955, birth_month=month)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == 12
+
+
+def test_a_filer_turning_18_with_a_month_cannot_also_type_other_months(
+    take_home_service: TakeHomeService,
+) -> None:
+    with pytest.raises(ValidationError, match="cannot also give part-year CPP months"):
+        schedule_8(take_home_service, "70000", months=6, birth_year=2007, birth_month=7)
+
+
+@pytest.mark.parametrize(
+    ("year", "month"), [(2007, 0), (2007, 13), (1952, 13), (1990, 13), (2008, 13)]
+)
+def test_a_month_of_birth_outside_1_to_12_is_refused_naming_the_input_with_any_year(
+    take_home_service: TakeHomeService, year: int, month: int
+) -> None:
+    with pytest.raises(
+        ValidationError, match=f"ca/birth_month {month} is not a month from 1 to 12"
+    ):
+        schedule_8(take_home_service, "70000", birth_year=year, birth_month=month)
+
+
+def test_typed_months_above_12_are_refused(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(InputAboveBoundError):
+        schedule_8(take_home_service, "70000", months=13)
+
+
+@pytest.mark.parametrize(("year", "month", "months"), [(1952, 3, 0), (1953, 1, 12), (2008, 3, 0)])
+def test_a_whole_year_case_decides_line_a_whatever_the_month_of_birth(
+    take_home_service: TakeHomeService, year: int, month: int, months: int
+) -> None:
+    sheet = schedule_8(take_home_service, "70000", birth_year=year, birth_month=month)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == months
+
+
+def test_a_filer_turning_18_may_type_the_full_12_months_with_a_month_of_birth(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = schedule_8(take_home_service, "70000", months=12, birth_year=2007, birth_month=7)
+
+    assert sheet.get(CPP_MONTHS_LINE_A).value == 5
