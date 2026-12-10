@@ -38,6 +38,9 @@ PART = (
 )
 PREFIX = "ca/federal_dividend_tax_credit_worksheet_line_"
 LINE_40425 = "ca/federal_dividend_tax_credit_line_40425"
+RATE = "ca/federal_dividend_tax_credit_rate_line_"
+ROUNDING = "ca/cent_rounding"
+TITLE = "Federal dividend tax credit"
 DIVIDENDS = "ca/taxable_dividends"
 OTHER_THAN_ELIGIBLE = "ca/taxable_dividends_other_than_eligible"
 
@@ -64,17 +67,68 @@ def test_the_part_is_the_printed_worksheet_in_seven_steps() -> None:
     assert part["form"] == {"name": FORM}
     assert "inputs" not in part
     steps: list[dict[str, Any]] = part["capabilities"]
-    assert [(s["name"], s["reference"], s["produces"]["output"]) for s in steps] == [
-        ("core/record_total", "40425 worksheet line A", PREFIX + "a"),
-        ("core/record_total", "40425 worksheet line B", PREFIX + "b"),
-        ("core/apply_rate", "40425 worksheet line 6", PREFIX + "6"),
-        ("core/subtract", "40425 worksheet line C", PREFIX + "c"),
-        ("core/apply_rate", "40425 worksheet line 7", PREFIX + "7"),
-        ("core/sum", "40425 worksheet line 8", PREFIX + "8"),
-        ("core/sum", "40425", LINE_40425),
+    assert steps == [
+        {
+            "name": "core/record_total",
+            "title": "Amount from line 12000 of your return",
+            "reference": "40425 worksheet line A",
+            "unit": "ca/cad",
+            "consumes": {"records": "ca/t1_taxable_income.taxable_dividends_line_12000"},
+            "produces": {"output": PREFIX + "a"},
+        },
+        {
+            "name": "core/record_total",
+            "title": "Amount from line 12010 of your return",
+            "reference": "40425 worksheet line B",
+            "unit": "ca/cad",
+            "consumes": {
+                "records": ("ca/t1_taxable_income.taxable_dividends_other_than_eligible_line_12010")
+            },
+            "produces": {"output": PREFIX + "b"},
+        },
+        {
+            "name": "core/apply_rate",
+            "reference": "40425 worksheet line 6",
+            "unit": "ca/cad",
+            "params": {"rate": RATE + "6"},
+            "consumes": {"base": PREFIX + "b"},
+            "produces": {"output": PREFIX + "6"},
+        },
+        {
+            "name": "core/subtract",
+            "title": "Amount A minus amount B",
+            "reference": "40425 worksheet line C",
+            "unit": "ca/cad",
+            "params": {"rounding": ROUNDING},
+            "consumes": {"amount": PREFIX + "a", "less": PREFIX + "b"},
+            "produces": {"output": PREFIX + "c"},
+        },
+        {
+            "name": "core/apply_rate",
+            "reference": "40425 worksheet line 7",
+            "unit": "ca/cad",
+            "params": {"rate": RATE + "7"},
+            "consumes": {"base": PREFIX + "c"},
+            "produces": {"output": PREFIX + "7"},
+        },
+        {
+            "name": "core/sum",
+            "reference": "40425 worksheet line 8",
+            "unit": "ca/cad",
+            "params": {"rounding": ROUNDING},
+            "consumes": {"parts": [PREFIX + "6", PREFIX + "7"]},
+            "produces": {"output": PREFIX + "8"},
+        },
+        {
+            "name": "core/sum",
+            "title": TITLE,
+            "reference": "40425",
+            "unit": "ca/cad",
+            "params": {"rounding": ROUNDING},
+            "consumes": {"parts": [PREFIX + "8"]},
+            "produces": {"output": LINE_40425},
+        },
     ]
-    assert steps[2]["params"] == {"rate": "ca/federal_dividend_tax_credit_rate_line_6"}
-    assert steps[4]["params"] == {"rate": "ca/federal_dividend_tax_credit_rate_line_7"}
 
 
 def test_lines_12000_of_1000_and_12010_of_400_give_the_worksheet_figures() -> None:
