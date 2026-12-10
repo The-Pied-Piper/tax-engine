@@ -314,7 +314,9 @@ WORKSHEET_BC428_DONATIONS_LINE_2 = AmountKind.declare(
 """Worksheet BC428 donations and gifts Line 2 "Enter whichever is less: amount from line 1 or
 $200."."""
 
-WORKSHEET_BC428_DONATIONS_LINE_3 = AmountKind.declare(CATALOG, "worksheet_bc428_donations_line_3")
+WORKSHEET_BC428_DONATIONS_LINE_3 = AmountKind.declare(
+    CATALOG, "worksheet_bc428_donations_line_3", non_negative=True
+)
 """Worksheet BC428 donations and gifts Line 3 "Line 1 minus line 2 ="."""
 
 WORKSHEET_BC428_DONATIONS_INCOME_THRESHOLD_LINE_5 = AmountKind.declare(
@@ -339,7 +341,7 @@ WORKSHEET_BC428_DONATIONS_LINE_7 = AmountKind.declare(
 """Worksheet BC428 donations and gifts Line 7, amount B "multiplied by 20.5% ="."""
 
 WORKSHEET_BC428_DONATIONS_AMOUNT_C_LINE_8 = AmountKind.declare(
-    CATALOG, "worksheet_bc428_donations_amount_c_line_8"
+    CATALOG, "worksheet_bc428_donations_amount_c_line_8", non_negative=True
 )
 """Worksheet BC428 donations and gifts Line 8 amount C, "Amount A minus amount B"."""
 

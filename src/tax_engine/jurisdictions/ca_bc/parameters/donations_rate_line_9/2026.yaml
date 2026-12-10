@@ -1,6 +1,6 @@
 # Provisional: taken from the Government of British Columbia page "B.C. Provincial budget tax changes" (updated 26 February 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: the page prints that, for the 2026 and subsequent taxation years, the applicable percentage for the basic personal income tax credits rises from 5.06 percent to 5.60 percent; the worksheet's lowest-rate line 9 uses that same percentage (as line 55 does, credit_rate/2026.yaml).
-# Donations and gifts worksheet rate, line 9, 2026 (Worksheet BC428, CRA 5010-D): "Line 58969 - Donations and gifts", line 9 "multiplied by 5.06%". A dollars-and-cents product, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+# Donations and gifts worksheet rate, line 9, 2026 (Worksheet BC428, CRA 5010-D): "Line 58969 - Donations and gifts", line 9 "multiplied by 5.06%". A dollars-and-cents product, so it rounds half-up to the cent, the project's choice, as the form and its guide (5010-C, 5010-D, 5010-PC, read) state no rounding rule.
 family: ca-bc/donations_rate_line_9
 tax_year: 2026
 kind: rate
