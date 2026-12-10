@@ -1,13 +1,12 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Provisional: taken from the Manitoba Income Tax Act, subsection 5.6.1(4), in the text that S.M. 2026, c. 44, s. 5(3)(b) replaces from January 1, 2027, fetched 10 Dec 2026; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the Act prints the seniors top-up in the description of A in the formula of subsection 5.6.1(4) as "$357.14 and 0.8929%"; S.M. 2026, c. 44, ss. 5(3) and 62(6) replace it with "$385.71 and 0.9643%" only from January 1, 2027, so 0.8929% applies for 2026.
 # Form MB479 line 32: the rate of the family income, 2026 (CRA 5007-TC). The form prints "Line 32: Amount
-# from line 6 multiplied by 0.8214% (maximum $328.57) =", a dollars-and-cents line, so the product rounds
-# half-up to the cent, the project's choice, as the form states no rounding rule.
-# The 2026 MB428/MB479 text is not yet published, so the figure is not yet confirmed against it.
+# from line 6 multiplied by 0.8214% (maximum $328.57) =" for 2025, a dollars-and-cents line, so the product
+# rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-mb/renters_credit_income_rate
 tax_year: 2026
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+  - https://web2.gov.mb.ca/laws/statutes/2026/pdf/c04426.pdf
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.008214"
+rate: "0.008929"
