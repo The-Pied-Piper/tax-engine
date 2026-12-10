@@ -17,8 +17,9 @@
 #     the net EI overpayment of line 159 (`ca-qc/net_ei_overpayment_line_159`), the refundable medical
 #     expense supplement of line 160 (`ca-qc/refundable_medical_expense_supplement_line_160`), the
 #     Canada workers benefit of line 161 (`ca-qc/cwb_line_161`) and the refund or balance owing of
-#     line 172 (`ca-qc/refund_or_balance_owing_line_172`), which the return summary reads. Lines 159
-#     to 161 are the benefits of the line 171 sum that a caller can list. Lines 152 and
+#     line 172 (`ca-qc/refund_or_balance_owing_line_172`), which the return summary reads. Lines 160
+#     and 161 are the benefits of the line 171 sum that a caller can list (line 159 is not: the take-home
+#     already counts the EI overpayment). Lines 152 and
 #     158 are copies and have no step. Later tickets of Step 5 to Step 9 add the exports the return
 #     summary reads.
 #   - The federal bracket rate of line 74 (`ca-qc/federal_bracket_column_rate_line_74`), which the
