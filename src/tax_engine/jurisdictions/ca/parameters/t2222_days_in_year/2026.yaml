@@ -1,0 +1,14 @@
+# Provisional: moved on by one year from 2025; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 2026 has 365 days; the 2026 form is not yet published.
+# Form T2222 line 1 (Northern Residents Deductions, 2026): "Enter the number of days you lived in a
+# prescribed northern zone in 2025. multiplied by $11.00" The days of the tax year are the most the
+# days of line 1 may be, so more are refused, not capped. 2026 has 365 days (not a leap year). Whole days.
+family: ca/t2222_days_in_year
+tax_year: 2026
+kind: amount
+title: "days in the tax year"
+unit: core/days
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2222/t2222-25e.txt
+rounding: none
+amount: "365"

@@ -1,7 +1,8 @@
 """Unit tests for the units the core package declares and their English text.
 
-Core declares the generic units: `core/months`, `core/years` and `core/percent`. Their English text
-is read from the shared registry, which the application fills when the packages are imported.
+Core declares the generic units: `core/days`, `core/months`, `core/years` and `core/percent`.
+Their English text is read from the shared registry, which the application fills when the
+packages are imported.
 """
 
 from __future__ import annotations
@@ -25,18 +26,19 @@ def write(identifier: str, shown: str, value: Decimal | int) -> str:
     return EnglishUnitTextRegistry.shared().for_unit(Unit(identifier)).write(shown, value)
 
 
-def test_core_declares_months_years_and_percent() -> None:
+def test_core_declares_days_months_years_and_percent() -> None:
     registry = UnitRegistry()
     tax_engine.registrations.JURISDICTIONS.register_units(registry)
 
     declared = {u.identifier for u in registry.units if u.identifier.startswith("core/")}
 
-    assert declared == {"core/months", "core/years", "core/percent"}
+    assert declared == {"core/days", "core/months", "core/years", "core/percent"}
 
 
 @pytest.mark.parametrize(
     ("identifier", "singular", "plural", "placement", "spaced"),
     [
+        ("core/days", "day", "days", Placement.AFTER, True),
         ("core/months", "month", "months", Placement.AFTER, True),
         ("core/years", "year", "years", Placement.AFTER, True),
         ("core/percent", "%", "%", Placement.AFTER, False),
@@ -74,7 +76,7 @@ def test_percent_is_written_against_the_number_for_one_and_for_any_other() -> No
 
 @pytest.mark.parametrize(
     ("identifier", "as_percentage"),
-    [("core/months", False), ("core/years", False), ("core/percent", True)],
+    [("core/days", False), ("core/months", False), ("core/years", False), ("core/percent", True)],
 )
 def test_only_core_percent_is_written_as_a_percentage(identifier: str, as_percentage: bool) -> None:
     text = EnglishUnitTextRegistry.shared().for_unit(Unit(identifier))
