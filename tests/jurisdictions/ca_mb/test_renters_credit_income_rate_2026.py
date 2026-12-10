@@ -1,7 +1,7 @@
-"""The 2026 `ca-mb/renters_credit_income_rate` dataset, checked against Form MB479 (5007-TC, 2025).
+"""The 2026 `ca-mb/renters_credit_income_rate` dataset, taken from the Manitoba Income Tax Act.
 
-Form MB479 line 32: "Amount from line 6 multiplied by 0.8214% (maximum $328.57)", the 0.8214%
-rate. Provisional: carried forward unchanged from the 2025 file.
+The Act prints the seniors top-up as "$357.14 and 0.8929%" for 2026; the amending Act changes it
+only from January 1, 2027. Provisional until the 2026 form text is out.
 """
 
 from __future__ import annotations
@@ -17,13 +17,13 @@ from tests.jurisdictions.ca_mb.support import manitoba_packages, manitoba_parame
 D = Decimal
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 FAMILY = "ca-mb/renters_credit_income_rate"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt"
+ACT = "https://web2.gov.mb.ca/laws/statutes/2026/pdf/c04426.pdf"
 
 
 def test_2026_renters_credit_income_rate_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(D("0.008214"))
+    assert data.values == Rate(D("0.008929"))
     assert data.tax_year == 2026
 
 
@@ -33,19 +33,21 @@ def test_2026_renters_credit_income_rate_rounding() -> None:
     assert data.rounding == RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_renters_credit_income_rate_cites_the_form() -> None:
+def test_2026_renters_credit_income_rate_cites_the_act() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (ACT,)
 
 
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the Manitoba Income Tax Act as in force for 2026, as printed in "
+    "the amending Act S.M. 2026, c. 44, s. 5(3)(b), fetched 10 Dec 2026; to be confirmed against "
+    "the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not"
-    " yet published."
+    "# Derivation: the Act prints the seniors top-up in the description of A in the formula of "
+    'subsection 5.6.1(4) as "$357.14 and 0.8929%"; S.M. 2026, c. 44, ss. 5(3) and 62(6) replace '
+    'it with "$385.71 and 0.9643%" only from January 1, 2027, so 0.8929% applies for 2026.'
 )
 
 
@@ -57,12 +59,3 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
