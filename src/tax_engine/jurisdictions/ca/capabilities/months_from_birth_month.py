@@ -7,8 +7,9 @@ December 0) and "f) You turned 70 years of age in 2025 and did not elect to stop
 contributions. Enter the number of months in the year, up to and including the month you turned 70
 years of age, on line A" (`MonthsUpToBirthMonth`: the month of birth itself, born in July 7, born in
 January 1). Each counts only when its flag says the filer turned that age in the year. The output is
-12 when the flag is 0, the year of birth is blank or the month is blank. A month outside 1 to 12 is
-refused unless the year of birth is blank. When the flag is 1 and the month is given, typed months
+12 when the flag is 0, the year of birth is blank or the month is blank. A month given with a blank
+year of birth is refused, since the month answers nothing without the year. A month outside 1 to 12
+is refused. When the flag is 1 and the month is given, typed months
 other than 12 are refused. Each records one `MonthsFromBirthMonthLine`.
 """
 
@@ -34,9 +35,8 @@ class MonthsFromBirthMonth(Capability):
     the `flag` is 1, else 12.
 
     Undecorated: a subclass gives its `INCLUDES_BIRTH_MONTH` and `_months`, and carries the
-    identifier. The `year` of birth is consumed only to tell a blank year, for which the month is
-    ignored, from a year the flag does not apply to, for which a month outside 1 to 12 is still
-    refused. A blank `year` or `month` reaches `compute` under the `compute` rule.
+    identifier. The `year` of birth is consumed only to refuse a `month` given without it. A blank
+    `year` or `month` reaches `compute` under the `compute` rule.
     """
 
     INCLUDES_BIRTH_MONTH: ClassVar[bool]
@@ -69,8 +69,12 @@ class MonthsFromBirthMonth(Capability):
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
         flag = self._input(inputs, self._flag).value
         given = self._input(inputs, self._month)
-        # A month with no year of birth has nothing to apply to, so it is not read at all.
-        month = BLANK if given.is_blank or self._input(inputs, self._year).is_blank else given.value
+        month = BLANK if given.is_blank else given.value
+        if not isinstance(month, Blank) and self._input(inputs, self._year).is_blank:
+            raise ValidationError(
+                f"{BIRTH_MONTH.identifier} {month} was given without a year of birth: "
+                f"the month answers nothing without the year"
+            )
         if not isinstance(month, Blank) and not 1 <= month <= MONTHS_IN_A_YEAR:
             raise ValidationError(
                 f"{BIRTH_MONTH.identifier} {month} is not a month from 1 to {MONTHS_IN_A_YEAR}"
