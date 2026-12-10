@@ -1,0 +1,14 @@
+# CRA 5002-PC page 5, "Line 58365 - Children's wellness tax credit. You can claim up to $1,000 per
+# child for fees paid in 2025 ...", and Form PE428 line 28 "Line 28 and line 58365: Children's
+# wellness tax credit". The list of children is the input of the column form
+# `ca-pe/childrens_wellness_tax_credit`, which runs once for each record (the fees paid). A caller
+# with no child lists none, so it defaults to an empty list and line 28 is 0.00.
+form:
+  name: ca-pe/childrens_wellness_tax_credit
+inputs:
+  - name: ca-pe/childrens_wellness_tax_credit
+    title: "Children's wellness tax credit"
+    unit: ca/cad
+    required: false
+    default: []
+    basis: "Line 28 and line 58365: Children's wellness tax credit"
