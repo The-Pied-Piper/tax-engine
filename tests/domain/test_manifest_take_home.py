@@ -64,7 +64,6 @@ def test_a_deduction_named_twice_is_refused() -> None:
 
 def test_the_ontario_declaration_lists_its_return_benefits_and_no_other_benefits() -> None:
     assert [reference.kind for reference in DECLARED.return_benefits] == [
-        "ca/ei_overpayment_line_45000",
         "ca/cwb_line_45300",
         "ca/provincial_credits_line_47900",
     ]

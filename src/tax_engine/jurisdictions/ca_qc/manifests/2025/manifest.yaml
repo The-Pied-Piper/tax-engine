@@ -47,7 +47,6 @@ take_home:
   average_tax_rate: {form: ca-qc/return, kind: ca-qc/average_tax_rate}
   marginal_tax_rate: {form: ca-qc/return, kind: ca-qc/marginal_tax_rate}
   return_benefits:
-    - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/net_ei_overpayment_line_159}
     - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/refundable_medical_expense_supplement_line_160}
     - {form: ca-qc/t1_tax_and_credits, kind: ca-qc/cwb_line_161}
     - {form: ca-qc/tp1_totals, kind: ca-qc/tp1_work_premium_tax_credits_line_456}

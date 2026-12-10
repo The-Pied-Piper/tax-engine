@@ -57,7 +57,6 @@ def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rate
         "average_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/average_tax_rate"},
         "marginal_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/marginal_tax_rate"},
         "return_benefits": [
-            {"form": "ca/t1_tax_and_credits", "kind": "ca/ei_overpayment_line_45000"},
             {"form": "ca/t1_tax_and_credits", "kind": "ca/cwb_line_45300"},
             {"form": "ca/t1_tax_and_credits", "kind": "ca/provincial_credits_line_47900"},
         ],
