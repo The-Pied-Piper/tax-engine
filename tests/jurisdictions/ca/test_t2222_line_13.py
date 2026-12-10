@@ -1,7 +1,7 @@
 """Form T2222 (2025) line 11 and line 13: "Line 11: Line 5 plus line 10" and "Line 13: Enter
 whichever is less: amount from line 11 or line 12".
 
-Line 11 is its own step (`t2222_line_11.yaml`, tested in `test_t2222_zone_b.py`); line 13 reads
+Line 11 is its own step (`t2222_line_11.yaml`, tested in `test_t2222_line_11.py`); line 13 reads
 it. The form is composed by `tests/t2222_support.py`.
 """
 
