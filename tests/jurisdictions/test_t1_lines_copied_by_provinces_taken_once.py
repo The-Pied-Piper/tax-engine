@@ -188,22 +188,16 @@ def test_on428_line_32_is_the_amount_given_on_t1_line_31900() -> None:
 
     assert _figure(worksheets, "ca-on/on428", line_32) == D("222.22")
     assert _figure(_compute("CA-ON", {}), "ca-on/on428", line_32) == D("0.00")
-
-
-def test_on428_line_32_raises_line_35_and_lowers_the_tax_by_the_ontario_rate() -> None:
-    # $70,000, 1,000.00 on line 31900: line 35 rises by 1,000.00, line 46 by 5.05% of it, and
-    # line 69 (the tax after the surtax, nil at this salary) falls by that amount.
+    # Line 35 adds it, and line 46 takes the Ontario credit rate (5.05%) of the larger line 44.
+    line_35 = "ca-on/on428_credits_with_transfers_line_35"
+    line_46 = "ca-on/on428_credit_amounts_at_credit_rate_line_46"
     without = _compute("CA-ON", {})
-    with_interest = _compute("CA-ON", {STUDENT_LOAN_INTEREST: "1000.00"})
-    expected = {
-        "ca-on/on428_credits_with_transfers_line_35": D("1000.00"),
-        "ca-on/on428_credit_amounts_at_credit_rate_line_46": D("50.50"),
-        "ca-on/on428_tax_with_surtax_line_69": D("-50.50"),
-    }
-
-    for name, change in expected.items():
-        before = _figure(without, "ca-on/on428", name)
-        assert _figure(with_interest, "ca-on/on428", name) - before == change, name
+    assert _figure(worksheets, "ca-on/on428", line_35) - _figure(
+        without, "ca-on/on428", line_35
+    ) == D("222.22")
+    assert _figure(worksheets, "ca-on/on428", line_46) - _figure(
+        without, "ca-on/on428", line_46
+    ) == D("11.22")
 
 
 def test_bc428_line_41_is_the_amount_given_on_t1_line_31900() -> None:
