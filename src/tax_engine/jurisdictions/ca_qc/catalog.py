@@ -715,6 +715,19 @@ SOLIDARITY_CREDIT_AFTER_REDUCTION = AmountKind.declare(
 less the reduction and the QST component less the 3% reduction, so the credit never falls below
 the QST-only credit."""
 
+SOLIDARITY_AGE_18_OR_OLDER = CountKind.declare(
+    CATALOG, "solidarity_age_18_or_older", non_negative=True
+)
+"""The solidarity tax credit's age 18 test (Schedule D eligibility requirements): Quebec's
+`ca-qc/age_18_or_older` flag taken by `core/first_record_count`, 1 or 0, blank when the year is
+blank; not a line of the form."""
+
+SOLIDARITY_CREDIT_BEFORE_AGE_TEST = AmountKind.declare(
+    CATALOG, "solidarity_credit_before_age_test", non_negative=True
+)
+"""Solidarity tax credit after the reduction, before the age 18 test of Schedule D; the credit after
+the reduction is this figure times the flag; not a line of the form."""
+
 TP1_FOREST_PRODUCER_AVERAGING_LINE_276 = AmountKind.declare(
     CATALOG, "tp1_forest_producer_averaging_line_276", non_negative=True
 )
@@ -1068,6 +1081,19 @@ SCHEDULE_P_TAX_CREDITS_LINE_90 = AmountKind.declare(
 """Schedule P Part F line 90, "Add lines 88 and 89" (the supplement of line 60 and the work premium
 of line 87), "Tax credits respecting the work premium", rounded half-up to the cent. Carried to
 line 456 of the TP-1."""
+
+SCHEDULE_P_AGE_18_OR_OLDER = CountKind.declare(
+    CATALOG, "schedule_p_age_18_or_older", non_negative=True
+)
+"""The work premium's age 18 test: Quebec's `ca-qc/age_18_or_older` flag taken by
+`core/first_record_count`, 1 or 0, blank when the year is blank; not a line of the form."""
+
+SCHEDULE_P_TAX_CREDITS_BEFORE_AGE_TEST = AmountKind.declare(
+    CATALOG, "schedule_p_tax_credits_before_age_test", non_negative=True
+)
+"""Schedule P line 90 as the form adds it (lines 88 and 89), before the age 18 test of guide
+TP-1.G-V line 456 "Basic requirements"; line 90 is this figure times the flag; not a line of the
+form."""
 
 T1_LINE_48 = AmountKind.declare(CATALOG, "t1_line_48", non_negative=True)
 """Deduction for CPP or QPP enhanced contributions on employment income, 5005-R line 48 and line
@@ -1958,6 +1984,12 @@ of the year, 19 years of age or older, or you resided with your spouse or common
 child"): Quebec's `ca/age_19_or_older` flag, worked out once from the year of birth, taken by
 `core/first_record_count`: 1 or 0, blank when the year is blank. Quebec's flag takes no spouse or
 child answers; not a line of the form."""
+
+AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
+"""Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
+year of birth and the two optional answers (the work premium guide TP-1.G-V line 456 "Basic
+requirements" and Schedule D eligibility requirements): 1 or 0, blank when the year is blank; not a
+line of the form."""
 
 CWB_MAXIMUM_CLAIM = AmountKind.declare(CATALOG, "cwb_maximum_claim", non_negative=True)
 """Maximum benefit claim, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
@@ -3778,36 +3810,3 @@ MARGINAL_PPIP_UNDER_THRESHOLD_COUNT = CountKind.declare(
 )
 """The `ppip_premium` form's earnings test (1 while the PPIP insurable earnings are under $2,000),
 read into the return summary's own artifact, so the QPIP rate is 0 where line 91 is 0."""
-
-
-AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
-"""Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
-year of birth and the two optional answers (the work premium guide TP-1.G-V line 456 "Basic
-requirements" and Schedule D eligibility requirements): 1 or 0, blank when the year is blank; not a
-line of the form."""
-
-SCHEDULE_P_AGE_18_OR_OLDER = CountKind.declare(
-    CATALOG, "schedule_p_age_18_or_older", non_negative=True
-)
-"""The work premium's age 18 test: Quebec's `ca-qc/age_18_or_older` flag taken by
-`core/first_record_count`, 1 or 0, blank when the year is blank; not a line of the form."""
-
-SCHEDULE_P_TAX_CREDITS_BEFORE_AGE_TEST = AmountKind.declare(
-    CATALOG, "schedule_p_tax_credits_before_age_test", non_negative=True
-)
-"""Schedule P line 90 as the form adds it (lines 88 and 89), before the age 18 test of guide
-TP-1.G-V line 456 "Basic requirements"; line 90 is this figure times the flag; not a line of the
-form."""
-
-SOLIDARITY_AGE_18_OR_OLDER = CountKind.declare(
-    CATALOG, "solidarity_age_18_or_older", non_negative=True
-)
-"""The solidarity tax credit's age 18 test (Schedule D eligibility requirements): Quebec's
-`ca-qc/age_18_or_older` flag taken by `core/first_record_count`, 1 or 0, blank when the year is
-blank; not a line of the form."""
-
-SOLIDARITY_CREDIT_BEFORE_AGE_TEST = AmountKind.declare(
-    CATALOG, "solidarity_credit_before_age_test", non_negative=True
-)
-"""Solidarity tax credit after the reduction, before the age 18 test of Schedule D; the credit after
-the reduction is this figure times the flag; not a line of the form."""
