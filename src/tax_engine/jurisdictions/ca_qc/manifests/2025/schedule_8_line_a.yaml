@@ -91,7 +91,7 @@ capabilities:
     produces:
       output: ca/cpp_months_by_whole_year_conditions
   - name: core/lesser_of_counts
-    title: "Number of months that CPP applied"
+    title: "Number of months that QPP applied"
     reference: "A"
     unit: core/months
     consumes:

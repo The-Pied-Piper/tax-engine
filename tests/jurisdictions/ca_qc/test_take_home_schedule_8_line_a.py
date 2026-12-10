@@ -102,7 +102,7 @@ def test_the_part_has_one_step_for_each_condition_and_ends_at_line_a() -> None:
         },
         {
             "name": "core/lesser_of_counts",
-            "title": "Number of months that CPP applied",
+            "title": "Number of months that QPP applied",
             "reference": "A",
             "unit": "core/months",
             "consumes": {
