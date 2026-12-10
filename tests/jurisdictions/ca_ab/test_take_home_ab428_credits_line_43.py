@@ -1,15 +1,16 @@
 """AB428 (2025) line 43, add lines 39 to 42, from the salary alone, real parts.
 
 Form text (Form AB428, CRA 5009-c-25e.txt, read 2026-11-12): "Line 43: Add lines 39 to 42. = ^".
-Lines 40 and 42 are not built; line 41, "Your unused tuition and education amounts (attach
+Line 42 is not built; line 40, "Interest paid on your student loans", is a record total of the T1
+export (0 for a salary-only filer); line 41, "Your unused tuition and education amounts (attach
 Schedule AB(S11))", is an optional input, blank for a salary-only filer. Line 43 is one core/sum
-over line 39 and the rounded line 41 (`ca-ab/ab428_unused_tuition_rounded_line_41`, the line 41
-step's output, #831), as Ontario line 44 is; the rounded line 41 is never blank, so line 43 has
-no blank rule.
+over line 39, line 40 and the rounded line 41 (`ca-ab/ab428_unused_tuition_rounded_line_41`,
+the line 41 step's output), as Ontario line 44 is; neither is ever blank, so line 43 has no
+blank rule.
 
 The test composes the T1 employment income form, the real Schedule 8 and T2204 parts, the real
 line 16, line 25, line 27, line 29, line 32, line 33, line 36 and line 39 parts, the line 34
-inputs part, the line 41 input part, the line 41 step part and the new
+inputs part, the line 40 part, the line 41 input part, the line 41 step part and the new
 `ab428_credits_line_43.yaml`, and types in only the salary (and, in one test, line 41). The form
 declaration is made up here, exporting only line 43. The figures are hand-computed from the
 printed forms (not a CRA example): line 39 is 23,467.75, 26,692.23 and 26,756.58 at the two
@@ -43,6 +44,7 @@ from tax_engine.jurisdictions.ca_ab.catalog import (
     AB428_CREDITS_SUBTOTAL_LINE_43,
     AB428_UNUSED_TUITION_LINE_41,
 )
+from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_ab.support import (
     alberta_capabilities,
@@ -75,7 +77,7 @@ FORM = dedent("""\
     """)
 
 # salary, line 43: line 39 (23,467.75 and 26,756.58, as the line 39 test pins) plus line
-# 41, blank and read as 0; lines 40 and 42 are not built.
+# 41 and line 40, both 0 when not given; line 42 is not built.
 CASES = [("20000", "23467.75"), ("200000", "26756.58")]
 
 
@@ -99,6 +101,7 @@ def _part_files() -> Iterator[Path]:
     yield ALBERTA_PARTS / "ab428_credits_line_34.yaml"
     yield ALBERTA_PARTS / "ab428_credits_line_36.yaml"
     yield ALBERTA_PARTS / "ab428_credits_line_39.yaml"
+    yield ALBERTA_PARTS / "ab428_credits_line_40.yaml"
     yield ALBERTA_PARTS / "ab428_line_41_input.yaml"
     yield ALBERTA_PARTS / "ab428_credits_line_41.yaml"
     yield LINE_PART
@@ -152,6 +155,15 @@ def test_line_43_adds_line_41_rounded_to_the_cent(tmp_path: Path) -> None:
     assert sheet.get(AB428_CREDITS_SUBTOTAL_LINE_43).value == D("26792.24")
 
 
+def test_line_43_adds_line_40_the_student_loan_interest(tmp_path: Path) -> None:
+    # T1 line 31900 is asked once as `ca/student_loan_interest`, and line 40 is that amount.
+    kind = artifact_kinds().kind("ca/student_loan_interest")
+    assert isinstance(kind, AmountKind)
+    sheet = _sheet(tmp_path, "70000", Artifact(kind, D("500.00")))
+
+    assert sheet.get(AB428_CREDITS_SUBTOTAL_LINE_43).value == D("27192.23")
+
+
 def _part() -> dict[str, Any]:
     part = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
     assert isinstance(part, dict)
@@ -173,6 +185,7 @@ def test_the_part_names_the_form_and_has_one_sum_step_like_ontario_line_44() -> 
         "consumes": {
             "parts": [
                 "ca-ab/ab428_credits_subtotal_line_39",
+                "ca-ab/ab428_student_loan_interest_line_40",
                 "ca-ab/ab428_unused_tuition_rounded_line_41",
             ]
         },

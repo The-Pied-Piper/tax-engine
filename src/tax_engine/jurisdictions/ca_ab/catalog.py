@@ -113,6 +113,13 @@ AB428_CPP_CONTRIBUTIONS_LINE_27 = AmountKind.declare(
 """CPP or QPP contributions, AB428 line 27 and line 58240 "Amount from line 30800 of your return": a
 copy of Schedule 8 line 25, the CPP base contributions on the return."""
 
+AB428_STUDENT_LOAN_INTEREST_LINE_40 = AmountKind.declare(
+    CATALOG, "ab428_student_loan_interest_line_40", non_negative=True
+)
+"""Interest paid on your student loans, AB428 line 40 (line 58520) "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
+
 AB428_UNUSED_TUITION_LINE_41 = AmountKind.declare(
     CATALOG, "ab428_unused_tuition_line_41", non_negative=True
 )
@@ -437,8 +444,9 @@ disability amounts) are not built, so the sum reads line 36 alone."""
 AB428_CREDITS_SUBTOTAL_LINE_43 = AmountKind.declare(
     CATALOG, "ab428_credits_subtotal_line_43", non_negative=True
 )
-"""Credits subtotal, AB428 line 43 "Line 43: Add lines 39 to 42. = ^": lines 40 and 42 are not
-built, so the sum adds line 39 and the line 41 unused tuition and education amounts."""
+"""Credits subtotal, AB428 line 43 "Line 43: Add lines 39 to 42. = ^": line 42 is not
+built, so the sum adds line 39, the line 40 student loan interest and the line 41 unused tuition and
+education amounts."""
 
 AB428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
     CATALOG, "ab428_bracket_lower_bound_line_3", non_negative=True
