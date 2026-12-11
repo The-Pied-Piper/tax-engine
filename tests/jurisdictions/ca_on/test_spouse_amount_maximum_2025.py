@@ -1,7 +1,7 @@
-"""The 2025 `ca-on/spouse_amount_maximum` dataset, Form ON428 (5006-c-25e.txt):
-Line 13 "(maximum $10,823)", the printed figure,
-claimed whole (the `credit` kind). Rounds half-up to the cent, the project's choice, as the form
-states no rounding rule.
+"""The 2025 `ca-on/spouse_amount_maximum` dataset, Form ON428 (5006-c-25e.txt),
+Line 13 "(maximum $10,823)": the printed
+figure, claimed whole (the `credit` kind). Rounds half-up to the cent, the project's choice, as the
+form states no rounding rule.
 """
 
 from __future__ import annotations
@@ -17,12 +17,24 @@ D = Decimal
 SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
+FAMILY = "ca-on/spouse_amount_maximum"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.txt"
+YEAR = 2025
 
 
 def test_2025_spouse_amount_maximum_is_10823() -> None:
-    data = SOURCE.get("ca-on/spouse_amount_maximum", 2025, CREDIT)
+    data = SOURCE.get(FAMILY, YEAR, CREDIT)
 
     assert data.values == Credit(amount=D("10823"))
+
+
+def test_2025_spouse_amount_maximum_rounds_half_up_to_the_cent() -> None:
+    data = SOURCE.get(FAMILY, YEAR, CREDIT)
+
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
+
+
+def test_2025_spouse_amount_maximum_cites_the_form() -> None:
+    data = SOURCE.get(FAMILY, YEAR, CREDIT)
+
     assert data.sources == (CRA_FORM_TEXT,)
