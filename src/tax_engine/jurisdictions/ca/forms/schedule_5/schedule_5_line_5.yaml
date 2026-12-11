@@ -6,7 +6,8 @@
 # form prints, for the shared take-home marginal rate form, which needs a figure that is never blank to
 # tell whether an amount is still claimed (as `ca/age_amount_claimed` is for the age amount). core/sum
 # reads the blank as 0 and rounds once, half-up to the cent, through the shared `ca/cent_rounding`
-# dataset. T1 line 79 does not read it: it copies line 5 as the form prints it.
+# dataset. T1 line 79 reads it, so a filer with no partner net income has a line 79 of 0.00, as a
+# blank line on the paper form is.
 form:
   name: ca/schedule_5
 capabilities:
@@ -24,6 +25,7 @@ capabilities:
     produces:
       output: ca/spouse_amount_line_30300
   - name: core/sum
+    title: "Spouse or common-law partner amount"
     unit: ca/cad
     params:
       rounding: ca/cent_rounding

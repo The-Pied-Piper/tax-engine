@@ -31,6 +31,7 @@ def test_the_part_declares_the_form_line() -> None:
         },
         {
             "name": "core/sum",
+            "title": "Spouse or common-law partner amount",
             "unit": "ca/cad",
             "params": {"rounding": "ca/cent_rounding"},
             "consumes": {"parts": ["ca/spouse_amount_line_30300"]},

@@ -5,7 +5,7 @@ Line 84 is "Add lines 77 to 83." (T1 General 5006-R, CRA 5006-R-25E, confirmed).
 basic personal amount, line 30000
 (`ca/basic_personal_amount`), read directly as a real part. Line 78, the age amount, is 0 with no
 year of birth, and line 79 (line 30300, the spouse or common-law partner amount, a copy of
-Schedule 5 line 5) is blank without a partner net income and read as 0 by the sum. Lines 80 to 83
+Schedule 5 line 5) is 0 without a partner net income. Lines 80 to 83
 are 0 for the take-home filer (salary the only income, basic credits only), so they are left out.
 Line 84 is therefore one `core/sum` over lines 77, 78 and 79, rounded half-up to the cent with the
 shared `ca/cent_rounding` dataset, and produces
@@ -151,12 +151,12 @@ def test_line_84_adds_line_30300_when_the_partner_net_income_is_given(
     assert sheet.get(kinds.kind(LINE_84)).value == D("32258.00")
 
 
-def test_line_79_is_blank_when_no_partner_net_income_is_given(
+def test_line_79_is_zero_when_no_partner_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
 
-    assert sheet.get(bundled_kinds().kind(LINE_79)).is_blank
+    assert sheet.get(bundled_kinds().kind(LINE_79)).value == D("0.00")
 
 
 def test_the_line_84_kind_is_registered_and_non_negative() -> None:

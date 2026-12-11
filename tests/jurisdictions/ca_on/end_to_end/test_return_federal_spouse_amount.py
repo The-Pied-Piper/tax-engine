@@ -79,7 +79,7 @@ def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_move
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
     assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).is_blank
-    assert t1.get(kinds.kind("ca/spouse_amount_line_79")).is_blank
+    assert t1.get(kinds.kind("ca/spouse_amount_line_79")).value == D("0.00")
     assert t1.get(kinds.kind("ca/credit_amounts_line_84")).value == D("16129.00")
     assert t1.get(kinds.kind("ca/total_payable")).value == D("11497.09")
 

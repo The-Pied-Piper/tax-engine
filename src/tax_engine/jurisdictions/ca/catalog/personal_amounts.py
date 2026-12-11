@@ -346,8 +346,8 @@ reads (`schedule_5_line_5.yaml`)."""
 
 SPOUSE_AMOUNT_LINE_79 = AmountKind.declare(CATALOG, "spouse_amount_line_79", non_negative=True)
 """Spouse or common-law partner amount, T1 line 79 and line 30300 "Spouse or common-law partner
-amount (complete Schedule 5)": a copy of Schedule 5 line 5, blank where that is blank; line 84 reads
-a blank as 0."""
+amount (complete Schedule 5)": a copy of Schedule 5 line 5 read as 0 where it is blank, which line
+84 adds."""
 
 ELIGIBLE_DEPENDANTS = CountKind.declare(CATALOG, "eligible_dependants", non_negative=True)
 """Number of eligible dependants claimed for, T1 line 80 (line 30400) "Amount for an eligible
