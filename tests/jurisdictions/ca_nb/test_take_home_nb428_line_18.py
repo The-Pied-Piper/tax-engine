@@ -64,9 +64,6 @@ NB_PART_NAMES = (
     "nb428_line_14.yaml",
     "nb428_line_15.yaml",
     "nb428_line_16.yaml",
-    "nb428_line_14.yaml",
-    "nb428_line_15.yaml",
-    "nb428_line_16.yaml",
     "nb428_line_18.yaml",
 )
 
