@@ -72,7 +72,7 @@ LINE_24 = "ca-nl/nl428_infirm_dependants_amount_line_24"
 LINES = [LINE_16, LINE_17, LINE_20, LINE_23, LINE_24]
 OPTIONAL_LINES = [LINE_20, LINE_23, LINE_24]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
-DEPENDANT_NET_INCOME = "ca-nl/nl428_eligible_dependant_net_income_line_22"
+DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
 )
@@ -85,7 +85,8 @@ NL_PART_NAMES = (
     "nl428_credits_line_18.yaml",
     "nl428_credits_line_19.yaml",
     "nl428_credits_line_20.yaml",
-    "nl428_credits_line_22_input.yaml",
+    "nl428_credits_line_21.yaml",
+    "nl428_credits_line_22.yaml",
     "nl428_credits_line_23.yaml",
     "nl428_credits_line_24_input.yaml",
     "nl428_credits_line_25.yaml",
