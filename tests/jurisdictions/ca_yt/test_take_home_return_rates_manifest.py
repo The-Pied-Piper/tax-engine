@@ -105,7 +105,15 @@ def test_the_basic_personal_amount_and_age_amount_terms_read_the_t1_amounts_and_
             "ca-yt/marginal_yukon_rate_after_credits",
             "ca-yt/marginal_yukon_bpa_credit_rate",
             "ca-yt/marginal_yukon_age_credit_rate",
+            "ca-yt/marginal_yukon_spouse_credit_rate",
         ]
+    }
+    assert by_output["ca-yt/marginal_spouse_amount_claimed"]["consumes"] == {
+        "records": "ca/schedule_5.spouse_amount_claimed"
+    }
+    assert by_output["ca-yt/marginal_yukon_spouse_credit_rate"]["consumes"] == {
+        "base": "ca-yt/marginal_yukon_bpa_credit_rate",
+        "rate": "ca-yt/marginal_spouse_amount_gate",
     }
     # The two terms come before the sum they are parts of, and the line 79 gate multiplies the sum.
     for term in ("ca-yt/marginal_yukon_bpa_credit_rate", "ca-yt/marginal_yukon_age_credit_rate"):
