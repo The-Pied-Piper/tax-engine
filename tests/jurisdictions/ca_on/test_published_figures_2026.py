@@ -36,6 +36,8 @@ FIGURES: list[tuple[str, ParameterKind[Any], str]] = [
     ("age_maximum", CREDIT, "6342"),
     ("spouse_amount_base", CREDIT, "12132.00"),
     ("spouse_amount_maximum", CREDIT, "11029"),
+    ("eligible_dependant_amount_base", CREDIT, "12132.00"),
+    ("eligible_dependant_amount_maximum", CREDIT, "11029"),
 ]
 
 

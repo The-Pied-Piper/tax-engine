@@ -8,14 +8,16 @@ and line 84 adds it to lines 77 and 78. A blank line 4 is no claim. The form all
 
 Hand-computed, as the spouse amount: the basic personal amount is 16,129.00 at a $70,000 salary, so
 a dependant net income of 0 gives line 5 of 16,129.00, line 84 of 32,258.00 and a total payable of
-9,158.39 against 11,497.09 without it; a dependant net income of 5,000 gives line 5 of 11,129.00 and
-a total payable of 9,158.39 + 5,000 x 14.5% = 9,883.39.
+8,611.83 against 11,497.09 without it (the same figure as the spouse amount, since the Ontario
+amount for an eligible dependant, ON428 line 16, is claimed too and takes a further 546.56 off the
+Ontario tax); a dependant net income of 5,000 gives line 5 of 11,129.00 and a total payable of
+9,534.69.
 
 The rates. The amount starts from the basic personal amount, so inside the taper (net income 177,882
 to 253,414) it falls with each dollar of salary at the same rate, 1,591 / 75,532, and each dollar of
 that fall is tax at 14.5%: a $200,000 salary with a dependant of 0 has a marginal rate of 0.4858
 against 0.4828 without. At $70,000 the amount does not fall, so the marginal rate stays 0.3434, and
-the average rate is 0.2028.
+the average rate is 0.1949.
 """
 
 from __future__ import annotations
@@ -50,8 +52,8 @@ def _sheets(salary: str, given_figures: dict[str, str]) -> TaxCalculationResult:
 @pytest.mark.parametrize(
     ("dependant", "line_5", "line_84", "total_payable"),
     [
-        ("0", "16129.00", "32258.00", "9158.39"),
-        ("5000", "11129.00", "27258.00", "9883.39"),
+        ("0", "16129.00", "32258.00", "8611.83"),
+        ("5000", "11129.00", "27258.00", "9534.69"),
         ("20000", "0.00", "16129.00", "11497.09"),
     ],
 )
@@ -106,7 +108,7 @@ def _rates(salary: str, dependant: str | None) -> tuple[Decimal, Decimal]:
 
 
 def test_the_rates_at_70000_with_a_dependant_of_zero() -> None:
-    assert _rates("70000", "0") == (D("0.2028"), D("0.3434"))
+    assert _rates("70000", "0") == (D("0.1949"), D("0.3434"))
 
 
 def test_the_marginal_rate_counts_the_fall_of_the_dependant_amount_inside_the_taper() -> None:
@@ -122,4 +124,5 @@ def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes
         TakeHomeRequest(ONTARIO, 2025, D("200100"), inputs={DEPENDANT: D("0")})
     )
 
-    assert (high.income_tax - low.income_tax) / 100 == D("0.4858")
+    # The tax is in whole cents, so a $100 raise can differ from the rate by one in 10,000.
+    assert abs((high.income_tax - low.income_tax) / 100 - D("0.4858")) <= D("0.0001")
