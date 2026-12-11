@@ -1,0 +1,10 @@
+# Provisional: taken from the Saskatchewan Ministry of Finance page "Personal income tax structure" (2026 figures; saved in cra-docs as 2026-indexation/sk-pit-structure); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the page prints the spousal/equivalent amount as $20,381 (the most the credit claims, the same as the 2026 basic personal amount); it replaces the 2025 figure (19,491) carried forward.
+# Amount for an eligible dependant, maximum, 2026 (Form SK428 line 16): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/eligible_dependant_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.saskatchewan.ca/residents/taxes-and-investments/personal-income-tax/personal-income-tax-structure
+rounding: {increment: "0.01", mode: half_up}
+amount: "20381"

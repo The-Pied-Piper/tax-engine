@@ -1,10 +1,11 @@
 """BC428 (2025) line 25, the credits subtotal, as the BC take-home manifest parts wire it.
 
 Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 25: Add lines 16, 17, 20, 23 and 24."
-Lines 23 and 24 (eligible dependant and caregiver amounts) are not built. A salary-only single
+Line 24 (the caregiver amount) is not built. A salary-only single
 filer under 65 has no age amount and gives no partner net income, so only line 16, the basic
 personal amount (12,932.00), contributes, at every salary; a partner net income adds line 20, the
-spouse or common-law partner amount, read as 0 where it is blank. Alberta's line 25 is the
+spouse or common-law partner amount, and a dependant net income adds line 23, the amount for an
+eligible dependant, each read as 0 where it is blank. Alberta's line 25 is the
 analogue (`ab428_line_25.yaml`). The figures are hand-computed from the printed form (not a CRA
 example).
 
@@ -60,6 +61,9 @@ AGE_PARTS = (
     "bc428_line_18.yaml",
     "bc428_line_19.yaml",
     "bc428_line_20.yaml",
+    "bc428_line_21.yaml",
+    "bc428_line_22.yaml",
+    "bc428_line_23.yaml",
 )
 
 HEADER = dedent("""\
@@ -77,6 +81,7 @@ FORM = dedent("""\
         - ca-bc/basic_personal_amount
         - ca-bc/bc428_age_amount_line_17
         - ca-bc/bc428_spouse_amount_line_20
+        - ca-bc/bc428_eligible_dependant_amount_line_23
         - ca-bc/bc428_subtotal_line_25
     """)
 
@@ -112,11 +117,20 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def line_25(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+def line_25(
+    tmp_path: Path, salary: str, partner: str | None = None, dependant: str | None = None
+) -> Decimal:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(
             Artifact(british_columbia_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
+    if dependant is not None:
+        given.append(
+            Artifact(
+                british_columbia_kinds().kind("ca/eligible_dependant_net_income_line_4"),
+                D(dependant),
+            )
         )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025, tuple(given))
@@ -138,3 +152,13 @@ def test_line_25_adds_the_spouse_amount_of_line_20(
     tmp_path: Path, partner: str, total: str
 ) -> None:
     assert line_25(tmp_path, "70000", partner) == D(total)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "total"),
+    [("0", "24005.00"), ("5000", "20113.00"), ("13000", "12932.00")],
+)
+def test_line_25_adds_the_dependant_amount_of_line_23(
+    tmp_path: Path, dependant: str, total: str
+) -> None:
+    assert line_25(tmp_path, "70000", dependant=dependant) == D(total)
