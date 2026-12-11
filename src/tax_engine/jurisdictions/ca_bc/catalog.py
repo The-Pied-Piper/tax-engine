@@ -24,9 +24,38 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 """Basic personal amount, BC428 line 16 (line 58040) "Basic personal amount Claim $12,932": the
 amount claimed, the first part of the total of the British Columbia credit amounts."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, BC428 line 18 "Base amount 12,181.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""The printed maximum of line 20, BC428 line 20 "(maximum $11,073)"
+(`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
+
+BC428_SPOUSE_NET_INCOME_LINE_19 = AmountKind.declare(
+    CATALOG, "bc428_spouse_net_income_line_19", non_negative=False
+)
+"""Spouse's or common-law partner's net income, BC428 line 19 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+BC428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_20 = AmountKind.declare(
+    CATALOG, "bc428_spouse_amount_before_maximum_line_20", non_negative=True
+)
+"""BC428 line 20 "Line 18 minus line 19 (if negative, enter "0")" before the printed maximum:
+line 18 less line 19, not below zero; blank where line 19 is blank."""
+
+BC428_SPOUSE_AMOUNT_LINE_20 = AmountKind.declare(
+    CATALOG, "bc428_spouse_amount_line_20", non_negative=True
+)
+"""Spouse or common-law partner amount, BC428 line 20 (line 58120) "Line 18 minus line 19 (if
+negative, enter "0") (maximum $11,073)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 25."""
+
 BC428_SUBTOTAL_LINE_25 = AmountKind.declare(CATALOG, "bc428_subtotal_line_25", non_negative=True)
 """Subtotal of credit amounts, BC428 line 25 "Line 25: Add lines 16, 17, 20, 23 and 24.": the sum of
-those lines, here the basic personal amount (line 16) alone."""
+those lines, here the basic personal amount (line 16), the age amount (line 17) and the spouse or
+common-law partner amount (line 20)."""
 
 BC428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "bc428_age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the year, read from the T1's `ca/age_65_or_older` (worked out once

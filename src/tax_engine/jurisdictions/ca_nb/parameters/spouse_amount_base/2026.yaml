@@ -1,0 +1,10 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 2025 amount 11,550 x 1.02 (New Brunswick's 2026 indexation factor, as for its 2026 basic personal amount and age amount) = 11,781.00, rounded to the nearest dollar, halves up, = 11781.00.
+# Spouse or common-law partner amount, base, 2026 (Form NB428 line 11): "Line 11: Base amount 11,550.00" (2025 text). Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nb/spouse_amount_base
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "11781.00"

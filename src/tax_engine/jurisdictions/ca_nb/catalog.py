@@ -60,11 +60,40 @@ NB428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """NB428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet NB428)
 (maximum $6,037)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, NB428 line 11 "Base amount 11,550.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""The printed maximum of line 13, NB428 line 13 "(maximum $10,499)"
+(`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
+
+NB428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "nb428_spouse_net_income_line_12", non_negative=False
+)
+"""Spouse's or common-law partner's net income, NB428 line 12 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+NB428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
+    CATALOG, "nb428_spouse_amount_before_maximum_line_13", non_negative=True
+)
+"""NB428 line 13 "Line 11 minus line 12 (if negative, enter "0")" before the printed maximum:
+line 11 less line 12, not below zero; blank where line 12 is blank."""
+
+NB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "nb428_spouse_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, NB428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0") (maximum $10,499)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 18."""
+
 NB428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_18", non_negative=True
 )
 """New Brunswick credits subtotal, NB428 line 18 "Add lines 9, 10, 13, 16, and 17.": the sum of the
-personal amounts claimed, here the basic personal amount alone."""
+personal amounts claimed: the basic personal amount, the age amount and the spouse or common-law
+partner amount (blank where no partner net income is given, read as 0)."""
 
 NB428_CPP_CONTRIBUTIONS_LINE_19 = AmountKind.declare(
     CATALOG, "nb428_cpp_contributions_line_19", non_negative=True

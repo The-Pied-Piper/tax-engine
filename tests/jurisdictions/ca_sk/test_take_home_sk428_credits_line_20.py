@@ -2,10 +2,10 @@
 
 Form text (Form SK428, CRA 5008-c-25e.txt): "Line 20: Add lines 9, 10, 13, and 16 to 19. =". Lines
 10 and 19 (age amount and senior supplementary amount) are 0.00 unless the filer gives a year of
-birth of 1960 or earlier, and 13 and 16 to 18 are blank, so for a salary-only filer only line 9,
-the basic
-personal amount (19,491.00), contributes, at every salary. The form prints no label for line 20, so
-the step has no title.
+birth of 1960 or earlier, and 13 (the spouse or common-law partner amount) is blank without a
+partner net income and read as 0, and 16 to 18 are not built, so for a salary-only filer only
+line 9, the basic personal amount (19,491.00), contributes, at every salary. The form prints no
+label for line 20, so the step has no title.
 
 The test composes the T1 employment income form, the real line 9 part
 (`sk428_credits_line_9.yaml`) and the real line part (`sk428_credits_line_20.yaml`), and types in
@@ -72,6 +72,7 @@ FORM = dedent("""\
 # the input part, as the real parts have them.
 T1_PARTS = (
     *form_parts(
+        "schedule_5",
         "schedule_8",
         "t2204",
         "t1_employment_income",
@@ -89,6 +90,9 @@ PARTS = [
             "sk428_credits_line_10_worksheet_lines_1_to_3.yaml",
             "sk428_credits_line_10_worksheet_lines_4_to_7.yaml",
             "sk428_credits_line_10.yaml",
+            "sk428_credits_line_11.yaml",
+            "sk428_credits_line_12.yaml",
+            "sk428_credits_line_13.yaml",
             "sk428_credits_line_19.yaml",
         )
     ),
@@ -156,7 +160,7 @@ def _step() -> dict[str, Any]:
     return step
 
 
-def test_the_part_is_one_untitled_sum_step_over_lines_9_10_and_19() -> None:
+def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_and_19() -> None:
     assert _step() == {
         "name": "core/sum",
         "reference": "20",
@@ -166,9 +170,11 @@ def test_the_part_is_one_untitled_sum_step_over_lines_9_10_and_19() -> None:
             "parts": [
                 "ca-sk/basic_personal_amount",
                 "ca-sk/sk428_age_amount_line_10",
+                "ca-sk/sk428_spouse_amount_line_13",
                 "ca-sk/sk428_senior_supplementary_amount_line_19",
             ]
         },
+        "blank": {"ca-sk/sk428_spouse_amount_line_13": "0"},
         "produces": {"output": KIND},
     }
 
