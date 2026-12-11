@@ -2707,7 +2707,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 101
+    "lines": 109
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2726,7 +2726,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "e3664cf281674d40a53ded6b4f3dc976b7462645e941b67fb5c40f142ac65858"
+  "trace_sha256": "42f61f832383f20731c1c32fe455428312bf3785edf15ef14655ed7dfe635998"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2913,7 +2913,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 101
+    "lines": 109
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2932,7 +2932,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "6b1902f0b69a4b37b39f19834b2079f76bb1ae50a1b6d1700720a5ef2f86f9d9"
+  "trace_sha256": "4116f329d806ab53df12932ef17291d8a346c0f50dcd93cdbaddfa32f505b0b4"
  },
  {
   "jurisdiction": "CA-NS",

@@ -1,9 +1,9 @@
 """NS428 (2025) line 19, add lines 9 to 18, from the salary alone, real parts.
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF; its text version matches
-on these lines): "Add lines 9 to 18." Lines 10 to 18 are blank claims outside the salary-only
-scope and are not built, so the sum has one part, line 9 (a sum with one part, as Saskatchewan's
-line 20 and Newfoundland and Labrador's line 25 are).
+on these lines): "Add lines 9 to 18." The sum reads line 9 (basic personal amount), line 10 (age
+amount) and line 13 (spouse or common-law partner amount, blank where no partner net income is
+given and read as 0). Lines 14 to 18 are not built.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_ns.catalog import NS428_CREDITS_SUBTOTAL_LINE_19
+from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_ns.support import (
     nova_scotia_capabilities,
@@ -44,6 +45,7 @@ NS_PARTS = Path(tax_engine.jurisdictions.ca_ns.__file__).parent / "manifests" / 
 LINE_PART = NS_PARTS / "ns428_line_19.yaml"
 IDENTIFIER = "ca-ns/ns428_credits_subtotal_line_19"
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
@@ -56,6 +58,9 @@ NS_PART_NAMES = (
     "ns428_line_10_worksheet_lines_1_to_3.yaml",
     "ns428_line_10_worksheet_lines_4_to_7.yaml",
     "ns428_line_10.yaml",
+    "ns428_line_11.yaml",
+    "ns428_line_12.yaml",
+    "ns428_line_13.yaml",
     "ns428_line_19.yaml",
 )
 
@@ -106,11 +111,12 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _value(tmp_path: Path, salary: str) -> Decimal:
+def _value(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = _service(tmp_path).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-NS"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
-        )
+        TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-ns/ns428"]
     return D(sheet.get(nova_scotia_kinds().kind(IDENTIFIER)).value)
@@ -122,6 +128,15 @@ CASES = [("20000", "11744.00"), ("200000", "11744.00")]
 @pytest.mark.parametrize(("salary", "expected"), CASES)
 def test_line_19_at_the_salary(tmp_path: Path, salary: str, expected: str) -> None:
     assert _value(tmp_path, salary) == D(expected)
+
+
+@pytest.mark.parametrize(
+    ("partner", "expected"), [("0", "23488.00"), ("5000", "19362.00"), ("20000", "11744.00")]
+)
+def test_line_19_adds_the_partner_amount_line_13_gives(
+    tmp_path: Path, partner: str, expected: str
+) -> None:
+    assert _value(tmp_path, "70000", partner) == D(expected)
 
 
 def _part() -> dict[str, Any]:
@@ -150,6 +165,13 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
         "reference": "19",
         "unit": "ca/cad",
         "params": {"rounding": "ca-ns/cent_rounding"},
-        "consumes": {"parts": ["ca-ns/basic_personal_amount", "ca-ns/ns428_age_amount_line_10"]},
+        "consumes": {
+            "parts": [
+                "ca-ns/basic_personal_amount",
+                "ca-ns/ns428_age_amount_line_10",
+                "ca-ns/ns428_spouse_amount_line_13",
+            ]
+        },
+        "blank": {"ca-ns/ns428_spouse_amount_line_13": "0"},
         "produces": {"output": IDENTIFIER},
     }
