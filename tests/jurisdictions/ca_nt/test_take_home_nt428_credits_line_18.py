@@ -2,16 +2,16 @@
 
 Form text (Form NT428, CRA 5012-c-25e.txt): "Line 18: Add lines 9, 10, 13, 16, and 17." Line 9 is
 the basic personal amount (17,842.00). Line 10 is the age amount, 0.00 for a filer born in 1961 or
-later (or with no year of birth); line 13 is blank without a partner net income, and lines 16 and
-17 are optional inputs a salary-only filer leaves blank, so the sum reads each blank as 0 and line
-18 is 17,842.00 at every salary. The form prints no label for line 18, so the step has no title.
+later (or with no year of birth); lines 13 and 16 are blank without a partner or dependant net
+income, and line 17 is an optional input a salary-only filer leaves blank, so the sum reads each
+blank as 0 and line 18 is 17,842.00 at every salary. The form prints no label for line 18, so the
+step has no title.
 
-The test builds the engine over the real parts of line 9, of line 10, of lines 11 to 13, of the two
-inputs and of line 18 (and the T1 employment income form that owns the salary), through the shared
-`take_home_service` fixture, under a test-local header and form declaration. Figures
-hand-computed: 17,842.00 alone; a partner net income of 0 adds line 13 of 17,842.00; lines 16 and 17
-given as 2,000.20 and 3,000.30 add 5,000.50; born 1950 at $20,000 the age amount is 8,727.00, so
-26,569.00.
+The test builds the engine over the real parts of line 9, of line 10, of lines 11 to 16, of the
+line 17 input and of line 18 (and the T1 employment income form that owns the salary), through the
+shared `take_home_service` fixture, under a test-local header and form declaration. Figures
+hand-computed: 17,842.00 alone; a partner or dependant net income of 0 adds 17,842.00; line 17
+given as 1,234.56 adds 1,234.56; born 1950 at $20,000 the age amount is 8,727.00, so 26,569.00.
 """
 
 from __future__ import annotations
@@ -44,8 +44,9 @@ LINES = [
     "ca-nt/nt428_eligible_dependant_amount_line_16",
     "ca-nt/nt428_infirm_dependants_amount_line_17",
 ]
-OPTIONAL_LINES = LINES[3:]
+OPTIONAL_LINES = LINES[4:]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
     "nt428_credits_line_9.yaml",
@@ -55,7 +56,9 @@ PARTS = (
     "nt428_credits_line_11.yaml",
     "nt428_credits_line_12.yaml",
     "nt428_credits_line_13.yaml",
-    "nt428_credits_line_16_input.yaml",
+    "nt428_credits_line_14.yaml",
+    "nt428_credits_line_15.yaml",
+    "nt428_credits_line_16.yaml",
     "nt428_credits_line_17_input.yaml",
     PART_NAME,
 )
@@ -96,11 +99,23 @@ def test_a_partner_net_income_adds_line_13_into_line_18(
     assert value(sheet, IDENTIFIER) == D(total)
 
 
-def test_line_18_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30"], strict=True))
-    given[PARTNER_NET_INCOME] = "17000"
+@pytest.mark.parametrize(("dependant", "total"), [("0", "35684.00"), ("5000", "30684.00")])
+def test_a_dependant_net_income_adds_line_16_into_line_18(
+    take_home_service: TakeHomeService, dependant: str, total: str
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {DEPENDANT_NET_INCOME: dependant})
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("23684.50")
+    assert value(sheet, IDENTIFIER) == D(total)
+
+
+def test_line_18_adds_every_line_together(take_home_service: TakeHomeService) -> None:
+    given = {
+        OPTIONAL_LINES[0]: "3000.30",
+        PARTNER_NET_INCOME: "17000",
+        DEPENDANT_NET_INCOME: "17000",
+    }
+
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("22526.30")
 
 
 def test_line_18_adds_the_age_amount_for_a_filer_born_in_1950(
