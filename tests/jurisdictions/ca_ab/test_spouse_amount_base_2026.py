@@ -1,4 +1,4 @@
-"""The 2026 `ca-ab/spouse_amount_base` dataset: the Alberta spouse or common-law partner amount base.
+"""The 2026 `ca-ab/spouse_amount_base` dataset: the spouse amount base.
 
 The 2026 Form AB428 text is not yet published, so the figure is carried from the 2026 basic personal
 amount (T4127 Table 8.2, Alberta row, 22,769), as the 2025 base (22,323.00) is the 2025 basic
