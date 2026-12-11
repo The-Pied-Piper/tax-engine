@@ -42,7 +42,9 @@ PARTS = (
     "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
     "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
     "nu428_credits_line_10.yaml",
-    "nu428_credits_line_13_input.yaml",
+    "nu428_credits_line_11.yaml",
+    "nu428_credits_line_12.yaml",
+    "nu428_credits_line_13.yaml",
     "nu428_credits_line_16_input.yaml",
     "nu428_credits_line_17_input.yaml",
     "nu428_credits_line_18_input.yaml",
@@ -77,7 +79,7 @@ def test_line_25_adds_an_optional_personal_amount_and_a_self_employment_amount(
     take_home_service: TakeHomeService,
 ) -> None:
     given = {
-        "ca-nu/nu428_spouse_or_common_law_partner_amount_line_13": "1000.00",
+        "ca/spouse_net_income_line_4": "18274.00",
         "ca/self_employment_cpp_qpp_contributions": "100.25",
     }
     sheet = _sheet(take_home_service, "20000", given)

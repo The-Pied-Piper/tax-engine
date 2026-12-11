@@ -64,13 +64,16 @@ PE428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 earlier) (use Worksheet PE428) (maximum $6,510)": worksheet line 7 when born in 1960 or earlier,
 0.00 otherwise; above the printed maximum it is refused, not capped."""
 
-PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_CLAIMED_LINE_13 = AmountKind.declare(
-    CATALOG, "pe428_spouse_or_common_law_partner_amount_claimed_line_13", non_negative=True
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, PE428 line 11 "Base amount 13,687.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+PE428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "pe428_spouse_net_income_line_12", non_negative=False
 )
-"""Spouse or common-law partner amount claimed, PE428 line 13 "Line 13 and line 58120: Line 11
-minus line 12 (if negative, enter "0") (maximum $12,443)": the amount as the filer gives it, an
-optional input; a blank input is read as blank, and the line 13 step checks it against the printed
-maximum."""
+"""Spouse's or common-law partner's net income, PE428 line 12 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
 PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "pe428_spouse_or_common_law_partner_amount_maximum", non_negative=True
@@ -79,12 +82,18 @@ PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_MAXIMUM = AmountKind.declare(
 printed maximum, from the `ca-pe/spouse_or_common_law_partner_amount_maximum` dataset; the bound
 line 13 cannot pass."""
 
+PE428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
+    CATALOG, "pe428_spouse_amount_before_maximum_line_13", non_negative=True
+)
+"""PE428 line 13 "Line 11 minus line 12 (if negative, enter "0")" before the printed maximum:
+line 11 less line 12, not below zero; blank where line 12 is blank."""
+
 PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "pe428_spouse_or_common_law_partner_amount_line_13", non_negative=True
 )
-"""Spouse or common-law partner amount, PE428 line 13 "Line 13 and line 58120: Line 11 minus line
-12 (if negative, enter "0") (maximum $12,443)": the claimed amount, passed on unchanged when it is
-at most the printed maximum, blank when left out; above the maximum it is refused, not capped."""
+"""Spouse or common-law partner amount, PE428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0") (maximum $12,443)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 19."""
 
 PE428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED_LINE_16 = AmountKind.declare(
     CATALOG, "pe428_eligible_dependant_amount_claimed_line_16", non_negative=True

@@ -25,6 +25,7 @@ import tax_engine.jurisdictions.ca_pe
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_CREDITS_SUBTOTAL_LINE_25
+from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
 from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
@@ -38,11 +39,13 @@ PART_NAME = "pe428_line_25.yaml"
 LINES = ["ca-pe/pe428_credits_subtotal_line_19", "ca-pe/pe428_cpp_ei_and_other_line_24"]
 PARTS = (
     *FEDERAL_PARTS,
+    *form_part_names("schedule_5"),
     "pe428_line_9.yaml",
     "pe428_line_10_worksheet_lines_2_to_3.yaml",
     "pe428_line_10_worksheet_lines_4_to_7.yaml",
     "pe428_line_10.yaml",
-    "pe428_line_13_input.yaml",
+    "pe428_line_11.yaml",
+    "pe428_line_12.yaml",
     "pe428_line_13.yaml",
     "pe428_line_16_input.yaml",
     "pe428_line_16.yaml",
@@ -79,7 +82,7 @@ def test_line_25_adds_an_optional_personal_amount_and_a_self_employment_amount(
     take_home_service: TakeHomeService,
 ) -> None:
     given = {
-        "ca-pe/pe428_spouse_or_common_law_partner_amount_claimed_line_13": "1000.00",
+        "ca/spouse_net_income_line_4": "12687.00",
         "ca/self_employment_cpp_qpp_contributions": "100.25",
     }
     sheet = _sheet(take_home_service, "20000", given)

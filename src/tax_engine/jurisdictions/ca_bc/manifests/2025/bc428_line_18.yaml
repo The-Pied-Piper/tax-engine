@@ -1,0 +1,14 @@
+# BC428 (2025) line 18, the spouse or common-law partner amount's base. Form BC428 (CRA 5010-c-25e):
+# "Line 18: Base amount 12,181.00". The printed 12,181.00 is the `ca-bc/spouse_amount_base` dataset,
+# claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-bc/bc428
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "18"
+    unit: ca/cad
+    params:
+      amount: ca-bc/spouse_amount_base
+    produces:
+      output: ca-bc/spouse_amount_base

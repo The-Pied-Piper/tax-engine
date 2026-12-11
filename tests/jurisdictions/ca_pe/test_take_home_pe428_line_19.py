@@ -30,6 +30,7 @@ from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_CREDITS_SUBTOTAL_LINE_19
+from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
 from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
@@ -48,20 +49,22 @@ LINES = [
     "ca-pe/pe428_infirm_dependants_amount_line_17",
     "ca-pe/pe428_young_children_amount_line_18",
 ]
-OPTIONAL_LINES = LINES[2:]  # line 10 is worked out from the year of birth, not typed
-# Lines 13 and 16 are checked against their printed maximums, so the amount is typed in as the
-# claim the line step reads.
-CLAIMED_AS = {
-    LINES[2]: "ca-pe/pe428_spouse_or_common_law_partner_amount_claimed_line_13",
-    LINES[3]: "ca-pe/pe428_eligible_dependant_amount_claimed_line_16",
-}
+# Line 10 is worked out from the year of birth and line 13 from the partner's net income, so
+# neither is typed in as an amount.
+OPTIONAL_LINES = LINES[3:]
+PARTNER = "ca/spouse_net_income_line_4"
+# Line 16 is checked against its printed maximum, so the amount is typed in as the claim the line
+# step reads.
+CLAIMED_AS = {LINES[3]: "ca-pe/pe428_eligible_dependant_amount_claimed_line_16"}
 PARTS = (
     *FEDERAL_PARTS,
+    *form_part_names("schedule_5"),
     "pe428_line_9.yaml",
     "pe428_line_10_worksheet_lines_2_to_3.yaml",
     "pe428_line_10_worksheet_lines_4_to_7.yaml",
     "pe428_line_10.yaml",
-    "pe428_line_13_input.yaml",
+    "pe428_line_11.yaml",
+    "pe428_line_12.yaml",
     "pe428_line_13.yaml",
     "pe428_line_16_input.yaml",
     "pe428_line_16.yaml",
@@ -95,10 +98,19 @@ def test_line_19_adds_each_optional_line_when_it_is_given(
     assert value(sheet, IDENTIFIER) == D("15884.56")
 
 
-def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30", "4000.40", "5000.50"], strict=True))
+def test_line_19_adds_line_13_when_a_partner_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {PARTNER: "12000"})
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("28651.40")
+    assert value(sheet, IDENTIFIER) == D("16337.00")
+
+
+def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
+    given = dict(zip(OPTIONAL_LINES, ["3000.30", "4000.40", "5000.50"], strict=True))
+    given[PARTNER] = "11687"
+
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("28651.20")
 
 
 def test_line_19_adds_line_10_for_a_filer_born_in_1960_or_earlier(
@@ -118,7 +130,7 @@ def test_line_19_adds_line_10_for_a_filer_born_in_1960_or_earlier(
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {OPTIONAL_LINES[0]: "100.00"})
+    sheet = _sheet(take_home_service, "20000", {PARTNER: "13587"})
     kinds = prince_edward_island_kinds()
 
     (line,) = [
