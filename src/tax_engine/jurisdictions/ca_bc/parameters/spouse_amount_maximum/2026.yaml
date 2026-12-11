@@ -1,0 +1,10 @@
+# Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: (page re-read 11 Dec 2026) the BC page prints the 2026 spouse or common-law partner amount as $11,317; the published 2026 figure replaces the 2025 figure (11,073) carried forward.
+# Spouse or common-law partner amount, maximum, 2026 (Form BC428 line 20): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/spouse_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+rounding: {increment: "0.01", mode: half_up}
+amount: "11317"
