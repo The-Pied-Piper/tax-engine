@@ -37,7 +37,7 @@ FORM = dedent("""\
     """)
 
 
-def test_line_18_is_the_printed_base(
+def test_line_11_is_the_printed_base(
     take_home_service: TakeHomeService,
 ) -> None:
     worksheets = take_home_service(HEADER, FORM, PART).compute(
