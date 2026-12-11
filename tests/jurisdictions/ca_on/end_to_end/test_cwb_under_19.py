@@ -30,6 +30,8 @@ from tax_engine.jurisdictions.ca_qc.catalog import CWB_BENEFIT_LINE_28 as QUEBEC
 
 D = Decimal
 FULL = {("CA-ON", 2025): D("1633.00"), ("CA-ON", 2026): D("1665.00")}
+# A parent takes the figure of line 21 for an eligible spouse or dependant.
+FAMILY = {("CA-ON", 2025): D("2813.00"), ("CA-ON", 2026): D("2869.00")}
 
 
 def _line_28(code: str, year: int, birth_year: int | None, parent: int | None = None) -> Decimal:
@@ -66,7 +68,7 @@ def test_ontario_pays_nothing_to_a_filer_aged_17_or_18_at_the_end_of_the_year(
 
 @pytest.mark.parametrize("year", [2025, 2026])
 def test_ontario_pays_an_18_year_old_who_is_a_parent(year: int) -> None:
-    assert _line_28("CA-ON", year, year - 18, parent=1) == FULL[("CA-ON", year)]
+    assert _line_28("CA-ON", year, year - 18, parent=1) == FAMILY[("CA-ON", year)]
     assert _line_28("CA-ON", year, year - 18, parent=0) == D("0.00")
 
 

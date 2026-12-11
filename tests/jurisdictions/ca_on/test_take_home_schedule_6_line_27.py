@@ -41,8 +41,10 @@ PARTS = (
     "schedule_6_line_13.yaml",
     "schedule_6_line_14_inputs.yaml",
     "schedule_6_line_15.yaml",
+    "schedule_6_eligible_spouse_or_dependant.yaml",
     "schedule_6_line_24.yaml",
     "schedule_6_line_25.yaml",
+    "schedule_6_line_26.yaml",
     "schedule_6_line_27.yaml",
 )
 HEADER = dedent("""\

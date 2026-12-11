@@ -191,6 +191,12 @@ the provinces copy from the year of birth (`ca/birth_year`) and read by the BC s
 (BC479 line 9) and the Manitoba personal tax credit (MB479 line 7), which a filer under 19 with no
 spouse, common-law partner or child cannot claim. Blank when the year is blank."""
 
+SPOUSE_OR_PARENT = CountKind.declare(CATALOG, "spouse_or_parent", non_negative=True)
+"""Had a spouse or common-law partner on December 31, or was a parent: 1 or 0, worked out once by
+the T1 form of the lines the provinces copy from the two yes or no answers
+(`ca/spouse_or_common_law_partner_on_december_31_checked`, `ca/parent_of_a_child_checked`) and read
+by Schedule 6 line 21 for "an eligible spouse or an eligible dependant". Not a line of the form."""
+
 AGE_16_OR_OLDER = CountKind.declare(CATALOG, "age_16_or_older", non_negative=True)
 """Aged 16 or older at the end of the tax year: 1 or 0, worked out once by the T1 form of the lines
 the provinces copy from the year of birth (`ca/birth_year`) and read by the Manitoba homeowners and

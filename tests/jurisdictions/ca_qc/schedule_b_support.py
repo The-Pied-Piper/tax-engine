@@ -98,6 +98,7 @@ LINE_22_PARTS = (
     "t1_birth_year_age_65_or_older.yaml",
     "t1_birth_year_age_19_or_older.yaml",
     "t1_birth_year_age_18_or_older.yaml",
+    "t1_birth_year_spouse_or_parent.yaml",
     "schedule_b_line_22.yaml",
 )
 LINE_31_PARTS = (

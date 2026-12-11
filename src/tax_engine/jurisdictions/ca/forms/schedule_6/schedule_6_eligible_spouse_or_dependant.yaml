@@ -1,0 +1,16 @@
+# Whether the filer "had an eligible spouse or an eligible dependant", the test Schedule 6 lines 21,
+# 24 and 26 print their figures by (line 21: "If you had an eligible spouse or an eligible
+# dependant, enter $2,813. If not, enter $1,633."). The answer is the T1's spouse or parent flag
+# (`ca/t1_lines_copied_by_provinces.spouse_or_parent`, worked out once from the two optional yes or no
+# answers the T1 form takes: a spouse or common-law partner on 31 December, a parent of a child). It
+# is never blank, because those answers read as 0 when left out. The parent answer is wider than the
+# form's "eligible dependant" (a child under 19 who lived with the filer). Not a line of the form.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: core/first_record_count
+    title: Had an eligible spouse or an eligible dependant
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.spouse_or_parent
+    produces:
+      output: ca/cwb_eligible_spouse_or_dependant

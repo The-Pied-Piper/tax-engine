@@ -1,15 +1,32 @@
 # Schedule 6 (2025) line 24: "If you had an eligible spouse or an eligible dependant, enter $30,639.
-# If not, enter $26,855." The filer takes the "If not" branch, so the $26,855 is the printed figure,
-# a dataset figure, and step 1 claims it whole through core/credit_amount and no salary reaches this
-# line.
+# If not, enter $26,855." Both printed figures are dataset figures, each claimed whole through
+# core/credit_amount, and core/choose_by_count picks the $30,639 when the filer had an eligible spouse
+# or dependant (`ca/cwb_eligible_spouse_or_dependant`, from schedule_6_eligible_spouse_or_dependant.yaml), else the
+# $26,855. No salary reaches this line.
 form:
   name: ca/schedule_6
 capabilities:
   - name: core/credit_amount
-    title: "Base amount"
-    reference: "24"
+    title: "Base amount claim"
     unit: ca/cad
     params:
       amount: ca/cwb_reduction_threshold
+    produces:
+      output: ca/cwb_reduction_threshold_claim
+  - name: core/credit_amount
+    title: "Base amount claim with an eligible spouse or dependant"
+    unit: ca/cad
+    params:
+      amount: ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant
+    produces:
+      output: ca/cwb_reduction_threshold_claim_with_eligible_spouse_or_dependant
+  - name: core/choose_by_count
+    title: "Base amount"
+    reference: "24"
+    unit: ca/cad
+    consumes:
+      count: ca/cwb_eligible_spouse_or_dependant
+      when_none: ca/cwb_reduction_threshold_claim
+      when_any: ca/cwb_reduction_threshold_claim_with_eligible_spouse_or_dependant
     produces:
       output: ca/cwb_reduction_threshold

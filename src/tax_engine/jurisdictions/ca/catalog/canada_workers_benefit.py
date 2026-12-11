@@ -195,3 +195,59 @@ CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 enter $1,633.": the $1,633 maximum benefit (`ca/cwb_maximum_claim`) for a filer with no eligible
 spouse or dependant, times the aged 19 or older flag (`ca/cwb_age_19_or_older`): 0 for a filer under
 19 at the end of the year, who does not complete the schedule."""
+
+CWB_ELIGIBLE_SPOUSE_OR_DEPENDANT = CountKind.declare(
+    CATALOG, "cwb_eligible_spouse_or_dependant", non_negative=True
+)
+"""Had an eligible spouse or an eligible dependant as Schedule 6 reads it (line 21 "If you had an
+eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."): the T1's
+`ca/spouse_or_parent` (worked out once there from the spouse and parent answers), taken from the
+export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0. Lines 21, 24 and
+26 choose their printed figure by it. Not a line of the form."""
+
+CWB_MAXIMUM_CLAIM_WITH_ELIGIBLE_SPOUSE_OR_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_maximum_claim_with_eligible_spouse_or_dependant", non_negative=True
+)
+"""The $2,813 of Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter
+$2,813. If not, enter $1,633." for a filer with an eligible spouse or dependant, claimed whole, a
+dataset figure (`ca/cwb_maximum_with_eligible_spouse_or_dependant`); not a line of the form."""
+
+CWB_MAXIMUM_CHOSEN = AmountKind.declare(CATALOG, "cwb_maximum_chosen", non_negative=True)
+"""The figure line 21 prints for the filer: the $2,813
+(`ca/cwb_maximum_claim_with_eligible_spouse_or_dependant`) when the filer had an eligible spouse or
+dependant (`ca/cwb_eligible_spouse_or_dependant`), else the $1,633 (`ca/cwb_maximum_claim`), before
+the aged 19 or older flag is applied; not a line of the form."""
+
+CWB_REDUCTION_THRESHOLD_CLAIM = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_claim", non_negative=True
+)
+"""The $26,855 of Schedule 6 line 24 "If you had an eligible spouse or an eligible dependant, enter
+$30,639. If not, enter $26,855." for a filer with no eligible spouse or dependant, claimed whole, a
+dataset figure (`ca/cwb_reduction_threshold`); not a line of the form."""
+
+CWB_REDUCTION_THRESHOLD_CLAIM_WITH_ELIGIBLE_SPOUSE_OR_DEPENDANT = AmountKind.declare(
+    CATALOG,
+    "cwb_reduction_threshold_claim_with_eligible_spouse_or_dependant",
+    non_negative=True,
+)
+"""The $30,639 of Schedule 6 line 24 for a filer with an eligible spouse or dependant, claimed
+whole, a dataset figure (`ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant`); not a line
+of the form."""
+
+CWB_REDUCTION_RATE = AmountKind.declare(CATALOG, "cwb_reduction_rate", non_negative=True)
+"""Rate for a filer with no eligible spouse or dependant, Schedule 6 line 26 "Rate 15%" (Nunavut
+5014-S6: "If you had an eligible spouse or an eligible dependant, enter 8%. If not, enter 4%."): the
+printed rate (`ca/cwb_reduction_rate`), read as a rate; line 26 chooses it when the answer is no."""
+
+CWB_REDUCTION_RATE_WITH_ELIGIBLE_SPOUSE_OR_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_reduction_rate_with_eligible_spouse_or_dependant", non_negative=True
+)
+"""Rate for a filer with an eligible spouse or dependant, Schedule 6 line 26 (the 15% the federal
+form prints for everyone; Nunavut prints 8%): the printed rate, read as a rate; line 26 chooses it
+when the answer is yes."""
+
+CWB_REDUCTION_RATE_LINE_26 = AmountKind.declare(
+    CATALOG, "cwb_reduction_rate_line_26", non_negative=True
+)
+"""Schedule 6 line 26 "Rate 15%": the rate that line 27 applies to line 25, the one for an eligible
+spouse or dependant when the filer had one, else the other."""

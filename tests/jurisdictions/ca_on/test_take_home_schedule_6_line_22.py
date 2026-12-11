@@ -45,6 +45,7 @@ LINE_6_PART = "schedule_6_line_6.yaml"
 LINE_17_PART = "schedule_6_line_17.yaml"
 LINE_18_PART = "schedule_6_line_18.yaml"
 LINE_20_PART = "schedule_6_line_20.yaml"
+ELIGIBLE_PART = "schedule_6_eligible_spouse_or_dependant.yaml"
 LINE_21_PART = "schedule_6_line_21.yaml"
 LINE_22_PART = "schedule_6_line_22.yaml"
 
@@ -75,6 +76,7 @@ def line_22(take_home_service: TakeHomeService, salary: str) -> Decimal:
         LINE_17_PART,
         LINE_18_PART,
         LINE_20_PART,
+        ELIGIBLE_PART,
         LINE_21_PART,
         LINE_22_PART,
     ).compute(

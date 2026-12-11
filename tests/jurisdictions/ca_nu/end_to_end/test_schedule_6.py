@@ -70,7 +70,13 @@ SWAPPED = (
     "      ca/cwb_rate: ca-nu/cwb_rate\n"
     "      ca/cwb_maximum: ca-nu/cwb_maximum\n"
     "      ca/cwb_reduction_threshold: ca-nu/cwb_reduction_threshold\n"
-    "      ca/cwb_reduction_rate: ca-nu/cwb_reduction_rate"
+    "      ca/cwb_reduction_rate: ca-nu/cwb_reduction_rate\n"
+    "      ca/cwb_maximum_with_eligible_spouse_or_dependant: "
+    "ca-nu/cwb_maximum_with_eligible_spouse_or_dependant\n"
+    "      ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant: "
+    "ca-nu/cwb_reduction_threshold_with_eligible_spouse_or_dependant\n"
+    "      ca/cwb_reduction_rate_with_eligible_spouse_or_dependant: "
+    "ca-nu/cwb_reduction_rate_with_eligible_spouse_or_dependant"
 )
 HEADER = HEADER_TEMPLATE.replace("{schedule_6}", SWAPPED)
 BARE_HEADER = HEADER_TEMPLATE.replace("{schedule_6}", "ca/schedule_6")

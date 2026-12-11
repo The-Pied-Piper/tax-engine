@@ -1,0 +1,15 @@
+# Whether the filer had a spouse or common-law partner on December 31 or was a parent, the two yes or no answers the Canada workers benefit reads for "an eligible spouse or an eligible dependant" (Schedule 6, line 21: "If you had an eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."). One condition: the spouse answer is 0 and the parent answer is 0, in which case the count is 0, else 1. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca/spouse_or_parent_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: No spouse or common-law partner and not a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}

@@ -1,0 +1,9 @@
+# Schedule 6 (5000-S6, 2025 edition) line 26, "Rate 15%": the form prints one rate for every filer, so the figure for a filer with an eligible spouse or an eligible dependant is the same 15% as `ca/cwb_reduction_rate`.
+# Held as a rate of 0.15 and read by core/rate_figure; line 26 chooses between the two rates by the eligible spouse or dependant answer. The product of line 27 rounds half-up to the cent.
+family: ca/cwb_reduction_rate_with_eligible_spouse_or_dependant
+tax_year: 2025
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.15"

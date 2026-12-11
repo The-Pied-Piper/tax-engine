@@ -1,6 +1,9 @@
 # Schedule 6 (2025) line 21: "If you had an eligible spouse or an eligible dependant, enter $2,813.
-# If not, enter $1,633." The $1,633 is the printed figure, a dataset figure, so it is claimed
-# whole through core/credit_amount. The $2,813 branch is not part of take-home.
+# If not, enter $1,633." Both printed figures are dataset figures, each claimed whole through
+# core/credit_amount, and core/choose_by_count picks the $2,813 when the filer had an eligible spouse
+# or dependant, else the $1,633. The answer is the T1's spouse or parent flag, read once for lines
+# 21, 24 and 26 (schedule_6_eligible_spouse_or_dependant.yaml). The parent answer is wider than the form's "eligible dependant" (a child under 19 who lived with the
+# filer); a spouse's own income is not an input (the spouse columns of Parts A and B are not built).
 #
 # The schedule's opening conditions (page 1) say "Complete this schedule if you met all of the
 # following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or
@@ -9,14 +12,17 @@
 # having a spouse or common-law partner on 31 December or to being a parent of a child (the T1
 # form's two optional inputs, which the Quebec T1 form takes as well). Otherwise a filer under 19 does not
 # complete the schedule and has no benefit. The flag's wording ("had a spouse", "parent") is wider
-# than the form's "resided with", and the engine always takes the $1,633 branch of line 21. Built as
-# MB479 line 7 is:
+# than the form's "resided with". Built as MB479 line 7 is for the age flag:
 # 1. core/first_record_count: the T1's "aged 19 or older" flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`,
-#    worked out once from the year of birth; blank passes on and is read as 1 by step 3, so a request
+#    worked out once from the year of birth; blank passes on and is read as 1 by step 5, so a request
 #    that leaves the year out keeps the benefit; not a line of the form).
-# 2. core/credit_amount: the printed $1,633, the `ca/cwb_maximum` dataset; not a line of the form.
-# 3. core/times_count: that claim times the flag is line 21: $1,633.00 when 19 or older, $0.00 when
-#    under 19, so lines 22 and 28 are 0.00 as well.
+# 2 and 3. core/credit_amount: the printed $1,633 (`ca/cwb_maximum`) and $2,813
+#    (`ca/cwb_maximum_with_eligible_spouse_or_dependant`) datasets; not lines of the form.
+# 4. core/choose_by_count: the $2,813 for an eligible spouse or dependant
+#    (`ca/cwb_eligible_spouse_or_dependant`, from schedule_6_eligible_spouse_or_dependant.yaml), else
+#    the $1,633; not a line of the form.
+# 5. core/times_count: that figure times the age flag is line 21: the figure when 19 or older,
+#    $0.00 when under 19, so lines 22 and 28 are 0.00 as well.
 form:
   name: ca/schedule_6
 capabilities:
@@ -36,6 +42,22 @@ capabilities:
       amount: ca/cwb_maximum
     produces:
       output: ca/cwb_maximum_claim
+  - name: core/credit_amount
+    title: "Maximum benefit claim with an eligible spouse or dependant"
+    unit: ca/cad
+    params:
+      amount: ca/cwb_maximum_with_eligible_spouse_or_dependant
+    produces:
+      output: ca/cwb_maximum_claim_with_eligible_spouse_or_dependant
+  - name: core/choose_by_count
+    title: "Maximum benefit for the filer"
+    unit: ca/cad
+    consumes:
+      count: ca/cwb_eligible_spouse_or_dependant
+      when_none: ca/cwb_maximum_claim
+      when_any: ca/cwb_maximum_claim_with_eligible_spouse_or_dependant
+    produces:
+      output: ca/cwb_maximum_chosen
   - name: core/times_count
     title: "Maximum benefit"
     reference: "21"
@@ -43,7 +65,7 @@ capabilities:
     params:
       rounding: ca/cent_rounding
     consumes:
-      amount: ca/cwb_maximum_claim
+      amount: ca/cwb_maximum_chosen
       count: ca/cwb_age_19_or_older
     blank:
       count: "1"

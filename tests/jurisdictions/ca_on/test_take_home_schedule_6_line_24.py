@@ -20,11 +20,16 @@ import pytest
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog import CWB_REDUCTION_THRESHOLD
+from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
 D = Decimal
 
-PART = "schedule_6_line_24.yaml"
+PARTS = (
+    *form_part_names("t1_lines_copied_by_provinces"),
+    "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_line_24.yaml",
+)
 
 HEADER = dedent("""\
     jurisdiction: CA-ON
@@ -43,7 +48,7 @@ FORM = dedent("""\
 
 
 def line_24(take_home_service: TakeHomeService, salary: str) -> Decimal:
-    worksheets = take_home_service(HEADER, FORM, PART).compute(
+    worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025)
     )
     (sheet,) = worksheets["ca/schedule_6"]
