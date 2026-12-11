@@ -21,7 +21,6 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     CAREGIVER_AMOUNT_INFIRM_DEPENDANTS_LINE_83,
     CAREGIVER_AMOUNT_SPOUSE_LINE_82,
     CREDIT_AMOUNTS_LINE_85,
-    ELIGIBLE_DEPENDANT_AMOUNT_LINE_81,
 )
 from tests.jurisdictions.ca_qc.basic_personal_amount_support import sheets
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
@@ -29,7 +28,6 @@ from tests.kinds import non_negative
 
 D = Decimal
 OPTIONAL_LINES = (
-    ELIGIBLE_DEPENDANT_AMOUNT_LINE_81,
     CAREGIVER_AMOUNT_SPOUSE_LINE_82,
     CAREGIVER_AMOUNT_INFIRM_DEPENDANTS_LINE_83,
     CAREGIVER_AMOUNT_INFIRM_CHILDREN_LINE_84,
@@ -61,7 +59,7 @@ def test_each_optional_line_is_added_to_line_78(
 def test_every_optional_line_is_added_in_one_sum(take_home_service: TakeHomeService) -> None:
     _, sheet = sheets(take_home_service, "70000", *((kind, "100.10") for kind in OPTIONAL_LINES))
 
-    assert sheet.get(CREDIT_AMOUNTS_LINE_85).value == D("16529.40")
+    assert sheet.get(CREDIT_AMOUNTS_LINE_85).value == D("16429.30")
 
 
 def test_the_trace_names_each_line_and_each_blank_read_as_zero(

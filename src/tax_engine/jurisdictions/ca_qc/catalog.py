@@ -1333,9 +1333,10 @@ read as 0 where it is blank, which line 85 adds (`t1_tax_and_credits_line_30300.
 ELIGIBLE_DEPENDANT_AMOUNT_LINE_81 = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_line_81", non_negative=True
 )
-"""Amount for an eligible dependant, 5005-R line 81 and line 30400: an optional input a salary-only
-caller does not give; the credit sum that adds it reads a blank as 0
-(`t1_tax_and_credits_line_30400_inputs.yaml`)."""
+"""Amount for an eligible dependant, 5005-R line 81 and line 30400 "Amount for an eligible dependant
+(complete Schedule 5)": a copy of Schedule 5's line 30400 amount allowed
+(`ca/schedule_5.eligible_dependant_amount_allowed`) read as 0 where it is blank, which line 85 adds
+(`t1_tax_and_credits_line_30400.yaml`)."""
 
 CAREGIVER_AMOUNT_SPOUSE_LINE_82 = AmountKind.declare(
     CATALOG, "caregiver_amount_spouse_line_82", non_negative=True

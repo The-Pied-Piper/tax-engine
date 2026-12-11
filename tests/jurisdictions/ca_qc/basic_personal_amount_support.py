@@ -62,7 +62,7 @@ LINE_85_INPUT_PARTS = (
     "t1_tax_and_credits_line_79_worksheet_lines_4_to_7.yaml",
     "t1_tax_and_credits_line_79.yaml",
     "t1_tax_and_credits_line_30300.yaml",
-    "t1_tax_and_credits_line_30400_inputs.yaml",
+    "t1_tax_and_credits_line_30400.yaml",
     "t1_tax_and_credits_line_30425_inputs.yaml",
     "t1_tax_and_credits_line_30450_inputs.yaml",
     "t1_tax_and_credits_line_30500_inputs.yaml",
