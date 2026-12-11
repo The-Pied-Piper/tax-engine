@@ -101,6 +101,9 @@ BC_LINE_PARTS = (
     "bc428_line_17_worksheet_lines_1_to_3.yaml",
     "bc428_line_17_worksheet_lines_4_to_7.yaml",
     "bc428_line_17.yaml",
+    "bc428_line_18.yaml",
+    "bc428_line_19.yaml",
+    "bc428_line_20.yaml",
     "bc428_line_25.yaml",
     "bc428_line_27.yaml",
     "bc428_line_29.yaml",
@@ -231,6 +234,7 @@ def _federal(name: str) -> Path:
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
     yield from form_parts("schedule_9")

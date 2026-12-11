@@ -1,10 +1,12 @@
 """BC428 (2025) line 25, the credits subtotal, as the BC take-home manifest parts wire it.
 
 Form text (Form BC428, CRA 5010-C, read 2026-11-14): "Line 25: Add lines 16, 17, 20, 23 and 24."
-Lines 17, 20, 23 and 24 (age, spouse, eligible dependant and caregiver amounts) are not built: a
-salary-only single filer under 65 has none, so only line 16, the basic personal amount (12,932.00),
-contributes, at every salary. Alberta's line 25 is the analogue (`ab428_line_25.yaml`). The figures
-are hand-computed from the printed form (not a CRA example).
+Lines 23 and 24 (eligible dependant and caregiver amounts) are not built. A salary-only single
+filer under 65 has no age amount and gives no partner net income, so only line 16, the basic
+personal amount (12,932.00), contributes, at every salary; a partner net income adds line 20, the
+spouse or common-law partner amount, read as 0 where it is blank. Alberta's line 25 is the
+analogue (`ab428_line_25.yaml`). The figures are hand-computed from the printed form (not a CRA
+example).
 
 The manifest parts are loaded from the package. The header and the form's exports are made up here,
 because the shared scaffold owns them. The service is built here over the British Columbia package
@@ -43,6 +45,7 @@ PARTS_PATH = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" 
 LINE_PART = PARTS_PATH / "bc428_line_25.yaml"
 
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
@@ -54,6 +57,9 @@ AGE_PARTS = (
     "bc428_line_17_worksheet_lines_1_to_3.yaml",
     "bc428_line_17_worksheet_lines_4_to_7.yaml",
     "bc428_line_17.yaml",
+    "bc428_line_18.yaml",
+    "bc428_line_19.yaml",
+    "bc428_line_20.yaml",
 )
 
 HEADER = dedent("""\
@@ -70,6 +76,7 @@ FORM = dedent("""\
       exports:
         - ca-bc/basic_personal_amount
         - ca-bc/bc428_age_amount_line_17
+        - ca-bc/bc428_spouse_amount_line_20
         - ca-bc/bc428_subtotal_line_25
     """)
 
@@ -105,16 +112,29 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def line_25(tmp_path: Path, salary: str) -> Decimal:
-    worksheets = _service(tmp_path).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-BC"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
+def line_25(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        given.append(
+            Artifact(british_columbia_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
         )
+    worksheets = _service(tmp_path).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-bc/bc428"]
     return sheet.get(BC428_SUBTOTAL_LINE_25).value
 
 
 @pytest.mark.parametrize("salary", ["17000", "200000"])
-def test_line_25_is_line_16_alone_at_every_salary(tmp_path: Path, salary: str) -> None:
+def test_line_25_is_line_16_alone_with_no_partner_net_income(tmp_path: Path, salary: str) -> None:
     assert line_25(tmp_path, salary) == D("12932.00")
+
+
+@pytest.mark.parametrize(
+    ("partner", "total"),
+    [("0", "24005.00"), ("1108", "24005.00"), ("5000", "20113.00"), ("13000", "12932.00")],
+)
+def test_line_25_adds_the_spouse_amount_of_line_20(
+    tmp_path: Path, partner: str, total: str
+) -> None:
+    assert line_25(tmp_path, "70000", partner) == D(total)

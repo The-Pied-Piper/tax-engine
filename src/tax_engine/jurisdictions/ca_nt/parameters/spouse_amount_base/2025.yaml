@@ -1,0 +1,8 @@
+# Northwest Territories spouse or common-law partner amount, base, 2025 (Form NT428, CRA 5012-C): "Line 11: Base amount 17,842.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/spouse_amount_base
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "17842.00"

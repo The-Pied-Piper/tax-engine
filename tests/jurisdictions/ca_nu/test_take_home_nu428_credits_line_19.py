@@ -1,15 +1,16 @@
 """NU428 (2025) line 19, add lines 9, 10, 13 and 16 to 18, from the salary alone, real parts.
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^". Line
-9 is the basic personal amount (19,274.00). Lines 10, 13, 16, 17 and 18 are optional inputs a
-salary-only filer leaves blank, so the sum reads each blank as 0 and line 19 is 19,274.00 at every
-salary. The form prints no label for line 19, so the step has no title.
+9 is the basic personal amount (19,274.00). Line 13 is blank without a partner net income, and
+lines 16, 17 and 18 are optional inputs a salary-only filer leaves blank, so the sum reads each
+blank as 0 and line 19 is 19,274.00 at every salary. The form prints no label for line 19, so the
+step has no title.
 
-The test builds the engine over the real parts of line 9, of the five inputs and of line 19 (and the
-T1 employment income form that owns the salary), through the shared `take_home_service` fixture,
-under a test-local header and form declaration. Figures hand-computed: 19,274.00 alone; with the
-five optional lines given as 1,000.10, 2,000.20, 3,000.30, 4,000.40 and 5,000.50 the sum is
-19,274.00 + 15,001.50 = 34,275.50.
+The test builds the engine over the real parts of line 9, of lines 11 to 13, of the three inputs and
+of line 19 (and the T1 employment income form that owns the salary), through the shared
+`take_home_service` fixture, under a test-local header and form declaration. Figures
+hand-computed: 19,274.00 alone; a partner net income of 0 adds line 13 of 19,274.00; lines 16, 17
+and 18 given as 2,000.20, 3,000.30 and 4,000.40 add 9,000.90.
 """
 
 from __future__ import annotations
@@ -43,14 +44,17 @@ LINES = [
     "ca-nu/nu428_infirm_dependants_amount_line_17",
     "ca-nu/nu428_young_children_amount_line_18",
 ]
-OPTIONAL_LINES = LINES[2:]
+OPTIONAL_LINES = LINES[3:]
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
     "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
     "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
     "nu428_credits_line_10.yaml",
-    "nu428_credits_line_13_input.yaml",
+    "nu428_credits_line_11.yaml",
+    "nu428_credits_line_12.yaml",
+    "nu428_credits_line_13.yaml",
     "nu428_credits_line_16_input.yaml",
     "nu428_credits_line_17_input.yaml",
     "nu428_credits_line_18_input.yaml",
@@ -81,6 +85,15 @@ def test_line_19_adds_each_optional_line_when_it_is_given(
     assert value(sheet, IDENTIFIER) == D("20508.56")
 
 
+@pytest.mark.parametrize(("partner", "total"), [("0", "38548.00"), ("5000", "33548.00")])
+def test_a_partner_net_income_adds_line_13_into_line_19(
+    take_home_service: TakeHomeService, partner: str, total: str
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: partner})
+
+    assert value(sheet, IDENTIFIER) == D(total)
+
+
 def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
     take_home_service: TakeHomeService,
 ) -> None:
@@ -90,15 +103,16 @@ def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
 
 
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30", "4000.40", "5000.50"], strict=True))
+    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30", "4000.40"], strict=True))
+    given[PARTNER_NET_INCOME] = "17274"
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("33275.40")
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("30274.90")
 
 
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {LINES[2]: "100.00"})
+    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: "19174"})
     kinds = nunavut_kinds()
 
     (line,) = [
@@ -133,7 +147,7 @@ def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_and_16_to_18() -> 
         "unit": "ca/cad",
         "params": {"rounding": "ca-nu/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": dict.fromkeys(OPTIONAL_LINES, "0"),
+        "blank": dict.fromkeys(LINES[2:], "0"),
         "produces": {"output": IDENTIFIER},
     }
 
