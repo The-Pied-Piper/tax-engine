@@ -114,11 +114,11 @@ def _value(tmp_path: Path, dependant: str | None) -> Decimal | None:
 
 
 @pytest.mark.parametrize("dependant", ["0", "20000.50", "-500"])
-def test_line_12_is_the_dependant_net_income_schedule_5_holds(
+def test_line_15_is_the_dependant_net_income_schedule_5_holds(
     tmp_path: Path, dependant: str
 ) -> None:
     assert _value(tmp_path, dependant) == D(dependant)
 
 
-def test_line_12_is_blank_when_no_dependant_net_income_is_given(tmp_path: Path) -> None:
+def test_line_15_is_blank_when_no_dependant_net_income_is_given(tmp_path: Path) -> None:
     assert _value(tmp_path, None) is None

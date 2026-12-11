@@ -128,11 +128,11 @@ def _value(tmp_path: Path, dependant: str | None) -> Decimal | None:
         ("-500", "10499.00"),
     ],
 )
-def test_line_13_is_line_11_less_line_12_held_to_the_printed_maximum(
+def test_line_16_is_line_14_less_line_15_held_to_the_printed_maximum(
     tmp_path: Path, dependant: str, amount: str
 ) -> None:
     assert _value(tmp_path, dependant) == D(amount)
 
 
-def test_line_13_is_blank_when_no_dependant_net_income_is_given(tmp_path: Path) -> None:
+def test_line_16_is_blank_when_no_dependant_net_income_is_given(tmp_path: Path) -> None:
     assert _value(tmp_path, None) is None

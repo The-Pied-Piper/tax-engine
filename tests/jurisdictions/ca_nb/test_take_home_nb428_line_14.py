@@ -86,7 +86,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def test_line_11_is_the_printed_base(tmp_path: Path) -> None:
+def test_line_14_is_the_printed_base(tmp_path: Path) -> None:
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-NB"), 2025, (Artifact(EMPLOYMENT_INCOME, D("70000")),)
