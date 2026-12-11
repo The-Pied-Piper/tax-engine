@@ -83,7 +83,7 @@ def line_16(take_home_service: TakeHomeService, dependant: str | None) -> Decima
         ("-500", "18342.00"),
     ],
 )
-def test_line_16_is_line_11_less_line_12_not_below_zero(
+def test_line_16_is_line_14_less_line_15_not_below_zero(
     take_home_service: TakeHomeService, dependant: str, amount: str
 ) -> None:
     assert line_16(take_home_service, dependant) == D(amount)

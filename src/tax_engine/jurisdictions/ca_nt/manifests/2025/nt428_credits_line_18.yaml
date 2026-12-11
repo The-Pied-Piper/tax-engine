@@ -2,8 +2,8 @@
 # figure (the basic personal amount). Line 10 is the age amount (nt428_credits_line_10.yaml), blank
 # when the year of birth is left out; lines 13 and 16 are blank when no partner or dependant net
 # income is given, and line 17 is an optional input a salary-only caller leaves blank, so the sum
-# reads each blank as 0, as ca-nu/nu428_credits line 19 (nu428_credits_line_19.yaml) does. The form prints no label
-# for line 18, so the step has no title.
+# reads each blank as 0, as ca-nu/nu428_credits line 19 (nu428_credits_line_19.yaml) does. The
+# form prints no label for line 18, so the step has no title.
 form:
   name: ca-nt/nt428_credits
 capabilities:
