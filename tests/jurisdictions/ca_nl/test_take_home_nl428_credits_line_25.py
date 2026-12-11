@@ -66,10 +66,12 @@ IDENTIFIER = "ca-nl/nl428_credits_subtotal_line_25"
 FORM_NAME = "ca-nl/nl428_credits"
 LINE_16 = "ca-nl/basic_personal_amount"
 LINE_17 = "ca-nl/nl428_age_amount_line_17"
+LINE_20 = "ca-nl/nl428_spouse_amount_line_20"
 LINE_23 = "ca-nl/nl428_eligible_dependant_amount_line_23"
 LINE_24 = "ca-nl/nl428_infirm_dependants_amount_line_24"
-LINES = [LINE_16, LINE_17, LINE_23, LINE_24]
-OPTIONAL_LINES = [LINE_23, LINE_24]
+LINES = [LINE_16, LINE_17, LINE_20, LINE_23, LINE_24]
+OPTIONAL_LINES = [LINE_20, LINE_23, LINE_24]
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
 DEPENDANT_NET_INCOME = "ca-nl/nl428_eligible_dependant_net_income_line_22"
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -80,6 +82,9 @@ NL_PART_NAMES = (
     "worksheet_nl428_line_7.yaml",
     "nl428_credits_line_16.yaml",
     "nl428_credits_line_17.yaml",
+    "nl428_credits_line_18.yaml",
+    "nl428_credits_line_19.yaml",
+    "nl428_credits_line_20.yaml",
     "nl428_credits_line_22_input.yaml",
     "nl428_credits_line_23.yaml",
     "nl428_credits_line_24_input.yaml",
@@ -115,6 +120,7 @@ WORKSHEET_LINE_7 = [("20000", "7064.00"), ("70000", "2470.55"), ("200000", "0.00
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     for name in FEDERAL_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
@@ -182,6 +188,14 @@ def test_line_25_adds_the_eligible_dependant_amount_when_line_22_is_given(tmp_pa
     assert _value(sheet, IDENTIFIER) == D("16015.00")
 
 
+def test_line_25_adds_the_spouse_amount_when_a_partner_net_income_is_given(tmp_path: Path) -> None:
+    # Line 18 9,948.00 less 5,000.00 is 4,948.00, under the 9,043 maximum.
+    sheet = _sheet(tmp_path, "20000", {PARTNER_NET_INCOME: "5000"})
+
+    assert _value(sheet, LINE_20) == D("4948.00")
+    assert _value(sheet, IDENTIFIER) == D("16015.00")
+
+
 def test_line_25_adds_the_infirm_dependants_amount_when_line_24_is_given(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, "20000", {LINE_24: "100.25"})
 
@@ -202,7 +216,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_has_one_sum_step_over_lines_16_17_23_and_24() -> None:
+def test_the_part_names_the_form_and_has_one_sum_step_over_lines_16_17_20_23_and_24() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]

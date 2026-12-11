@@ -1,0 +1,20 @@
+# NT428 (2025) line 13 and line 58120. Form NT428 (CRA 5012-c-25e): "Line 13 and line 58120: Line
+# 11 minus line 12 (if negative, enter "0") =". The form prints no maximum, so one step,
+# core/subtract_not_below_zero, as ca-ab/ab428 line 20 is. A blank line 12 (no partner net income)
+# is no claim, so the blank is passed on and line 13 is blank; line 18 reads a blank line 13 as 0.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse or common-law partner amount"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/spouse_amount_base
+      less: ca-nt/nt428_spouse_net_income_line_12
+    blank:
+      less: pass_on
+    produces:
+      output: ca-nt/nt428_spouse_or_common_law_partner_amount_line_13
