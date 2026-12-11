@@ -18,8 +18,9 @@ from decimal import Decimal
 
 import pytest
 
-from tax_engine import build_tax_computation
+from tax_engine import build_take_home, build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
@@ -68,4 +69,20 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing() -> None:
     assert on428.get(kinds.kind("ca-on/on428_eligible_dependant_amount_line_16")).is_blank
     assert on428.get(kinds.kind("ca-on/on428_personal_amounts_subtotal_line_18")).value == D(
         "12747.00"
+    )
+
+
+@pytest.mark.parametrize("salary", ["110000", "150000", "220000"])
+def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes(
+    salary: str,
+) -> None:
+    inputs = {DEPENDANT: D("0")}
+    low = build_take_home().compute(
+        TakeHomeRequest(ONTARIO, 2025, D(salary), include_rates=True, inputs=inputs)
+    )
+    high = build_take_home().compute(TakeHomeRequest(ONTARIO, 2025, D(salary) + 100, inputs=inputs))
+    assert low.marginal_tax_rate is not None
+
+    assert abs((high.income_tax - low.income_tax) / 100 - low.marginal_tax_rate.value) <= D(
+        "0.0001"
     )
