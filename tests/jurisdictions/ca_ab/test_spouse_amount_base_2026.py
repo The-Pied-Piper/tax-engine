@@ -23,6 +23,11 @@ PROVISIONAL_HEADER = (
     "# Provisional: carried forward from the 2026 basic personal amount (T4127, Jan 2026); to be "
     "confirmed against the 2026 form text when CRA publishes it."
 )
+DERIVATION_HEADER = (
+    "# Derivation: the 2025 line 18 base amount (22,323.00) is the 2025 basic personal amount "
+    "(22,323, line 16); the 2026 base is taken as the 2026 basic personal amount, T4127 Table 8.2, "
+    "Alberta row (22,769), no rounding applied here."
+)
 
 
 def test_2026_amount_is_22769() -> None:
@@ -49,8 +54,15 @@ def test_2026_amount_is_for_tax_year_2026() -> None:
     assert data.tax_year == 2026
 
 
-def test_the_2026_file_is_provisional() -> None:
+def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     root = alberta_packages().roots()[Namespace("ca-ab")]
     lines = (root / "parameters" / "spouse_amount_base" / "2026.yaml").read_text().splitlines()
 
     assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER
+
+
+def test_2025_amount_is_unchanged() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
+
+    assert data.values == Credit(amount=Decimal("22323.00"))
