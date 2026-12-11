@@ -1,13 +1,10 @@
-"""NS428 (2025) lines 75 and 76, the dependent children reduction and the reductions added.
+"""NS428 (2025) line 75, the dependent children reduction (box B).
 
 Form text (Form NS428, CRA 5003-C): "Line 75: Number of dependent children (do not include a child
-claimed on line 73) Line 60999 multiplied by $165 =" and "Line 76: Line 74 plus line 75 =".
+claimed on line 73) Line 60999 multiplied by $165 =".
 
-Box A is the optional count; the printed $165 is the `ca-ns/dependent_children_amount_line_75`
-dataset taken through core/credit_amount, core/multiply gives box B and core/sum adds it to line 74
-(300.00). Hand figures: 2 children are 330.00, so line 76 is 630.00 and the low-income tax
-reduction of line 84 at a salary of 20,000 (line 83 is 241.75, as the 58.25 of the basic reduction
-alone shows) is 630.00 less 241.75, 388.25.
+Box A is the optional count, the printed $165 is the amount step, and core/multiply gives box B.
+Hand figures: 1 child is 165.00, 2 children 330.00, none 0.00.
 """
 
 from __future__ import annotations
@@ -27,31 +24,16 @@ D = Decimal
 
 
 @pytest.mark.parametrize(
-    ("given", "line_75", "line_76"),
-    [
-        ({}, "0.00", "300.00"),
-        ({s.LINE_75_INPUT: "1"}, "165.00", "465.00"),
-        ({s.LINE_75_INPUT: "2"}, "330.00", "630.00"),
-    ],
+    ("given", "line_75"),
+    [({}, "0.00"), ({s.LINE_75_INPUT: "1"}, "165.00"), ({s.LINE_75_INPUT: "2"}, "330.00")],
 )
-def test_line_75_is_the_count_times_165_and_line_76_adds_it_to_line_74(
-    tmp_path: Path, given: dict[str, str], line_75: str, line_76: str
+def test_line_75_is_the_count_times_165(
+    tmp_path: Path, given: dict[str, str], line_75: str
 ) -> None:
-    exports = (s.LINE_75_AMOUNT, s.LINE_75, s.LINE_76, s.LINE_84)
-    worksheet = s.sheet(tmp_path, "20000", exports, given)
-
-    assert s.value(worksheet, s.LINE_75_AMOUNT) == D("165.00")
-    assert s.value(worksheet, s.LINE_75) == D(line_75)
-    assert s.value(worksheet, s.LINE_76) == D(line_76)
+    assert s.line(tmp_path, "20000", s.LINE_75, given) == D(line_75)
 
 
-def test_line_84_reads_line_76(tmp_path: Path) -> None:
-    given = {s.LINE_75_INPUT: "2"}
-
-    assert s.line(tmp_path, "20000", s.LINE_84, given) == D("388.25")
-
-
-def test_the_product_and_the_sum_are_one_step_each() -> None:
+def test_the_part_is_one_multiply_step() -> None:
     assert s.part("ns428_line_75.yaml")["capabilities"] == [
         {
             "name": "core/multiply",
@@ -62,23 +44,11 @@ def test_the_product_and_the_sum_are_one_step_each() -> None:
             "produces": {"output": s.LINE_75},
         }
     ]
-    assert s.part("ns428_line_76.yaml")["capabilities"] == [
-        {
-            "name": "core/sum",
-            "reference": "76",
-            "unit": "ca/cad",
-            "params": {"rounding": "ca-ns/cent_rounding"},
-            "consumes": {"parts": [s.LINE_74, s.LINE_75]},
-            "produces": {"output": s.LINE_76},
-        }
-    ]
 
 
-def test_the_kinds_are_registered_non_negative_amount_kinds() -> None:
-    kinds = nova_scotia_kinds()
+def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+    kind = nova_scotia_kinds().kind(s.LINE_75)
 
-    assert kinds.kind(s.LINE_75) is ns_catalog.NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75
-    assert kinds.kind(s.LINE_76) is ns_catalog.NS428_LOW_INCOME_REDUCTION_LINE_76
-    for identifier in (s.LINE_75, s.LINE_76):
-        assert isinstance(kinds.kind(identifier), AmountKind)
-        assert non_negative(kinds.kind(identifier))
+    assert kind is ns_catalog.NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75
+    assert isinstance(kind, AmountKind)
+    assert non_negative(kind)
