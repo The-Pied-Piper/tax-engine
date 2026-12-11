@@ -9,8 +9,8 @@ claim. The amount is a printed figure that does not move with the filer's salary
 the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
 high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
 and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
-would straddle it. Quebec reads no partner answer yet. Which provinces also read the dependant answer for
-their own line is not asserted: the checks hold whichever do.
+would straddle it. Quebec reads no partner answer yet. Which provinces also read the dependant
+answer for their own line is not asserted: the checks hold whichever do.
 """
 
 from __future__ import annotations
