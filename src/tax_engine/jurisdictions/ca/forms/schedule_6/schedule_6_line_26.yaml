@@ -23,6 +23,7 @@ capabilities:
     produces:
       output: ca/cwb_reduction_rate_with_eligible_spouse_or_dependant
   - name: core/choose_by_count
+    title: "Rate"
     reference: "26"
     unit: core/percent
     consumes:

@@ -132,3 +132,19 @@ def test_the_claim_and_the_line_are_non_negative_amount_kinds_and_the_flag_a_cou
     assert non_negative(CWB_MAXIMUM)
     assert non_negative(CWB_AGE_19_OR_OLDER)
     assert CWB_AGE_19_OR_OLDER.value_type is int
+
+
+def test_the_flag_part_and_the_line_26_part_choose_by_the_spouse_or_parent_flag() -> None:
+    flag_path = FEDERAL_FORMS / "schedule_6" / "schedule_6_eligible_spouse_or_dependant.yaml"
+    (flag,) = yaml.safe_load(flag_path.read_text(encoding="utf-8"))["capabilities"]
+    assert flag["name"] == "core/first_record_count"
+    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.spouse_or_parent"}
+    assert flag["produces"] == {"output": "ca/cwb_eligible_spouse_or_dependant"}
+
+    line_26_path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_26.yaml"
+    *rates, choice = yaml.safe_load(line_26_path.read_text(encoding="utf-8"))["capabilities"]
+    assert [rate["name"] for rate in rates] == ["core/rate_figure", "core/rate_figure"]
+    assert choice["name"] == "core/choose_by_count"
+    assert choice["reference"] == "26"
+    assert choice["consumes"]["count"] == "ca/cwb_eligible_spouse_or_dependant"
+    assert choice["produces"] == {"output": "ca/cwb_reduction_rate_line_26"}

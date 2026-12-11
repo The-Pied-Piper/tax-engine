@@ -2,8 +2,8 @@
 # If not, enter $1,633." Both printed figures are dataset figures, each claimed whole through
 # core/credit_amount, and core/choose_by_count picks the $2,813 when the filer had an eligible spouse
 # or dependant, else the $1,633. The answer is the T1's spouse or parent flag, read once for lines
-# 21, 24 and 26 (schedule_6_eligible_spouse_or_dependant.yaml). The parent answer is wider than the form's "eligible dependant" (a child under 19 who lived with the
-# filer); a spouse's own income is not an input (the spouse columns of Parts A and B are not built).
+# 21, 24 and 26 (schedule_6_eligible_spouse_or_dependant.yaml). The parent answer is wider than the form's
+# "eligible dependant" (a child under 19 who lived with the filer); a spouse's own income is not an input (the spouse columns of Parts A and B are not built).
 #
 # The schedule's opening conditions (page 1) say "Complete this schedule if you met all of the
 # following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or
