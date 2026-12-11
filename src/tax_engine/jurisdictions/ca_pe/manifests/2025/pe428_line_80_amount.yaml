@@ -1,0 +1,15 @@
+# Form PE428 (CRA 5002-C) line 80, the printed $300: "Number of dependent children ... multiplied
+# by $300 =". One core/credit_amount: the amount for each child, from
+# `ca-pe/dependent_children_amount_line_80` (a printed figure is a dataset figure, taken as
+# printed). It is not a line of the form, so it has no reference. Its title is plain words, not
+# printed wording, because the sentence of the line 80 product names it.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/credit_amount
+    title: "Amount for each dependent child"
+    unit: ca/cad
+    params:
+      amount: ca-pe/dependent_children_amount_line_80
+    produces:
+      output: ca-pe/dependent_children_amount_line_80

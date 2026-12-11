@@ -416,8 +416,33 @@ NS428_LOW_INCOME_REDUCTION_LINE_74 = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_line_74", non_negative=True
 )
 """NS428 line 74 "Add lines 71 to 73. (maximum $600)": the basic reduction, not more than the
-printed $600. Lines 72 and 73 (spouse, eligible dependant) and line 75 are deferred, so lines 76 and
-78 are this figure and have no step."""
+printed $600. Lines 72 and 73 (spouse, eligible dependant) are deferred, so it is the basic
+reduction alone."""
+
+NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = AmountKind.declare(
+    CATALOG, "ns428_dependent_children_number_line_75", non_negative=True
+)
+"""Number of dependent children, NS428 line 75 box A "Number of dependent children (do not include a
+child claimed on line 73) Line 60999": the number as the filer gives it, an optional input; left
+out, it is 0."""
+
+NS428_DEPENDENT_CHILDREN_AMOUNT_LINE_75 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_75", non_negative=True
+)
+"""Amount for each dependent child, NS428 line 75 "multiplied by $165 =": the printed $165, from the
+`ca-ns/dependent_children_amount_line_75` dataset."""
+
+NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75 = AmountKind.declare(
+    CATALOG, "ns428_dependent_children_reduction_line_75", non_negative=True
+)
+"""Reduction for dependent children, NS428 line 75 box B "Number of dependent children Line 60999
+multiplied by $165 =": the number in box A times $165, rounded to the cent; line 76 adds it."""
+
+NS428_LOW_INCOME_REDUCTION_LINE_76 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_line_76", non_negative=True
+)
+"""NS428 line 76 "Line 74 plus line 75": the reduction of line 74 plus the reduction for dependent
+children. Line 78 is a copy of it and has no step."""
 
 LOW_INCOME_REDUCTION_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "low_income_reduction_base_amount", non_negative=True

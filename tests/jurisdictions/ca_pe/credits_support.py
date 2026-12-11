@@ -167,6 +167,8 @@ CHAIN_81 = (
     "pe428_line_78_input.yaml",
     "pe428_line_79_input.yaml",
     "pe428_line_80_input.yaml",
+    "pe428_line_80_amount.yaml",
+    "pe428_line_80.yaml",
     "pe428_line_81.yaml",
 )
 

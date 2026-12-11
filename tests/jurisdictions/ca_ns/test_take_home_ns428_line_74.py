@@ -2,8 +2,8 @@
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 74: Add lines 71
 to 73. (maximum $600)". Lines 72 and 73 (spouse, eligible dependant) are deferred, so the base is
-line 71 alone, $300, and the $600 maximum is carried but never reached. Lines 76 (line 74 plus
-line 75, deferred) and 78 (the amount from line 76) are copies and have no step.
+line 71 alone, $300, and the $600 maximum is carried but never reached. Line 76 adds line 75
+to it; line 78 (the amount from line 76) is a copy and has no step.
 """
 
 from __future__ import annotations
