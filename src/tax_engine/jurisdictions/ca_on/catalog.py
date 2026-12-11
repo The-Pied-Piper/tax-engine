@@ -118,6 +118,34 @@ ON428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """ON428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet ON428)
 (maximum $6,223)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, ON428 line 11 "Base amount 11,905.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""The printed maximum of line 13, ON428 line 13 "(maximum $10,823)"
+(`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
+
+ON428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "on428_spouse_net_income_line_12", non_negative=False
+)
+"""Spouse's or common-law partner's net income, ON428 line 12 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+ON428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
+    CATALOG, "on428_spouse_amount_before_maximum_line_13", non_negative=True
+)
+"""ON428 line 13 "Line 11 minus line 12 (if negative, enter "0")" before the printed maximum:
+line 11 less line 12, not below zero; blank where line 12 is blank."""
+
+ON428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "on428_spouse_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, ON428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0") (maximum $10,823)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 18."""
+
 ON428_STUDENT_LOAN_INTEREST_LINE_32 = AmountKind.declare(
     CATALOG, "on428_student_loan_interest_line_32", non_negative=True
 )
