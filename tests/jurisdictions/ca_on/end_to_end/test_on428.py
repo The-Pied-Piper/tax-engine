@@ -108,6 +108,7 @@ FORM = "{}\n"
 ON428_A = sorted(TAKE_HOME.glob("on428_a*.yaml"))
 ON428 = [part for part in sorted(TAKE_HOME.glob("on428*.yaml")) if part not in ON428_A]
 PARTS = (
+    *form_part_names("schedule_5"),
     *form_part_names("schedule_8"),
     *form_part_names("schedule_9"),
     *form_part_names("t2204"),

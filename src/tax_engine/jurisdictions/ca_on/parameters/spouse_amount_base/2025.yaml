@@ -1,0 +1,8 @@
+# Spouse or common-law partner amount, base, 2025 (Form ON428, CRA 5006-C): "Line 11: Base amount 11,905.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/spouse_amount_base
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "11905.00"

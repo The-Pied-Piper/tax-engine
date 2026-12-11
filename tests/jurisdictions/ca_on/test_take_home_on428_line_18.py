@@ -2,12 +2,11 @@
 
 Form text (Form ON428, CRA 5006-c-25e.txt): "Line 18: Add lines 9, 10, 13, 16, and 17."
 
-The ticket builds line 18 as a `core/sum` over the one part it reads: line 9, the basic personal
-amount (`ca-on/basic_personal_amount`). Lines 10, 13, 16 and 17 are left out: the take-home filer is
-single, Ontario resident all year, under 65, with no spouse or dependants, so the age, spouse,
-dependant and caregiver amounts do not apply. The sum has one part, not a copy of line 9, so the
-step is still built (one form line, one capability). The line 18 total is the same at every salary,
-because line 9 is the same at every salary.
+Line 18 is a `core/sum` over the parts it reads: line 9, the basic personal amount
+(`ca-on/basic_personal_amount`), line 10, the age amount, and line 13, the spouse or common-law
+partner amount, which is blank where no partner net income is given and is read as 0. Lines 16 and
+17 are left out: no dependant or caregiver amounts are built. The line 18 total is the same at
+every salary, because lines 9 and 13 are.
 
 The temporary form declares both the line 9 export and the line 18 export. The real line 9 part and
 the real line 18 part are composed beside a test-local header and form declaration.
@@ -25,6 +24,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_on.catalog import ON428_PERSONAL_AMOUNTS_SUBTOTAL_LINE_18
+from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
@@ -33,6 +33,7 @@ PART_LINE_9 = "on428_line_9.yaml"
 PART_LINE_18 = "on428_line_18.yaml"
 PARTS = (
     *form_part_names(
+        "schedule_5",
         "schedule_8",
         "t2204",
         "t1_employment_income",
@@ -41,6 +42,9 @@ PARTS = (
         "schedule_9",
     ),
     PART_LINE_9,
+    "on428_line_11.yaml",
+    "on428_line_12.yaml",
+    "on428_line_13.yaml",
     "on428_line_10_worksheet_lines_1_to_3.yaml",
     "on428_line_10_worksheet_lines_4_to_7.yaml",
     "on428_line_10.yaml",
@@ -65,18 +69,29 @@ FORM = dedent("""\
     """)
 
 
-def line_18(take_home_service: TakeHomeService, salary: str) -> Decimal:
+def line_18(take_home_service: TakeHomeService, salary: str, partner: str | None = None) -> Decimal:
+    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
-        )
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-on/on428"]
     return sheet.get(ON428_PERSONAL_AMOUNTS_SUBTOTAL_LINE_18).value
 
 
 @pytest.mark.parametrize("salary", ["20000", "70000"])
-def test_line_18_is_the_total_of_line_9_at_every_salary(
+def test_line_18_is_line_9_alone_with_no_partner_net_income(
     take_home_service: TakeHomeService, salary: str
 ) -> None:
     assert line_18(take_home_service, salary) == D("12747.00")
+
+
+@pytest.mark.parametrize(
+    ("partner", "total"),
+    [("0", "23570.00"), ("1082", "23570.00"), ("5000", "19652.00"), ("12000", "12747.00")],
+)
+def test_line_18_adds_the_spouse_amount_of_line_13(
+    take_home_service: TakeHomeService, partner: str, total: str
+) -> None:
+    assert line_18(take_home_service, "70000", partner) == D(total)

@@ -1,0 +1,18 @@
+# ON428 (2025) line 11, the spouse or common-law partner amount's base. Form ON428 (CRA 5006-c-25e): "Line 11: Base amount 11,905.00". The printed 11,905.00 is the `ca-on/spouse_amount_base` dataset, claimed whole through core/credit_amount, so it is the same at every salary. The printed maximum of line 13 ("(maximum $10,823)") is the `ca-on/spouse_amount_maximum` dataset, produced here as an artifact so line 13 can read it, as ca-nl/nl428_credits does for its line 23.
+form:
+  name: ca-on/on428
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "11"
+    unit: ca/cad
+    params:
+      amount: ca-on/spouse_amount_base
+    produces:
+      output: ca-on/spouse_amount_base
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-on/spouse_amount_maximum
+    produces:
+      output: ca-on/spouse_amount_maximum
