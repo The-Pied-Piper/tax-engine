@@ -1,0 +1,20 @@
+# AB428 (2025) line 22. Form AB428 (CRA 5009-c-25e): "Line 22: Your eligible dependant's net income
+# from line 23600 of their return". It is the same figure Schedule 5 line 30400 line 4 asks for, so
+# the input is Schedule 5's (`ca/schedule_5.eligible_dependant_net_income_line_4`) and this form
+# never asks it again; a form reads another form's export only as a record list, so
+# core/record_total totals the one figure into line 22. The step is a copy and carries no
+# reference or title, as line 19's does: line 23 is the printed line that reads it, and the figure
+# is shown as Schedule 5's. Signed, as the form prints no floor. A request that gives no dependant
+# net income leaves it blank, which is no claim: the blank is passed on, so line 23 is blank.
+form:
+  name: ca-ab/ab428_credits
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_net_income_line_4
+    blank:
+      records:
+        ca/eligible_dependant_net_income_line_4: pass_on
+    produces:
+      output: ca-ab/ab428_eligible_dependant_net_income_line_22

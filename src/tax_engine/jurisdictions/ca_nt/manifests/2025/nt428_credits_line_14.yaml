@@ -1,0 +1,14 @@
+# NT428 (2025) line 14, the amount for an eligible dependant's base. Form NT428 (CRA 5012-c-25e):
+# "Line 14: Base amount 17,842.00". The printed 17,842.00 is the `ca-nt/eligible_dependant_amount_base`
+# dataset, claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca-nt/eligible_dependant_amount_base
+    produces:
+      output: ca-nt/eligible_dependant_amount_base
