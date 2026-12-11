@@ -72,12 +72,14 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     # (`ca/cpp_months_in_a_year`, in `core/months`), the latest and earliest year of birth
     # (`ca/latest_birth_year`, `ca/earliest_birth_year`, in `core/years`) and the days of the tax
     # year
-    # (`ca/t2222_days_in_year`, in `core/days`).
+    # (`ca/t2222_days_in_year`, in `core/days`), and the one claim of Schedule 5 line 30400 that is
+    # allowed (`ca/schedule_5_line_30400_claim_allowed_minimum`, a count with no unit).
     counts = {
         "cpp_months_in_a_year",
         "latest_birth_year",
         "earliest_birth_year",
         "t2222_days_in_year",
+        "schedule_5_line_30400_claim_allowed_minimum",
     }
     assert [
         p

@@ -23,6 +23,8 @@
 # no partner net income; a return with no Schedule 5 reads 0) it falls by
 # the same rate as the basic personal amount for each dollar of net income, and each dollar of that
 # fall is tax at the federal credit rate.
+# Plus the same for the amount for an eligible dependant (Schedule 5 line 30400), whose line 1 is also
+# the basic personal amount, while it is still claimed.
 form:
   name: ca/take_home_marginal_rates
 capabilities:
@@ -210,6 +212,43 @@ capabilities:
       rate: ca/marginal_spouse_amount_gate
     produces:
       output: ca/marginal_federal_spouse_credit_rate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    optional:
+      records: ca/eligible_dependant_amount_allowed
+    blank:
+      records: pass_on
+    produces:
+      output: ca/marginal_eligible_dependant_amount_line_30400
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca/exact_rounding
+    consumes:
+      parts: [ca/marginal_eligible_dependant_amount_line_30400]
+    blank:
+      ca/marginal_eligible_dependant_amount_line_30400: "0"
+    produces:
+      output: ca/marginal_eligible_dependant_amount
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca/marginal_eligible_dependant_amount
+    produces:
+      output: ca/marginal_eligible_dependant_amount_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca/exact_rounding
+    consumes:
+      base: ca/marginal_federal_bpa_credit_rate
+      rate: ca/marginal_eligible_dependant_amount_gate
+    produces:
+      output: ca/marginal_federal_eligible_dependant_credit_rate
   - name: core/sum
     unit: core/percent
     params:
@@ -220,6 +259,7 @@ capabilities:
         - ca/marginal_federal_bpa_credit_rate
         - ca/marginal_federal_age_credit_rate
         - ca/marginal_federal_spouse_credit_rate
+        - ca/marginal_federal_eligible_dependant_credit_rate
     produces:
       output: ca/marginal_federal_rate_before_credits
   - name: core/subtract_not_below_zero
