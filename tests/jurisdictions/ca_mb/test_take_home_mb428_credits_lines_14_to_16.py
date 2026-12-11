@@ -124,7 +124,7 @@ def _lines(tmp_path: Path, dependant: str | None) -> tuple[Decimal | None, ...]:
         ("-500", "9634.00"),
     ],
 )
-def test_line_16_is_line_11_less_line_15_not_below_zero(
+def test_line_16_is_line_14_less_line_15_not_below_zero(
     tmp_path: Path, dependant: str, line_16: str
 ) -> None:
     assert _lines(tmp_path, dependant) == (D("9134.00"), D(dependant), D(line_16))
