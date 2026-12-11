@@ -261,11 +261,40 @@ SK428_MINERAL_EXPLORATION_CREDIT_LINE_79 = AmountKind.declare(
 """Saskatchewan mineral exploration tax credit, SK428 line 79 "Line 79: Saskatchewan mineral
 exploration tax credit (complete Form T1279)": a caller input, read as blank when left out."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, SK428 line 11 "Base amount 21,440.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""The printed maximum of line 13, SK428 line 13 "(maximum $19,491)"
+(`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
+
+SK428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "sk428_spouse_net_income_line_12", non_negative=False
+)
+"""Spouse's or common-law partner's net income, SK428 line 12 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+SK428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
+    CATALOG, "sk428_spouse_amount_before_maximum_line_13", non_negative=True
+)
+"""SK428 line 13 "Line 11 minus line 12 (if negative, enter "0")" before the printed maximum:
+line 11 less line 12, not below zero; blank where line 12 is blank."""
+
+SK428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "sk428_spouse_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, SK428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 20."""
+
 SK428_CREDITS_SUBTOTAL_LINE_20 = AmountKind.declare(
     CATALOG, "sk428_credits_subtotal_line_20", non_negative=True
 )
 """Saskatchewan credits subtotal, SK428 line 20 "Line 20: Add lines 9, 10, 13, and 16 to 19. =": the
-sum of the personal amounts claimed: the basic personal amount, the age amount and the
+sum of the personal amounts claimed: the basic personal amount, the age amount, the spouse or
+common-law partner amount (blank, read as 0, where no partner net income is given) and the
 senior supplementary amount."""
 
 SK428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "sk428_age_65_or_older", non_negative=True)

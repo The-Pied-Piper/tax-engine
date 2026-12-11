@@ -68,6 +68,9 @@ CREDITS_PARTS = (
     "sk428_credits_line_10_worksheet_lines_4_to_7.yaml",
     "sk428_credits_line_10.yaml",
     "sk428_credits_line_19.yaml",
+    "sk428_credits_line_11.yaml",
+    "sk428_credits_line_12.yaml",
+    "sk428_credits_line_13.yaml",
     "sk428_credits_line_20.yaml",
     "sk428_credits_line_22.yaml",
     "sk428_credits_line_24.yaml",
@@ -194,7 +197,7 @@ def _derived(salary: Decimal, line_61: Decimal = ZERO, line_64: Decimal = ZERO) 
 
 
 def _part_files() -> Iterator[Path]:
-    yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_8")
     yield from form_parts("schedule_9")
     yield from form_parts("t2204")
     for name in T1_PARTS:
