@@ -1,0 +1,20 @@
+# AB428 (2025) line 20 and line 58120. Form AB428 (CRA 5009-c-25e): "Line 20 and line 58120: Line
+# 18 minus line 19 (if negative, enter "0") =". The form prints no maximum, so one step,
+# core/subtract_not_below_zero, as ca/schedule_5 line 5 is. A blank line 19 (no partner net income)
+# is no claim, so the blank is passed on and line 20 is blank; line 25 reads a blank line 20 as 0.
+form:
+  name: ca-ab/ab428_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse or common-law partner amount"
+    reference: "20"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      amount: ca-ab/spouse_amount_base
+      less: ca-ab/ab428_spouse_net_income_line_19
+    blank:
+      less: pass_on
+    produces:
+      output: ca-ab/ab428_spouse_amount_line_20

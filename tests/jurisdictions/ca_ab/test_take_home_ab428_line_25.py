@@ -1,8 +1,9 @@
 """AB428 (2025) line 25, the credits subtotal, as the Alberta take-home manifest parts wire it.
 
-Form text (Form AB428, CRA 5009-c-25e.txt): "Line 25: Add lines 16, 17, 20, 23, and 24." Lines 17,
-20, 23 and 24 are blank for a salary-only single filer, so only line 16, the basic personal amount
-(22,323.00), contributes, at every salary.
+Form text (Form AB428, CRA 5009-c-25e.txt): "Line 25: Add lines 16, 17, 20, 23, and 24." Lines 17
+and 20 are blank-or-0 without a birth year and a partner net income, so only line 16, the basic
+personal amount (22,323.00), contributes; a partner net income adds line 20, the spouse or
+common-law partner amount. Lines 23 and 24 are not built.
 
 The manifest parts are loaded from the package. The header and the form's exports are made up
 here, because the shared scaffold owns them. Alberta is not yet listed in the registrations, so
@@ -40,6 +41,7 @@ D = Decimal
 PARTS_PATH = Path(tax_engine.jurisdictions.ca_ab.__file__).parent / "manifests" / "2025"
 
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
@@ -51,6 +53,9 @@ AGE_PARTS = (
     "ab428_line_17_worksheet_lines_1_to_3.yaml",
     "ab428_line_17_worksheet_lines_4_to_7.yaml",
     "ab428_line_17.yaml",
+    "ab428_line_18.yaml",
+    "ab428_line_19.yaml",
+    "ab428_line_20.yaml",
 )
 
 HEADER = dedent("""\
@@ -67,6 +72,7 @@ FORM = dedent("""\
       exports:
         - ca-ab/basic_personal_amount
         - ca-ab/ab428_age_amount_line_17
+        - ca-ab/ab428_spouse_amount_line_20
         - ca-ab/ab428_credits_subtotal_line_25
     """)
 
@@ -100,16 +106,26 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def line_25(tmp_path: Path, salary: str) -> Decimal:
+def line_25(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        given.append(Artifact(alberta_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = _service(tmp_path).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-AB"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
-        )
+        TaxCalculationRequest(JurisdictionCode("CA-AB"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-ab/ab428_credits"]
     return sheet.get(AB428_CREDITS_SUBTOTAL_LINE_25).value
 
 
 @pytest.mark.parametrize("salary", ["20000", "200000"])
-def test_line_25_is_line_16_alone_at_every_salary(tmp_path: Path, salary: str) -> None:
+def test_line_25_is_line_16_alone_with_no_partner_net_income(tmp_path: Path, salary: str) -> None:
     assert line_25(tmp_path, salary) == D("22323.00")
+
+
+@pytest.mark.parametrize(
+    ("partner", "total"), [("0", "44646.00"), ("5000", "39646.00"), ("30000", "22323.00")]
+)
+def test_line_25_adds_the_spouse_amount_of_line_20(
+    tmp_path: Path, partner: str, total: str
+) -> None:
+    assert line_25(tmp_path, "70000", partner) == D(total)
