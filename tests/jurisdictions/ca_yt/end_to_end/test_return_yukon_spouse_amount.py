@@ -11,9 +11,9 @@ the federal spouse amount, so each dollar of the amount takes 14.5% (federal) an
 first bracket rate) off the tax: 16,129.00 x 20.9% = 3,370.96, and total payable falls from
 8,559.16 to 5,188.20 (a partner of 10,000: 6,129.00 x 20.9% = 1,280.96, 7,278.20).
 
-The rates. The amount is a printed figure, not a share of the filer's income, so it does not fall as
-salary rises: the marginal rate with a partner is what a $100 raise takes, give or take the cent the
-tax is held to.
+The rates. The amount is the basic personal amount less the partner's net income, so it falls
+with the basic personal amount between about $177,882 and $253,414 of net income: the marginal
+rate with a partner is what a $100 raise takes, give or take the cent the tax is held to.
 """
 
 from __future__ import annotations

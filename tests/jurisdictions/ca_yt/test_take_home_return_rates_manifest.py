@@ -71,9 +71,7 @@ def test_every_step_after_line_167_has_no_title_and_no_reference() -> None:
         assert "reference" not in step
 
 
-def test_the_basic_personal_amount_and_age_amount_terms_read_the_t1_amounts_and_enter_the_sum() -> (
-    None
-):
+def test_the_bpa_age_and_spouse_terms_read_the_t1_amounts_and_enter_the_sum() -> None:
     steps = _steps()
     outputs = [step["produces"]["output"] for step in steps]
     by_output = {step["produces"]["output"]: step for step in steps}

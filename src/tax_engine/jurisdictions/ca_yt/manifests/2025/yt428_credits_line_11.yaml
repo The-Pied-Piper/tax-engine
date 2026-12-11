@@ -7,7 +7,9 @@
 # that gives no partner net income leaves line 30300 blank, which is no claim, and the blank is
 # passed on. The second, core/sum over the one figure, is line 11: a blank is read as 0, as T1
 # line 79 reads the same figure, so line 11 is 0.00 for a filer with no partner net income, as a
-# blank line on the paper form is. Line 16 adds it.
+# blank line on the paper form is. Line 16 adds it. The second step has to be the numbered line, as
+# the sentence of line 16 names it "line 11"; a copy that is numbered itself cannot pass a blank on
+# (ca-on/on428 line 12 can, as no printed line sentence names it).
 form:
   name: ca-yt/yt428_credits
 capabilities:
