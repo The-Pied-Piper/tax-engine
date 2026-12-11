@@ -28,5 +28,13 @@ def test_the_part_declares_the_form_line() -> None:
             },
             "blank": {"less": "pass_on"},
             "produces": {"output": "ca/spouse_amount_line_30300"},
-        }
+        },
+        {
+            "name": "core/sum",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca/cent_rounding"},
+            "consumes": {"parts": ["ca/spouse_amount_line_30300"]},
+            "blank": {"ca/spouse_amount_line_30300": "0"},
+            "produces": {"output": "ca/spouse_amount_claimed"},
+        },
     ]

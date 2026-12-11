@@ -2,6 +2,11 @@
 # this amount on line 30300 of your return. =". Line 4 is the optional input of its own part: a blank
 # line 4 is no claim, so the difference passes it on as blank, as NL428 line 23 passes a blank line
 # 22.
+# Also the amount claimed (`ca/spouse_amount_claimed`): line 5 read as 0 where it is blank, a figure no
+# form prints, for the shared take-home marginal rate form, which needs a figure that is never blank to
+# tell whether an amount is still claimed (as `ca/age_amount_claimed` is for the age amount). core/sum
+# reads the blank as 0 and rounds once, half-up to the cent, through the shared `ca/cent_rounding`
+# dataset. T1 line 79 does not read it: it copies line 5 as the form prints it.
 form:
   name: ca/schedule_5
 capabilities:
@@ -18,3 +23,14 @@ capabilities:
       less: pass_on
     produces:
       output: ca/spouse_amount_line_30300
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/spouse_amount_line_30300
+    blank:
+      ca/spouse_amount_line_30300: "0"
+    produces:
+      output: ca/spouse_amount_claimed

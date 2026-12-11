@@ -342,7 +342,7 @@ zero. Blank where line 4 is blank, which is no claim."""
 SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(CATALOG, "spouse_amount_claimed", non_negative=True)
 """Spouse or common-law partner amount claimed, Schedule 5 line 5 (line 30300) read as 0 where it is
 blank, which is no claim. A figure no form prints, which the shared take-home marginal rate form
-reads (`schedule_5_spouse_amount_claimed.yaml`)."""
+reads (`schedule_5_line_5.yaml`)."""
 
 SPOUSE_AMOUNT_LINE_79 = AmountKind.declare(CATALOG, "spouse_amount_line_79", non_negative=True)
 """Spouse or common-law partner amount, T1 line 79 and line 30300 "Spouse or common-law partner
