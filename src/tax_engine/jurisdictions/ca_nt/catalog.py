@@ -147,7 +147,8 @@ NT428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "nt428_credits_subtotal_line_18", non_negative=True
 )
 """Credits subtotal, NT428 line 18 "Line 18: Add lines 9, 10, 13, 16, and 17.": the basic personal
-amount plus the age amount and the optional lines 13, 16 and 17, each read as 0 when blank."""
+amount plus the age amount, the spouse or common-law partner amount (line 13) and the optional
+lines 16 and 17, each read as 0 when blank."""
 
 NT428_CPP_CONTRIBUTIONS_LINE_19 = AmountKind.declare(
     CATALOG, "nt428_cpp_contributions_line_19", non_negative=True
