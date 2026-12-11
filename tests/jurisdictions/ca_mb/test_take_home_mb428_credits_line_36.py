@@ -63,6 +63,9 @@ CREDIT_PARTS = (
     "mb428_credits_line_21.yaml",
     "mb428_credits_line_28.yaml",
     "mb428_credits_line_18.yaml",
+    "mb428_credits_line_11.yaml",
+    "mb428_credits_line_12.yaml",
+    "mb428_credits_line_13.yaml",
     "mb428_credits_line_29.yaml",
     "mb428_credits_line_31_input.yaml",
     "mb428_credits_line_31.yaml",
@@ -125,6 +128,7 @@ CASES = [
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
     for name in T1_PARTS:
