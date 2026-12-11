@@ -57,12 +57,22 @@ YT428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 the maximum it is refused, not capped."""
 
 
+YT428_SPOUSE_AMOUNT_CLAIMED_LINE_11 = AmountKind.declare(
+    CATALOG, "yt428_spouse_amount_claimed_line_11", non_negative=True
+)
+"""The amount from line 30300 of the return, YT428 line 11 "Line 11 and line 58120: Spouse or
+common-law partner amount (amount from line 30300 of your return)": Schedule 5 line 5, totalled into
+this form's own artifact; blank where no partner net income is given. The step before line 11, not
+a line of the form."""
+
+
 YT428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_11 = AmountKind.declare(
     CATALOG, "yt428_spouse_or_common_law_partner_amount_line_11", non_negative=True
 )
 """Spouse or common-law partner amount (amount from line 30300 of your return), YT428 line 11 "Line
 11 and line 58120: Spouse or common-law partner amount (amount from line 30300 of your return)":
-the amount as the filer gives it, an optional input; a blank input is read as blank."""
+a copy of the amount from line 30300 of the return, read as 0 where no partner net income is given,
+which is no claim."""
 
 
 YT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_12 = AmountKind.declare(
@@ -737,6 +747,28 @@ MARGINAL_YUKON_AGE_CREDIT_RATE = AmountKind.declare(
 )
 """Yukon tax a further dollar of salary adds through the age amount: the fall of the
 age amount times the credit rate (YT428 line 44). An exact product, not printed on the form."""
+
+MARGINAL_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "marginal_spouse_amount_claimed", non_negative=True
+)
+"""The spouse or common-law partner amount (Schedule 5 line 5, read as 0 where blank), which YT428
+line 11 copies: the Schedule 5 export `ca/spouse_amount_claimed` totalled into the return summary's
+own artifact, the base of the spouse amount gate."""
+
+MARGINAL_SPOUSE_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_amount_gate", non_negative=True
+)
+"""Spouse amount gate: 0 where the spouse amount claimed is 0.00 (no partner net income, or an
+amount already reduced to nothing) and 1 where it is at least one cent, from the
+`ca-yt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_YUKON_SPOUSE_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_spouse_credit_rate", non_negative=True
+)
+"""Yukon tax a further dollar of salary adds through the spouse or common-law partner amount: the
+amount is the basic personal amount less the partner's net income, so it falls with the basic
+personal amount (YT428 line 9), and each dollar of that fall is tax at the credit rate (YT428 line
+44). An exact product, not printed on the form."""
 
 MARGINAL_YUKON_RATE_BEFORE_GATE = AmountKind.declare(
     CATALOG, "marginal_yukon_rate_before_gate", non_negative=True

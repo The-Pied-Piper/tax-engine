@@ -167,6 +167,14 @@ PERSONAL_AMOUNTS_FORM = dedent("""\
         - ca/age_amount_claimed
     capabilities: []
     """)
+SCHEDULE_5_FORM = dedent("""\
+    form:
+      name: ca/schedule_5
+      required: true
+      exports:
+        - ca/spouse_amount_claimed
+    capabilities: []
+    """)
 CREDITS_INPUT = dedent("""\
     form:
       name: ca/t1_tax_and_credits
@@ -221,6 +229,7 @@ OTHER_STEPS = [
     ("ca/t1_taxable_income", "ca/net_income_signed", "ca/cad"),
     ("ca/t1_personal_amounts_copied_by_provinces", "ca/age_income_over_threshold", "ca/cad"),
     ("ca/t1_personal_amounts_copied_by_provinces", "ca/age_amount_claimed", "ca/cad"),
+    ("ca/schedule_5", "ca/spouse_amount_claimed", "ca/cad"),
     ("ca-yt/yt428", "ca-yt/yt428_yukon_tax_line_79", "ca/cad"),
 ]
 
@@ -274,6 +283,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
         ("03a_yt428_form.yaml", YT428_FORM),
         ("03a_taxable_income_form.yaml", TAXABLE_INCOME_FORM),
         ("03a_personal_amounts_form.yaml", PERSONAL_AMOUNTS_FORM),
+        ("03a_schedule_5_form.yaml", SCHEDULE_5_FORM),
         *[
             (f"03b_{number}_salary.yaml", _salary_total(form))
             for number, form in enumerate(
@@ -282,6 +292,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
                     "ca-yt/yt428",
                     "ca/t1_taxable_income",
                     "ca/t1_personal_amounts_copied_by_provinces",
+                    "ca/schedule_5",
                 )
             )
         ],
