@@ -76,6 +76,12 @@
 # dataset (0 for a filer with no partner net income), and the basic personal amount's credit rate
 # term times that gate is the Yukon tax the further dollar adds through the spouse amount.
 #
+# The amount for an eligible dependant (YT428 line 12, a copy of the amount claimed on line 30400) is
+# the basic personal amount less the dependant's net income and is treated as the spouse amount is:
+# the Schedule 5 amount claimed (`ca/eligible_dependant_amount_allowed`) is gated by the
+# `ca-yt/marginal_rate_gate` dataset (0 for a filer with no dependant net income), and the basic
+# personal amount's credit rate term times that gate is the Yukon tax the further dollar adds.
+#
 # The last step adds the federal marginal rate, the Yukon marginal rate and the
 # contribution rate (CPP base, enhanced and second additional, and EI) with core/sum into
 # `ca-yt/marginal_tax_rate`. Every step but line 167 is engine-internal, exact
@@ -321,6 +327,29 @@ capabilities:
       rate: ca-yt/marginal_spouse_amount_gate
     produces:
       output: ca-yt/marginal_yukon_spouse_credit_rate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    produces:
+      output: ca-yt/marginal_eligible_dependant_amount_claimed
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca-yt/marginal_rate_gate
+    consumes:
+      base: ca-yt/marginal_eligible_dependant_amount_claimed
+    produces:
+      output: ca-yt/marginal_eligible_dependant_amount_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-yt/exact_rounding
+    consumes:
+      base: ca-yt/marginal_yukon_bpa_credit_rate
+      rate: ca-yt/marginal_eligible_dependant_amount_gate
+    produces:
+      output: ca-yt/marginal_yukon_eligible_dependant_credit_rate
   - name: core/sum
     unit: core/percent
     params:
@@ -331,6 +360,7 @@ capabilities:
         - ca-yt/marginal_yukon_bpa_credit_rate
         - ca-yt/marginal_yukon_age_credit_rate
         - ca-yt/marginal_yukon_spouse_credit_rate
+        - ca-yt/marginal_yukon_eligible_dependant_credit_rate
     produces:
       output: ca-yt/marginal_yukon_rate_before_gate
   - name: core/record_total
