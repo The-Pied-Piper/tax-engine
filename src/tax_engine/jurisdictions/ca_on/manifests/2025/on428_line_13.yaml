@@ -1,0 +1,39 @@
+# ON428 (2025) line 13 and line 58120. Form ON428 (CRA 5006-c-25e): "Line 13 and line 58120: Line
+# 11 minus line 12 (if negative, enter "0") (maximum $10,823) =". Built as ca-nl/nl428_credits
+# line 23 is: core/subtract_not_below_zero for "line 11 minus line 12 (if negative, enter 0)",
+# then core/lesser_of against the printed maximum (`ca-on/spouse_amount_maximum`, a dataset figure
+# core/credit_amount produces as an artifact first so the line can read it). A blank line 12 (no
+# partner net income) is no claim, so both steps pass the blank on and line 13 is blank; line 18
+# reads a blank line 13 as 0. The line's reference is on the final step only.
+form:
+  name: ca-on/on428
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-on/spouse_amount_maximum
+    produces:
+      output: ca-on/spouse_amount_maximum
+  - name: core/subtract_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/spouse_amount_base
+      less: ca-on/on428_spouse_net_income_line_12
+    blank:
+      less: pass_on
+    produces:
+      output: ca-on/on428_spouse_amount_before_maximum_line_13
+  - name: core/lesser_of
+    title: "Spouse or common-law partner amount"
+    reference: "13"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-on/on428_spouse_amount_before_maximum_line_13
+        - ca-on/spouse_amount_maximum
+    blank:
+      amounts: pass_on
+    produces:
+      output: ca-on/on428_spouse_amount_line_13

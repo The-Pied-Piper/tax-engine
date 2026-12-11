@@ -111,12 +111,23 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 """Basic personal amount, NT428 line 9 "Line 9 and line 58040: Basic personal amount Claim $17,842":
 the printed $17,842, claimed whole and not income-tested."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, NT428 line 11 "Base amount 17,842.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+NT428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "nt428_spouse_net_income_line_12", non_negative=False
+)
+"""Spouse's or common-law partner's net income, NT428 line 12 "Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
 NT428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "nt428_spouse_or_common_law_partner_amount_line_13", non_negative=True
 )
-"""Spouse or common-law partner amount, NT428 line 13 "Line 13 and line 58120: Line 11 minus line 12
-(if negative, enter "0")": the claim as the filer gives it, an optional input; a blank input is
-read as blank."""
+"""Spouse or common-law partner amount, NT428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0")": line 11 less line 12, not below zero; blank where no partner net income is
+given, which is no claim. A part of line 18."""
 
 NT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "nt428_eligible_dependant_amount_line_16", non_negative=True
@@ -136,7 +147,8 @@ NT428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "nt428_credits_subtotal_line_18", non_negative=True
 )
 """Credits subtotal, NT428 line 18 "Line 18: Add lines 9, 10, 13, 16, and 17.": the basic personal
-amount plus the age amount and the optional lines 13, 16 and 17, each read as 0 when blank."""
+amount plus the age amount, the spouse or common-law partner amount (line 13) and the optional
+lines 16 and 17, each read as 0 when blank."""
 
 NT428_CPP_CONTRIBUTIONS_LINE_19 = AmountKind.declare(
     CATALOG, "nt428_cpp_contributions_line_19", non_negative=True

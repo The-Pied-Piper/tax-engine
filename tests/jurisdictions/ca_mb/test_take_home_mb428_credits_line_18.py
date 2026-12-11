@@ -1,9 +1,10 @@
 """MB428 (2025) line 18, the credits subtotal, as the Manitoba take-home manifest parts wire it.
 
 Form text (Form MB428, CRA 5007-C, read 2026-11-14): "Line 18: Add lines 9, 10, 13, 16, and 17."
-Lines 13, 16 and 17 (spouse, eligible dependant and infirm dependants amounts) are not built: a
-single filer has none. Line 9, the basic personal amount, and line 10, the age amount (0.00 unless
-the T1's year of birth says born in 1960 or earlier), are summed. Alberta's line 25
+Lines 16 and 17 (eligible dependant and infirm dependants amounts) are not built: the filer has
+none. Line 9, the basic personal amount, line 10, the age amount (0.00 unless the T1's year of
+birth says born in 1960 or earlier) and line 13, the spouse or common-law partner amount (blank,
+read as 0, where no partner net income is given), are summed. Alberta's line 25
 (`ab428_line_25.yaml`) is the analogue. The form does not name the line, so the step has no title.
 The figures are hand-computed from the printed forms (not a CRA example): line 9 is 15,780.00 while
 net income is at most $200,000, and net income is 9,935.00 / 198,926.00 at salaries of 10,000 /
@@ -64,6 +65,8 @@ LINE_10_PARTS = (
     MB_PARTS / "mb428_credits_line_10.yaml",
 )
 LINE_PART = MB_PARTS / "mb428_credits_line_18.yaml"
+LINE_13_PARTS = tuple(MB_PARTS / f"mb428_credits_line_{n}.yaml" for n in (11, 12, 13))
+LINE_13 = "ca-mb/mb428_spouse_amount_line_13"
 FORM_NAME = "ca-mb/mb428_credits"
 LINE_9 = "ca-mb/mb428_basic_personal_amount_line_9"
 LINE_10 = "ca-mb/mb428_age_amount_line_10"
@@ -127,6 +130,7 @@ NET_INCOMES = {
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
@@ -134,6 +138,7 @@ def _part_files() -> Iterator[Path]:
         yield MB_PARTS / name
     yield LINE_9_PART
     yield from LINE_10_PARTS
+    yield from LINE_13_PARTS
     yield LINE_PART
 
 
@@ -209,7 +214,7 @@ def test_line_18_adds_line_10_for_a_filer_born_in_1960_or_earlier(
 
 
 @pytest.mark.parametrize("salary", SALARIES)
-def test_the_trace_sums_lines_9_and_10(tmp_path: Path, salary: str) -> None:
+def test_the_trace_sums_lines_9_10_and_13(tmp_path: Path, salary: str) -> None:
     sheet = _sheet(tmp_path, salary)
     kinds = manitoba_kinds()
 
@@ -217,6 +222,7 @@ def test_the_trace_sums_lines_9_and_10(tmp_path: Path, salary: str) -> None:
     assert [(kind, value) for kind, value in line.parts] == [
         (kinds.kind(LINE_9), D(EXPECTED)),
         (kinds.kind(LINE_10), D("0.00")),
+        (kinds.kind(LINE_13), D("0")),
     ]
     assert line.total == D(EXPECTED)
 
@@ -229,7 +235,7 @@ def test_the_sum_is_traced_in_english_with_its_rounding_rule(tmp_path: Path, sal
     (line,) = [t for t in sheet.trace if isinstance(t, SumLine) and t.output == kinds.kind(KIND)]
     assert (
         EnglishTraceRenderer().render(line, sheet)
-        == "Line 9 (CA$15780.00) plus line 10 (CA$0.00) gives CA$15780.00 "
+        == "Line 9 (CA$15780.00) plus line 10 (CA$0.00) plus line 13 (CA$0.00) gives CA$15780.00 "
         "(rounded to the nearest cent)."
     )
 
@@ -248,16 +254,17 @@ def test_the_part_names_the_form_and_declares_exactly_one_capability() -> None:
     assert len(part["capabilities"]) == 1
 
 
-def test_the_one_step_is_an_untitled_sum_of_lines_9_and_10() -> None:
+def test_the_one_step_is_an_untitled_sum_of_lines_9_10_and_13() -> None:
     (step,) = _line()["capabilities"]
 
-    assert list(step) == ["name", "reference", "unit", "params", "consumes", "produces"]
+    assert list(step) == ["name", "reference", "unit", "params", "consumes", "blank", "produces"]
     assert step == {
         "name": "core/sum",
         "reference": "18",
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
-        "consumes": {"parts": [LINE_9, LINE_10]},
+        "consumes": {"parts": [LINE_9, LINE_10, LINE_13]},
+        "blank": {LINE_13: "0"},
         "produces": {"output": KIND},
     }
     assert "title" not in step

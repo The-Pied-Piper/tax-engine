@@ -7,8 +7,8 @@
 #
 # Line 23 is for a filer with an eligible dependant: a request that leaves line 22 blank has none,
 # so the line is blank. The difference, not below 0, passes a blank line 22 on, and the lesser of
-# that and the printed maximum passes it on again. The line's number is on the final step only. The
-# spouse amount (line 20) is not modelled (single filers only), so there is no check against it.
+# that and the printed maximum passes it on again. The line's number is on the final step only. A
+# claim of both this and the spouse amount (line 20) is not checked here.
 form:
   name: ca-nl/nl428_credits
 capabilities:

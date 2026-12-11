@@ -2,8 +2,9 @@
 
 Form text (Form NB428, CRA 5004-C, on the ticket, read 26 Nov 2026):
 "Line 18: Add lines 9, 10, 13, 16, and 17.".
-Lines 13, 16 and 17 are blank claims for a salary-only filer and are not built, so line 18 is one
-core/sum over line 9 and line 10 (the age amount, 0.00 unless born in 1960 or earlier).
+Line 18 is one core/sum over line 9, line 10 (the age amount, 0.00 unless born in 1960 or earlier)
+and line 13, the spouse or common-law partner amount, which is blank where no partner net income is
+given and is read as 0. Lines 16 and 17 are not built.
 """
 
 from __future__ import annotations
@@ -44,6 +45,7 @@ NB_PARTS = Path(tax_engine.jurisdictions.ca_nb.__file__).parent / "manifests" / 
 LINE_PART = NB_PARTS / "nb428_line_18.yaml"
 IDENTIFIER = "ca-nb/nb428_credits_subtotal_line_18"
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
@@ -55,6 +57,9 @@ NB_PART_NAMES = (
     "nb428_line_10_worksheet_lines_1_to_3.yaml",
     "nb428_line_10_worksheet_lines_4_to_7.yaml",
     "nb428_line_10.yaml",
+    "nb428_line_11.yaml",
+    "nb428_line_12.yaml",
+    "nb428_line_13.yaml",
     "nb428_line_18.yaml",
 )
 
@@ -105,10 +110,16 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _value(tmp_path: Path, salary: str, year: int | None = None) -> Decimal:
+def _value(
+    tmp_path: Path, salary: str, year: int | None = None, partner: str | None = None
+) -> Decimal:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if year is not None:
         given.append(Artifact(BIRTH_YEAR, year))
+    if partner is not None:
+        given.append(
+            Artifact(new_brunswick_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(given))
     )
@@ -122,6 +133,16 @@ CASES = [("20000", "13396.00"), ("30000", "13396.00"), ("70000", "13396.00")]
 @pytest.mark.parametrize(("salary", "expected"), CASES)
 def test_line_18_at_the_salary(tmp_path: Path, salary: str, expected: str) -> None:
     assert _value(tmp_path, salary) == D(expected)
+
+
+@pytest.mark.parametrize(
+    ("partner", "total"),
+    [("0", "23895.00"), ("1051", "23895.00"), ("5000", "19946.00"), ("12000", "13396.00")],
+)
+def test_line_18_adds_the_spouse_amount_of_line_13(
+    tmp_path: Path, partner: str, total: str
+) -> None:
+    assert _value(tmp_path, "70000", partner=partner) == D(total)
 
 
 def test_line_18_adds_the_age_amount_when_born_in_1960_or_earlier(tmp_path: Path) -> None:
@@ -154,6 +175,13 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
         "reference": "18",
         "unit": "ca/cad",
         "params": {"rounding": "ca-nb/cent_rounding"},
-        "consumes": {"parts": ["ca-nb/basic_personal_amount", "ca-nb/nb428_age_amount_line_10"]},
+        "consumes": {
+            "parts": [
+                "ca-nb/basic_personal_amount",
+                "ca-nb/nb428_age_amount_line_10",
+                "ca-nb/nb428_spouse_amount_line_13",
+            ]
+        },
+        "blank": {"ca-nb/nb428_spouse_amount_line_13": "0"},
         "produces": {"output": IDENTIFIER},
     }

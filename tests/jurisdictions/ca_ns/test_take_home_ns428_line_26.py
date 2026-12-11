@@ -45,6 +45,7 @@ NS_PARTS = Path(tax_engine.jurisdictions.ca_ns.__file__).parent / "manifests" / 
 LINE_PART = NS_PARTS / "ns428_line_26.yaml"
 IDENTIFIER = "ca-ns/ns428_credits_subtotal_line_26"
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
@@ -57,6 +58,9 @@ NS_PART_NAMES = (
     "ns428_line_10_worksheet_lines_1_to_3.yaml",
     "ns428_line_10_worksheet_lines_4_to_7.yaml",
     "ns428_line_10.yaml",
+    "ns428_line_11.yaml",
+    "ns428_line_12.yaml",
+    "ns428_line_13.yaml",
     "ns428_line_19.yaml",
     "ns428_line_21.yaml",
     "ns428_line_22.yaml",

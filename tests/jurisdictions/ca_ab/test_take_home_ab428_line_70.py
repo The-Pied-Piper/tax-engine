@@ -99,6 +99,9 @@ ALBERTA_LINE_PARTS = (
     "ab428_line_17_worksheet_lines_1_to_3.yaml",
     "ab428_line_17_worksheet_lines_4_to_7.yaml",
     "ab428_line_17.yaml",
+    "ab428_line_18.yaml",
+    "ab428_line_19.yaml",
+    "ab428_line_20.yaml",
     "ab428_line_25.yaml",
     "ab428_credits_line_27.yaml",
     "ab428_line_29.yaml",
@@ -203,6 +206,7 @@ def _federal(name: str) -> Path:
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     yield from form_parts("schedule_9")
     yield from form_parts("t2204")

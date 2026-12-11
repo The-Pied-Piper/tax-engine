@@ -67,6 +67,9 @@ NL_PART_NAMES = (
     "worksheet_nl428_58440_line_7.yaml",
     "nl428_credits_line_16.yaml",
     "nl428_credits_line_17.yaml",
+    "nl428_credits_line_18.yaml",
+    "nl428_credits_line_19.yaml",
+    "nl428_credits_line_20.yaml",
     "nl428_credits_line_22_input.yaml",
     "nl428_credits_line_23.yaml",
     "nl428_credits_line_24_input.yaml",
@@ -158,6 +161,7 @@ FORMS = dedent("""\
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     yield from form_parts("schedule_9")
     yield from form_parts("t2204")
