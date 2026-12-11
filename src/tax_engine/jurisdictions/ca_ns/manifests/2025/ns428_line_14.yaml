@@ -1,6 +1,7 @@
 # Form NS428 (CRA 5003-C) line 14, the amount for an eligible dependant's base. "Line 14: Base
-# amount 12,618.00". The printed 12,618.00 is the `ca-ns/eligible_dependant_amount_base` dataset, claimed whole
-# through core/credit_amount, so it is the same at every salary (same as ca-on/on428 line 14).
+# amount 12,618.00". The printed 12,618.00 is the `ca-ns/eligible_dependant_amount_base` dataset,
+# claimed whole through core/credit_amount, so it is the same at every salary (same as ca-on/on428
+# line 14).
 form:
   name: ca-ns/ns428
 capabilities:

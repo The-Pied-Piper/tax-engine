@@ -49,7 +49,7 @@ def _sheets(salary: str, dependant: str | None) -> TaxCalculationResult:
         ("200000", "0", "874.00", "11744.00", "23488.00", "30182.88", "67376.18"),
     ],
 )
-def test_the_partner_amount_reaches_line_19_and_the_nova_scotia_tax(
+def test_the_dependant_amount_reaches_line_19_and_the_nova_scotia_tax(
     salary: str,
     dependant: str,
     line_15: str,
@@ -74,7 +74,7 @@ def test_the_partner_amount_reaches_line_19_and_the_nova_scotia_tax(
     assert t1.get(kinds.kind("ca/total_payable")).value == D(total_payable)
 
 
-def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_moves() -> None:
+def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_moves() -> None:
     kinds = artifact_kinds()
     sheets = _sheets("70000", None)
     (ns428,) = sheets["ca-ns/ns428"]
@@ -86,7 +86,7 @@ def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_move
 
 
 @pytest.mark.parametrize("salary", ["110000", "150000", "220000"])
-def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
+def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes(
     salary: str,
 ) -> None:
     inputs = {DEPENDANT: D("0")}
