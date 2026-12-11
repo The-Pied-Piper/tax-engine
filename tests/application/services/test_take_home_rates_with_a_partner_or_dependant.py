@@ -1,0 +1,90 @@
+"""The take-home rates stay right when a partner's or a dependant's net income is given.
+
+Hand computation of the same return. The average rate is the total of the take-home deductions over
+the salary, rounded half-up to 0.0001. The marginal rate is the extra deductions on a further
+dollar of salary: a further $1,000 of salary takes $1,000 times the rate, give or take the cents
+the lines are held to, so the two sides agree to 0.0001. A partner's or dependant's net income of
+$0 gives the amount in full, $40,000 is above every base and gives none, and none given is no
+claim. The amount is a printed figure that does not move with the filer's salary, so it must change
+the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
+high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
+and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
+would straddle it. Quebec reads no partner answer yet. Which provinces also read the dependant
+answer for their own line is not asserted: the checks hold whichever do.
+"""
+
+from __future__ import annotations
+
+from decimal import ROUND_HALF_UP, Decimal
+
+import pytest
+
+from tax_engine import build_take_home
+from tax_engine.application.models.take_home import TakeHomeResult
+from tax_engine.application.models.take_home_request import TakeHomeRequest
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
+
+D = Decimal
+CLAIMS = {
+    "partner": "ca/spouse_net_income_line_4",
+    "dependant": "ca/eligible_dependant_net_income_line_4",
+}
+RATE_STEP = D("0.0001")
+WINDOW = D(1000)
+SALARIES = ("80000", "150000", "250000")
+PROVINCES = ("AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "SK", "YT")
+
+
+def _answer(
+    code: str,
+    year: int,
+    salary: Decimal,
+    claim: str,
+    net_income: str | None,
+    *,
+    rates: bool = False,
+) -> TakeHomeResult:
+    inputs = {} if net_income is None else {CLAIMS[claim]: D(net_income)}
+    request = TakeHomeRequest(
+        JurisdictionCode(f"CA-{code}"), year, salary, include_rates=rates, inputs=inputs
+    )
+    return build_take_home().compute(request)
+
+
+@pytest.mark.parametrize("claim", CLAIMS)
+@pytest.mark.parametrize("salary", SALARIES)
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("code", PROVINCES)
+def test_the_rates_match_a_hand_computation_with_a_claim_given(
+    code: str, year: int, salary: str, claim: str
+) -> None:
+    for net_income in (None, "0", "40000"):
+        low = _answer(code, year, D(salary), claim, net_income, rates=True)
+        high = _answer(code, year, D(salary) + WINDOW, claim, net_income)
+        where = f"{claim} {net_income}"
+        assert low.average_tax_rate is not None, where
+        assert low.marginal_tax_rate is not None, where
+
+        average = (low.total_deductions / D(salary)).quantize(RATE_STEP, rounding=ROUND_HALF_UP)
+        assert low.average_tax_rate.value == average, where
+        extra = (high.total_deductions - low.total_deductions) / WINDOW
+        assert abs(extra - low.marginal_tax_rate.value) <= RATE_STEP, where
+
+
+@pytest.mark.parametrize("claim", CLAIMS)
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("code", PROVINCES)
+def test_a_claim_with_no_income_lowers_the_average_rate_and_not_the_marginal_rate(
+    code: str, year: int, claim: str
+) -> None:
+    alone = _answer(code, year, D(70000), claim, None, rates=True)
+    with_claim = _answer(code, year, D(70000), claim, "0", rates=True)
+    high_income_claim = _answer(code, year, D(70000), claim, "40000", rates=True)
+    assert alone.average_tax_rate is not None and with_claim.average_tax_rate is not None
+    assert alone.marginal_tax_rate is not None and with_claim.marginal_tax_rate is not None
+
+    assert with_claim.average_tax_rate.value < alone.average_tax_rate.value
+    assert with_claim.marginal_tax_rate.value == alone.marginal_tax_rate.value
+    # A net income above the base claims nothing, the same return as none given.
+    assert high_income_claim.total_deductions == alone.total_deductions
+    assert high_income_claim.marginal_tax_rate == alone.marginal_tax_rate
