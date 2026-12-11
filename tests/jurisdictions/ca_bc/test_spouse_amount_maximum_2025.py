@@ -1,5 +1,5 @@
 """The 2025 `ca-bc/spouse_amount_maximum` dataset, Form BC428 (5010-c-25e.txt),
-Line 13 "(maximum $11,073)": the printed
+Line 20 "(maximum $11,073)": the printed
 figure, claimed whole (the `credit` kind). Rounds half-up to the cent, the project's choice, as the
 form states no rounding rule.
 """

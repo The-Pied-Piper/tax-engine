@@ -1,5 +1,5 @@
 """The 2025 `ca-bc/spouse_amount_base` dataset, Form BC428 (5010-c-25e.txt),
-Line 11 "Base amount 12,181.00": the printed
+Line 18 "Base amount 12,181.00": the printed
 figure, claimed whole (the `credit` kind). Rounds half-up to the cent, the project's choice, as the
 form states no rounding rule.
 """
