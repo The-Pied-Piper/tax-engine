@@ -1,7 +1,7 @@
 """GreaterOf: the greatest of a list of money artifacts, exactly.
 
 The manifest's order is the trace order; of equal amounts the first listed is produced, keeping its
-scale. It never rounds.
+scale. A `pass_on` blank blanks the output. It never rounds.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ class GreaterOf(Capability):
 
     CONSUMES: ClassVar[Mapping[str, type]] = {"amounts": list[Decimal]}
     PRODUCES: ClassVar[Mapping[str, type]] = {"output": Decimal}
+    BLANK_ALLOWED: ClassVar[frozenset[str]] = frozenset({"amounts"})
 
     def __init__(self, amounts: tuple[Money, ...], output: Money) -> None:
         """Wire the capability: the kinds it compares, in manifest order, and the kind it produces.

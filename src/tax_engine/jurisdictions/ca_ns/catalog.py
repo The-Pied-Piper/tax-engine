@@ -64,11 +64,52 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 """Basic personal amount, NS428 line 9 "Line 9 and line 58040: Basic personal amount Claim
 $11,744": the printed $11,744, claimed whole and not income-tested."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Base amount, NS428 line 11 "Base amount 12,618.00": the printed figure the partner's net income
+is taken off, claimed whole (`parameters/spouse_amount_base`)."""
+
+SPOUSE_AMOUNT_INCOME_FLOOR = AmountKind.declare(
+    CATALOG, "spouse_amount_income_floor", non_negative=True
+)
+"""The printed $874 of line 12, NS428 line 12 "Enter whichever is more: $874 or your spouse's or
+common-law partner's net income" (`parameters/spouse_amount_income_floor`): claimed whole so the
+line can read it."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""The printed maximum of line 13, NS428 line 13 "(maximum $11,744)"
+(`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
+
+NS428_SPOUSE_NET_INCOME = AmountKind.declare(CATALOG, "ns428_spouse_net_income", non_negative=False)
+"""Spouse's or common-law partner's net income, the figure line 12 compares with $874: a copy of
+Schedule 5 line 4, the one input for that figure, as printed on line 12 "your spouse's or
+common-law partner's net income from line 23600 of their return". Signed because the form prints no
+floor on it; blank where no figure is given."""
+
+NS428_SPOUSE_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "ns428_spouse_income_line_12", non_negative=True
+)
+"""NS428 line 12 "Enter whichever is more: $874 or your spouse's or common-law partner's net income
+from line 23600 of their return.": the more of the two; blank where no partner net income is given,
+which is no claim."""
+
+NS428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
+    CATALOG, "ns428_spouse_amount_before_maximum_line_13", non_negative=True
+)
+"""NS428 line 13 "Line 11 minus line 12 (if negative, enter "0")" before the printed maximum: line
+11 less line 12, not below zero; blank where line 12 is blank."""
+
+NS428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
+    CATALOG, "ns428_spouse_amount_line_13", non_negative=True
+)
+"""Spouse or common-law partner amount, NS428 line 13 (line 58120) "Line 11 minus line 12 (if
+negative, enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum;
+blank where no partner net income is given, which is no claim. A part of line 19."""
+
 NS428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "ns428_credits_subtotal_line_19", non_negative=True
 )
 """Nova Scotia credits subtotal, NS428 line 19 "Add lines 9 to 18.": the sum of the personal amounts
-claimed, here the basic personal amount alone."""
+claimed: the basic personal amount, the age amount and the spouse or common-law partner amount."""
 
 NS428_CPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
     CATALOG, "ns428_cpp_contributions_line_21", non_negative=True
