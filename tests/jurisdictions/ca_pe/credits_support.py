@@ -66,11 +66,13 @@ def value(sheet: Any, identifier: str) -> Decimal:
 # Lines 9 to 25 of the form, composed with the federal parts the CPP and EI lines read.
 BASE_PARTS = (
     *FEDERAL_PARTS,
+    *form_part_names("schedule_5"),
     "pe428_line_9.yaml",
     "pe428_line_10_worksheet_lines_2_to_3.yaml",
     "pe428_line_10_worksheet_lines_4_to_7.yaml",
     "pe428_line_10.yaml",
-    "pe428_line_13_input.yaml",
+    "pe428_line_11.yaml",
+    "pe428_line_12.yaml",
     "pe428_line_13.yaml",
     "pe428_line_16_input.yaml",
     "pe428_line_16.yaml",

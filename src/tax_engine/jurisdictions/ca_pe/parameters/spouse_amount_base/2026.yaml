@@ -1,0 +1,10 @@
+# Provisional: carried forward from the 2026 maximum on the Government of Prince Edward Island page "Provincial personal income tax" (fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the page prints the 2026 maximum, $12,740, but not the line 11 base amount. The 2025 base (13,687.00) is the 2025 maximum (12,443) plus 10% (1,244), and Ontario's published pair keeps the same 10% gap in 2026, so the 2026 base is carried as 12,740 + 1,274 = 14,014.00.
+# Prince Edward Island spouse or common-law partner amount, base, 2026 (Form PE428 line 11): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-pe/spouse_amount_base
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax
+rounding: {increment: "0.01", mode: half_up}
+amount: "14014.00"
