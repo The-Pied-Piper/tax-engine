@@ -103,6 +103,7 @@ CASES = [("20000", "23467.75"), ("200000", "26756.58")]
 
 
 def _part_files() -> Iterator[Path]:
+    yield from form_parts("schedule_5")
     yield from form_parts("schedule_8")
     yield from form_parts("t2204")
     yield from form_parts(
@@ -112,6 +113,9 @@ def _part_files() -> Iterator[Path]:
     yield ALBERTA_PARTS / "ab428_line_17_worksheet_lines_1_to_3.yaml"
     yield ALBERTA_PARTS / "ab428_line_17_worksheet_lines_4_to_7.yaml"
     yield ALBERTA_PARTS / "ab428_line_17.yaml"
+    yield ALBERTA_PARTS / "ab428_line_18.yaml"
+    yield ALBERTA_PARTS / "ab428_line_19.yaml"
+    yield ALBERTA_PARTS / "ab428_line_20.yaml"
     yield ALBERTA_PARTS / "ab428_line_25.yaml"
     yield ALBERTA_PARTS / "ab428_credits_line_27.yaml"
     yield ALBERTA_PARTS / "ab428_line_29.yaml"
