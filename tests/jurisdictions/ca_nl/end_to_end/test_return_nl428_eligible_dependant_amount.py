@@ -12,8 +12,9 @@ on the basic personal amount alone), so line 62 is 1,342.95 + 786.74 = 2,129.69 
 6,147.49 - 786.74 = 5,360.75; a dependant of 5,000: 4,948.00 x 8.7% = 430.48 off, 1,773.43 and
 5,717.01. The same dependant answer also claims the federal amount for an eligible dependant, which
 takes a further 2,338.70 off the federal tax, so total payable falls from 13,733.13 by
-2,338.70 + 786.74 = 3,125.44 to 10,607.69. A $200,000 salary has the same Newfoundland and Labrador credit, so line 81 falls
-from 27,192.33 to 26,405.59.
+2,338.70 + 786.74 = 3,125.44 to 10,607.69.
+A $200,000 salary has the same Newfoundland and Labrador credit, so line 81
+falls from 27,192.33 to 26,405.59.
 
 The rates. The amount is a printed figure, not a share of the filer's income, so it does not fall
 as salary rises: a $100 raise still takes the marginal rate of itself, give or take the cent the
