@@ -24,6 +24,9 @@ LINES = (
     "sk428_credits_line_10_worksheet_lines_4_to_7.yaml",
     "sk428_credits_line_10.yaml",
     "sk428_credits_line_19.yaml",
+    "sk428_credits_line_11.yaml",
+    "sk428_credits_line_12.yaml",
+    "sk428_credits_line_13.yaml",
     "sk428_credits_line_20.yaml",
 )
 LINE_19 = "ca-sk/sk428_senior_supplementary_amount_line_19"

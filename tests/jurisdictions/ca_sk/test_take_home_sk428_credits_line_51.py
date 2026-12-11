@@ -115,7 +115,7 @@ def _expected(salary: str, medical: str = "0") -> Decimal:
 
 
 def _part_files() -> Iterator[Path]:
-    yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_8")
     yield from form_parts("t2204")
     yield from form_parts(
         "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -125,6 +125,9 @@ def _part_files() -> Iterator[Path]:
     yield SK_PARTS / "sk428_credits_line_10_worksheet_lines_4_to_7.yaml"
     yield SK_PARTS / "sk428_credits_line_10.yaml"
     yield SK_PARTS / "sk428_credits_line_19.yaml"
+    yield SK_PARTS / "sk428_credits_line_11.yaml"
+    yield SK_PARTS / "sk428_credits_line_12.yaml"
+    yield SK_PARTS / "sk428_credits_line_13.yaml"
     yield SK_PARTS / "sk428_credits_line_20.yaml"
     yield SK_PARTS / "sk428_credits_line_22.yaml"
     yield SK_PARTS / "sk428_credits_line_24.yaml"

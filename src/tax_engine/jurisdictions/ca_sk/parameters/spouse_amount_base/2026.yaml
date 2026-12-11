@@ -1,0 +1,10 @@
+# Provisional: taken from the Saskatchewan Ministry of Finance page "Personal income tax structure" (2026 figures; saved in cra-docs as 2026-indexation/sk-pit-structure); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the page says to determine the spousal (or equivalent) credit, subtract your spouse's (or dependant's) net income from $22,419 and claim the remainder or $20,381, whichever is less; 22,419 is the 2026 line 11 base amount, as the 2025 line 11 base 21,440 is printed on SK428.
+# Spouse or common-law partner amount, base, 2026 (Form SK428 line 11): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/spouse_amount_base
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.saskatchewan.ca/residents/taxes-and-investments/personal-income-tax/personal-income-tax-structure
+rounding: {increment: "0.01", mode: half_up}
+amount: "22419.00"
