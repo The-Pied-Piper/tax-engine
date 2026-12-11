@@ -9,8 +9,8 @@ claim. The amount is a printed figure that does not move with the filer's salary
 the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
 high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
 and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
-would straddle it. Quebec reads no partner answer yet. Only the federal dependant amount is an
-input so far.
+would straddle it. Quebec reads no partner answer yet. The dependant case is the federal line only;
+provincial dependant lines are separate inputs, not given here.
 """
 
 from __future__ import annotations
