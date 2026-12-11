@@ -31,7 +31,7 @@ PARTS = (
     "yt428_credits_line_9.yaml",
     "yt428_credits_line_10.yaml",
     "yt428_credits_line_11.yaml",
-    "yt428_credits_line_12_input.yaml",
+    "yt428_credits_line_12.yaml",
     "yt428_credits_line_13_input.yaml",
     "yt428_credits_line_14_input.yaml",
     "yt428_credits_line_15_input.yaml",
@@ -60,7 +60,7 @@ def test_line_16_adds_an_optional_line_when_it_is_given(take_home_service: TakeH
     sheet = _sheet(
         take_home_service,
         "20000",
-        {"ca-yt/yt428_eligible_dependant_amount_line_12": "1000.10"},
+        {"ca-yt/yt428_caregiver_spouse_or_eligible_dependant_amount_line_13": "1000.10"},
     )
 
     assert value(sheet, IDENTIFIER) == D("17129.10")

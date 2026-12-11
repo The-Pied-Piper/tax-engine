@@ -4859,10 +4859,10 @@
    },
    {
     "form": "ca-yt/return",
-    "lines": 40
+    "lines": 43
    }
   ],
-  "trace_sha256": "11d732653e6dd40bde525b677dc45bdfd7165443a80340bf577b06cce512dd60"
+  "trace_sha256": "1cb5683972a8faa19ddbad72ff6c46ce5130e9aa28c51708956d39f2c3e3bd7f"
  },
  {
   "jurisdiction": "CA-YT",
@@ -5077,10 +5077,10 @@
    },
    {
     "form": "ca-yt/return",
-    "lines": 40
+    "lines": 43
    }
   ],
-  "trace_sha256": "73da1efe2cc00817485cfc3054cdf9996b60f5c4e3ebc73b5cc84586bfd045ab"
+  "trace_sha256": "fd20bc7fdd4e4d12d931269867f6ce4413feb5163d1721dbd540023f89fe81c5"
  },
  {
   "jurisdiction": "CA-YT",
