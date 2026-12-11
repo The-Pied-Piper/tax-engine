@@ -1,0 +1,14 @@
+# NB428 (2025) line 11, the spouse or common-law partner amount's base. Form NB428 (CRA 5004-C):
+# "Line 11: Base amount 11,550.00". The printed 11,550.00 is the `ca-nb/spouse_amount_base`
+# dataset, claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-nb/nb428
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "11"
+    unit: ca/cad
+    params:
+      amount: ca-nb/spouse_amount_base
+    produces:
+      output: ca-nb/spouse_amount_base
