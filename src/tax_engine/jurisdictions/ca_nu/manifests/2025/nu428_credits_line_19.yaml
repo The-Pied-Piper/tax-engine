@@ -1,8 +1,9 @@
 # Form NU428 (CRA 5014-C) line 19: "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^". Line 9 is always
 # a figure (the basic personal amount), and so is line 10 (the age amount, 0.00 unless the filer was
-# born in 1960 or earlier). Lines 13, 16, 17 and 18 are optional inputs a salary-only caller leaves
-# blank, so the sum reads each blank as 0, as ca-nl/nl428_credits line 25
-# (nl428_credits_line_25.yaml) does. The form prints no label for line 19, so the step has no title.
+# born in 1960 or earlier). Line 13 is blank when no partner net income is given, and lines 16, 17
+# and 18 are optional inputs a salary-only caller leaves blank, so the sum reads each blank as 0,
+# as ca-nl/nl428_credits line 25 (nl428_credits_line_25.yaml) does. The form prints no label for
+# line 19, so the step has no title.
 form:
   name: ca-nu/nu428_credits
 capabilities:
