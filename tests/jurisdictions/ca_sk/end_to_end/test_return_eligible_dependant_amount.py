@@ -50,7 +50,7 @@ def _sheets(salary: str, dependant: str | None) -> TaxCalculationResult:
 
 
 @pytest.mark.parametrize(
-    ("dependant", "line_13", "line_20", "total_payable"),
+    ("dependant", "line_16", "line_20", "total_payable"),
     [
         (None, None, "19491.00", "12677.94"),
         ("0", "19491.00", "38982.00", "8292.68"),
@@ -59,7 +59,7 @@ def _sheets(salary: str, dependant: str | None) -> TaxCalculationResult:
     ],
 )
 def test_the_dependant_amount_reaches_line_20_and_the_total_payable(
-    dependant: str | None, line_13: str | None, line_20: str, total_payable: str
+    dependant: str | None, line_16: str | None, line_20: str, total_payable: str
 ) -> None:
     kinds = artifact_kinds()
     sheets = _sheets("70000", dependant)
@@ -68,7 +68,7 @@ def test_the_dependant_amount_reaches_line_20_and_the_total_payable(
 
     claimed = sk428.get(kinds.kind("ca-sk/sk428_eligible_dependant_amount_line_16"))
     assert (None if claimed.is_blank else claimed.value) == (
-        None if line_13 is None else D(line_13)
+        None if line_16 is None else D(line_16)
     )
     assert sk428.get(kinds.kind("ca-sk/sk428_credits_subtotal_line_20")).value == D(line_20)
     assert t1.get(kinds.kind("ca/total_payable")).value == D(total_payable)
