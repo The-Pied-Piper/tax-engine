@@ -28,7 +28,7 @@ from tax_engine.domain.errors import (
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.parameters.kind import ParameterKind
 from tax_engine.domain.trace import GreaterOfLine
-from tax_engine.domain.trace.blank import BlankPassedOnLine
+from tax_engine.domain.trace.blank import BlankFallbackLine, BlankPassedOnLine
 from tax_engine.jurisdictions.core.capabilities.greater_of import GreaterOf
 from tests.capabilities import bundled_capabilities
 
@@ -355,3 +355,49 @@ def test_pass_on_blanks_the_output_whichever_amount_is_blank() -> None:
         result = passing.run(inputs)
         assert result.outputs == (Artifact(GREATER_AMOUNT, BLANK),)
         assert isinstance(result.trace[0], BlankPassedOnLine)
+
+
+def test_pass_on_never_takes_the_greatest_of_the_rest() -> None:
+    three = GreaterOf((PART_ONE, PART_TWO, PART_THREE), GREATER_AMOUNT)
+    passing = three.with_blank_rules({"amounts": PASS_ON})
+
+    result = passing.run(
+        (Artifact(PART_ONE, D(4)), blank_input(PART_TWO), Artifact(PART_THREE, D(9)))
+    )
+
+    assert result.outputs == (Artifact(GREATER_AMOUNT, BLANK),)
+
+
+def test_pass_on_names_every_blank_amount_once() -> None:
+    passing = capability().with_blank_rules({"amounts": PASS_ON})
+
+    result = passing.run((blank_input(PART_ONE), blank_input(PART_TWO)))
+
+    assert result.outputs == (Artifact(GREATER_AMOUNT, BLANK),)
+    assert result.trace == (BlankPassedOnLine(GREATER_AMOUNT, (PART_ONE, PART_TWO)),)
+
+
+def test_filled_amounts_are_unchanged_when_pass_on_is_declared() -> None:
+    passing = capability().with_blank_rules({"amounts": PASS_ON})
+
+    result = passing.run((Artifact(PART_ONE, D("5.50")), Artifact(PART_TWO, D(3))))
+
+    assert result.outputs == (Artifact(GREATER_AMOUNT, D("5.50")),)
+    assert isinstance(result.trace[0], GreaterOfLine)
+
+
+def test_a_fallback_stands_in_for_a_blank_amount_before_the_greatest_is_found() -> None:
+    carried = capability().with_blank_rules({"amounts": D(0)})
+
+    result = carried.run((blank_input(PART_ONE), Artifact(PART_TWO, D(7))))
+
+    assert result.outputs == (Artifact(GREATER_AMOUNT, D(7)),)
+    assert result.trace == (
+        BlankFallbackLine(PART_ONE, D(0)),
+        GreaterOfLine(GREATER_AMOUNT, ((PART_ONE, D(0)), (PART_TWO, D(7))), D(7)),
+    )
+
+
+def test_a_rule_for_a_slot_that_is_not_consumed_is_refused() -> None:
+    with pytest.raises(InvalidCapabilityError, match="'output'"):
+        capability().with_blank_rules({"output": PASS_ON})

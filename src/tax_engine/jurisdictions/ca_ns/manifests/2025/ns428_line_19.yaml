@@ -2,10 +2,10 @@
 # scope claims no eligible dependant, infirm dependant or young children amounts (lines 14 to 18, not
 # built), so line 9 (basic personal amount, ca-ns/basic_personal_amount), line 10 (age amount, 0.00
 # unless born in 1960 or earlier) and line 13 (spouse or common-law partner amount, blank where no
-# partner net income is given, read as 0) are summed. A sum, so the step is built (same as ca-sk/sk428_credits line 20,
-# sk428_credits_line_20.yaml, and ca-nl/nl428_credits line 25). The form prints no label for line
-# 19, so the step has no title. Line 20 reads "Amount from line 19 of the previous page", a copy,
-# and has no step of its own.
+# partner net income is given, read as 0) are summed. A sum, so the step is built (same as
+# ca-sk/sk428_credits line 20, sk428_credits_line_20.yaml, and ca-nl/nl428_credits line 25). The
+# form prints no label for line 19, so the step has no title. Line 20 reads "Amount from line 19 of
+# the previous page", a copy, and has no step of its own.
 form:
   name: ca-ns/ns428
 capabilities:
