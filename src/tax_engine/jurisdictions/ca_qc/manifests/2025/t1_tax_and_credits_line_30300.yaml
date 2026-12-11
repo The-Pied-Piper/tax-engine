@@ -1,0 +1,12 @@
+# 5005-R (2025) line 80 and line 30300: "Spouse or common-law partner amount (complete Schedule 5)" (page 5). Schedule 5 (5000-S5) is the shared federal form `ca/schedule_5`, imported by the manifest, and its line 5 "Enter this amount on line 30300 of your return" is the amount claimed here. A form reads another form's export only as a record list, so core/record_total totals the one figure into this line. The export is Schedule 5 line 5 read as 0 where it is blank (a filer with no partner net income has no claim), as the federal T1 line 79 reads it. Replaces the optional typed-in amount `ca-qc/spouse_amount_line_80`.
+form:
+  name: ca-qc/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    title: "Spouse or common-law partner amount"
+    reference: "30300"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_amount_claimed
+    produces:
+      output: ca-qc/spouse_amount_line_80

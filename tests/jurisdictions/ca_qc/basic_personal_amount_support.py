@@ -4,6 +4,7 @@ salary through the real lines. The header is made up."""
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import Decimal
 from textwrap import dedent
 
@@ -21,6 +22,7 @@ from tests.jurisdictions.ca_qc.support import real_import, schedule_6_parts, sch
 D = Decimal
 T1_FORM = "ca-qc/t1_taxable_income"
 TAX_FORM = "ca-qc/t1_tax_and_credits"
+BASIC_PERSONAL_AMOUNT_FORM = "ca-qc/t1_basic_personal_amount"
 STEP_3_PARTS = (
     *schedule_8_parts(),
     "t1_employment_income_line_10400_inputs.yaml",
@@ -59,7 +61,7 @@ LINE_85_INPUT_PARTS = (
     "t1_tax_and_credits_line_79_worksheet_lines_1_to_3.yaml",
     "t1_tax_and_credits_line_79_worksheet_lines_4_to_7.yaml",
     "t1_tax_and_credits_line_79.yaml",
-    "t1_tax_and_credits_line_30300_inputs.yaml",
+    "t1_tax_and_credits_line_30300.yaml",
     "t1_tax_and_credits_line_30400_inputs.yaml",
     "t1_tax_and_credits_line_30425_inputs.yaml",
     "t1_tax_and_credits_line_30450_inputs.yaml",
@@ -187,22 +189,50 @@ PARTS = (
     "t1_taxable_income.yaml",
     *STEP_3_PARTS,
     *STEP_4_PARTS,
+    "t1_basic_personal_amount.yaml",
     "t1_tax_and_credits_line_30000_line_3.yaml",
     "t1_tax_and_credits_line_30000.yaml",
+    "t1_tax_and_credits_line_78.yaml",
     *CREDIT_PARTS,
     *PART_A_PARTS,
     *PART_C_PARTS,
 )
-HEADER = dedent("""\
+HEADER = (
+    dedent("""\
     jurisdiction: CA-QC
     version: 1
     valid_from_tax_year: 2025
     outputs: []
     capabilities: []
     imports:
-    """) + real_import("ca/t2204")
+    """)
+    + real_import("ca/schedule_5")
+    + real_import("ca/t2204")
+)
 # The real tax and credits declaration is the form; the real T1 declaration is the first part.
 FORM = (QUEBEC_PARTS / "t1_tax_and_credits.yaml").read_text(encoding="utf-8")
+
+
+def all_sheets(
+    take_home_service: TakeHomeService,
+    salary: str,
+    *given: tuple[AmountKind, str],
+    birth_year: int | None = None,
+    tax_year: int = 2025,
+) -> Mapping[str, tuple[Worksheet, ...]]:
+    """Every form's worksheets for `salary`, with the optional figures in `given` (a kind and its
+    figure) typed in."""
+    return take_home_service(HEADER, FORM, *PARTS).compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-QC"),
+            tax_year,
+            (
+                Artifact(EMPLOYMENT_INCOME, D(salary)),
+                *(Artifact(kind, D(figure)) for kind, figure in given),
+                *(() if birth_year is None else (Artifact(BIRTH_YEAR, birth_year),)),
+            ),
+        ),
+    )
 
 
 def sheets(
@@ -214,17 +244,20 @@ def sheets(
 ) -> tuple[Worksheet, Worksheet]:
     """The T1 taxable-income sheet and the tax and credits sheet for `salary`, with the optional
     figures in `given` (a kind and its figure) typed in."""
-    worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
-        TaxCalculationRequest(
-            JurisdictionCode("CA-QC"),
-            tax_year,
-            (
-                Artifact(EMPLOYMENT_INCOME, D(salary)),
-                *(Artifact(kind, D(figure)) for kind, figure in given),
-                *(() if birth_year is None else (Artifact(BIRTH_YEAR, birth_year),)),
-            ),
-        ),
+    worksheets = all_sheets(
+        take_home_service, salary, *given, birth_year=birth_year, tax_year=tax_year
     )
     (t1,) = worksheets[T1_FORM]
     (sheet,) = worksheets[TAX_FORM]
+    return t1, sheet
+
+
+def basic_personal_amount_sheets(
+    take_home_service: TakeHomeService, salary: str
+) -> tuple[Worksheet, Worksheet]:
+    """The T1 taxable-income sheet and the sheet of the form that works out the basic personal
+    amount (line 30000) for `salary`."""
+    worksheets = all_sheets(take_home_service, salary)
+    (t1,) = worksheets[T1_FORM]
+    (sheet,) = worksheets[BASIC_PERSONAL_AMOUNT_FORM]
     return t1, sheet

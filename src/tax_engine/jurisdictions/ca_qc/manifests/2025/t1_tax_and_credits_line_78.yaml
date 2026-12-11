@@ -1,0 +1,12 @@
+# 5005-R (2025) Step 5 Part B line 78 and line 30000 "Basic personal amount": the figure line 85 adds. It is worked out by the form `ca-qc/t1_basic_personal_amount` (split from this form so that Schedule 5 line 1 can read it without a cycle); another form's export is read only as a record list, so core/record_total totals the one amount, as the federal T1 line 77 does.
+form:
+  name: ca-qc/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    title: "Basic personal amount"
+    reference: "30000"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/t1_basic_personal_amount.basic_personal_amount
+    produces:
+      output: ca-qc/basic_personal_amount_line_78

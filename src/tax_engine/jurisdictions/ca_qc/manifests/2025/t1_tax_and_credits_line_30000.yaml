@@ -8,7 +8,7 @@
 # to the cent, through the dataset's own rounding rule (worksheet line 9). Worksheet line 3 is the
 # step in `t1_tax_and_credits_line_30000_line_3.yaml`.
 form:
-  name: ca-qc/t1_tax_and_credits
+  name: ca-qc/t1_basic_personal_amount
 capabilities:
   - name: ca/tapered_amount
     title: "Basic personal amount"

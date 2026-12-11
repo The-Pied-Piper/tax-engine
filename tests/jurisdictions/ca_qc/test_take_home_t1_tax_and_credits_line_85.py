@@ -16,13 +16,12 @@ import pytest
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
-    BASIC_PERSONAL_AMOUNT,
+    BASIC_PERSONAL_AMOUNT_LINE_78,
     CAREGIVER_AMOUNT_INFIRM_CHILDREN_LINE_84,
     CAREGIVER_AMOUNT_INFIRM_DEPENDANTS_LINE_83,
     CAREGIVER_AMOUNT_SPOUSE_LINE_82,
     CREDIT_AMOUNTS_LINE_85,
     ELIGIBLE_DEPENDANT_AMOUNT_LINE_81,
-    SPOUSE_AMOUNT_LINE_80,
 )
 from tests.jurisdictions.ca_qc.basic_personal_amount_support import sheets
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
@@ -30,7 +29,6 @@ from tests.kinds import non_negative
 
 D = Decimal
 OPTIONAL_LINES = (
-    SPOUSE_AMOUNT_LINE_80,
     ELIGIBLE_DEPENDANT_AMOUNT_LINE_81,
     CAREGIVER_AMOUNT_SPOUSE_LINE_82,
     CAREGIVER_AMOUNT_INFIRM_DEPENDANTS_LINE_83,
@@ -47,7 +45,7 @@ def test_a_salary_only_line_85_is_the_basic_personal_amount(
 ) -> None:
     _, sheet = sheets(take_home_service, salary)
 
-    assert sheet.get(BASIC_PERSONAL_AMOUNT).value == D(expected)
+    assert sheet.get(BASIC_PERSONAL_AMOUNT_LINE_78).value == D(expected)
     assert sheet.get(CREDIT_AMOUNTS_LINE_85).value == D(expected)
 
 
@@ -63,7 +61,7 @@ def test_each_optional_line_is_added_to_line_78(
 def test_every_optional_line_is_added_in_one_sum(take_home_service: TakeHomeService) -> None:
     _, sheet = sheets(take_home_service, "70000", *((kind, "100.10") for kind in OPTIONAL_LINES))
 
-    assert sheet.get(CREDIT_AMOUNTS_LINE_85).value == D("16629.50")
+    assert sheet.get(CREDIT_AMOUNTS_LINE_85).value == D("16529.40")
 
 
 def test_the_trace_names_each_line_and_each_blank_read_as_zero(

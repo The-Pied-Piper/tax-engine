@@ -1,0 +1,11 @@
+# 5005-R (2025), Step 5 Part B line 78 and line 30000 "Basic personal amount", worked out in a form of its own, a second part of the same printed return. Schedule 5 (5000-S5) line 1 reads the basic personal amount from line 30000, and 5005-R line 80 reads Schedule 5, so the amount cannot sit in `ca-qc/t1_tax_and_credits` (a form cycle): the T1's line 78 reads it from this form's export, as the federal T1 line 77 reads `ca/t1_personal_amounts_copied_by_provinces`. It carries the same printed title as the form it is split from.
+# Exports: the basic personal amount of line 30000 (`ca-qc/basic_personal_amount`), which the T1 totals into line 78. It is supplied under the neutral name Schedule 5 line 1 reads.
+form:
+  name: ca-qc/t1_basic_personal_amount
+  title: "T1 Income Tax and Benefit Return"
+  required: true
+  exports:
+    - ca-qc/basic_personal_amount
+  supplies:
+    ca/t1_personal_amounts_copied_by_provinces.basic_personal_amount: ca-qc/basic_personal_amount
+capabilities: []

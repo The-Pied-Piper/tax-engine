@@ -81,6 +81,8 @@ def schedule_b_sheet(
 # cannot hold an output nothing reads, so a test takes the parts up to the line it exports.
 LINE_18_PARTS = (
     "schedule_b_line_10.yaml",
+    "schedule_b_line_12.yaml",
+    "schedule_b_line_14.yaml",
     "schedule_b_line_16.yaml",
     "schedule_b_line_18.yaml",
 )
