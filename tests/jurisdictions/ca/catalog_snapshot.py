@@ -1318,6 +1318,12 @@ REGISTERED = frozenset(
         "ca/spouse_amount_basis",
         "ca/spouse_amount_before_count",
         "ca/spouse_amount",
+        "ca/spouse_amount_basic_personal_amount_line_1",
+        "ca/spouse_net_income_line_4",
+        "ca/spouse_amount_line_3",
+        "ca/spouse_amount_line_30300",
+        "ca/spouse_amount_claimed",
+        "ca/spouse_amount_line_79",
         "ca/eligible_dependants",
         "ca/eligible_dependants_checked",
         "ca/spouse_and_dependant_both",
@@ -2302,6 +2308,10 @@ REGISTERED = frozenset(
         "ca/marginal_age_reduction_rate",
         "ca/marginal_age_phase_down_net_income_rate",
         "ca/marginal_federal_age_credit_rate",
+        "ca/marginal_spouse_amount_line_30300",
+        "ca/marginal_spouse_amount",
+        "ca/marginal_spouse_amount_gate",
+        "ca/marginal_federal_spouse_credit_rate",
         "ca/marginal_federal_rate_before_credits",
         "ca/marginal_federal_rate_after_credits",
         "ca/marginal_federal_rate",
@@ -2319,6 +2329,7 @@ REGISTERED = frozenset(
 
 SIGNED = frozenset(
     {
+        "ca/spouse_net_income_line_4",
         "ca/marginal_cpp_line_7_signed",
         "ca/marginal_cpp_line_4_signed",
         "ca/t691_basic_federal_tax",

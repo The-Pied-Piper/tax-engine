@@ -314,6 +314,41 @@ SPOUSE_AMOUNT = AmountKind.declare(CATALOG, "spouse_amount", non_negative=True)
 (complete Schedule 5)": Schedule 5 line 5 once if the filer claims it, else 0; a part of the total
 of the credit amounts."""
 
+SPOUSE_AMOUNT_BASIC_PERSONAL_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "spouse_amount_basic_personal_amount_line_1", non_negative=True
+)
+"""Basic personal amount, Schedule 5 line 30300, line 1 "Basic personal amount from line 30000 of
+your return": a copy of line 30000 (`schedule_5_line_1.yaml`)."""
+
+SPOUSE_NET_INCOME_LINE_4 = AmountKind.declare(
+    CATALOG, "spouse_net_income_line_4", non_negative=False
+)
+"""Spouse's or common-law partner's net income, Schedule 5 line 30300, line 4 "Your spouse's or
+common-law partner's net income from line 23600 of their return (Note 1)": the amount as the filer
+gives it, an optional input. It is signed because a partner's net income can be a loss and the form
+prints no floor; a blank input is read as blank, which is no claim."""
+
+SPOUSE_AMOUNT_LINE_3 = AmountKind.declare(CATALOG, "spouse_amount_line_3", non_negative=True)
+"""Basis of the spouse or common-law partner amount, Schedule 5 line 30300, line 3 "Line 1 plus
+line 2". Line 2 (the Canada caregiver $2,687) is left blank, so the sum is line 1."""
+
+SPOUSE_AMOUNT_LINE_30300 = AmountKind.declare(
+    CATALOG, "spouse_amount_line_30300", non_negative=True
+)
+"""Spouse or common-law partner amount, Schedule 5 line 30300, line 5 "Line 3 minus line 4 (if
+negative, enter "0") Enter this amount on line 30300 of your return.": line 3 less line 4, not below
+zero. Blank where line 4 is blank, which is no claim."""
+
+SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(CATALOG, "spouse_amount_claimed", non_negative=True)
+"""Spouse or common-law partner amount claimed, Schedule 5 line 5 (line 30300) read as 0 where it is
+blank, which is no claim. A figure no form prints, which the shared take-home marginal rate form
+reads (`schedule_5_spouse_amount_claimed.yaml`)."""
+
+SPOUSE_AMOUNT_LINE_79 = AmountKind.declare(CATALOG, "spouse_amount_line_79", non_negative=True)
+"""Spouse or common-law partner amount, T1 line 79 and line 30300 "Spouse or common-law partner
+amount (complete Schedule 5)": a copy of Schedule 5 line 5, blank where that is blank; line 84 reads
+a blank as 0."""
+
 ELIGIBLE_DEPENDANTS = CountKind.declare(CATALOG, "eligible_dependants", non_negative=True)
 """Number of eligible dependants claimed for, T1 line 80 (line 30400) "Amount for an eligible
 dependant (complete Schedule 5)": a starting count, 0 or 1.

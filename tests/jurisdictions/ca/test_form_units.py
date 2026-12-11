@@ -91,6 +91,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/marginal_age_reduction_rate": "core/percent",
     "ca/marginal_age_phase_down_net_income_rate": "core/percent",
     "ca/marginal_federal_age_credit_rate": "core/percent",
+    "ca/marginal_spouse_amount_gate": "core/percent",
+    "ca/marginal_federal_spouse_credit_rate": "core/percent",
     "ca/marginal_federal_rate_before_credits": "core/percent",
     "ca/marginal_federal_rate_after_credits": "core/percent",
     "ca/marginal_federal_rate": "core/percent",

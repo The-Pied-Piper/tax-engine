@@ -50,6 +50,7 @@ PARTS = (
     *form_part_names("t2204"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_84.yaml",
     "t1_tax_and_credits_line_96.yaml",
     "t1_tax_and_credits_line_98.yaml",

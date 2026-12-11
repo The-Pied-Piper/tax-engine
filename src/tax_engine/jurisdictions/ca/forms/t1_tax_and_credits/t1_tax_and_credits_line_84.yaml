@@ -4,7 +4,10 @@
 # and exports (`ca/basic_personal_amount`, read as a record list and totalled into
 # `ca/basic_personal_amount_line_77`), and line 78 the age amount, line 30100, built and exported by
 # the same form (`ca/age_amount`, 0 unless the filer gave a birth year of 1960 or earlier, read as a
-# record list and totalled into `ca/age_amount_line_78`). Lines 79 to 83 are 0 for a
+# record list and totalled into `ca/age_amount_line_78`), and line 79 the spouse or common-law partner
+# amount, line 30300, a copy of Schedule 5 line 5 (`ca/schedule_5.spouse_amount_line_30300`, read as a
+# record list and totalled into `ca/spouse_amount_line_79`; blank when no partner net income is given,
+# and read as 0 by the sum below). Lines 80 to 83 are 0 for a
 # single salary-only filer, so they are left out. core/sum adds the parts and rounds the total once, half-up to the cent, through the shared
 # `ca/cent_rounding` dataset, producing `ca/credit_amounts_line_84`. Line 85 "Enter the amount from
 # line 84 of the previous page" is a pure copy, so it is not a step.
@@ -27,6 +30,17 @@ capabilities:
       records: ca/t1_personal_amounts_copied_by_provinces.age_amount
     produces:
       output: ca/age_amount_line_78
+  - name: core/record_total
+    title: "Spouse or common-law partner amount"
+    reference: "30300"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_amount_line_30300
+    blank:
+      records:
+        ca/spouse_amount_line_30300: pass_on
+    produces:
+      output: ca/spouse_amount_line_79
   - name: core/sum
     reference: "84"
     unit: ca/cad
@@ -36,5 +50,8 @@ capabilities:
       parts:
         - ca/basic_personal_amount_line_77
         - ca/age_amount_line_78
+        - ca/spouse_amount_line_79
+    blank:
+      ca/spouse_amount_line_79: "0"
     produces:
       output: ca/credit_amounts_line_84
