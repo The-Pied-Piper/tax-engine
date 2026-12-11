@@ -1,0 +1,10 @@
+# Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the page prints the eligible dependant credit as the credit rate of $11,029 less the amount by which the dependant's net income exceeds $1,103, fully phased out when that net income reaches $12,132. The 2026 line 14 base amount is the figure the net income is subtracted from, 12,132 (11,029 + 1,103), as the 2025 line 14 base 11,905 is the 2025 maximum 10,823 plus 1,082.
+# Amount for an eligible dependant, base, 2026 (Form ON428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/eligible_dependant_amount_base
+tax_year: 2026
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "12132.00"

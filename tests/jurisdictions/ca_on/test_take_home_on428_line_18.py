@@ -4,9 +4,9 @@ Form text (Form ON428, CRA 5006-c-25e.txt): "Line 18: Add lines 9, 10, 13, 16, a
 
 Line 18 is a `core/sum` over the parts it reads: line 9, the basic personal amount
 (`ca-on/basic_personal_amount`), line 10, the age amount, and line 13, the spouse or common-law
-partner amount, which is blank where no partner net income is given and is read as 0. Lines 16 and
-17 are left out: no dependant or caregiver amounts are built. The line 18 total is the same at
-every salary, because lines 9 and 13 are.
+partner amount, and line 16, the amount for an eligible dependant, each blank where no partner or
+dependant net income is given and read as 0. Line 17 is left out: no caregiver amount is built. The
+line 18 total is the same at every salary, because lines 9, 13 and 16 are.
 
 The temporary form declares both the line 9 export and the line 18 export. The real line 9 part and
 the real line 18 part are composed beside a test-local header and form declaration.
@@ -45,6 +45,9 @@ PARTS = (
     "on428_line_11.yaml",
     "on428_line_12.yaml",
     "on428_line_13.yaml",
+    "on428_line_14.yaml",
+    "on428_line_15.yaml",
+    "on428_line_16.yaml",
     "on428_line_10_worksheet_lines_1_to_3.yaml",
     "on428_line_10_worksheet_lines_4_to_7.yaml",
     "on428_line_10.yaml",
@@ -69,8 +72,16 @@ FORM = dedent("""\
     """)
 
 
-def line_18(take_home_service: TakeHomeService, salary: str, partner: str | None = None) -> Decimal:
+def line_18(
+    take_home_service: TakeHomeService,
+    salary: str,
+    partner: str | None = None,
+    dependant: str | None = None,
+) -> Decimal:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if dependant is not None:
+        kind = artifact_kinds().kind("ca/eligible_dependant_net_income_line_4")
+        given.append(Artifact(kind, D(dependant)))
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
@@ -95,3 +106,13 @@ def test_line_18_adds_the_spouse_amount_of_line_13(
     take_home_service: TakeHomeService, partner: str, total: str
 ) -> None:
     assert line_18(take_home_service, "70000", partner) == D(total)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "total"),
+    [("0", "23570.00"), ("5000", "19652.00"), ("12000", "12747.00")],
+)
+def test_line_18_adds_the_eligible_dependant_amount_of_line_16(
+    take_home_service: TakeHomeService, dependant: str, total: str
+) -> None:
+    assert line_18(take_home_service, "70000", dependant=dependant) == D(total)
