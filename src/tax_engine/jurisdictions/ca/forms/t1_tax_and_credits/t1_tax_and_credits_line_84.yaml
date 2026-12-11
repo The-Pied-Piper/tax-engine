@@ -7,7 +7,10 @@
 # record list and totalled into `ca/age_amount_line_78`), and line 79 the spouse or common-law partner
 # amount, line 30300, a copy of Schedule 5 line 5 read as 0 where it is blank
 # (`ca/schedule_5.spouse_amount_claimed`, read as a record list and totalled into
-# `ca/spouse_amount_line_79`; 0 when no partner net income is given). Lines 80 to 83 are 0 for a
+# `ca/spouse_amount_line_79`; 0 when no partner net income is given), and line 80 the amount for an
+# eligible dependant, line 30400, a copy of Schedule 5's line 5 read as 0 where it is blank
+# (`ca/schedule_5.eligible_dependant_amount_allowed`, read as a record list and totalled into
+# `ca/eligible_dependant_amount_line_80`; 0 when no dependant net income is given). Lines 81 to 83 are 0 for a
 # single salary-only filer, so they are left out. core/sum adds the parts and rounds the total once, half-up to the cent, through the shared
 # `ca/cent_rounding` dataset, producing `ca/credit_amounts_line_84`. Line 85 "Enter the amount from
 # line 84 of the previous page" is a pure copy, so it is not a step.
@@ -38,6 +41,14 @@ capabilities:
       records: ca/schedule_5.spouse_amount_claimed
     produces:
       output: ca/spouse_amount_line_79
+  - name: core/record_total
+    title: "Amount for an eligible dependant"
+    reference: "30400"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    produces:
+      output: ca/eligible_dependant_amount_line_80
   - name: core/sum
     reference: "84"
     unit: ca/cad
@@ -48,5 +59,6 @@ capabilities:
         - ca/basic_personal_amount_line_77
         - ca/age_amount_line_78
         - ca/spouse_amount_line_79
+        - ca/eligible_dependant_amount_line_80
     produces:
       output: ca/credit_amounts_line_84

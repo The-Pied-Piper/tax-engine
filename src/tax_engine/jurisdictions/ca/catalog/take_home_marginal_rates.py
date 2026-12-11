@@ -333,6 +333,33 @@ MARGINAL_FEDERAL_SPOUSE_CREDIT_RATE = AmountKind.declare(
 fall of the basic personal amount times the federal credit rate (T1 line 114), while the amount is
 still claimed. An exact product, not printed on the form."""
 
+MARGINAL_ELIGIBLE_DEPENDANT_AMOUNT_LINE_30400 = AmountKind.declare(
+    CATALOG, "marginal_eligible_dependant_amount_line_30400", non_negative=True
+)
+"""The amount for an eligible dependant the filer claims (Schedule 5 line 5, line 30400, read as 0
+where it is blank): the Schedule 5 form's export totalled into the marginal rate form's own
+artifact, blank for a return with no Schedule 5."""
+
+MARGINAL_ELIGIBLE_DEPENDANT_AMOUNT = AmountKind.declare(
+    CATALOG, "marginal_eligible_dependant_amount", non_negative=True
+)
+"""The amount for an eligible dependant the filer claims, read as 0 where it is blank: the base of
+the eligible dependant amount gate."""
+
+MARGINAL_ELIGIBLE_DEPENDANT_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_eligible_dependant_amount_gate", non_negative=True
+)
+"""Eligible dependant amount gate: 0 where the amount for an eligible dependant claimed is 0.00 (no
+dependant net income, or an amount already reduced to nothing) and 1 where it is at least one cent,
+from the `ca/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_FEDERAL_ELIGIBLE_DEPENDANT_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_eligible_dependant_credit_rate", non_negative=True
+)
+"""Federal tax a further dollar of salary adds through the amount for an eligible dependant: the
+fall of the basic personal amount times the federal credit rate (T1 line 114), while the amount is
+still claimed. An exact product, not printed on the form."""
+
 MARGINAL_FEDERAL_RATE_BEFORE_CREDITS = AmountKind.declare(
     CATALOG, "marginal_federal_rate_before_credits", non_negative=True
 )

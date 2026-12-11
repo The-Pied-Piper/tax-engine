@@ -1,0 +1,35 @@
+# Schedule 5 (CRA 5000-S5-25E) line 30400, line 5: "Line 3 minus line 4 (if negative, enter "0") Enter
+# this amount on line 30400 of your return. =". Line 4 is the optional input of its own part: a blank
+# line 4 is no claim, so the difference passes it on as blank, as line 30300's line 5 does.
+# Also the amount claimed (`ca/eligible_dependant_amount_claimed`): line 5 read as 0 where it is
+# blank, a figure no form prints, for the claim check, which T1 line 80 and the shared take-home
+# marginal rate form read after it. core/sum reads the blank as 0 and rounds once, half-up to the cent, through the
+# shared `ca/cent_rounding` dataset.
+form:
+  name: ca/schedule_5
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Amount for an eligible dependant"
+    reference: "30400 line 5"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/eligible_dependant_amount_line_3
+      less: ca/eligible_dependant_net_income_line_4
+    blank:
+      less: pass_on
+    produces:
+      output: ca/eligible_dependant_amount_line_30400
+  - name: core/sum
+    title: "Amount for an eligible dependant"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/eligible_dependant_amount_line_30400
+    blank:
+      ca/eligible_dependant_amount_line_30400: "0"
+    produces:
+      output: ca/eligible_dependant_amount_claimed
