@@ -59,6 +59,8 @@ from tax_engine.jurisdictions.ca.catalog import (
     ELIGIBLE_DEPENDANT_AMOUNT,
     ELIGIBLE_DEPENDANT_AMOUNT_BASIS,
     ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_COUNT,
+    ELIGIBLE_DEPENDANT_CLAIM_ALLOWED,
+    ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED,
     ELIGIBLE_DEPENDANTS,
     ELIGIBLE_DEPENDANTS_CHECKED,
     ELIGIBLE_FOR_DISABILITY_AMOUNT,
@@ -521,6 +523,22 @@ def test_the_spouse_and_dependant_both_counts_are_registered_non_negative_int_co
         assert non_negative(kind) is True, identifier
         assert identifier in COUNTS
     assert SPOUSE_AND_DEPENDANT_BOTH_CHECKED is not SPOUSE_AND_DEPENDANT_BOTH
+
+
+def test_the_eligible_dependant_claim_allowed_counts_are_registered_non_negative_int_counts(
+    registry: ArtifactRegistry,
+) -> None:
+    # Schedule 5 line 30400 "If you did not claim an amount on line 30300": the count of whether the
+    # claim is allowed, and its checked count, which refuses a 0 (an input error, not capped).
+    for identifier, kind in (
+        ("ca/eligible_dependant_claim_allowed", ELIGIBLE_DEPENDANT_CLAIM_ALLOWED),
+        ("ca/eligible_dependant_claim_allowed_checked", ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED),
+    ):
+        assert registry.get(identifier) is kind
+        assert kind.value_type is int, identifier
+        assert non_negative(kind) is True, identifier
+        assert identifier in COUNTS
+    assert ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED is not ELIGIBLE_DEPENDANT_CLAIM_ALLOWED
 
 
 def test_the_caregiver_without_its_base_counts_are_registered_non_negative_int_counts(

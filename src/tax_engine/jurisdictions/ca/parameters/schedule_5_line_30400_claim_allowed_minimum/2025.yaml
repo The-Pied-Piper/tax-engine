@@ -1,0 +1,13 @@
+# Fewest claims of Schedule 5 line 30400 "Amount for an eligible dependant" allowed with no amount
+# claimed on line 30300, 2025 tax year (form 5000-S5): "If you did not claim an amount on line 30300 of
+# your return, you may be able to claim the amount for one eligible dependant". The count of whether
+# the claim is allowed is 1 or 0; 0 (an amount claimed on both lines) is below the printed one and is
+# refused, not capped.
+family: ca/schedule_5_line_30400_claim_allowed_minimum
+tax_year: 2025
+kind: amount
+title: "claim of line 30400 allowed"
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s5/5000-s5-25e.txt
+rounding: none
+amount: "1"

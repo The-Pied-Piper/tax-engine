@@ -1,0 +1,15 @@
+# Schedule 5 (CRA 5000-S5-25E) line 30400, line 4 and line 51106: "Dependant's net income from line
+# 23600 of their return". The dependant's return is not this return, so the figure is an optional
+# input, signed (a dependant's net income can be a loss and the form prints no floor). A caller that
+# leaves it out claims no amount for a dependant, so the input is blank and line 5 passes the blank
+# on. This form owns the input; every other form that asks for it imports it from here.
+form:
+  name: ca/schedule_5
+inputs:
+  - name: ca/eligible_dependant_net_income_line_4
+    title: "Dependant's net income from line 23600 of their return"
+    reference: "30400 line 4"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 4 and line 51106: Dependant's net income from line 23600 of their return"
