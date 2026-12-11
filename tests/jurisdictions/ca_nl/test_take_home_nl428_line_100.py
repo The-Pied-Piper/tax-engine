@@ -41,7 +41,7 @@ from tests.kinds import non_negative
 D = Decimal
 NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "2025"
 LINE_PART = NL_PARTS / "nl428_line_100.yaml"
-LINE_22 = "ca-nl/nl428_eligible_dependant_net_income_line_22"
+LINE_22 = "ca/eligible_dependant_net_income_line_4"
 IDENTIFIER = "ca-nl/nl428_low_income_threshold_line_100"
 LINE_96 = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96"
 FORM_NAME = "ca-nl/nl428"
@@ -62,7 +62,8 @@ NL_PART_NAMES = (
     "nl428_credits_line_18.yaml",
     "nl428_credits_line_19.yaml",
     "nl428_credits_line_20.yaml",
-    "nl428_credits_line_22_input.yaml",
+    "nl428_credits_line_21.yaml",
+    "nl428_credits_line_22.yaml",
     "nl428_credits_line_23.yaml",
     "nl428_credits_line_24_input.yaml",
     "nl428_credits_line_25.yaml",

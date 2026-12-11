@@ -120,9 +120,9 @@ NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22 = AmountKind.declare(
     CATALOG, "nl428_eligible_dependant_net_income_line_22", non_negative=False
 )
 """Eligible dependant's net income, NL428 line 22 "Line 22: Your eligible dependant's net income
-from line 23600 of their return": the amount as the filer gives it, an optional input. It is signed
-because a dependant's net income can be a loss, and the form prints no floor; a blank input is read
-as blank."""
+from line 23600 of their return": a copy of Schedule 5 line 4 (line 30400), the one input for that
+figure. Signed because a dependant's net income can be a loss, and the form prints no floor; blank
+where no figure is given."""
 
 NL428_INFIRM_DEPENDANTS_AMOUNT_LINE_24 = AmountKind.declare(
     CATALOG, "nl428_infirm_dependants_amount_line_24", non_negative=True
