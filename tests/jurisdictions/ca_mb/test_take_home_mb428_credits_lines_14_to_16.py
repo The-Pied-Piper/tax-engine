@@ -4,7 +4,8 @@ Form text (Form MB428, CRA 5007-C, read 2026-12-10): "Line 14: Base amount 9,134
 eligible dependant's net income from line 23600 of their return" and "Line 16 and line 58160: Line
 14 minus line 15 (if negative, enter "0") =". Line 14 is the `ca-mb/eligible_dependant_amount_base`
 dataset claimed whole. Line 15 is the figure Schedule 5 line 30400 line 4 asks for, so it is a copy
-of that export (core/record_total) and never asked again; it is signed and blank where no figure is given.
+of that export (core/record_total) and never asked again; it is signed and blank where no figure
+is given.
 Line 16 is line 14 less line 15 not below 0; the form prints no maximum. A blank line 15 is no
 claim, so line 16 is blank.
 
