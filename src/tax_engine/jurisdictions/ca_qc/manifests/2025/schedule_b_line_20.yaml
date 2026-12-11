@@ -7,7 +7,7 @@
 #    and refuses a count above 1.
 # 2. core/credit_amount produces the printed 2,128.00 from its dataset.
 # 3. ca/count_by_conditions reads the printed gate over line 18: 0 when line 18 is more than 64,699,
-#    else 1. The spouse gate (line 18 more than 90,027) is not built, as the take-home has no spouse.
+#    else 1. The spouse gate (line 18 more than 90,027) is not built: it is moot, since line 32 is 0 long before (18.75% of line 18 exceeds the most lines 20 and 22 add).
 # 4. core/times_count of 2,128.00 by the checked answer: the amount when alone, 0.00 otherwise.
 # 5. core/times_count of that by the gate count: line 20.
 # Steps 1 and 3 to 4 are not lines of the form, so they have no reference. The form prints no label

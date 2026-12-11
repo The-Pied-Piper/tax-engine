@@ -3,7 +3,7 @@
 # the TP-1. This part names the form; each printed line's capability is a part of its own with the
 # same `form.name`. Line 12 is the partner's net income (Schedule 5 line 4's input, blank when no partner
 # is given) and line 14 adds it to line 10, the family income that line 18 reads. Line 33 (the spouse's
-# claim) stays an optional input, and the spouse gate of line 20 is left out. Lines 21 to 28
+# claim) stays an optional input, and the spouse gate of line 20 is left out (moot: line 32 is 0 long before line 18 reaches it). Lines 21 to 28
 # (the other amounts of line 30) are not built. Exports: line 34, the figure TP-1 line 361 reads,
 # and, for the fall of the age amount in the marginal rate (`return.yaml`), line 18 (the net income
 # over the threshold) and line 32 (the amount still claimed, before the spouse's line 33).
