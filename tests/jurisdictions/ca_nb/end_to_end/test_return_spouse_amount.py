@@ -9,6 +9,10 @@ Hand-computed at $70,000. Partner net income 0 and 1,051.00 both give 10,499.00;
 6,550.00; 11,550 and more gives 0.00. Line 18 is 13,396.00 + line 13. The credit rate on line 18 is
 9.4%, so the tax on line 97 falls from 5,676.89 by 9.4% of line 13: 10,499.00 gives 986.91
 (4,689.98), 6,550.00 gives 615.70 (5,061.19) and 1,550.00 (partner 10,000) gives 145.70 (5,531.19).
+
+The rates. The amount is a printed figure, not a share of the filer's income, so the marginal rate
+with a partner is still what a $100 raise takes in income tax, give or take the cent the tax is
+held to (salaries above the CPP and EI maximums, where the rate is the income tax rate alone).
 """
 
 from __future__ import annotations
@@ -17,8 +21,9 @@ from decimal import Decimal
 
 import pytest
 
-from tax_engine import build_tax_computation
+from tax_engine import build_take_home, build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
@@ -74,3 +79,23 @@ def test_a_filer_with_no_partner_net_income_claims_nothing() -> None:
     assert values["line_13"] is None
     assert values["line_18"] == D("13396.00")
     assert values["line_97"] == D("5676.89")
+
+
+@pytest.mark.parametrize("salary", ["110000", "150000", "220000"])
+def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
+    salary: str,
+) -> None:
+    inputs = {PARTNER: D("0")}
+    low = build_take_home().compute(
+        TakeHomeRequest(
+            JurisdictionCode("CA-NB"), 2025, D(salary), include_rates=True, inputs=inputs
+        )
+    )
+    high = build_take_home().compute(
+        TakeHomeRequest(JurisdictionCode("CA-NB"), 2025, D(salary) + 100, inputs=inputs)
+    )
+    assert low.marginal_tax_rate is not None
+
+    assert abs((high.income_tax - low.income_tax) / 100 - low.marginal_tax_rate.value) <= D(
+        "0.0001"
+    )

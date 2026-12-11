@@ -1,5 +1,5 @@
 # Form NB428 (CRA 5004-C) line 18, the sum of lines 9, 10, 13, 16 and 17. "Line 18: Add lines 9, 10,
-# 13, 16, and 17." The take-home filer has no dependant or infirm dependant amounts, so line 9
+# 13, 16, and 17." Line 9
 # (basic personal amount, ca-nb/basic_personal_amount), line 10 (age amount, 0.00 unless born in
 # 1960 or earlier) and line 13 (spouse or common-law partner amount, blank where no partner net
 # income is given, read as 0) are summed. A sum, so the step is built (same as ca-sk/sk428_credits
