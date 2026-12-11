@@ -674,6 +674,35 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 """Basic personal amount, NL428 line 16 "Line 16 and line 58040: Basic personal amount Claim
 $11,067": the printed $11,067, claimed whole and not income-tested."""
 
+SPOUSE_AMOUNT_BASE = AmountKind.declare(CATALOG, "spouse_amount_base", non_negative=True)
+"""Spouse or common-law partner amount, base amount, NL428 line 18 "Base amount 9,948.00": the
+printed figure, from which line 20 takes line 19."""
+
+SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non_negative=True)
+"""Spouse or common-law partner amount, maximum, NL428 line 20 "(maximum $9,043)": the printed
+figure, the most line 20 can be."""
+
+NL428_SPOUSE_NET_INCOME_LINE_19 = AmountKind.declare(
+    CATALOG, "nl428_spouse_net_income_line_19", non_negative=False
+)
+"""Spouse's or common-law partner's net income, NL428 line 19 "Line 19: Your spouse's or common-law
+partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
+for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+NL428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_20 = AmountKind.declare(
+    CATALOG, "nl428_spouse_amount_before_maximum_line_20", non_negative=True
+)
+"""Spouse or common-law partner amount before the maximum, NL428 line 20 "Line 20 and line 58120:
+Line 18 minus line 19 (if negative, enter "0") (maximum $9,043) =": line 18 less line 19, not below
+0, before the maximum is applied."""
+
+NL428_SPOUSE_AMOUNT_LINE_20 = AmountKind.declare(
+    CATALOG, "nl428_spouse_amount_line_20", non_negative=True
+)
+"""Spouse or common-law partner amount, NL428 line 20 (line 58120) "Line 18 minus line 19 (if
+negative, enter "0") (maximum $9,043) =": line 18 less line 19, not below 0, at most the printed
+maximum; blank where no partner net income is given, which is no claim. A part of line 25."""
+
 ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_base", non_negative=True
 )
