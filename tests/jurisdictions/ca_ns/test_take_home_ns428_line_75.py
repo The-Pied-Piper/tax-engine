@@ -51,16 +51,7 @@ def test_line_84_reads_line_76(tmp_path: Path) -> None:
     assert s.line(tmp_path, "20000", s.LINE_84, given) == D("388.25")
 
 
-def test_the_parts_are_the_amount_step_the_product_step_and_the_sum_step() -> None:
-    assert s.part("ns428_line_75_amount.yaml")["capabilities"] == [
-        {
-            "name": "core/credit_amount",
-            "title": "Amount for each dependent child",
-            "unit": "ca/cad",
-            "params": {"amount": s.LINE_75_AMOUNT},
-            "produces": {"output": s.LINE_75_AMOUNT},
-        }
-    ]
+def test_the_product_and_the_sum_are_one_step_each() -> None:
     assert s.part("ns428_line_75.yaml")["capabilities"] == [
         {
             "name": "core/multiply",
@@ -83,22 +74,11 @@ def test_the_parts_are_the_amount_step_the_product_step_and_the_sum_step() -> No
     ]
 
 
-def test_the_input_is_an_optional_count_read_as_0() -> None:
-    (declaration,) = s.part("ns428_line_75_input.yaml")["inputs"]
-
-    assert declaration["name"] == s.LINE_75_INPUT
-    assert declaration["reference"] == "75 box A"
-    assert declaration["required"] is False
-    assert declaration["default"] == "0"
-
-
 def test_the_kinds_are_registered_non_negative_amount_kinds() -> None:
     kinds = nova_scotia_kinds()
 
-    assert kinds.kind(s.LINE_75_INPUT) is ns_catalog.NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75
-    assert kinds.kind(s.LINE_75_AMOUNT) is ns_catalog.NS428_DEPENDENT_CHILDREN_AMOUNT_LINE_75
     assert kinds.kind(s.LINE_75) is ns_catalog.NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75
     assert kinds.kind(s.LINE_76) is ns_catalog.NS428_LOW_INCOME_REDUCTION_LINE_76
-    for identifier in (s.LINE_75_INPUT, s.LINE_75_AMOUNT, s.LINE_75, s.LINE_76):
+    for identifier in (s.LINE_75, s.LINE_76):
         assert isinstance(kinds.kind(identifier), AmountKind)
         assert non_negative(kinds.kind(identifier))

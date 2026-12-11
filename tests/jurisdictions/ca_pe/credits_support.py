@@ -172,6 +172,19 @@ CHAIN_81 = (
     "pe428_line_81.yaml",
 )
 
+EXPORTS_80 = (
+    "ca-pe/pe428_tax_line_67",
+    "ca-pe/pe428_net_income_line_68",
+    "ca-pe/pe428_uccb_repayment_line_69",
+    "ca-pe/pe428_family_income_line_70",
+    "ca-pe/pe428_uccb_income_line_71",
+    "ca-pe/pe428_adjusted_family_income_line_72",
+    "ca-pe/low_income_reduction_basic",
+    "ca-pe/dependent_children_amount_line_80",
+    "ca-pe/pe428_reduction_for_dependent_children_line_80",
+    "ca-pe/pe428_low_income_reductions_total_line_81",
+)
+
 CHAIN_83 = (*CHAIN_81, "pe428_line_83.yaml")
 
 CHAIN_84 = (*CHAIN_83, "pe428_line_84.yaml")
