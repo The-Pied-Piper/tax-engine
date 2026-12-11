@@ -308,6 +308,31 @@ MARGINAL_FEDERAL_AGE_CREDIT_RATE = AmountKind.declare(
 """Federal tax a further dollar of salary adds through the age amount: the fall of the age amount
 times the federal credit rate (T1 line 114). An exact product, not printed on the form."""
 
+MARGINAL_SPOUSE_AMOUNT_LINE_30300 = AmountKind.declare(
+    CATALOG, "marginal_spouse_amount_line_30300", non_negative=True
+)
+"""The spouse or common-law partner amount the filer claims (Schedule 5 line 5, line 30300, read as
+0 where it is blank): the Schedule 5 form's export totalled into the marginal rate form's own
+artifact, blank for a return with no Schedule 5."""
+
+MARGINAL_SPOUSE_AMOUNT = AmountKind.declare(CATALOG, "marginal_spouse_amount", non_negative=True)
+"""The spouse or common-law partner amount the filer claims, read as 0 where it is blank: the base
+of the spouse amount gate."""
+
+MARGINAL_SPOUSE_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_amount_gate", non_negative=True
+)
+"""Spouse amount gate: 0 where the spouse or common-law partner amount claimed is 0.00 (no partner
+net income, or an amount already reduced to nothing) and 1 where it is at least one cent, from the
+`ca/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_FEDERAL_SPOUSE_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_federal_spouse_credit_rate", non_negative=True
+)
+"""Federal tax a further dollar of salary adds through the spouse or common-law partner amount: the
+fall of the basic personal amount times the federal credit rate (T1 line 114), while the amount is
+still claimed. An exact product, not printed on the form."""
+
 MARGINAL_FEDERAL_RATE_BEFORE_CREDITS = AmountKind.declare(
     CATALOG, "marginal_federal_rate_before_credits", non_negative=True
 )

@@ -34,6 +34,7 @@ LINE_79 = "ca-yt/yt428_yukon_tax_line_79"
 T1_PARTS = (
     *form_part_names("schedule_9", "schedule_9_allowable_donations", "t691"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_76.yaml",
     "t1_tax_and_credits_line_84.yaml",
     "t1_tax_and_credits_line_96.yaml",

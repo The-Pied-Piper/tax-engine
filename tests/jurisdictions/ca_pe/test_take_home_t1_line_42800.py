@@ -32,6 +32,7 @@ LINE_97 = "ca-pe/pe428_prince_edward_island_tax_line_97"
 T1_PARTS = (
     *form_part_names("schedule_9", "schedule_9_allowable_donations", "t691"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_76.yaml",
     "t1_tax_and_credits_line_84.yaml",
     "t1_tax_and_credits_line_96.yaml",

@@ -58,6 +58,7 @@ def test_the_federal_forms_are_imported_in_order() -> None:
         "ca/t1_deductions_from_net_income",
         "ca/t1_lines_copied_by_provinces",
         "ca/t1_personal_amounts_copied_by_provinces",
+        "ca/schedule_5",
         "ca/schedule_6",
         "ca/schedule_8",
         "ca/schedule_9",

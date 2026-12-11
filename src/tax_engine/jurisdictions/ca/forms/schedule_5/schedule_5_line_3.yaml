@@ -1,0 +1,17 @@
+# Schedule 5 (CRA 5000-S5-25E) line 30300, line 3: "Line 1 plus line 2 =". Line 2 and line 51090, "If
+# you are eligible for the Canada caregiver amount for your spouse or common-law partner, enter $2,687",
+# is left blank: the caregiver amounts are not built, so line 3 is line 1. core/sum rounds the total
+# once, half-up to the cent, through the shared `ca/cent_rounding` dataset.
+form:
+  name: ca/schedule_5
+capabilities:
+  - name: core/sum
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/spouse_amount_basic_personal_amount_line_1
+    produces:
+      output: ca/spouse_amount_line_3

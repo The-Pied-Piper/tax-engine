@@ -4,9 +4,10 @@ alone.
 Line 84 is "Add lines 77 to 83." (T1 General 5006-R, CRA 5006-R-25E, confirmed). Line 77 is the
 basic personal amount, line 30000
 (`ca/basic_personal_amount`), read directly as a real part. Line 78, the age amount, is 0 with no
-year of birth, and lines 79 to 83 are 0 for the take-home filer (salary the only income, single,
-basic credits only), so they are left out.
-Line 84 is therefore one `core/sum` over lines 77 and 78, rounded half-up to the cent with the
+year of birth, and line 79 (line 30300, the spouse or common-law partner amount, a copy of
+Schedule 5 line 5) is 0 without a partner net income. Lines 80 to 83
+are 0 for the take-home filer (salary the only income, basic credits only), so they are left out.
+Line 84 is therefore one `core/sum` over lines 77, 78 and 79, rounded half-up to the cent with the
 shared `ca/cent_rounding` dataset, and produces
 `ca/credit_amounts_line_84`, a non-negative kind.
 
@@ -46,6 +47,8 @@ ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/t1_tax_and_credits"
 LINE_30000 = "ca/basic_personal_amount_line_77"
 LINE_84 = "ca/credit_amounts_line_84"
+LINE_79 = "ca/spouse_amount_line_79"
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
 # The real parts composed beside the test's header: the salary, the real Schedule 8, the real T1
 # taxable-income lines and inputs, line 30000 and line 84.
 PARTS = (
@@ -53,6 +56,7 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_84.yaml",
 )
 HEADER = dedent("""\
@@ -72,10 +76,15 @@ T1_TAX_AND_CREDITS = dedent(f"""\
     """)
 
 
-def _sheet(take_home_service: TakeHomeService, salary: str) -> Worksheet:
+def _sheet(
+    take_home_service: TakeHomeService, salary: str, partner_net_income: str | None = None
+) -> Worksheet:
     """The tax and credits sheet, with line 30000 and line 84 on it."""
+    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner_net_income is not None:
+        given.append(Artifact(bundled_kinds().kind(PARTNER_NET_INCOME), D(partner_net_income)))
     worksheets = take_home_service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
-        TaxCalculationRequest(ONTARIO, 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),))
+        TaxCalculationRequest(ONTARIO, 2025, tuple(given))
     )
     (sheet,) = worksheets[FORM]
     return sheet
@@ -127,9 +136,27 @@ def test_line_84_names_line_30000_and_its_rounding_in_the_trace(
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 30000 (CA$16129.00) plus line 30100 (CA$0.00) gives CA$16129.00 "
-        "(rounded to the nearest cent)."
+        "Line 30000 (CA$16129.00) plus line 30100 (CA$0.00) plus line 30300 (CA$0.00) gives "
+        "CA$16129.00 (rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
+
+
+def test_line_84_adds_line_30300_when_the_partner_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "70000", partner_net_income="0")
+    kinds = bundled_kinds()
+
+    assert sheet.get(kinds.kind(LINE_79)).value == D("16129.00")
+    assert sheet.get(kinds.kind(LINE_84)).value == D("32258.00")
+
+
+def test_line_79_is_zero_when_no_partner_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "70000")
+
+    assert sheet.get(bundled_kinds().kind(LINE_79)).value == D("0.00")
 
 
 def test_the_line_84_kind_is_registered_and_non_negative() -> None:

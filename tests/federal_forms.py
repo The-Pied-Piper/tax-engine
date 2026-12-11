@@ -23,6 +23,7 @@ READS_FORMS = {
     "schedule_8": "t1_lines_copied_by_provinces",
     "t1_taxable_income": "t1_deductions_from_net_income",
     "schedule_9_allowable_donations": "schedule_9",
+    "schedule_5": "t1_personal_amounts_copied_by_provinces",
 }
 
 
