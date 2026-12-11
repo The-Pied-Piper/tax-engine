@@ -1,8 +1,9 @@
 # AB428 (2025) line 25, the sum of lines 16, 17, 20, 23 and 24. Form AB428 (CRA 5009-c-25e): "Line
-# 25: Add lines 16, 17, 20, 23, and 24." The take-home filer claims no eligible dependant or infirm
-# dependant amounts (lines 23 and 24), so line 16 (basic personal amount, ca-ab/basic_personal_amount),
-# line 17 (age amount, 0.00 unless born in 1960 or earlier) and line 20 (spouse or common-law
-# partner amount, blank where no partner net income is given, read as 0) are summed.
+# 25: Add lines 16, 17, 20, 23, and 24." The take-home filer claims no infirm dependant amount
+# (line 24), so line 16 (basic personal amount, ca-ab/basic_personal_amount), line 17 (age amount,
+# 0.00 unless born in 1960 or earlier), line 20 (spouse or common-law partner amount) and line 23
+# (amount for an eligible dependant) are summed; lines 20 and 23 are blank where no partner or
+# dependant net income is given, and each is read as 0.
 form:
   name: ca-ab/ab428_credits
 capabilities:
@@ -16,7 +17,9 @@ capabilities:
         - ca-ab/basic_personal_amount
         - ca-ab/ab428_age_amount_line_17
         - ca-ab/ab428_spouse_amount_line_20
+        - ca-ab/ab428_eligible_dependant_amount_line_23
     blank:
       ca-ab/ab428_spouse_amount_line_20: "0"
+      ca-ab/ab428_eligible_dependant_amount_line_23: "0"
     produces:
       output: ca-ab/ab428_credits_subtotal_line_25
