@@ -1,0 +1,21 @@
+# NT428 (2025) line 12. Form NT428 (CRA 5012-c-25e): "Line 12: Your spouse's or common-law
+# partner's net income from line 23600 of their return". It is the same figure Schedule 5 line 4
+# asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4`) and this form
+# never asks it again; a form reads another form's export only as a record list, so
+# core/record_total totals the one figure into line 12. The step is a copy and carries no
+# reference or title, as ca-on/on428 line 12 carries none: line 13 is the printed line that reads
+# it, and the figure is shown as Schedule 5's line 4. Signed, as the form prints no floor. A
+# request that gives no partner net income leaves it blank, which is no claim: the blank is passed
+# on, so line 13 is blank.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4
+    blank:
+      records:
+        ca/spouse_net_income_line_4: pass_on
+    produces:
+      output: ca-nt/nt428_spouse_net_income_line_12
