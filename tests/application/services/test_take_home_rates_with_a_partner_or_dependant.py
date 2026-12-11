@@ -1,15 +1,16 @@
 """The take-home rates stay right when a partner's or a dependant's net income is given.
 
 Hand computation of the same return. The average rate is the total of the take-home deductions over
-the salary, rounded half-up to 0.0001. The marginal rate is the extra deductions on a further dollar
-of salary: a further $1,000 of salary takes $1,000 times the rate, give or take the cents the lines
-are held to, so the two sides agree to 0.0001. A partner's or dependant's net income of $0 gives
-the amount in full, $40,000 is above every base and gives none, and none given is no claim. The
-amount is a printed figure that does not move with the filer's salary, so it must change the average
-rate and leave the marginal rate where a salary-only filer has it. The salaries are high enough that the
-amount does not move the zero-tax step (at low salaries it legitimately does) and away from
-the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window would straddle
-it. Quebec reads no partner answer yet. Only the federal dependant amount is an input so far.
+the salary, rounded half-up to 0.0001. The marginal rate is the extra deductions on a further
+dollar of salary: a further $1,000 of salary takes $1,000 times the rate, give or take the cents
+the lines are held to, so the two sides agree to 0.0001. A partner's or dependant's net income of
+$0 gives the amount in full, $40,000 is above every base and gives none, and none given is no
+claim. The amount is a printed figure that does not move with the filer's salary, so it must change
+the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
+high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
+and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
+would straddle it. Quebec reads no partner answer yet. Only the federal dependant amount is an
+input so far.
 """
 
 from __future__ import annotations
