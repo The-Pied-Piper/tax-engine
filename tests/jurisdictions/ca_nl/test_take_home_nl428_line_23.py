@@ -60,8 +60,19 @@ from tests.kinds import non_negative
 D = Decimal
 PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "2025"
 LINE_PART = PARTS / "nl428_credits_line_23.yaml"
-INPUT_PART = PARTS / "nl428_credits_line_22_input.yaml"
+BASE_PART = PARTS / "nl428_credits_line_21.yaml"
+INPUT_PART = PARTS / "nl428_credits_line_22.yaml"
+DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 FORM = "ca-nl/nl428_credits"
+FEDERAL_FORMS = (
+    "schedule_5",
+    "schedule_8",
+    "t2204",
+    "t1_employment_income",
+    "t1_taxable_income",
+    "t1_lines_copied_by_provinces",
+    "schedule_9",
+)
 IDENTIFIER = "ca-nl/nl428_eligible_dependant_amount_line_23"
 
 HEADER = dedent("""\
@@ -87,12 +98,16 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
-    for part in form_parts("t1_employment_income"):
-        (folder / f"00_t1_{part.name}").write_text(
+    federal = [part for name in FEDERAL_FORMS for part in form_parts(name)]
+    for number, part in enumerate(dict.fromkeys(federal)):
+        (folder / f"00_{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"), encoding="utf-8"
         )
     (folder / "01_form.yaml").write_text(FORM_PART, encoding="utf-8")
-    (folder / "02_input.yaml").write_text(INPUT_PART.read_text(encoding="utf-8"), encoding="utf-8")
+    (folder / "02_line_21.yaml").write_text(BASE_PART.read_text(encoding="utf-8"), encoding="utf-8")
+    (folder / "02_line_22.yaml").write_text(
+        INPUT_PART.read_text(encoding="utf-8"), encoding="utf-8"
+    )
     (folder / "03_line_23.yaml").write_text(LINE_PART.read_text(encoding="utf-8"), encoding="utf-8")
     roots = {**newfoundland_packages().roots(), Namespace("ca-nl"): tmp_path}
     return TaxComputationService(
@@ -109,7 +124,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
 def _sheet(tmp_path: Path, salary: str, dependant_net_income: str | None = None) -> Worksheet:
     given: list[Artifact[Decimal]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if dependant_net_income is not None:
-        given.append(Artifact(NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22, D(dependant_net_income)))
+        given.append(Artifact(newfoundland_kinds().kind(DEPENDANT), D(dependant_net_income)))
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NL"), 2025, tuple(given))
     )
@@ -190,15 +205,12 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_has_the_four_steps_in_order() -> None:
+def test_the_part_names_the_form_and_has_the_three_steps_in_order() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM}
-    base, maximum, subtract, lesser = part["capabilities"]
-    assert base["name"] == "core/credit_amount"
-    assert base["params"] == {"amount": "ca-nl/eligible_dependant_amount_base"}
-    assert base["produces"] == {"output": "ca-nl/eligible_dependant_amount_base"}
+    maximum, subtract, lesser = part["capabilities"]
     assert maximum["name"] == "core/credit_amount"
     assert maximum["params"] == {"amount": "ca-nl/eligible_dependant_amount_maximum"}
     assert maximum["produces"] == {"output": "ca-nl/eligible_dependant_amount_maximum"}
