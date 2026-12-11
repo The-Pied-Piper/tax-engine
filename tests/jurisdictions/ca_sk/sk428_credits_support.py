@@ -37,6 +37,7 @@ CENT = D("0.01")
 SK_PARTS = Path(tax_engine.jurisdictions.ca_sk.__file__).parent / "manifests" / "2025"
 FORM_NAME = "ca-sk/sk428_credits"
 FEDERAL_FORM_NAMES = (
+    "schedule_5",
     "schedule_8",
     "t2204",
     "t1_employment_income",
