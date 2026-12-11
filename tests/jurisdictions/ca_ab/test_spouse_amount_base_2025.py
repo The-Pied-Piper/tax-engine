@@ -1,6 +1,7 @@
 """The 2025 `ca-ab/spouse_amount_base` dataset, Form AB428 (5009-c-25e.txt), Line 18 "Base amount
-22,323.00": the printed figure, claimed whole (the `credit` kind). Rounds half-up to the cent, the project's
-choice, as the form states no rounding rule.
+22,323.00": the printed figure, claimed
+whole (the `credit` kind). Rounds half-up to the cent, the project's choice, as the form states no
+rounding rule.
 """
 
 from __future__ import annotations
