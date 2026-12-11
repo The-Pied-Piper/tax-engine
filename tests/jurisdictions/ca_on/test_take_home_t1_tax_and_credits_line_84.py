@@ -136,8 +136,8 @@ def test_line_84_names_line_30000_and_its_rounding_in_the_trace(
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 30000 (CA$16129.00) plus line 30100 (CA$0.00) plus line 30300 (CA$0.00) gives "
-        "CA$16129.00 (rounded to the nearest cent)."
+        "Line 30000 (CA$16129.00) plus line 30100 (CA$0.00) plus line 30300 (CA$0.00) plus "
+        "line 30400 (CA$0.00) gives CA$16129.00 (rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 
 

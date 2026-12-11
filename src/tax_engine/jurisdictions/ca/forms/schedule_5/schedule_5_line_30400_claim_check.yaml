@@ -1,0 +1,39 @@
+# Schedule 5 (CRA 5000-S5-25E) line 30400: "If you did not claim an amount on line 30300 of your
+# return, you may be able to claim the amount for one eligible dependant". Step 1 counts whether the
+# claim is allowed: 0 when an amount is claimed on line 30300 and on line 30400 (each read as 0 where
+# it is blank), else 1 (`ca/schedule_5_line_30400_conditions`). Step 2 refuses a count below the
+# printed one (`ca/schedule_5_line_30400_claim_allowed_minimum`), so the two amounts are never
+# credited together, not capped. Step 3 multiplies the amount claimed by that count of 1, which the
+# forms that use the amount read. None of these steps is a line of the form.
+form:
+  name: ca/schedule_5
+capabilities:
+  - name: ca/count_by_conditions
+    title: "Whether line 30400 may be claimed beside line 30300"
+    params:
+      conditions: ca/schedule_5_line_30400_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca/spouse_amount_claimed
+        - ca/eligible_dependant_amount_claimed
+    produces:
+      output: ca/eligible_dependant_claim_allowed
+  - name: core/count_at_least_figure
+    title: "Line 30400 may be claimed beside line 30300"
+    params:
+      minimum: ca/schedule_5_line_30400_claim_allowed_minimum
+    consumes:
+      count: ca/eligible_dependant_claim_allowed
+    produces:
+      output: ca/eligible_dependant_claim_allowed_checked
+  - name: core/times_count
+    title: "Amount for an eligible dependant allowed"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/eligible_dependant_amount_claimed
+      count: ca/eligible_dependant_claim_allowed_checked
+    produces:
+      output: ca/eligible_dependant_amount_allowed

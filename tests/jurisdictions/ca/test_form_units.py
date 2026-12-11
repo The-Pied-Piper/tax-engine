@@ -63,6 +63,9 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cpp_not_under_18_all_year": None,
     "ca/cpp_not_70_or_older_all_year": None,
     "ca/cpp_months_line_a": "core/months",
+    # Whether Schedule 5 line 30400 may be claimed beside line 30300, a 1 or 0 count with no unit.
+    "ca/eligible_dependant_claim_allowed": None,
+    "ca/eligible_dependant_claim_allowed_checked": None,
     # The 0 or 1 flags of T2204 lines 1 and 15 are counts, not money.
     "ca/t2204_line_1_count": None,
     "ca/t2204_line_15_count": None,
@@ -99,6 +102,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/marginal_federal_age_credit_rate": "core/percent",
     "ca/marginal_spouse_amount_gate": "core/percent",
     "ca/marginal_federal_spouse_credit_rate": "core/percent",
+    "ca/marginal_eligible_dependant_amount_gate": "core/percent",
+    "ca/marginal_federal_eligible_dependant_credit_rate": "core/percent",
     "ca/marginal_federal_rate_before_credits": "core/percent",
     "ca/marginal_federal_rate_after_credits": "core/percent",
     "ca/marginal_federal_rate": "core/percent",

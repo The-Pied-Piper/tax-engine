@@ -355,6 +355,68 @@ SPOUSE_AMOUNT_LINE_79 = AmountKind.declare(CATALOG, "spouse_amount_line_79", non
 amount (complete Schedule 5)": a copy of Schedule 5 line 5 read as 0 where it is blank, which line
 84 adds."""
 
+ELIGIBLE_DEPENDANT_BASIC_PERSONAL_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "eligible_dependant_basic_personal_amount_line_1", non_negative=True
+)
+"""Basic personal amount, Schedule 5 line 30400, line 1 "Basic personal amount from line 30000 of
+your return": a copy of line 30000 (`schedule_5_line_30400_line_1.yaml`)."""
+
+ELIGIBLE_DEPENDANT_NET_INCOME_LINE_4 = AmountKind.declare(
+    CATALOG, "eligible_dependant_net_income_line_4", non_negative=False
+)
+"""Dependant's net income, Schedule 5 line 30400, line 4 and line 51106 "Dependant's net income from
+line 23600 of their return": the amount as the filer gives it, an optional input. It is signed
+because a dependant's net income can be a loss and the form prints no floor; a blank input is read
+as blank, which is no claim."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_line_3", non_negative=True
+)
+"""Basis of the amount for an eligible dependant, Schedule 5 line 30400, line 3 "Line 1 plus line
+2". Line 2 (the Canada caregiver $2,687) is left blank, so the sum is line 1."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_LINE_30400 = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_line_30400", non_negative=True
+)
+"""Amount for an eligible dependant, Schedule 5 line 30400, line 5 "Line 3 minus line 4 (if
+negative, enter "0") Enter this amount on line 30400 of your return.": line 3 less line 4, not below
+zero. Blank where line 4 is blank, which is no claim."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed, Schedule 5 line 5 (line 30400) read as 0 where it is
+blank, which is no claim. A figure no form prints, which the claim check and the allowed amount
+read (`schedule_5_line_30400_line_5.yaml`)."""
+
+ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether Schedule 5 line 30400 may be claimed, from "If you did not claim an amount on line 30300
+of your return, you may be able to claim the amount for one eligible dependant": 0 when an amount is
+claimed on line 30300 and on line 30400, else 1, a starting count (see
+`ca/eligible_dependant_claim_allowed_checked`)."""
+
+ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""Whether Schedule 5 line 30400 may be claimed, checked: the count of
+`ca/eligible_dependant_claim_allowed` when it is 1, the only value produced. A count of 0 is an
+input error, not capped, so the amounts of line 30300 and line 30400 are never credited together."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_allowed", non_negative=True
+)
+"""Amount for an eligible dependant claimed once the claim is checked: the amount claimed times the
+checked count of 1. A figure no form prints, which T1 line 80 and the shared take-home marginal rate
+form read."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_LINE_80 = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_line_80", non_negative=True
+)
+"""Amount for an eligible dependant, T1 line 80 and line 30400 "Amount for an eligible dependant
+(complete Schedule 5)": a copy of Schedule 5's amount allowed, which line 84 adds."""
+
 ELIGIBLE_DEPENDANTS = CountKind.declare(CATALOG, "eligible_dependants", non_negative=True)
 """Number of eligible dependants claimed for, T1 line 80 (line 30400) "Amount for an eligible
 dependant (complete Schedule 5)": a starting count, 0 or 1.
