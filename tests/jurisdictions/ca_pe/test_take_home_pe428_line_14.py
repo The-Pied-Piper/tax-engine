@@ -26,7 +26,7 @@ PART_NAME = "pe428_line_14.yaml"
 IDENTIFIER = "ca-pe/eligible_dependant_amount_base"
 
 
-def test_line_11_is_the_printed_base(take_home_service: TakeHomeService) -> None:
+def test_line_14_is_the_printed_base(take_home_service: TakeHomeService) -> None:
     service = take_home_service(HEADER, form(IDENTIFIER), *SALARY_PARTS, PART_NAME)
 
     assert value(compute(service, "20000"), IDENTIFIER) == D("13687.00")

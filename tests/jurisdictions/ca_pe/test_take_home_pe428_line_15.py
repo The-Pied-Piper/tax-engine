@@ -32,7 +32,7 @@ DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTS = (*FEDERAL_PARTS, *form_part_names("schedule_5"), PART_NAME)
 
 
-def line_12(take_home_service: TakeHomeService, dependant: str | None) -> Decimal | None:
+def line_15(take_home_service: TakeHomeService, dependant: str | None) -> Decimal | None:
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
     sheet = compute(service, "70000", None if dependant is None else {DEPENDANT: dependant})
     artifact = sheet.get(prince_edward_island_kinds().kind(IDENTIFIER))
@@ -40,16 +40,16 @@ def line_12(take_home_service: TakeHomeService, dependant: str | None) -> Decima
 
 
 @pytest.mark.parametrize("dependant", ["0", "20000.50", "-500"])
-def test_line_12_is_the_dependant_net_income_schedule_5_holds(
+def test_line_15_is_the_dependant_net_income_schedule_5_holds(
     take_home_service: TakeHomeService, dependant: str
 ) -> None:
-    assert line_12(take_home_service, dependant) == D(dependant)
+    assert line_15(take_home_service, dependant) == D(dependant)
 
 
-def test_line_12_is_blank_when_no_dependant_net_income_is_given(
+def test_line_15_is_blank_when_no_dependant_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
-    assert line_12(take_home_service, None) is None
+    assert line_15(take_home_service, None) is None
 
 
 def test_the_part_is_one_untitled_unnumbered_record_total_that_passes_the_blank_on() -> None:

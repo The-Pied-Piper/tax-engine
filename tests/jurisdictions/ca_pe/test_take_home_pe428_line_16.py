@@ -64,19 +64,19 @@ def line_16(take_home_service: TakeHomeService, dependant: str | None) -> Decima
         ("-500", "12443.00"),
     ],
 )
-def test_line_13_is_line_11_less_line_12_held_to_the_printed_maximum(
+def test_line_16_is_line_14_less_line_15_held_to_the_printed_maximum(
     take_home_service: TakeHomeService, dependant: str, amount: str
 ) -> None:
     assert line_16(take_home_service, dependant) == D(amount)
 
 
-def test_line_13_is_blank_when_no_dependant_net_income_is_given(
+def test_line_16_is_blank_when_no_dependant_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_16(take_home_service, None) is None
 
 
-def test_the_part_is_the_maximum_then_line_11_less_line_12_then_the_lesser_of_the_two() -> None:
+def test_the_part_is_the_maximum_then_line_14_less_line_15_then_the_lesser_of_the_two() -> None:
     part: Any = yaml.safe_load((PE_PARTS / LINE_PART_NAME).read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "capabilities"]
