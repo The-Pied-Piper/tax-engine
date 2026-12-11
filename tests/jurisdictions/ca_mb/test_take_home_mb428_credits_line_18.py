@@ -65,7 +65,9 @@ LINE_10_PARTS = (
     MB_PARTS / "mb428_credits_line_10.yaml",
 )
 LINE_PART = MB_PARTS / "mb428_credits_line_18.yaml"
-LINE_13_PARTS = tuple(MB_PARTS / f"mb428_credits_line_{n}.yaml" for n in (11, 12, 13, 14, 15, 16))
+LINES_11_TO_16_PARTS = tuple(
+    MB_PARTS / f"mb428_credits_line_{n}.yaml" for n in (11, 12, 13, 14, 15, 16)
+)
 LINE_13 = "ca-mb/mb428_spouse_amount_line_13"
 LINE_16 = "ca-mb/mb428_eligible_dependant_amount_line_16"
 FORM_NAME = "ca-mb/mb428_credits"
@@ -139,7 +141,7 @@ def _part_files() -> Iterator[Path]:
         yield MB_PARTS / name
     yield LINE_9_PART
     yield from LINE_10_PARTS
-    yield from LINE_13_PARTS
+    yield from LINES_11_TO_16_PARTS
     yield LINE_PART
 
 
@@ -256,7 +258,7 @@ def test_the_part_names_the_form_and_declares_exactly_one_capability() -> None:
     assert len(part["capabilities"]) == 1
 
 
-def test_the_one_step_is_an_untitled_sum_of_lines_9_10_and_13() -> None:
+def test_the_one_step_is_an_untitled_sum_of_lines_9_10_13_and_16() -> None:
     (step,) = _line()["capabilities"]
 
     assert list(step) == ["name", "reference", "unit", "params", "consumes", "blank", "produces"]
