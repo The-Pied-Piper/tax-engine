@@ -1,8 +1,8 @@
 # Form NT428 (CRA 5012-C) line 18: "Line 18: Add lines 9, 10, 13, 16, and 17." Line 9 is always a
 # figure (the basic personal amount). Line 10 is the age amount (nt428_credits_line_10.yaml), blank
 # when the year of birth is left out; line 13 is blank when no partner net income is given, and
-# lines 16 and 17 are optional inputs a salary-only caller leaves blank, so the sum reads each
-# blank as 0, as ca-nu/nu428_credits line 19 (nu428_credits_line_19.yaml) does. The form prints no label
+# lines 16 and 17 are optional inputs a salary-only caller leaves blank, so the sum reads each blank
+# as 0, as ca-nu/nu428_credits line 19 (nu428_credits_line_19.yaml) does. The form prints no label
 # for line 18, so the step has no title.
 form:
   name: ca-nt/nt428_credits
