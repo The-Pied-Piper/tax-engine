@@ -859,7 +859,7 @@ MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13 = AmountKind.declare(
 """Eligible dependant credit, MB479 line 13 "Credit for an eligible dependant claimed on line 58160
 of your Form MB428 Claim $195": the printed claim when MB428 line 16 is above 0, else 0.00."""
 
-MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = AmountKind.declare(
+MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_number_line_14", non_negative=True
 )
 """Number of disability claims, MB479 line 14 box A "Number of disability claims Line 60950": the
@@ -877,7 +877,7 @@ MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
 """Disability credit, MB479 line 14 box B "Number of disability claims Line 60950 multiplied by $113
 =": the number in box A times $113, rounded to the cent; line 17 adds it."""
 
-MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = AmountKind.declare(
+MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_number_line_15", non_negative=True
 )
 """Number of disabled dependants, MB479 line 15 box A "Number of disabled dependants Line 60970":
