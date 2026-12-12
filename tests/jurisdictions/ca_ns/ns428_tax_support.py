@@ -87,6 +87,19 @@ LINE_68_A = "ca-ns/ns428_uccb_income_line_11700"
 LINE_68_B = "ca-ns/ns428_rdsp_income_line_12500"
 LINE_68 = "ca-ns/ns428_uccb_rdsp_income_line_68"
 LINE_69 = "ca-ns/ns428_family_income_less_uccb_rdsp_line_69"
+# Column 2 (your spouse or common-law partner) of lines 65 to 69, and line 70 which adds line 69 of
+# both columns. The partner's net income is Schedule 5 line 4's answer, asked once.
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+LINE_65_C2 = "ca-ns/ns428_spouse_net_income_line_65"
+LINE_66_C2_A = "ca-ns/ns428_uccb_repayment_line_21300_column_2"
+LINE_66_C2_B = "ca-ns/ns428_rdsp_income_repayment_line_23200_column_2"
+LINE_66_C2 = "ca-ns/ns428_spouse_uccb_rdsp_repayments_line_66"
+LINE_67_C2 = "ca-ns/ns428_spouse_family_income_line_67"
+LINE_68_C2_A = "ca-ns/ns428_uccb_income_line_11700_column_2"
+LINE_68_C2_B = "ca-ns/ns428_rdsp_income_line_12500_column_2"
+LINE_68_C2 = "ca-ns/ns428_spouse_uccb_rdsp_income_line_68"
+LINE_69_C2 = "ca-ns/ns428_spouse_family_income_less_uccb_rdsp_line_69"
+LINE_70 = "ca-ns/ns428_adjusted_family_income_line_70"
 LINE_71 = "ca-ns/low_income_reduction_basic"
 LINE_74 = "ca-ns/ns428_low_income_reduction_line_74"
 LINE_75_INPUT = "ca-ns/ns428_dependent_children_number_line_75"
@@ -102,6 +115,10 @@ INPUTS = {
     "rdsp_income_repayment": "ca/rdsp_income_repayment",
     "uccb_income": "ca/uccb_income",
     "rdsp_income": "ca/rdsp_income",
+    "spouse_uccb_repayment": LINE_66_C2_A,
+    "spouse_rdsp_income_repayment": LINE_66_C2_B,
+    "spouse_uccb_income": LINE_68_C2_A,
+    "spouse_rdsp_income": LINE_68_C2_B,
 }
 
 # (salary, line 69 = adjusted family income, line 81, line 83, line 84, line 85): the ticket's
@@ -190,6 +207,15 @@ def line(
     # Line 64 is read by a later form, so it is always exported; the requested kind joins it.
     exports = tuple(dict.fromkeys((identifier, LINE_64)))
     return value(sheet(tmp_path / f"run{next(_RUNS)}", salary, exports, given), identifier)
+
+
+def is_blank(
+    tmp_path: Path, salary: str, identifier: str, given: dict[str, str] | None = None
+) -> bool:
+    """Whether the kind `identifier` is blank on the form's sheet for `salary`."""
+    exports = tuple(dict.fromkeys((identifier, LINE_64)))
+    worksheet = sheet(tmp_path / f"run{next(_RUNS)}", salary, exports, given)
+    return worksheet.get(nova_scotia_kinds().kind(identifier)).is_blank
 
 
 def part(name: str) -> dict[str, Any]:

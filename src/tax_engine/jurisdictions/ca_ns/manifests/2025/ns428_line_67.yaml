@@ -2,6 +2,9 @@
 # core/sum step over line 65 (the net income, `ca-ns/ns428_net_income_line_65`) and line 66 (the
 # UCCB and RDSP repayments, `ca-ns/ns428_uccb_rdsp_repayments_line_66`, the total of the form's own
 # line 66 step, so never blank). The form prints no title for the line, so the step has none.
+# Column 2 "Your spouse or common-law partner" (same form text) adds the same two lines for the
+# partner: line 65 column 2 (blank when no partner net income is given, which is passed on, so
+# line 67 column 2 is blank too) and line 66 column 2 (never blank).
 form:
   name: ca-ns/ns428
 capabilities:
@@ -14,3 +17,14 @@ capabilities:
       parts: [ca-ns/ns428_net_income_line_65, ca-ns/ns428_uccb_rdsp_repayments_line_66]
     produces:
       output: ca-ns/ns428_family_income_line_67
+  - name: core/sum
+    reference: "67 (column 2)"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      parts: [ca-ns/ns428_spouse_net_income_line_65, ca-ns/ns428_spouse_uccb_rdsp_repayments_line_66]
+    blank:
+      ca-ns/ns428_spouse_net_income_line_65: pass_on
+    produces:
+      output: ca-ns/ns428_spouse_family_income_line_67

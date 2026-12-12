@@ -1,0 +1,21 @@
+# Form NS428 (Nova Scotia Tax, CRA 5003-C) line 70: "Add the amounts from line 69 of columns 1 and
+# 2. Enter this amount on line 79. Adjusted family income". One core/sum step over line 69 column 1
+# (`ca-ns/ns428_family_income_less_uccb_rdsp_line_69`) and line 69 column 2, which is blank when no
+# partner net income is given and is then read as 0, so a filer with no partner has line 70 equal
+# to line 69 of column 1. Line 79 "Amount from line 70 of the previous page" is a copy of this line
+# with no step of its own (owner ruling, 18 Nov 2026), and line 81 reads this line.
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/sum
+    title: "Adjusted family income"
+    reference: "70"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      parts: [ca-ns/ns428_family_income_less_uccb_rdsp_line_69, ca-ns/ns428_spouse_family_income_less_uccb_rdsp_line_69]
+    blank:
+      ca-ns/ns428_spouse_family_income_less_uccb_rdsp_line_69: "0"
+    produces:
+      output: ca-ns/ns428_adjusted_family_income_line_70

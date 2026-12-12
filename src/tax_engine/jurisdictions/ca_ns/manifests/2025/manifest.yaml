@@ -11,8 +11,10 @@
 # dividend tax credit, line 57, is one optional input.
 #
 # Stated assumptions, carried once here and not built as inputs: the filer is single (no spouse or
-# common-law partner or dependants, so the spouse column and lines 70 to 78 beyond the filer's own
-# are not built; the number of dependent children, line 75, is one optional input), was born in 1961 or later unless the optional
+# common-law partner or dependants, so lines 72 and 73 are not built;
+# the number of dependent children, line 75, is one optional input; the partner's column 2 of the
+# adjusted family income, lines 65 to 69, is built from optional inputs, and line 70 adds both
+# columns), was born in 1961 or later unless the optional
 # `ca/birth_year` answer (the T1's, read as an export) says otherwise (the age tax credit, NS428 line 98, reads it; the
 # age amount, line 10, reads it too, through Worksheet NS428's age section); the filer is a Nova Scotia resident
 # on 31 December, 19 or older, and not confined to prison for more than six months (the guide's
