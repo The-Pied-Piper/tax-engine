@@ -36,11 +36,8 @@ def test_2025_eligible_dependant_credit_applies_when_the_mb428_amount_is_above_0
     assert values.count_when_any_applies == 1
     assert values.count_when_none_applies == 0
     (condition,) = values.conditions
-    (part,) = condition.parts
-    (test,) = part.tests
-    assert (test.reads, test.position, test.relation, test.than) == (
-        "amount",
-        1,
-        "more_than",
-        D("0"),
-    )
+    tests = [
+        (part.tests[0].position, part.tests[0].relation, part.tests[0].than)
+        for part in condition.parts
+    ]
+    assert tests == [(1, "more_than", D("0")), (2, "equal_to", D("0"))]

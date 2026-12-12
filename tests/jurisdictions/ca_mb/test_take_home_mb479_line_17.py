@@ -207,10 +207,10 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    # Four inputs of line 17, line 16 of MB428 read as 0.00 by line 13, and three more of the lines
-    # 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22 sum, line 21 in the
-    # line 28 subtraction).
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
+    # Four inputs of line 17, line 16 of MB428 and line 9 (again) read as 0.00 by line 13, and three
+    # more of the lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22
+    # sum, line 21 in the line 28 subtraction).
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 9
 
 
 @pytest.mark.parametrize(
@@ -225,12 +225,23 @@ def test_line_13_is_the_printed_claim_when_mb428_line_16_is_above_0(
     assert _total(sheet) == D("195.00") + D(credit)
 
 
+def test_line_13_is_0_when_the_spouse_basic_credit_of_line_9_is_claimed(tmp_path: Path) -> None:
+    sheet = _sheet(
+        tmp_path,
+        Artifact(manitoba_kinds().kind(LINE_16), D("9134")),
+        Artifact(MB479_BASIC_CREDIT_SPOUSE_LINE_9, D("195")),
+    )
+
+    assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D("0.00")
+    assert _total(sheet) == D("390.00")
+
+
 def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, Artifact(manitoba_kinds().kind(LINE_16), D("9134")))
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 7
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
 
 
 def _part() -> dict[str, Any]:

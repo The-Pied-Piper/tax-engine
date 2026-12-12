@@ -5,8 +5,8 @@ dependant's net income (Schedule 5 line 30400 line 4, asked once) and line 16 is
 line 15, not below 0; the form prints no maximum. Line 18 adds it to lines 9, 10 and 13, and a
 blank line 15 is no claim.
 
-MB479 line 13 reads line 16: the printed claim 195.00 when line 16 is above 0, else 0.00, and line
-17 adds it, so the dependant answer also claims the credit.
+MB479 line 13 reads line 16: the printed claim 195.00 when line 16 is above 0 and line 9 is not
+claimed, else 0.00, and line 17 adds it, so the dependant answer also claims the credit.
 
 Hand-computed. Dependant net income 0 gives 9,134.00, 5,000 gives 4,134.00, and 9,134 or more gives
 0.00. At $70,000 line 18 is 15,780.00 + 9,134.00 = 24,914.00, and the credit at 10.8% takes 986.47
