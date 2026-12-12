@@ -25,6 +25,7 @@ def test_the_part_declares_the_form_line() -> None:
             "unit": "ca/cad",
             "required": False,
             "default": None,
+            "whole_cents": True,
             "basis": (
                 "Line 4: Your spouse's or common-law partner's net income from line 23600 of "
                 "their return (Note 1)"

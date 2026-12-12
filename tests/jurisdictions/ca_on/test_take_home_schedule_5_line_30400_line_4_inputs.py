@@ -23,6 +23,7 @@ def test_the_part_declares_the_form_line() -> None:
             "unit": "ca/cad",
             "required": False,
             "default": None,
+            "whole_cents": True,
             "basis": "Line 4 and line 51106: Dependant's net income from line 23600 of their "
             "return",
         }

@@ -12,4 +12,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: "Line 4: Your spouse's or common-law partner's net income from line 23600 of their return (Note 1)"
