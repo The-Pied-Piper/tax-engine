@@ -200,8 +200,8 @@ CHILDREN = RecordListKind.declare(
 )
 """Children, the chart "Details of amount for young children" of NS428 line 18 (Line 58230, CRA
 5003-C last page; PE428 and NU428 print the same chart): a starting list with one record for each
-child, holding the date of birth (Year/Month/Day). The caller lists only the children they claim: the
-other conditions of the guide (living with the filer, no one else claiming the child, no special
+child, holding the date of birth (Year/Month/Day). The caller lists only the children they claim:
+the other conditions of the guide (living with the filer, no one else claiming the child, no special
 allowance, the spouse or common-law partner with the lower net income claiming) are the filer's
 answers, not checked. Not triggered with no child listed."""
 
