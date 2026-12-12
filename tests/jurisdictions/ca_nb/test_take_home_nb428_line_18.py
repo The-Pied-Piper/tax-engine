@@ -3,8 +3,9 @@
 Form text (Form NB428, CRA 5004-C, on the ticket, read 26 Nov 2026):
 "Line 18: Add lines 9, 10, 13, 16, and 17.".
 Line 18 is one core/sum over line 9, line 10 (the age amount, 0.00 unless born in 1960 or earlier)
-and line 13, the spouse or common-law partner amount, which is blank where no partner net income is
-given and is read as 0. Lines 16 and 17 are not built.
+line 13, the spouse or common-law partner amount, and line 16, the amount for an eligible dependant,
+which are blank where no partner or dependant net income is given and are read as 0. Line 17 is not
+built.
 """
 
 from __future__ import annotations
@@ -60,6 +61,9 @@ NB_PART_NAMES = (
     "nb428_line_11.yaml",
     "nb428_line_12.yaml",
     "nb428_line_13.yaml",
+    "nb428_line_14.yaml",
+    "nb428_line_15.yaml",
+    "nb428_line_16.yaml",
     "nb428_line_18.yaml",
 )
 
@@ -111,7 +115,11 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 
 def _value(
-    tmp_path: Path, salary: str, year: int | None = None, partner: str | None = None
+    tmp_path: Path,
+    salary: str,
+    year: int | None = None,
+    partner: str | None = None,
+    dependant: str | None = None,
 ) -> Decimal:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if year is not None:
@@ -119,6 +127,13 @@ def _value(
     if partner is not None:
         given.append(
             Artifact(new_brunswick_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
+    if dependant is not None:
+        given.append(
+            Artifact(
+                new_brunswick_kinds().kind("ca/eligible_dependant_net_income_line_4"),
+                D(dependant),
+            )
         )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(given))
@@ -143,6 +158,16 @@ def test_line_18_adds_the_spouse_amount_of_line_13(
     tmp_path: Path, partner: str, total: str
 ) -> None:
     assert _value(tmp_path, "70000", partner=partner) == D(total)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "total"),
+    [("0", "23895.00"), ("5000", "19946.00"), ("12000", "13396.00")],
+)
+def test_line_18_adds_the_amount_for_an_eligible_dependant_of_line_16(
+    tmp_path: Path, dependant: str, total: str
+) -> None:
+    assert _value(tmp_path, "70000", dependant=dependant) == D(total)
 
 
 def test_line_18_adds_the_age_amount_when_born_in_1960_or_earlier(tmp_path: Path) -> None:
@@ -180,8 +205,12 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
                 "ca-nb/basic_personal_amount",
                 "ca-nb/nb428_age_amount_line_10",
                 "ca-nb/nb428_spouse_amount_line_13",
+                "ca-nb/nb428_eligible_dependant_amount_line_16",
             ]
         },
-        "blank": {"ca-nb/nb428_spouse_amount_line_13": "0"},
+        "blank": {
+            "ca-nb/nb428_spouse_amount_line_13": "0",
+            "ca-nb/nb428_eligible_dependant_amount_line_16": "0",
+        },
         "produces": {"output": IDENTIFIER},
     }
