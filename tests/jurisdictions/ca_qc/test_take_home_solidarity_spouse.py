@@ -4,12 +4,12 @@ amount for a couple.
 Source: Quebec Ministry of Finance, fiche 110201, Table C.9 (a web page, so the figures are a listed
 check): QST "montant pour conjoint" 363; housing "pour un couple" 906; "pour propriétaires ou
 locataires multiples" 906. Schedule D (TP-1.D.D-V, 2025-12) line 40: "On December 31, 2025, were
-you living with your spouse?" The engine reads the answer the Quebec T1 form already asks (a spouse
-or common-law partner on December 31, 1 or 0, a blank read as 0), as Schedule 6 does, so no new
-question is asked. The couple amount applies when the number of owners or tenants (lines 33 and 36)
-is 1 or 2, the couple alone; a larger number shares 906 x 2 among them (the reading of the fiche
-that the ticket settled). Without a partner nothing changes. The expected figures are hand-computed
-from the printed figures, not an official example.
+you living with your spouse?" The engine reads the form's own question, the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0, a blank read as 0), checked by
+`ca/yes_or_no_count`, not the T1 answer. The couple amount applies when the number of owners or
+tenants (lines 33 and 36) is 1 or 2, the couple alone; a larger number shares 906 x 2 among them
+(the reading of the fiche that the ticket settled). Without a partner nothing changes. The
+expected figures are hand-computed from the printed figures, not an official example.
 """
 
 from __future__ import annotations
@@ -37,10 +37,9 @@ FORM = "ca-qc/solidarity_credit"
 CENT = {"rounding": "ca-qc/cent_rounding"}
 STEPS: dict[str, dict[str, Any]] = {
     "ca-qc/solidarity_spouse": {
-        "name": "core/first_record_count",
-        "consumes": {
-            "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
-        },
+        "name": "ca/yes_or_no_count",
+        "consumes": {"count": "ca-qc/solidarity_lived_with_spouse_line_40"},
+        "blank": {"count": "0"},
         "produces": {"output": "ca-qc/solidarity_spouse"},
     },
     "ca-qc/solidarity_qst_spouse_amount_claimed": {

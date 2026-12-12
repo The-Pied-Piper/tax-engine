@@ -10,10 +10,12 @@
 # tax credit, we will take into account the number of children under 18 for whom you or your spouse
 # received the Family Allowance (information we obtain from Retraite Québec)." The form prints no
 # line for it, so two answers without a reference are asked: the children not in shared custody
-# (158 each) and the children in shared custody (79 each), none counted twice. The partner is the
-# T1 identification form's spouse or common-law partner answer (line 40 asks "On December 31, 2025,
-# were you living with your spouse?"), so no question is asked for it. Lines 13 to 16, 32 (dwelling
-# number), 35 (roll number) and Part B (spouse) are identifiers or spouse lines and are not built.
+# (158 each) and the children in shared custody (79 each), none counted twice. Line 40 asks "On
+# December 31, 2025, were you living with your spouse?": its own answer, 1 for yes and 0 for no,
+# checked by `ca/yes_or_no_count`. Part B (lines 44 to 52, the spouse as tenant or owner) has no
+# lines of its own: only one spouse completes the schedule, so the tenant or owner answer and the
+# number of owners or tenants cover either spouse. Lines 13 to 16, 32 (dwelling number) and 35
+# (roll number) are identifiers and are not built.
 form:
   name: ca-qc/solidarity_credit
 inputs:
@@ -27,12 +29,18 @@ inputs:
     reference: "32 to 36"
     required: false
     default: "0"
-    basis: "Tenant, subtenant or owner of your place of residence on December 31, 2025"
+    basis: "Tenant, subtenant or owner of your place of residence on December 31, 2025 (you or your spouse; lines 32 to 36, or 44 to 52 for your spouse)"
   - name: ca-qc/solidarity_occupants_lines_33_36
     reference: "33 and 36"
     required: false
     default: "1"
-    basis: "Number of owners or tenants of the dwelling"
+    basis: "Number of owners or tenants of the dwelling (line 33 or 36, or line 46 or 52 for your spouse)"
+  - name: ca-qc/solidarity_lived_with_spouse_line_40
+    title: "On December 31, were you living with your spouse?"
+    reference: "40"
+    required: false
+    default: "0"
+    basis: "On December 31, 2025, were you living with your spouse?"
   - name: ca-qc/solidarity_children
     title: "How many children under 18 are not in shared custody?"
     required: false

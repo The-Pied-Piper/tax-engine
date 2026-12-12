@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_CREDIT,
+    SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
     TP1_WORK_PREMIUM_TAX_CREDITS_LINE_456,
 )
 
@@ -49,6 +50,8 @@ def _paid(
         given.append(Artifact(BIRTH_YEAR, birth_year))
     if spouse is not None:
         given.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        # Schedule D line 40 is its own question: the T1 answer no longer drives the credit.
+        given.append(Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, spouse))
     if parent is not None:
         given.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, 2025, tuple(given)))

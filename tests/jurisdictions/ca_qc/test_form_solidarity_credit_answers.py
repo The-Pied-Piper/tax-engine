@@ -8,6 +8,12 @@ if everyone you lived with was under 18.)" Lines 32 and 33 for a tenant or subte
 neither tenant nor owner, one owner or tenant (owner ruling 19 Nov 2026). The two yes or no answers
 are checked by `ca/yes_or_no_count`, which refuses a count above 1.
 
+Line 40 asks "On December 31, 2025, were you living with your spouse?": its own optional answer,
+1 or 0, blank 0, checked by `ca/yes_or_no_count`; it drives the spouse amount and the couple
+housing amount. Part B (lines 44 to 52, the spouse as tenant or owner) has no lines of its own:
+only one spouse completes the schedule, so the tenant or owner answer and the number of owners or
+tenants cover either spouse, as their basis text says.
+
 Children: page 1 of the schedule says "In calculating the amount of your tax credit, we will take
 into account the number of children under 18 for whom you or your spouse received the Family
 Allowance (information we obtain from Retraite Québec)." The form prints no line for it, so the
@@ -25,6 +31,7 @@ from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_CHILDREN,
     SOLIDARITY_LIVED_ALONE_LINE_12,
+    SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
     SOLIDARITY_OCCUPANTS_LINES_33_36,
     SOLIDARITY_SHARED_CUSTODY_CHILDREN,
     SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
@@ -35,6 +42,7 @@ from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
     CHILDREN,
     OCCUPANTS,
     SHARED_CUSTODY_CHILDREN,
+    SPOUSE_ANSWER,
     TENANT,
     maximum_figure,
 )
@@ -45,7 +53,7 @@ PART = QUEBEC_PARTS / "solidarity_credit_answers.yaml"
 FORM = "ca-qc/solidarity_credit"
 
 
-def test_the_part_declares_the_five_answers_with_their_defaults() -> None:
+def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -67,14 +75,28 @@ def test_the_part_declares_the_five_answers_with_their_defaults() -> None:
             "reference": "32 to 36",
             "required": False,
             "default": "0",
-            "basis": "Tenant, subtenant or owner of your place of residence on December 31, 2025",
+            "basis": (
+                "Tenant, subtenant or owner of your place of residence on December 31, 2025 "
+                "(you or your spouse; lines 32 to 36, or 44 to 52 for your spouse)"
+            ),
         },
         {
             "name": OCCUPANTS,
             "reference": "33 and 36",
             "required": False,
             "default": "1",
-            "basis": "Number of owners or tenants of the dwelling",
+            "basis": (
+                "Number of owners or tenants of the dwelling (line 33 or 36, or line 46 or 52 "
+                "for your spouse)"
+            ),
+        },
+        {
+            "name": SPOUSE_ANSWER,
+            "title": "On December 31, were you living with your spouse?",
+            "reference": "40",
+            "required": False,
+            "default": "0",
+            "basis": "On December 31, 2025, were you living with your spouse?",
         },
         {
             "name": CHILDREN,
@@ -103,6 +125,7 @@ def test_the_part_declares_the_five_answers_with_their_defaults() -> None:
     "kind",
     [
         SOLIDARITY_LIVED_ALONE_LINE_12,
+        SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
         SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
         SOLIDARITY_OCCUPANTS_LINES_33_36,
         SOLIDARITY_CHILDREN,
@@ -120,6 +143,7 @@ def test_the_kinds_are_registered_non_negative_counts(kind: CountKind) -> None:
     "identifier",
     [
         "ca-qc/solidarity_lived_alone_checked_line_12",
+        "ca-qc/solidarity_spouse",
         "ca-qc/solidarity_housing_received",
         "ca-qc/solidarity_more_than_one_occupant",
     ],
@@ -130,7 +154,7 @@ def test_a_caller_who_gives_no_answer_gets_the_defaults(
     assert maximum_figure(take_home_service, identifier) == 0
 
 
-@pytest.mark.parametrize("answers", [{"alone": 2}, {"tenant": 2}])
+@pytest.mark.parametrize("answers", [{"alone": 2}, {"tenant": 2}, {"spouse": 2}])
 def test_a_yes_or_no_answer_above_1_is_refused(
     take_home_service: TakeHomeService, answers: dict[str, int]
 ) -> None:

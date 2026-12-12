@@ -4,8 +4,9 @@
 # component (the basic housing amount, 746 for one owner or tenant, 906 for a couple alone and 906
 # shared among more than one, twice for a couple, for a tenant, subtenant or owner, and the child
 # supplements, 158 per child and 79 per child in shared custody), added. A partner adds the spouse
-# amount (363) to the QST component, read from the T1 spouse answer (Schedule D line 40 "On
-# December 31, 2025, were you living with your spouse?"); the couple alone, one or two owners or
+# amount (363) to the QST component, read from Schedule D line 40 "On
+# December 31, 2025, were you living with your spouse?" (its own optional answer, checked by
+# `ca/yes_or_no_count`); the couple alone, one or two owners or
 # tenants, takes the couple amount, a larger number shares the multiple amount twice (906 x 2), the
 # quotient rounded once. The child supplements belong to the housing component, so they are zero
 # when it is not received. The figures are a listed check: the fiche is a web
@@ -41,9 +42,11 @@ capabilities:
       count: ca-qc/solidarity_lived_alone_checked_line_12
     produces:
       output: ca-qc/solidarity_living_alone_amount_claimed
-  - name: core/first_record_count
+  - name: ca/yes_or_no_count
     consumes:
-      records: ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked
+      count: ca-qc/solidarity_lived_with_spouse_line_40
+    blank:
+      count: "0"
     produces:
       output: ca-qc/solidarity_spouse
   - name: core/times_count

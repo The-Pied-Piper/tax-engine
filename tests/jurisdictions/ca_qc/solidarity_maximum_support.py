@@ -1,9 +1,8 @@
 """Shared helpers of the solidarity credit wiring tests: the answers, the maximum before reduction
 and the family income.
 
-The partner answer is the T1 identification form's
-(`ca/spouse_or_common_law_partner_on_december_31`), so the maximum chain is composed with the
-real T1 birth year parts.
+The partner answer is Schedule D line 40's own optional input
+(`ca-qc/solidarity_lived_with_spouse_line_40`), given by `spouse=`.
 
 The wiring part files are `solidarity_credit_answers.yaml` (the optional answers),
 `solidarity_credit_maximum.yaml` (the QST and housing components, added) and
@@ -24,7 +23,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds
+from tests.jurisdictions.ca_qc.support import quebec_kinds
 
 FORM = "ca-qc/solidarity_credit"
 ALONE = "ca-qc/solidarity_lived_alone_line_12"
@@ -32,7 +31,7 @@ TENANT = "ca-qc/solidarity_tenant_or_owner_lines_32_36"
 OCCUPANTS = "ca-qc/solidarity_occupants_lines_33_36"
 CHILDREN = "ca-qc/solidarity_children"
 SHARED_CUSTODY_CHILDREN = "ca-qc/solidarity_shared_custody_children"
-SPOUSE_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
+SPOUSE_ANSWER = "ca-qc/solidarity_lived_with_spouse_line_40"
 ANSWERS_PART = "solidarity_credit_answers.yaml"
 AMOUNTS_PART = "solidarity_credit_amounts.yaml"
 MAXIMUM_PART = "solidarity_credit_maximum.yaml"
@@ -100,7 +99,6 @@ def maximum_figure(
         AMOUNTS_PART,
         ANSWERS_PART,
         *parts,
-        *T1_BIRTH_YEAR_PARTS,
     )
     given: list[Artifact[Any]] = []
     for name, answer in (

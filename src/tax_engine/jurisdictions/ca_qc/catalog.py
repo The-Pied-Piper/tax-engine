@@ -3298,6 +3298,15 @@ SOLIDARITY_TENANT_OR_OWNER_LINES_32_36 = CountKind.declare(
 2025) or lines 35 and 36 (owner): 1 when the filer was a tenant, a subtenant or an owner, 0 when
 neither, read as 0 when the caller gives no answer."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?": 1 for yes, 0 for no, read as 0 when the caller gives no answer.
+
+Not triggered: a spouse's own tenancy or ownership (Part B, lines 44 to 52) has no answer of its
+own, the tenant or owner answer covers either spouse."""
+
 SOLIDARITY_OCCUPANTS_LINES_33_36 = CountKind.declare(
     CATALOG, "solidarity_occupants_lines_33_36", non_negative=True
 )
@@ -3347,7 +3356,16 @@ SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
 )
 """Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
 return" (if you had a spouse), the figure Schedule 5 line 4 asks for, read as 0 when the caller
-gives none. Signed, as the form prints no floor before the sum."""
+gives none. Signed here; the next step floors it at 0."""
+
+SOLIDARITY_SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
+    CATALOG, "solidarity_spouse_net_income_line_275", non_negative=True
+)
+"""Solidarity tax credit, family income, the partner's part floored: Schedule D "line 275 of your
+spouse's return" (if you had a spouse): the partner's net income floored at 0, as line 275 is on the
+partner's own return, so a loss adds 0 to the family income.
+
+Not triggered: no floor on the sum of the two figures."""
 
 SOLIDARITY_CHILDREN = CountKind.declare(CATALOG, "solidarity_children", non_negative=True)
 """Solidarity tax credit answer, Schedule D page 1 "the number of children under 18 for whom you or

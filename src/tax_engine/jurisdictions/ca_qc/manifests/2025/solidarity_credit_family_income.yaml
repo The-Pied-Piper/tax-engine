@@ -5,7 +5,9 @@
 # (`ca-qc/tp1_net_income.tp1_net_income_line_275`), so core/record_total totals it, as Schedule P
 # line 10 reads line 101. The partner's net income is the figure Schedule 5 line 4 asks for
 # (`ca/schedule_5.spouse_net_income_line_4`), totalled the way Schedule B line 12 reads it, a blank
-# read as 0; it is signed. The two are added, never below 0, rounded half-up to the cent. The credit
+# read as 0; it is signed. TP-1 line 275 is floored per person on its own return, so the partner's figure
+# is floored at 0 alone (a loss adds 0) and then added to line 275, with no floor on the total,
+# rounded half-up to the cent. The credit
 # is for the payment period July 2026 to June 2027, from the 2025 return. The form prints no line for
 # these figures, so no step has a reference or title.
 form:
@@ -32,7 +34,16 @@ capabilities:
       rounding: ca-qc/cent_rounding
     consumes:
       parts:
-        - ca-qc/solidarity_net_income_line_275
         - ca-qc/solidarity_spouse_net_income
+    produces:
+      output: ca-qc/solidarity_spouse_net_income_line_275
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/solidarity_net_income_line_275
+        - ca-qc/solidarity_spouse_net_income_line_275
     produces:
       output: ca-qc/solidarity_family_income
