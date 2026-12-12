@@ -4,7 +4,7 @@
 # common-law partner answer (`schedule_6_eligible_spouse.yaml`), and the form is Quebec's own, not the shared
 # `ca/schedule_6` with dataset swaps. This part names the form, and the form's export is the figure
 # T1 line 45300 reads: line 28 (`ca-qc/cwb_benefit_line_28`, "Line 22 minus line 27", floored at
-# zero). Each line's capability goes in a part of its own with the same `form.name`. Earlier lines'
+# zero). The partner's working income input (`ca-qc/cwb_spouse_working_income`) is exported too: Schedule P line 49 reads it. Each line's capability goes in a part of its own with the same `form.name`. Earlier lines'
 # kinds are read inside the form by later lines and are not exported. The spouse's own income (column 2 of
 # Parts A and B) and line 14 (secondary earner exemption, which needs it) are left out (owner ruling,
 # 19 Nov 2026).
@@ -14,4 +14,5 @@ form:
   required: true
   exports:
     - ca-qc/cwb_benefit_line_28
+    - ca-qc/cwb_spouse_working_income
 capabilities: []

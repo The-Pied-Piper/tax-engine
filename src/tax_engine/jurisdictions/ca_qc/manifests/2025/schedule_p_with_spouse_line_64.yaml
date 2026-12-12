@@ -1,0 +1,20 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 64: "Add lines 29 and 49." Line 29 is
+# `ca-qc/schedule_p_work_income_line_29` (schedule_p_line_29.yaml) and line 49 the spouse's work income
+# (schedule_p_line_49.yaml). One core/sum, rounded half-up to the cent (`ca-qc/cent_rounding`).
+# Column 2 "Adapted work premium" is left out, as in section 2. The form prints no label for the line,
+# so the step is untitled.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/sum
+    reference: "64 section 1"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/schedule_p_work_income_line_29
+        - ca-qc/schedule_p_spouse_work_income_line_49
+    produces:
+      output: ca-qc/schedule_p_with_spouse_line_64

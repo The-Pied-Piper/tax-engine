@@ -1,0 +1,17 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 68: "Amount from line 64 or line 66,
+# whichever is less." Line 64 is schedule_p_with_spouse_line_64.yaml and line 66 the printed 19,534
+# (schedule_p_with_spouse_line_66.yaml). A tie keeps the first amount listed, line 64, in form order.
+# The form prints no label for the line, so the step is untitled.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/lesser_of
+    reference: "68 section 1"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-qc/schedule_p_with_spouse_line_64
+        - ca-qc/schedule_p_with_spouse_income_ceiling_line_66
+    produces:
+      output: ca-qc/schedule_p_with_spouse_income_line_68

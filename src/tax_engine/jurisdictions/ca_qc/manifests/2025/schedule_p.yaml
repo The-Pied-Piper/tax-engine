@@ -1,11 +1,13 @@
 # Revenu Quebec TP-1.D.P-V (2025-12), Schedule P (Tax Credits Respecting the Work Premium), Part A
-# "Work income", column "You": lines 10 to 29, Part C "Family income": line 52 (lines 53 and 54 are the spouse's and the sum with it, left out: a single filer's family income is line 52), Part D
-# "Supplement to the work premium": lines 56 to 60, and Part E, section 2, column 1 "Work premium":
-# lines 64 to 84 and 87, and Part F "Tax credits respecting the work premium": line 90 (lines 88
-# and 89 are copies of lines 60 and 87 and have no step). This part names the form; each line's
-# capability is a part of its own with the same `form.name`. The spouse column (lines 30 to 49) and
-# the adapted work premium (column 2) are left out, as the take-home is a single filer's. The export is line 90, which TP-1 line 456 reads;
-# the other lines are read inside the form.
+# "Work income": column "You", lines 10 to 29, and column "Your spouse on December 31, 2025", line 49 (the
+# partner's work income, one input; the spouse's lines 30 to 42 are figures of the spouse's return);
+# Part C "Family income": lines 52 to 54; Part D "Supplement to the work premium": lines 56 to 60;
+# Part E, section 1 (with a spouse) and section 2 (without), column 1 "Work premium": lines 64 to 84
+# and 86, 87; and Part F "Tax credits respecting the work premium": lines 89 and 90 (line 88 is a copy
+# of line 60 and has no step). This part names the form; each line's capability is a part of its own
+# with the same `form.name`; the section 1 parts are named `schedule_p_with_spouse_line_*`. The adapted
+# work premium (column 2) is left out. The export is line 90, which TP-1 line 456 reads; the other
+# lines are read inside the form.
 form:
   name: ca-qc/schedule_p
   title: "Schedule P: Tax Credits Respecting the Work Premium"

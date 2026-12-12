@@ -2302,6 +2302,149 @@ SCHEDULE_P_WORK_PREMIUM_RATE_LINE_74 = AmountKind.declare(
 enter 30%. Otherwise, enter 11.6%.": the 30% when the checked answer of line 50 is yes, else the
 11.6%. Line 76 multiplies line 72 by it."""
 
+SCHEDULE_P_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "schedule_p_spouse_on_december_31", non_negative=True
+)
+"""Had a spouse on December 31, as Schedule P reads it (the "Your spouse on December 31, 2025"
+column and Part E, section 1 "Individual with a spouse on December 31, 2025"): the T1 identification
+form's checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. The
+spouse lines and Part E choose by it; not a line of the form."""
+
+SCHEDULE_P_SPOUSE_WORK_INCOME_ENTERED_LINE_49 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_work_income_entered_line_49", non_negative=True
+)
+"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025", as the caller gives
+it: the figure of the partner's work income that Schedule 6 takes for its column 2
+(`ca-qc/schedule_6.cwb_spouse_working_income`), the same question and the same answer, read as a
+record list and totalled; 0 when left out. The spouse's own lines 30 to 42 are a figure of the
+spouse's return, not this return, so the form's total is the input, as Schedule 6 line 5 takes it.
+Not a line of the form."""
+
+SCHEDULE_P_SPOUSE_WORK_INCOME_LINE_49 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_work_income_line_49", non_negative=True
+)
+"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025": the partner's work
+income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the
+cent."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_entered_line_53"
+)
+"""Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)",
+as the caller gives it: the partner's net income Schedule 5 line 4 asks for
+(`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
+loss is allowed. Not a line of the form."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53"
+)
+"""Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)":
+the partner's net income for a filer who had a spouse on December 31, 0 for one without, rounded
+half-up to the cent. Signed."""
+
+SCHEDULE_P_FAMILY_INCOME_LINE_54 = AmountKind.declare(CATALOG, "schedule_p_family_income_line_54")
+"""Schedule P Part C line 54, "Add lines 52 and 53", "Family income", rounded half-up to the cent.
+Signed, as the partner's net income may be a loss."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_64 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_64")
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 64, "Add lines 29 and 49": the work income of the filer and of the spouse, rounded
+half-up to the cent. Signed, as line 29 prints no floor."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_CEILING_LINE_66 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_ceiling_line_66", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 66: the printed 19,534, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_LINE_68 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_line_68"
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 68, "Amount from line 64 or line 66, whichever is less": the work income of line 64
+up to 19,534."""
+
+SCHEDULE_P_WITH_SPOUSE_EXEMPT_AMOUNT_LINE_70 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_exempt_amount_line_70", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 70: the printed 3,600, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_OVER_EXEMPT_LINE_72 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_over_exempt_line_72", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 72, "Subtract line 70 from line 68. If the result is negative, enter 0", rounded
+half-up to the cent."""
+
+SCHEDULE_P_WORK_PREMIUM_RATE_DESIGNATED_CHILD_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_p_work_premium_rate_designated_child_with_spouse", non_negative=True
+)
+"""Work premium rate with a spouse and a designated child, Schedule P Part E, section 1, line 74 "If
+you designated a child on line 50, enter 25%. Otherwise, enter 11.6%.": the printed 25%, read as a
+rate; line 74 chooses it when the checked answer of line 50 is yes."""
+
+SCHEDULE_P_WITH_SPOUSE_RATE_LINE_74 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_rate_line_74", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 74 "If you designated a child on line 50, enter 25%. Otherwise, enter 11.6%.": the
+25% when the checked answer of line 50 is yes, else the 11.6%
+(`ca-qc/schedule_p_work_premium_rate_no_designated_child`). Line 76 multiplies line 72 by it."""
+
+SCHEDULE_P_WITH_SPOUSE_BEFORE_REDUCTION_LINE_76 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_before_reduction_line_76", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 76, "Multiply line 72 by line 74 or line 75 (as applicable)": the work premium before
+the family-income reduction, rounded half-up to the cent."""
+
+SCHEDULE_P_WITH_SPOUSE_REDUCTION_THRESHOLD_LINE_80 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_reduction_threshold_line_80", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 80: the printed 19,534, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_FAMILY_INCOME_OVER_THRESHOLD_LINE_82 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_family_income_over_threshold_line_82", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 82, "Subtract line 80 from line 78. If the result is negative, enter 0", rounded
+half-up to the cent. Line 78 is "Amount from line 54", a copy with no step."""
+
+SCHEDULE_P_WITH_SPOUSE_REDUCTION_LINE_83 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_reduction_line_83", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 83, "Multiply line 82 by 10%": the reduction of the work premium by family income,
+rounded half-up to the cent."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_84 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_line_84", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 84, "Subtract line 83 from line 76. If the result is negative, enter 0", the work
+premium after the reduction, rounded half-up to the cent. Line 85 ("Amount from line 84 in column 1
+or column 2, whichever is greater") is this figure, as column 2 is left out."""
+
+SCHEDULE_P_SPOUSE_LINE_89_LINE_86 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_89_line_86", non_negative=True
+)
+"""Schedule P Part E, section 1, line 86, "Amount on line 89 of your spouse's Schedule P (spouse on
+December 31, 2025)", as the caller gives it: a figure of the spouse's return, so an optional input;
+blank when the caller has none, and line 87 reads it as 0."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_87 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_87")
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 87, "Subtract line 86 from line 85. Carry the result to line 89 below.", rounded
+half-up to the cent. The form prints no floor."""
+
+SCHEDULE_P_WORK_PREMIUM_LINE_89 = AmountKind.declare(CATALOG, "schedule_p_work_premium_line_89")
+"""Schedule P Part F line 89, "Amount from line 87": line 87 of Part E, section 1 for a filer who
+had a spouse on December 31, else line 87 of section 2 (`ca-qc/schedule_p_work_premium_line_87`)."""
+
 EI_OVERPAYMENT_LINE_157 = AmountKind.declare(CATALOG, "ei_overpayment_line_157", non_negative=True)
 """Employment insurance (EI) overpayment, 5005-R line 157 and line 45000: the T2204 line 15 amount
 (0 when line 15 is not more than $1), read from the T2204 export by one core/record_total

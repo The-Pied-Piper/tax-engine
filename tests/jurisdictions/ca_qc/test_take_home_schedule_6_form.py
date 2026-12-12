@@ -37,11 +37,11 @@ def _steps(name: str) -> list[dict[str, Any]]:
     return [{key: step.get(key) for key in SHAPE_KEYS} for step in _part(name)["capabilities"]]
 
 
-def test_the_form_declaration_exports_line_28() -> None:
+def test_the_form_declaration_exports_line_28_and_the_partner_working_income() -> None:
     form = _part("schedule_6.yaml")["form"]
 
     assert form["required"] is True
-    assert form["exports"] == ["ca-qc/cwb_benefit_line_28"]
+    assert form["exports"] == ["ca-qc/cwb_benefit_line_28", "ca-qc/cwb_spouse_working_income"]
 
 
 def test_line_14_has_no_part_and_declares_no_input() -> None:
