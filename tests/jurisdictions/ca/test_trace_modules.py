@@ -23,6 +23,7 @@ RENDERERS = "tax_engine.jurisdictions.ca.trace_english"
 
 HOMES: dict[str, tuple[str, ...]] = {
     "amount_by_count": ("AmountByCountLine",),
+    "child_under_age": ("ChildUnderAgeLine",),
     "contribution_tier": ("ContributionTierLine",),
     "contribution_tier_rate": ("ContributionTierRateLine",),
     "given_amount": ("GivenAmountLine",),

@@ -2,15 +2,16 @@
 
 Form text (Form NU428, CRA 5014-c-25e.txt): "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^". Line
 9 is the basic personal amount (19,274.00). Line 13 is blank without a partner net income, and
-lines 16, 17 and 18 are optional inputs a salary-only filer leaves blank, so the sum reads each
-blank as 0 and line 19 is 19,274.00 at every salary. The form prints no label for line 19, so the
-step has no title.
+line 16 and line 17 are blank for a salary-only filer, and line 18 is 0.00 with no child listed,
+so the sum reads each blank as 0 and line 19 is 19,274.00 at every salary. The form prints no
+label for line 19, so the step has no title.
 
-The test builds the engine over the real parts of line 9, of lines 11 to 16, of the two inputs and
-of line 19 (and the T1 employment income form that owns the salary), through the shared
-`take_home_service` fixture, under a test-local header and form declaration. Figures
-hand-computed: 19,274.00 alone; a partner or dependant net income of 0 adds line 13 or line 16 of
-19,274.00; lines 17 and 18 given as 3,000.30 and 4,000.40 add 7,000.70.
+The test builds the engine over the real parts of line 9, of lines 11 to 16, of the line 17
+input, of the chart and line 18 and of line 19 (and the T1 employment income form that owns the
+salary), through the shared `take_home_service` fixture, under a test-local header and form
+declaration. Figures hand-computed: 19,274.00 alone; a partner or dependant net income of 0 adds
+line 13 or line 16 of 19,274.00; line 17 given as 3,000.30 adds 3,000.30; two children who count
+add line 18 of 2 x 1,200.00 = 2,400.00.
 """
 
 from __future__ import annotations
@@ -27,7 +28,14 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_nu.catalog import NU428_CREDITS_SUBTOTAL_LINE_19
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
-from tests.jurisdictions.ca_nu.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_nu.credits_support import (
+    CHART_PARTS,
+    FEDERAL_PARTS,
+    HEADER,
+    compute,
+    form,
+    value,
+)
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
 from tests.kinds import non_negative
 
@@ -44,7 +52,7 @@ LINES = [
     "ca-nu/nu428_infirm_dependants_amount_line_17",
     "ca-nu/nu428_young_children_amount_line_18",
 ]
-OPTIONAL_LINES = LINES[4:]
+OPTIONAL_LINES = LINES[4:5]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
 DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
@@ -60,16 +68,19 @@ PARTS = (
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
     "nu428_credits_line_17_input.yaml",
-    "nu428_credits_line_18_input.yaml",
+    *CHART_PARTS,
     PART_NAME,
 )
 
 
 def _sheet(
-    take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
+    take_home_service: TakeHomeService,
+    salary: str,
+    given: dict[str, str] | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
 ) -> Any:
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
-    return compute(service, salary, given)
+    return compute(service, salary, given, born)
 
 
 @pytest.mark.parametrize("salary", ["20000", "30000", "70000", "200000"])
@@ -115,10 +126,20 @@ def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
 
 
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["3000.30", "4000.40"], strict=True))
-    given[DEPENDANT_NET_INCOME] = "17274"
+    given = {OPTIONAL_LINES[0]: "3000.30", DEPENDANT_NET_INCOME: "17274"}
+    born = ((2025, 6, 15), (2019, 1, 2))
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("28274.70")
+    assert value(_sheet(take_home_service, "20000", given, born), IDENTIFIER) == D("26674.30")
+
+
+def test_line_19_adds_line_18_for_the_children_who_count(
+    take_home_service: TakeHomeService,
+) -> None:
+    # Born 15 June 2025 and 2 January 2019 count (the second is 5 on 1 January 2025); born
+    # 1 January 2019 is already 6. 2 x 1,200.00 = 2,400.00, so 19,274.00 + 2,400.00.
+    born = ((2025, 6, 15), (2019, 1, 2), (2019, 1, 1))
+
+    assert value(_sheet(take_home_service, "20000", born=born), IDENTIFIER) == D("21674.00")
 
 
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(

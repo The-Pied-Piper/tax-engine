@@ -1,0 +1,13 @@
+# Nunavut amount for young children, amount for each child, 2025 tax year (Form NU428 line 18):
+# "Line 18 and line 58230: Amount for young children less than 6 years of age (complete the chart on
+# the last page) Line 63710: Number of children multiplied by $1,200 =". Guide 5014-PC line 58230:
+# "You can claim $1,200 for each child". The printed $1,200 is the amount for each child counted on
+# line 63710, claimed whole, so it takes the credit kind. Line 18 is a dollars-and-cents box, so the
+# amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nu/young_children_amount_per_child_line_18
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1200"

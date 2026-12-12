@@ -13,6 +13,7 @@ from tax_engine.domain.parameters.rounding import NO_ROUNDING, RoundingMode, Rou
 from tax_engine.jurisdictions.ca.parameter_shapes.contribution_tier import ContributionTier
 from tax_engine.jurisdictions.ca.trace import (
     AmountByCountLine,
+    ChildUnderAgeLine,
     ContributionTierLine,
     MonthsFromBirthMonthLine,
     MonthsUnderAgeLine,
@@ -82,4 +83,26 @@ def test_the_months_under_the_age_from_the_date_of_birth() -> None:
     assert EnglishTraceRenderer().render(line) == (
         "Date of birth 2025-03-05: 9 months of 2025 start on or after it while the child is "
         "under 6 years of age."
+    )
+
+
+def test_the_child_under_the_age_at_some_time_in_the_year_from_the_date_of_birth() -> None:
+    line = ChildUnderAgeLine(
+        ELIGIBLE_MONTHS, BIRTH_YEAR, 2025, BIRTH_MONTH, 3, BIRTH_DAY, 5, 6, 2025, D("1")
+    )
+
+    assert EnglishTraceRenderer().render(line) == (
+        "Date of birth 2025-03-05: under 6 years of age at some time in 2025, "
+        "so the child counts (1)."
+    )
+
+
+def test_the_child_who_is_not_under_the_age_at_any_time_in_the_year() -> None:
+    line = ChildUnderAgeLine(
+        ELIGIBLE_MONTHS, BIRTH_YEAR, 2019, BIRTH_MONTH, 1, BIRTH_DAY, 1, 6, 2025, D("0")
+    )
+
+    assert EnglishTraceRenderer().render(line) == (
+        "Date of birth 2019-01-01: not under 6 years of age at any time in 2025, "
+        "so the child does not count (0)."
     )

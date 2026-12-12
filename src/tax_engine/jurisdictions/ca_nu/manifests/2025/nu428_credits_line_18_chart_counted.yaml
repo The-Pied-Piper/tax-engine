@@ -1,0 +1,18 @@
+# Form NU428 (CRA 5014-C) chart "Details of amount for young children", and guide 5014-PC line
+# 58230: "The child was less than 6 years of age at any time in 2025". One ca/child_under_age step
+# for one child's column: 1 when the child is under the age (`ca/young_child_age_limit`, the printed
+# 6) at any time in the tax year (`ca/latest_birth_year`, the tax year itself), else 0.
+form:
+  name: ca-nu/young_children_chart
+capabilities:
+  - name: ca/child_under_age
+    title: "Child less than 6 years of age at any time in the year"
+    params:
+      age: ca/young_child_age_limit
+      tax_year: ca/latest_birth_year
+    consumes:
+      year: ca/child_birth_year
+      month: ca/child_birth_month
+      day: ca/child_birth_day
+    produces:
+      output: ca-nu/young_child_counted
