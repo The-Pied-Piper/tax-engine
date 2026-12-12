@@ -88,12 +88,45 @@ NB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0") (maximum $10,499)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 18."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, NB428 line 14 "Base amount 11,550.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_maximum", non_negative=True
+)
+"""The printed maximum of line 16, NB428 line 16 "(maximum $10,499)"
+(`parameters/eligible_dependant_amount_maximum`): claimed whole so the line can read it."""
+
+NB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_net_income_line_15", non_negative=False
+)
+"""Eligible dependant's net income, NB428 line 15 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
+
+NB428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
+)
+"""NB428 line 16 "Line 14 minus line 15 (if negative, enter "0")" before the printed maximum:
+line 14 less line 15, not below zero; blank where line 15 is blank."""
+
+NB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NB428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0") (maximum $10,499)": the lesser of that difference and the printed maximum; blank where
+no dependant net income is given, which is no claim. A part of line 18."""
+
 NB428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_18", non_negative=True
 )
 """New Brunswick credits subtotal, NB428 line 18 "Add lines 9, 10, 13, 16, and 17.": the sum of the
-personal amounts claimed: the basic personal amount, the age amount and the spouse or common-law
-partner amount (blank where no partner net income is given, read as 0)."""
+personal amounts claimed: the basic personal amount, the age amount, the spouse or common-law
+partner amount and the amount for an eligible dependant (the last two blank where no partner or
+dependant net income is given, each read as 0)."""
 
 NB428_CPP_CONTRIBUTIONS_LINE_19 = AmountKind.declare(
     CATALOG, "nb428_cpp_contributions_line_19", non_negative=True

@@ -1,0 +1,19 @@
+# Form NS428 (CRA 5003-C) line 75: "Number of dependent children (do not include a child claimed on
+# line 73) Line 60999 multiplied by $165 =". One core/multiply: the number in box A
+# (`ca-ns/ns428_dependent_children_number_line_75`, optional input, 0 when left out by its own
+# default) times the printed $165 (ns428_line_75_amount.yaml), rounded half-up to the cent through
+# ca-ns/cent_rounding. The step is box B, the line's output, which line 76 adds. The form names the
+# boxes nothing; "box A" and "box B" are the owner's naming.
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/multiply
+    reference: "75 box B"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      multiplicand: ca-ns/ns428_dependent_children_number_line_75
+      multiplier: ca-ns/dependent_children_amount_line_75
+    produces:
+      output: ca-ns/ns428_dependent_children_reduction_line_75

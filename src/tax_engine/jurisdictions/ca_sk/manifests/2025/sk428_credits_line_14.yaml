@@ -1,0 +1,14 @@
+# Form SK428 (CRA 5008-c) line 14, the amount for an eligible dependant's base. "Line 14: Base
+# amount 21,440.00". The printed 21,440.00 is the `ca-sk/eligible_dependant_amount_base` dataset,
+# claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-sk/sk428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca-sk/eligible_dependant_amount_base
+    produces:
+      output: ca-sk/eligible_dependant_amount_base

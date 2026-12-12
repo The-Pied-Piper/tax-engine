@@ -6,11 +6,11 @@ lines 16, 17 and 18 are optional inputs a salary-only filer leaves blank, so the
 blank as 0 and line 19 is 19,274.00 at every salary. The form prints no label for line 19, so the
 step has no title.
 
-The test builds the engine over the real parts of line 9, of lines 11 to 13, of the three inputs and
+The test builds the engine over the real parts of line 9, of lines 11 to 16, of the two inputs and
 of line 19 (and the T1 employment income form that owns the salary), through the shared
 `take_home_service` fixture, under a test-local header and form declaration. Figures
-hand-computed: 19,274.00 alone; a partner net income of 0 adds line 13 of 19,274.00; lines 16, 17
-and 18 given as 2,000.20, 3,000.30 and 4,000.40 add 9,000.90.
+hand-computed: 19,274.00 alone; a partner or dependant net income of 0 adds line 13 or line 16 of
+19,274.00; lines 17 and 18 given as 3,000.30 and 4,000.40 add 7,000.70.
 """
 
 from __future__ import annotations
@@ -44,8 +44,9 @@ LINES = [
     "ca-nu/nu428_infirm_dependants_amount_line_17",
     "ca-nu/nu428_young_children_amount_line_18",
 ]
-OPTIONAL_LINES = LINES[3:]
+OPTIONAL_LINES = LINES[4:]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
@@ -55,7 +56,9 @@ PARTS = (
     "nu428_credits_line_11.yaml",
     "nu428_credits_line_12.yaml",
     "nu428_credits_line_13.yaml",
-    "nu428_credits_line_16_input.yaml",
+    "nu428_credits_line_14.yaml",
+    "nu428_credits_line_15.yaml",
+    "nu428_credits_line_16.yaml",
     "nu428_credits_line_17_input.yaml",
     "nu428_credits_line_18_input.yaml",
     PART_NAME,
@@ -94,6 +97,15 @@ def test_a_partner_net_income_adds_line_13_into_line_19(
     assert value(sheet, IDENTIFIER) == D(total)
 
 
+@pytest.mark.parametrize(("dependant", "total"), [("0", "38548.00"), ("5000", "33548.00")])
+def test_a_dependant_net_income_adds_line_16_into_line_19(
+    take_home_service: TakeHomeService, dependant: str, total: str
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {DEPENDANT_NET_INCOME: dependant})
+
+    assert value(sheet, IDENTIFIER) == D(total)
+
+
 def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
     take_home_service: TakeHomeService,
 ) -> None:
@@ -103,10 +115,10 @@ def test_line_19_adds_the_age_amount_when_born_1960_or_earlier(
 
 
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["2000.20", "3000.30", "4000.40"], strict=True))
-    given[PARTNER_NET_INCOME] = "17274"
+    given = dict(zip(OPTIONAL_LINES, ["3000.30", "4000.40"], strict=True))
+    given[DEPENDANT_NET_INCOME] = "17274"
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("30274.90")
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("28274.70")
 
 
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(

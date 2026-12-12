@@ -1,0 +1,14 @@
+# NL428 (2025) line 21, the amount for an eligible dependant's base. Form NL428 (CRA 5001-C):
+# "Base amount 9,948.00". The printed 9,948.00 is the `ca-nl/eligible_dependant_amount_base`
+# dataset, claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-nl/nl428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "21"
+    unit: ca/cad
+    params:
+      amount: ca-nl/eligible_dependant_amount_base
+    produces:
+      output: ca-nl/eligible_dependant_amount_base

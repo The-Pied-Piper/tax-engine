@@ -1,8 +1,9 @@
 # Form SK428 (CRA 5008-c) line 20, the sum of lines 9, 10, 13 and 16 to 19. "Line 20: Add lines 9,
 # 10, 13, and 16 to 19. =" Line 9 (basic personal amount, ca-sk/basic_personal_amount), line 10 (age
-# amount), line 13 (spouse or common-law partner amount, blank where no partner net income is given,
-# read as 0) and line 19 (senior supplementary amount) are summed, lines 10 and 19 being 0.00 unless
-# the filer was born in 1960 or earlier; lines 16 to 18 are not built.
+# amount), line 13 (spouse or common-law partner amount), line 16 (amount for an eligible dependant)
+# and line 19 (senior supplementary amount) are summed, lines 13 and 16 being blank where no partner
+# or dependant net income is given, each read as 0, and lines 10 and 19 being 0.00 unless the filer
+# was born in 1960 or earlier; lines 17 and 18 are not built.
 # The form prints no label for line 20, so the step has no title.
 form:
   name: ca-sk/sk428_credits
@@ -17,8 +18,10 @@ capabilities:
         - ca-sk/basic_personal_amount
         - ca-sk/sk428_age_amount_line_10
         - ca-sk/sk428_spouse_amount_line_13
+        - ca-sk/sk428_eligible_dependant_amount_line_16
         - ca-sk/sk428_senior_supplementary_amount_line_19
     blank:
       ca-sk/sk428_spouse_amount_line_13: "0"
+      ca-sk/sk428_eligible_dependant_amount_line_16: "0"
     produces:
       output: ca-sk/sk428_credits_subtotal_line_20

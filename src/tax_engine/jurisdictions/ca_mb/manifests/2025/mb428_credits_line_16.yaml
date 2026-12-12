@@ -1,0 +1,22 @@
+# Form MB428 (CRA 5007-C) line 16 and line 58160: "Line 16 and line 58160: Line 14 minus line 15
+# (if negative, enter "0") =". The form prints no maximum, so the one step is
+# core/subtract_not_below_zero over line 14 and line 15, as line 13's is. A blank line 15 (no
+# dependant net income) is no claim, so the blank is passed on and line 16 is blank; line 18 reads
+# a blank line 16 as 0. The amount is not claimed together with line 13 (the spouse amount):
+# Schedule 5 refuses a return that claims both, so this form adds no second check.
+form:
+  name: ca-mb/mb428_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Amount for an eligible dependant"
+    reference: "16"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/eligible_dependant_amount_base
+      less: ca-mb/mb428_eligible_dependant_net_income_line_15
+    blank:
+      less: pass_on
+    produces:
+      output: ca-mb/mb428_eligible_dependant_amount_line_16

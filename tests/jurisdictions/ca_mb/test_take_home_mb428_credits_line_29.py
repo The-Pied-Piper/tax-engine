@@ -65,6 +65,9 @@ CREDIT_PARTS = (
     "mb428_credits_line_11.yaml",
     "mb428_credits_line_12.yaml",
     "mb428_credits_line_13.yaml",
+    "mb428_credits_line_14.yaml",
+    "mb428_credits_line_15.yaml",
+    "mb428_credits_line_16.yaml",
 )
 WORKSHEET_PARTS = (
     "worksheet_mb428_line_1.yaml",

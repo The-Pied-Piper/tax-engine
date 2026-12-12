@@ -1,0 +1,8 @@
+# Amount for an eligible dependant, maximum, 2025 (Form SK428, CRA 5008-C): "Line 16 and line 58160: Line 14 minus line 15 (if negative, enter "0") (maximum $19,491)". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/eligible_dependant_amount_maximum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "19491"

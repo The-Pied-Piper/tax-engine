@@ -95,13 +95,18 @@ PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0") (maximum $12,443)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 19."""
 
-PE428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED_LINE_16 = AmountKind.declare(
-    CATALOG, "pe428_eligible_dependant_amount_claimed_line_16", non_negative=True
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
 )
-"""Amount for an eligible dependant claimed, PE428 line 16 "Line 16 and line 58160: Line 14 minus
-line 15 (if negative, enter "0") (maximum $12,443)": the amount as the filer gives it, an optional
-input; a blank input is read as blank, and the line 16 step checks it against the printed
-maximum."""
+"""Base amount, PE428 line 14 "Base amount 13,687.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+PE428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "pe428_eligible_dependant_net_income_line_15", non_negative=False
+)
+"""Eligible dependant's net income, PE428 line 15 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
 
 PE428_ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "pe428_eligible_dependant_amount_maximum", non_negative=True
@@ -110,12 +115,18 @@ PE428_ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
 printed maximum, from the `ca-pe/eligible_dependant_amount_maximum` dataset; the bound line 16
 cannot pass."""
 
+PE428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
+    CATALOG, "pe428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
+)
+"""PE428 line 16 "Line 14 minus line 15 (if negative, enter "0")" before the printed maximum:
+line 14 less line 15, not below zero; blank where line 15 is blank."""
+
 PE428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "pe428_eligible_dependant_amount_line_16", non_negative=True
 )
-"""Amount for an eligible dependant, PE428 line 16 "Line 16 and line 58160: Line 14 minus line 15
-(if negative, enter "0") (maximum $12,443)": the claimed amount, passed on unchanged when it is at
-most the printed maximum, blank when left out; above the maximum it is refused, not capped."""
+"""Amount for an eligible dependant, PE428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0") (maximum $12,443)": the lesser of that difference and the printed maximum; blank where
+no dependant net income is given, which is no claim. A part of line 19."""
 
 PE428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "pe428_infirm_dependants_amount_line_17", non_negative=True
@@ -578,13 +589,25 @@ PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_LINE_79 = AmountKind.declare(
 dependant claimed on line 58160 Claim $350": the amount as the filer gives it, an optional input; a
 blank input is read as blank, and the sum that reads it reads it as 0."""
 
+PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = AmountKind.declare(
+    CATALOG, "pe428_dependent_children_number_line_80", non_negative=True
+)
+"""Number of dependent children, PE428 line 80 box A "Number of dependent children (do not include
+a child on line 63410) Line 60999": the number as the filer gives it, an optional input; left out,
+it is 0."""
+
+DEPENDENT_CHILDREN_AMOUNT_LINE_80 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_80", non_negative=True
+)
+"""Amount for each dependent child, PE428 line 80 "multiplied by $300 =": the printed $300, from the
+`ca-pe/dependent_children_amount_line_80` dataset."""
+
 PE428_REDUCTION_FOR_DEPENDENT_CHILDREN_LINE_80 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_dependent_children_line_80", non_negative=True
 )
-"""Reduction for dependent children born in 2007 or later, PE428 line 80 "Number of dependent
-children (do not include a child on line 63410) Line 60999 multiplied by $300 =": the amount as the
-filer gives it, an optional input; a blank input is read as blank, and the sum that reads it reads
-it as 0."""
+"""Reduction for dependent children born in 2007 or later, PE428 line 80 box B "Number of dependent
+children (do not include a child on line 63410) Line 60999 multiplied by $300 =": the number in
+box A times $300, rounded to the cent; line 81 adds it."""
 
 PE428_LOW_INCOME_REDUCTIONS_TOTAL_LINE_81 = AmountKind.declare(
     CATALOG, "pe428_low_income_reductions_total_line_81", non_negative=True

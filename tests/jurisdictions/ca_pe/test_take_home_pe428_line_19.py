@@ -49,13 +49,11 @@ LINES = [
     "ca-pe/pe428_infirm_dependants_amount_line_17",
     "ca-pe/pe428_young_children_amount_line_18",
 ]
-# Line 10 is worked out from the year of birth and line 13 from the partner's net income, so
-# neither is typed in as an amount.
-OPTIONAL_LINES = LINES[3:]
+# Line 10 is worked out from the year of birth, line 13 from the partner's net income and line 16
+# from the dependant's, so none is typed in as an amount.
+OPTIONAL_LINES = LINES[4:]
 PARTNER = "ca/spouse_net_income_line_4"
-# Line 16 is checked against its printed maximum, so the amount is typed in as the claim the line
-# step reads.
-CLAIMED_AS = {LINES[3]: "ca-pe/pe428_eligible_dependant_amount_claimed_line_16"}
+DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
     *form_part_names("schedule_5"),
@@ -66,7 +64,8 @@ PARTS = (
     "pe428_line_11.yaml",
     "pe428_line_12.yaml",
     "pe428_line_13.yaml",
-    "pe428_line_16_input.yaml",
+    "pe428_line_14.yaml",
+    "pe428_line_15.yaml",
     "pe428_line_16.yaml",
     "pe428_line_17_input.yaml",
     "pe428_line_18_input.yaml",
@@ -78,8 +77,7 @@ def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
-    typed = {CLAIMED_AS.get(line, line): amount for line, amount in (given or {}).items()}
-    return compute(service, salary, typed)
+    return compute(service, salary, given)
 
 
 @pytest.mark.parametrize("salary", ["20000", "30000", "70000", "200000"])
@@ -106,11 +104,19 @@ def test_line_19_adds_line_13_when_a_partner_net_income_is_given(
     assert value(sheet, IDENTIFIER) == D("16337.00")
 
 
+def test_line_19_adds_line_16_when_a_dependant_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "20000", {DEPENDANT: "12000"})
+
+    assert value(sheet, IDENTIFIER) == D("16337.00")
+
+
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
-    given = dict(zip(OPTIONAL_LINES, ["3000.30", "4000.40", "5000.50"], strict=True))
+    given = dict(zip(OPTIONAL_LINES, ["4000.40", "5000.50"], strict=True))
     given[PARTNER] = "11687"
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("28651.20")
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("25650.90")
 
 
 def test_line_19_adds_line_10_for_a_filer_born_in_1960_or_earlier(

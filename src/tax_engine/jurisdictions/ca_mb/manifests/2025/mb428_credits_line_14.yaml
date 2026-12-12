@@ -1,0 +1,14 @@
+# Form MB428 (CRA 5007-C) line 14, the amount for an eligible dependant's base: "Line 14: Base
+# amount 9,134.00". The printed 9,134.00 is the `ca-mb/eligible_dependant_amount_base` dataset,
+# claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-mb/mb428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca-mb/eligible_dependant_amount_base
+    produces:
+      output: ca-mb/eligible_dependant_amount_base

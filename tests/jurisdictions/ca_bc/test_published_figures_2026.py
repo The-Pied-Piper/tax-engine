@@ -45,6 +45,8 @@ FIGURES: list[tuple[str, ParameterKind[Any], str, str]] = [
     ("basic_personal_amount", CREDIT, "13216", CREDITS_PAGE),
     ("spouse_amount_base", CREDIT, "12449.00", CREDITS_PAGE),
     ("spouse_amount_maximum", CREDIT, "11317", CREDITS_PAGE),
+    ("eligible_dependant_amount_base", CREDIT, "12449.00", CREDITS_PAGE),
+    ("eligible_dependant_amount_maximum", CREDIT, "11317", CREDITS_PAGE),
     ("tax_reduction_basic", CREDIT, "690", CREDITS_PAGE),
     ("tax_reduction_base_amount", CREDIT, "25570", CREDITS_PAGE),
     ("tax_reduction_rate", RATE, "0.0356", CREDITS_PAGE),
