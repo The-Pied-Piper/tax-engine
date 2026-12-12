@@ -1,0 +1,23 @@
+# Manitoba credit for an eligible dependant: when it is claimed (MB479 line 13)
+# Form MB479 (CRA 5007-TC) line 13: "Credit for an eligible dependant claimed on line 58160 of your
+# Form MB428 Claim $195". Guide 5007-PC (Form MB479, line 13): "Claim $195 if you claimed the amount
+# for an eligible dependant on line 58160 of your Form MB428." The condition is that the amount
+# on MB428 line 16 (line 58160) is above 0 (amount 1) and, as the guide adds ("You cannot claim this
+# credit if you are claiming the basic credit for a spouse or common-law partner on line 9"), that
+# line 9 is 0 (amount 2). The count is 1 when it applies, else 0;
+# nothing is rounded.
+family: ca-mb/eligible_dependant_credit_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You claimed the amount for an eligible dependant on line 58160 of your Form MB428
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: amount, position: "2", relation: equal_to, than: "0"}
