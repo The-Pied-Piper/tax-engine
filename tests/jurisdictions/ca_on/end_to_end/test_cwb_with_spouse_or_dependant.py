@@ -127,3 +127,15 @@ def test_a_partner_with_working_income_moves_the_benefit_to_family_income() -> N
     assert sheet.get(CWB_SECONDARY_EARNER_EXEMPTION).value == D("16386.00")
     assert sheet.get(CWB_REDUCTION_LINE_27).value == D("121.50")
     assert sheet.get(CWB_BENEFIT_LINE_28).value == D("2691.50")
+
+
+def test_a_couple_at_20000_and_15000_gets_the_family_maximum() -> None:
+    # Line 6: 35,000, so line 20 (27% of 32,000 = 8,640) is above the 2,813 maximum. The partner
+    # earns less, so line 14 is the lesser of the partner's line 5 and line 12 (15,000 each).
+    # Line 15: 34,835 - 15,000 = 19,835, below the 30,639 threshold, so line 27 is 0 and line 28 is
+    # the full 2,813.
+    sheet = _sheet("CA-ON", 2025, "20000", 1, None, "15000")
+
+    assert sheet.get(CWB_SECONDARY_EARNER_EXEMPTION).value == D("15000.00")
+    assert sheet.get(CWB_REDUCTION_LINE_27).value == D("0.00")
+    assert sheet.get(CWB_BENEFIT_LINE_28).value == D("2813.00")

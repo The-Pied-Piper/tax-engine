@@ -119,7 +119,7 @@ CWB_SPOUSE_WORKING_INCOME = AmountKind.declare(
 )
 """Schedule 6 line 5, column 2 "Your eligible spouse", working income ("Add lines 1 to 4. Enter the
 result, even if it is "0". Working income"): the optional input of
-schedule_6_column_2_inputs.yaml, the amount as the filer gives it, 0 when left out."""
+schedule_6_line_5_column_2_inputs.yaml, the amount as the filer gives it, 0 when left out."""
 
 CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
     CATALOG, "cwb_spouse_tax_exempt_income_line_8", non_negative=True

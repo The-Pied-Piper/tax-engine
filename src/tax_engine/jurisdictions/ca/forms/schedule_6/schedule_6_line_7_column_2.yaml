@@ -3,7 +3,7 @@
 # line 23600 said "if negative, show in brackets")". The spouse's net income is the figure Schedule 5
 # line 4 asks for, so Schedule 5 owns the input (`ca/schedule_5.spouse_net_income_line_4`) and this
 # form reads it as a record list, totalled by core/record_total. Signed, as the form prints no floor.
-# A request that gives no partner net income leaves it blank, which line 10 reads as 0.
+# A request that gives no partner net income leaves it blank, which is read as 0 here, so line 10 adds a figure that is never blank.
 form:
   name: ca/schedule_6
 capabilities:
@@ -14,6 +14,6 @@ capabilities:
       records: ca/schedule_5.spouse_net_income_line_4
     blank:
       records:
-        ca/spouse_net_income_line_4: pass_on
+        ca/spouse_net_income_line_4: "0"
     produces:
       output: ca/cwb_spouse_net_income_line_7

@@ -3,7 +3,7 @@
 #
 # Line 6 is a sum of line 5 over the two columns: line 5 column 1 (`ca/working_income`, from
 # schedule_6_line_5.yaml) and line 5 column 2, the eligible spouse's working income
-# (`ca/cwb_spouse_working_income`, the optional input of schedule_6_column_2_inputs.yaml, 0 when left
+# (`ca/cwb_spouse_working_income`, the optional input of schedule_6_line_5_column_2_inputs.yaml, 0 when left
 # out).
 form:
   name: ca/schedule_6
