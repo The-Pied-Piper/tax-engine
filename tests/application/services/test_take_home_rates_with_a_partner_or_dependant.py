@@ -9,7 +9,8 @@ claim. The amount is a printed figure that does not move with the filer's salary
 the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
 high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
 and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
-would straddle it. Quebec reads no partner answer yet. Which provinces also read the dependant
+would straddle it. Quebec reads the same two answers (federal Schedule 5 lines 4 and Revenu
+Quebec's own family income), so it is checked here too. Which provinces also read the dependant
 answer for their own line is not asserted: the checks hold whichever do.
 """
 
@@ -32,7 +33,7 @@ CLAIMS = {
 RATE_STEP = D("0.0001")
 WINDOW = D(1000)
 SALARIES = ("80000", "150000", "250000")
-PROVINCES = ("AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "SK", "YT")
+PROVINCES = ("AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT")
 
 
 def _answer(
