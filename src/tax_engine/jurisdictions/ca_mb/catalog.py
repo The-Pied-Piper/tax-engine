@@ -43,14 +43,34 @@ MB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0")": line 11 less line 12, not below zero; blank where no partner net income is
 given, which is no claim. A part of line 18."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, MB428 line 14 "Base amount 9,134.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+MB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "mb428_eligible_dependant_net_income_line_15", non_negative=False
+)
+"""Eligible dependant's net income, MB428 line 15 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
+
+MB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "mb428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, MB428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
+which is no claim. A part of line 18."""
+
 MB428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_18", non_negative=True
 )
 """Credits subtotal, MB428 line 18 "Line 18: Add lines 9, 10, 13, 16, and 17. = ^": the basic
 personal amount, line 9, the age amount, line 10 (0.00 unless the filer was born in 1960 or
-earlier) and the spouse or common-law partner amount, line 13 (0 where no partner net income is
-given), are summed here; the filer has no eligible dependant or infirm dependant amount (lines 16
-and 17)."""
+earlier), the spouse or common-law partner amount, line 13, and the amount for an eligible
+dependant, line 16 (each 0 where no net income is given), are summed here; the filer has no infirm
+dependant amount (line 17)."""
 
 MB428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "mb428_age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the year as Form MB428 line 10 reads it:
