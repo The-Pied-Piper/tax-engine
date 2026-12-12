@@ -460,12 +460,52 @@ LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
 """Basic reduction, NS428 line 71 and line 61950 "Basic reduction Claim $300": the printed $300,
 claimed whole."""
 
+NS428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "ns428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for NS428 line 72: 1 or 0."""
+
+LOW_INCOME_REDUCTION_SPOUSE = AmountKind.declare(
+    CATALOG, "low_income_reduction_spouse", non_negative=True
+)
+"""Reduction for spouse or common-law partner, NS428 line 72 and line 61970 "Reduction for spouse or
+common-law partner Claim $300": the printed $300, the amount claimed with a partner."""
+
+NS428_LOW_INCOME_REDUCTION_SPOUSE_LINE_72 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_spouse_line_72", non_negative=True
+)
+"""NS428 line 72 "Reduction for spouse or common-law partner Claim $300": the printed $300 where the
+filer had a spouse or common-law partner on December 31, 0.00 where not."""
+
+NS428_LOW_INCOME_REDUCTION_DEPENDANT_BEFORE_CHECK_LINE_73 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_dependant_before_check_line_73", non_negative=True
+)
+"""The printed $300 of NS428 line 73 where an amount is claimed on line 58160 (line 16 above 0),
+before the check against line 72; 0.00 where line 16 is 0.00 or blank, which is no claim."""
+
+NS428_LOW_INCOME_REDUCTION_DEPENDANT_MOST_LINE_73 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_dependant_most_line_73", non_negative=True
+)
+"""The most NS428 line 73 may be: the figure before the check less line 72, not below 0, so 0 where
+line 72 is claimed. The form says the amount cannot be claimed if line 72 is."""
+
+NS428_LOW_INCOME_REDUCTION_DEPENDANT_LINE_73 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_dependant_line_73", non_negative=True
+)
+"""NS428 line 73 and line 61990 "Reduction for an eligible dependant claimed on line 58160 Claim
+$300": the printed $300 where an amount is claimed on line 58160; 0.00 where none is."""
+
+NS428_LOW_INCOME_REDUCTION_LINE_74_BEFORE_MAXIMUM = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_line_74_before_maximum", non_negative=True
+)
+"""NS428 line 74 "Add lines 71 to 73" before the printed maximum: lines 71, 72 and 73 added."""
+
 NS428_LOW_INCOME_REDUCTION_LINE_74 = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_line_74", non_negative=True
 )
-"""NS428 line 74 "Add lines 71 to 73. (maximum $600)": the basic reduction, not more than the
-printed $600. Lines 72 and 73 (spouse, eligible dependant) are deferred, so it is the basic
-reduction alone."""
+"""NS428 line 74 "Add lines 71 to 73. (maximum $600)": lines 71 to 73 added, not more than the
+printed $600."""
 
 NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = CountKind.declare(
     CATALOG, "ns428_dependent_children_number_line_75", non_negative=True

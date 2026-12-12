@@ -4,7 +4,7 @@ Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 
 Basic reduction Claim $300". Eligibility (Nova Scotia resident on 31 December and 19 or older, or
 with a spouse, or a parent; not confined to prison over six months) is the calculator's stated
 assumption, so there is no input. The figure is the `ca-ns/low_income_reduction_basic` dataset
-through core/credit_amount, the same at every salary. Lines 72 and 73 are deferred.
+through core/credit_amount, the same at every salary.
 """
 
 from __future__ import annotations
