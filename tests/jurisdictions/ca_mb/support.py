@@ -8,6 +8,7 @@ built once per test process; never register into one.
 """
 
 from functools import cache
+from pathlib import Path
 
 import tax_engine.jurisdictions.ca
 import tax_engine.jurisdictions.ca_mb
@@ -17,6 +18,9 @@ from tax_engine.adapters.outbound.parameter_parser import ParameterParserRegistr
 from tax_engine.domain.artifact import ArtifactRegistry
 from tax_engine.domain.capability import CapabilityRegistry
 from tax_engine.domain.unit import UnitRegistry
+
+MB428_LINE_16_STUB = Path(__file__).parent / "mb428_line_16_stub.yaml"
+"""A stand-in for the MB428 credits form that exports line 16, for tests of MB479 alone."""
 
 
 @cache

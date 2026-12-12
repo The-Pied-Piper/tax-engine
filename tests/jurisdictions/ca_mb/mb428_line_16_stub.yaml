@@ -1,0 +1,16 @@
+# A stand-in for the MB428 credits form in tests of MB479 alone: it exports line 16 (amount for an
+# eligible dependant), which MB479 line 13 reads across the forms, and takes it as an optional
+# input, blank when left out.
+form:
+  name: ca-mb/mb428_credits
+  required: true
+  exports:
+    - ca-mb/mb428_eligible_dependant_amount_line_16
+inputs:
+  - name: ca-mb/mb428_eligible_dependant_amount_line_16
+    title: "Amount for an eligible dependant"
+    reference: "16"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 16 and line 58160: Line 14 minus line 15 (if negative, enter \"0\")"
