@@ -25,7 +25,7 @@ import pytest
 
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.jurisdictions.ca_qc.catalog import BASIC_PERSONAL_AMOUNT, NET_INCOME
-from tests.jurisdictions.ca_qc.basic_personal_amount_support import sheets
+from tests.jurisdictions.ca_qc.basic_personal_amount_support import basic_personal_amount_sheets
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
 from tests.kinds import non_negative
 
@@ -65,7 +65,7 @@ def _printed_worksheet(line_3: Decimal) -> Decimal:
 def test_line_78_is_the_basic_personal_amount(
     take_home_service: TakeHomeService, salary: str, expected: str
 ) -> None:
-    _, sheet = sheets(take_home_service, salary)
+    _, sheet = basic_personal_amount_sheets(take_home_service, salary)
 
     assert sheet.get(BASIC_PERSONAL_AMOUNT).value == D(expected)
 
@@ -86,7 +86,7 @@ def test_line_78_is_the_basic_personal_amount(
 def test_line_78_at_the_thresholds(
     take_home_service: TakeHomeService, salary: str, line_23600: str, expected: str
 ) -> None:
-    t1, sheet = sheets(take_home_service, salary)
+    t1, sheet = basic_personal_amount_sheets(take_home_service, salary)
 
     assert t1.get(NET_INCOME).value == D(line_23600)
     assert sheet.get(BASIC_PERSONAL_AMOUNT).value == D(expected)
@@ -96,7 +96,7 @@ def test_line_78_at_the_thresholds(
 def test_line_78_is_the_printed_worksheet_between_the_thresholds(
     take_home_service: TakeHomeService, salary: str
 ) -> None:
-    t1, sheet = sheets(take_home_service, salary)
+    t1, sheet = basic_personal_amount_sheets(take_home_service, salary)
     line_3 = t1.get(NET_INCOME).value
 
     assert D("177882") < line_3 < D("253414")
@@ -113,7 +113,7 @@ def test_line_78_is_the_printed_worksheet_between_the_thresholds(
 def test_line_78_names_its_base_and_its_rounded_reduction_in_the_trace(
     take_home_service: TakeHomeService, salary: str, line_23600: str, reduction: str, expected: str
 ) -> None:
-    _, sheet = sheets(take_home_service, salary)
+    _, sheet = basic_personal_amount_sheets(take_home_service, salary)
 
     assert sheet.get(BASIC_PERSONAL_AMOUNT).value == D(expected)
     assert (

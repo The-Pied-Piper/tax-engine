@@ -2,7 +2,7 @@
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 84: Line 78 minus
 line 83 (if negative, enter "0") Nova Scotia low-income tax reduction". Line 78 is a copy of line
-76, which is line 74 while lines 72, 73 and 75 are deferred . The ticket's figures: 58.25 /
+76, which is line 74 plus line 75 (0.00 with no children). The ticket's figures: 58.25 /
 0.00 / 0.00 at salaries of 20,000 / 30,000 / 70,000.
 """
 
@@ -59,7 +59,7 @@ def test_line_84_is_one_titled_subtract_not_below_zero() -> None:
             "reference": "84",
             "unit": "ca/cad",
             "params": {"rounding": "ca-ns/cent_rounding"},
-            "consumes": {"amount": s.LINE_74, "less": s.LINE_83},
+            "consumes": {"amount": s.LINE_76, "less": s.LINE_83},
             "produces": {"output": s.LINE_84},
         }
     ]

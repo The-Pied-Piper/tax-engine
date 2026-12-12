@@ -1,9 +1,10 @@
 """AB428 (2025) line 25, the credits subtotal, as the Alberta take-home manifest parts wire it.
 
-Form text (Form AB428, CRA 5009-c-25e.txt): "Line 25: Add lines 16, 17, 20, 23, and 24." Lines 17
-and 20 are blank-or-0 without a birth year and a partner net income, so only line 16, the basic
-personal amount (22,323.00), contributes; a partner net income adds line 20, the spouse or
-common-law partner amount. Lines 23 and 24 are not built.
+Form text (Form AB428, CRA 5009-c-25e.txt): "Line 25: Add lines 16, 17, 20, 23, and 24." Lines 17,
+20 and 23 are blank-or-0 without a birth year, a partner net income and a dependant net income, so
+only line 16, the basic personal amount (22,323.00), contributes; a partner net income adds line 20,
+the spouse or common-law partner amount, and a dependant net income adds line 23, the amount for an
+eligible dependant. Line 24 is not built.
 
 The manifest parts are loaded from the package. The header and the form's exports are made up
 here, because the shared scaffold owns them. Alberta is not yet listed in the registrations, so
@@ -56,6 +57,9 @@ AGE_PARTS = (
     "ab428_line_18.yaml",
     "ab428_line_19.yaml",
     "ab428_line_20.yaml",
+    "ab428_line_21.yaml",
+    "ab428_line_22.yaml",
+    "ab428_line_23.yaml",
 )
 
 HEADER = dedent("""\
@@ -73,6 +77,7 @@ FORM = dedent("""\
         - ca-ab/basic_personal_amount
         - ca-ab/ab428_age_amount_line_17
         - ca-ab/ab428_spouse_amount_line_20
+        - ca-ab/ab428_eligible_dependant_amount_line_23
         - ca-ab/ab428_credits_subtotal_line_25
     """)
 
@@ -106,8 +111,13 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def line_25(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+def line_25(
+    tmp_path: Path, salary: str, partner: str | None = None, dependant: str | None = None
+) -> Decimal:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if dependant is not None:
+        kind = alberta_kinds().kind("ca/eligible_dependant_net_income_line_4")
+        given.append(Artifact(kind, D(dependant)))
     if partner is not None:
         given.append(Artifact(alberta_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = _service(tmp_path).compute(
@@ -129,3 +139,12 @@ def test_line_25_adds_the_spouse_amount_of_line_20(
     tmp_path: Path, partner: str, total: str
 ) -> None:
     assert line_25(tmp_path, "70000", partner) == D(total)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "total"), [("0", "44646.00"), ("5000", "39646.00"), ("30000", "22323.00")]
+)
+def test_line_25_adds_the_eligible_dependant_amount_of_line_23(
+    tmp_path: Path, dependant: str, total: str
+) -> None:
+    assert line_25(tmp_path, "70000", dependant=dependant) == D(total)

@@ -105,11 +105,59 @@ NS428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 19."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, NS428 line 14 "Base amount 12,618.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_INCOME_FLOOR = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_income_floor", non_negative=True
+)
+"""The printed $874 of line 15, NS428 line 15 "Enter whichever is more: $874 or your dependant's net
+income" (`parameters/eligible_dependant_amount_income_floor`): claimed whole so the line can read
+it."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_maximum", non_negative=True
+)
+"""The printed maximum of line 16, NS428 line 16 "(maximum $11,744)"
+(`parameters/eligible_dependant_amount_maximum`): claimed whole so the line can read it."""
+
+NS428_ELIGIBLE_DEPENDANT_NET_INCOME = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_net_income", non_negative=False
+)
+"""Eligible dependant's net income, the figure line 15 compares with $874: a copy of Schedule 5 line
+30400 line 4, the one input for that figure, as printed on line 15 "your dependant's net income from
+line 23600 of their return". Signed because the form prints no floor on it; blank where no figure is
+given."""
+
+NS428_ELIGIBLE_DEPENDANT_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_income_line_15", non_negative=True
+)
+"""NS428 line 15 "Enter whichever is more: $874 or your dependant's net income from line 23600 of
+their return.": the more of the two; blank where no dependant net income is given, which is no
+claim."""
+
+NS428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
+)
+"""NS428 line 16 "Line 14 minus line 15 (if negative, enter "0")" before the printed maximum: line
+14 less line 15, not below zero; blank where line 15 is blank."""
+
+NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NS428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum; blank where no
+dependant net income is given, which is no claim. A part of line 19."""
+
 NS428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "ns428_credits_subtotal_line_19", non_negative=True
 )
 """Nova Scotia credits subtotal, NS428 line 19 "Add lines 9 to 18.": the sum of the personal amounts
-claimed: the basic personal amount, the age amount and the spouse or common-law partner amount."""
+claimed: the basic personal amount, the age amount, the spouse or common-law partner amount and
+the amount for an eligible dependant."""
 
 NS428_CPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
     CATALOG, "ns428_cpp_contributions_line_21", non_negative=True
@@ -416,8 +464,33 @@ NS428_LOW_INCOME_REDUCTION_LINE_74 = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_line_74", non_negative=True
 )
 """NS428 line 74 "Add lines 71 to 73. (maximum $600)": the basic reduction, not more than the
-printed $600. Lines 72 and 73 (spouse, eligible dependant) and line 75 are deferred, so lines 76 and
-78 are this figure and have no step."""
+printed $600. Lines 72 and 73 (spouse, eligible dependant) are deferred, so it is the basic
+reduction alone."""
+
+NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = AmountKind.declare(
+    CATALOG, "ns428_dependent_children_number_line_75", non_negative=True
+)
+"""Number of dependent children, NS428 line 75 box A "Number of dependent children (do not include a
+child claimed on line 73) Line 60999": the number as the filer gives it, an optional input; left
+out, it is 0."""
+
+NS428_DEPENDENT_CHILDREN_AMOUNT_LINE_75 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_75", non_negative=True
+)
+"""Amount for each dependent child, NS428 line 75 "multiplied by $165 =": the printed $165, from the
+`ca-ns/dependent_children_amount_line_75` dataset."""
+
+NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75 = AmountKind.declare(
+    CATALOG, "ns428_dependent_children_reduction_line_75", non_negative=True
+)
+"""Reduction for dependent children, NS428 line 75 box B "Number of dependent children Line 60999
+multiplied by $165 =": the number in box A times $165, rounded to the cent; line 76 adds it."""
+
+NS428_LOW_INCOME_REDUCTION_LINE_76 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_line_76", non_negative=True
+)
+"""NS428 line 76 "Line 74 plus line 75": the reduction of line 74 plus the reduction for dependent
+children. Line 78 is a copy of it and has no step."""
 
 LOW_INCOME_REDUCTION_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "low_income_reduction_base_amount", non_negative=True

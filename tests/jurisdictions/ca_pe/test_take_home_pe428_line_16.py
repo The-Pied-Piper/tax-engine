@@ -1,11 +1,16 @@
-"""PE428 (2025) line 16, amount for an eligible dependant, refused above its printed maximum.
+"""PE428 (2025) line 16, the amount for an eligible dependant.
 
-Form text (Form PE428, CRA 5002-c-25e.txt): "Line 14 minus line 15 (if negative, enter "0") (maximum
-$12,443)". The line is an entry line: the claimed amount is refused above the printed maximum
-($12,443), not capped, as Newfoundland and Labrador's line 37 is. A blank claim passes on as blank.
+Form text (Form PE428, CRA 5002-c-25e.txt): "Line 16 and line 58160: Line 14 minus line 15 (if
+negative, enter "0") (maximum $12,443) =". Built as ON428 line 16 is: the printed maximum from its
+dataset, line 14 less line 15 not below 0, then the lesser of the two. A blank line 15 (no dependant
+net income) is no claim, so line 16 is blank, and line 19 reads it as 0.
 
-The test builds the engine over the real input and line parts through the shared `take_home_service`
-fixture, under a test-local header and form declaration.
+Hand-computed. Net income 0 gives 13,687.00 less 0, held to the maximum 12,443.00; 1,244.00 gives
+12,443.00; 5,000.00 gives 8,687.00; 13,687.00 and more gives 0.00; a loss of 500.00 gives
+14,187.00, held to 12,443.00.
+
+The manifest parts are loaded from the package, beside the real Schedule 5 and the T1 forms it
+reads. The header and the form's export are made up here, because the shared scaffold owns them.
 """
 
 from __future__ import annotations
@@ -18,111 +23,86 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_pe
-from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError, NegativeArtifactError
-from tax_engine.domain.kinds import AmountKind
-from tax_engine.jurisdictions.ca_pe.catalog import (
-    PE428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED_LINE_16,
-    PE428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16,
-    PE428_ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM,
-)
+from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.credits_support import HEADER, SALARY_PARTS, compute, form
+from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
-from tests.kinds import non_negative
 
 D = Decimal
 PE_PARTS = Path(tax_engine.jurisdictions.ca_pe.__file__).parent / "manifests" / "2025"
 LINE_PART_NAME = "pe428_line_16.yaml"
-CLAIMED = "ca-pe/pe428_eligible_dependant_amount_claimed_line_16"
+DEPENDANT = "ca/eligible_dependant_net_income_line_4"
+BASE = "ca-pe/eligible_dependant_amount_base"
+LINE_15 = "ca-pe/pe428_eligible_dependant_net_income_line_15"
 MAXIMUM = "ca-pe/pe428_eligible_dependant_amount_maximum"
+BEFORE_MAXIMUM = "ca-pe/pe428_eligible_dependant_amount_before_maximum_line_16"
 LINE = "ca-pe/pe428_eligible_dependant_amount_line_16"
-PARTS = (*SALARY_PARTS, "pe428_line_16_input.yaml", LINE_PART_NAME)
+PARTS = (
+    *FEDERAL_PARTS,
+    *form_part_names("schedule_5"),
+    "pe428_line_14.yaml",
+    "pe428_line_15.yaml",
+    LINE_PART_NAME,
+)
 
 
-def _line(take_home_service: TakeHomeService, claimed: str | None = None) -> Any:
+def line_16(take_home_service: TakeHomeService, dependant: str | None) -> Decimal | None:
     service = take_home_service(HEADER, form(LINE), *PARTS)
-    sheet = compute(service, "20000", None if claimed is None else {CLAIMED: claimed})
-    return sheet.get(prince_edward_island_kinds().kind(LINE))
-
-
-def test_an_amount_at_the_maximum_passes_unchanged(take_home_service: TakeHomeService) -> None:
-    assert D(_line(take_home_service, "12443").value) == D("12443.00")
-
-
-def test_an_amount_below_the_maximum_passes_unchanged(take_home_service: TakeHomeService) -> None:
-    assert D(_line(take_home_service, "250.50").value) == D("250.50")
-
-
-def test_an_amount_of_zero_passes(take_home_service: TakeHomeService) -> None:
-    assert D(_line(take_home_service, "0").value) == D("0")
-
-
-def test_one_cent_above_the_maximum_is_refused_not_capped(
-    take_home_service: TakeHomeService,
-) -> None:
-    with pytest.raises(InputAboveBoundError):
-        _line(take_home_service, "12443.01")
-
-
-def test_a_large_amount_is_refused_not_capped(take_home_service: TakeHomeService) -> None:
-    with pytest.raises(InputAboveBoundError):
-        _line(take_home_service, "50000")
-
-
-def test_a_negative_amount_is_refused_by_the_non_negative_kind() -> None:
-    with pytest.raises(NegativeArtifactError):
-        Artifact(prince_edward_island_kinds().kind(CLAIMED), D("-0.01"))
-
-
-def test_a_salary_only_run_computes_and_leaves_the_line_blank(
-    take_home_service: TakeHomeService,
-) -> None:
-    assert _line(take_home_service).is_blank
-
-
-def _part() -> dict[str, Any]:
-    part = yaml.safe_load((PE_PARTS / LINE_PART_NAME).read_text(encoding="utf-8"))
-    assert isinstance(part, dict)
-    assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-pe/pe428"}
-    return part
-
-
-def test_the_part_has_a_maximum_step_with_no_title_and_no_reference_then_the_line() -> None:
-    maximum, line = _part()["capabilities"]
-
-    assert maximum == {
-        "name": "core/credit_amount",
-        "unit": "ca/cad",
-        "params": {"amount": "ca-pe/eligible_dependant_amount_maximum"},
-        "produces": {"output": MAXIMUM},
-    }
-    assert line == {
-        "name": "core/at_most",
-        "title": "Amount for an eligible dependant",
-        "reference": "16",
-        "unit": "ca/cad",
-        "consumes": {"amount": CLAIMED, "bound": MAXIMUM},
-        "blank": {"amount": "pass_on"},
-        "produces": {"output": LINE},
-    }
+    sheet = compute(service, "70000", None if dependant is None else {DEPENDANT: dependant})
+    artifact = sheet.get(prince_edward_island_kinds().kind(LINE))
+    return None if artifact.is_blank else artifact.value
 
 
 @pytest.mark.parametrize(
-    ("identifier", "constant"),
+    ("dependant", "amount"),
     [
-        (CLAIMED, PE428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED_LINE_16),
-        (MAXIMUM, PE428_ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM),
-        (LINE, PE428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16),
+        ("0", "12443.00"),
+        ("1244", "12443.00"),
+        ("5000", "8687.00"),
+        ("13687", "0.00"),
+        ("20000", "0.00"),
+        ("-500", "12443.00"),
     ],
 )
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(
-    identifier: str, constant: AmountKind
+def test_line_16_is_line_14_less_line_15_held_to_the_printed_maximum(
+    take_home_service: TakeHomeService, dependant: str, amount: str
 ) -> None:
-    kind = prince_edward_island_kinds().kind(identifier)
+    assert line_16(take_home_service, dependant) == D(amount)
 
-    assert kind is constant
-    assert isinstance(kind, AmountKind)
-    assert kind.value_type is Decimal
-    assert non_negative(kind)
+
+def test_line_16_is_blank_when_no_dependant_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert line_16(take_home_service, None) is None
+
+
+def test_the_part_is_the_maximum_then_line_14_less_line_15_then_the_lesser_of_the_two() -> None:
+    part: Any = yaml.safe_load((PE_PARTS / LINE_PART_NAME).read_text(encoding="utf-8"))
+
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca-pe/pe428"}
+    assert part["capabilities"] == [
+        {
+            "name": "core/credit_amount",
+            "unit": "ca/cad",
+            "params": {"amount": "ca-pe/eligible_dependant_amount_maximum"},
+            "produces": {"output": MAXIMUM},
+        },
+        {
+            "name": "core/subtract_not_below_zero",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-pe/cent_rounding"},
+            "consumes": {"amount": BASE, "less": LINE_15},
+            "blank": {"less": "pass_on"},
+            "produces": {"output": BEFORE_MAXIMUM},
+        },
+        {
+            "name": "core/lesser_of",
+            "title": "Amount for an eligible dependant",
+            "reference": "16",
+            "unit": "ca/cad",
+            "consumes": {"amounts": [BEFORE_MAXIMUM, MAXIMUM]},
+            "blank": {"amounts": "pass_on"},
+            "produces": {"output": LINE},
+        },
+    ]

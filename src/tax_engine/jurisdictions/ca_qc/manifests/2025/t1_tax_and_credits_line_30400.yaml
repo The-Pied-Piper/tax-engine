@@ -1,0 +1,12 @@
+# 5005-R (2025) line 81 and line 30400: "Amount for an eligible dependant (complete Schedule 5)" (page 5). Schedule 5 (5000-S5) is the shared federal form `ca/schedule_5`, imported by the manifest, and its line 30400 line 5 is the amount allowed here. A form reads another form's export only as a record list, so core/record_total totals the one figure into this line. The export is that line 5 read as 0 where it is blank (a filer with no dependant net income has no claim), as the federal T1 line 80 reads it. Replaces the optional typed-in amount `ca-qc/eligible_dependant_amount_line_81`.
+form:
+  name: ca-qc/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant"
+    reference: "30400"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    produces:
+      output: ca-qc/eligible_dependant_amount_line_81

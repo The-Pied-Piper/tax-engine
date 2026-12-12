@@ -4,7 +4,7 @@
 # (`ca-qc/t1_taxable_income.net_income`), and core/record_total totals the one amount into line 3,
 # as the federal worksheet line 3 does.
 form:
-  name: ca-qc/t1_tax_and_credits
+  name: ca-qc/t1_basic_personal_amount
 capabilities:
   - name: core/record_total
     title: "Amount from line 23600 of your return"

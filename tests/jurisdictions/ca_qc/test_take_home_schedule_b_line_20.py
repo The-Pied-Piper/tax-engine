@@ -45,6 +45,8 @@ IDENTIFIER = "ca-qc/schedule_b_line_20"
 EXPORTS = (IDENTIFIER,)
 PARTS = (
     "schedule_b_line_10.yaml",
+    "schedule_b_line_12.yaml",
+    "schedule_b_line_14.yaml",
     "schedule_b_line_16.yaml",
     "schedule_b_line_18.yaml",
     INPUT_PART,

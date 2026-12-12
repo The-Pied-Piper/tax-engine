@@ -1,0 +1,18 @@
+# NS428 (2025) line 75's input, the number of dependent children. Form NS428 (CRA 5003-C):
+# "Number of dependent children (do not include a child claimed on line 73) Line 60999 multiplied
+# by $165 =". The line has two boxes: the number (box A, the input here) and the multiplied result
+# (box B, the step in ns428_line_75.yaml). The form does not name them; "box A" and "box B" are the
+# owner's naming, as on MB479 line 16. A salary-only caller has none, so a request that leaves the
+# line out is read as 0 (the input's own default), and the step multiplies it. The filer gives the
+# count the form asks for, one that leaves out a child claimed on line 73; the engine does not
+# subtract. The heading above the line, "Reduction for dependent children born in 2007 or later",
+# says whom the count is of and is part of the printed basis shown with the box.
+form:
+  name: ca-ns/ns428
+inputs:
+  - name: ca-ns/ns428_dependent_children_number_line_75
+    title: "Number of dependent children"
+    reference: "75 box A"
+    required: false
+    default: "0"
+    basis: 'Reduction for dependent children born in 2007 or later. Line 75: Number of dependent children (do not include a child claimed on line 73)'

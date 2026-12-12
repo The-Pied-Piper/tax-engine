@@ -1306,7 +1306,14 @@ BASIC_PERSONAL_AMOUNT = AmountKind.declare(CATALOG, "basic_personal_amount", non
 less, enter $16,129. If the amount on line 23600 is $253,414 or more, enter $14,538. Otherwise, use
 the Federal Worksheet to calculate the amount to enter. (maximum $16,129)": Federal Worksheet
 5000-D1 lines 1 to 11, one ca/tapered_amount step over the dataset `ca/basic_personal_amount`
-(`t1_tax_and_credits_line_30000.yaml`); the credit sums read it."""
+(`t1_tax_and_credits_line_30000.yaml`, in the form `ca-qc/t1_basic_personal_amount`); Schedule 5
+line 1 and the T1's line 78 read it."""
+
+BASIC_PERSONAL_AMOUNT_LINE_78 = AmountKind.declare(
+    CATALOG, "basic_personal_amount_line_78", non_negative=True
+)
+"""Basic personal amount, 5005-R line 78 and line 30000, as the T1 form totals it from the form that
+works it out (`t1_tax_and_credits_line_78.yaml`); line 85 adds it."""
 
 AGE_65_OR_OLDER_LINE_79 = CountKind.declare(CATALOG, "age_65_or_older_line_79", non_negative=True)
 """Aged 65 or older as 5005-R line 79 reads it: the T1 identification form's export of
@@ -1319,16 +1326,17 @@ earlier (1961 for 2026), 0.00 otherwise, checked against the printed maximum
 (`t1_tax_and_credits_line_79.yaml`); the credit sum of line 85 adds it."""
 
 SPOUSE_AMOUNT_LINE_80 = AmountKind.declare(CATALOG, "spouse_amount_line_80", non_negative=True)
-"""Spouse or common-law partner amount, 5005-R line 80 and line 30300: an optional input a salary-
-only caller does not give; the credit sum that adds it reads a blank as 0
-(`t1_tax_and_credits_line_30300_inputs.yaml`)."""
+"""Spouse or common-law partner amount, 5005-R line 80 and line 30300 "Spouse or common-law partner
+amount (complete Schedule 5)": a copy of Schedule 5 line 5 (`ca/schedule_5.spouse_amount_claimed`)
+read as 0 where it is blank, which line 85 adds (`t1_tax_and_credits_line_30300.yaml`)."""
 
 ELIGIBLE_DEPENDANT_AMOUNT_LINE_81 = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_line_81", non_negative=True
 )
-"""Amount for an eligible dependant, 5005-R line 81 and line 30400: an optional input a salary-only
-caller does not give; the credit sum that adds it reads a blank as 0
-(`t1_tax_and_credits_line_30400_inputs.yaml`)."""
+"""Amount for an eligible dependant, 5005-R line 81 and line 30400 "Amount for an eligible dependant
+(complete Schedule 5)": a copy of Schedule 5's line 30400 amount allowed
+(`ca/schedule_5.eligible_dependant_amount_allowed`) read as 0 where it is blank, which line 85 adds
+(`t1_tax_and_credits_line_30400.yaml`)."""
 
 CAREGIVER_AMOUNT_SPOUSE_LINE_82 = AmountKind.declare(
     CATALOG, "caregiver_amount_spouse_line_82", non_negative=True
@@ -2279,6 +2287,19 @@ SCHEDULE_B_LINE_10 = AmountKind.declare(CATALOG, "schedule_b_line_10", non_negat
 the TP-1 net income form, read from its export. Produced by one core/record_total
 (`schedule_b_line_10.yaml`)."""
 
+SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "schedule_b_spouse_net_income_line_12", non_negative=False
+)
+"""Schedule B Part A line 12, "Amount from line 275 of your spouse's return (spouse on December 31,
+2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's own artifact
+(`schedule_b_line_12.yaml`). Signed, as a partner's net income can be a loss; 0 where none is
+given."""
+
+SCHEDULE_B_LINE_14 = AmountKind.declare(CATALOG, "schedule_b_line_14", non_negative=False)
+"""Schedule B Part A line 14, "Add lines 10 and 12. Family income": line 275 of the filer's return
+plus the partner's (line 12 is 0 where none is given). Signed, as a partner's loss can bring it
+below 0. Produced by one core/sum (`schedule_b_line_14.yaml`)."""
+
 SCHEDULE_B_THRESHOLD_LINE_16 = AmountKind.declare(
     CATALOG, "schedule_b_threshold_line_16", non_negative=True
 )
@@ -2287,7 +2308,7 @@ whole (`schedule_b_line_16.yaml`)."""
 
 SCHEDULE_B_LINE_18 = AmountKind.declare(CATALOG, "schedule_b_line_18", non_negative=True)
 """Schedule B Part A line 18, "Subtract line 16 from line 15. If the result is negative, enter 0":
-the family income (line 15, a copy of line 14, which is line 10 for a single filer) less line 16,
+the family income (line 15, a copy of line 14) less line 16,
 not below zero, rounded half-up to the cent. Produced by one
 core/subtract_not_below_zero (`schedule_b_line_18.yaml`)."""
 

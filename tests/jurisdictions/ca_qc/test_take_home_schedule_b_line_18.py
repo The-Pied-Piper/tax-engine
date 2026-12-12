@@ -1,9 +1,9 @@
 """Quebec Schedule B (TP-1.D.B-V, 2025-12) Part A line 18, "Subtract line 16 from line 15. If the
 result is negative, enter 0", as the Quebec take-home manifest wires it: one
 `core/subtract_not_below_zero`, rounded half-up to the cent by `ca-qc/cent_rounding`. The expected
-figures are hand-computed from the printed lines (line 14, which is line 10 for a single filer,
-is line 275 at a salary of 20,000 / 70,000 / 200,000, less line 16, 42,090.00), not a Revenu Quebec
-example.
+figures are hand-computed from the printed lines (line 14, which is line 10 with no partner net
+income given, is line 275 at a salary of 20,000 / 70,000 / 200,000, less line 16, 42,090.00), not a
+Revenu Quebec example.
 """
 
 from __future__ import annotations
@@ -28,6 +28,8 @@ IDENTIFIER = "ca-qc/schedule_b_line_18"
 EXPORTS = (IDENTIFIER,)
 PARTS = (
     "schedule_b_line_10.yaml",
+    "schedule_b_line_12.yaml",
+    "schedule_b_line_14.yaml",
     "schedule_b_line_16.yaml",
     PART,
 )
@@ -56,7 +58,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_one_subtract_not_below_zero_of_line_16_from_line_10() -> None:
+def test_the_part_is_one_subtract_not_below_zero_of_line_16_from_line_14() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
@@ -68,7 +70,7 @@ def test_the_part_is_one_subtract_not_below_zero_of_line_16_from_line_10() -> No
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
-            "amount": "ca-qc/schedule_b_line_10",
+            "amount": "ca-qc/schedule_b_line_14",
             "less": "ca-qc/schedule_b_threshold_line_16",
         },
         "produces": {"output": IDENTIFIER},
