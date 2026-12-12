@@ -3,8 +3,8 @@
 # UCCB and RDSP repayments) and line 68 (the UCCB and RDSP income), rounded half-up to the cent by
 # the dataset's rule. The form prints no title for the line, so the step has none.
 # Column 2 "Your spouse or common-law partner" (same form text) takes the partner's line 68 off the
-# partner's line 67 the same way; a blank line 67 (no partner net income given) is passed on, so
-# line 69 column 2 is blank. Line 70 "Add the amounts from line 69 of columns 1 and 2" is its own
+# partner's line 67 the same way; neither line is ever blank (a missing partner net income is read
+# as 0 on line 67), so a filer with no partner has 0 here. Line 70 "Add the amounts from line 69 of columns 1 and 2" is its own
 # step (ns428_line_70.yaml) and line 79 "Amount from line 70" is a copy of it.
 form:
   name: ca-ns/ns428
@@ -27,7 +27,5 @@ capabilities:
     consumes:
       amount: ca-ns/ns428_spouse_family_income_line_67
       less: ca-ns/ns428_spouse_uccb_rdsp_income_line_68
-    blank:
-      amount: pass_on
     produces:
       output: ca-ns/ns428_spouse_family_income_less_uccb_rdsp_line_69

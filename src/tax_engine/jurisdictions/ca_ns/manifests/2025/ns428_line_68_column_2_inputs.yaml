@@ -2,7 +2,8 @@
 # Line 68: "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of
 # the return)", Column 2 "Your spouse or common-law partner" (Form NS428, CRA 5003-C).
 # The partner's return is not ours, so each printed partner figure is an input of this form. Both
-# are optional with no default: a request that leaves one out is blank, which the column 2 total
+# are optional with no default and refuse a fraction of a cent (`whole_cents`): a request that
+# leaves one out is blank, which the column 2 total
 # of line 68 reads as 0.
 form:
   name: ca-ns/ns428
@@ -13,6 +14,7 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: 'Line 68, column 2: the UCCB income (line 11700 of the return)'
   - name: ca-ns/ns428_rdsp_income_line_12500_column_2
     title: "Spouse or common-law partner's RDSP income"
@@ -20,4 +22,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: 'Line 68, column 2: the RDSP income (line 12500 of the return)'

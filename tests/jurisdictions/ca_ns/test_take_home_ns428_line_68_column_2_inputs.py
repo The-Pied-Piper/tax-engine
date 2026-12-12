@@ -4,8 +4,8 @@ Form text (Form NS428, CRA 5003-C, 5003-c-25e.txt line 68): "Total of the UCCB i
 of the return) and the RDSP income (line 12500 of the return) ... Column 2 Your spouse or
 common-law partner".
 The partner's return is not ours, so each printed partner figure is an input of this form. Both are
-optional with no default: a request that leaves one out is blank, which the column 2 total of line
-68 reads as 0.
+optional with no default and whole cents: a request that leaves one out is blank, which the
+column 2 total of line 68 reads as 0.
 """
 
 from __future__ import annotations
@@ -23,11 +23,28 @@ def test_the_part_declares_only_the_two_optional_column_2_inputs() -> None:
     part = s.part("ns428_line_68_column_2_inputs.yaml")
 
     assert list(part) == ["form", "inputs"]
-    assert [
-        (each["name"], each["unit"], each["required"], each["default"]) for each in part["inputs"]
-    ] == [
-        (s.LINE_68_C2_A, "ca/cad", False, None),
-        (s.LINE_68_C2_B, "ca/cad", False, None),
+    assert part["form"] == {"name": "ca-ns/ns428"}
+    assert part["inputs"] == [
+        {
+            "name": s.LINE_68_C2_A,
+            "title": "Spouse or common-law partner's UCCB income",
+            "reference": "68 (column 2)",
+            "unit": "ca/cad",
+            "required": False,
+            "default": None,
+            "whole_cents": True,
+            "basis": ("Line 68, column 2: the UCCB income (line 11700 of the return)"),
+        },
+        {
+            "name": s.LINE_68_C2_B,
+            "title": "Spouse or common-law partner's RDSP income",
+            "reference": "68 (column 2)",
+            "unit": "ca/cad",
+            "required": False,
+            "default": None,
+            "whole_cents": True,
+            "basis": ("Line 68, column 2: the RDSP income (line 12500 of the return)"),
+        },
     ]
 
 

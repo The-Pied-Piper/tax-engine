@@ -17,6 +17,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import pytest
+
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
@@ -27,15 +29,8 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 
 
-def test_the_partner_column_reaches_line_70_and_line_81() -> None:
+def _figures(given: dict[str, str]) -> tuple[Decimal, Decimal]:
     kinds = artifact_kinds()
-    given = {
-        "ca/spouse_net_income_line_4": "5000.00",
-        "ca-ns/ns428_uccb_repayment_line_21300_column_2": "100.00",
-        "ca-ns/ns428_rdsp_income_repayment_line_23200_column_2": "50.00",
-        "ca-ns/ns428_uccb_income_line_11700_column_2": "400.00",
-        "ca-ns/ns428_rdsp_income_line_12500_column_2": "250.25",
-    }
     typed = (
         Artifact(EMPLOYMENT_INCOME, D("20000")),
         *(Artifact(kinds.kind(name), D(amount)) for name, amount in given.items()),
@@ -48,6 +43,30 @@ def test_the_partner_column_reaches_line_70_and_line_81() -> None:
     def figure(identifier: str) -> Decimal:
         return D(ns428.get(kinds.kind(identifier)).value)
 
-    assert figure("ca-ns/ns428_spouse_family_income_less_uccb_rdsp_line_69") == D("4499.75")
-    assert figure("ca-ns/ns428_adjusted_family_income_line_70") == D("24334.75")
-    assert figure("ca-ns/ns428_line_81") == D("9334.75")
+    return (
+        figure("ca-ns/ns428_adjusted_family_income_line_70"),
+        figure("ca-ns/ns428_line_81"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("given", "line_70", "line_81"),
+    [
+        (
+            {
+                "ca/spouse_net_income_line_4": "5000.00",
+                "ca-ns/ns428_uccb_repayment_line_21300_column_2": "100.00",
+                "ca-ns/ns428_rdsp_income_repayment_line_23200_column_2": "50.00",
+                "ca-ns/ns428_uccb_income_line_11700_column_2": "400.00",
+                "ca-ns/ns428_rdsp_income_line_12500_column_2": "250.25",
+            },
+            "24334.75",
+            "9334.75",
+        ),
+        ({}, "19835.00", "4835.00"),
+    ],
+)
+def test_the_partner_column_reaches_line_70_and_line_81(
+    given: dict[str, str], line_70: str, line_81: str
+) -> None:
+    assert _figures(given) == (D(line_70), D(line_81))

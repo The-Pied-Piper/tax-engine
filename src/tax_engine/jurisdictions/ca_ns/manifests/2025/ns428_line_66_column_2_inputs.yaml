@@ -3,8 +3,8 @@
 # the registered disability savings plan (RDSP) income repayment (included on line 23200 of the
 # return)", Column 2 "Your spouse or common-law partner" (Form NS428, CRA 5003-C).
 # The partner's return is not ours, so each printed partner figure is an input of this form. Both
-# are optional with no default: a request that leaves one out is blank, which the column 2 total
-# of line 66 reads as 0.
+# are optional with no default and refuse a fraction of a cent (`whole_cents`): a request that
+# leaves one out is blank, which the column 2 total of line 66 reads as 0.
 form:
   name: ca-ns/ns428
 inputs:
@@ -14,6 +14,7 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: 'Line 66, column 2: the universal child care benefit (UCCB) repayment (line 21300 of the return)'
   - name: ca-ns/ns428_rdsp_income_repayment_line_23200_column_2
     title: "Spouse or common-law partner's RDSP income repayment"
@@ -21,4 +22,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: 'Line 66, column 2: the registered disability savings plan (RDSP) income repayment (included on line 23200 of the return)'

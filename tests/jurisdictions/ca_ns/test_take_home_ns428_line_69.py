@@ -72,17 +72,16 @@ def test_column_2_takes_the_partner_income_off_the_partner_line_67(tmp_path: Pat
     assert s.line(tmp_path, "20000", s.LINE_69_C2, given) == D("4600.00")
 
 
-def test_column_2_is_blank_when_no_partner_net_income_is_given(tmp_path: Path) -> None:
-    assert s.is_blank(tmp_path, "20000", s.LINE_69_C2)
+def test_column_2_is_0_when_no_partner_is_given(tmp_path: Path) -> None:
+    assert s.line(tmp_path, "20000", s.LINE_69_C2) == D("0.00")
 
 
-def test_the_column_2_step_is_one_untitled_subtract_passing_a_blank_line_67_on() -> None:
+def test_the_column_2_step_is_one_untitled_subtract() -> None:
     assert s.part("ns428_line_69.yaml")["capabilities"][1] == {
         "name": "core/subtract_not_below_zero",
         "reference": "69 (column 2)",
         "unit": "ca/cad",
         "params": {"rounding": "ca-ns/cent_rounding"},
         "consumes": {"amount": s.LINE_67_C2, "less": s.LINE_68_C2},
-        "blank": {"amount": "pass_on"},
         "produces": {"output": s.LINE_69_C2},
     }

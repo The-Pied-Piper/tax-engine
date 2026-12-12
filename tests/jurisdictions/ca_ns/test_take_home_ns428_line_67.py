@@ -70,19 +70,19 @@ def test_column_2_adds_the_partner_repayments_to_the_partner_net_income(tmp_path
     assert s.line(tmp_path, "20000", s.LINE_67_C2, given) == D("5100.00")
 
 
-def test_column_2_is_blank_when_no_partner_net_income_is_given(tmp_path: Path) -> None:
+def test_column_2_counts_a_repayment_given_without_a_partner_net_income(tmp_path: Path) -> None:
     given = {s.INPUTS["spouse_uccb_repayment"]: "100.00"}
 
-    assert s.is_blank(tmp_path, "20000", s.LINE_67_C2, given)
+    assert s.line(tmp_path, "20000", s.LINE_67_C2, given) == D("100.00")
 
 
-def test_the_column_2_step_is_one_untitled_sum_passing_a_blank_line_65_on() -> None:
+def test_the_column_2_step_is_one_untitled_sum_reading_a_blank_line_65_as_0() -> None:
     assert s.part("ns428_line_67.yaml")["capabilities"][1] == {
         "name": "core/sum",
         "reference": "67 (column 2)",
         "unit": "ca/cad",
         "params": {"rounding": "ca-ns/cent_rounding"},
         "consumes": {"parts": [s.LINE_65_C2, s.LINE_66_C2]},
-        "blank": {s.LINE_65_C2: "pass_on"},
+        "blank": {s.LINE_65_C2: "0"},
         "produces": {"output": s.LINE_67_C2},
     }
