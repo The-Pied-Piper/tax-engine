@@ -3,6 +3,8 @@
 # an optional input, signed (a partner's net income can be a loss and the form prints no floor). A
 # caller that leaves it out has no partner amount to claim, so the input is blank and line 5 passes the
 # blank on. This form owns the input; every other form that asks for it imports it from here.
+# A figure with a fraction of a cent is refused (`whole_cents`), so the credits forms never pass on
+# a figure their later lines would round.
 form:
   name: ca/schedule_5
 inputs:
@@ -12,4 +14,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: "Line 4: Your spouse's or common-law partner's net income from line 23600 of their return (Note 1)"
