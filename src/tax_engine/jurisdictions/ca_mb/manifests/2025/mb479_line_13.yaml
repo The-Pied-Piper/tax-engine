@@ -7,7 +7,7 @@
 # 2. ca/count_by_conditions: 1 when that amount is above 0 and line 9 is 0 ("You cannot claim this
 #    credit if you are claiming the basic credit for a spouse or common-law partner on line 9"),
 #    else 0, from the `ca-mb/eligible_dependant_credit_conditions` dataset (not a line of the
-#    form). A blank line 9 is read as 0.
+#    form). Line 9 is built (mb479_line_9.yaml) and never blank.
 # 3. core/credit_amount: the printed 195.00, the `ca-mb/eligible_dependant_credit_amount_line_13`
 #    dataset; not a line of the form.
 # 4. core/times_count: that claim times the count of step 2 is line 13, never blank. Line 17 adds it.

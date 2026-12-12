@@ -1,14 +1,20 @@
 # Solidarity tax credit, the maximum before reduction (fiche 110201, Table C.9, July 2026 to June
-# 2027, and the Revenu Quebec page "Calculation of the Credit"): the QST component (the base amount
-# plus the living-alone amount, which belongs to the QST component by owner ruling) and the housing
-# component (the basic housing amount, 746 for one owner or tenant and 906 shared among more than
-# one, for a tenant, subtenant or owner), added. The figures are a listed check: the fiche is a web
-# page. The answers are read from `solidarity_credit_answers.yaml`; the printed amounts from
-# `solidarity_credit_amounts.yaml`. The checks mirror NL428 line 40 (`ca/yes_or_no_count`,
-# `core/times_count`, `core/choose_by_count`). Every dollars-and-cents result is rounded half-up to
-# the cent through ca-qc/cent_rounding; the division by the number of owners or tenants is kept as an
-# exact fraction and rounded once. The form prints no line for these figures, so no step has a
-# reference or a title.
+# 2027, and the Revenu Quebec page "Calculation of the Credit"): the QST component (the base
+# amount plus the living-alone amount, which belongs to the QST component by owner ruling) and the
+# housing component (the basic housing amount, 746 for one owner or tenant, 906 for a couple alone
+# and 906 shared among more than one, twice for a couple, for a tenant, subtenant or owner, and
+# the child supplements, 158 per child and 79 per child in shared custody), added. A partner adds
+# the spouse amount (363) to the QST component, read from Schedule D line 40 "On December 31,
+# 2025, were you living with your spouse?" (its own optional answer, checked by
+# `ca/yes_or_no_count`); the couple alone, one or two owners or tenants, takes the couple amount,
+# a larger number shares the multiple amount twice (906 x 2), the quotient rounded once. The child
+# supplements belong to the housing component, so they are zero when it is not received. The
+# figures are a listed check: the fiche is a web page. The answers are read from
+# `solidarity_credit_answers.yaml`; the printed amounts from `solidarity_credit_amounts.yaml`. The
+# checks mirror NL428 line 40 (`ca/yes_or_no_count`, `core/times_count`, `core/choose_by_count`).
+# Every dollars-and-cents result is rounded half-up to the cent through ca-qc/cent_rounding; the
+# division by the number of owners or tenants is kept as an exact fraction and rounded once. The
+# form prints no line for these figures, so no step has a reference or a title.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
@@ -35,6 +41,22 @@ capabilities:
       count: ca-qc/solidarity_lived_alone_checked_line_12
     produces:
       output: ca-qc/solidarity_living_alone_amount_claimed
+  - name: ca/yes_or_no_count
+    consumes:
+      count: ca-qc/solidarity_lived_with_spouse_line_40
+    blank:
+      count: "0"
+    produces:
+      output: ca-qc/solidarity_spouse
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_qst_spouse_amount
+      count: ca-qc/solidarity_spouse
+    produces:
+      output: ca-qc/solidarity_qst_spouse_amount_claimed
   - name: core/sum
     unit: ca/cad
     params:
@@ -43,6 +65,7 @@ capabilities:
       parts:
         - ca-qc/solidarity_qst_base_amount
         - ca-qc/solidarity_living_alone_amount_claimed
+        - ca-qc/solidarity_qst_spouse_amount_claimed
     produces:
       output: ca-qc/solidarity_qst_component_amount
   - name: ca/count_by_conditions
@@ -56,12 +79,39 @@ capabilities:
       counts: "1"
     produces:
       output: ca-qc/solidarity_more_than_one_occupant
-  - name: ca-qc/divide_by_count
+  - name: core/times_count
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
     consumes:
       amount: ca-qc/solidarity_housing_multiple_amount
+      count: ca-qc/solidarity_spouse
+    produces:
+      output: ca-qc/solidarity_housing_multiple_amount_for_spouse
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/solidarity_housing_multiple_amount
+        - ca-qc/solidarity_housing_multiple_amount_for_spouse
+    produces:
+      output: ca-qc/solidarity_housing_multiple_amount_for_household
+  - name: core/choose_by_count
+    unit: ca/cad
+    consumes:
+      count: ca-qc/solidarity_spouse
+      when_none: ca-qc/solidarity_housing_single_amount
+      when_any: ca-qc/solidarity_housing_couple_amount
+    produces:
+      output: ca-qc/solidarity_housing_unshared_amount
+  - name: ca-qc/divide_by_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_housing_multiple_amount_for_household
       count: ca-qc/solidarity_occupants_lines_33_36
     blank:
       count: "1"
@@ -71,7 +121,7 @@ capabilities:
     unit: ca/cad
     consumes:
       count: ca-qc/solidarity_more_than_one_occupant
-      when_none: ca-qc/solidarity_housing_single_amount
+      when_none: ca-qc/solidarity_housing_unshared_amount
       when_any: ca-qc/solidarity_housing_multiple_amount_per_occupant
     produces:
       output: ca-qc/solidarity_housing_basic_amount
@@ -84,6 +134,43 @@ capabilities:
       count: ca-qc/solidarity_housing_received
     produces:
       output: ca-qc/solidarity_housing_amount
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_housing_child_amount
+      count: ca-qc/solidarity_children
+    produces:
+      output: ca-qc/solidarity_housing_children_amount
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_housing_shared_custody_child_amount
+      count: ca-qc/solidarity_shared_custody_children
+    produces:
+      output: ca-qc/solidarity_housing_shared_custody_children_amount
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/solidarity_housing_children_amount
+        - ca-qc/solidarity_housing_shared_custody_children_amount
+    produces:
+      output: ca-qc/solidarity_housing_child_supplement
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_housing_child_supplement
+      count: ca-qc/solidarity_housing_received
+    produces:
+      output: ca-qc/solidarity_housing_child_supplement_claimed
   - name: core/sum
     unit: ca/cad
     params:
@@ -92,5 +179,6 @@ capabilities:
       parts:
         - ca-qc/solidarity_qst_component_amount
         - ca-qc/solidarity_housing_amount
+        - ca-qc/solidarity_housing_child_supplement_claimed
     produces:
       output: ca-qc/solidarity_maximum_before_reduction

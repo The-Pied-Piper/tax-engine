@@ -79,6 +79,7 @@ FORM_PART = "capabilities: []\n"
 FORM = "ca-qc/schedule_6"
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse_line_38101"
 # The Quebec kind of each printed line (every `ca/cwb_*` kind of the shared form, as `ca-qc/cwb_*`).
 LINES = {
     "17": "ca-qc/cwb_base_amount_line_17",
@@ -100,6 +101,7 @@ def schedule_6(
     dependant: int | None = None,
     spouse: int | None = None,
     partner: str | None = None,
+    line_38101: int | None = None,
 ) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
@@ -107,6 +109,8 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     if spouse is not None:
         given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
+    if line_38101 is not None:
+        given.append(Artifact(quebec_kinds().kind(ELIGIBLE_SPOUSE), line_38101))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
     worksheets = take_home_service(
@@ -395,3 +399,22 @@ def test_a_partner_is_ignored_without_an_eligible_spouse(
 
     assert figure(sheet, "25") == D("5664.95")
     assert figure(sheet, "28") == D("2679.07")
+
+
+@pytest.mark.parametrize(
+    ("line_38101", "expected"),
+    [
+        # Line 17: $3,600 with an eligible spouse, $2,400 without. A spouse or common-law partner
+        # who is not an eligible spouse (line 38101 answered no) gives the second; a blank line
+        # 38101 follows the T1 answer.
+        (0, "2400.00"),
+        (1, "3600.00"),
+        (None, "3600.00"),
+    ],
+)
+def test_line_38101_decides_the_base_amount_of_a_filer_with_a_spouse(
+    take_home_service: TakeHomeService, line_38101: int | None, expected: str
+) -> None:
+    sheet = schedule_6(take_home_service, "20000", spouse=1, line_38101=line_38101)
+
+    assert figure(sheet, "17") == D(expected)
