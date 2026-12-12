@@ -46,44 +46,23 @@ def _load(name: str) -> dict[str, Any]:
     return part
 
 
-@pytest.mark.parametrize("line", ["14", "15"])
-def test_the_product_is_one_multiply_step_on_the_form(line: str) -> None:
+@pytest.mark.parametrize("line", LINES)
+def test_the_product_is_one_times_count_step_on_the_form(line: str) -> None:
     number, amount, out = LINES[line]
 
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
         "capabilities": [
             {
-                "name": "core/multiply",
+                "name": "core/times_count",
                 "reference": f"{line} box B",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca-mb/cent_rounding"},
                 "consumes": {
-                    "multiplicand": f"ca-mb/mb479_{number}_line_{line}",
-                    "multiplier": f"ca-mb/{amount}",
+                    "amount": f"ca-mb/{amount}",
+                    "count": f"ca-mb/mb479_{number}_line_{line}",
                 },
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
-            }
-        ],
-    }
-
-
-def test_the_line_16_product_is_one_times_count_step_on_the_form() -> None:
-    number, amount, out = LINES["16"]
-
-    assert _load("mb479_line_16.yaml") == {
-        "form": FORM,
-        "capabilities": [
-            {
-                "name": "core/times_count",
-                "reference": "16 box B",
-                "unit": "ca/cad",
-                "params": {"rounding": "ca-mb/cent_rounding"},
-                "consumes": {
-                    "amount": f"ca-mb/{amount}",
-                    "count": f"ca-mb/mb479_{number}_line_16",
-                },
-                "produces": {"output": f"ca-mb/mb479_{out}_line_16"},
             }
         ],
     }
@@ -132,12 +111,11 @@ def test_the_input_part_declares_only_the_optional_number_defaulting_to_0(line: 
 @pytest.mark.parametrize("line", LINES)
 def test_each_kind_is_a_registered_non_negative_kind(line: str) -> None:
     number, amount, out = LINES[line]
-    # Line 16 counts children, so its number is a whole-number count kind.
-    number_kind: type[ArtifactKind[Any]] = CountKind if line == "16" else AmountKind
+    # Box A counts people or claims, so its number is a whole-number count kind.
     declared: dict[str, tuple[ArtifactKind[Any], type[ArtifactKind[Any]]]] = {
         f"ca-mb/mb479_{number}_line_{line}": (
             getattr(mb_catalog, f"MB479_{number.upper()}_LINE_{line}"),
-            number_kind,
+            CountKind,
         ),
         f"ca-mb/{amount}": (
             getattr(mb_catalog, f"MB479_{out.upper()}_AMOUNT_LINE_{line}"),
