@@ -1,22 +1,36 @@
 # Form NS428 (CRA 5003-C) line 72 and line 61970: "Reduction for spouse or common-law partner Claim
 # $300". The guide (5003-PC): "Claim $300 if you had a spouse or common-law partner on December 31,
-# 2025." One core/amount_by_band step over line 12 (`ca-ns/ns428_spouse_income_line_12`), which is a
-# figure exactly when a partner net income is given and is at least $874 then: the
-# `ca-ns/low_income_reduction_spouse_gate` dataset gives the printed 300 for any figure above 0. A
-# request that gives no partner net income leaves line 12 blank, which is no claim: the blank is
-# read as 0, so line 72 is 0.00 (a blank line on the paper form).
+# 2025." Built as ca-nl/nl428 line 96 is, with the T1's own answer. Step 1 is a core/first_record_count
+# that reads the T1's checked "spouse or common-law partner on December 31" answer
+# (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`, 1 or 0, a
+# blank read as 0; not a line of the form). Step 2 produces the printed $300 from the
+# `ca-ns/low_income_reduction_spouse` dataset through core/credit_amount; it is not a line of the form
+# either, so it has a plain-words title and no reference. Step 3 is core/times_count: that amount by the answer, so line 72 is $300 with a partner and
+# 0.00 without.
 form:
   name: ca-ns/ns428
 capabilities:
-  - name: core/amount_by_band
+  - name: core/first_record_count
+    title: "Spouse or common-law partner on December 31"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca-ns/ns428_spouse_or_common_law_partner_on_december_31
+  - name: core/credit_amount
+    title: "Printed reduction for a spouse or common-law partner"
+    unit: ca/cad
+    params:
+      amount: ca-ns/low_income_reduction_spouse
+    produces:
+      output: ca-ns/low_income_reduction_spouse
+  - name: core/times_count
     title: "Reduction for spouse or common-law partner"
     reference: "72"
     unit: ca/cad
     params:
-      table: ca-ns/low_income_reduction_spouse_gate
+      rounding: ca-ns/cent_rounding
     consumes:
-      base: ca-ns/ns428_spouse_income_line_12
-    blank:
-      base: "0"
+      amount: ca-ns/low_income_reduction_spouse
+      count: ca-ns/ns428_spouse_or_common_law_partner_on_december_31
     produces:
       output: ca-ns/ns428_low_income_reduction_spouse_line_72

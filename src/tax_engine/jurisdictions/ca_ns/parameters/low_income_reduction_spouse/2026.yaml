@@ -1,12 +1,12 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026) does not print this figure, the Nova Scotia indexation notice read for 2026 does not list it, and the 2026 form is not yet published, so it is unconfirmed.
-# Reduction for spouse or common-law partner gate, 2026 tax year (Form NS428 line 72 and line 61970): the printed $300, taken as printed in 2025.
-family: ca-ns/low_income_reduction_spouse_gate
+# Nova Scotia reduction for a spouse or common-law partner, low-income tax reduction, 2026 tax year
+# (Form NS428 line 72 and line 61970): 300, taken as printed in 2025.
+# The 2026 NS428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-ns/low_income_reduction_spouse
 tax_year: 2026
-kind: amount_by_band
+kind: credit
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt
 rounding: {increment: "0.01", mode: half_up}
-rows:
-  - {over: "0", amount: "0"}
-  - {over: "0.005", amount: "300"}
+amount: "300"

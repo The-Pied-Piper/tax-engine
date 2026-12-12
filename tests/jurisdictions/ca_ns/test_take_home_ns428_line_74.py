@@ -18,13 +18,13 @@ from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
 from tests.kinds import non_negative
 
-PARTNER = "ca/spouse_net_income_line_4"
+PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 
 
 @pytest.mark.parametrize(
     ("given", "line_74"),
-    [({}, "300.00"), ({PARTNER: "5000"}, "600.00"), ({DEPENDANT: "5000"}, "600.00")],
+    [({}, "300.00"), ({PARTNER: "1"}, "600.00"), ({DEPENDANT: "5000"}, "600.00")],
 )
 def test_line_74_adds_lines_71_to_73(tmp_path: Path, given: dict[str, str], line_74: str) -> None:
     assert str(s.line(tmp_path, "70000", s.LINE_74, given)) == line_74

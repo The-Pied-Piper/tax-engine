@@ -460,12 +460,23 @@ LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
 """Basic reduction, NS428 line 71 and line 61950 "Basic reduction Claim $300": the printed $300,
 claimed whole."""
 
+NS428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "ns428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for NS428 line 72: 1 or 0."""
+
+LOW_INCOME_REDUCTION_SPOUSE = AmountKind.declare(
+    CATALOG, "low_income_reduction_spouse", non_negative=True
+)
+"""Reduction for spouse or common-law partner, NS428 line 72 and line 61970 "Reduction for spouse or
+common-law partner Claim $300": the printed $300, the amount claimed with a partner."""
+
 NS428_LOW_INCOME_REDUCTION_SPOUSE_LINE_72 = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_spouse_line_72", non_negative=True
 )
-"""NS428 line 72 and line 61970 "Reduction for spouse or common-law partner Claim $300": the printed
-$300 where a partner net income is given (line 12 is a figure), 0.00 where none is, which is no
-claim."""
+"""NS428 line 72 "Reduction for spouse or common-law partner Claim $300": the printed $300 where the
+filer had a spouse or common-law partner on December 31, 0.00 where not."""
 
 NS428_LOW_INCOME_REDUCTION_DEPENDANT_BEFORE_CHECK_LINE_73 = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_dependant_before_check_line_73", non_negative=True

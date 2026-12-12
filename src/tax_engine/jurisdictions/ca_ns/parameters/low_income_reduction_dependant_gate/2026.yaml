@@ -1,6 +1,7 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026) does not print this figure, the Nova Scotia indexation notice read for 2026 does not list it, and the 2026 form is not yet published, so it is unconfirmed.
-# Reduction for an eligible dependant claimed on line 58160 gate, 2026 tax year (Form NS428 line 73 and line 61990): the printed $300, taken as printed in 2025.
+# Reduction for an eligible dependant claimed on line 58160 gate, 2026 tax year (Form NS428 line
+# 73 and line 61990): the printed $300, taken as printed in 2025.
 family: ca-ns/low_income_reduction_dependant_gate
 tax_year: 2026
 kind: amount_by_band

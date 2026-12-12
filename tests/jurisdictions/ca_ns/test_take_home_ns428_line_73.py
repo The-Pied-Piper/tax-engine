@@ -24,7 +24,7 @@ from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
 from tests.kinds import non_negative
 
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
-PARTNER = "ca/spouse_net_income_line_4"
+PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
 LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
 BEFORE_CHECK = "ca-ns/ns428_low_income_reduction_dependant_before_check_line_73"
 MOST = "ca-ns/ns428_low_income_reduction_dependant_most_line_73"
@@ -46,7 +46,7 @@ def test_line_73_is_300_when_line_16_is_claimed(
 
 
 def test_line_73_is_refused_beside_a_claim_on_line_72(tmp_path: Path) -> None:
-    given = {DEPENDANT: "12617", PARTNER: "30000"}
+    given = {DEPENDANT: "12617", PARTNER: "1"}
 
     with pytest.raises(InputAboveBoundError, match="line_73"):
         s.line(tmp_path, "70000", s.LINE_73, given)
