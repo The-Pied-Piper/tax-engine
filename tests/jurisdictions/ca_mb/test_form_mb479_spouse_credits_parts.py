@@ -18,7 +18,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_mb
 import tax_engine.jurisdictions.ca_mb.catalog as mb_catalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_mb.support import manitoba_kinds
 from tests.kinds import non_negative
 
@@ -92,6 +92,18 @@ def test_line_12_is_one_sum_step_and_the_lump_input_is_gone() -> None:
     assert step["name"] == "core/sum"
     assert step["reference"] == "12"
     assert step["produces"] == {"output": "ca-mb/mb479_spouse_credits_line_12"}
+
+
+def test_the_line_9_claim_and_count_kinds_are_registered_non_negative_kinds() -> None:
+    claim = manitoba_kinds().kind("ca-mb/mb479_basic_credit_spouse_claim_line_9")
+    count = manitoba_kinds().kind("ca-mb/mb479_spouse_or_common_law_partner")
+
+    assert claim is mb_catalog.MB479_BASIC_CREDIT_SPOUSE_CLAIM_LINE_9
+    assert isinstance(claim, AmountKind)
+    assert non_negative(claim)
+    assert count is mb_catalog.MB479_SPOUSE_OR_COMMON_LAW_PARTNER
+    assert isinstance(count, CountKind)
+    assert non_negative(count)
 
 
 @pytest.mark.parametrize(("identifier", "constant"), list(KINDS.items()))
