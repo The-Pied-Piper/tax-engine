@@ -1,9 +1,10 @@
 """NS428 (2025) line 81: line 79 minus line 80, not below zero.
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 81: Line 79 minus
-line 80 (if negative, enter "0")". Line 79 is a copy of line 70, which is line 69 while column 2 is
-deferred . The ticket's figures: 4,835.00 / 14,735.00 / 54,335.00 at salaries of 20,000 /
-30,000 / 70,000.
+line 80 (if negative, enter "0")". Line 79 is a copy of line 70 (the sum of line 69 of
+both columns).
+The ticket's figures: 4,835.00 / 14,735.00 / 54,335.00 at salaries of 20,000 / 30,000 /
+70,000.
 """
 
 from __future__ import annotations
@@ -43,7 +44,7 @@ def test_line_81_is_one_untitled_subtract_not_below_zero() -> None:
             "reference": "81",
             "unit": "ca/cad",
             "params": {"rounding": "ca-ns/cent_rounding"},
-            "consumes": {"amount": s.LINE_69, "less": s.LINE_80},
+            "consumes": {"amount": s.LINE_70, "less": s.LINE_80},
             "produces": {"output": s.LINE_81},
         }
     ]

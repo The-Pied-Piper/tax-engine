@@ -80,10 +80,10 @@ SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non
 (`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
 
 NS428_SPOUSE_NET_INCOME = AmountKind.declare(CATALOG, "ns428_spouse_net_income", non_negative=False)
-"""Spouse's or common-law partner's net income, the figure line 12 compares with $874: a copy of
-Schedule 5 line 4, the one input for that figure, as printed on line 12 "your spouse's or
-common-law partner's net income from line 23600 of their return". Signed because the form prints no
-floor on it; blank where no figure is given."""
+"""Spouse's or common-law partner's net income, the figure line 12 compares with $874 and line 65
+column 2 prints: a copy of Schedule 5 line 4, the one input for that figure, as printed on line 12
+"your spouse's or common-law partner's net income from line 23600 of their return". Signed because
+the form prints no floor on it; blank where no figure is given."""
 
 NS428_SPOUSE_INCOME_LINE_12 = AmountKind.declare(
     CATALOG, "ns428_spouse_income_line_12", non_negative=True
@@ -404,8 +404,8 @@ NS428_NET_INCOME_LINE_65 = AmountKind.declare(
 )
 """Net income, NS428 line 65 column 1 "Net income from line 23600 of the return (or the amount you
 would have entered if the instructions on line 23600 said "if negative, show in brackets")": a
-record total of the T1's net income before its floor, so it can be negative. Column 2 (spouse) is
-deferred."""
+record total of the T1's net income before its floor, so it can be negative. Column 2 (your spouse
+or common-law partner) is `NS428_SPOUSE_NET_INCOME`, the total that line 12 already makes."""
 
 NS428_UCCB_REPAYMENT_LINE_21300 = AmountKind.declare(
     CATALOG, "ns428_uccb_repayment_line_21300", non_negative=True
@@ -452,7 +452,76 @@ NS428_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_69 = AmountKind.declare(
     CATALOG, "ns428_family_income_less_uccb_rdsp_line_69", non_negative=True
 )
 """NS428 line 69 "Line 67 minus line 68 (if negative, enter "0")", column 1. Line 70 adds columns 1
-and 2; with the spouse column deferred line 70 is this figure and has no step."""
+and 2 (`NS428_ADJUSTED_FAMILY_INCOME_LINE_70`)."""
+
+NS428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
+    CATALOG, "ns428_uccb_repayment_line_21300_column_2", non_negative=True
+)
+"""NS428 line 66 column 2 "Your spouse or common-law partner", the part from line 21300 (UCCB
+repayment): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NS428_RDSP_INCOME_REPAYMENT_LINE_23200_COLUMN_2 = AmountKind.declare(
+    CATALOG, "ns428_rdsp_income_repayment_line_23200_column_2", non_negative=True
+)
+"""NS428 line 66 column 2 "Your spouse or common-law partner", the RDSP income repayment included
+on line 23200: an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NS428_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_66 = AmountKind.declare(
+    CATALOG, "ns428_spouse_uccb_rdsp_repayments_line_66", non_negative=True
+)
+"""UCCB and RDSP repayments, NS428 line 66 column 2 "Your spouse or common-law partner" "Total of
+the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered
+disability savings plan (RDSP) income repayment (included on line 23200 of the return)": the sum of
+the two partner inputs, each left out read as 0."""
+
+NS428_SPOUSE_FAMILY_INCOME_LINE_67 = AmountKind.declare(
+    CATALOG, "ns428_spouse_family_income_line_67", non_negative=False
+)
+"""NS428 line 67 column 2 "Your spouse or common-law partner" "Line 65 plus line 66": the partner's
+net income plus the partner's UCCB and RDSP repayments. Signed like line 65; a missing partner
+net income is read as 0."""
+
+NS428_UCCB_INCOME_LINE_11700_COLUMN_2 = AmountKind.declare(
+    CATALOG, "ns428_uccb_income_line_11700_column_2", non_negative=True
+)
+"""NS428 line 68 column 2 "Your spouse or common-law partner", the part from line 11700 (UCCB
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NS428_RDSP_INCOME_LINE_12500_COLUMN_2 = AmountKind.declare(
+    CATALOG, "ns428_rdsp_income_line_12500_column_2", non_negative=True
+)
+"""NS428 line 68 column 2 "Your spouse or common-law partner", the part from line 12500 (RDSP
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NS428_SPOUSE_UCCB_RDSP_INCOME_LINE_68 = AmountKind.declare(
+    CATALOG, "ns428_spouse_uccb_rdsp_income_line_68", non_negative=True
+)
+"""UCCB and RDSP income, NS428 line 68 column 2 "Your spouse or common-law partner" "Total of the
+UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)": the sum of
+the two partner inputs, each left out read as 0."""
+
+NS428_SPOUSE_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_69 = AmountKind.declare(
+    CATALOG, "ns428_spouse_family_income_less_uccb_rdsp_line_69", non_negative=True
+)
+"""NS428 line 69 column 2 "Your spouse or common-law partner" "Line 67 minus line 68 (if negative,
+enter "0")".
+
+Not triggered without a partner: it is 0, and line 70 adds it."""
+
+NS428_ADJUSTED_FAMILY_INCOME_LINE_70 = AmountKind.declare(
+    CATALOG, "ns428_adjusted_family_income_line_70", non_negative=True
+)
+"""Adjusted family income, NS428 line 70 "Add the amounts from line 69 of columns 1 and 2. Enter
+this amount on line 79": line 69 of column 1 plus line 69 of column 2, which is 0 when no partner is
+given. Line 79 is a copy of it and line 81 reads it."""
 
 LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
     CATALOG, "low_income_reduction_basic", non_negative=True
