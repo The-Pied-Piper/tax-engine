@@ -90,12 +90,13 @@ def test_the_spouse_column_mirrors_the_form_lines_30_to_49() -> None:
     }
     work_income, counting = _steps("schedule_p_line_49.yaml")
     assert work_income["name"] == "core/subtract"
-    assert work_income["reference"] == "49"
+    assert work_income["reference"] is None
     assert work_income["consumes"] == {
         "amount": "ca-qc/schedule_p_spouse_line_38",
         "less": "ca-qc/schedule_p_spouse_line_42",
     }
     assert counting["name"] == "core/times_count"
+    assert counting["reference"] == "49"
     assert counting["consumes"] == {
         "amount": "ca-qc/schedule_p_spouse_work_income_entered_line_49",
         "count": FLAG,

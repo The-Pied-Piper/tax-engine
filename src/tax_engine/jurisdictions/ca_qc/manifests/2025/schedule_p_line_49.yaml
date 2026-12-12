@@ -10,7 +10,6 @@ form:
 capabilities:
   - name: core/subtract
     title: "Work income, spouse (entered)"
-    reference: "49"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
@@ -23,6 +22,7 @@ capabilities:
       output: ca-qc/schedule_p_spouse_work_income_entered_line_49
   - name: core/times_count
     title: "Work income, spouse"
+    reference: "49"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
