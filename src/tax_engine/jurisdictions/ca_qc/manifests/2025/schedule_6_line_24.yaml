@@ -1,11 +1,12 @@
 # Schedule 6 (5005-S6, 2025) line 24: "If you did not have an eligible spouse or an eligible
 # dependant, enter $14,170.05. If you had an eligible spouse but did not have an eligible dependant,
 # enter $21,787.19. If you had an eligible dependant but did not have an eligible spouse, enter
-# $14,341.56. If you had both an eligible spouse and an eligible dependant, enter $22,007.75." The
-# spouse columns are left out (owner ruling, 19 Nov 2026), so the two printed figures that apply are
-# $14,170.05 and $14,341.56. Each is a dataset figure claimed whole by core/credit_amount;
-# core/choose_by_count picks the $14,341.56 when the checked answer of line 38100 is 1, else the
-# $14,170.05. No salary reaches this line. Line 25 subtracts it from line 23.
+# $14,341.56. If you had both an eligible spouse and an eligible dependant, enter $22,007.75." Each
+# printed figure is a dataset figure claimed whole by core/credit_amount. Two core/choose_by_count
+# steps choose by the checked answer of line 38100, one for a filer with no eligible spouse and one
+# for a filer with an eligible spouse, and the third, by the eligible spouse
+# (`ca-qc/cwb_eligible_spouse`, from schedule_6_eligible_spouse.yaml), is line 24. No salary reaches this
+# line. Line 25 subtracts it from line 23.
 form:
   name: ca-qc/schedule_6
 capabilities:
@@ -23,13 +24,45 @@ capabilities:
       amount: ca-qc/cwb_reduction_threshold_with_eligible_dependant
     produces:
       output: ca-qc/cwb_reduction_threshold_with_eligible_dependant
+  - name: core/credit_amount
+    title: "Reduction threshold with an eligible spouse"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_reduction_threshold_with_eligible_spouse
+    produces:
+      output: ca-qc/cwb_reduction_threshold_with_eligible_spouse
+  - name: core/credit_amount
+    title: "Reduction threshold with an eligible spouse and an eligible dependant"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_reduction_threshold_with_eligible_spouse_and_dependant
+    produces:
+      output: ca-qc/cwb_reduction_threshold_with_eligible_spouse_and_dependant
   - name: core/choose_by_count
-    title: "Reduction threshold"
-    reference: "24"
+    title: "Reduction threshold with no eligible spouse"
     unit: ca/cad
     consumes:
       count: ca-qc/cwb_eligible_dependant_checked_line_38100
       when_none: ca-qc/cwb_reduction_threshold
       when_any: ca-qc/cwb_reduction_threshold_with_eligible_dependant
+    produces:
+      output: ca-qc/cwb_reduction_threshold_without_eligible_spouse
+  - name: core/choose_by_count
+    title: "Reduction threshold for an eligible spouse"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      when_none: ca-qc/cwb_reduction_threshold_with_eligible_spouse
+      when_any: ca-qc/cwb_reduction_threshold_with_eligible_spouse_and_dependant
+    produces:
+      output: ca-qc/cwb_reduction_threshold_for_eligible_spouse
+  - name: core/choose_by_count
+    title: "Reduction threshold"
+    reference: "24"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_spouse
+      when_none: ca-qc/cwb_reduction_threshold_without_eligible_spouse
+      when_any: ca-qc/cwb_reduction_threshold_for_eligible_spouse
     produces:
       output: ca-qc/cwb_reduction_threshold_line_24

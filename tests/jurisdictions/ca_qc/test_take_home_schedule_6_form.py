@@ -1,27 +1,28 @@
 """Quebec's own Schedule 6 (5005-S6, 2025) as a form part set, `ca-qc/schedule_6`: its declaration
 and the parts that differ from the shared federal `ca/schedule_6`.
 
-Quebec prints the form with four columns, so lines 19, 21 and 24 are `core/choose_by_count` steps
-over the checked answer of line 38100 between the two printed figures that apply to a filer without
-a spouse (each read through its own dataset: `core/rate_figure` for the rate, `core/credit_amount`
-for the amounts), and line 20 multiplies by the chosen rate (`core/multiply_by_rate`, rounded
-half-up to the cent). Lines 17 and 26 print the same figure for a filer with a dependant and no
-spouse, so they stay the existing datasets. Line 14 (secondary earner exemption) needs an eligible
-spouse and is left out with the spouse lines (owner ruling, 19 Nov 2026), so its optional input is
-not declared. The figures that the lines produce are pinned in `end_to_end/test_schedule_6.py`.
+Quebec prints the form with four columns, so lines 19, 21 and 24 are two `core/choose_by_count`
+steps over the checked answer of line 38100 (one for a filer with no eligible spouse, one for a
+filer with one) and a third over the eligible spouse (each figure read through its own dataset:
+`core/rate_figure` for the rate, `core/credit_amount` for the amounts); line 17 chooses by the
+eligible spouse alone, and line 20 multiplies by the chosen rate (`core/multiply_by_rate`, rounded
+half-up to the cent). Line 26 prints one rate, so it stays the existing dataset. Line 14 (secondary
+earner exemption) needs the spouse's income and is left out (owner ruling, 19 Nov 2026), so its
+optional input is not declared. The figures that the lines produce are pinned in
+`end_to_end/test_schedule_6.py`.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-import pytest
 import yaml
 
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS
 
 FORM = "ca-qc/schedule_6"
 CHECKED = "ca-qc/cwb_eligible_dependant_checked_line_38100"
+SPOUSE = "ca-qc/cwb_eligible_spouse"
 SHAPE_KEYS = ("name", "reference", "params", "consumes", "produces")
 
 
@@ -54,33 +55,84 @@ def test_line_14_has_no_part_and_declares_no_input() -> None:
     assert "ca-qc/cwb_secondary_earner_exemption" not in declared
 
 
-def test_line_19_chooses_37_3_percent_or_20_percent() -> None:
-    assert _steps("schedule_6_line_19.yaml") == [
+def _figure(family: str) -> dict[str, Any]:
+    return {
+        "name": "core/credit_amount",
+        "reference": None,
+        "params": {"amount": f"ca-qc/{family}"},
+        "consumes": None,
+        "produces": {"output": f"ca-qc/{family}"},
+    }
+
+
+def _rate(family: str) -> dict[str, Any]:
+    return {**_figure(family), "name": "core/rate_figure", "params": {"rate": f"ca-qc/{family}"}}
+
+
+def _choice(
+    count: str, when_none: str, when_any: str, output: str, reference: str | None = None
+) -> dict[str, Any]:
+    return {
+        "name": "core/choose_by_count",
+        "reference": reference,
+        "params": None,
+        "consumes": {"count": count, "when_none": when_none, "when_any": when_any},
+        "produces": {"output": output},
+    }
+
+
+def test_the_eligible_spouse_is_the_t1s_checked_spouse_answer() -> None:
+    assert _steps("schedule_6_eligible_spouse.yaml") == [
         {
-            "name": "core/rate_figure",
+            "name": "core/first_record_count",
             "reference": None,
-            "params": {"rate": "ca-qc/cwb_rate"},
-            "consumes": None,
-            "produces": {"output": "ca-qc/cwb_rate"},
-        },
-        {
-            "name": "core/rate_figure",
-            "reference": None,
-            "params": {"rate": "ca-qc/cwb_rate_with_eligible_dependant"},
-            "consumes": None,
-            "produces": {"output": "ca-qc/cwb_rate_with_eligible_dependant"},
-        },
-        {
-            "name": "core/choose_by_count",
-            "reference": "19",
             "params": None,
             "consumes": {
-                "count": CHECKED,
-                "when_none": "ca-qc/cwb_rate",
-                "when_any": "ca-qc/cwb_rate_with_eligible_dependant",
+                "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
             },
-            "produces": {"output": "ca-qc/cwb_rate_line_19"},
-        },
+            "produces": {"output": SPOUSE},
+        }
+    ]
+
+
+def test_line_17_chooses_2400_or_3600_by_the_eligible_spouse() -> None:
+    assert _steps("schedule_6_line_17.yaml") == [
+        _figure("cwb_base_amount"),
+        _figure("cwb_base_amount_with_eligible_spouse"),
+        _choice(
+            SPOUSE,
+            "ca-qc/cwb_base_amount",
+            "ca-qc/cwb_base_amount_with_eligible_spouse",
+            "ca-qc/cwb_base_amount_line_17",
+            "17",
+        ),
+    ]
+
+
+def test_line_19_chooses_among_the_three_printed_rates() -> None:
+    assert _steps("schedule_6_line_19.yaml") == [
+        _rate("cwb_rate"),
+        _rate("cwb_rate_with_eligible_dependant"),
+        _rate("cwb_rate_with_eligible_spouse_and_dependant"),
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_rate",
+            "ca-qc/cwb_rate_with_eligible_dependant",
+            "ca-qc/cwb_rate_without_eligible_spouse",
+        ),
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_rate",
+            "ca-qc/cwb_rate_with_eligible_spouse_and_dependant",
+            "ca-qc/cwb_rate_with_eligible_spouse",
+        ),
+        _choice(
+            SPOUSE,
+            "ca-qc/cwb_rate_without_eligible_spouse",
+            "ca-qc/cwb_rate_with_eligible_spouse",
+            "ca-qc/cwb_rate_line_19",
+            "19",
+        ),
     ]
 
 
@@ -99,46 +151,31 @@ def test_line_20_multiplies_line_18_by_line_19() -> None:
     ]
 
 
-@pytest.mark.parametrize(
-    ("part", "line", "family", "kind"),
-    [
-        (
-            "schedule_6_line_24.yaml",
-            "24",
-            "cwb_reduction_threshold",
-            "cwb_reduction_threshold_line_24",
+def test_line_24_chooses_among_the_four_printed_thresholds() -> None:
+    assert _steps("schedule_6_line_24.yaml") == [
+        _figure("cwb_reduction_threshold"),
+        _figure("cwb_reduction_threshold_with_eligible_dependant"),
+        _figure("cwb_reduction_threshold_with_eligible_spouse"),
+        _figure("cwb_reduction_threshold_with_eligible_spouse_and_dependant"),
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_reduction_threshold",
+            "ca-qc/cwb_reduction_threshold_with_eligible_dependant",
+            "ca-qc/cwb_reduction_threshold_without_eligible_spouse",
         ),
-    ],
-)
-def test_lines_21_and_24_choose_the_printed_amount_by_the_answer(
-    part: str, line: str, family: str, kind: str
-) -> None:
-    assert _steps(part) == [
-        {
-            "name": "core/credit_amount",
-            "reference": None,
-            "params": {"amount": f"ca-qc/{family}"},
-            "consumes": None,
-            "produces": {"output": f"ca-qc/{family}"},
-        },
-        {
-            "name": "core/credit_amount",
-            "reference": None,
-            "params": {"amount": f"ca-qc/{family}_with_eligible_dependant"},
-            "consumes": None,
-            "produces": {"output": f"ca-qc/{family}_with_eligible_dependant"},
-        },
-        {
-            "name": "core/choose_by_count",
-            "reference": line,
-            "params": None,
-            "consumes": {
-                "count": CHECKED,
-                "when_none": f"ca-qc/{family}",
-                "when_any": f"ca-qc/{family}_with_eligible_dependant",
-            },
-            "produces": {"output": f"ca-qc/{kind}"},
-        },
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_reduction_threshold_with_eligible_spouse",
+            "ca-qc/cwb_reduction_threshold_with_eligible_spouse_and_dependant",
+            "ca-qc/cwb_reduction_threshold_for_eligible_spouse",
+        ),
+        _choice(
+            SPOUSE,
+            "ca-qc/cwb_reduction_threshold_without_eligible_spouse",
+            "ca-qc/cwb_reduction_threshold_for_eligible_spouse",
+            "ca-qc/cwb_reduction_threshold_line_24",
+            "24",
+        ),
     ]
 
 
@@ -151,37 +188,34 @@ def test_line_21_chooses_the_printed_maximum_then_applies_the_age_19_test() -> N
             "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
             "produces": {"output": "ca-qc/cwb_age_19_or_older"},
         },
-        {
-            "name": "core/credit_amount",
-            "reference": None,
-            "params": {"amount": "ca-qc/cwb_maximum"},
-            "consumes": None,
-            "produces": {"output": "ca-qc/cwb_maximum"},
-        },
-        {
-            "name": "core/credit_amount",
-            "reference": None,
-            "params": {"amount": "ca-qc/cwb_maximum_with_eligible_dependant"},
-            "consumes": None,
-            "produces": {"output": "ca-qc/cwb_maximum_with_eligible_dependant"},
-        },
-        {
-            "name": "core/choose_by_count",
-            "reference": None,
-            "params": None,
-            "consumes": {
-                "count": CHECKED,
-                "when_none": "ca-qc/cwb_maximum",
-                "when_any": "ca-qc/cwb_maximum_with_eligible_dependant",
-            },
-            "produces": {"output": "ca-qc/cwb_maximum_claim"},
-        },
+        _figure("cwb_maximum"),
+        _figure("cwb_maximum_with_eligible_dependant"),
+        _figure("cwb_maximum_with_eligible_spouse"),
+        _figure("cwb_maximum_with_eligible_spouse_and_dependant"),
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_maximum",
+            "ca-qc/cwb_maximum_with_eligible_dependant",
+            "ca-qc/cwb_maximum_claim",
+        ),
+        _choice(
+            CHECKED,
+            "ca-qc/cwb_maximum_with_eligible_spouse",
+            "ca-qc/cwb_maximum_with_eligible_spouse_and_dependant",
+            "ca-qc/cwb_maximum_claim_with_eligible_spouse",
+        ),
+        _choice(
+            SPOUSE,
+            "ca-qc/cwb_maximum_claim",
+            "ca-qc/cwb_maximum_claim_with_eligible_spouse",
+            "ca-qc/cwb_maximum_chosen",
+        ),
         {
             "name": "core/times_count",
             "reference": "21",
             "params": {"rounding": "ca-qc/cent_rounding"},
             "consumes": {
-                "amount": "ca-qc/cwb_maximum_claim",
+                "amount": "ca-qc/cwb_maximum_chosen",
                 "count": "ca-qc/cwb_age_19_or_older",
             },
             "produces": {"output": "ca-qc/cwb_maximum_line_21"},

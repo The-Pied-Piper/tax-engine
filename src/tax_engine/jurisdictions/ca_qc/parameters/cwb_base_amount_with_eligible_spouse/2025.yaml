@@ -1,0 +1,9 @@
+# Quebec Schedule 6 (5005-S6, 2025 edition) line 17: Line 17: If you had an eligible spouse or you had both an eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.
+# The printed $3,600 for a filer with an eligible spouse, with or without an eligible dependant, claimed whole; line 17 chooses it when the filer had an eligible spouse. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca-qc/cwb_base_amount_with_eligible_spouse
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "3600"
