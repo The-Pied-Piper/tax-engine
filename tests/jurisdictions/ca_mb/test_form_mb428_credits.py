@@ -35,6 +35,7 @@ EXPORTS = [
     "ca-mb/mb428_non_refundable_credits_line_57",
     "ca-mb/worksheet_mb428_age_amount_line_4",
     "ca-mb/mb428_age_amount_claimed_line_10",
+    "ca-mb/mb428_eligible_dependant_amount_line_16",
 ]
 
 
