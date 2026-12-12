@@ -1,0 +1,22 @@
+# Form NS428 (CRA 5003-C) line 72 and line 61970: "Reduction for spouse or common-law partner Claim
+# $300". The guide (5003-PC): "Claim $300 if you had a spouse or common-law partner on December 31,
+# 2025." One core/amount_by_band step over line 12 (`ca-ns/ns428_spouse_income_line_12`), which is a
+# figure exactly when a partner net income is given and is at least $874 then: the
+# `ca-ns/low_income_reduction_spouse_gate` dataset gives the printed 300 for any figure above 0. A
+# request that gives no partner net income leaves line 12 blank, which is no claim: the blank is
+# read as 0, so line 72 is 0.00 (a blank line on the paper form).
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/amount_by_band
+    title: "Reduction for spouse or common-law partner"
+    reference: "72"
+    unit: ca/cad
+    params:
+      table: ca-ns/low_income_reduction_spouse_gate
+    consumes:
+      base: ca-ns/ns428_spouse_income_line_12
+    blank:
+      base: "0"
+    produces:
+      output: ca-ns/ns428_low_income_reduction_spouse_line_72

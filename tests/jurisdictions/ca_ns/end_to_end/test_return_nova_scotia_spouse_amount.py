@@ -104,3 +104,20 @@ def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
 def test_a_partner_net_income_with_a_fraction_of_a_cent_is_refused(partner: str) -> None:
     with pytest.raises(SubCentAmountError, match="ca/spouse_net_income_line_4 must be in whole"):
         _sheets("70000", partner)
+
+
+def test_a_partner_adds_the_300_reduction_to_the_low_income_reduction() -> None:
+    """Hand-computed at a salary of 20,000: line 74 is 300.00 (line 71) plus 300.00 (line 72), so
+    line 76 is 600.00; line 83 is 241.75, so line 84 is 600.00 less 241.75, 358.25, where the basic
+    reduction alone gives 58.25."""
+    kinds = artifact_kinds()
+    (with_partner,) = _sheets("20000", "0")["ca-ns/ns428"]
+    (alone,) = _sheets("20000", None)["ca-ns/ns428"]
+
+    assert with_partner.get(kinds.kind("ca-ns/ns428_low_income_reduction_line_74")).value == D(
+        "600.00"
+    )
+    assert with_partner.get(kinds.kind("ca-ns/ns428_low_income_reduction_line_84")).value == D(
+        "358.25"
+    )
+    assert alone.get(kinds.kind("ca-ns/ns428_low_income_reduction_line_84")).value == D("58.25")
