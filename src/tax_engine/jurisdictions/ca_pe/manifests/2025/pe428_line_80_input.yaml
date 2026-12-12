@@ -1,15 +1,18 @@
-# PE428 (2025) line 80's input, which a salary-only caller does not give.
-# Line 80: "Line 80: Number of dependent children (do not include a child on line 63410) Line 60999
-# multiplied by $300 =" (Form PE428, CRA 5002-C). A salary-only single filer has no dependent
-# children to claim, so the line is taken as one optional input (the reduction in dollars, as the
-# box on the form), never hardcoded to 0. A request that leaves the line out is read as blank; the
-# step that reads line 80 (line 81) reads that blank as 0.
+# PE428 (2025) line 80's input, the number of dependent children. Form PE428 (CRA 5002-C): "Number
+# of dependent children (do not include a child on line 63410) Line 60999 multiplied by $300 =".
+# The line has two boxes: the number (box A, the input here) and the multiplied result (box B, the
+# step in pe428_line_80.yaml). The form does not name them; "box A" and "box B" are the owner's
+# naming, as on MB479 line 16. A salary-only caller has none, so a request that leaves the line out
+# is read as 0 (the input's own default), and the step multiplies it. The filer gives the count the
+# form asks for, one that leaves out a child on line 63410; the engine does not subtract. The
+# heading above the line, "Reduction for dependent children born in 2007 or later", says whom the
+# count is of and is part of the printed basis shown with the box.
 form:
   name: ca-pe/pe428
 inputs:
-  - name: ca-pe/pe428_reduction_for_dependent_children_line_80
-    reference: "80"
-    unit: ca/cad
+  - name: ca-pe/pe428_dependent_children_number_line_80
+    title: "Number of dependent children"
+    reference: "80 box A"
     required: false
-    default: null
-    basis: 'Line 80: Number of dependent children (do not include a child on line 63410) Line 60999 multiplied by $300 ='
+    default: "0"
+    basis: 'Reduction for dependent children born in 2007 or later. Line 80: Number of dependent children (do not include a child on line 63410)'

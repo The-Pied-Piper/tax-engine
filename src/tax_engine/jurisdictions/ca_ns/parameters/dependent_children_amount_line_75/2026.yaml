@@ -1,0 +1,14 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the Nova Scotia indexation notice read for 2026 does not list this figure and the 2026 form is not yet published, so it is unconfirmed.
+# Nova Scotia low-income tax reduction, amount for each dependent child, 2026 tax year (Form NS428
+# line 75): "Number of dependent children (do not include a child claimed on line 73) Line 60999
+# multiplied by $165 =". The printed $165 is the amount for each child counted in the box above it,
+# claimed whole, so it takes the credit kind. Line 75 is a dollars-and-cents box, so the amount
+# rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/dependent_children_amount_line_75
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "165"

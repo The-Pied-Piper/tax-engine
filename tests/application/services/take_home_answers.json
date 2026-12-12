@@ -2707,7 +2707,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 117
+    "lines": 121
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2726,7 +2726,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "5bbb164f1c74e25b803ec455eb0ed097a8892224dfa22f4618ef8df8d7ec916d"
+  "trace_sha256": "b82ad40d0e56a49ca3d2ef0f50e56f63f34f17af54d1016f081e2f5fa2e30c33"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2913,7 +2913,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 117
+    "lines": 121
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2932,7 +2932,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "14cc0b2cc5ac547971798211ac378bda5d3ef4f9721c049b2e309b69f4ce5bb9"
+  "trace_sha256": "c04d313e90bf999535f553b9eb550b0885920468fe071f16a11b7578ebbfebe7"
  },
  {
   "jurisdiction": "CA-NS",
@@ -4003,7 +4003,7 @@
    },
    {
     "form": "ca-pe/pe428",
-    "lines": 110
+    "lines": 112
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -4026,7 +4026,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "66d8f17a77d13d384f0511c861d5ca622116d86bb873a39b7d78489b0e009de6"
+  "trace_sha256": "25e1e41742fda037364264b134327cb9575f52b0fdc9f5d35b3f8bd7125e59b6"
  },
  {
   "jurisdiction": "CA-PE",
@@ -4209,7 +4209,7 @@
    },
    {
     "form": "ca-pe/pe428",
-    "lines": 110
+    "lines": 112
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -4232,7 +4232,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "39981382875d35d9f891650074b7651de5d3c2384da58fa9f10f2d4cde889454"
+  "trace_sha256": "e493ff41820cd783bc6ee7a64ee749725e48965fc167a8c1c7e61b0de9294e68"
  },
  {
   "jurisdiction": "CA-PE",
