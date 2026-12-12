@@ -32,7 +32,7 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
-from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
@@ -43,10 +43,10 @@ from tax_engine.jurisdictions.ca_mb.catalog import (
     MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
-    MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13,
 )
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.support import (
+    MB428_LINE_16_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -70,7 +70,8 @@ PARTS = (
     MB_PARTS / "mb479_line_28.yaml",
     MB_PARTS / "mb479_line_7.yaml",
     MB_PARTS / "mb479_line_8.yaml",
-    MB_PARTS / "mb479_line_17_inputs.yaml",
+    MB_PARTS / "mb479_line_13.yaml",
+    MB428_LINE_16_STUB,
     MB_PARTS / "mb479_line_12_inputs.yaml",
     MB_PARTS / "mb479_line_12.yaml",
     *(
@@ -83,16 +84,16 @@ PARTS = (
 FORM_NAME = "ca-mb/mb479"
 KIND = "ca-mb/mb479_total_credits_line_17"
 BASIC = "ca-mb/mb479_basic_credit_line_7"
-INPUTS = (
+INPUTS: tuple[ArtifactKind[Any], ...] = (
     MB479_BASIC_CREDIT_SPOUSE_LINE_9,
-    MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
     MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
 )
 SPOUSE_CREDITS = "ca-mb/mb479_spouse_credits_line_12"
 AGE_CREDIT = "ca-mb/mb479_age_credit_line_8"
-INPUT_NAMES = ["ca-mb/mb479_eligible_dependant_credit_line_13"]
+DEPENDANT_CREDIT = "ca-mb/mb479_eligible_dependant_credit_line_13"
+LINE_16 = "ca-mb/mb428_eligible_dependant_amount_line_16"
 PRODUCT_NAMES = [
     "ca-mb/mb479_disability_credit_line_14",
     "ca-mb/mb479_disabled_dependants_credit_line_15",
@@ -119,7 +120,6 @@ SALARIES = ["10000", "200000"]
 # One value per input, in INPUTS order, each alone: the credit it adds to the basic 195.00. The last
 # three are counts (2 disability claims is 226.00, 2 disabled dependants 124.00, 2 children 52.00).
 ALONE = [
-    ("195", "390.00"),
     ("195", "390.00"),
     ("2", "421.00"),
     ("2", "319.00"),
@@ -173,21 +173,21 @@ def test_line_17_adds_each_input_alone_to_the_basic_credit(
     value, expected = case
     sheet = _sheet(
         tmp_path,
-        Artifact(INPUTS[index], D(value)),
+        Artifact(INPUTS[index], INPUTS[index].value_type(value)),
     )
 
     assert _total(sheet) == D(expected)
 
 
-def test_line_17_adds_all_five_inputs_and_the_basic_credit(tmp_path: Path) -> None:
-    values = [D(value) for value, _ in ALONE]
+def test_line_17_adds_all_four_inputs_and_the_basic_credit(tmp_path: Path) -> None:
+    values = [kind.value_type(value) for kind, (value, _) in zip(INPUTS, ALONE, strict=True)]
     sheet = _sheet(
         tmp_path,
         *(Artifact(kind, value) for kind, value in zip(INPUTS, values, strict=True)),
     )
 
-    # 195.00 + 195 + 195 + 2 x 113 + 2 x 62 + 2 x 26
-    assert _total(sheet) == D("987.00")
+    # 195.00 + 195 + 2 x 113 + 2 x 62 + 2 x 26
+    assert _total(sheet) == D("792.00")
 
 
 @pytest.mark.parametrize(
@@ -207,20 +207,41 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    # Five inputs of line 17, and three more of the lines 22 and 28 parts that line 7 now needs
-    # (line 20 and line 21 in the line 22 sum, line 21 in the line 28 subtraction).
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
+    # Four inputs of line 17, line 16 of MB428 and line 9 (again) read as 0.00 by line 13, and three
+    # more of the lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22
+    # sum, line 21 in the line 28 subtraction).
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 9
+
+
+@pytest.mark.parametrize(
+    ("line_16", "credit"), [("9134", "195.00"), ("0.01", "195.00"), ("0", "0.00")]
+)
+def test_line_13_is_the_printed_claim_when_mb428_line_16_is_above_0(
+    tmp_path: Path, line_16: str, credit: str
+) -> None:
+    sheet = _sheet(tmp_path, Artifact(manitoba_kinds().kind(LINE_16), D(line_16)))
+
+    assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D(credit)
+    assert _total(sheet) == D("195.00") + D(credit)
+
+
+def test_line_13_is_0_when_the_spouse_basic_credit_of_line_9_is_claimed(tmp_path: Path) -> None:
+    sheet = _sheet(
+        tmp_path,
+        Artifact(manitoba_kinds().kind(LINE_16), D("9134")),
+        Artifact(MB479_BASIC_CREDIT_SPOUSE_LINE_9, D("195")),
+    )
+
+    assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D("0.00")
+    assert _total(sheet) == D("390.00")
 
 
 def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> None:
-    sheet = _sheet(
-        tmp_path,
-        Artifact(MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13, D("195")),
-    )
+    sheet = _sheet(tmp_path, Artifact(manitoba_kinds().kind(LINE_16), D("9134")))
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 7
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
 
 
 def _part() -> dict[str, Any]:
@@ -242,7 +263,6 @@ def test_the_part_names_the_form_and_has_one_total_credits_sum_step() -> None:
         "unit",
         "params",
         "consumes",
-        "blank",
         "produces",
     ]
     assert step == {
@@ -251,8 +271,9 @@ def test_the_part_names_the_form_and_has_one_total_credits_sum_step() -> None:
         "reference": "17",
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
-        "consumes": {"parts": [BASIC, AGE_CREDIT, SPOUSE_CREDITS, INPUT_NAMES[0], *PRODUCT_NAMES]},
-        "blank": {name: "0" for name in INPUT_NAMES},
+        "consumes": {
+            "parts": [BASIC, AGE_CREDIT, SPOUSE_CREDITS, DEPENDANT_CREDIT, *PRODUCT_NAMES]
+        },
         "produces": {"output": KIND},
     }
 

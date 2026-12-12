@@ -1,0 +1,11 @@
+# Form MB479 line 13: credit for an eligible dependant, 2025 (CRA 5007-TC). "Line 13: Credit for an
+# eligible dependant claimed on line 58160 of your Form MB428 Claim $195". The printed claim, taken
+# as printed; it rounds half-up to the cent, the project's choice, as the form states no rounding
+# rule.
+family: ca-mb/eligible_dependant_credit_amount_line_13
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "195"

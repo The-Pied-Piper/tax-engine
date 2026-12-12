@@ -467,7 +467,7 @@ NS428_LOW_INCOME_REDUCTION_LINE_74 = AmountKind.declare(
 printed $600. Lines 72 and 73 (spouse, eligible dependant) are deferred, so it is the basic
 reduction alone."""
 
-NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = AmountKind.declare(
+NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = CountKind.declare(
     CATALOG, "ns428_dependent_children_number_line_75", non_negative=True
 )
 """Number of dependent children, NS428 line 75 box A "Number of dependent children (do not include a
