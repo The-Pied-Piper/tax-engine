@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_CREDIT,
+    SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
     TP1_WORK_PREMIUM_TAX_CREDITS_LINE_456,
 )
 
@@ -38,6 +39,7 @@ D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 WORK_PREMIUM = D("584.02")
 SOLIDARITY = D("363.00")
+SOLIDARITY_WITH_SPOUSE = D("726.00")
 
 
 def _paid(
@@ -48,6 +50,8 @@ def _paid(
         given.append(Artifact(BIRTH_YEAR, birth_year))
     if spouse is not None:
         given.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        # Schedule D line 40 is its own question: the T1 answer no longer drives the credit.
+        given.append(Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, spouse))
     if parent is not None:
         given.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, 2025, tuple(given)))
@@ -71,4 +75,5 @@ def test_a_filer_under_18_with_a_spouse_or_a_child_is_paid(
     spouse: int | None, parent: int | None
 ) -> None:
     # Paid as before this gate: 567.52 for a filer born in 2008 (584.02 for one born in 2007).
-    assert _paid(2008, spouse, parent) == (D("567.52"), SOLIDARITY)
+    expected = SOLIDARITY_WITH_SPOUSE if spouse else SOLIDARITY
+    assert _paid(2008, spouse, parent) == (D("567.52"), expected)
