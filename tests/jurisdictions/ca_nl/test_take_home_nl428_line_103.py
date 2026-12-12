@@ -46,7 +46,7 @@ from tests.jurisdictions.ca_nl.support import (
 D = Decimal
 NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "2025"
 LINE_PART = NL_PARTS / "nl428_line_103.yaml"
-LINE_22 = "ca-nl/nl428_eligible_dependant_net_income_line_22"
+LINE_22 = "ca/eligible_dependant_net_income_line_4"
 LINE_92 = "ca-nl/nl428_family_income_less_uccb_rdsp_line_92"
 LINE_100 = "ca-nl/nl428_low_income_threshold_line_100"
 LINE_101 = "ca-nl/nl428_line_101"
@@ -70,7 +70,8 @@ NL_PART_NAMES = (
     "nl428_credits_line_18.yaml",
     "nl428_credits_line_19.yaml",
     "nl428_credits_line_20.yaml",
-    "nl428_credits_line_22_input.yaml",
+    "nl428_credits_line_21.yaml",
+    "nl428_credits_line_22.yaml",
     "nl428_credits_line_23.yaml",
     "nl428_credits_line_24_input.yaml",
     "nl428_credits_line_25.yaml",
