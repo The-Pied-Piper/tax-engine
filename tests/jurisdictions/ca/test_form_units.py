@@ -46,6 +46,10 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cwb_eligible_spouse_or_dependant": None,
     "ca/cwb_spouse_works_more": None,
     "ca/cwb_eligible_spouse": None,
+    "ca/cwb_spouse_or_common_law_partner": None,
+    "ca/cwb_parent_of_a_child": None,
+    "ca/cwb_eligible_spouse_line_38101": None,
+    "ca/cwb_eligible_spouse_checked_line_38101": None,
     "ca/age_16_or_older": None,
     "ca/age_18_or_older": None,
     # The yes or no answers (1 or 0) that let a filer under 19 claim, counts with no unit.

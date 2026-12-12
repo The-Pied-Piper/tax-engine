@@ -5,6 +5,9 @@ dependant's net income (Schedule 5 line 30400 line 4, asked once) and line 16 is
 line 15, not below 0; the form prints no maximum. Line 18 adds it to lines 9, 10 and 13, and a
 blank line 15 is no claim.
 
+MB479 line 13 reads line 16: the printed claim 195.00 when line 16 is above 0 and line 9 is not
+claimed, else 0.00, and line 17 adds it, so the dependant answer also claims the credit.
+
 Hand-computed. Dependant net income 0 gives 9,134.00, 5,000 gives 4,134.00, and 9,134 or more gives
 0.00. At $70,000 line 18 is 15,780.00 + 9,134.00 = 24,914.00, and the credit at 10.8% takes 986.47
 (9,134.00 x 0.108 = 986.472) off the Manitoba tax, so line 57 rises from 2,176.12 to 3,162.59. The
@@ -80,6 +83,27 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
     assert mb428.get(kinds.kind("ca-mb/mb428_eligible_dependant_amount_line_16")).is_blank
     assert mb428.get(kinds.kind("ca-mb/mb428_credits_subtotal_line_18")).value == D("15780.00")
     assert t1.get(kinds.kind("ca/total_payable")).value == D("13333.23")
+
+
+@pytest.mark.parametrize(
+    ("dependant", "line_13", "line_17"),
+    [
+        (None, "0.00", "195.00"),
+        ("0", "195.00", "390.00"),
+        ("9133", "195.00", "390.00"),
+        ("9134", "0.00", "195.00"),
+    ],
+)
+def test_the_dependant_amount_claims_the_mb479_credit_of_line_13(
+    dependant: str | None, line_13: str, line_17: str
+) -> None:
+    kinds = artifact_kinds()
+    (mb479,) = _sheets("70000", dependant)["ca-mb/mb479"]
+
+    assert mb479.get(kinds.kind("ca-mb/mb479_eligible_dependant_credit_line_13")).value == D(
+        line_13
+    )
+    assert mb479.get(kinds.kind("ca-mb/mb479_total_credits_line_17")).value == D(line_17)
 
 
 def test_the_dependant_answer_lowers_the_total_payable_by_the_federal_and_manitoba_amounts() -> (

@@ -18,7 +18,8 @@ import yaml
 
 import tax_engine.jurisdictions.ca_mb
 import tax_engine.jurisdictions.ca_mb.catalog as mb_catalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.artifact import ArtifactKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_mb.support import manitoba_kinds
 from tests.kinds import non_negative
 
@@ -46,20 +47,20 @@ def _load(name: str) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("line", LINES)
-def test_the_product_is_one_multiply_step_on_the_form(line: str) -> None:
+def test_the_product_is_one_times_count_step_on_the_form(line: str) -> None:
     number, amount, out = LINES[line]
 
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
         "capabilities": [
             {
-                "name": "core/multiply",
+                "name": "core/times_count",
                 "reference": f"{line} box B",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca-mb/cent_rounding"},
                 "consumes": {
-                    "multiplicand": f"ca-mb/mb479_{number}_line_{line}",
-                    "multiplier": f"ca-mb/{amount}",
+                    "amount": f"ca-mb/{amount}",
+                    "count": f"ca-mb/mb479_{number}_line_{line}",
                 },
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
             }
@@ -107,26 +108,28 @@ def test_the_input_part_declares_only_the_optional_number_defaulting_to_0(line: 
     assert "unit" not in declared
 
 
-def test_the_old_product_inputs_are_gone_from_the_line_17_inputs_part() -> None:
-    names = [item["name"] for item in _load("mb479_line_17_inputs.yaml")["inputs"]]
-
-    assert names == ["ca-mb/mb479_eligible_dependant_credit_line_13"]
-
-
 @pytest.mark.parametrize("line", LINES)
-def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(line: str) -> None:
+def test_each_kind_is_a_registered_non_negative_kind(line: str) -> None:
     number, amount, out = LINES[line]
-    declared = {
-        f"ca-mb/mb479_{number}_line_{line}": getattr(
-            mb_catalog, f"MB479_{number.upper()}_LINE_{line}"
+    # Box A counts people or claims, so its number is a whole-number count kind.
+    declared: dict[str, tuple[ArtifactKind[Any], type[ArtifactKind[Any]]]] = {
+        f"ca-mb/mb479_{number}_line_{line}": (
+            getattr(mb_catalog, f"MB479_{number.upper()}_LINE_{line}"),
+            CountKind,
         ),
-        f"ca-mb/{amount}": getattr(mb_catalog, f"MB479_{out.upper()}_AMOUNT_LINE_{line}"),
-        f"ca-mb/mb479_{out}_line_{line}": getattr(mb_catalog, f"MB479_{out.upper()}_LINE_{line}"),
+        f"ca-mb/{amount}": (
+            getattr(mb_catalog, f"MB479_{out.upper()}_AMOUNT_LINE_{line}"),
+            AmountKind,
+        ),
+        f"ca-mb/mb479_{out}_line_{line}": (
+            getattr(mb_catalog, f"MB479_{out.upper()}_LINE_{line}"),
+            AmountKind,
+        ),
     }
 
-    for identifier, constant in declared.items():
+    for identifier, (constant, kind_class) in declared.items():
         kind = manitoba_kinds().kind(identifier)
         assert kind is constant
-        assert isinstance(kind, AmountKind)
-        assert kind.value_type is Decimal
+        assert isinstance(kind, kind_class)
+        assert kind.value_type is (int if kind_class is CountKind else Decimal)
         assert non_negative(kind)

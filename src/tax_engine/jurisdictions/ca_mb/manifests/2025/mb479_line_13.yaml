@@ -1,0 +1,57 @@
+# Form MB479 (2025, CRA 5007-TC) line 13: "Credit for an eligible dependant claimed on line 58160 of
+# your Form MB428 Claim $195". Guide 5007-PC: "Claim $195 if you claimed the amount for an eligible
+# dependant on line 58160 of your Form MB428." Line 58160 is MB428 line 16, on the other form
+# `ca-mb/mb428_credits`. Built as line 7 is, four steps:
+# 1. core/record_total: that form's line 16 export, read as a record list (a copy; not a line of
+#    this form). Line 16 is blank when no dependant net income is given, and is read as 0.00.
+# 2. ca/count_by_conditions: 1 when that amount is above 0 and line 9 is 0 ("You cannot claim this
+#    credit if you are claiming the basic credit for a spouse or common-law partner on line 9"),
+#    else 0, from the `ca-mb/eligible_dependant_credit_conditions` dataset (not a line of the
+#    form). Line 9 is built (mb479_line_9.yaml) and never blank.
+# 3. core/credit_amount: the printed 195.00, the `ca-mb/eligible_dependant_credit_amount_line_13`
+#    dataset; not a line of the form.
+# 4. core/times_count: that claim times the count of step 2 is line 13, never blank. Line 17 adds it.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant claimed on line 58160 of your Form MB428"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_credits.mb428_eligible_dependant_amount_line_16
+    blank:
+      records:
+        ca-mb/mb428_eligible_dependant_amount_line_16: "0"
+    produces:
+      output: ca-mb/mb479_eligible_dependant_amount_line_58160
+  - name: ca/count_by_conditions
+    title: "Can claim the credit for an eligible dependant"
+    params:
+      conditions: ca-mb/eligible_dependant_credit_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-mb/mb479_eligible_dependant_amount_line_58160
+        - ca-mb/mb479_basic_credit_spouse_line_9
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-mb/mb479_eligible_dependant_credit_can_claim
+  - name: core/credit_amount
+    title: "Eligible dependant credit claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/eligible_dependant_credit_amount_line_13
+    produces:
+      output: ca-mb/mb479_eligible_dependant_credit_claim_line_13
+  - name: core/times_count
+    title: "Credit for an eligible dependant claimed on line 58160 of your Form MB428"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_eligible_dependant_credit_claim_line_13
+      count: ca-mb/mb479_eligible_dependant_credit_can_claim
+    produces:
+      output: ca-mb/mb479_eligible_dependant_credit_line_13

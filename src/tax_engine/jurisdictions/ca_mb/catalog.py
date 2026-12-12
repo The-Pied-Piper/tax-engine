@@ -812,7 +812,23 @@ MB479_BASIC_CREDIT_SPOUSE_LINE_9 = AmountKind.declare(
     CATALOG, "mb479_basic_credit_spouse_line_9", non_negative=True
 )
 """Basic credit for spouse or common-law partner, MB479 line 9 "Line 9: Basic credit for spouse or
-common-law partner Claim $195": a caller input that is read as blank when left out."""
+common-law partner Claim $195": the printed claim when the T1's answer says the filer had a spouse
+or common-law partner at the end of the year, else 0.00; never blank."""
+
+MB479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "mb479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner at the end of the year, as Form MB479 line 9 reads it: the
+T1's `ca/spouse_or_common_law_partner_on_december_31_checked`, taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, never blank. Guide 5007-PC,
+line 9: "Claim $195 if you had a spouse or common-law partner at the end of the year." Line 9
+multiplies the claim by it."""
+
+MB479_BASIC_CREDIT_SPOUSE_CLAIM_LINE_9 = AmountKind.declare(
+    CATALOG, "mb479_basic_credit_spouse_claim_line_9", non_negative=True
+)
+"""Basic credit for spouse or common-law partner claim, MB479 line 9 "Claim $195": the printed
+figure, from the `ca-mb/basic_credit_spouse_line_9` dataset."""
 
 MB479_AGE_CREDIT_SPOUSE_LINE_10 = AmountKind.declare(
     CATALOG, "mb479_age_credit_spouse_line_10", non_negative=True
@@ -833,14 +849,33 @@ MB479_SPOUSE_CREDITS_LINE_12 = AmountKind.declare(
 """Spouse or common-law partner credits, MB479 line 12 "Line 12 and line 60900: Add lines 9 to 11.":
 the sum of lines 9, 10 and 11, rounded half-up to the cent."""
 
+MB479_ELIGIBLE_DEPENDANT_AMOUNT_LINE_58160 = AmountKind.declare(
+    CATALOG, "mb479_eligible_dependant_amount_line_58160", non_negative=True
+)
+"""Amount for an eligible dependant claimed on MB428, read by MB479 line 13 "Credit for an eligible
+dependant claimed on line 58160 of your Form MB428": line 16 of the credits form, read across the
+forms; 0.00 when MB428 line 16 is blank."""
+
+MB479_ELIGIBLE_DEPENDANT_CREDIT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb479_eligible_dependant_credit_can_claim", non_negative=True
+)
+"""Whether the eligible dependant credit is claimed, as the Manitoba guide 5007-PC (Form MB479, line
+13) puts it: 1 when the amount on MB428 line 16 (line 58160) is above 0, else 0. Line 13 multiplies
+the claim by it."""
+
+MB479_ELIGIBLE_DEPENDANT_CREDIT_CLAIM_LINE_13 = AmountKind.declare(
+    CATALOG, "mb479_eligible_dependant_credit_claim_line_13", non_negative=True
+)
+"""Eligible dependant credit claim, MB479 line 13 "Claim $195": the printed figure, from the
+`ca-mb/eligible_dependant_credit_amount_line_13` dataset."""
+
 MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13 = AmountKind.declare(
     CATALOG, "mb479_eligible_dependant_credit_line_13", non_negative=True
 )
 """Eligible dependant credit, MB479 line 13 "Credit for an eligible dependant claimed on line 58160
-of your Form MB428 Claim $195": the credit of the box, a caller input that is read as blank when
-left out."""
+of your Form MB428 Claim $195": the printed claim when MB428 line 16 is above 0, else 0.00."""
 
-MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = AmountKind.declare(
+MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_number_line_14", non_negative=True
 )
 """Number of disability claims, MB479 line 14 box A "Number of disability claims Line 60950": the
@@ -858,7 +893,7 @@ MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
 """Disability credit, MB479 line 14 box B "Number of disability claims Line 60950 multiplied by $113
 =": the number in box A times $113, rounded to the cent; line 17 adds it."""
 
-MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = AmountKind.declare(
+MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_number_line_15", non_negative=True
 )
 """Number of disabled dependants, MB479 line 15 box A "Number of disabled dependants Line 60970":
@@ -876,7 +911,7 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
 multiplied by $62 =": the number in box A times $62, rounded to the cent; line 17 adds it."""
 
-MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = AmountKind.declare(
+MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
 )
 """Number of dependent children, MB479 line 16 box A "Number of dependent children Line 60999": the

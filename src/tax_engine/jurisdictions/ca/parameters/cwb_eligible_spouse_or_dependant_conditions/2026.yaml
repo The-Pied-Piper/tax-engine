@@ -1,0 +1,16 @@
+# Provisional: carried forward from 2025 (the test does not depend on the year); to be confirmed against the 2026 form text when CRA publishes it.
+# Schedule 6 lines 21, 24 and 26 (2026 tax year) print their figure by whether the filer had an eligible spouse or an eligible dependant (line 21: "If you had an eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."). The eligible spouse is the narrowed count of line 38101, the dependant side the parent answer. One condition: no eligible spouse (position 1 is 0) and not a parent (position 2 is 0), in which case the count is 0, else 1. The result is a count, so there is no rounding.
+family: ca/cwb_eligible_spouse_or_dependant_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: No eligible spouse and not a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}

@@ -28,7 +28,13 @@ IDENTIFIER = "ca-qc/solidarity_qst_component_amount"
 
 @pytest.mark.parametrize(
     ("answers", "expected"),
-    [({}, "363.00"), ({"alone": 1}, "535.00"), ({"alone": 1, "tenant": 1}, "535.00")],
+    [
+        ({}, "363.00"),
+        ({"alone": 1}, "535.00"),
+        ({"alone": 1, "tenant": 1}, "535.00"),
+        ({"spouse": 1}, "726.00"),
+        ({"alone": 1, "spouse": 1}, "898.00"),
+    ],
 )
 def test_qst_component_amount_is_the_printed_figure(
     take_home_service: TakeHomeService, answers: dict[str, int], expected: str
@@ -57,6 +63,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
             "parts": [
                 "ca-qc/solidarity_qst_base_amount",
                 "ca-qc/solidarity_living_alone_amount_claimed",
+                "ca-qc/solidarity_qst_spouse_amount_claimed",
             ]
         },
         "produces": {"output": IDENTIFIER},

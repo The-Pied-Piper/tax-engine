@@ -88,6 +88,9 @@ LINE_68_B = "ca-ns/ns428_rdsp_income_line_12500"
 LINE_68 = "ca-ns/ns428_uccb_rdsp_income_line_68"
 LINE_69 = "ca-ns/ns428_family_income_less_uccb_rdsp_line_69"
 LINE_71 = "ca-ns/low_income_reduction_basic"
+LINE_72 = "ca-ns/ns428_low_income_reduction_spouse_line_72"
+LINE_73 = "ca-ns/ns428_low_income_reduction_dependant_line_73"
+LINE_74_BEFORE_MAXIMUM = "ca-ns/ns428_low_income_reduction_line_74_before_maximum"
 LINE_74 = "ca-ns/ns428_low_income_reduction_line_74"
 LINE_75_INPUT = "ca-ns/ns428_dependent_children_number_line_75"
 LINE_75_AMOUNT = "ca-ns/dependent_children_amount_line_75"
@@ -170,7 +173,8 @@ def sheet(
     kinds = nova_scotia_kinds()
     typed: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        typed.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        typed.append(Artifact(kind, kind.value_type(amount)))
     worksheets = service(tmp_path, exports).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(typed))
     )

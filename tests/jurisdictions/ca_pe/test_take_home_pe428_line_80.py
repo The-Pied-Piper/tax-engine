@@ -4,7 +4,7 @@ Form text (Form PE428, CRA 5002-C): "Line 80: Number of dependent children (do n
 on line 63410) Line 60999 multiplied by $300 =".
 
 Box A is the optional count; the printed $300 is the `ca-pe/dependent_children_amount_line_80`
-dataset taken through core/credit_amount, and core/multiply gives box B. Hand figures: 2 children
+dataset taken through core/credit_amount, and core/times_count gives box B. Hand figures: 2 children
 are 600.00, none is 0.00.
 """
 
@@ -18,6 +18,8 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_pe
+from tax_engine.adapters.text import read_artifact
+from tax_engine.domain.errors import InvalidTextError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_pe.catalog import (
     PE428_REDUCTION_FOR_DEPENDENT_CHILDREN_LINE_80,
@@ -69,14 +71,14 @@ def _part(name: str) -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_one_multiply_step() -> None:
+def test_the_part_is_one_times_count_step() -> None:
     assert _part("pe428_line_80.yaml")["capabilities"] == [
         {
-            "name": "core/multiply",
+            "name": "core/times_count",
             "reference": "80 box B",
             "unit": "ca/cad",
             "params": {"rounding": "ca-pe/cent_rounding"},
-            "consumes": {"multiplicand": COUNT, "multiplier": AMOUNT},
+            "consumes": {"amount": AMOUNT, "count": COUNT},
             "produces": {"output": OUTPUT},
         }
     ]
@@ -88,3 +90,11 @@ def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     assert kind is PE428_REDUCTION_FOR_DEPENDENT_CHILDREN_LINE_80
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
+
+
+def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:
+    kind = prince_edward_island_kinds().kind(COUNT)
+
+    assert read_artifact(kind, "2").value == 2
+    with pytest.raises(InvalidTextError, match="whole number"):
+        read_artifact(kind, "1.5")

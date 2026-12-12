@@ -48,6 +48,7 @@ from tax_engine.jurisdictions.ca_mb.catalog import (
 )
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.support import (
+    MB428_LINE_16_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -134,7 +135,9 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_28.yaml"
     yield MB_PARTS / "mb479_line_7.yaml"
     yield MB_PARTS / "mb479_line_8.yaml"
-    yield MB_PARTS / "mb479_line_17_inputs.yaml"
+    yield MB_PARTS / "mb479_line_13.yaml"
+    yield MB428_LINE_16_STUB
+    yield MB_PARTS / "mb479_line_9.yaml"
     yield MB_PARTS / "mb479_line_12_inputs.yaml"
     yield MB_PARTS / "mb479_line_12.yaml"
     for n in ("14", "15", "16"):
