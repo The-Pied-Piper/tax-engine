@@ -812,7 +812,23 @@ MB479_BASIC_CREDIT_SPOUSE_LINE_9 = AmountKind.declare(
     CATALOG, "mb479_basic_credit_spouse_line_9", non_negative=True
 )
 """Basic credit for spouse or common-law partner, MB479 line 9 "Line 9: Basic credit for spouse or
-common-law partner Claim $195": a caller input that is read as blank when left out."""
+common-law partner Claim $195": the printed claim when the T1's answer says the filer had a spouse
+or common-law partner at the end of the year, else 0.00; never blank."""
+
+MB479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "mb479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner at the end of the year, as Form MB479 line 9 reads it: the
+T1's `ca/spouse_or_common_law_partner_on_december_31_checked`, taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, never blank. Guide 5007-PC,
+line 9: "Claim $195 if you had a spouse or common-law partner at the end of the year." Line 9
+multiplies the claim by it."""
+
+MB479_BASIC_CREDIT_SPOUSE_CLAIM_LINE_9 = AmountKind.declare(
+    CATALOG, "mb479_basic_credit_spouse_claim_line_9", non_negative=True
+)
+"""Basic credit for spouse or common-law partner claim, MB479 line 9 "Claim $195": the printed
+figure, from the `ca-mb/basic_credit_spouse_line_9` dataset."""
 
 MB479_AGE_CREDIT_SPOUSE_LINE_10 = AmountKind.declare(
     CATALOG, "mb479_age_credit_spouse_line_10", non_negative=True
