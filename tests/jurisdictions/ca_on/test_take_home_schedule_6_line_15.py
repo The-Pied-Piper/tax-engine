@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -51,6 +52,8 @@ PARTS = (
     "schedule_6_line_1.yaml",
     "schedule_6_line_5.yaml",
     "schedule_6_line_5_column_2_inputs.yaml",
+    "schedule_6_line_5_column_2.yaml",
+    "schedule_6_eligible_spouse.yaml",
     "schedule_6_line_7.yaml",
     "schedule_6_line_9.yaml",
     "schedule_6_line_10.yaml",
@@ -89,8 +92,9 @@ def _schedule_6(
     """Schedule 6 for a salary and, if given, a partner whose working income and net income are
     both `partner`."""
     kinds = bundled_kinds()
-    starting = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    starting: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
+        starting.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
         starting.append(Artifact(kinds.kind("ca/cwb_spouse_working_income"), D(partner)))
         starting.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = take_home_service(HEADER, SCHEDULE_6, *PARTS).compute(

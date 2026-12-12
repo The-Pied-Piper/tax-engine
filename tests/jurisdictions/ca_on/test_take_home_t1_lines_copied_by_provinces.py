@@ -32,6 +32,7 @@ def test_the_form_is_required_has_the_t1_title_and_exports_its_lines() -> None:
             "ca/age_16_or_older",
             "ca/age_18_or_older",
             "ca/spouse_or_parent",
+            "ca/spouse_or_common_law_partner_on_december_31_checked",
         ],
     }
     assert part["capabilities"] == []

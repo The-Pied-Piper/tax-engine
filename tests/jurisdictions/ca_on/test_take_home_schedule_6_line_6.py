@@ -40,6 +40,8 @@ LINE_10400_PART = "t1_employment_income_line_10400_inputs.yaml"
 LINE_5_PART = "schedule_6_line_5.yaml"
 LINE_6_PART = "schedule_6_line_6.yaml"
 LINE_5_COLUMN_2_PART = "schedule_6_line_5_column_2_inputs.yaml"
+LINE_5_COLUMN_2_STEP = "schedule_6_line_5_column_2.yaml"
+SPOUSE_PART = "schedule_6_eligible_spouse.yaml"
 
 HEADER = dedent("""\
     jurisdiction: CA-ON
@@ -59,7 +61,15 @@ FORM = dedent("""\
 
 def line_6(take_home_service: TakeHomeService, salary: str) -> Decimal:
     worksheets = take_home_service(
-        HEADER, FORM, *T1_PARTS, LINE_1_PART, LINE_5_PART, LINE_5_COLUMN_2_PART, LINE_6_PART
+        HEADER,
+        FORM,
+        *T1_PARTS,
+        LINE_1_PART,
+        LINE_5_PART,
+        LINE_5_COLUMN_2_PART,
+        LINE_5_COLUMN_2_STEP,
+        SPOUSE_PART,
+        LINE_6_PART,
     ).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)

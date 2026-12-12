@@ -1925,6 +1925,18 @@ CWB_SPOUSE_WORKING_INCOME = AmountKind.declare(
 lines 1 to 4. Enter the result, even if it is "0". Working income"): an optional input, 0 when left
 out."""
 
+CWB_SPOUSE_WORKING_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "cwb_spouse_working_income_line_5", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 5, column 2: the input (`ca-qc/cwb_spouse_working_income`) for a filer
+with an eligible spouse, 0 for one without. Lines 6 and 14 read it."""
+
+CWB_SPOUSE_NET_INCOME_BEFORE_SPOUSE_TEST = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_before_spouse_test", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 12, column 2 as worked out from the partner's figures, before the test
+of whether the filer had an eligible spouse. Not a line of the form."""
+
 CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
     CATALOG, "cwb_spouse_tax_exempt_income_line_8", non_negative=True
 )

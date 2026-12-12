@@ -11,7 +11,8 @@
 #    line of the form).
 # 5. core/capped_amount: line 14, not above the printed maximum (`ca/cwb_secondary_earner_exemption_maximum`,
 #    a dataset figure).
-# A filer whose eligible spouse has no working income (or who has none) has a column 2 line 5 of 0, so
+# A filer with no eligible spouse has a column 2 of 0 (schedule_6_eligible_spouse.yaml), so line 14 is 0,
+# as the form goes on to line 15. A filer whose eligible spouse has no working income (or who has none) has a column 2 line 5 of 0, so
 # the exemption is 0 and line 15 is line 13 alone.
 form:
   name: ca/schedule_6
@@ -27,7 +28,7 @@ capabilities:
     title: "Column 2: amount from line 5 or line 12"
     unit: ca/cad
     consumes:
-      amounts: [ca/cwb_spouse_working_income, ca/cwb_spouse_net_income_less_uccb_rdsp_line_12]
+      amounts: [ca/cwb_spouse_working_income_line_5, ca/cwb_spouse_net_income_less_uccb_rdsp_line_12]
     produces:
       output: ca/cwb_secondary_earner_spouse
   - name: ca/count_by_conditions
@@ -36,7 +37,7 @@ capabilities:
       conditions: ca/cwb_spouse_works_more_conditions
     consumes:
       counts: []
-      amounts: [ca/cwb_spouse_working_income, ca/working_income]
+      amounts: [ca/cwb_spouse_working_income_line_5, ca/working_income]
     produces:
       output: ca/cwb_spouse_works_more
   - name: core/choose_by_count

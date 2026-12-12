@@ -41,6 +41,8 @@ LINE_10400_PART = "t1_employment_income_line_10400_inputs.yaml"
 LINE_5_PART = "schedule_6_line_5.yaml"
 LINE_6_PART = "schedule_6_line_6.yaml"
 LINE_5_COLUMN_2_PART = "schedule_6_line_5_column_2_inputs.yaml"
+LINE_5_COLUMN_2_STEP = "schedule_6_line_5_column_2.yaml"
+SPOUSE_PART = "schedule_6_eligible_spouse.yaml"
 LINE_17_PART = "schedule_6_line_17.yaml"
 LINE_18_PART = "schedule_6_line_18.yaml"
 
@@ -68,6 +70,8 @@ def line_18(take_home_service: TakeHomeService, salary: str) -> Decimal:
         LINE_1_PART,
         LINE_5_PART,
         LINE_5_COLUMN_2_PART,
+        LINE_5_COLUMN_2_STEP,
+        SPOUSE_PART,
         LINE_6_PART,
         LINE_17_PART,
         LINE_18_PART,

@@ -121,6 +121,24 @@ CWB_SPOUSE_WORKING_INCOME = AmountKind.declare(
 result, even if it is "0". Working income"): the optional input of
 schedule_6_line_5_column_2_inputs.yaml, the amount as the filer gives it, 0 when left out."""
 
+CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
+"""Had an eligible spouse as Schedule 6 reads it ("Complete columns 1 and 2 if you had an eligible
+spouse on December 31, 2025. If not, complete column 1 only."): the T1's spouse or common-law
+partner answer (`ca/spouse_or_common_law_partner_on_december_31_checked`), 1 or 0, never blank.
+Not a line of the form."""
+
+CWB_SPOUSE_WORKING_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "cwb_spouse_working_income_line_5", non_negative=True
+)
+"""Schedule 6 line 5, column 2: the input (`ca/cwb_spouse_working_income`) for a filer with an
+eligible spouse, 0 for one without. Lines 6 and 14 read it."""
+
+CWB_SPOUSE_NET_INCOME_BEFORE_SPOUSE_TEST = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_before_spouse_test", non_negative=True
+)
+"""Schedule 6 line 12, column 2 as worked out from the partner's figures, before the test of whether
+the filer had an eligible spouse. Not a line of the form."""
+
 CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
     CATALOG, "cwb_spouse_tax_exempt_income_line_8", non_negative=True
 )

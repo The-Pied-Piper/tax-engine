@@ -36,6 +36,8 @@ PARTS = (
     "schedule_6_line_1.yaml",
     "schedule_6_line_5.yaml",
     "schedule_6_line_5_column_2_inputs.yaml",
+    "schedule_6_line_5_column_2.yaml",
+    "schedule_6_eligible_spouse.yaml",
     "schedule_6_line_7.yaml",
     "schedule_6_line_9.yaml",
     "schedule_6_line_10.yaml",
@@ -70,9 +72,13 @@ def _line_14(
     salary: str,
     working: str | None,
     net: str | None,
+    spouse: int = 1,
 ) -> Decimal:
     kinds = bundled_kinds()
-    starting = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    starting = [
+        Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), spouse),
+    ]
     if working is not None:
         starting.append(Artifact(kinds.kind("ca/cwb_spouse_working_income"), D(working)))
     if net is not None:
@@ -113,3 +119,9 @@ def test_line_14_follows_the_higher_earner_and_the_maximum(
 
     assert value == D(expected)
     assert value.as_tuple().exponent == -2
+
+
+def test_line_14_is_0_without_an_eligible_spouse(take_home_service: TakeHomeService) -> None:
+    # Column 2 is completed only with an eligible spouse, so a "no" answer ignores the partner's
+    # figures even when they are given.
+    assert _line_14(take_home_service, "20000", "15000", "14000", spouse=0) == D("0.00")

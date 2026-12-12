@@ -85,6 +85,9 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/t1_lines_copied_by_provinces.age_65_or_older": "ca/age_65_or_older",
         "ca/t1_lines_copied_by_provinces.age_19_or_older": "ca/age_19_or_older",
         "ca/t1_lines_copied_by_provinces.spouse_or_parent": "ca/spouse_or_parent",
+        "ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked": (
+            "ca/spouse_or_common_law_partner_on_december_31_checked"
+        ),
     }
 
 
