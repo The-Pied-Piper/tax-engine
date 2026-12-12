@@ -1900,7 +1900,7 @@ WORKING_INCOME = AmountKind.declare(CATALOG, "working_income", non_negative=True
 """Working income, Schedule 6 (5005-S6) line 5 "Add lines 1 to 4. Enter the result, even if it is
 "0". Working income": column 1 ("You") only, with line 1 alone; lines 2 to 4 are not built.
 
-Column 2 (the eligible spouse) is left out with the spouse lines."""
+Column 2 (the eligible spouse) is the optional input `ca-qc/cwb_spouse_working_income`."""
 
 CWB_NET_INCOME_LINE_7 = AmountKind.declare(CATALOG, "cwb_net_income_line_7")
 """Net income, Schedule 6 (5005-S6) line 7 "Net income from line 23600 of the return (or the amount
@@ -1918,24 +1918,130 @@ CWB_NET_INCOME_LESS_UCCB_RDSP_LINE_12 = AmountKind.declare(
 """Net income less UCCB and RDSP, Schedule 6 (5005-S6) line 12 "Line 10 minus line 11 (if negative,
 enter "0")": line 11 is the total of the UCCB and the RDSP income of the T1."""
 
+CWB_SPOUSE_WORKING_INCOME = AmountKind.declare(
+    CATALOG, "cwb_spouse_working_income", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 5, column 2 "Your eligible spouse" (line 38108), working income ("Add
+lines 1 to 4. Enter the result, even if it is "0". Working income"): an optional input, 0 when left
+out."""
+
+CWB_SPOUSE_WORKING_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "cwb_spouse_working_income_line_5", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 5, column 2: the input (`ca-qc/cwb_spouse_working_income`) for a filer
+with an eligible spouse, 0 for one without. Lines 6 and 14 read it."""
+
+CWB_ELIGIBLE_SPOUSE_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_exempt_income_line_8", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 8, column 2: the input
+(`ca-qc/cwb_spouse_tax_exempt_income_line_8`)
+for a filer with an eligible spouse, 0 for one without."""
+
+CWB_ELIGIBLE_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_uccb_and_rdsp_repayment_line_9", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 9, column 2: the input
+(`ca-qc/cwb_spouse_uccb_and_rdsp_repayment_line_9`)
+for a filer with an eligible spouse, 0 for one without."""
+
+CWB_ELIGIBLE_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_uccb_and_rdsp_income_line_11", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 11, column 2: the input
+(`ca-qc/cwb_spouse_uccb_and_rdsp_income_line_11`)
+for a filer with an eligible spouse, 0 for one without."""
+
+CWB_SPOUSE_NET_INCOME_ENTERED_LINE_7 = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_entered_line_7"
+)
+"""Schedule 6 (5005-S6) line 7, column 2 as read from the partner's net income, before the test of
+whether the filer had an eligible spouse. Signed. Not a line of the form."""
+
+CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "cwb_spouse_tax_exempt_income_line_8", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 8, column 2 "Your eligible spouse" (line 38109): the total of net
+exempt income earned on a reserve and the tax-exempt portion of any allowance received as an
+emergency volunteer, an optional input, 0 when left out."""
+
+CWB_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9 = AmountKind.declare(
+    CATALOG, "cwb_spouse_uccb_and_rdsp_repayment_line_9", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 9, column 2 "Your eligible spouse": the total of the UCCB repayment and
+the RDSP income repayment, an optional input, 0 when left out."""
+
+CWB_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "cwb_spouse_uccb_and_rdsp_income_line_11", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 11, column 2 "Your eligible spouse": the total of the UCCB and the RDSP
+income, an optional input, 0 when left out."""
+
+CWB_SPOUSE_NET_INCOME_LINE_7 = AmountKind.declare(CATALOG, "cwb_spouse_net_income_line_7")
+"""Schedule 6 (5005-S6) line 7, column 2 "Your eligible spouse": the partner's net income Schedule 5
+line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when the
+filer gave none. Signed, as the form prints no floor."""
+
+CWB_SPOUSE_NET_INCOME_TOTAL_LINE_10 = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_total_line_10"
+)
+"""Schedule 6 (5005-S6) line 10, column 2 "Your eligible spouse" ("Add lines 7 to 9."). Signed, as
+the form prints no floor."""
+
+CWB_SPOUSE_NET_INCOME_LESS_UCCB_RDSP_LINE_12 = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_less_uccb_rdsp_line_12", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 12, column 2 "Your eligible spouse" (line 38110): "Line 10 minus line
+11 (if negative, enter "0")"."""
+
+CWB_SECONDARY_EARNER_YOU = AmountKind.declare(
+    CATALOG, "cwb_secondary_earner_you", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 14, the first printed amount: "whichever is less from column 1: amount
+from line 5 or line 12". Not a line of the form."""
+
+CWB_SECONDARY_EARNER_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_secondary_earner_spouse", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 14, the second printed amount: "whichever is less from column 2: amount
+from line 5 or line 12". Not a line of the form."""
+
+CWB_SPOUSE_WORKS_MORE = CountKind.declare(CATALOG, "cwb_spouse_works_more", non_negative=True)
+"""Schedule 6 (5005-S6) line 14's test, "If your working income (line 5) is less than your eligible
+spouse's working income": 1 when it is, else 0. Not a line of the form."""
+
+CWB_SECONDARY_EARNER_LESSER = AmountKind.declare(
+    CATALOG, "cwb_secondary_earner_lesser", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 14 before its printed maximum: the column 1 amount when the filer's
+working income is less than the eligible spouse's, else the column 2 amount. Not a line of the
+form."""
+
+CWB_SECONDARY_EARNER_EXEMPTION = AmountKind.declare(
+    CATALOG, "cwb_secondary_earner_exemption", non_negative=True
+)
+"""Schedule 6 (5005-S6) line 14 "Secondary earner exemption (maximum $16,386)": the lesser of the
+chosen column's line 5 and line 12, not above the printed maximum (a dataset figure). Line 15
+subtracts it."""
+
 CWB_FAMILY_WORKING_INCOME = AmountKind.declare(
     CATALOG, "cwb_family_working_income", non_negative=True
 )
 """Family working income, Schedule 6 (5005-S6) line 6 "Add the amounts from line 5 in columns 1 and
-2. Enter this amount on line 16. Family working income": line 5 of column 1 alone; column 2 is left
-out with the spouse lines."""
+2. Enter this amount on line 16. Family working income": line 5 of column 1 and line 5 of column 2
+(`ca-qc/cwb_spouse_working_income`, 0 when left out)."""
 
 CWB_FAMILY_NET_INCOME_LINE_13 = AmountKind.declare(
     CATALOG, "cwb_family_net_income_line_13", non_negative=True
 )
 """Family net income, Schedule 6 (5005-S6) line 13 "Add the amounts from line 12 in columns 1 and 2.
 If you had an eligible spouse, continue at line 14; if not, continue at line 15.": line 12 of column
-1 alone; column 2 is left out with the spouse lines."""
+1 and line 12 of column 2 (`ca-qc/cwb_spouse_net_income_less_uccb_rdsp_line_12`)."""
 
 ADJUSTED_FAMILY_NET_INCOME = AmountKind.declare(CATALOG, "adjusted_family_net_income")
 """Adjusted family net income, Schedule 6 (5005-S6) line 15 "Line 13 minus line 14 Enter this amount
-on line 23 and line 35. Adjusted family net income": line 13, as line 14 (secondary earner
-exemption) needs an eligible spouse and is left out. Signed: the form prints no "if negative, enter
+on line 23 and line 35. Adjusted family net income": line 13 less line 14 (secondary earner
+exemption, `ca-qc/cwb_secondary_earner_exemption`). Signed: the form prints no "if negative, enter
 0" on this line."""
 
 CWB_BASE_AMOUNT = AmountKind.declare(CATALOG, "cwb_base_amount", non_negative=True)

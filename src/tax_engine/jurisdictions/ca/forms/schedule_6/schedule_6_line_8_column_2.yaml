@@ -1,0 +1,19 @@
+# Schedule 6 (5000-S6, 2025, CRA 5000-S6-25E) line 8, column 2 "Your eligible spouse". Column 2 is
+# completed only "if you had an eligible spouse": the input of schedule_6_line_8_column_2_inputs.yaml
+# (`ca/cwb_spouse_tax_exempt_income_line_8`, 0 when left out)
+# counts for a filer with an eligible spouse (`ca/cwb_eligible_spouse`, from
+# schedule_6_eligible_spouse.yaml) and is 0 for one without. Lines 10 and 12 read the result.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: core/times_count
+    title: "Net exempt income on a reserve and emergency volunteer allowance, eligible spouse"
+    reference: "8 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/cwb_spouse_tax_exempt_income_line_8
+      count: ca/cwb_eligible_spouse
+    produces:
+      output: ca/cwb_eligible_spouse_exempt_income_line_8

@@ -1,0 +1,15 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 8, column 2 "Your eligible spouse": a figure of
+# the spouse's return, which is not this return, so it is an optional input read as 0 when left out
+# ("Complete columns 1 and 2 if you had an eligible spouse on December 31, 2025. If not, complete
+# column 1 only."). It is the amount the form asks for on the line, in one figure. A figure with a
+# fraction of a cent is refused (`whole_cents`), as Schedule 5's partner net income is.
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_spouse_tax_exempt_income_line_8
+    title: "Your eligible spouse's net exempt income on a reserve and tax-exempt emergency volunteer allowance"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 8: Total of net exempt income earned on a reserve (line 10026 of Form T90) and the tax-exempt portion of any allowance received as an emergency volunteer (line 10105 of the return), Column 2 Your eligible spouse Line 38109'

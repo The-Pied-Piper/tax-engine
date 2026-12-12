@@ -34,7 +34,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
 )
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, schedule_8_parts
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, real_import, schedule_8_parts
 
 D = Decimal
 PARTS = (
@@ -67,6 +67,11 @@ PARTS = (
     "t1_taxable_income_line_23200_inputs.yaml",
     "t1_taxable_income_line_23200.yaml",
     "t1_taxable_income_line_26000.yaml",
+    # Schedule 6 column 2 reads the partner's net income of Schedule 5, whose line 1 needs the basic
+    # personal amount.
+    "t1_basic_personal_amount.yaml",
+    "t1_tax_and_credits_line_30000_line_3.yaml",
+    "t1_tax_and_credits_line_30000.yaml",
 )
 HEADER = (
     dedent("""\
@@ -78,6 +83,7 @@ HEADER = (
     imports:
     """)
     + "  - ca/schedule_6\n"
+    + real_import("ca/schedule_5")
 )
 # The real form declaration: its exports and its `supplies`.
 FORM = (QUEBEC_PARTS / "t1_taxable_income.yaml").read_text(encoding="utf-8")

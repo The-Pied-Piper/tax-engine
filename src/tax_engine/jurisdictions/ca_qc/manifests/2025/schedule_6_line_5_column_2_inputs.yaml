@@ -1,0 +1,15 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 5, column 2 "Your eligible spouse": a figure of
+# the spouse's return, which is not this return, so it is an optional input read as 0 when left out
+# ("Complete columns 1 and 2 if you had an eligible spouse on December 31, 2025. If not, complete
+# column 1 only."). It is the amount the form asks for on the line, in one figure. A figure with a
+# fraction of a cent is refused (`whole_cents`), as Schedule 5's partner net income is.
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_spouse_working_income
+    title: "Your eligible spouse's working income"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 5: Add lines 1 to 4. Enter the result, even if it is "0". Working income, Column 2 Your eligible spouse Line 38108'

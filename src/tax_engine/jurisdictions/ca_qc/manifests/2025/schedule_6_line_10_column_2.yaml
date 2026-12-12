@@ -1,0 +1,18 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 10, column 2 "Your eligible spouse". Line 10: "Add
+# lines 7 to 9." A sum of the spouse's line 7 (`ca-qc/cwb_spouse_net_income_line_7`), line 8 and line
+# 9, in line order. Signed, because the form prints no floor on line 10.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/sum
+    reference: "10 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/cwb_spouse_net_income_line_7
+        - ca-qc/cwb_eligible_spouse_exempt_income_line_8
+        - ca-qc/cwb_eligible_spouse_uccb_and_rdsp_repayment_line_9
+    produces:
+      output: ca-qc/cwb_spouse_net_income_total_line_10

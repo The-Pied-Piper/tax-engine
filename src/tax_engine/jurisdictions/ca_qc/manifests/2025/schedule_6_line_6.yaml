@@ -1,9 +1,9 @@
 # Schedule 6 (5005-S6, 2025) line 6, family working income. The form prints: "Line 6: Add the amounts
 # from line 5 in columns 1 and 2. Enter this amount on line 16. Family working income"
 #
-# Line 6 is a sum of line 5 over the two columns. Column 2 (eligible spouse) is out of scope for the
-# take-home calculator, so the sum has one part: line 5 column 1 (`ca-qc/working_income`, from
-# schedule_6_line_5.yaml).
+# Line 6 is a sum of line 5 over the two columns: line 5 column 1 (`ca-qc/working_income`, from
+# schedule_6_line_5.yaml) and line 5 column 2, the eligible spouse's working income
+# (`ca-qc/cwb_spouse_working_income_line_5`, from schedule_6_line_5_column_2.yaml).
 form:
   name: ca-qc/schedule_6
 capabilities:
@@ -14,6 +14,6 @@ capabilities:
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      parts: [ca-qc/working_income]
+      parts: [ca-qc/working_income, ca-qc/cwb_spouse_working_income_line_5]
     produces:
       output: ca-qc/cwb_family_working_income

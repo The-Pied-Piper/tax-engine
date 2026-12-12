@@ -1,0 +1,19 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 5, column 2 "Your eligible spouse", working income.
+# Column 2 is completed only "if you had an eligible spouse on December 31, 2025": the input of
+# schedule_6_line_5_column_2_inputs.yaml (`ca-qc/cwb_spouse_working_income`, 0 when left out) counts for
+# a filer with an eligible spouse (`ca-qc/cwb_eligible_spouse`, from schedule_6_eligible_spouse.yaml) and
+# is 0 for one without. Lines 6 and 14 read the result.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/times_count
+    title: "Working income, eligible spouse"
+    reference: "5 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/cwb_spouse_working_income
+      count: ca-qc/cwb_eligible_spouse
+    produces:
+      output: ca-qc/cwb_spouse_working_income_line_5
