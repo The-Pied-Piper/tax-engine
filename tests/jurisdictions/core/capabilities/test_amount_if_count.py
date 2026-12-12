@@ -12,17 +12,25 @@ blank does there.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from dataclasses import fields
 from decimal import Decimal
-from typing import Any
+from types import MappingProxyType
+from typing import Any, assert_type, cast
 
 import pytest
 
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.blank import BLANK
-from tax_engine.domain.errors import InvalidCapabilityError, MissingArtifactError
+from tax_engine.domain.blank import BLANK, PASS_ON
+from tax_engine.domain.errors import (
+    BlankNotAllowedError,
+    InvalidCapabilityError,
+    MissingArtifactError,
+)
 from tax_engine.domain.kinds import AmountKind, CountKind
-from tax_engine.domain.trace import AmountIfCountLine, AmountLeftBlankLine
+from tax_engine.domain.parameters.kind import ParameterKind
+from tax_engine.domain.trace import AmountIfCountLine, AmountLeftBlankLine, BlankPassedOnLine
 from tax_engine.jurisdictions.core.capabilities.amount_if_count import AmountIfCount
 from tests.capabilities import bundled_capabilities
 
@@ -46,6 +54,11 @@ def test_is_registered_as_core_amount_if_count() -> None:
     assert bundled_capabilities().get("core/amount_if_count") is AmountIfCount
 
 
+def test_leaves_its_contract_to_the_base() -> None:
+    assert "consumes" not in vars(AmountIfCount)
+    assert "produces" not in vars(AmountIfCount)
+
+
 def test_declares_its_slots() -> None:
     assert AmountIfCount.PARAMETERS == {}
     assert AmountIfCount.CONSUMES == {"amount": Decimal, "count": int}
@@ -53,6 +66,35 @@ def test_declares_its_slots() -> None:
     assert AmountIfCount.MAY_BE_BLANK == frozenset({"output"})
     assert capability().consumes == frozenset({FIGURE, PARTNERS})
     assert capability().produces == frozenset({KEPT})
+
+
+def test_its_slots_are_read_only() -> None:
+    for slots in (AmountIfCount.PARAMETERS, AmountIfCount.CONSUMES, AmountIfCount.PRODUCES):
+        assert isinstance(slots, MappingProxyType)
+        with pytest.raises(TypeError):
+            cast(Any, slots)["extra"] = Decimal
+
+
+def test_its_slots_are_typed_as_read_only_mappings() -> None:
+    assert_type(AmountIfCount.PARAMETERS, Mapping[str, ParameterKind[Any]])
+    assert_type(AmountIfCount.CONSUMES, Mapping[str, type])
+    assert_type(AmountIfCount.PRODUCES, Mapping[str, type])
+
+
+def test_is_built_from_its_slot_names_as_keywords() -> None:
+    wired = AmountIfCount(amount=FIGURE, count=PARTNERS, output=KEPT)
+
+    assert wired.compute(inputs(1)).outputs == (Artifact(KEPT, D("30000.50")),)
+
+
+def test_takes_no_parameter_dataset() -> None:
+    with pytest.raises(TypeError):
+        AmountIfCount(FIGURE, PARTNERS, KEPT, object())  # type: ignore[call-arg]
+
+
+def test_is_not_generic_over_artifacts() -> None:
+    assert not getattr(AmountIfCount, "__type_params__", ())
+    assert not getattr(AmountIfCount, "__parameters__", ())
 
 
 def test_rejects_one_kind_as_both_amount_and_output() -> None:
@@ -66,6 +108,17 @@ def test_rejects_one_kind_as_both_amount_and_output() -> None:
 def test_rejects_a_list_of_kinds_for_its_count() -> None:
     with pytest.raises(InvalidCapabilityError, match="AmountIfCount.*'count'"):
         AmountIfCount(FIGURE, (PARTNERS,), KEPT)  # type: ignore[arg-type]
+
+
+def test_mypy_rejects_wiring_a_money_kind_for_its_count() -> None:
+    money = AmountKind("ex/money_count")
+    # An ArtifactKind[Decimal] is not an ArtifactKind[int]; the ignore fails under mypy
+    # (warn_unused_ignores) if it is ever accepted. At run time, building it fails too.
+    with pytest.raises(InvalidCapabilityError, match="AmountIfCount.*'count'"):
+        AmountIfCount(FIGURE, money, KEPT)  # type: ignore[arg-type]
+
+
+# --- computing --------------------------------------------------------------------------------
 
 
 def test_a_count_of_one_keeps_the_amount_with_its_scale() -> None:
@@ -145,3 +198,35 @@ def test_renders_both_lines_in_english() -> None:
         "Partner count (0) is 0, so partner figure (30000.50) does not apply and the result is "
         "left blank."
     )
+
+
+def test_trace_holds_no_text() -> None:
+    for given in (inputs(1), inputs(0)):
+        for line in capability().compute(given).trace:
+            assert not any(isinstance(getattr(line, f.name), str) for f in fields(line))
+
+
+# --- a blank in either slot ---------------------------------------------------------------------
+
+
+def test_declares_that_either_slot_may_be_blank() -> None:
+    assert AmountIfCount.BLANK_ALLOWED == frozenset({"amount", "count"})
+
+
+def test_without_rules_a_blank_amount_is_refused_naming_the_line_and_slot() -> None:
+    with pytest.raises(BlankNotAllowedError, match="'partner_figure'.*'amount'"):
+        capability().run((Artifact(FIGURE, BLANK), Artifact(PARTNERS, 1)))
+
+
+def test_without_rules_a_blank_count_is_refused_naming_the_line_and_slot() -> None:
+    with pytest.raises(BlankNotAllowedError, match="'partner_count'.*'count'"):
+        capability().run((Artifact(FIGURE, D("1")), Artifact(PARTNERS, BLANK)))
+
+
+def test_pass_on_for_a_blank_amount_blanks_the_output_for_any_count() -> None:
+    passing = capability().with_blank_rules({"amount": PASS_ON})
+
+    for count in (0, 1):
+        result = passing.run((Artifact(FIGURE, BLANK), Artifact(PARTNERS, count)))
+        assert result.outputs == (Artifact(KEPT, BLANK),)
+        assert isinstance(result.trace[0], BlankPassedOnLine)
