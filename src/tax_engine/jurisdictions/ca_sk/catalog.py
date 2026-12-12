@@ -289,13 +289,45 @@ SK428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 20."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, SK428 line 14 "Base amount 21,440.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_maximum", non_negative=True
+)
+"""The printed maximum of line 16, SK428 line 16 "(maximum $19,491)"
+(`parameters/eligible_dependant_amount_maximum`): claimed whole so the line can read it."""
+
+SK428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_net_income_line_15", non_negative=False
+)
+"""Eligible dependant's net income, SK428 line 15 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
+
+SK428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
+)
+"""SK428 line 16 "Line 14 minus line 15 (if negative, enter "0")" before the printed maximum:
+line 14 less line 15, not below zero; blank where line 15 is blank."""
+
+SK428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, SK428 line 16 (line 58160) "Line 14 minus line 15 (if
+negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
+blank where no dependant net income is given, which is no claim. A part of line 20."""
+
 SK428_CREDITS_SUBTOTAL_LINE_20 = AmountKind.declare(
     CATALOG, "sk428_credits_subtotal_line_20", non_negative=True
 )
 """Saskatchewan credits subtotal, SK428 line 20 "Line 20: Add lines 9, 10, 13, and 16 to 19. =": the
 sum of the personal amounts claimed: the basic personal amount, the age amount, the spouse or
-common-law partner amount (blank, read as 0, where no partner net income is given) and the
-senior supplementary amount."""
+common-law partner amount and the amount for an eligible dependant (each blank, read as 0, where
+no partner or dependant net income is given) and the senior supplementary amount."""
 
 SK428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "sk428_age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the year, read from the T1's `ca/age_65_or_older` (worked out

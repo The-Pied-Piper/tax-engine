@@ -173,6 +173,7 @@ SCHEDULE_5_FORM = dedent("""\
       required: true
       exports:
         - ca/spouse_amount_claimed
+        - ca/eligible_dependant_amount_allowed
     capabilities: []
     """)
 CREDITS_INPUT = dedent("""\
@@ -230,6 +231,7 @@ OTHER_STEPS = [
     ("ca/t1_personal_amounts_copied_by_provinces", "ca/age_income_over_threshold", "ca/cad"),
     ("ca/t1_personal_amounts_copied_by_provinces", "ca/age_amount_claimed", "ca/cad"),
     ("ca/schedule_5", "ca/spouse_amount_claimed", "ca/cad"),
+    ("ca/schedule_5", "ca/eligible_dependant_amount_allowed", "ca/cad"),
     ("ca-yt/yt428", "ca-yt/yt428_yukon_tax_line_79", "ca/cad"),
 ]
 

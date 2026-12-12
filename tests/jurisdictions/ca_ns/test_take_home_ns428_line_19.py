@@ -2,8 +2,9 @@
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF; its text version matches
 on these lines): "Add lines 9 to 18." The sum reads line 9 (basic personal amount), line 10 (age
-amount) and line 13 (spouse or common-law partner amount, blank where no partner net income is
-given and read as 0). Lines 14 to 18 are not built.
+amount), line 13 (spouse or common-law partner amount) and line 16 (amount for an eligible
+dependant); lines 13 and 16 are blank where no partner or dependant net income is given and are read
+as 0. Lines 17 and 18 are not built.
 """
 
 from __future__ import annotations
@@ -61,6 +62,9 @@ NS_PART_NAMES = (
     "ns428_line_11.yaml",
     "ns428_line_12.yaml",
     "ns428_line_13.yaml",
+    "ns428_line_14.yaml",
+    "ns428_line_15.yaml",
+    "ns428_line_16.yaml",
     "ns428_line_19.yaml",
 )
 
@@ -111,10 +115,16 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _value(tmp_path: Path, salary: str, partner: str | None = None) -> Decimal:
+def _value(
+    tmp_path: Path, salary: str, partner: str | None = None, dependant: str | None = None
+) -> Decimal:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+    if dependant is not None:
+        given.append(
+            Artifact(artifact_kinds().kind("ca/eligible_dependant_net_income_line_4"), D(dependant))
+        )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(given))
     )
@@ -137,6 +147,15 @@ def test_line_19_adds_the_partner_amount_line_13_gives(
     tmp_path: Path, partner: str, expected: str
 ) -> None:
     assert _value(tmp_path, "70000", partner) == D(expected)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "expected"), [("0", "23488.00"), ("5000", "19362.00"), ("20000", "11744.00")]
+)
+def test_line_19_adds_the_dependant_amount_line_16_gives(
+    tmp_path: Path, dependant: str, expected: str
+) -> None:
+    assert _value(tmp_path, "70000", dependant=dependant) == D(expected)
 
 
 def _part() -> dict[str, Any]:
@@ -170,8 +189,12 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
                 "ca-ns/basic_personal_amount",
                 "ca-ns/ns428_age_amount_line_10",
                 "ca-ns/ns428_spouse_amount_line_13",
+                "ca-ns/ns428_eligible_dependant_amount_line_16",
             ]
         },
-        "blank": {"ca-ns/ns428_spouse_amount_line_13": "0"},
+        "blank": {
+            "ca-ns/ns428_spouse_amount_line_13": "0",
+            "ca-ns/ns428_eligible_dependant_amount_line_16": "0",
+        },
         "produces": {"output": IDENTIFIER},
     }

@@ -1,0 +1,14 @@
+# PE428 (2025) line 14, the amount for an eligible dependant's base. Form PE428 (CRA 5002-c-25e):
+# "Line 14: Base amount 13,687.00". The printed 13,687.00 is the `ca-pe/eligible_dependant_amount_base`
+# dataset, claimed whole through core/credit_amount, so it is the same at every salary.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca-pe/eligible_dependant_amount_base
+    produces:
+      output: ca-pe/eligible_dependant_amount_base
