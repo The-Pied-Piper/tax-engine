@@ -23,8 +23,7 @@ from tax_engine.domain.errors import InputAboveBoundError, InvalidCapabilityErro
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.datasets import ParameterDataset
 from tax_engine.domain.parameters.kind import ParameterKind
-
-MONTHS_IN_A_YEAR = 12
+from tax_engine.jurisdictions.ca.capabilities.months_from_birth_month import MONTHS_IN_A_YEAR
 
 
 class ChildBirthDate(Capability):
@@ -80,7 +79,9 @@ class ChildBirthDate(Capability):
             raise ValidationError(
                 f"{self._month.identifier} {month} is not a month from 1 to {MONTHS_IN_A_YEAR}"
             )
-        if year < 1 or not 1 <= day <= calendar.monthrange(year, month)[1]:
+        if year < 1:
+            raise ValidationError(f"{self._year.identifier} {year} is not a year from 1")
+        if not 1 <= day <= calendar.monthrange(year, month)[1]:
             raise ValidationError(
                 f"{self._day.identifier} {day} is not a day of month {month} of {year}"
             )

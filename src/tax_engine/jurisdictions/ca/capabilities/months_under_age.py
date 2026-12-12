@@ -21,10 +21,8 @@ from typing import Any
 
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.capability import CapabilityResult, capability
-from tax_engine.jurisdictions.ca.capabilities.child_birth_date import (
-    MONTHS_IN_A_YEAR,
-    ChildBirthDate,
-)
+from tax_engine.jurisdictions.ca.capabilities.child_birth_date import ChildBirthDate
+from tax_engine.jurisdictions.ca.capabilities.months_from_birth_month import MONTHS_IN_A_YEAR
 from tax_engine.jurisdictions.ca.trace import MonthsUnderAgeLine
 
 

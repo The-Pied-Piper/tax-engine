@@ -24,7 +24,10 @@ SOURCE = YamlParameterSource(
     tax_engine.registrations.units(),
 )
 FAMILY = "ca/young_child_age_limit"
-CRA_GUIDE_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt"
+CRA_GUIDE_TEXTS = tuple(
+    f"https://www.canada.ca/content/dam/cra-arc/formspubs/pub/{guide}/{guide}-25e.txt"
+    for guide in ("5003-pc", "5002-pc", "5014-pc")
+)
 
 
 @pytest.mark.parametrize("year", [2025, 2026])
@@ -33,7 +36,7 @@ def test_the_dataset_value_rounding_and_sources(year: int) -> None:
 
     assert data.values == Amount(D("6"))
     assert data.rounding == NO_ROUNDING
-    assert data.sources == (CRA_GUIDE_TEXT,)
+    assert data.sources == CRA_GUIDE_TEXTS
     assert data.tax_year == year
 
 
