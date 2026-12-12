@@ -1,16 +1,30 @@
 # Whether the filer "had an eligible spouse", the test Schedule 6 (5000-S6, 2025) prints for column 2:
 # "Complete columns 1 and 2 if you had an eligible spouse on December 31, 2025. If not, complete
 # column 1 only." and line 13 "If you had an eligible spouse, continue at line 14; if not, continue at
-# line 15." The answer is the T1's spouse or common-law partner answer
+# line 15." The form asks it as line 38101 ("Do you have an eligible spouse? 1 Yes or 2 No", the optional
+# input of schedule_6_line_38101_inputs.yaml, checked in schedule_6_line_38101.yaml). An eligible spouse is
+# a spouse or common-law partner who meets the form's conditions, so the answer counts only with the
+# T1's spouse or common-law partner answer
 # (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`, the optional
-# yes or no answer the T1 form takes). It is never blank, because that answer reads as 0 when left out.
-# Not a line of the form.
+# yes or no answer the T1 form takes), and a caller who gives no line 38101 answer gets that T1 answer.
+# Neither is ever blank. Not a line of the form.
 form:
   name: ca/schedule_6
 capabilities:
   - name: core/first_record_count
-    title: Had an eligible spouse
+    title: Had a spouse or common-law partner
     consumes:
       records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca/cwb_spouse_or_common_law_partner
+  - name: ca/count_by_conditions
+    title: Had an eligible spouse
+    params:
+      conditions: ca/cwb_eligible_spouse_conditions
+    consumes:
+      counts:
+        - ca/cwb_spouse_or_common_law_partner
+        - ca/cwb_eligible_spouse_checked_line_38101
+      amounts: []
     produces:
       output: ca/cwb_eligible_spouse
