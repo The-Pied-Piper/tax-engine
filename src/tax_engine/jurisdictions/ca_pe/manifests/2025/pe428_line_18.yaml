@@ -1,0 +1,19 @@
+# Form PE428 (CRA 5002-C) line 18: "Line 18 and line 58230: Amount for young children (complete the
+# chart at the end of page 2) Line 58229: Number of months multiplied by $100 = ^". One
+# core/multiply: the total months of line 58229 (pe428_line_18_months.yaml) times the printed $100
+# (pe428_line_18_amount.yaml), rounded half-up to the cent through ca-pe/cent_rounding. With no child
+# listed it is 0.00, so line 19 reads it with no blank rule.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/multiply
+    title: "Amount for young children"
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca-pe/cent_rounding
+    consumes:
+      multiplicand: ca-pe/pe428_young_children_months_line_58229
+      multiplier: ca-pe/young_children_amount_per_month_line_18
+    produces:
+      output: ca-pe/pe428_young_children_amount_line_18

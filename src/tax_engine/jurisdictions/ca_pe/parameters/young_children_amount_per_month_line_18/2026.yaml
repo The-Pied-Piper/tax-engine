@@ -1,0 +1,15 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published, so the $100 is unconfirmed.
+# Prince Edward Island amount for young children, amount for each eligible month, 2026 tax year (Form
+# PE428 line 18): "Line 18 and line 58230: Amount for young children (complete the chart at the end
+# of page 2) Line 58229: Number of months multiplied by $100 =". The printed $100 is the amount
+# for each eligible month counted in the total above it, claimed whole, so it takes the credit
+# kind. Line 18 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's
+# choice, as the form states no rounding rule.
+family: ca-pe/young_children_amount_per_month_line_18
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "100"
