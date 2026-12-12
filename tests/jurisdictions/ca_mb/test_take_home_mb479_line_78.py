@@ -43,6 +43,7 @@ from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.support import (
+    MB428_LINE_16_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -74,7 +75,7 @@ MB479_PARTS = (
     "mb479_line_5_column_2_input.yaml",
     "mb479_line_6.yaml",
     "mb479_line_7.yaml",
-    "mb479_line_17_inputs.yaml",
+    "mb479_line_13.yaml",
     "mb479_line_8.yaml",
     "mb479_line_12_inputs.yaml",
     "mb479_line_12.yaml",
@@ -174,6 +175,7 @@ def _part_files() -> Iterator[Path]:
         yield next(FEDERAL_FORMS.rglob(name))
     for name in MB479_PARTS:
         yield MB_PARTS / name
+    yield MB428_LINE_16_STUB
     yield LINE_PART
 
 
