@@ -16,7 +16,7 @@ from decimal import Decimal
 import pytest
 
 from tax_engine.jurisdictions.ca_qc.catalog import BASIC_PERSONAL_AMOUNT_NET_INCOME_LINE_3
-from tests.jurisdictions.ca_qc.basic_personal_amount_support import sheets
+from tests.jurisdictions.ca_qc.basic_personal_amount_support import basic_personal_amount_sheets
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
 from tests.kinds import non_negative
 
@@ -30,7 +30,7 @@ D = Decimal
 def test_line_3_is_the_line_23600_amount(
     take_home_service: TakeHomeService, salary: str, line_3: str
 ) -> None:
-    _, sheet = sheets(take_home_service, salary)
+    _, sheet = basic_personal_amount_sheets(take_home_service, salary)
 
     assert sheet.get(BASIC_PERSONAL_AMOUNT_NET_INCOME_LINE_3).value == D(line_3)
 
