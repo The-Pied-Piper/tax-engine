@@ -1832,13 +1832,33 @@ CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
 dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
 19, 21 and 24 choose by it."""
 
+CWB_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "cwb_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner, as Schedule 6 (5005-S6) reads it before line 38101: the T1
+identification form's checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`, 1 or 0, never blank. Not a line of the form."""
+
+CWB_ELIGIBLE_SPOUSE_LINE_38101 = CountKind.declare(
+    CATALOG, "cwb_eligible_spouse_line_38101", non_negative=True
+)
+"""Eligible spouse answer, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse? 1 Yes or
+2 No": 1 for yes, 0 for no, read as the spouse or common-law partner answer when the caller gives
+none."""
+
+CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
+    CATALOG, "cwb_eligible_spouse_checked_line_38101", non_negative=True
+)
+"""Eligible spouse answer, checked, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse?
+1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
-spouse? 1 Yes or 2 No"): the T1 identification form's checked answer to the spouse or common-law
-partner on December 31 question
-(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
-`core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. Lines
-17, 19, 21 and 24 choose by it; not a line of the form."""
+spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
+(`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
+(`ca-qc/cwb_eligible_spouse_checked_line_38101`), else 0, never blank. Lines 17, 19, 21 and 24
+choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income

@@ -2,10 +2,10 @@
 eligible spouse or an eligible dependant (line 21: "If you had an eligible spouse or an eligible
 dependant, enter $2,813. If not, enter $1,633.").
 
-The part reads the T1's spouse or parent flag (`ca/t1_lines_copied_by_provinces.spouse_or_parent`,
-worked out once from the two yes or no answers). The manifest part is loaded from the package; the
-header and the form's export are made up here. A spouse answer, a parent answer or both give 1;
-neither, or no answer, gives 0.
+The parts read the eligible spouse count (`ca/cwb_eligible_spouse`, narrowed by line 38101) and
+the T1's parent answer. The manifest parts are loaded from the package; the header and the form's
+export are made up here. An eligible spouse, a parent answer or both give 1; neither, or no answer,
+gives 0, and a spouse who is not an eligible spouse (line 38101 answered no) counts as none.
 """
 
 from __future__ import annotations
@@ -27,9 +27,13 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 )
 from tests.federal_forms import FEDERAL_FORMS, form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
+from tests.kinds import bundled_kinds
 
 PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
+    "schedule_6_line_38101_inputs.yaml",
+    "schedule_6_line_38101.yaml",
+    "schedule_6_eligible_spouse.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
 )
 HEADER = dedent("""\
@@ -48,12 +52,18 @@ FORM = dedent("""\
     """)
 
 
-def flag(take_home_service: TakeHomeService, spouse: int | None, parent: int | None) -> int:
+def flag(
+    take_home_service: TakeHomeService,
+    spouse: int | None,
+    parent: int | None,
+    line_38101: int | None = None,
+) -> int:
     given = [
         Artifact(kind, value)
         for kind, value in (
             (SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse),
             (PARENT_OF_A_CHILD, parent),
+            (bundled_kinds().kind("ca/cwb_eligible_spouse_line_38101"), line_38101),
         )
         if value is not None
     ]
@@ -65,21 +75,44 @@ def flag(take_home_service: TakeHomeService, spouse: int | None, parent: int | N
 
 
 @pytest.mark.parametrize(
-    ("spouse", "parent", "expected"),
-    [(None, None, 0), (0, 0, 0), (1, None, 1), (None, 1, 1), (1, 1, 1)],
+    ("spouse", "parent", "line_38101", "expected"),
+    [
+        (None, None, None, 0),
+        (0, 0, None, 0),
+        (1, None, None, 1),
+        (None, 1, None, 1),
+        (1, 1, None, 1),
+        (1, 0, 1, 1),
+        (1, 0, 0, 0),
+        (1, 1, 0, 1),
+        (0, 0, 1, 0),
+    ],
 )
-def test_the_flag_is_1_when_either_answer_is_yes(
-    take_home_service: TakeHomeService, spouse: int | None, parent: int | None, expected: int
+def test_the_flag_is_1_with_an_eligible_spouse_or_a_parent_answer(
+    take_home_service: TakeHomeService,
+    spouse: int | None,
+    parent: int | None,
+    line_38101: int | None,
+    expected: int,
 ) -> None:
-    assert flag(take_home_service, spouse, parent) == expected
+    assert flag(take_home_service, spouse, parent, line_38101) == expected
 
 
-def test_the_part_reads_the_t1_flag_through_first_record_count() -> None:
+def test_the_part_reads_the_eligible_spouse_and_the_parent_answer() -> None:
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_eligible_spouse_or_dependant.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    (step,) = part["capabilities"]
-    assert step["name"] == "core/first_record_count"
-    assert step["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.spouse_or_parent"}
-    assert step["produces"] == {"output": "ca/cwb_eligible_spouse_or_dependant"}
+    parent, flag_step = part["capabilities"]
+    assert parent["name"] == "core/first_record_count"
+    assert parent["consumes"] == {
+        "records": "ca/t1_lines_copied_by_provinces.parent_of_a_child_checked"
+    }
+    assert parent["produces"] == {"output": "ca/cwb_parent_of_a_child"}
+    assert flag_step["name"] == "ca/count_by_conditions"
+    assert flag_step["params"] == {"conditions": "ca/cwb_eligible_spouse_or_dependant_conditions"}
+    assert flag_step["consumes"] == {
+        "counts": ["ca/cwb_eligible_spouse", "ca/cwb_parent_of_a_child"],
+        "amounts": [],
+    }
+    assert flag_step["produces"] == {"output": "ca/cwb_eligible_spouse_or_dependant"}

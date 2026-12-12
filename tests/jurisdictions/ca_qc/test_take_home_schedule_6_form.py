@@ -81,7 +81,19 @@ def _choice(
     }
 
 
-def test_the_eligible_spouse_is_the_t1s_checked_spouse_answer() -> None:
+def test_line_38101_is_one_yes_or_no_check() -> None:
+    assert _steps("schedule_6_line_38101.yaml") == [
+        {
+            "name": "ca/yes_or_no_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"count": "ca-qc/cwb_eligible_spouse_line_38101"},
+            "produces": {"output": "ca-qc/cwb_eligible_spouse_checked_line_38101"},
+        },
+    ]
+
+
+def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None:
     assert _steps("schedule_6_eligible_spouse.yaml") == [
         {
             "name": "core/first_record_count",
@@ -90,8 +102,21 @@ def test_the_eligible_spouse_is_the_t1s_checked_spouse_answer() -> None:
             "consumes": {
                 "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
             },
+            "produces": {"output": "ca-qc/cwb_spouse_or_common_law_partner"},
+        },
+        {
+            "name": "ca/count_by_conditions",
+            "reference": None,
+            "params": {"conditions": "ca-qc/cwb_eligible_spouse_conditions"},
+            "consumes": {
+                "counts": [
+                    "ca-qc/cwb_spouse_or_common_law_partner",
+                    "ca-qc/cwb_eligible_spouse_checked_line_38101",
+                ],
+                "amounts": [],
+            },
             "produces": {"output": SPOUSE},
-        }
+        },
     ]
 
 

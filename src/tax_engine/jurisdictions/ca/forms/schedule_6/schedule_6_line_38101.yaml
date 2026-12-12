@@ -1,0 +1,15 @@
+# Schedule 6 line 38101: "Do you have an eligible spouse? 1 Yes or 2 No". The optional answer
+# (schedule_6_line_38101_inputs.yaml, a blank is read as 1 so that the answer follows the T1's spouse or
+# common-law partner answer) is checked by ca/yes_or_no_count, which refuses a count above 1.
+# schedule_6_eligible_spouse.yaml reads the checked answer.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Eligible spouse answer"
+    consumes:
+      count: ca/cwb_eligible_spouse_line_38101
+    blank:
+      count: "1"
+    produces:
+      output: ca/cwb_eligible_spouse_checked_line_38101
