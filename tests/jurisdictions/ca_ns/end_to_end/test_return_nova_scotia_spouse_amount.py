@@ -24,6 +24,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.application.models.calculation_result import TaxCalculationResult
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import SubCentAmountError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
@@ -97,3 +98,9 @@ def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
     assert abs((high.income_tax - low.income_tax) / 100 - low.marginal_tax_rate.value) <= D(
         "0.0001"
     )
+
+
+@pytest.mark.parametrize("partner", ["10000.004", "10000.006"])
+def test_a_partner_net_income_with_a_fraction_of_a_cent_is_refused(partner: str) -> None:
+    with pytest.raises(SubCentAmountError, match="ca/spouse_net_income_line_4 must be in whole"):
+        _sheets("70000", partner)
