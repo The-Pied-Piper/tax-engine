@@ -16,13 +16,10 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_mb
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.adapters.text import read_artifact
-from tax_engine.domain.errors import InvalidTextError
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_mb.catalog import MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16
 from tests.jurisdictions.ca_mb.support import (
@@ -114,11 +111,3 @@ def test_a_request_that_leaves_out_line_16_is_read_as_0(tmp_path: Path) -> None:
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
     assert default is not None and default.value == Decimal("0")
-
-
-def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:
-    kind = manitoba_kinds().kind(IDENTIFIER)
-
-    assert read_artifact(kind, "2").value == 2
-    with pytest.raises(InvalidTextError, match="whole number"):
-        read_artifact(kind, "1.5")

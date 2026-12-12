@@ -15,6 +15,8 @@ from pathlib import Path
 import pytest
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
+from tax_engine.adapters.text import read_artifact
+from tax_engine.domain.errors import InvalidTextError
 from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
@@ -52,3 +54,11 @@ def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     assert kind is ns_catalog.NS428_DEPENDENT_CHILDREN_REDUCTION_LINE_75
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
+
+
+def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:
+    kind = nova_scotia_kinds().kind(s.LINE_75_INPUT)
+
+    assert read_artifact(kind, "2").value == 2
+    with pytest.raises(InvalidTextError, match="whole number"):
+        read_artifact(kind, "1.5")

@@ -1,8 +1,8 @@
 # Form PE428 (CRA 5002-C) line 80: "Number of dependent children (do not include a child on line
 # 63410) Line 60999 multiplied by $300 =". One core/times_count: the printed amount for each child
-# (pe428_line_80_amount.yaml) times the whole number in box A (`ca-
-# pe/pe428_dependent_children_number_line_80`, a count, optional input, 0 when left out by its own
-# default; a fraction of a child is refused), rounded half-up to the cent through the
+# (pe428_line_80_amount.yaml) times the whole number in box A
+# (`ca-pe/pe428_dependent_children_number_line_80`, a count, optional input, 0 when left out by
+# its own default; a fraction of a child is refused), rounded half-up to the cent through the
 # jurisdiction's cent_rounding. The step is box B, the line's output, which line 81 adds. The form
 # names the boxes nothing; "box A" and "box B" are the owner's naming.
 form:

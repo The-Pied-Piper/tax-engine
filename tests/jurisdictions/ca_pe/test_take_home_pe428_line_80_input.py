@@ -12,12 +12,8 @@ import shutil
 from decimal import Decimal
 from pathlib import Path
 
-import pytest
-
 import tax_engine.jurisdictions.ca_pe
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.adapters.text import read_artifact
-from tax_engine.domain.errors import InvalidTextError
 from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80
@@ -89,11 +85,3 @@ def test_the_kind_is_a_registered_non_negative_count_kind() -> None:
     assert kind is PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80
     assert isinstance(kind, CountKind)
     assert non_negative(kind)
-
-
-def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:
-    kind = prince_edward_island_kinds().kind(IDENTIFIER)
-
-    assert read_artifact(kind, "2").value == 2
-    with pytest.raises(InvalidTextError, match="whole number"):
-        read_artifact(kind, "1.5")

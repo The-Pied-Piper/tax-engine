@@ -18,6 +18,8 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_pe
+from tax_engine.adapters.text import read_artifact
+from tax_engine.domain.errors import InvalidTextError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_pe.catalog import (
     PE428_REDUCTION_FOR_DEPENDENT_CHILDREN_LINE_80,
@@ -88,3 +90,11 @@ def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
     assert kind is PE428_REDUCTION_FOR_DEPENDENT_CHILDREN_LINE_80
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
+
+
+def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:
+    kind = prince_edward_island_kinds().kind(COUNT)
+
+    assert read_artifact(kind, "2").value == 2
+    with pytest.raises(InvalidTextError, match="whole number"):
+        read_artifact(kind, "1.5")

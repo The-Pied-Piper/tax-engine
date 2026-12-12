@@ -1,8 +1,8 @@
 # Form NS428 (CRA 5003-C) line 75: "Number of dependent children (do not include a child claimed
 # on line 73) Line 60999 multiplied by $165 =". One core/times_count: the printed amount for each
-# child (ns428_line_75_amount.yaml) times the whole number in box A (`ca-
-# ns/ns428_dependent_children_number_line_75`, a count, optional input, 0 when left out by its own
-# default; a fraction of a child is refused), rounded half-up to the cent through the
+# child (ns428_line_75_amount.yaml) times the whole number in box A
+# (`ca-ns/ns428_dependent_children_number_line_75`, a count, optional input, 0 when left out by
+# its own default; a fraction of a child is refused), rounded half-up to the cent through the
 # jurisdiction's cent_rounding. The step is box B, the line's output, which line 76 adds. The form
 # names the boxes nothing; "box A" and "box B" are the owner's naming.
 form:
