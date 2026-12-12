@@ -18,7 +18,7 @@ import tax_engine.jurisdictions.ca
 import tax_engine.jurisdictions.ca.catalog
 from tax_engine.domain.artifact import Artifact, ArtifactCatalog, ArtifactKind, ArtifactRegistry
 from tax_engine.domain.errors import InvalidRecordError, NegativeArtifactError
-from tax_engine.domain.kinds import RecordListKind
+from tax_engine.domain.kinds import CountKind, RecordListKind
 from tax_engine.domain.record_list import RecordList
 from tax_engine.jurisdictions.ca.catalog import (
     ADVANCED_CANADA_WORKERS_BENEFIT,
@@ -53,6 +53,10 @@ from tax_engine.jurisdictions.ca.catalog import (
     CCA_VEHICLE_SELLER_COST,
     CCA_ZEPV_DIEP_PROCEEDS,
     CCA_ZEPV_PROCEEDS,
+    CHILD_BIRTH_DAY,
+    CHILD_BIRTH_MONTH,
+    CHILD_BIRTH_YEAR,
+    CHILDREN,
     CPP_PAYABLE_ON_SELF_EMPLOYMENT,
     CREDITS_AGAINST_FEDERAL_TAX,
     DEDUCTIONS_FROM_TOTAL_INCOME,
@@ -418,6 +422,28 @@ def test_the_infirm_dependants_are_a_record_list_of_their_net_incomes(
     assert INFIRM_DEPENDANTS.value_type is RecordList
     assert INFIRM_DEPENDANTS.fields == (DEPENDANT_NET_INCOME,)
     assert registry.get("ca/infirm_dependants") is INFIRM_DEPENDANTS
+
+
+def test_the_children_are_a_record_list_of_their_dates_of_birth(
+    registry: ArtifactRegistry,
+) -> None:
+    # The chart of NS428 line 18 (and PE428 line 18): each child's date of birth, "Year/Month/Day",
+    # the fields of one record; the caller lists only the children they claim. Counts with no unit.
+    assert isinstance(CHILDREN, RecordListKind)
+    assert CHILDREN.identifier == "ca/children"
+    assert CHILDREN.value_type is RecordList
+    assert CHILDREN.fields == (CHILD_BIRTH_YEAR, CHILD_BIRTH_MONTH, CHILD_BIRTH_DAY)
+    assert [field.identifier for field in CHILDREN.fields] == [
+        "ca/child_birth_year",
+        "ca/child_birth_month",
+        "ca/child_birth_day",
+    ]
+    assert registry.get("ca/children") is CHILDREN
+    for field in CHILDREN.fields:
+        assert isinstance(field, CountKind)
+        assert non_negative(field) is True
+        assert registry.get(field.identifier) is field
+    assert "ca/children" in RECORD_LISTS
 
 
 def test_the_record_list_reuses_the_dependants_net_income_kind() -> None:

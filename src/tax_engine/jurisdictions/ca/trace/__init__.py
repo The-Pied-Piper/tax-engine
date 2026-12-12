@@ -1,8 +1,8 @@
 """The federal Canada trace lines: facts in the vocabulary of Canada's own forms.
 
-Amount by count, contribution tier, given amount, months from the month of birth and tapered
-amount; each line's English text is in `tax_engine.jurisdictions.ca.trace_english`. The generic
-lines are in `tax_engine.domain.trace`.
+Amount by count, contribution tier, given amount, months from the month of birth, months under
+an age and tapered amount; each line's English text is in
+`tax_engine.jurisdictions.ca.trace_english`. The generic lines are in `tax_engine.domain.trace`.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from tax_engine.jurisdictions.ca.trace import (
     contribution_tier_rate,
     given_amount,
     months_from_birth_month,
+    months_under_age,
     tapered_amount,
     tapered_amount_rate,
 )
@@ -23,6 +24,7 @@ from tax_engine.jurisdictions.ca.trace.contribution_tier import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.contribution_tier_rate import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.given_amount import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.months_from_birth_month import *  # noqa: F403
+from tax_engine.jurisdictions.ca.trace.months_under_age import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.tapered_amount import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.tapered_amount_rate import *  # noqa: F403
 
@@ -32,6 +34,7 @@ __all__ = (
     + contribution_tier_rate.__all__
     + given_amount.__all__
     + months_from_birth_month.__all__
+    + months_under_age.__all__
     + tapered_amount.__all__
     + tapered_amount_rate.__all__
 )

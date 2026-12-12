@@ -3,8 +3,9 @@
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF; its text version matches
 on these lines): "Add lines 9 to 18." The sum reads line 9 (basic personal amount), line 10 (age
 amount), line 13 (spouse or common-law partner amount) and line 16 (amount for an eligible
-dependant); lines 13 and 16 are blank where no partner or dependant net income is given and are read
-as 0. Lines 17 and 18 are not built.
+dependant) and line 18 (amount for young children); lines 13 and 16 are blank where no partner or
+dependant net income is given and are read as 0, and line 18 is 0.00 where no child is listed.
+Line 17 is not built.
 """
 
 from __future__ import annotations
@@ -32,6 +33,8 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_ns.catalog import NS428_CREDITS_SUBTOTAL_LINE_19
 from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_parts
+from tests.jurisdictions.ca_ns.ns428_credits_support import CHART_PARTS
+from tests.jurisdictions.ca_ns.ns428_tax_support import children
 from tests.jurisdictions.ca_ns.support import (
     nova_scotia_capabilities,
     nova_scotia_kinds,
@@ -65,6 +68,7 @@ NS_PART_NAMES = (
     "ns428_line_14.yaml",
     "ns428_line_15.yaml",
     "ns428_line_16.yaml",
+    *CHART_PARTS,
     "ns428_line_19.yaml",
 )
 
@@ -116,9 +120,15 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 
 def _value(
-    tmp_path: Path, salary: str, partner: str | None = None, dependant: str | None = None
+    tmp_path: Path,
+    salary: str,
+    partner: str | None = None,
+    dependant: str | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
 ) -> Decimal:
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if born:
+        given.append(children(*born))
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     if dependant is not None:
@@ -158,6 +168,12 @@ def test_line_19_adds_the_dependant_amount_line_16_gives(
     assert _value(tmp_path, "70000", dependant=dependant) == D(expected)
 
 
+def test_line_19_adds_the_amount_for_young_children_line_18_gives(tmp_path: Path) -> None:
+    # Born 15 June 2021: 1 July to 1 December, 6 months; born 31 January 2025: 1 February on, 11.
+    # 17 months at $100 is 1,700.00 on line 18, so 11,744.00 + 1,700.00.
+    assert _value(tmp_path, "70000", born=((2025, 6, 15), (2025, 1, 31))) == D("13444.00")
+
+
 def _part() -> dict[str, Any]:
     part = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
     assert isinstance(part, dict)
@@ -190,6 +206,7 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
                 "ca-ns/ns428_age_amount_line_10",
                 "ca-ns/ns428_spouse_amount_line_13",
                 "ca-ns/ns428_eligible_dependant_amount_line_16",
+                "ca-ns/ns428_young_children_amount_line_18",
             ]
         },
         "blank": {

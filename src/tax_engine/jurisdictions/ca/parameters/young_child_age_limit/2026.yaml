@@ -1,0 +1,16 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not published, so the 6 years is unconfirmed.
+# CRA 5003-PC (Nova Scotia Tax Information), "Line 58230 - Amount for young children": "You can claim
+# $100 per month for each child if all of the following conditions are met: The child was less than
+# 6 years of age and living with you on the first day of the month". NS428 line 18 and PE428 line 18
+# print the same chart. The age under which a child counts is the printed 6, a whole figure of years
+# (the amount kind, in `core/years`); the text states no rounding rule, so it is not rounded.
+family: ca/young_child_age_limit
+tax_year: 2026
+kind: amount
+title: "age under which a child counts for the amount for young children"
+unit: core/years
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt
+rounding: none
+amount: "6"

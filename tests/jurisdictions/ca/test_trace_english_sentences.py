@@ -15,6 +15,7 @@ from tax_engine.jurisdictions.ca.trace import (
     AmountByCountLine,
     ContributionTierLine,
     MonthsFromBirthMonthLine,
+    MonthsUnderAgeLine,
 )
 
 D = Decimal
@@ -24,6 +25,9 @@ CHILDREN = CountKind("ex/children")
 MONTHS = CountKind("ex/months")
 FLAG = CountKind("ex/flag")
 BIRTH_MONTH = CountKind("ex/birth_month")
+BIRTH_YEAR = CountKind("ex/birth_year")
+BIRTH_DAY = CountKind("ex/birth_day")
+ELIGIBLE_MONTHS = AmountKind("ex/eligible_months")
 CENT = RoundTo(increment=D("0.01"), mode=RoundingMode.HALF_UP)
 
 
@@ -67,4 +71,15 @@ def test_the_months_up_to_and_including_the_birth_month() -> None:
 
     assert EnglishTraceRenderer().render(line) == (
         "Birth month (7), because flag (1) applies, leaves 7 months up to and including it."
+    )
+
+
+def test_the_months_under_the_age_from_the_date_of_birth() -> None:
+    line = MonthsUnderAgeLine(
+        ELIGIBLE_MONTHS, BIRTH_YEAR, 2025, BIRTH_MONTH, 3, BIRTH_DAY, 5, 6, 2025, D("9")
+    )
+
+    assert EnglishTraceRenderer().render(line) == (
+        "Date of birth 2025-03-05: 9 months of 2025 start on or after it while the child is "
+        "under 6 years of age."
     )

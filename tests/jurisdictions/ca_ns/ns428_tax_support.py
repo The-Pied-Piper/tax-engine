@@ -22,6 +22,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.record_list import RecordList
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
@@ -89,6 +90,12 @@ LINE_68 = "ca-ns/ns428_uccb_rdsp_income_line_68"
 LINE_69 = "ca-ns/ns428_family_income_less_uccb_rdsp_line_69"
 LINE_71 = "ca-ns/low_income_reduction_basic"
 LINE_74 = "ca-ns/ns428_low_income_reduction_line_74"
+CHART = "ca-ns/young_children_chart"
+CHART_MONTHS = "ca-ns/young_children_eligible_months"
+LINE_58229 = "ca-ns/ns428_young_children_months_line_58229"
+LINE_18_AMOUNT = "ca-ns/young_children_amount_per_month_line_18"
+LINE_18 = "ca-ns/ns428_young_children_amount_line_18"
+LINE_19 = "ca-ns/ns428_credits_subtotal_line_19"
 LINE_75_INPUT = "ca-ns/ns428_dependent_children_number_line_75"
 LINE_75_AMOUNT = "ca-ns/dependent_children_amount_line_75"
 LINE_75 = "ca-ns/ns428_dependent_children_reduction_line_75"
@@ -162,19 +169,42 @@ def service(tmp_path: Path, exports: tuple[str, ...]) -> TaxComputationService:
     )
 
 
-def sheet(
-    tmp_path: Path, salary: str, exports: tuple[str, ...], given: dict[str, str] | None = None
-) -> Worksheet:
-    """The form's sheet for `salary`, with the optional lines in `given` (kind identifier to
-    amount) typed in."""
+def children(*born: tuple[int, int, int]) -> Artifact[Any]:
+    """The shared list of children, one record for each date of birth (year, month, day)."""
+    kinds = nova_scotia_kinds()
+    list_kind: Any = kinds.kind("ca/children")
+    fields = [kinds.kind(f"ca/child_birth_{part}") for part in ("year", "month", "day")]
+    records = [dict(zip(fields, date, strict=True)) for date in born]
+    return Artifact(list_kind, RecordList(list_kind.fields, records))
+
+
+def request(
+    salary: str,
+    given: dict[str, str] | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
+) -> TaxCalculationRequest:
+    """The request for `salary`, with the optional lines in `given` (kind identifier to amount)
+    typed in and, when `born` is not empty, the children with those dates of birth."""
     kinds = nova_scotia_kinds()
     typed: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if born:
+        typed.append(children(*born))
     for identifier, amount in (given or {}).items():
         kind = kinds.kind(identifier)
         typed.append(Artifact(kind, kind.value_type(amount)))
-    worksheets = service(tmp_path, exports).compute(
-        TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(typed))
-    )
+    return TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(typed))
+
+
+def sheet(
+    tmp_path: Path,
+    salary: str,
+    exports: tuple[str, ...],
+    given: dict[str, str] | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
+) -> Worksheet:
+    """The form's sheet for `salary`, with the optional lines in `given` typed in and the
+    children with the dates of birth in `born`."""
+    worksheets = service(tmp_path, exports).compute(request(salary, given, born))
     (result,) = worksheets[FORM_NAME]
     return result
 
@@ -184,12 +214,16 @@ def value(worksheet: Worksheet, identifier: str) -> Decimal:
 
 
 def line(
-    tmp_path: Path, salary: str, identifier: str, given: dict[str, str] | None = None
+    tmp_path: Path,
+    salary: str,
+    identifier: str,
+    given: dict[str, str] | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
 ) -> Decimal:
     """The figure of the kind `identifier` on the form's sheet for `salary`."""
     # Line 64 is read by a later form, so it is always exported; the requested kind joins it.
     exports = tuple(dict.fromkeys((identifier, LINE_64)))
-    return value(sheet(tmp_path / f"run{next(_RUNS)}", salary, exports, given), identifier)
+    return value(sheet(tmp_path / f"run{next(_RUNS)}", salary, exports, given, born), identifier)
 
 
 def part(name: str) -> dict[str, Any]:
