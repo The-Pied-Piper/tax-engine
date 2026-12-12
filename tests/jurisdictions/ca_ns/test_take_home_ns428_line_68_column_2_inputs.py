@@ -10,6 +10,9 @@ column 2 total of line 68 reads as 0.
 
 from __future__ import annotations
 
+from decimal import Decimal
+from pathlib import Path
+
 import pytest
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
@@ -63,3 +66,7 @@ def test_the_kinds_are_registered_non_negative_amount_kinds(
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
     assert kind is constant
+
+
+def test_a_request_that_leaves_out_both_inputs_has_no_figure_of_its_own(tmp_path: Path) -> None:
+    assert s.line(tmp_path, "20000", s.LINE_68_C2) == Decimal("0.00")

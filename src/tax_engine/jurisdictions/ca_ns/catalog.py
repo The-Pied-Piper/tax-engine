@@ -489,8 +489,8 @@ NS428_SPOUSE_FAMILY_INCOME_LINE_67 = AmountKind.declare(
     CATALOG, "ns428_spouse_family_income_line_67", non_negative=False
 )
 """NS428 line 67 column 2 "Your spouse or common-law partner" "Line 65 plus line 66": the partner's
-net income plus the partner's UCCB and RDSP repayments. Signed like line 65; blank when no partner
-net income is given."""
+net income plus the partner's UCCB and RDSP repayments. Signed like line 65; a missing partner
+net income is read as 0."""
 
 NS428_UCCB_INCOME_LINE_11700_COLUMN_2 = AmountKind.declare(
     CATALOG, "ns428_uccb_income_line_11700_column_2", non_negative=True
@@ -521,14 +521,14 @@ NS428_SPOUSE_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_69 = AmountKind.declare(
 """NS428 line 69 column 2 "Your spouse or common-law partner" "Line 67 minus line 68 (if negative,
 enter "0")".
 
-Not triggered without a partner net income: it is blank, and line 70 reads it as 0."""
+Not triggered without a partner: it is 0, and line 70 adds it."""
 
 NS428_ADJUSTED_FAMILY_INCOME_LINE_70 = AmountKind.declare(
     CATALOG, "ns428_adjusted_family_income_line_70", non_negative=True
 )
 """Adjusted family income, NS428 line 70 "Add the amounts from line 69 of columns 1 and 2. Enter
-this amount on line 79": line 69 of column 1 plus line 69 of column 2, a blank column 2 read as 0.
-Line 79 is a copy of it and line 81 reads it."""
+this amount on line 79": line 69 of column 1 plus line 69 of column 2, which is 0 when no partner is
+given. Line 79 is a copy of it and line 81 reads it."""
 
 LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
     CATALOG, "low_income_reduction_basic", non_negative=True
