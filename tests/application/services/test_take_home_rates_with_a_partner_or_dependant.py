@@ -6,12 +6,17 @@ dollar of salary: a further $1,000 of salary takes $1,000 times the rate, give o
 the lines are held to, so the two sides agree to 0.0001. A partner's or dependant's net income of
 $0 gives the amount in full, $40,000 is above every base and gives none, and none given is no
 claim. The amount is a printed figure that does not move with the filer's salary, so it must change
-the average rate and leave the marginal rate where a salary-only filer has it. The salaries are
-high enough that the amount does not move the zero-tax step (at low salaries it legitimately does)
-and away from the bracket, surtax and credit thresholds, where the rate steps and a $1,000 window
-would straddle it. Quebec reads the same two answers (federal Schedule 5 lines 4 and Revenu
-Quebec's own family income), so it is checked here too. Which provinces also read the dependant
-answer for their own line is not asserted: the checks hold whichever do.
+the average rate and leave the marginal rate where a salary-only filer has it, at the $70,000 the
+second test uses. Quebec's amount starts from the basic personal amount, which tapers between
+177,882 and 253,414, so inside that range a claim legitimately moves the marginal rate (the $250,000
+salary is there); the first test, which compares with the extra deductions, still holds.
+
+The salaries are high enough that the amount does not move the zero-tax step (at low salaries it
+legitimately does) and away from the bracket, surtax and credit thresholds, where the rate steps and
+a $1,000 window would straddle it. Quebec reads both answers on federal Schedule 5 line 4, and the
+partner's also as Revenu Quebec's Schedule B family income, so it is checked here too. Which
+provinces also read the dependant answer for their own line is not asserted: the checks hold
+whichever do.
 """
 
 from __future__ import annotations
