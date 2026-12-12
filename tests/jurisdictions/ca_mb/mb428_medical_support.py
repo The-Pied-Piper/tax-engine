@@ -84,7 +84,7 @@ def compute_line(
         manitoba_capabilities(),
     )
     given = [
-        Artifact(kinds.kind(name), D(value))
+        Artifact(kinds.kind(name), kinds.kind(name).value_type(value))
         for name, value in {**inputs, **(part_inputs or {})}.items()
     ]
     (sheet,) = service.compute(
