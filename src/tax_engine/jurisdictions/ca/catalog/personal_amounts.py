@@ -181,7 +181,7 @@ f)). Left out, it is blank. A month outside 1 to 12 is refused by the lines that
 
 CHILD_BIRTH_YEAR = CountKind.declare(CATALOG, "child_birth_year", non_negative=True)
 """Year of birth of one child, the "Year" of the "Date of birth (Year/Month/Day)" of the chart
-"Details of amount for young children" (Form NS428, CRA 5003-C, last page; PE428 prints the same
+"Details of amount for young children" (Form NS428, CRA 5003-C, last page; PE428 and NU428 print the same
 chart): a field of each record of `ca/children`. A year after the tax year is refused by the line
 that reads it."""
 
@@ -199,7 +199,7 @@ CHILDREN = RecordListKind.declare(
     CATALOG, "children", fields=(CHILD_BIRTH_YEAR, CHILD_BIRTH_MONTH, CHILD_BIRTH_DAY)
 )
 """Children, the chart "Details of amount for young children" of NS428 line 18 (Line 58230, CRA
-5003-C last page; PE428 prints the same chart): a starting list with one record for each child,
+5003-C last page; PE428 and NU428 print the same chart): a starting list with one record for each child,
 holding the date of birth (Year/Month/Day). The caller lists only the children they claim: the
 other conditions of the guide (living with the filer, no one else claiming the child, no special
 allowance, the spouse or common-law partner with the lower net income claiming) are the filer's

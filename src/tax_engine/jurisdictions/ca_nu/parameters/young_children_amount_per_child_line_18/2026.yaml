@@ -5,7 +5,7 @@
 # the last page) Line 63710: Number of children multiplied by $1,200 =". Guide 5014-PC line 58230:
 # "You can claim $1,200 for each child". The printed $1,200 is the amount for each child counted on
 # line 63710, claimed whole, so it takes the credit kind. Line 18 is a dollars-and-cents box, so the
-# amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+# amount rounds half-up to the cent, as every printed line of the form does.
 family: ca-nu/young_children_amount_per_child_line_18
 tax_year: 2026
 kind: credit
