@@ -1,5 +1,5 @@
 # Provisional: taken from Quebec Finance, Parameters of the Personal Income Tax System for 2026 (Nov 2025), Table 3; to be confirmed against the 2026 form text when Revenu Quebec publishes it.
-# Derivation: figure as printed in the Quebec Finance parameters for 2026: general work premium reduction threshold, couple, 19,828 (Table 3); no rounding applied here.
+# Derivation: the 2026 ceiling is taken equal to the couple reduction threshold of the Quebec Finance parameters for 2026, 19,828 (Table 3), as the two printed figures are equal in 2025 (19,534); the Table 3 couple maximums for 2026 (1,882.45 and 4,057.00) reproduce from it with the 3,600 exempt amount; no rounding applied here.
 # Revenu Quebec TP-1.D-V (2025-12), Schedule P (TP-1.D.P-V), Part E, section 1 "Individual with a
 # spouse on December 31, 2025", column 1 "Work premium", line 66: the printed figure is $19,534.
 # Taken as printed and claimed whole; half-up to the cent changes nothing.

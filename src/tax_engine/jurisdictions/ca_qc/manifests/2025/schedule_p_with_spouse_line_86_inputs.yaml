@@ -2,7 +2,9 @@
 # 2025", column 1 "Work premium", line 86: "Amount on line 89 of your spouse's
 # Schedule P (spouse on December 31, 2025)". A figure of the spouse's own return, which is not this
 # return, so it is an optional input a caller who gives no answer leaves out; a blank is read as 0 by
-# line 87, which subtracts it.
+# line 87, which subtracts it. A figure with a fraction of a cent is refused (`whole_cents`), as the
+# other figures of the spouse's return are. The form prints no floor on line 87, so a figure above line
+# 85 gives a negative line 87 and the credit sum of line 90 refuses it (a credit cannot be negative).
 form:
   name: ca-qc/schedule_p
 inputs:
@@ -12,4 +14,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: "Amount on line 89 of your spouse's Schedule P (spouse on December 31, 2025)"

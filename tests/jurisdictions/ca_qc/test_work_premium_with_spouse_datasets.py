@@ -67,4 +67,4 @@ def test_each_2026_credit_file_is_provisional_and_states_its_derivation(family: 
     assert lines[0].startswith(
         "# Provisional: taken from Quebec Finance, Parameters of the Personal"
     )
-    assert lines[1].startswith("# Derivation: figure as printed")
+    assert lines[1].startswith("# Derivation: ")
