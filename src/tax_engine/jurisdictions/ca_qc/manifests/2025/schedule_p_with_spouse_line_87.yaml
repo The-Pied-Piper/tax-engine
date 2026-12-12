@@ -1,0 +1,21 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 87: "Subtract line 86 from line 85. Carry the
+# result to line 89 below." Line 85 is line 84 (schedule_p_with_spouse_line_84.yaml; column 2 is left
+# out, so line 85 has no step) and line 86 the optional input of schedule_p_with_spouse_line_86_inputs.yaml,
+# a blank read as 0. core/subtract, rounded half-up to the cent (`ca-qc/cent_rounding`); the form
+# prints no floor.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/subtract
+    reference: "87 section 1"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_p_with_spouse_line_84
+      less: ca-qc/schedule_p_spouse_line_89_line_86
+    blank:
+      less: "0"
+    produces:
+      output: ca-qc/schedule_p_with_spouse_line_87

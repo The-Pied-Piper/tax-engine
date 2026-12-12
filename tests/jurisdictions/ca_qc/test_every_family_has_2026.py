@@ -66,6 +66,7 @@ CARRIED_FORWARD_FAMILIES = [
     "work_chart_201_rate",
     "work_premium_rate",
     "work_premium_rate_designated_child",
+    "work_premium_rate_designated_child_with_spouse",
     "work_premium_reduction_rate",
     "work_premium_supplement_amount",
 ]

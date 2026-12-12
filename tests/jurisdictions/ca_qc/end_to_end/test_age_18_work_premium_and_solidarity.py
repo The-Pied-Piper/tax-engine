@@ -70,10 +70,14 @@ def test_a_filer_under_18_with_no_answers_is_paid_neither() -> None:
     assert _paid(2008) == (D("0.00"), D("0.00"))
 
 
-@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (None, 1), (1, 1)])
-def test_a_filer_under_18_with_a_spouse_or_a_child_is_paid(
-    spouse: int | None, parent: int | None
-) -> None:
+def test_a_filer_under_18_with_a_child_is_paid() -> None:
     # Paid as before this gate: 567.52 for a filer born in 2008 (584.02 for one born in 2007).
-    expected = SOLIDARITY_WITH_SPOUSE if spouse else SOLIDARITY
-    assert _paid(2008, spouse, parent) == (D("567.52"), expected)
+    assert _paid(2008, None, 1) == (D("567.52"), SOLIDARITY)
+
+
+@pytest.mark.parametrize("parent", [None, 1])
+def test_a_filer_under_18_with_a_spouse_is_paid_the_couple_work_premium(parent: int | None) -> None:
+    # Part E, section 1 (a spouse on December 31): line 68 is 19,534.00 (line 64 is the salary,
+    # 20,000.00, partner income 0), line 72 is 15,934.00, line 76 is 11.6% of it, 1,848.34, and the
+    # family income of 18,635.00 is under the 19,534.00 of line 80, so nothing is taken off.
+    assert _paid(2008, 1, parent) == (D("1848.34"), SOLIDARITY_WITH_SPOUSE)

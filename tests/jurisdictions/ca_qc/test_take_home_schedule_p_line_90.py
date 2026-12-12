@@ -17,11 +17,11 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_P_SUPPLEMENT_LINE_60,
     SCHEDULE_P_SUPPLEMENT_MONTHS_LINE_58,
     SCHEDULE_P_TAX_CREDITS_LINE_90,
-    SCHEDULE_P_WORK_PREMIUM_LINE_87,
+    SCHEDULE_P_WORK_PREMIUM_LINE_89,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_p_family_income_support import family_income_worksheet
-from tests.jurisdictions.ca_qc.support import schedule_p_form
+from tests.jurisdictions.ca_qc.support import schedule_p_form, schedule_p_spouse_parts
 
 PARTS = (
     "schedule_p_line_10.yaml",
@@ -50,6 +50,7 @@ PARTS = (
     "schedule_p_line_82.yaml",
     "schedule_p_line_83.yaml",
     "schedule_p_line_84.yaml",
+    *schedule_p_spouse_parts(),
     "schedule_p_line_90.yaml",
 )
 FORM = schedule_p_form("ca-qc/schedule_p_tax_credits_line_90")
@@ -74,7 +75,7 @@ def test_line_90_is_line_88_plus_line_89(
     sheet = family_income_worksheet(take_home_service, FORM, PARTS, salary)
 
     assert str(sheet.get(SCHEDULE_P_SUPPLEMENT_LINE_60).value) == line_88
-    assert str(sheet.get(SCHEDULE_P_WORK_PREMIUM_LINE_87).value) == line_89
+    assert str(sheet.get(SCHEDULE_P_WORK_PREMIUM_LINE_89).value) == line_89
     assert str(sheet.get(SCHEDULE_P_TAX_CREDITS_LINE_90).value) == line_90
 
 
@@ -93,7 +94,7 @@ def test_line_90_adds_the_supplement_of_line_60_to_the_work_premium(
     )
 
     assert str(sheet.get(SCHEDULE_P_SUPPLEMENT_LINE_60).value) == "2400.00"
-    assert str(sheet.get(SCHEDULE_P_WORK_PREMIUM_LINE_87).value) == "584.02"
+    assert str(sheet.get(SCHEDULE_P_WORK_PREMIUM_LINE_89).value) == "584.02"
     assert str(sheet.get(SCHEDULE_P_TAX_CREDITS_LINE_90).value) == "2984.02"
 
 

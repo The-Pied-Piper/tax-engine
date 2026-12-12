@@ -1,0 +1,16 @@
+# Whether the filer "had a spouse on December 31, 2025", the test Schedule P prints its spouse column
+# (lines 30 to 49), line 53 and Part E by ("Your spouse on December 31, 2025"; "Individual with a
+# spouse on December 31, 2025"). The answer is the T1 identification form's checked yes or no answer to
+# the spouse or common-law partner on December 31 question
+# (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), the optional input the
+# Quebec T1 form already takes, so no new question is asked. It is never blank, because that answer
+# reads as 0 when left out. Not a line of the form.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/first_record_count
+    title: Had a spouse on December 31
+    consumes:
+      records: ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca-qc/schedule_p_spouse_on_december_31

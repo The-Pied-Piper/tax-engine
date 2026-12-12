@@ -1,0 +1,14 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part A line 34, column "Your spouse on December 31, 2025": "Total of lines 22 through 26.1 of Schedule L. Do not include losses.".
+# A figure of the spouse's return, which is not this return, so it is an optional input a caller who gives no
+# answer leaves out; a blank is read as 0 by line 38. A figure with a fraction of a cent is refused (`whole_cents`).
+form:
+  name: ca-qc/schedule_p
+inputs:
+  - name: ca-qc/schedule_p_spouse_line_34
+    title: "Total of lines 22 through 26.1 of Schedule L. Do not include losses., your spouse"
+    reference: "34"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: "Total of lines 22 through 26.1 of Schedule L. Do not include losses."

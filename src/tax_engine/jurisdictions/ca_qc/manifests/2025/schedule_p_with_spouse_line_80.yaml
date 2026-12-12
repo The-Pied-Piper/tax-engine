@@ -1,0 +1,15 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 80: the printed figure 19,534 (printed with a
+# minus sign). It is a dataset figure, so the step claims it whole through core/credit_amount; line 82
+# subtracts it. The form prints no label for the line, so the step is untitled. Line 78 ("Amount from
+# line 54") is a copy and has no step.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/credit_amount
+    reference: "80 section 1"
+    unit: ca/cad
+    params:
+      amount: ca-qc/work_premium_reduction_threshold_with_spouse
+    produces:
+      output: ca-qc/schedule_p_with_spouse_reduction_threshold_line_80

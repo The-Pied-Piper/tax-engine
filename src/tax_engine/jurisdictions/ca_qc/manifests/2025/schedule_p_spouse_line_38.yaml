@@ -1,0 +1,28 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part A line 38, column "Your spouse on December 31, 2025": "Add lines 10
+# through 15 and, if applicable, lines 30 through 35." The spouse's lines 30, 32, 33, 34 and 35 are
+# optional inputs (their own parts, a blank read as 0); the spouse completes the column only for a
+# filer who had a spouse, which line 49 applies. One core/sum, rounded half-up to the cent
+# (`ca-qc/cent_rounding`).
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/sum
+    reference: "38"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/schedule_p_spouse_line_30
+        - ca-qc/schedule_p_spouse_line_32
+        - ca-qc/schedule_p_spouse_line_33
+        - ca-qc/schedule_p_spouse_line_34
+        - ca-qc/schedule_p_spouse_line_35
+    blank:
+      ca-qc/schedule_p_spouse_line_30: "0"
+      ca-qc/schedule_p_spouse_line_32: "0"
+      ca-qc/schedule_p_spouse_line_33: "0"
+      ca-qc/schedule_p_spouse_line_34: "0"
+      ca-qc/schedule_p_spouse_line_35: "0"
+    produces:
+      output: ca-qc/schedule_p_spouse_line_38

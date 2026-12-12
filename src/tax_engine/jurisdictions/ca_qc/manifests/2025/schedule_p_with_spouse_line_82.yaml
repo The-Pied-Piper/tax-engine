@@ -1,0 +1,19 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 82: "Subtract line 80 from line 78. If the result
+# is negative, enter 0." Line 78 is "Amount from line 54", a copy with no step, so the step reads line 54
+# (schedule_p_line_54.yaml); line 80 is the printed 19,534. core/subtract_not_below_zero, rounded
+# half-up to the cent (`ca-qc/cent_rounding`). The form prints no label for the line, so the step is
+# untitled.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "82 section 1"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_p_family_income_line_54
+      less: ca-qc/schedule_p_with_spouse_reduction_threshold_line_80
+    produces:
+      output: ca-qc/schedule_p_with_spouse_family_income_over_threshold_line_82
