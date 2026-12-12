@@ -80,10 +80,10 @@ SPOUSE_AMOUNT_MAXIMUM = AmountKind.declare(CATALOG, "spouse_amount_maximum", non
 (`parameters/spouse_amount_maximum`): claimed whole so the line can read it."""
 
 NS428_SPOUSE_NET_INCOME = AmountKind.declare(CATALOG, "ns428_spouse_net_income", non_negative=False)
-"""Spouse's or common-law partner's net income, the figure line 12 compares with $874: a copy of
-Schedule 5 line 4, the one input for that figure, as printed on line 12 "your spouse's or
-common-law partner's net income from line 23600 of their return". Signed because the form prints no
-floor on it; blank where no figure is given."""
+"""Spouse's or common-law partner's net income, the figure line 12 compares with $874 and line 65
+column 2 prints: a copy of Schedule 5 line 4, the one input for that figure, as printed on line 12
+"your spouse's or common-law partner's net income from line 23600 of their return". Signed because
+the form prints no floor on it; blank where no figure is given."""
 
 NS428_SPOUSE_INCOME_LINE_12 = AmountKind.declare(
     CATALOG, "ns428_spouse_income_line_12", non_negative=True
@@ -405,7 +405,7 @@ NS428_NET_INCOME_LINE_65 = AmountKind.declare(
 """Net income, NS428 line 65 column 1 "Net income from line 23600 of the return (or the amount you
 would have entered if the instructions on line 23600 said "if negative, show in brackets")": a
 record total of the T1's net income before its floor, so it can be negative. Column 2 (your spouse
-or common-law partner) is `NS428_SPOUSE_NET_INCOME`, the copy line 12 reads."""
+or common-law partner) is `NS428_SPOUSE_NET_INCOME`, the total that line 12 already makes."""
 
 NS428_UCCB_REPAYMENT_LINE_21300 = AmountKind.declare(
     CATALOG, "ns428_uccb_repayment_line_21300", non_negative=True

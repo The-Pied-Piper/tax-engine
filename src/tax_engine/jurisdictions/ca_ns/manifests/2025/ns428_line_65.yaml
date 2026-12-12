@@ -7,7 +7,7 @@
 # Column 2 "Your spouse or common-law partner" (same form text): the partner's net income is the
 # figure Schedule 5 line 4 already asks for (`ca/schedule_5.spouse_net_income_line_4`), asked once.
 # Line 12 already totals it into `ca-ns/ns428_spouse_net_income` (signed, blank when no partner net
-# income is given), so line 65 column 2 is that copy and has no step of its own; line 67 column 2
+# income is given), so line 65 column 2 is that partner net income total and has no step of its own; line 67 column 2
 # reads it.
 form:
   name: ca-ns/ns428
