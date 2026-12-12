@@ -41,26 +41,27 @@ class TakeHomeService(Protocol):
     def __call__(self, header: str, form: str, *parts: str) -> TaxComputationService: ...
 
 
-def _with_schedule_5(header: str, parts: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
-    """Schedule B line 12 reads the partner's net income that Schedule 5 owns, so a test that
-    composes line 12 gets the real Schedule 5 import, as the Quebec manifest has it, and the real
-    Quebec parts that give its line 1 the basic personal amount (the Step 3 and Step 4 chain to line
-    23600 and the form that works out line 30000)."""
+def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
+    """Schedule B line 12 and the shared Schedule 6 line 7 (column 2) read the partner's net income
+    that Schedule 5 owns, so a test that composes either gets the real Schedule 5 import, as the
+    Quebec manifest has it, and the real Quebec parts that give its line 1 the basic personal amount
+    (the Step 3 and Step 4 chain to line 23600 and the form that works out line 30000)."""
     from tests.jurisdictions.ca_qc.basic_personal_amount_support import STEP_3_PARTS, STEP_4_PARTS
     from tests.jurisdictions.ca_qc.support import real_import
 
     if "ca/schedule_5" not in header:
         entry = real_import("ca/schedule_5")
         header = header + entry if "imports:" in header else header + "imports:\n" + entry
-    return header, (
-        *parts,
-        "t1_taxable_income.yaml",
+    needed = (
+        *(() if "ca-qc/t1_taxable_income" in form else ("t1_taxable_income.yaml",)),
         *STEP_3_PARTS,
         *STEP_4_PARTS,
         "t1_basic_personal_amount.yaml",
         "t1_tax_and_credits_line_30000_line_3.yaml",
         "t1_tax_and_credits_line_30000.yaml",
     )
+    # A test that already composes some of these chains (and its own form declaration) keeps them.
+    return header, (*parts, *(part for part in needed if part not in parts))
 
 
 @pytest.fixture
@@ -83,8 +84,12 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
             parts = (*parts, *schedule_8_parts(), *T1_BIRTH_YEAR_PARTS)
         if any(part in SCHEDULE_U_MONTHS_READERS for part in parts):
             parts = (*parts, *T1_SALARY_PARTS, "tp1_schedule_u_months_base.yaml")
-        if "schedule_b_line_12.yaml" in parts:
-            header, parts = _with_schedule_5(header, parts)
+        if (
+            "schedule_b_line_12.yaml" in parts
+            or "ca/schedule_6" in header
+            or "schedule_6_line_7_column_2.yaml" in parts
+        ):
+            header, parts = _with_schedule_5(header, form, parts)
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")

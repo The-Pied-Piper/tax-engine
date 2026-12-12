@@ -1,22 +1,23 @@
 # Schedule 6 (5005-S6, 2025) line 15, adjusted family net income. The form prints: "Line 15: Line 13
 # minus line 14 Enter this amount on line 23 and line 35. Adjusted family net income"
 #
-# Line 14 (secondary earner exemption) needs an eligible spouse and is left out with the spouse lines
-# (owner ruling, 19 Nov 2026): Quebec declares no input for it, so line 15 is line 13
-# (`ca-qc/cwb_family_net_income_line_13`, from schedule_6_line_13.yaml) alone, as core/sum of one part.
+# Line 15 subtracts line 14 (`ca-qc/cwb_secondary_earner_exemption`, from schedule_6_line_14.yaml, 0
+# when the eligible spouse has no working income) from line 13 (`ca-qc/cwb_family_net_income_line_13`,
+# from schedule_6_line_13.yaml).
 #
-# The form prints no floor on line 15, so the figure is given as is (negative too), rounded to the
+# The form prints no floor on line 15, so core/subtract gives a negative figure as is, rounded to the
 # cent by the ca-qc/cent_rounding dataset. The result is the signed `ca-qc/adjusted_family_net_income`.
 form:
   name: ca-qc/schedule_6
 capabilities:
-  - name: core/sum
+  - name: core/subtract
     title: "Adjusted family net income"
     reference: "15"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      parts: [ca-qc/cwb_family_net_income_line_13]
+      amount: ca-qc/cwb_family_net_income_line_13
+      less: ca-qc/cwb_secondary_earner_exemption
     produces:
       output: ca-qc/adjusted_family_net_income

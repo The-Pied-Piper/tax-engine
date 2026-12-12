@@ -1,0 +1,60 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 14, the secondary earner exemption. Line 14: "If
+# your working income (line 5) is less than your eligible spouse's working income, enter whichever
+# is less from column 1: amount from line 5 or line 12. If your working income (line 5) is equal to
+# or more than your eligible spouse's working income, enter whichever is less from column 2: amount
+# from line 5 or line 12. (maximum $16,386)"
+# 1 and 2. core/lesser_of: the two printed "whichever is less" amounts, column 1 and column 2 (not
+#    lines of the form).
+# 3. ca/count_by_conditions: the test, "your working income (line 5) is less than your eligible
+#    spouse's" (not a line of the form).
+# 4. core/choose_by_count: the column 1 amount when the test holds, else the column 2 amount (not a
+#    line of the form).
+# 5. core/capped_amount: line 14, not above the printed maximum (`ca-qc/cwb_secondary_earner_exemption_maximum`,
+#    a dataset figure).
+# A filer whose eligible spouse has no working income (or who has none) has a column 2 line 5 of 0, so
+# the exemption is 0 and line 15 is line 13 alone.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/lesser_of
+    title: "Column 1: amount from line 5 or line 12"
+    unit: ca/cad
+    consumes:
+      amounts: [ca-qc/working_income, ca-qc/cwb_net_income_less_uccb_rdsp_line_12]
+    produces:
+      output: ca-qc/cwb_secondary_earner_you
+  - name: core/lesser_of
+    title: "Column 2: amount from line 5 or line 12"
+    unit: ca/cad
+    consumes:
+      amounts: [ca-qc/cwb_spouse_working_income, ca-qc/cwb_spouse_net_income_less_uccb_rdsp_line_12]
+    produces:
+      output: ca-qc/cwb_secondary_earner_spouse
+  - name: ca/count_by_conditions
+    title: "Your working income is less than your eligible spouse's"
+    params:
+      conditions: ca-qc/cwb_spouse_works_more_conditions
+    consumes:
+      counts: []
+      amounts: [ca-qc/cwb_spouse_working_income, ca-qc/working_income]
+    produces:
+      output: ca-qc/cwb_spouse_works_more
+  - name: core/choose_by_count
+    title: "Whichever column applies"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_spouse_works_more
+      when_none: ca-qc/cwb_secondary_earner_spouse
+      when_any: ca-qc/cwb_secondary_earner_you
+    produces:
+      output: ca-qc/cwb_secondary_earner_lesser
+  - name: core/capped_amount
+    title: "Secondary earner exemption"
+    reference: "14"
+    unit: ca/cad
+    params:
+      cap: ca-qc/cwb_secondary_earner_exemption_maximum
+    consumes:
+      base: ca-qc/cwb_secondary_earner_lesser
+    produces:
+      output: ca-qc/cwb_secondary_earner_exemption

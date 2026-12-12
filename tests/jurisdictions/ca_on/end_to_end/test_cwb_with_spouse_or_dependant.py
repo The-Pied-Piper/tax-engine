@@ -8,7 +8,8 @@ line 24 "... enter $30,639. If not, enter $26,855."; line 26 "Rate 15%" (Nunavut
 eligible spouse or an eligible dependant, enter 8%. If not, enter 4%."). Either answer is enough,
 and the filer with neither takes the "If not" figures. The 2026 figures are provisional (the 2026
 forms are not yet published).
-Spouse columns are not inputs, so the family figures apply as if the spouse had no income.
+The spouse's column 2 figures are optional inputs (working income, and net income as Schedule 5
+asks it); left out they are 0.
 """
 
 from __future__ import annotations
@@ -28,12 +29,15 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_REDUCTION_LINE_27,
     CWB_REDUCTION_RATE_LINE_26,
     CWB_REDUCTION_THRESHOLD,
+    CWB_SECONDARY_EARNER_EXEMPTION,
+    CWB_SPOUSE_WORKING_INCOME,
 )
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 
 D = Decimal
 
@@ -49,8 +53,18 @@ FIGURES = {
 }
 
 
-def _sheet(code: str, year: int, salary: str, spouse: int | None, parent: int | None) -> Any:
+def _sheet(
+    code: str,
+    year: int,
+    salary: str,
+    spouse: int | None,
+    parent: int | None,
+    partner: str | None = None,
+) -> Any:
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        artifacts.append(Artifact(CWB_SPOUSE_WORKING_INCOME, D(partner)))
+        artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(partner)))
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
     if parent is not None:
@@ -100,3 +114,16 @@ def test_the_reduction_and_the_benefit_use_the_family_threshold_and_rate(
 
     assert sheet.get(CWB_REDUCTION_LINE_27).value == line_27
     assert sheet.get(CWB_BENEFIT_LINE_28).value == line_28
+
+
+def test_a_partner_with_working_income_moves_the_benefit_to_family_income() -> None:
+    # A $20,000 salary (net income 19,835.00) and a partner with working and net income of 28,000.
+    # Line 6: 48,000. Partner earns more, so line 14 is the lesser of your line 5 (20,000) and line
+    # 12 (19,835), 19,835, held to the 16,386 maximum. Line 13: 19,835 + 28,000 = 47,835; line 15:
+    # 47,835 - 16,386 = 31,449; line 25: 31,449 - 30,639 = 810; line 27: 15% = 121.50; line 28:
+    # 2,813 - 121.50 = 2,691.50.
+    sheet = _sheet("CA-ON", 2025, "20000", 1, None, "28000")
+
+    assert sheet.get(CWB_SECONDARY_EARNER_EXEMPTION).value == D("16386.00")
+    assert sheet.get(CWB_REDUCTION_LINE_27).value == D("121.50")
+    assert sheet.get(CWB_BENEFIT_LINE_28).value == D("2691.50")

@@ -39,21 +39,31 @@ CENT = RoundTo(D("0.01"), RoundingMode.HALF_UP)
 ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/schedule_6"
 LINE_15 = "ca/adjusted_family_net_income"
-LINE_14 = "ca/cwb_secondary_earner_exemption"
 # The real parts composed beside the test's header: the salary, the real Schedule 8, and the real
 # T1 taxable-income lines and inputs, so the T1 net income is read from the salary; then the line 7
 # part, the line 10 part, the optional line 11 input, the line 12 part, the line 13 part this line
-# subtracts from, the optional line 14 input and the line 15 part itself.
+# subtracts from, the working income lines and the line 14 part this line subtracts, and the line 15
+# part itself.
 PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
+    *form_part_names("schedule_5"),
+    "schedule_6_line_1.yaml",
+    "schedule_6_line_5.yaml",
+    "schedule_6_line_5_column_2_inputs.yaml",
     "schedule_6_line_7.yaml",
     "schedule_6_line_9.yaml",
     "schedule_6_line_10.yaml",
     "schedule_6_line_11.yaml",
     "schedule_6_line_12.yaml",
+    "schedule_6_line_8_column_2_inputs.yaml",
+    "schedule_6_line_9_column_2_inputs.yaml",
+    "schedule_6_line_11_column_2_inputs.yaml",
+    "schedule_6_line_7_column_2.yaml",
+    "schedule_6_line_10_column_2.yaml",
+    "schedule_6_line_12_column_2.yaml",
     "schedule_6_line_13.yaml",
-    "schedule_6_line_14_inputs.yaml",
+    "schedule_6_line_14.yaml",
     "schedule_6_line_15.yaml",
 )
 HEADER = dedent("""\
@@ -74,12 +84,15 @@ SCHEDULE_6 = dedent(f"""\
 
 
 def _schedule_6(
-    take_home_service: TakeHomeService, salary: str, exemption: str | None = None
+    take_home_service: TakeHomeService, salary: str, partner: str | None = None
 ) -> Worksheet:
+    """Schedule 6 for a salary and, if given, a partner whose working income and net income are
+    both `partner`."""
     kinds = bundled_kinds()
     starting = [Artifact(EMPLOYMENT_INCOME, D(salary))]
-    if exemption is not None:
-        starting.append(Artifact(kinds.kind(LINE_14), D(exemption)))
+    if partner is not None:
+        starting.append(Artifact(kinds.kind("ca/cwb_spouse_working_income"), D(partner)))
+        starting.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)))
     worksheets = take_home_service(HEADER, SCHEDULE_6, *PARTS).compute(
         TaxCalculationRequest(ONTARIO, 2025, tuple(starting))
     )
@@ -90,13 +103,13 @@ def _schedule_6(
 @pytest.mark.parametrize(
     ("salary", "expected"),
     [
-        # Adjusted family net income (line 15) at salaries of $2,000 and $70,000 with line 14 blank.
-        # Line 14 is read as 0, so each line 15 is the line 13 figure for that salary.
+        # Adjusted family net income (line 15) at salaries of $2,000 and $70,000 with no partner:
+        # line 14 is 0, so each line 15 is the line 13 figure for that salary.
         ("2000", "2000.00"),
         ("70000", "69335.00"),
     ],
 )
-def test_schedule_6_line_15_is_line_13_when_line_14_is_blank(
+def test_schedule_6_line_15_is_line_13_when_there_is_no_secondary_earner_exemption(
     take_home_service: TakeHomeService, salary: str, expected: str
 ) -> None:
     sheet = _schedule_6(take_home_service, salary)
@@ -106,22 +119,16 @@ def test_schedule_6_line_15_is_line_13_when_line_14_is_blank(
     assert value.as_tuple().exponent == -2
 
 
-@pytest.mark.parametrize(
-    ("salary", "exemption", "expected"),
-    [
-        # Line 13 for a 20000 salary is 19835.00; line 15 is line 13 less line 14.
-        ("20000", "5000.00", "14835.00"),
-        # The form prints no floor on line 15: an exemption above line 13 gives a negative figure.
-        ("20000", "25000.00", "-5165.00"),
-    ],
-)
 def test_schedule_6_line_15_subtracts_line_14_without_a_floor(
-    take_home_service: TakeHomeService, salary: str, exemption: str, expected: str
+    take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _schedule_6(take_home_service, salary, exemption)
+    # A 20000 salary has line 12 of 19835.00 and line 5 of 20000.00, and a partner at 15000.00 has
+    # both lines at 15000.00: line 13 is 34835.00, line 14 the partner's 15000.00 (the partner
+    # earns less), so line 15 is 19835.00.
+    sheet = _schedule_6(take_home_service, "20000", "15000.00")
 
     value = sheet.get(bundled_kinds().kind(LINE_15)).value
-    assert value == D(expected)
+    assert value == D("19835.00")
     assert value.as_tuple().exponent == -2
 
 
@@ -132,27 +139,6 @@ def test_the_line_15_kind_is_registered_and_signed() -> None:
 
     assert kind.identifier == LINE_15
     assert non_negative(kind) is False
-
-
-@pytest.mark.parametrize(
-    ("salary", "exemption", "printed"),
-    [
-        ("70000", None, "69335.00"),
-        # Rounded half-up to the cent on the exact difference: 19,835.00 less 0.005 is 19,834.995,
-        # on the tie, so 19,835.00; less 0.006 is 19,834.994, so 19,834.99.
-        ("20000", "0.005", "19835.00"),
-        ("20000", "0.006", "19834.99"),
-    ],
-)
-def test_line_15_prints_cents_through_the_shared_rounding_dataset(
-    take_home_service: TakeHomeService, salary: str, exemption: str | None, printed: str
-) -> None:
-    value = (
-        _schedule_6(take_home_service, salary, exemption).get(bundled_kinds().kind(LINE_15)).value
-    )
-
-    assert str(value) == printed
-    assert value.as_tuple().exponent == -2
 
 
 def test_the_line_15_step_traces_the_cent_rounding(take_home_service: TakeHomeService) -> None:

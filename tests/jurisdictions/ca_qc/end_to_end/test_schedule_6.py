@@ -99,8 +99,12 @@ def schedule_6(
     salary: str,
     dependant: int | None = None,
     spouse: int | None = None,
+    partner: str | None = None,
 ) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if partner is not None:
+        given.append(Artifact(quebec_kinds().kind("ca-qc/cwb_spouse_working_income"), D(partner)))
+        given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     if spouse is not None:
         given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
     if dependant is not None:
@@ -361,3 +365,21 @@ def test_the_eligible_spouse_columns_match_the_printed_form(
     assert {line: figure(sheet, line) for line in expected} == {
         line: D(value) for line, value in expected.items()
     }
+
+
+def test_a_partner_with_working_income_moves_the_benefit_to_family_income(
+    take_home_service: TakeHomeService,
+) -> None:
+    # A $20,000 salary (net income 19,835.00), an eligible spouse, and a partner with working and
+    # net income of 28,000. Line 14: the lesser of your line 5 (20,000) and line 12 (19,835),
+    # 19,835, held to the 16,386 maximum. Line 13: 19,835 + 28,000 = 47,835; line 15: 47,835 -
+    # 16,386 = 31,449; line 25: 31,449 - 21,787.19 = 9,661.81; line 27: 20% = 1,932.36; line 28:
+    # 5,943.38 - 1,932.36 = 4,011.02.
+    sheet = schedule_6(take_home_service, "20000", None, 1, "28000")
+
+    assert sheet.get(quebec_kinds().kind("ca-qc/cwb_secondary_earner_exemption")).value == D(
+        "16386.00"
+    )
+    assert figure(sheet, "25") == D("9661.81")
+    assert figure(sheet, "27") == D("1932.36")
+    assert figure(sheet, "28") == D("4011.02")

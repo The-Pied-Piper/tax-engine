@@ -61,6 +61,8 @@ HEADER_TEMPLATE = dedent("""\
       - ca/t1_taxable_income
       - ca/t1_lines_copied_by_provinces
       - {schedule_6}
+      - ca/t1_personal_amounts_copied_by_provinces
+      - ca/schedule_5
       - ca/schedule_8
     """)
 SWAPPED = (

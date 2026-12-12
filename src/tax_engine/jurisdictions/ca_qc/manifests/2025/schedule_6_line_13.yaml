@@ -2,9 +2,9 @@
 # from line 12 in columns 1 and 2. If you had an eligible spouse, continue at line 14; if not,
 # continue at line 15."
 #
-# Line 13 is a sum of line 12 over the two columns. Column 2 (eligible spouse) is out of scope for
-# the take-home calculator, so the sum has one part: line 12 column 1
-# (`ca-qc/cwb_net_income_less_uccb_rdsp_line_12`, from schedule_6_line_12.yaml).
+# Line 13 is a sum of line 12 over the two columns: line 12 column 1
+# (`ca-qc/cwb_net_income_less_uccb_rdsp_line_12`, from schedule_6_line_12.yaml) and line 12 column 2
+# (`ca-qc/cwb_spouse_net_income_less_uccb_rdsp_line_12`, from schedule_6_line_12_column_2.yaml).
 form:
   name: ca-qc/schedule_6
 capabilities:
@@ -14,6 +14,7 @@ capabilities:
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      parts: [ca-qc/cwb_net_income_less_uccb_rdsp_line_12]
+      parts:
+        [ca-qc/cwb_net_income_less_uccb_rdsp_line_12, ca-qc/cwb_spouse_net_income_less_uccb_rdsp_line_12]
     produces:
       output: ca-qc/cwb_family_net_income_line_13

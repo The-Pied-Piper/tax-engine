@@ -24,6 +24,7 @@ READS_FORMS = {
     "t1_taxable_income": "t1_deductions_from_net_income",
     "schedule_9_allowable_donations": "schedule_9",
     "schedule_5": "t1_personal_amounts_copied_by_provinces",
+    "schedule_6": "schedule_5",
 }
 
 
@@ -34,7 +35,7 @@ def form_parts(*forms: str) -> tuple[Path, ...]:
     form it reads from (`READS_FORMS`) is added after the named ones unless it is named.
     """
     named = list(forms)
-    for form in forms:
+    for form in named:
         needed = READS_FORMS.get(form)
         if needed is not None and needed not in named:
             named.append(needed)

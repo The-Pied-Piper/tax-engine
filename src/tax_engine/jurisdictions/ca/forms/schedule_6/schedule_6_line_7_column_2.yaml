@@ -1,0 +1,19 @@
+# Schedule 6 (5000-S6, 2025, CRA 5000-S6-25E) line 7, column 2 "Your eligible spouse". Line 7: "Net
+# income from line 23600 of the return (or the amount you would have entered if the instructions on
+# line 23600 said "if negative, show in brackets")". The spouse's net income is the figure Schedule 5
+# line 4 asks for, so Schedule 5 owns the input (`ca/schedule_5.spouse_net_income_line_4`) and this
+# form reads it as a record list, totalled by core/record_total. Signed, as the form prints no floor.
+# A request that gives no partner net income leaves it blank, which line 10 reads as 0.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: core/record_total
+    title: "Net income from line 23600 of the return, eligible spouse"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4
+    blank:
+      records:
+        ca/spouse_net_income_line_4: pass_on
+    produces:
+      output: ca/cwb_spouse_net_income_line_7

@@ -1,0 +1,16 @@
+# Schedule 6 (5005-S6, 2025, CRA 5005-S6-25E) line 9, column 2 "Your eligible spouse": a figure of
+# the spouse's return, which is not this return, so it is an optional input read as 0 when left out
+# ("Complete columns 1 and 2 if you had an eligible spouse on December 31, 2025. If not, complete
+# column 1 only."). It is the amount the form asks for on the line, in one figure. A figure with a
+# fraction of a cent is refused (`whole_cents`), as Schedule 5's partner net income is.
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_spouse_uccb_and_rdsp_repayment_line_9
+    title: "Your eligible spouse's UCCB and RDSP income repayments"
+    reference: "9 column 2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 9: Total of universal child care benefit (UCCB) repayment (line 21300 of the return) and registered disability savings plan (RDSP) income repayment (included on line 23200 of the return), Column 2 Your eligible spouse'
