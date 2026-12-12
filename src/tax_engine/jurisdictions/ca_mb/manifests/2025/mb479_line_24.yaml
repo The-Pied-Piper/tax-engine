@@ -14,14 +14,14 @@ form:
 capabilities:
   - name: core/credit_amount
     title: "Days in the year"
-    unit: ca/cad
+    unit: core/days
     params:
       amount: ca-mb/homeowners_credit_days_in_year
     produces:
       output: ca-mb/mb479_days_in_year
   - name: core/at_most
     title: "Days at address, at most the days in the year"
-    unit: ca/cad
+    unit: core/days
     consumes:
       amount: ca-mb/mb479_days_at_address_line_24
       bound: ca-mb/mb479_days_in_year
