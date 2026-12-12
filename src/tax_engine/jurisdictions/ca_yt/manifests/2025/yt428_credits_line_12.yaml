@@ -1,0 +1,19 @@
+# YT428 (2025) line 12 and line 58160. Form YT428 (CRA 5011-C): "Line 12 and line 58160: Amount for
+# an eligible dependant (amount from line 30400 of your return)". A copy of the amount claimed on
+# line 30400 of the return, which T1 line 80 totals from Schedule 5 (`ca/eligible_dependant_amount_allowed`,
+# Schedule 5 line 5 after the check that line 30300 is not claimed beside it, read as 0 where
+# it is blank); the form prints no maximum, so no bound. A form reads another form's export only as
+# a record list, so core/record_total totals that one figure into line 12, as T1 line 80 does. The
+# figure is never blank, so a request that gives no dependant net income gives 0.00, which is no
+# claim, as a blank line on the paper form is. Line 16 adds it.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant (amount from line 30400 of your return)"
+    reference: "12"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    produces:
+      output: ca-yt/yt428_eligible_dependant_amount_line_12

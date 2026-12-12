@@ -52,10 +52,42 @@ BC428_SPOUSE_AMOUNT_LINE_20 = AmountKind.declare(
 negative, enter "0") (maximum $11,073)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 25."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, BC428 line 21 "Base amount 12,181.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_maximum", non_negative=True
+)
+"""The printed maximum of line 23, BC428 line 23 "(maximum $11,073)"
+(`parameters/eligible_dependant_amount_maximum`): claimed whole so the line can read it."""
+
+BC428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22 = AmountKind.declare(
+    CATALOG, "bc428_eligible_dependant_net_income_line_22", non_negative=False
+)
+"""Eligible dependant's net income, BC428 line 22 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
+
+BC428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_23 = AmountKind.declare(
+    CATALOG, "bc428_eligible_dependant_amount_before_maximum_line_23", non_negative=True
+)
+"""BC428 line 23 "Line 21 minus line 22 (if negative, enter "0")" before the printed maximum:
+line 21 less line 22, not below zero; blank where line 22 is blank."""
+
+BC428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23 = AmountKind.declare(
+    CATALOG, "bc428_eligible_dependant_amount_line_23", non_negative=True
+)
+"""Amount for an eligible dependant, BC428 line 23 (line 58160) "Line 21 minus line 22 (if negative,
+enter "0") (maximum $11,073)": the lesser of that difference and the printed maximum; blank where no
+dependant net income is given, which is no claim. A part of line 25."""
+
 BC428_SUBTOTAL_LINE_25 = AmountKind.declare(CATALOG, "bc428_subtotal_line_25", non_negative=True)
 """Subtotal of credit amounts, BC428 line 25 "Line 25: Add lines 16, 17, 20, 23 and 24.": the sum of
-those lines, here the basic personal amount (line 16), the age amount (line 17) and the spouse or
-common-law partner amount (line 20)."""
+those lines, here the basic personal amount (line 16), the age amount (line 17), the spouse or
+common-law partner amount (line 20) and the amount for an eligible dependant (line 23)."""
 
 BC428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "bc428_age_65_or_older", non_negative=True)
 """Aged 65 or older at the end of the year, read from the T1's `ca/age_65_or_older` (worked out once

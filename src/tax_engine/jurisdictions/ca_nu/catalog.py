@@ -189,12 +189,25 @@ NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0")": line 11 less line 12, not below zero; blank where no partner net income is
 given, which is no claim. A part of line 19."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, NU428 line 14 "Base amount 19,274.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_net_income_line_15", non_negative=False
+)
+"""Eligible dependant's net income, NU428 line 15 "Your eligible dependant's net income from line
+23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
+Signed because the form prints no floor; blank where no figure is given."""
+
 NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "nu428_eligible_dependant_amount_line_16", non_negative=True
 )
-"""Amount for an eligible dependant, NU428 line 16 "Line 16 and line 58160: Line 14 minus line 15
-(if negative, enter "0")": the claim as the filer gives it, an optional input; a blank input is
-read as blank."""
+"""Amount for an eligible dependant, NU428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
+which is no claim. A part of line 19."""
 
 NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "nu428_infirm_dependants_amount_line_17", non_negative=True
@@ -214,8 +227,9 @@ NU428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "nu428_credits_subtotal_line_19", non_negative=True
 )
 """Nunavut credits subtotal, NU428 line 19 "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^": the
-basic personal amount plus the age amount, the spouse or common-law partner amount (line 13) and
-the optional lines 16, 17 and 18, each read as 0 when blank."""
+basic personal amount plus the age amount, the spouse or common-law partner amount (line 13), the
+amount for an eligible dependant (line 16) and the optional lines 17 and 18, each read as 0 when
+blank."""
 
 NU428_CPP_CONTRIBUTIONS_LINE_20 = AmountKind.declare(
     CATALOG, "nu428_cpp_contributions_line_20", non_negative=True

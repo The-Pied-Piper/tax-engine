@@ -1,0 +1,41 @@
+# Form SK428 (CRA 5008-c) line 16 and line 58160. "Line 16 and line 58160: Line 14 minus line 15 (if
+# negative, enter "0") (maximum $19,491) =". Built as line 13 is, and as ca-on/on428 line 16 and
+# ca-nl/nl428_credits line 23 are: core/subtract_not_below_zero for "line 14 minus line 15 (if
+# negative, enter 0)", then core/lesser_of against the printed maximum (`ca-sk/eligible_dependant_amount_maximum`, a
+# dataset figure core/credit_amount produces as an artifact first so the line can read it). A blank
+# line 15 (no dependant net income) is no claim, so both steps pass the blank on and line 16 is
+# blank; line 20 reads a blank line 16 as 0. The line's reference is on the final step only. The
+# amount is not claimed together with line 13 (the spouse amount): Schedule 5 refuses a return that
+# claims both, so this form adds no second check.
+form:
+  name: ca-sk/sk428_credits
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-sk/eligible_dependant_amount_maximum
+    produces:
+      output: ca-sk/eligible_dependant_amount_maximum
+  - name: core/subtract_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-sk/cent_rounding
+    consumes:
+      amount: ca-sk/eligible_dependant_amount_base
+      less: ca-sk/sk428_eligible_dependant_net_income_line_15
+    blank:
+      less: pass_on
+    produces:
+      output: ca-sk/sk428_eligible_dependant_amount_before_maximum_line_16
+  - name: core/lesser_of
+    title: "Amount for an eligible dependant"
+    reference: "16"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-sk/sk428_eligible_dependant_amount_before_maximum_line_16
+        - ca-sk/eligible_dependant_amount_maximum
+    blank:
+      amounts: pass_on
+    produces:
+      output: ca-sk/sk428_eligible_dependant_amount_line_16

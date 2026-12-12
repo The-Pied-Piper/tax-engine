@@ -1,0 +1,10 @@
+# Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" (2026 table, updated 20 April 2026, fetched 9 Dec 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: (page re-read 11 Dec 2026) the BC page prints the 2026 eligible dependant amount as $11,317 (2025: $11,073), reduced when the dependant's income exceeds $1,132 (2025: $1,108). The 2026 form's line 21 base amount is the figure the net income is subtracted from, 12,449 (11,317 + 1,132), as the 2025 line 21 base 12,181 is the 2025 maximum 11,073 plus 1,108.
+# Amount for an eligible dependant, base, 2026 (Form BC428 line 21): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/eligible_dependant_amount_base
+tax_year: 2026
+kind: credit
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+rounding: {increment: "0.01", mode: half_up}
+amount: "12449.00"

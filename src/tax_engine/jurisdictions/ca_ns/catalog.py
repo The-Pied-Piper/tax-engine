@@ -105,11 +105,59 @@ NS428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 negative, enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum;
 blank where no partner net income is given, which is no claim. A part of line 19."""
 
+ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_base", non_negative=True
+)
+"""Base amount, NS428 line 14 "Base amount 12,618.00": the printed figure the dependant's net income
+is taken off, claimed whole (`parameters/eligible_dependant_amount_base`)."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_INCOME_FLOOR = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_income_floor", non_negative=True
+)
+"""The printed $874 of line 15, NS428 line 15 "Enter whichever is more: $874 or your dependant's net
+income" (`parameters/eligible_dependant_amount_income_floor`): claimed whole so the line can read
+it."""
+
+ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "eligible_dependant_amount_maximum", non_negative=True
+)
+"""The printed maximum of line 16, NS428 line 16 "(maximum $11,744)"
+(`parameters/eligible_dependant_amount_maximum`): claimed whole so the line can read it."""
+
+NS428_ELIGIBLE_DEPENDANT_NET_INCOME = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_net_income", non_negative=False
+)
+"""Eligible dependant's net income, the figure line 15 compares with $874: a copy of Schedule 5 line
+30400 line 4, the one input for that figure, as printed on line 15 "your dependant's net income from
+line 23600 of their return". Signed because the form prints no floor on it; blank where no figure is
+given."""
+
+NS428_ELIGIBLE_DEPENDANT_INCOME_LINE_15 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_income_line_15", non_negative=True
+)
+"""NS428 line 15 "Enter whichever is more: $874 or your dependant's net income from line 23600 of
+their return.": the more of the two; blank where no dependant net income is given, which is no
+claim."""
+
+NS428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
+)
+"""NS428 line 16 "Line 14 minus line 15 (if negative, enter "0")" before the printed maximum: line
+14 less line 15, not below zero; blank where line 15 is blank."""
+
+NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_amount_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NS428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
+enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum; blank where no
+dependant net income is given, which is no claim. A part of line 19."""
+
 NS428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "ns428_credits_subtotal_line_19", non_negative=True
 )
 """Nova Scotia credits subtotal, NS428 line 19 "Add lines 9 to 18.": the sum of the personal amounts
-claimed: the basic personal amount, the age amount and the spouse or common-law partner amount."""
+claimed: the basic personal amount, the age amount, the spouse or common-law partner amount and
+the amount for an eligible dependant."""
 
 NS428_CPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
     CATALOG, "ns428_cpp_contributions_line_21", non_negative=True
