@@ -44,13 +44,13 @@ def test_the_children_reduction_reaches_line_87_and_the_income_tax(
     salary: str, children: str, line_80: str, line_87: str, income_tax: str
 ) -> None:
     kinds = artifact_kinds()
-    given = (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(kinds.kind(CHILDREN), D(children)))
+    given = (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(kinds.kind(CHILDREN), int(children)))
     sheets = build_tax_computation().compute(
         TaxCalculationRequest(PRINCE_EDWARD_ISLAND, 2025, given)
     )
     (pe428,) = sheets["ca-pe/pe428"]
     answer = build_take_home().compute(
-        TakeHomeRequest(PRINCE_EDWARD_ISLAND, 2025, D(salary), inputs={CHILDREN: D(children)})
+        TakeHomeRequest(PRINCE_EDWARD_ISLAND, 2025, D(salary), inputs={CHILDREN: int(children)})
     )
 
     assert pe428.get(kinds.kind("ca-pe/pe428_reduction_for_dependent_children_line_80")).value == D(
@@ -64,7 +64,7 @@ def test_the_children_reduction_reaches_line_87_and_the_income_tax(
 def test_the_marginal_rate_with_children_is_what_a_hundred_dollar_raise_takes_off_the_take_home(
     salary: str,
 ) -> None:
-    inputs = {CHILDREN: D("2")}
+    inputs = {CHILDREN: 2}
     low = build_take_home().compute(
         TakeHomeRequest(PRINCE_EDWARD_ISLAND, 2025, D(salary), include_rates=True, inputs=inputs)
     )

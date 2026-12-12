@@ -29,8 +29,6 @@ from tests.jurisdictions.ca_mb.support import (
 )
 
 D = Decimal
-# Inputs that are counts (a yes or no answer), given as whole numbers.
-COUNTS = frozenset({"ca/spouse_or_common_law_partner_on_december_31"})
 MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
 FORM_NAME = "ca-mb/mb428_credits"
 
@@ -86,7 +84,7 @@ def compute_line(
         manitoba_capabilities(),
     )
     given = [
-        Artifact(kinds.kind(name), int(value) if name in COUNTS else D(value))
+        Artifact(kinds.kind(name), kinds.kind(name).value_type(value))
         for name, value in {**inputs, **(part_inputs or {})}.items()
     ]
     (sheet,) = service.compute(

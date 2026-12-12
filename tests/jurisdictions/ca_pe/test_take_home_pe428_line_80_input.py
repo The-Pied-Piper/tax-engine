@@ -14,7 +14,7 @@ from pathlib import Path
 
 import tax_engine.jurisdictions.ca_pe
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80
 from tests.jurisdictions.ca_pe.credits_support import HEADER
@@ -79,9 +79,9 @@ def test_a_request_that_leaves_the_line_out_is_read_as_0(tmp_path: Path) -> None
     assert default is not None and default.value == Decimal("0")
 
 
-def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+def test_the_kind_is_a_registered_non_negative_count_kind() -> None:
     kind = prince_edward_island_kinds().kind(IDENTIFIER)
 
     assert kind is PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80
-    assert isinstance(kind, AmountKind)
+    assert isinstance(kind, CountKind)
     assert non_negative(kind)

@@ -32,9 +32,9 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
-from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
@@ -87,7 +87,7 @@ PARTS = (
 FORM_NAME = "ca-mb/mb479"
 KIND = "ca-mb/mb479_total_credits_line_17"
 BASIC = "ca-mb/mb479_basic_credit_line_7"
-INPUTS = (
+INPUTS: tuple[ArtifactKind[Any], ...] = (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
@@ -158,10 +158,6 @@ def _sheet(tmp_path: Path, *artifacts: Artifact[Any]) -> Worksheet:
     return sheet
 
 
-def _given(kind: Any, value: str) -> Artifact[Any]:
-    return Artifact(kind, int(value) if isinstance(kind, CountKind) else D(value))
-
-
 def _total(sheet: Worksheet) -> Decimal:
     value: Decimal = sheet.get(manitoba_kinds().kind(KIND)).value
     return value
@@ -179,15 +175,19 @@ def test_line_17_adds_each_input_alone_to_the_basic_credit(
     tmp_path: Path, index: int, case: tuple[str, str]
 ) -> None:
     value, expected = case
-    sheet = _sheet(tmp_path, _given(INPUTS[index], value))
+    sheet = _sheet(
+        tmp_path,
+        Artifact(INPUTS[index], INPUTS[index].value_type(value)),
+    )
 
     assert _total(sheet) == D(expected)
 
 
 def test_line_17_adds_all_four_inputs_and_the_basic_credit(tmp_path: Path) -> None:
+    values = [kind.value_type(value) for kind, (value, _) in zip(INPUTS, ALONE, strict=True)]
     sheet = _sheet(
         tmp_path,
-        *(_given(kind, value) for kind, (value, _) in zip(INPUTS, ALONE, strict=True)),
+        *(Artifact(kind, value) for kind, value in zip(INPUTS, values, strict=True)),
     )
 
     # 195.00 + 195 + 2 x 113 + 2 x 62 + 2 x 26
