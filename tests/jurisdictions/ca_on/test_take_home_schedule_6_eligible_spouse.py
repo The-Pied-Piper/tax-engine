@@ -28,7 +28,8 @@ SPOUSE_RECORDS = (
 )
 PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
-    "schedule_6_eligible_spouse_inputs.yaml",
+    "schedule_6_line_38101_inputs.yaml",
+    "schedule_6_line_38101.yaml",
     "schedule_6_eligible_spouse.yaml",
 )
 HEADER = dedent("""\
@@ -98,7 +99,7 @@ def _part(name: str) -> dict[str, Any]:
 
 
 def test_the_input_part_declares_the_optional_answer_with_no_default() -> None:
-    part = _part("schedule_6_eligible_spouse_inputs.yaml")
+    part = _part("schedule_6_line_38101_inputs.yaml")
 
     assert list(part) == ["form", "inputs"]
     assert part["form"] == {"name": "ca/schedule_6"}
@@ -111,16 +112,24 @@ def test_the_input_part_declares_the_optional_answer_with_no_default() -> None:
     }
 
 
-def test_the_part_checks_the_answer_and_narrows_the_t1_answer() -> None:
-    spouse, answer, count = _part("schedule_6_eligible_spouse.yaml")["capabilities"]
+def test_the_line_part_is_one_yes_or_no_check_that_reads_a_blank_as_1() -> None:
+    part = _part("schedule_6_line_38101.yaml")
 
-    assert spouse["name"] == "core/first_record_count"
-    assert spouse["consumes"] == {"records": SPOUSE_RECORDS}
-    assert spouse["produces"] == {"output": "ca/cwb_spouse_or_common_law_partner"}
+    assert list(part) == ["form", "capabilities"]
+    assert part["form"] == {"name": "ca/schedule_6"}
+    (answer,) = part["capabilities"]
     assert answer["name"] == "ca/yes_or_no_count"
     assert answer["consumes"] == {"count": "ca/cwb_eligible_spouse_line_38101"}
     assert answer["blank"] == {"count": "1"}
     assert answer["produces"] == {"output": "ca/cwb_eligible_spouse_checked_line_38101"}
+
+
+def test_the_part_narrows_the_t1_answer_by_the_checked_line_38101_answer() -> None:
+    spouse, count = _part("schedule_6_eligible_spouse.yaml")["capabilities"]
+
+    assert spouse["name"] == "core/first_record_count"
+    assert spouse["consumes"] == {"records": SPOUSE_RECORDS}
+    assert spouse["produces"] == {"output": "ca/cwb_spouse_or_common_law_partner"}
     assert count["name"] == "ca/count_by_conditions"
     assert count["params"] == {"conditions": "ca/cwb_eligible_spouse_conditions"}
     assert count["consumes"] == {

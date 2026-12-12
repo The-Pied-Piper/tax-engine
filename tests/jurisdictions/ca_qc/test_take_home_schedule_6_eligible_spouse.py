@@ -59,7 +59,8 @@ def _eligible_spouse(
     worksheets = take_home_service(
         HEADER,
         FORM_PART,
-        "schedule_6_eligible_spouse_inputs.yaml",
+        "schedule_6_line_38101_inputs.yaml",
+        "schedule_6_line_38101.yaml",
         "schedule_6_eligible_spouse.yaml",
         *T1_BIRTH_YEAR_PARTS,
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -93,7 +94,7 @@ def test_an_answer_above_1_is_refused(take_home_service: TakeHomeService) -> Non
 
 def test_the_input_part_declares_the_optional_answer_with_no_default() -> None:
     part = yaml.safe_load(
-        (QUEBEC_PARTS / "schedule_6_eligible_spouse_inputs.yaml").read_text(encoding="utf-8")
+        (QUEBEC_PARTS / "schedule_6_line_38101_inputs.yaml").read_text(encoding="utf-8")
     )
 
     assert list(part) == ["form", "inputs"]
