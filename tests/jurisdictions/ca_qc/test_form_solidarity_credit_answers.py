@@ -7,6 +7,12 @@ if everyone you lived with was under 18.)" Lines 32 and 33 for a tenant or subte
 (0), and the number of owners or tenants. A caller who gives no answer gets the default: not alone,
 neither tenant nor owner, one owner or tenant (owner ruling 19 Nov 2026). The two yes or no answers
 are checked by `ca/yes_or_no_count`, which refuses a count above 1.
+
+Children: page 1 of the schedule says "In calculating the amount of your tax credit, we will take
+into account the number of children under 18 for whom you or your spouse received the Family
+Allowance (information we obtain from Retraite Québec)." The form prints no line for it, so the
+engine asks two optional counts without a reference: the children not in shared custody (158 each)
+and the children in shared custody (79 each), disjoint, each 0 when the caller gives no answer.
 """
 
 from __future__ import annotations
@@ -17,14 +23,18 @@ import yaml
 from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
+    SOLIDARITY_CHILDREN,
     SOLIDARITY_LIVED_ALONE_LINE_12,
     SOLIDARITY_OCCUPANTS_LINES_33_36,
+    SOLIDARITY_SHARED_CUSTODY_CHILDREN,
     SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
     ALONE,
+    CHILDREN,
     OCCUPANTS,
+    SHARED_CUSTODY_CHILDREN,
     TENANT,
     maximum_figure,
 )
@@ -35,7 +45,7 @@ PART = QUEBEC_PARTS / "solidarity_credit_answers.yaml"
 FORM = "ca-qc/solidarity_credit"
 
 
-def test_the_part_declares_the_three_answers_with_their_defaults() -> None:
+def test_the_part_declares_the_five_answers_with_their_defaults() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -66,6 +76,26 @@ def test_the_part_declares_the_three_answers_with_their_defaults() -> None:
             "default": "1",
             "basis": "Number of owners or tenants of the dwelling",
         },
+        {
+            "name": CHILDREN,
+            "title": "How many children under 18 are not in shared custody?",
+            "required": False,
+            "default": "0",
+            "basis": (
+                "Number of children under 18 for whom you or your spouse received the Family "
+                "Allowance, not in shared custody"
+            ),
+        },
+        {
+            "name": SHARED_CUSTODY_CHILDREN,
+            "title": "How many children under 18 are in shared custody?",
+            "required": False,
+            "default": "0",
+            "basis": (
+                "Number of children under 18 for whom you or your spouse received the Family "
+                "Allowance, in shared custody"
+            ),
+        },
     ]
 
 
@@ -75,6 +105,8 @@ def test_the_part_declares_the_three_answers_with_their_defaults() -> None:
         SOLIDARITY_LIVED_ALONE_LINE_12,
         SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
         SOLIDARITY_OCCUPANTS_LINES_33_36,
+        SOLIDARITY_CHILDREN,
+        SOLIDARITY_SHARED_CUSTODY_CHILDREN,
     ],
 )
 def test_the_kinds_are_registered_non_negative_counts(kind: CountKind) -> None:

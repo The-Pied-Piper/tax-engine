@@ -38,6 +38,7 @@ D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 WORK_PREMIUM = D("584.02")
 SOLIDARITY = D("363.00")
+SOLIDARITY_WITH_SPOUSE = D("726.00")
 
 
 def _paid(
@@ -71,4 +72,5 @@ def test_a_filer_under_18_with_a_spouse_or_a_child_is_paid(
     spouse: int | None, parent: int | None
 ) -> None:
     # Paid as before this gate: 567.52 for a filer born in 2008 (584.02 for one born in 2007).
-    assert _paid(2008, spouse, parent) == (D("567.52"), SOLIDARITY)
+    expected = SOLIDARITY_WITH_SPOUSE if spouse else SOLIDARITY
+    assert _paid(2008, spouse, parent) == (D("567.52"), expected)

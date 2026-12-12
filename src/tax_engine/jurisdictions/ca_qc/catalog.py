@@ -41,6 +41,33 @@ SOLIDARITY_HOUSING_MULTIPLE_AMOUNT = AmountKind.declare(
 2027): the printed figure before the division by the number of owners, tenants or subtenants (note
 2), claimed whole."""
 
+SOLIDARITY_QST_SPOUSE_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_qst_spouse_amount", non_negative=True
+)
+"""Solidarity tax credit, QST component, spouse amount ("montant pour conjoint" 363, Table C.9 of
+fiche 110201, July 2026 to June 2027): the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_COUPLE_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_couple_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, basic housing amount for a couple ("montant de base
+pour frais de logement, pour un couple", 906, Table C.9 of fiche 110201, July 2026 to June 2027):
+the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, supplement for a child ("supplément pour enfant, enfant
+ne faisant pas l'objet d'une garde partagée", 158, Table C.9 of fiche 110201, July 2026 to June
+2027): the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_SHARED_CUSTODY_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_shared_custody_child_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, supplement for a child in shared custody ("supplément
+pour enfant, enfant faisant l'objet d'une garde partagée", 79, Table C.9 of fiche 110201, July 2026
+to June 2027): the printed figure, claimed whole."""
+
 SOLIDARITY_REDUCTION_THRESHOLD = AmountKind.declare(
     CATALOG, "solidarity_reduction_threshold", non_negative=True
 )
@@ -3308,6 +3335,89 @@ SOLIDARITY_HOUSING_AMOUNT = AmountKind.declare(
 )
 """Solidarity tax credit, housing component amount (fiche 110201, Table C.9): the basic housing
 amount when the filer is a tenant, a subtenant or an owner, 0 otherwise."""
+
+SOLIDARITY_NET_INCOME_LINE_275 = AmountKind.declare(
+    CATALOG, "solidarity_net_income_line_275", non_negative=True
+)
+"""Solidarity tax credit, family income, the filer's own part: TP-1 line 275 "Net income", read from
+the export of the TP-1 net income form (core/record_total) and added to the partner's net income."""
+
+SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
+    CATALOG, "solidarity_spouse_net_income", non_negative=False
+)
+"""Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
+return" (if you had a spouse), the figure Schedule 5 line 4 asks for, read as 0 when the caller
+gives none. Signed, as the form prints no floor before the sum."""
+
+SOLIDARITY_CHILDREN = CountKind.declare(CATALOG, "solidarity_children", non_negative=True)
+"""Solidarity tax credit answer, Schedule D page 1 "the number of children under 18 for whom you or
+your spouse received the Family Allowance" (information from Retraite Quebec), the children not in
+shared custody: the form prints no line for it, so the answer has no reference; read as 0 when the
+caller gives none."""
+
+SOLIDARITY_SHARED_CUSTODY_CHILDREN = CountKind.declare(
+    CATALOG, "solidarity_shared_custody_children", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D page 1 "the number of children under 18 for whom you or
+your spouse received the Family Allowance", the children in shared custody, none of them counted in
+`ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
+0 when the caller gives none."""
+
+SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
+"""Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?": the T1 identification form's checked answer to the spouse or common-law partner on
+December 31 question (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`),
+taken by `core/first_record_count`: 1 or 0; not a line of the form."""
+
+SOLIDARITY_QST_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "solidarity_qst_spouse_amount_claimed", non_negative=True
+)
+"""Solidarity tax credit, spouse amount claimed (fiche 110201, Table C.9): the QST spouse amount
+when the filer lived with a spouse, 0 otherwise."""
+
+SOLIDARITY_HOUSING_MULTIPLE_AMOUNT_FOR_SPOUSE = AmountKind.declare(
+    CATALOG, "solidarity_housing_multiple_amount_for_spouse", non_negative=True
+)
+"""Solidarity tax credit, housing amount for multiple owners or tenants, the partner's share
+(fiche 110201, Table C.9): a further multiple amount when the filer lived with a spouse, 0
+otherwise."""
+
+SOLIDARITY_HOUSING_MULTIPLE_AMOUNT_FOR_HOUSEHOLD = AmountKind.declare(
+    CATALOG, "solidarity_housing_multiple_amount_for_household", non_negative=True
+)
+"""Solidarity tax credit, housing amount for multiple owners or tenants, for the household (fiche
+110201, Table C.9): the multiple amount, twice when the filer lived with a spouse, before the
+division by the number of owners or tenants."""
+
+SOLIDARITY_HOUSING_UNSHARED_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_unshared_amount", non_negative=True
+)
+"""Solidarity tax credit, basic housing amount when it is not shared (fiche 110201, Table C.9): the
+single amount, or the couple amount when the filer lived with a spouse."""
+
+SOLIDARITY_HOUSING_CHILDREN_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_children_amount", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for the children not in shared custody (fiche 110201,
+Table C.9): the child amount times their number."""
+
+SOLIDARITY_HOUSING_SHARED_CUSTODY_CHILDREN_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_shared_custody_children_amount", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for the children in shared custody (fiche 110201, Table
+C.9): the shared-custody child amount times their number."""
+
+SOLIDARITY_HOUSING_CHILD_SUPPLEMENT = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_supplement", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for children (fiche 110201, Table C.9): the two child
+supplements added."""
+
+SOLIDARITY_HOUSING_CHILD_SUPPLEMENT_CLAIMED = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_supplement_claimed", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for children claimed (fiche 110201, Table C.9): the
+supplement when the housing component is received, 0 otherwise."""
 TP1_TOTALS_LINE_432 = AmountKind.declare(CATALOG, "tp1_totals_line_432", non_negative=True)
 """TP-1 page 5 "Amount from line 432": a copy of the tax form's line 432, the income tax after
 credits. Produced by one core/record_total over the tax form's export (`tp1_totals_line_432.yaml`).

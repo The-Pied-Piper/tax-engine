@@ -6,8 +6,14 @@
 # Lines 32 and 33 for a tenant or subtenant on December 31, 2025, lines 35 and 36 for an owner: one
 # answer, 1 for a tenant, subtenant or owner, 0 for neither. Line 33 is the "Number from box B of
 # the RL-31 slip issued in your name" and line 36 the "Number of owners living in your dwelling": one
-# answer, the number of owners or tenants. Lines 13 to 16, 32 (dwelling number), 35 (roll number) and
-# Part B (spouse) are identifiers or spouse lines and are not built.
+# answer, the number of owners or tenants. Children: page 1 says "In calculating the amount of your
+# tax credit, we will take into account the number of children under 18 for whom you or your spouse
+# received the Family Allowance (information we obtain from Retraite Québec)." The form prints no
+# line for it, so two answers without a reference are asked: the children not in shared custody
+# (158 each) and the children in shared custody (79 each), none counted twice. The partner is the
+# T1 identification form's spouse or common-law partner answer (line 40 asks "On December 31, 2025,
+# were you living with your spouse?"), so no question is asked for it. Lines 13 to 16, 32 (dwelling
+# number), 35 (roll number) and Part B (spouse) are identifiers or spouse lines and are not built.
 form:
   name: ca-qc/solidarity_credit
 inputs:
@@ -27,3 +33,13 @@ inputs:
     required: false
     default: "1"
     basis: "Number of owners or tenants of the dwelling"
+  - name: ca-qc/solidarity_children
+    title: "How many children under 18 are not in shared custody?"
+    required: false
+    default: "0"
+    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, not in shared custody"
+  - name: ca-qc/solidarity_shared_custody_children
+    title: "How many children under 18 are in shared custody?"
+    required: false
+    default: "0"
+    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, in shared custody"
