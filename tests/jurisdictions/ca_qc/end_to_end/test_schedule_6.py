@@ -389,8 +389,8 @@ def test_a_partner_is_ignored_without_an_eligible_spouse(
     take_home_service: TakeHomeService,
 ) -> None:
     # Column 2 is completed only with an eligible spouse ("If not, complete column 1 only"), so the
-    # single-filer figures at a $20,000 salary stand: line 15 is 19,835.00, above the 14,170.05 threshold
-    # by line 25's 5,664.95 and line 28 is 3,812.06 less 20% of that, 2,679.07.
+    # single-filer figures at a $20,000 salary stand: line 15 is 19,835.00, above the 14,170.05
+    # threshold by line 25's 5,664.95, and line 28 is 3,812.06 less 20% of that, 2,679.07.
     sheet = schedule_6(take_home_service, "20000", None, 0, "28000")
 
     assert figure(sheet, "25") == D("5664.95")
