@@ -6,9 +6,9 @@ Line 21: "If you had an eligible spouse or an eligible dependant, enter $2,813. 
 $1,633."
 
 The manifest part is loaded from the package. The header, the salary input and the form's export
-are made up here, because the shared scaffold owns them. The figure is the printed $1,633.00 for a
-filer with no eligible spouse and no eligible dependant, whatever the salary: no salary reaches
-this line. The $2,813 branch is not part of take-home.
+are made up here, because the shared scaffold owns them. These tests give no spouse or parent
+answer, so the figure is the printed $1,633.00 whatever the salary: no salary reaches this line.
+The $2,813 branch is tested end to end in `end_to_end/test_cwb_with_spouse_or_dependant.py`.
 
 The schedule's opening conditions (CRA 5000-S6): "Complete this schedule if you met all of the
 following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or you
@@ -40,7 +40,11 @@ from tests.kinds import non_negative
 
 D = Decimal
 
-PARTS = (*form_part_names("t1_lines_copied_by_provinces"), "schedule_6_line_21.yaml")
+PARTS = (
+    *form_part_names("t1_lines_copied_by_provinces"),
+    "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_line_21.yaml",
+)
 
 HEADER = dedent("""\
     jurisdiction: CA-ON
@@ -85,22 +89,40 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     assert value.as_tuple().exponent == -2
 
 
-def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them() -> None:
+def test_the_part_reads_the_flag_claims_both_figures_chooses_one_and_multiplies_by_the_flag() -> (
+    None
+):
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    flag, claim, line = part["capabilities"]
+    flag, claim, family_claim, choice, line = part["capabilities"]
     assert flag["name"] == "core/first_record_count"
     assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
     assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca/cwb_maximum"}
     assert claim["produces"] == {"output": "ca/cwb_maximum_claim"}
+    assert family_claim["name"] == "core/credit_amount"
+    assert family_claim["params"] == {"amount": "ca/cwb_maximum_with_eligible_spouse_or_dependant"}
+    assert family_claim["produces"] == {
+        "output": "ca/cwb_maximum_claim_with_eligible_spouse_or_dependant"
+    }
+    assert choice["name"] == "core/choose_by_count"
+    assert choice["consumes"] == {
+        "count": "ca/cwb_eligible_spouse_or_dependant",
+        "when_none": "ca/cwb_maximum_claim",
+        "when_any": "ca/cwb_maximum_claim_with_eligible_spouse_or_dependant",
+    }
+    assert choice["produces"] == {"output": "ca/cwb_maximum_chosen"}
     assert line["name"] == "core/times_count"
     assert line["title"] == "Maximum benefit"
     assert line["reference"] == "21"
     assert line["unit"] == "ca/cad"
+    assert line["consumes"] == {
+        "amount": "ca/cwb_maximum_chosen",
+        "count": "ca/cwb_age_19_or_older",
+    }
     assert line["blank"] == {"count": "1"}
     assert line["produces"] == {"output": "ca/cwb_maximum"}
 

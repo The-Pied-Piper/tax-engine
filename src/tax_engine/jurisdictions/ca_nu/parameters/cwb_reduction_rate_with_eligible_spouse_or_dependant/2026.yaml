@@ -1,0 +1,15 @@
+# Provisional: taken from the 2025 form text (Nunavut Schedule 6, 5014-S6) named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# The 2026 Nunavut Schedule 6 is not yet published; the figure is not confirmed against it.
+# Doubt: carried forward unchanged; whether the Nunavut figure is indexed for 2026 is not known.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule 6.
+# Nunavut Schedule 6 (5014-S6, 2025 edition, carried to 2026) line 26: Rate: If you had an eligible spouse or an eligible dependant, enter 8%. If not, enter 4%.
+# The printed 8% for a filer with an eligible spouse or dependant, held as a rate of 0.08 and read by core/rate_figure; line 26 chooses it when the answer is yes. It replaces
+# `ca/cwb_reduction_rate_with_eligible_spouse_or_dependant` in the Nunavut manifest's import of Schedule 6. The product of line 27 rounds half-up to the cent.
+family: ca-nu/cwb_reduction_rate_with_eligible_spouse_or_dependant
+tax_year: 2026
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s6/5014-s6-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.08"

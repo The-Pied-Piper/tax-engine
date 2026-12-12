@@ -62,6 +62,12 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_albert
                 "ca/cwb_rate": "ca-ab/cwb_rate",
                 "ca/cwb_maximum": "ca-ab/cwb_maximum",
                 "ca/cwb_reduction_threshold": "ca-ab/cwb_reduction_threshold",
+                "ca/cwb_maximum_with_eligible_spouse_or_dependant": (
+                    "ca-ab/cwb_maximum_with_eligible_spouse_or_dependant"
+                ),
+                "ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant": (
+                    "ca-ab/cwb_reduction_threshold_with_eligible_spouse_or_dependant"
+                ),
             },
         },
         "ca/schedule_8",

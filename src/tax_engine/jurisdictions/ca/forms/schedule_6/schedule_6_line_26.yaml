@@ -1,0 +1,34 @@
+# Schedule 6 (5000-S6, 2025) line 26, the rate. The federal form prints "Line 26: Rate 15%"; the
+# Nunavut form (5014-S6) prints "If you had an eligible spouse or an eligible dependant, enter 8%.
+# If not, enter 4%." Each printed rate is a dataset figure read as a rate by core/rate_figure, and
+# core/choose_by_count picks the one for an eligible spouse or dependant
+# (`ca/cwb_eligible_spouse_or_dependant`, from schedule_6_eligible_spouse_or_dependant.yaml), else the other. The federal
+# form prints one rate, so both datasets hold the same 15% there. Line 27 multiplies line 25 by the
+# chosen rate.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: core/rate_figure
+    title: "Rate with no eligible spouse or dependant"
+    unit: core/percent
+    params:
+      rate: ca/cwb_reduction_rate
+    produces:
+      output: ca/cwb_reduction_rate
+  - name: core/rate_figure
+    title: "Rate with an eligible spouse or dependant"
+    unit: core/percent
+    params:
+      rate: ca/cwb_reduction_rate_with_eligible_spouse_or_dependant
+    produces:
+      output: ca/cwb_reduction_rate_with_eligible_spouse_or_dependant
+  - name: core/choose_by_count
+    title: "Rate"
+    reference: "26"
+    unit: core/percent
+    consumes:
+      count: ca/cwb_eligible_spouse_or_dependant
+      when_none: ca/cwb_reduction_rate
+      when_any: ca/cwb_reduction_rate_with_eligible_spouse_or_dependant
+    produces:
+      output: ca/cwb_reduction_rate_line_26

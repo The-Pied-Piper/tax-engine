@@ -74,6 +74,9 @@ imports:
       ca/cwb_maximum: ca-nu/cwb_maximum
       ca/cwb_reduction_threshold: ca-nu/cwb_reduction_threshold
       ca/cwb_reduction_rate: ca-nu/cwb_reduction_rate
+      ca/cwb_maximum_with_eligible_spouse_or_dependant: ca-nu/cwb_maximum_with_eligible_spouse_or_dependant
+      ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant: ca-nu/cwb_reduction_threshold_with_eligible_spouse_or_dependant
+      ca/cwb_reduction_rate_with_eligible_spouse_or_dependant: ca-nu/cwb_reduction_rate_with_eligible_spouse_or_dependant
   - ca/schedule_8
   - ca/schedule_9
   - ca/schedule_9_allowable_donations

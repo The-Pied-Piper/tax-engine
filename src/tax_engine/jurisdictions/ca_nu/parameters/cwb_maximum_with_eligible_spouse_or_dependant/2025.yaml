@@ -1,0 +1,10 @@
+# Nunavut Schedule 6 (5014-S6, 2025 edition) line 21: If you had an eligible spouse or an eligible dependant, enter $2,435. If not, enter $1,621.
+# The printed $2,435 for a filer with an eligible spouse or dependant, claimed whole through core/credit_amount; line 21 chooses it when the answer is yes. It replaces
+# `ca/cwb_maximum_with_eligible_spouse_or_dependant` in the Nunavut manifest's import of Schedule 6. A dollars-and-cents figure, so it rounds half-up to the cent.
+family: ca-nu/cwb_maximum_with_eligible_spouse_or_dependant
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s6/5014-s6-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "2435"

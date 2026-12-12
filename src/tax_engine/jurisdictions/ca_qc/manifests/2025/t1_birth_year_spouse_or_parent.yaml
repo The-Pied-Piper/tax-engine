@@ -1,0 +1,21 @@
+# Had a spouse or common-law partner on December 31, or was a parent, worked out once from the two
+# yes or no answers already checked by `t1_birth_year_age_19_or_older.yaml`
+# (`ca/spouse_or_common_law_partner_on_december_31_checked`, `ca/parent_of_a_child_checked`), with
+# the same shared conditions dataset as the federal T1 form of the lines the provinces copy
+# (`ca/spouse_or_parent_conditions`), and supplied under the federal name so the shared Schedule 6 (lines 21,
+# 24 and 26) can be composed with the Quebec T1 form, as the age flags are. Quebec's own Schedule 6
+# does not read it. Not a line of the form.
+form:
+  name: ca-qc/t1_birth_year
+capabilities:
+  - name: ca/count_by_conditions
+    title: Had a spouse or common-law partner, or was a parent
+    params:
+      conditions: ca/spouse_or_parent_conditions
+    consumes:
+      counts:
+        - ca/spouse_or_common_law_partner_on_december_31_checked
+        - ca/parent_of_a_child_checked
+      amounts: []
+    produces:
+      output: ca/spouse_or_parent

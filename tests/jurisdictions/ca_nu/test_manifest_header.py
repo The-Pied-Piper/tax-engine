@@ -82,6 +82,15 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_nunavu
                 "ca/cwb_maximum": "ca-nu/cwb_maximum",
                 "ca/cwb_reduction_threshold": "ca-nu/cwb_reduction_threshold",
                 "ca/cwb_reduction_rate": "ca-nu/cwb_reduction_rate",
+                "ca/cwb_maximum_with_eligible_spouse_or_dependant": (
+                    "ca-nu/cwb_maximum_with_eligible_spouse_or_dependant"
+                ),
+                "ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant": (
+                    "ca-nu/cwb_reduction_threshold_with_eligible_spouse_or_dependant"
+                ),
+                "ca/cwb_reduction_rate_with_eligible_spouse_or_dependant": (
+                    "ca-nu/cwb_reduction_rate_with_eligible_spouse_or_dependant"
+                ),
             },
         },
         "ca/schedule_8",

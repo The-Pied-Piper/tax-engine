@@ -1,0 +1,22 @@
+# Had a spouse or common-law partner on December 31, or was a parent, worked out once from the
+# yes or no answers of `ca/spouse_or_common_law_partner_on_december_31` and `ca/parent_of_a_child`
+# (this form's inputs, already checked as 0 or 1 by the aged 19 or older part, a blank read as 0).
+# Schedule 6 line 21 prints "If you had an eligible spouse or an eligible dependant, enter $2,813.
+# If not, enter $1,633."; the two answers are how the engine knows, so the test is made here,
+# exported as `ca/spouse_or_parent` (1 or 0) and read by Schedule 6 lines 21, 24 and 26. The parent
+# answer is wider than the form's "eligible dependant" (a child under 19 who lived with the filer).
+# Not a line of the form.
+form:
+  name: ca/t1_lines_copied_by_provinces
+capabilities:
+  - name: ca/count_by_conditions
+    title: Had a spouse or common-law partner, or was a parent
+    params:
+      conditions: ca/spouse_or_parent_conditions
+    consumes:
+      counts:
+        - ca/spouse_or_common_law_partner_on_december_31_checked
+        - ca/parent_of_a_child_checked
+      amounts: []
+    produces:
+      output: ca/spouse_or_parent

@@ -5,7 +5,7 @@ Form text (5000-S6 2025): "Line 26: Rate 15%"
 and "Line 27: Line 25 multiplied by the percentage from line 26". Line 25 is the net income over
 the base amount (`ca/cwb_net_income_over_base_amount`, from schedule_6_line_25.yaml), and line 26
 is the printed 15%, which is the rate dataset `ca/cwb_reduction_rate`, so line 27 is one
-core/apply_rate of line 25 by that rate, rounded half-up to the cent.
+core/multiply_by_rate of line 25 by that rate, rounded half-up to the cent.
 
 The test loads the same parts as test_take_home_schedule_6_line_25.py, which compose line 25 from
 the real salary, Schedule 8 and T1 taxable-income parts, then the line 27 part under test.
@@ -41,8 +41,10 @@ PARTS = (
     "schedule_6_line_13.yaml",
     "schedule_6_line_14_inputs.yaml",
     "schedule_6_line_15.yaml",
+    "schedule_6_eligible_spouse_or_dependant.yaml",
     "schedule_6_line_24.yaml",
     "schedule_6_line_25.yaml",
+    "schedule_6_line_26.yaml",
     "schedule_6_line_27.yaml",
 )
 HEADER = dedent("""\
