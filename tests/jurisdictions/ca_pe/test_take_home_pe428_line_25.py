@@ -27,7 +27,14 @@ from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_CREDITS_SUBTOTAL_LINE_25
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_pe.credits_support import (
+    CHART_PARTS,
+    FEDERAL_PARTS,
+    HEADER,
+    compute,
+    form,
+    value,
+)
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
 from tests.kinds import non_negative
 
@@ -51,7 +58,7 @@ PARTS = (
     "pe428_line_15.yaml",
     "pe428_line_16.yaml",
     "pe428_line_17_input.yaml",
-    "pe428_line_18_input.yaml",
+    *CHART_PARTS,
     "pe428_line_19.yaml",
     "pe428_line_20.yaml",
     "pe428_line_21.yaml",

@@ -20,7 +20,14 @@ from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_nu.catalog import NU428_NON_REFUNDABLE_CREDITS_LINE_52
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
-from tests.jurisdictions.ca_nu.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_nu.credits_support import (
+    CHART_PARTS,
+    FEDERAL_PARTS,
+    HEADER,
+    compute,
+    form,
+    value,
+)
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
 from tests.kinds import non_negative
 
@@ -43,7 +50,7 @@ PARTS = (
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
     "nu428_credits_line_17_input.yaml",
-    "nu428_credits_line_18_input.yaml",
+    *CHART_PARTS,
     "nu428_credits_line_19.yaml",
     "nu428_credits_line_20.yaml",
     "nu428_credits_line_21.yaml",

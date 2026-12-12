@@ -1,0 +1,27 @@
+# Form NU428 (CRA 5014-C, last page) chart "Details of amount for young children(if you need more
+# space, attach an additional page) Child's name, Relationship to you, Date of birth (Year/Month/Day),
+# Social insurance number (if available)"; guide 5014-PC line 58230: "Complete the chart "Details of
+# amount for young children" on your Form NU428." The amount is priced per child, so this column
+# form runs once for each child the caller lists, and a caller with no child lists none
+# (`min_instances: 0`). Its fields are the date of birth; its one step gives 1 or 0 for the child
+# (nu428_credits_line_18_chart_counted.yaml) and exports it, and line 63710 adds them up
+# (nu428_credits_line_63710.yaml). The chart takes no name, relationship or SIN: the caller lists
+# only the children they claim, the shared list `ca/children` NS428 line 18 reads.
+form:
+  name: ca-nu/young_children_chart
+  required: true
+  instances: ca/children
+  min_instances: 0
+  exports:
+    - ca-nu/young_child_counted
+  fields:
+    - name: ca/child_birth_year
+      title: "Year of birth"
+      required: true
+    - name: ca/child_birth_month
+      title: "Month of birth"
+      required: true
+    - name: ca/child_birth_day
+      title: "Day of birth"
+      required: true
+capabilities: []

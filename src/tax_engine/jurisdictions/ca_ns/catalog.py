@@ -152,12 +152,44 @@ NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum; blank where no
 dependant net income is given, which is no claim. A part of line 19."""
 
+NS428_YOUNG_CHILDREN_ELIGIBLE_MONTHS = AmountKind.declare(
+    CATALOG, "young_children_eligible_months", non_negative=True
+)
+"""Number of eligible months of one child, the chart "Details of amount for young children" (CRA
+5003-C, last page) "Number of eligible months": the months of the tax year that start on or after
+the child's date of birth while the child is under 6 years of age, the export of the column form
+`ca-ns/young_children_chart`."""
+
+NS428_YOUNG_CHILDREN_MONTHS_LINE_58229 = AmountKind.declare(
+    CATALOG, "ns428_young_children_months_line_58229", non_negative=True
+)
+"""Total number of eligible months, NS428 line 18 "Line 58229: Number of months" and the chart's
+"Total number of eligible months for all children =": the months of each child's column added, 0
+with no child listed."""
+
+NS428_YOUNG_CHILDREN_AMOUNT_PER_MONTH_LINE_18 = AmountKind.declare(
+    CATALOG, "young_children_amount_per_month_line_18", non_negative=True
+)
+"""Amount for each eligible month, NS428 line 18 "Number of months multiplied by $100 =": the
+printed $100, from the `ca-ns/young_children_amount_per_month_line_18` dataset."""
+
+NS428_YOUNG_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
+    CATALOG, "ns428_young_children_amount_line_18", non_negative=True
+)
+"""Amount for young children, NS428 line 18 and line 58230 "Amount for young children (complete the
+chart on the last page of this form) Line 58229: Number of months multiplied by $100 =": the total
+months times $100, rounded to the cent; 0.00 with no child listed. A part of line 19.
+
+Not triggered: the guide's other conditions (the child living with the filer, no one else claiming
+the child or the amount for an eligible dependant, no special allowance, the lower net income
+spouse claiming) are the filer's answers, as the caller lists only the children claimed."""
+
 NS428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "ns428_credits_subtotal_line_19", non_negative=True
 )
 """Nova Scotia credits subtotal, NS428 line 19 "Add lines 9 to 18.": the sum of the personal amounts
-claimed: the basic personal amount, the age amount, the spouse or common-law partner amount and
-the amount for an eligible dependant."""
+claimed: the basic personal amount, the age amount, the spouse or common-law partner amount, the
+amount for an eligible dependant and the amount for young children."""
 
 NS428_CPP_CONTRIBUTIONS_LINE_21 = AmountKind.declare(
     CATALOG, "ns428_cpp_contributions_line_21", non_negative=True

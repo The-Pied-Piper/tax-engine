@@ -1,0 +1,19 @@
+# Form NU428 (CRA 5014-C) line 18: "Line 18 and line 58230: Amount for young children less than 6
+# years of age (complete the chart on the last page) Line 63710: Number of children multiplied by
+# $1,200 =". One core/multiply: the number of children of line 63710 (nu428_credits_line_63710.yaml)
+# times the printed $1,200 (nu428_credits_line_18_amount.yaml), rounded half-up to the cent through
+# ca-nu/cent_rounding. With no child listed it is 0.00, so line 19 reads it with no blank rule.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/multiply
+    title: "Amount for young children less than 6 years of age"
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      multiplicand: ca-nu/nu428_young_children_number_line_63710
+      multiplier: ca-nu/young_children_amount_per_child_line_18
+    produces:
+      output: ca-nu/nu428_young_children_amount_line_18

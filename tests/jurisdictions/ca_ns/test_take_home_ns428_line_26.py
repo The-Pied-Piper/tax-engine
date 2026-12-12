@@ -31,6 +31,7 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_ns.catalog import NS428_CREDITS_SUBTOTAL_LINE_26
 from tests.federal_forms import form_parts
+from tests.jurisdictions.ca_ns.ns428_credits_support import CHART_PARTS
 from tests.jurisdictions.ca_ns.support import (
     nova_scotia_capabilities,
     nova_scotia_kinds,
@@ -64,6 +65,7 @@ NS_PART_NAMES = (
     "ns428_line_14.yaml",
     "ns428_line_15.yaml",
     "ns428_line_16.yaml",
+    *CHART_PARTS,
     "ns428_line_19.yaml",
     "ns428_line_21.yaml",
     "ns428_line_22.yaml",

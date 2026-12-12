@@ -1,0 +1,14 @@
+# Form PE428 (CRA 5002-C) line 18, the printed $100: "Line 58229: Number of months multiplied by
+# $100 = ^". One core/credit_amount: the amount for each eligible month, from
+# `ca-pe/young_children_amount_per_month_line_18` (a printed figure is a dataset figure, taken as
+# printed). It is not a line of the form, so it has no reference.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/credit_amount
+    title: "Amount for each eligible month"
+    unit: ca/cad
+    params:
+      amount: ca-pe/young_children_amount_per_month_line_18
+    produces:
+      output: ca-pe/young_children_amount_per_month_line_18

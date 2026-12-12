@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) line 18, the printed $1,200: "Line 63710: Number of children multiplied by
+# $1,200 =". One core/credit_amount: the amount for each child, from
+# `ca-nu/young_children_amount_per_child_line_18` (a printed figure is a dataset figure, taken as
+# printed). It is not a line of the form, so it has no reference.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Amount for each child"
+    unit: ca/cad
+    params:
+      amount: ca-nu/young_children_amount_per_child_line_18
+    produces:
+      output: ca-nu/young_children_amount_per_child_line_18
