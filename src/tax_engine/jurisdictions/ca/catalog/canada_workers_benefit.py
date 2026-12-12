@@ -133,11 +133,31 @@ CWB_SPOUSE_WORKING_INCOME_LINE_5 = AmountKind.declare(
 """Schedule 6 line 5, column 2: the input (`ca/cwb_spouse_working_income`) for a filer with an
 eligible spouse, 0 for one without. Lines 6 and 14 read it."""
 
-CWB_SPOUSE_NET_INCOME_BEFORE_SPOUSE_TEST = AmountKind.declare(
-    CATALOG, "cwb_spouse_net_income_before_spouse_test", non_negative=True
+CWB_ELIGIBLE_SPOUSE_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_exempt_income_line_8", non_negative=True
 )
-"""Schedule 6 line 12, column 2 as worked out from the partner's figures, before the test of whether
-the filer had an eligible spouse. Not a line of the form."""
+"""Schedule 6 line 8, column 2: the input
+(`ca/cwb_spouse_tax_exempt_income_line_8`) for a filer with
+an eligible spouse, 0 for one without."""
+
+CWB_ELIGIBLE_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_uccb_and_rdsp_repayment_line_9", non_negative=True
+)
+"""Schedule 6 line 9, column 2: the input (`ca/cwb_spouse_uccb_and_rdsp_repayment_line_9`) for a
+filer with an eligible spouse, 0 for one without."""
+
+CWB_ELIGIBLE_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "cwb_eligible_spouse_uccb_and_rdsp_income_line_11", non_negative=True
+)
+"""Schedule 6 line 11, column 2: the input
+(`ca/cwb_spouse_uccb_and_rdsp_income_line_11`) for a filer
+with an eligible spouse, 0 for one without."""
+
+CWB_SPOUSE_NET_INCOME_ENTERED_LINE_7 = AmountKind.declare(
+    CATALOG, "cwb_spouse_net_income_entered_line_7"
+)
+"""Schedule 6 line 7, column 2 as readfrom the partner's net income, before the test of whether the
+filer had an eligible spouse. Signed. Not a line of the form."""
 
 CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
     CATALOG, "cwb_spouse_tax_exempt_income_line_8", non_negative=True

@@ -1,10 +1,8 @@
 # Schedule 6 (5000-S6, 2025, CRA 5000-S6-25E) line 12, column 2 "Your eligible spouse". Line 12:
 # "Line 10 minus line 11 (if negative, enter "0")". The spouse's line 10
-# (`ca/cwb_spouse_net_income_total_line_10`) less the spouse's line 11, an input
-# (`ca/cwb_spouse_uccb_and_rdsp_income_line_11`, 0 when left out), floored at zero as the form prints.
-# Column 2 is completed only "if you had an eligible spouse": the figure counts for a filer with an
-# eligible spouse (`ca/cwb_eligible_spouse`, from schedule_6_eligible_spouse.yaml) and is 0 for one
-# without, in a step of its own after line 12.
+# (`ca/cwb_spouse_net_income_total_line_10`) less the spouse's line 11
+# (`ca/cwb_eligible_spouse_uccb_and_rdsp_income_line_11`), floored at zero as the form prints.
+# Lines 7 to 11 of column 2 are already 0 for a filer without an eligible spouse.
 form:
   name: ca/schedule_6
 capabilities:
@@ -15,16 +13,6 @@ capabilities:
       rounding: ca/cent_rounding
     consumes:
       amount: ca/cwb_spouse_net_income_total_line_10
-      less: ca/cwb_spouse_uccb_and_rdsp_income_line_11
-    produces:
-      output: ca/cwb_spouse_net_income_before_spouse_test
-  - name: core/times_count
-    title: "Net income less UCCB and RDSP income, eligible spouse"
-    unit: ca/cad
-    params:
-      rounding: ca/cent_rounding
-    consumes:
-      amount: ca/cwb_spouse_net_income_before_spouse_test
-      count: ca/cwb_eligible_spouse
+      less: ca/cwb_eligible_spouse_uccb_and_rdsp_income_line_11
     produces:
       output: ca/cwb_spouse_net_income_less_uccb_rdsp_line_12

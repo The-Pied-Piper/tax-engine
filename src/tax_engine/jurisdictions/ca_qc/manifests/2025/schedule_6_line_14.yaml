@@ -9,11 +9,11 @@
 #    spouse's" (not a line of the form).
 # 4. core/choose_by_count: the column 1 amount when the test holds, else the column 2 amount (not a
 #    line of the form).
-# 5. core/capped_amount: line 14, not above the printed maximum (`ca-qc/cwb_secondary_earner_exemption_maximum`,
-#    a dataset figure).
-# A filer with no eligible spouse has a column 2 of 0 (schedule_6_eligible_spouse.yaml), so line 14 is 0,
-# as the form goes on to line 15. A filer whose eligible spouse has no working income (or who has none) has a column 2 line 5 of 0, so
-# the exemption is 0 and line 15 is line 13 alone.
+# 5. core/capped_amount: line 14, not above the printed maximum
+#    (`ca-qc/cwb_secondary_earner_exemption_maximum`, a dataset figure).
+# A filer with no eligible spouse has a column 2 of 0 (schedule_6_eligible_spouse.yaml), so line 14
+# is 0, as the form goes on to line 15. A filer whose eligible spouse has no working income (or who
+# has none) has a column 2 line 5 of 0, so the exemption is 0 and line 15 is line 13 alone.
 form:
   name: ca-qc/schedule_6
 capabilities:

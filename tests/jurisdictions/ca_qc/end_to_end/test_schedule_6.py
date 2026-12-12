@@ -12,8 +12,8 @@ types in the gross salary (`ca/employment_income`) and, where a case says so, th
 `tests/jurisdictions/ca_qc/support.py`, as Quebec is not in `registrations.JURISDICTIONS`. This is
 not a worked return: no return file, no slips, one form. A filer who lived alone, or is a tenant,
 gets the same figures: these lines do not read those answers.
-The spouse's own income columns are left out (owner ruling, 19 Nov 2026): a filer
-with a spouse is computed as if the spouse had no income.
+The spouse's columns are built (#2368): a filer with a spouse and no partner figures is
+computed as if the spouse had no income.
 
 Form text: CRA 5005-S6 (2025), Schedule 6, Canada Workers Benefit (pages 4 and 5), raw text under
 canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/:

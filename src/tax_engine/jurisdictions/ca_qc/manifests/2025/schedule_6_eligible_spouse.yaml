@@ -4,8 +4,8 @@
 # identification form's checked yes or no answer to the spouse or common-law partner on December 31
 # question (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), the optional
 # input the Quebec T1 form already takes, so no new question is asked. It is never blank, because that
-# answer reads as 0 when left out. A spouse's own income is not an input (the spouse columns of Parts
-# A and B are not built). Not a line of the form.
+# answer reads as 0 when left out. Column 2 (the spouse's figures) counts only when this is 1.
+# Not a line of the form.
 form:
   name: ca-qc/schedule_6
 capabilities:

@@ -8,7 +8,6 @@ form:
 inputs:
   - name: ca-qc/cwb_spouse_tax_exempt_income_line_8
     title: "Your eligible spouse's net exempt income on a reserve and tax-exempt emergency volunteer allowance"
-    reference: "8 column 2"
     unit: ca/cad
     required: false
     default: "0"

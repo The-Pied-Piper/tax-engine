@@ -13,7 +13,7 @@ capabilities:
     consumes:
       parts:
         - ca/cwb_spouse_net_income_line_7
-        - ca/cwb_spouse_tax_exempt_income_line_8
-        - ca/cwb_spouse_uccb_and_rdsp_repayment_line_9
+        - ca/cwb_eligible_spouse_exempt_income_line_8
+        - ca/cwb_eligible_spouse_uccb_and_rdsp_repayment_line_9
     produces:
       output: ca/cwb_spouse_net_income_total_line_10
