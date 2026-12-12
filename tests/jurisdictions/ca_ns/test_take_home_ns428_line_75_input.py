@@ -8,7 +8,7 @@ out is read as 0 by the input's own default, and the step that reads it multipli
 from __future__ import annotations
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import CountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
 from tests.kinds import non_negative
@@ -33,9 +33,9 @@ def test_the_part_declares_only_the_line_75_input() -> None:
     ]
 
 
-def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
+def test_the_kind_is_a_registered_non_negative_count_kind() -> None:
     kind = nova_scotia_kinds().kind(s.LINE_75_INPUT)
 
     assert kind is ns_catalog.NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75
-    assert isinstance(kind, AmountKind)
+    assert isinstance(kind, CountKind)
     assert non_negative(kind)

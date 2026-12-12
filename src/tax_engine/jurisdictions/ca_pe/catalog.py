@@ -589,7 +589,7 @@ PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_LINE_79 = AmountKind.declare(
 dependant claimed on line 58160 Claim $350": the amount as the filer gives it, an optional input; a
 blank input is read as blank, and the sum that reads it reads it as 0."""
 
-PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = AmountKind.declare(
+PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = CountKind.declare(
     CATALOG, "pe428_dependent_children_number_line_80", non_negative=True
 )
 """Number of dependent children, PE428 line 80 box A "Number of dependent children (do not include

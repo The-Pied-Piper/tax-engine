@@ -32,7 +32,7 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
-from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
@@ -84,7 +84,7 @@ PARTS = (
 FORM_NAME = "ca-mb/mb479"
 KIND = "ca-mb/mb479_total_credits_line_17"
 BASIC = "ca-mb/mb479_basic_credit_line_7"
-INPUTS = (
+INPUTS: tuple[ArtifactKind[Any], ...] = (
     MB479_BASIC_CREDIT_SPOUSE_LINE_9,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
@@ -173,14 +173,14 @@ def test_line_17_adds_each_input_alone_to_the_basic_credit(
     value, expected = case
     sheet = _sheet(
         tmp_path,
-        Artifact(INPUTS[index], D(value)),
+        Artifact(INPUTS[index], INPUTS[index].value_type(value)),
     )
 
     assert _total(sheet) == D(expected)
 
 
 def test_line_17_adds_all_four_inputs_and_the_basic_credit(tmp_path: Path) -> None:
-    values = [D(value) for value, _ in ALONE]
+    values = [kind.value_type(value) for kind, (value, _) in zip(INPUTS, ALONE, strict=True)]
     sheet = _sheet(
         tmp_path,
         *(Artifact(kind, value) for kind, value in zip(INPUTS, values, strict=True)),

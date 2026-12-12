@@ -507,7 +507,7 @@ NS428_LOW_INCOME_REDUCTION_LINE_74 = AmountKind.declare(
 """NS428 line 74 "Add lines 71 to 73. (maximum $600)": lines 71 to 73 added, not more than the
 printed $600."""
 
-NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = AmountKind.declare(
+NS428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = CountKind.declare(
     CATALOG, "ns428_dependent_children_number_line_75", non_negative=True
 )
 """Number of dependent children, NS428 line 75 box A "Number of dependent children (do not include a

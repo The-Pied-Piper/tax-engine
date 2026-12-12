@@ -50,7 +50,8 @@ def compute(
     kinds = prince_edward_island_kinds()
     inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        inputs.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, kind.value_type(amount)))
     worksheets = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-PE"), 2025, tuple(inputs))
     )
