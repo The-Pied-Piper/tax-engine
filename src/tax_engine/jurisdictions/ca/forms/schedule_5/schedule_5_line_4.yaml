@@ -6,9 +6,8 @@
 # core/amount_if_count, passes the input of schedule_5_line_4_inputs.yaml on for an answer of 1 and
 # leaves it blank for an answer of 0, which is no claim (an amount of 0 would claim the whole amount).
 # A blank input stays blank. Line 5 and every other form that asks for the figure read the result.
-# Known gap, accepted by the owner (12 Dec): a filer who separated or whose partner died during the
-# year can still claim by Schedule 5 Note 1 although the answer is no; that case is not modelled
-# (tax-engine #2406). Neither step is a line of the form.
+# Not modelled: a filer who separated or whose partner died during the year can still claim by
+# Schedule 5 Note 1 although the answer is no. Neither step is a line of the form.
 form:
   name: ca/schedule_5
 capabilities:
