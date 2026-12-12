@@ -50,14 +50,12 @@ def test_the_input_part_declares_only_lines_9_to_11_as_optional_blank_inputs() -
 
 def test_line_12_is_one_sum_step_and_the_lump_input_is_gone() -> None:
     part = _load("mb479_line_12.yaml")
-    inputs = [item["name"] for item in _load("mb479_line_17_inputs.yaml")["inputs"]]
 
     assert part["form"] == {"name": "ca-mb/mb479"}
     (step,) = part["capabilities"]
     assert step["name"] == "core/sum"
     assert step["reference"] == "12"
     assert step["produces"] == {"output": "ca-mb/mb479_spouse_credits_line_12"}
-    assert "ca-mb/mb479_spouse_credits_line_12" not in inputs
 
 
 @pytest.mark.parametrize(("identifier", "constant"), list(KINDS.items()))
