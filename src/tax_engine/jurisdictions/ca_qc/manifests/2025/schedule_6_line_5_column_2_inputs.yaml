@@ -3,7 +3,6 @@
 # ("Complete columns 1 and 2 if you had an eligible spouse on December 31, 2025. If not, complete
 # column 1 only."). It is the amount the form asks for on the line, in one figure. A figure with a
 # fraction of a cent is refused (`whole_cents`), as Schedule 5's partner net income is.
-# Quebec's Schedule P line 49 (the spouse's work income) reads the same answer: one question, one answer.
 form:
   name: ca-qc/schedule_6
 inputs:

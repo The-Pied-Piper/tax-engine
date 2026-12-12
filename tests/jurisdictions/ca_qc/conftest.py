@@ -42,8 +42,8 @@ class TakeHomeService(Protocol):
 
 
 def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
-    """Schedule B line 12 and the shared Schedule 6 line 7 (column 2) read the partner's net income
-    that Schedule 5 owns, so a test that composes either gets the real Schedule 5 import, as the
+    """Schedule B line 12, Schedule P line 53 and the shared Schedule 6 line 7 (column 2) read the
+    partner's net income that Schedule 5 owns, so a test that composes any of them gets the real Schedule 5 import, as the
     Quebec manifest has it, and the real Quebec parts that give its line 1 the basic personal amount
     (the Step 3 and Step 4 chain to line 23600 and the form that works out line 30000)."""
     from tests.jurisdictions.ca_qc.basic_personal_amount_support import STEP_3_PARTS, STEP_4_PARTS
@@ -86,6 +86,7 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
             parts = (*parts, *T1_SALARY_PARTS, "tp1_schedule_u_months_base.yaml")
         if (
             "schedule_b_line_12.yaml" in parts
+            or "schedule_p_line_53.yaml" in parts
             or "ca/schedule_6" in header
             or "schedule_6_line_7_column_2.yaml" in parts
         ):

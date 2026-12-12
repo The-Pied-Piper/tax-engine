@@ -1,6 +1,6 @@
 # Revenu Quebec TP-1.D.P-V (2025-12), Schedule P (Tax Credits Respecting the Work Premium), Part A
-# "Work income": column "You", lines 10 to 29, and column "Your spouse on December 31, 2025", line 49 (the
-# partner's work income, one input; the spouse's lines 30 to 42 are figures of the spouse's return);
+# "Work income": column "You", lines 10 to 29, and column "Your spouse on December 31, 2025", lines 30 to
+# 49 (the spouse's lines 30 to 35 and 42 are optional inputs, figures of the spouse's return);
 # Part C "Family income": lines 52 to 54; Part D "Supplement to the work premium": lines 56 to 60;
 # Part E, section 1 (with a spouse) and section 2 (without), column 1 "Work premium": lines 64 to 84
 # and 86, 87; and Part F "Tax credits respecting the work premium": lines 89 and 90 (line 88 is a copy

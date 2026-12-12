@@ -127,16 +127,15 @@ def schedule_6_parts() -> tuple[str, ...]:
 
 def schedule_p_spouse_parts() -> tuple[str, ...]:
     """The Schedule P parts a filer with a spouse adds (the spouse column, family income, Part E
-    section 1 and line 89), with the real Schedule 6 parts that give line 49 the partner's work
-    income and the T1 birth year parts that give the spouse answer."""
+    section 1 and line 89), with the T1 birth year parts that give the spouse answer."""
     return (
         "schedule_p_spouse.yaml",
+        *sorted(path.name for path in MANIFEST.parent.glob("schedule_p_spouse_line_*.yaml")),
         "schedule_p_line_49.yaml",
         "schedule_p_line_53.yaml",
         "schedule_p_line_54.yaml",
         *sorted(path.name for path in MANIFEST.parent.glob("schedule_p_with_spouse_line_*.yaml")),
         "schedule_p_line_89.yaml",
-        *schedule_6_parts(),
         *T1_BIRTH_YEAR_PARTS,
     )
 

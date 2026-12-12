@@ -1,24 +1,28 @@
-# Schedule P (TP-1.D.P-V, 2025-12) Part A line 49, column "Your spouse on December 31, 2025", "Work income".
-# The spouse's lines 30 to 42 are figures of the spouse's return, which is not this return, so the
-# partner's work income is the one figure Schedule 6 already takes for its column 2 ("Your eligible
-# spouse", line 5, `ca-qc/cwb_spouse_working_income`): the same question, asked once. Schedule 6 owns the
-# input and exports it, so this form reads it as a record list totalled by core/record_total. The
-# spouse column is completed only for a filer who had a spouse on December 31, so a second step counts
-# the figure only then (`ca-qc/schedule_p_spouse_on_december_31`) and is 0 otherwise, rounded half-up to
-# the cent (`ca-qc/cent_rounding`).
+# Schedule P (TP-1.D.P-V, 2025-12) Part A line 49, column "Your spouse on December 31, 2025": "Subtract line
+# 22 from line 18 and, if applicable, subtract line 42 from line 38. Work income". Step 1 is the
+# subtraction of line 42 (an optional input, a blank read as 0) from line 38
+# (schedule_p_spouse_line_38.yaml); the form prints no floor, as line 29 prints none, so
+# core/subtract gives a negative figure as is, rounded half-up to the cent (`ca-qc/cent_rounding`).
+# The spouse column is completed only for a filer who had a spouse on December 31, so step 2 counts the
+# figure only then (`ca-qc/schedule_p_spouse_on_december_31`) and is 0 otherwise; it is not a line of the form.
 form:
   name: ca-qc/schedule_p
 capabilities:
-  - name: core/record_total
+  - name: core/subtract
     title: "Work income, spouse (entered)"
+    reference: "49"
     unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
     consumes:
-      records: ca-qc/schedule_6.cwb_spouse_working_income
+      amount: ca-qc/schedule_p_spouse_line_38
+      less: ca-qc/schedule_p_spouse_line_42
+    blank:
+      less: "0"
     produces:
       output: ca-qc/schedule_p_spouse_work_income_entered_line_49
   - name: core/times_count
     title: "Work income, spouse"
-    reference: "49"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

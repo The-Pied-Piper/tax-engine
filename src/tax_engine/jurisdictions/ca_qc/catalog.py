@@ -2312,22 +2312,61 @@ form's checked answer to the spouse or common-law partner on December 31 questio
 `core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. The
 spouse lines and Part E choose by it; not a line of the form."""
 
-SCHEDULE_P_SPOUSE_WORK_INCOME_ENTERED_LINE_49 = AmountKind.declare(
-    CATALOG, "schedule_p_spouse_work_income_entered_line_49", non_negative=True
+SCHEDULE_P_SPOUSE_LINE_30 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_30")
+"""Schedule P line 30, "Amount from line 101 of your return, plus the amount from line 105 if it is
+positive, minus the amount from box 211 of your RL-1 slip", column "Your spouse on December 31,
+2025": the figure of the spouse's return, as the caller gives it; blank when the caller has none,
+and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_32 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_32")
+"""Schedule P line 32, "Amount from line 107 of the return", column "Your spouse on December 31,
+2025": the spouse's line 107, as the caller gives it; blank when the caller has none, and the lines
+that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_33 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_33")
+"""Schedule P line 33, "Net amount of research grants", column "Your spouse on December 31, 2025":
+the spouse's net research grants, as the caller gives it; blank when the caller has none, and the
+lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_34 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_34", non_negative=True
 )
-"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025", as the caller gives
-it: the figure of the partner's work income that Schedule 6 takes for its column 2
-(`ca-qc/schedule_6.cwb_spouse_working_income`), the same question and the same answer, read as a
-record list and totalled; 0 when left out. The spouse's own lines 30 to 42 are a figure of the
-spouse's return, not this return, so the form's total is the input, as Schedule 6 line 5 takes it.
-Not a line of the form."""
+"""Schedule P line 34, "Total of lines 22 through 26.1 of Schedule L. Do not include losses.",
+column "Your spouse on December 31, 2025": the spouse's figure, as the caller gives it; blank when
+the caller has none, and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_35 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_35")
+"""Schedule P line 35, "Wage Earner Protection Program (WEPP) payments", column "Your spouse on
+December 31, 2025": the spouse's payments, as the caller gives it; blank when the caller has none,
+and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_42 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_42", non_negative=True
+)
+"""Schedule P line 42, "Amount included in one of the above sources of income and entitling you to a
+deduction on line 293 of your return", column "Your spouse on December 31, 2025": the spouse's
+amount, as the caller gives it; blank when the caller has none, and the lines that add or subtract
+it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_38 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_38")
+"""Schedule P line 38, "Add lines 10 through 15 and, if applicable, lines 30 through 35", column
+"Your spouse on December 31, 2025": the sum of lines 30, 32, 33, 34 and 35, rounded half-up to the
+cent."""
+
+SCHEDULE_P_SPOUSE_WORK_INCOME_ENTERED_LINE_49 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_work_income_entered_line_49"
+)
+"""Schedule P line 49, "Subtract line 22 from line 18 and, if applicable, subtract line 42 from line
+38. Work income", column "Your spouse on December 31, 2025": line 38 less line 42, rounded half-up
+to the cent. The form prints no floor. Counted only for a filer who had a spouse
+(`ca-qc/schedule_p_spouse_work_income_line_49`)."""
 
 SCHEDULE_P_SPOUSE_WORK_INCOME_LINE_49 = AmountKind.declare(
-    CATALOG, "schedule_p_spouse_work_income_line_49", non_negative=True
+    CATALOG, "schedule_p_spouse_work_income_line_49"
 )
-"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025": the partner's work
-income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the
-cent."""
+"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025": the spouse's work
+income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the cent.
+Signed. Not a line of the form."""
 
 SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_entered_line_53"

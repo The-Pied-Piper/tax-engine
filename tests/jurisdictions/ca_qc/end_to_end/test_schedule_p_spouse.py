@@ -11,8 +11,8 @@ from line 78. If the result is negative, enter 0", "83: Multiply line 82 by 10%"
 line 83 from line 76", "86: Amount on line 89 of your spouse's Schedule P", "87: Subtract line 86
 from line 85"; Part F "89: Amount from line 87".
 
-The partner's work income is the answer Schedule 6 takes for its column 2 and the partner's net
-income the answer Schedule 5 takes on line 4: one question, one answer.
+The spouse's lines 30 to 42 are optional inputs (figures of the spouse's return) and the partner's
+net income the answer Schedule 5 takes on line 4: one question, one answer.
 
 Hand-computed at a salary of $20,000, whose work income (line 29) is 20,000.00 and whose net
 income (line 52) is 18,635.00. Partner of 0: line 64 is 20,000.00, line 68 is 19,534.00, line 72
@@ -41,11 +41,14 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
-WORK_INCOME = "ca-qc/cwb_spouse_working_income"
+LINE_30 = "ca-qc/schedule_p_spouse_line_30"
+LINE_33 = "ca-qc/schedule_p_spouse_line_33"
+LINE_42 = "ca-qc/schedule_p_spouse_line_42"
 NET_INCOME = "ca/spouse_net_income_line_4"
 CHILD = "ca-qc/schedule_p_designated_child_line_50"
 LINE_86 = "ca-qc/schedule_p_spouse_line_89_line_86"
 LINES = {
+    "38": "ca-qc/schedule_p_spouse_line_38",
     "49": "ca-qc/schedule_p_spouse_work_income_line_49",
     "53": "ca-qc/schedule_p_spouse_net_income_line_53",
     "54": "ca-qc/schedule_p_family_income_line_54",
@@ -67,7 +70,9 @@ def schedule_p(**given: str | int) -> Worksheet:
     kinds = artifact_kinds()
     answers: dict[str, str] = {
         "spouse": SPOUSE,
-        "work": WORK_INCOME,
+        "line_30": LINE_30,
+        "line_33": LINE_33,
+        "line_42": LINE_42,
         "net": NET_INCOME,
         "child": CHILD,
         "line_86": LINE_86,
@@ -116,7 +121,7 @@ def lines(sheet: Worksheet, *numbers: str) -> dict[str, Decimal]:
         # The partner's work income raises line 64 (above line 66, so line 68 stays) and the
         # partner's net income raises the family income of line 54 over the threshold of line 80.
         (
-            {"spouse": 1, "work": "10000", "net": "10000"},
+            {"spouse": 1, "line_30": "10000", "net": "10000"},
             {
                 "49": "10000.00",
                 "53": "10000.00",
@@ -131,11 +136,17 @@ def lines(sheet: Worksheet, *numbers: str) -> dict[str, Decimal]:
                 "90": "938.24",
             },
         ),  # fmt: skip
+        # Lines 33 (research grants) and 42 (a deduction on line 293) are part of line 49 too:
+        # 10,000 + 2,000 - 500 = 11,500.00, line 64 31,500.00; line 68 stays at 19,534.00.
+        (
+            {"spouse": 1, "line_30": "10000", "line_33": "2000", "line_42": "500"},
+            {"38": "12000.00", "49": "11500.00", "64": "31500.00", "68": "19534.00"},
+        ),
         # Line 86, the spouse's own claim, comes off line 85 (line 84).
         ({"spouse": 1, "line_86": "300"}, {"84": "1848.34", "87": "1548.34", "90": "1548.34"}),
         # The partner's figures count only with a spouse: section 2 gives the single 584.02.
         (
-            {"spouse": 0, "work": "10000", "net": "10000"},
+            {"spouse": 0, "line_30": "10000", "net": "10000"},
             {"49": "0.00", "53": "0.00", "54": "18635.00", "89": "584.02", "90": "584.02"},
         ),
     ],

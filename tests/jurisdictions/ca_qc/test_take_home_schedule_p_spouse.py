@@ -59,36 +59,47 @@ def test_the_spouse_flag_is_the_t1s_checked_spouse_answer() -> None:
     assert step["produces"] == {"output": FLAG}
 
 
-@pytest.mark.parametrize(
-    ("part", "entered", "counted", "reference", "source"),
-    [
-        (
-            "schedule_p_line_49.yaml",
-            "ca-qc/schedule_p_spouse_work_income_entered_line_49",
-            "ca-qc/schedule_p_spouse_work_income_line_49",
-            "49",
-            "ca-qc/schedule_6.cwb_spouse_working_income",
-        ),
-        (
-            "schedule_p_line_53.yaml",
-            "ca-qc/schedule_p_spouse_net_income_entered_line_53",
-            "ca-qc/schedule_p_spouse_net_income_line_53",
-            "53",
-            "ca/schedule_5.spouse_net_income_line_4",
-        ),
-    ],
-)
-def test_lines_49_and_53_are_the_answer_counted_only_with_a_spouse(
-    part: str, entered: str, counted: str, reference: str, source: str
-) -> None:
-    total, counting = _steps(part)
+def test_line_53_is_the_partner_net_income_counted_only_with_a_spouse() -> None:
+    total, counting = _steps("schedule_p_line_53.yaml")
+    entered = "ca-qc/schedule_p_spouse_net_income_entered_line_53"
+    counted = "ca-qc/schedule_p_spouse_net_income_line_53"
 
     assert total["name"] == "core/record_total"
-    assert total["consumes"] == {"records": source}
+    assert total["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4"}
     assert total["produces"] == {"output": entered}
     assert counting == _step(
-        "core/times_count", reference, {"amount": entered, "count": FLAG}, counted
+        "core/times_count", "53", {"amount": entered, "count": FLAG}, counted
     ) | {"produces": {"output": counted}}
+
+
+def test_the_spouse_column_mirrors_the_form_lines_30_to_49() -> None:
+    for line in ("30", "32", "33", "34", "35", "42"):
+        part = yaml.safe_load(
+            (QUEBEC_PARTS / f"schedule_p_spouse_line_{line}_inputs.yaml").read_text(
+                encoding="utf-8"
+            )
+        )
+        (entry,) = part["inputs"]
+        assert entry["name"] == f"ca-qc/schedule_p_spouse_line_{line}"
+        assert (entry["reference"], entry["required"], entry["whole_cents"]) == (line, False, True)
+    (total,) = _steps("schedule_p_spouse_line_38.yaml")
+    assert total["name"] == "core/sum"
+    assert total["reference"] == "38"
+    assert total["consumes"] == {
+        "parts": [f"ca-qc/schedule_p_spouse_line_{line}" for line in ("30", "32", "33", "34", "35")]
+    }
+    work_income, counting = _steps("schedule_p_line_49.yaml")
+    assert work_income["name"] == "core/subtract"
+    assert work_income["reference"] == "49"
+    assert work_income["consumes"] == {
+        "amount": "ca-qc/schedule_p_spouse_line_38",
+        "less": "ca-qc/schedule_p_spouse_line_42",
+    }
+    assert counting["name"] == "core/times_count"
+    assert counting["consumes"] == {
+        "amount": "ca-qc/schedule_p_spouse_work_income_entered_line_49",
+        "count": FLAG,
+    }
 
 
 def test_the_part_e_section_1_lines_are_one_capability_each() -> None:
