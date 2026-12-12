@@ -1,6 +1,7 @@
 # Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: the 2026 indexed threshold, as published by Ontario (47,210), replaces the earlier derivation from the 2025 figure (46,330) indexed by 1.019 (47,210.27, rounded to the nearest dollar).
+# Derivation: the Fall Statement page prints the 2026 Age Credit reduction threshold, net income above $47,210.
 # The comment below describes the earlier source the 2025 figure came from.
+# Age amount income threshold, 2026 (Worksheet ON428, CRA 5006-D): "Line 58080 - Age amount", line 3 of the 2025 form "Income threshold 46,330.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-on/age_income_threshold
 tax_year: 2026
 kind: credit
