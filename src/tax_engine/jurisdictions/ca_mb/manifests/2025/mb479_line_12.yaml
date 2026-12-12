@@ -1,6 +1,7 @@
 # Form MB479 (2025, CRA 5007-TC) line 12. Line 12 and line 60900: "Add lines 9 to 11." One core/sum
-# of the credits of lines 9, 10 and 11 (mb479_line_12_inputs.yaml), each an optional input that a
-# salary-only caller leaves out, so each is read as blank and then as 0 by the blank rule below.
+# of the credits of lines 9, 10 and 11: line 9 is built from the T1's spouse answer (mb479_line_9.yaml,
+# never blank); lines 10 and 11 are optional inputs (mb479_line_12_inputs.yaml) that a salary-only
+# caller leaves out, so each is read as blank and then as 0 by the blank rule below.
 # The sum is rounded half-up to the cent. Line 17 reads it.
 form:
   name: ca-mb/mb479
@@ -17,7 +18,6 @@ capabilities:
         - ca-mb/mb479_age_credit_spouse_line_10
         - ca-mb/mb479_disability_credit_spouse_line_11
     blank:
-      ca-mb/mb479_basic_credit_spouse_line_9: "0"
       ca-mb/mb479_age_credit_spouse_line_10: "0"
       ca-mb/mb479_disability_credit_spouse_line_11: "0"
     produces:

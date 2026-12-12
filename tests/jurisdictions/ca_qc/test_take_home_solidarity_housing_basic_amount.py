@@ -34,6 +34,10 @@ IDENTIFIER = "ca-qc/solidarity_housing_basic_amount"
         ({"occupants": 1}, "746.00"),
         ({"occupants": 2}, "453.00"),
         ({"occupants": 3}, "302.00"),
+        # A partner: the couple amount for the couple alone, else 906 x 2 shared among them.
+        ({"spouse": 1}, "906.00"),
+        ({"spouse": 1, "occupants": 2}, "906.00"),
+        ({"spouse": 1, "occupants": 3}, "604.00"),
     ],
 )
 def test_housing_basic_amount_is_the_printed_figure(
@@ -60,7 +64,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
         "unit": "ca/cad",
         "consumes": {
             "count": "ca-qc/solidarity_more_than_one_occupant",
-            "when_none": "ca-qc/solidarity_housing_single_amount",
+            "when_none": "ca-qc/solidarity_housing_unshared_amount",
             "when_any": "ca-qc/solidarity_housing_multiple_amount_per_occupant",
         },
         "produces": {"output": IDENTIFIER},

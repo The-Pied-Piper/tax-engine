@@ -74,6 +74,7 @@ REAL_PARTS = (
     "mb479_line_7.yaml",
     "mb479_line_13.yaml",
     "mb479_line_8.yaml",
+    "mb479_line_9.yaml",
     "mb479_line_12_inputs.yaml",
     "mb479_line_12.yaml",
     "mb479_line_14_inputs.yaml",
