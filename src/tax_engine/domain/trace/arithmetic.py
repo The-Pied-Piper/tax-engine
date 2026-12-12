@@ -46,6 +46,8 @@ __all__ = [
     "MultipliedByRateLine",
     "RatioAppliedLine",
     "TimesCountLine",
+    "AmountIfCountLine",
+    "AmountLeftBlankLine",
     "QuotientLine",
     "ProductLine",
     "MultiplyCountsLine",
@@ -653,6 +655,49 @@ class TimesCountLine(TraceLine):
     def amount(self) -> Decimal:
         """The rounded product."""
         return self.result
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class AmountIfCountLine(TraceLine):
+    """The `amount_kind` (worth `amount_value`) produced as `output`, unchanged, because
+    `count_kind` is `count`, which is not 0."""
+
+    output: Money
+    amount_kind: Money
+    amount_value: Decimal
+    count_kind: ArtifactKind[int]
+    count: int
+
+    @property
+    def amount(self) -> Decimal:
+        """The amount, as produced."""
+        return self.amount_value
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class AmountLeftBlankLine(TraceLine):
+    """`output` is left blank because `count_kind` is 0, so `amount_kind` (worth `amount_value`)
+    does not apply."""
+
+    output: Money
+    amount_kind: Money
+    amount_value: Decimal
+    count_kind: ArtifactKind[int]
+
+    @property
+    def amount(self) -> Decimal:
+        """0: a blank has no figure."""
+        return Decimal(0)
 
     @property
     def label(self) -> str | None:

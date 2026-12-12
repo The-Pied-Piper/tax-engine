@@ -23,6 +23,7 @@ the average rate is 0.1949.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -40,12 +41,16 @@ D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 
 
 def _sheets(salary: str, given_figures: dict[str, str]) -> TaxCalculationResult:
     kinds = artifact_kinds()
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
-    given += [Artifact(kinds.kind(name), D(value)) for name, value in given_figures.items()]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given += [
+        Artifact(kinds.kind(name), int(value) if name == SPOUSE else D(value))
+        for name, value in given_figures.items()
+    ]
     return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
 
 
@@ -85,12 +90,12 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
 
 def test_an_amount_claimed_on_line_30300_and_line_30400_is_refused() -> None:
     with pytest.raises(InputBelowBoundError, match="ca/eligible_dependant_claim_allowed"):
-        _sheets("70000", {PARTNER: "0", DEPENDANT: "0"})
+        _sheets("70000", {PARTNER: "0", SPOUSE: "1", DEPENDANT: "0"})
 
 
 def test_a_partner_amount_of_nothing_leaves_line_30400_allowed() -> None:
     kinds = artifact_kinds()
-    sheets = _sheets("70000", {PARTNER: "30000", DEPENDANT: "0"})
+    sheets = _sheets("70000", {PARTNER: "30000", SPOUSE: "1", DEPENDANT: "0"})
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
     assert t1.get(kinds.kind("ca/spouse_amount_line_79")).value == D("0.00")

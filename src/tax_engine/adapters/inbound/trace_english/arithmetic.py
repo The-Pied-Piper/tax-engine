@@ -8,6 +8,8 @@ from tax_engine.adapters.inbound.trace_english.figures import EnglishFigures
 from tax_engine.adapters.inbound.trace_english.names import EnglishNames
 from tax_engine.adapters.inbound.trace_english.registry import english_renderer
 from tax_engine.domain.trace.arithmetic import (
+    AmountIfCountLine,
+    AmountLeftBlankLine,
     AmountOrDividedByRateLine,
     AmountWhenMoreLine,
     AtMostLine,
@@ -477,6 +479,36 @@ class TimesCountRenderer:
             f"{names.figure(line.amount_kind, line.amount_value)} for each of "
             f"{names.figure(line.count_kind, line.count)} gives "
             f"{names.shown(line.label, line.result)} ({EnglishFigures.rounding(line.rounding)})"
+        )
+
+
+@english_renderer
+class AmountIfCountRenderer:
+    """English text for AmountIfCountLine."""
+
+    line_class = AmountIfCountLine
+
+    def render(self, line: AmountIfCountLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        return (
+            f"{names.figure(line.count_kind, line.count)} is not 0, so "
+            f"{names.figure(line.amount_kind, line.amount_value)} gives "
+            f"{names.shown(line.label, line.amount)}"
+        )
+
+
+@english_renderer
+class AmountLeftBlankRenderer:
+    """English text for AmountLeftBlankLine."""
+
+    line_class = AmountLeftBlankLine
+
+    def render(self, line: AmountLeftBlankLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        return (
+            f"{names.figure(line.count_kind, 0)} is 0, so "
+            f"{names.figure(line.amount_kind, line.amount_value)} does not apply and the "
+            f"result is left blank"
         )
 
 

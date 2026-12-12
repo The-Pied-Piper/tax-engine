@@ -16,6 +16,7 @@ $200,000 salary has the same Nova Scotia credit.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -32,12 +33,14 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 NOVA_SCOTIA = JurisdictionCode("CA-NS")
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 
 
 def _sheets(salary: str, partner: str | None) -> TaxCalculationResult:
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind(PARTNER), D(partner)))
+        given.append(Artifact(artifact_kinds().kind(SPOUSE), 1))
     return build_tax_computation().compute(TaxCalculationRequest(NOVA_SCOTIA, 2025, tuple(given)))
 
 
@@ -86,7 +89,7 @@ def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_move
 def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
     salary: str,
 ) -> None:
-    inputs = {PARTNER: D("0")}
+    inputs: dict[str, Decimal | int] = {PARTNER: D("0"), SPOUSE: 1}
     low = build_take_home().compute(
         TakeHomeRequest(NOVA_SCOTIA, 2025, D(salary), include_rates=True, inputs=inputs)
     )
