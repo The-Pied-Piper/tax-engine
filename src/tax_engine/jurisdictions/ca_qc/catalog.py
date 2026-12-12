@@ -1955,7 +1955,7 @@ for a filer with an eligible spouse, 0 for one without."""
 CWB_SPOUSE_NET_INCOME_ENTERED_LINE_7 = AmountKind.declare(
     CATALOG, "cwb_spouse_net_income_entered_line_7"
 )
-"""Schedule 6 (5005-S6) line 7, column 2 as readfrom the partner's net income, before the test of
+"""Schedule 6 (5005-S6) line 7, column 2 as read from the partner's net income, before the test of
 whether the filer had an eligible spouse. Signed. Not a line of the form."""
 
 CWB_SPOUSE_TAX_EXEMPT_INCOME_LINE_8 = AmountKind.declare(
