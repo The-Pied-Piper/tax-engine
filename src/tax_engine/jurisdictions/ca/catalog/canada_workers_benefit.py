@@ -183,9 +183,10 @@ CWB_SPOUSE_NET_INCOME_LINE_7 = AmountKind.declare(
     CATALOG, "cwb_spouse_net_income_line_7", non_negative=False
 )
 """Schedule 6 line 7, column 2 "Your eligible spouse" ("Net income from line 23600 of the return"):
-the partner's net income Schedule 5 line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`),
-the same figure, so it is read from there. Signed, as the form prints no floor; blank when the
-filer gave no partner net income."""
+the partner's net income Schedule 5 line 4 asks for
+(`ca/schedule_5.spouse_net_income_line_4_if_spouse`),
+the same figure, so it is read from there. Signed, as the form prints no floor; blank when
+the filer gave no partner net income."""
 
 CWB_SPOUSE_NET_INCOME_TOTAL_LINE_10 = AmountKind.declare(
     CATALOG, "cwb_spouse_net_income_total_line_10"

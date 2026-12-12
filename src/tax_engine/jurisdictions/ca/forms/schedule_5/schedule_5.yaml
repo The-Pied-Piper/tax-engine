@@ -5,7 +5,8 @@
 # `form.name`.
 # Exports: line 5 (`ca/spouse_amount_line_30300`, "Enter this amount on line 30300 of your return"),
 # read by the forms that print it as the line does; and the partner's net income typed on line 4
-# (`ca/spouse_net_income_line_4`), which every other form that asks for it reads and never asks again;
+# (`ca/spouse_net_income_line_4_if_spouse`, the figure typed on line 4 for a filer with a spouse or
+# common-law partner, blank for one without), which every other form that asks for it reads and never asks again;
 # and the amount claimed (`ca/spouse_amount_claimed`, line 5 read as 0 where it is blank, no printed
 # line), which T1 line 79 (line 30300), and so line 84, and the shared take-home marginal rate form
 # read.
@@ -20,7 +21,7 @@ form:
   required: true
   exports:
     - ca/spouse_amount_line_30300
-    - ca/spouse_net_income_line_4
+    - ca/spouse_net_income_line_4_if_spouse
     - ca/spouse_amount_claimed
     - ca/eligible_dependant_net_income_line_4
     - ca/eligible_dependant_amount_allowed

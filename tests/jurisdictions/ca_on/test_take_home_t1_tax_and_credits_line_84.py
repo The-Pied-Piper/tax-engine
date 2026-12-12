@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -80,9 +81,12 @@ def _sheet(
     take_home_service: TakeHomeService, salary: str, partner_net_income: str | None = None
 ) -> Worksheet:
     """The tax and credits sheet, with line 30000 and line 84 on it."""
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner_net_income is not None:
         given.append(Artifact(bundled_kinds().kind(PARTNER_NET_INCOME), D(partner_net_income)))
+        given.append(
+            Artifact(bundled_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1)
+        )
     worksheets = take_home_service(HEADER, T1_TAX_AND_CREDITS, *PARTS).compute(
         TaxCalculationRequest(ONTARIO, 2025, tuple(given))
     )

@@ -1,6 +1,6 @@
 # BC428 (2025) line 19. Form BC428 (CRA 5010-c-25e): "Line 19: Your spouse's or common-law
 # partner's net income from line 23600 of their return". It is the same figure Schedule 5 line 4
-# asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4`) and this form
+# asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this form
 # never asks it again; a form reads another form's export only as a record list, so
 # core/record_total totals the one figure into line 19. The step is a copy and carries no
 # reference or title, as ca-on/on428 line 12 and ca-nl/nl428 line 97 carry none: line 20 is the
@@ -13,9 +13,9 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_5.spouse_net_income_line_4
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
     blank:
       records:
-        ca/spouse_net_income_line_4: pass_on
+        ca/spouse_net_income_line_4_if_spouse: pass_on
     produces:
       output: ca-bc/bc428_spouse_net_income_line_19

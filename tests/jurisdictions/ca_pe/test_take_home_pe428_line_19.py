@@ -23,6 +23,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_pe
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
@@ -32,7 +33,7 @@ from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_CREDITS_SUBTOTAL_LINE_19
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, form, value
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
 from tests.kinds import non_negative
 
@@ -53,6 +54,7 @@ LINES = [
 # from the dependant's, so none is typed in as an amount.
 OPTIONAL_LINES = LINES[4:]
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
@@ -71,6 +73,20 @@ PARTS = (
     "pe428_line_18_input.yaml",
     PART_NAME,
 )
+
+
+def compute(service: TaxComputationService, salary: str, given: dict[str, str] | None) -> Any:
+    """credits_support.compute, giving the spouse answer (a count) as an int."""
+    kinds = prince_edward_island_kinds()
+    inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    for identifier, amount in (given or {}).items():
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
+    worksheets = service.compute(
+        TaxCalculationRequest(JurisdictionCode("CA-PE"), 2025, tuple(inputs))
+    )
+    (sheet,) = worksheets["ca-pe/pe428"]
+    return sheet
 
 
 def _sheet(
@@ -99,7 +115,7 @@ def test_line_19_adds_each_optional_line_when_it_is_given(
 def test_line_19_adds_line_13_when_a_partner_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {PARTNER: "12000"})
+    sheet = _sheet(take_home_service, "20000", {PARTNER: "12000", SPOUSE: "1"})
 
     assert value(sheet, IDENTIFIER) == D("16337.00")
 
@@ -115,6 +131,7 @@ def test_line_19_adds_line_16_when_a_dependant_net_income_is_given(
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
     given = dict(zip(OPTIONAL_LINES, ["4000.40", "5000.50"], strict=True))
     given[PARTNER] = "11687"
+    given[SPOUSE] = "1"
 
     assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("25650.90")
 
@@ -136,7 +153,7 @@ def test_line_19_adds_line_10_for_a_filer_born_in_1960_or_earlier(
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {PARTNER: "13587"})
+    sheet = _sheet(take_home_service, "20000", {PARTNER: "13587", SPOUSE: "1"})
     kinds = prince_edward_island_kinds()
 
     (line,) = [

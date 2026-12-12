@@ -23,15 +23,21 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_pe
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.services.tax_computation import TaxComputationService
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form
+from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, form
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
 
 D = Decimal
 PE_PARTS = Path(tax_engine.jurisdictions.ca_pe.__file__).parent / "manifests" / "2025"
 LINE_PART_NAME = "pe428_line_13.yaml"
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 BASE = "ca-pe/spouse_amount_base"
 LINE_12 = "ca-pe/pe428_spouse_net_income_line_12"
 MAXIMUM = "ca-pe/pe428_spouse_or_common_law_partner_amount_maximum"
@@ -46,9 +52,24 @@ PARTS = (
 )
 
 
+def compute(service: TaxComputationService, salary: str, given: dict[str, str] | None) -> Any:
+    """credits_support.compute, giving the spouse answer (a count) as an int."""
+    kinds = prince_edward_island_kinds()
+    inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    for identifier, amount in (given or {}).items():
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
+    worksheets = service.compute(
+        TaxCalculationRequest(JurisdictionCode("CA-PE"), 2025, tuple(inputs))
+    )
+    (sheet,) = worksheets["ca-pe/pe428"]
+    return sheet
+
+
 def line_13(take_home_service: TakeHomeService, partner: str | None) -> Decimal | None:
     service = take_home_service(HEADER, form(LINE), *PARTS)
-    sheet = compute(service, "70000", None if partner is None else {PARTNER: partner})
+    given = {} if partner is None else {PARTNER: partner, SPOUSE: "1"}
+    sheet = compute(service, "70000", given)
     artifact = sheet.get(prince_edward_island_kinds().kind(LINE))
     return None if artifact.is_blank else artifact.value
 

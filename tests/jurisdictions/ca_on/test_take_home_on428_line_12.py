@@ -2,8 +2,8 @@
 
 Form text (Form ON428, CRA 5006-c-25e.txt): "Line 12: Your spouse's or common-law partner's net
 income from line 23600 of their return". It is the figure Schedule 5 line 4 asks for, so line 12
-reads Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4`) and never asks again. It is
-signed, and a request that gives no figure leaves it blank.
+reads Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and never asks
+again. It is signed, and a request that gives no figure leaves it blank.
 
 The manifest part is loaded from the package, beside the real Schedule 5 and the T1 forms it reads.
 The header and the form's export are made up here, because the shared scaffold owns them.
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -56,10 +57,17 @@ FORM = dedent("""\
     """)
 
 
-def line_12(take_home_service: TakeHomeService, partner: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+def line_12(
+    take_home_service: TakeHomeService, partner: str | None, spouse: int = 1
+) -> Decimal | None:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(
+            Artifact(
+                artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), spouse
+            )
+        )
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
@@ -79,3 +87,9 @@ def test_line_12_is_blank_when_no_partner_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_12(take_home_service, None) is None
+
+
+def test_line_12_is_blank_when_the_partner_net_income_comes_without_a_spouse_answer(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert line_12(take_home_service, "20000", spouse=0) is None

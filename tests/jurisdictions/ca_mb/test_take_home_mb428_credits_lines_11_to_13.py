@@ -94,10 +94,15 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _lines(tmp_path: Path, partner: str | None) -> tuple[Decimal | None, ...]:
+def _lines(tmp_path: Path, partner: str | None, spouse: int = 1) -> tuple[Decimal | None, ...]:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(manitoba_kinds().kind(PARTNER), D(partner)))
+        given.append(
+            Artifact(
+                manitoba_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), spouse
+            )
+        )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-MB"), 2025, tuple(given))
     )
@@ -133,6 +138,12 @@ def test_lines_12_and_13_are_blank_when_no_partner_net_income_is_given(tmp_path:
     assert _lines(tmp_path, None) == (D("9134.00"), None, None)
 
 
+def test_lines_12_and_13_are_blank_when_the_partner_net_income_comes_without_a_spouse_answer(
+    tmp_path: Path,
+) -> None:
+    assert _lines(tmp_path, "20000", spouse=0) == (D("9134.00"), None, None)
+
+
 def _step(name: str) -> dict[str, Any]:
     part = yaml.safe_load(
         (MB_PARTS / f"mb428_credits_line_{name}.yaml").read_text(encoding="utf-8")
@@ -150,7 +161,7 @@ def test_line_12_is_an_unnumbered_copy_of_schedule_5_line_4() -> None:
     assert step["name"] == "core/record_total"
     assert "reference" not in step
     assert "title" not in step
-    assert step["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4"}
+    assert step["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"}
 
 
 def test_lines_11_and_13_carry_their_printed_references() -> None:

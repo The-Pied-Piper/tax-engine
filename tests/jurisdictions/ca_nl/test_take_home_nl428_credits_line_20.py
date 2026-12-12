@@ -20,6 +20,7 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -52,6 +53,7 @@ PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "20
 LINE_PARTS = tuple(PARTS / f"nl428_credits_line_{n}.yaml" for n in (18, 19, 20))
 FORM = "ca-nl/nl428_credits"
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 FEDERAL_FORMS = (
     "schedule_5",
     "schedule_8",
@@ -105,9 +107,10 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 
 def _sheet(tmp_path: Path, partner: str | None) -> Worksheet:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(newfoundland_kinds().kind(PARTNER), D(partner)))
+        given.append(Artifact(newfoundland_kinds().kind(SPOUSE), 1))
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NL"), 2025, tuple(given))
     )

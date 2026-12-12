@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -60,9 +61,12 @@ FORM = dedent("""\
 
 
 def line_13(take_home_service: TakeHomeService, partner: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1)
+        )
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given))
     )

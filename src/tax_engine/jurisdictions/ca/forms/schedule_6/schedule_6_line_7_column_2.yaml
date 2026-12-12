@@ -2,7 +2,7 @@
 # income from line 23600 of the return (or the amount you would have entered if the instructions on
 # line 23600 said "if negative, show in brackets")". The spouse's net income is the figure
 # Schedule 5 line 4 asks for, so Schedule 5 owns the input
-# (`ca/schedule_5.spouse_net_income_line_4`) and this
+# (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this
 # form reads it as a record list, totalled by core/record_total. Signed, as the form prints no
 # floor.
 # Column 2 is completed only "if you had an eligible spouse", so a second step counts the figure
@@ -16,10 +16,10 @@ capabilities:
     title: "Net income from line 23600 of the return, eligible spouse"
     unit: ca/cad
     consumes:
-      records: ca/schedule_5.spouse_net_income_line_4
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
     blank:
       records:
-        ca/spouse_net_income_line_4: "0"
+        ca/spouse_net_income_line_4_if_spouse: "0"
     produces:
       output: ca/cwb_spouse_net_income_entered_line_7
   - name: core/times_count

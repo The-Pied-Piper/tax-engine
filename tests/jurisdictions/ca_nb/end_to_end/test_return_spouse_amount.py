@@ -18,6 +18,7 @@ held to (salaries above the CPP and EI maximums, where the rate is the income ta
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -35,9 +36,10 @@ PARTNER = "ca/spouse_net_income_line_4"
 
 def _nb428(partner: str | None) -> dict[str, Decimal | None]:
     kinds = artifact_kinds()
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
     sheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(given))
     )
@@ -85,7 +87,10 @@ def test_a_filer_with_no_partner_net_income_claims_nothing() -> None:
 def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
     salary: str,
 ) -> None:
-    inputs = {PARTNER: D("0")}
+    inputs: dict[str, Decimal | int] = {
+        PARTNER: D("0"),
+        "ca/spouse_or_common_law_partner_on_december_31": 1,
+    }
     low = build_take_home().compute(
         TakeHomeRequest(
             JurisdictionCode("CA-NB"), 2025, D(salary), include_rates=True, inputs=inputs

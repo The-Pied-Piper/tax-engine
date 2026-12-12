@@ -1979,8 +1979,8 @@ income, an optional input, 0 when left out."""
 
 CWB_SPOUSE_NET_INCOME_LINE_7 = AmountKind.declare(CATALOG, "cwb_spouse_net_income_line_7")
 """Schedule 6 (5005-S6) line 7, column 2 "Your eligible spouse": the partner's net income Schedule 5
-line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when the
-filer gave none. Signed, as the form prints no floor."""
+line 4 asks for (`ca/schedule_5.spouse_net_income_line_4_if_spouse`), the same figure, read as 0
+when the filer gave none. Signed, as the form prints no floor."""
 
 CWB_SPOUSE_NET_INCOME_TOTAL_LINE_10 = AmountKind.declare(
     CATALOG, "cwb_spouse_net_income_total_line_10"
