@@ -405,7 +405,7 @@ NS428_NET_INCOME_LINE_65 = AmountKind.declare(
 """Net income, NS428 line 65 column 1 "Net income from line 23600 of the return (or the amount you
 would have entered if the instructions on line 23600 said "if negative, show in brackets")": a
 record total of the T1's net income before its floor, so it can be negative. Column 2 (your spouse
-or common-law partner) is `NS428_SPOUSE_NET_INCOME_LINE_65`."""
+or common-law partner) is `NS428_SPOUSE_NET_INCOME`, the copy line 12 reads."""
 
 NS428_UCCB_REPAYMENT_LINE_21300 = AmountKind.declare(
     CATALOG, "ns428_uccb_repayment_line_21300", non_negative=True
@@ -453,13 +453,6 @@ NS428_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_69 = AmountKind.declare(
 )
 """NS428 line 69 "Line 67 minus line 68 (if negative, enter "0")", column 1. Line 70 adds columns 1
 and 2 (`NS428_ADJUSTED_FAMILY_INCOME_LINE_70`)."""
-
-NS428_SPOUSE_NET_INCOME_LINE_65 = AmountKind.declare(
-    CATALOG, "ns428_spouse_net_income_line_65", non_negative=False
-)
-"""Net income, NS428 line 65 column 2 "Your spouse or common-law partner" "Net income from line
-23600 of the return": a record total of the partner's net income, the answer Schedule 5 line 4
-asks for, so it can be negative. Blank when no partner net income is given."""
 
 NS428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
     CATALOG, "ns428_uccb_repayment_line_21300_column_2", non_negative=True

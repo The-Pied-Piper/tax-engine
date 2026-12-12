@@ -37,7 +37,6 @@ capabilities:
     produces:
       output: ca-ns/ns428_uccb_rdsp_repayments_line_66
   - name: core/sum
-    title: "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered disability savings plan (RDSP) income repayment (included on line 23200 of the return)"
     reference: "66 (column 2)"
     unit: ca/cad
     params:

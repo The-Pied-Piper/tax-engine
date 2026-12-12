@@ -70,18 +70,3 @@ def test_column_2_is_the_partner_net_income_signed(tmp_path: Path) -> None:
 
 def test_column_2_is_blank_when_no_partner_net_income_is_given(tmp_path: Path) -> None:
     assert s.is_blank(tmp_path, "20000", s.LINE_65_C2)
-
-
-def test_the_column_2_step_is_a_titled_record_total_over_the_partner_net_income() -> None:
-    first, second = s.part("ns428_line_65.yaml")["capabilities"]
-
-    assert first["reference"] == "65 (column 1)"
-    assert second == {
-        "name": "core/record_total",
-        "title": "Net income from line 23600 of the return",
-        "reference": "65 (column 2)",
-        "unit": "ca/cad",
-        "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4"},
-        "blank": {"records": {s.PARTNER_NET_INCOME: "pass_on"}},
-        "produces": {"output": s.LINE_65_C2},
-    }

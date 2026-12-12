@@ -96,13 +96,12 @@ def test_column_2_adds_the_partner_repayments_each_left_out_as_0(
     assert s.line(tmp_path, "20000", s.LINE_66_C2, given) == D(expected)
 
 
-def test_the_column_2_step_is_a_titled_sum_of_the_two_inputs() -> None:
+def test_the_column_2_step_is_an_untitled_sum_of_the_two_inputs() -> None:
     column_1_total, column_2 = s.part("ns428_line_66.yaml")["capabilities"][2:]
 
     assert column_1_total["reference"] == "66 (column 1)"
     assert column_2 == {
         "name": "core/sum",
-        "title": column_1_total["title"],
         "reference": "66 (column 2)",
         "unit": "ca/cad",
         "params": {"rounding": "ca-ns/cent_rounding"},

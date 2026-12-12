@@ -90,7 +90,7 @@ LINE_69 = "ca-ns/ns428_family_income_less_uccb_rdsp_line_69"
 # Column 2 (your spouse or common-law partner) of lines 65 to 69, and line 70 which adds line 69 of
 # both columns. The partner's net income is Schedule 5 line 4's answer, asked once.
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
-LINE_65_C2 = "ca-ns/ns428_spouse_net_income_line_65"
+LINE_65_C2 = "ca-ns/ns428_spouse_net_income"
 LINE_66_C2_A = "ca-ns/ns428_uccb_repayment_line_21300_column_2"
 LINE_66_C2_B = "ca-ns/ns428_rdsp_income_repayment_line_23200_column_2"
 LINE_66_C2 = "ca-ns/ns428_spouse_uccb_rdsp_repayments_line_66"

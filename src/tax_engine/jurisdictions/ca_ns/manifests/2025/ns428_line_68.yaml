@@ -36,7 +36,6 @@ capabilities:
     produces:
       output: ca-ns/ns428_uccb_rdsp_income_line_68
   - name: core/sum
-    title: "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)"
     reference: "68 (column 2)"
     unit: ca/cad
     params:
