@@ -3,8 +3,9 @@
 # income is the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's
 # (`ca/schedule_5.spouse_net_income_line_4`) and this form never asks it again; a form reads another
 # form's export only as a record list, so core/record_total totals the one figure into a copy that
-# carries no reference or title (as ca-on/on428 line 12 does), signed because the form prints no
-# floor on it. The printed $874 is the `ca-ns/spouse_amount_income_floor` dataset, which
+# carries no reference, only a plain-words title that the sentences of lines 12 and 67 name it by (a
+# numbered line's sentence may not name a figure by its internal label), signed because the form
+# prints no floor on it. The printed $874 is the `ca-ns/spouse_amount_income_floor` dataset, which
 # core/credit_amount produces as an artifact first so the line can read it (as ca-mb/mb479 line 36
 # does for its 47.91). core/greater_of is line 12: the more of the two, never rounded. A request
 # that gives no partner net income leaves the copy blank, which is no claim: the blank is passed
@@ -13,6 +14,7 @@ form:
   name: ca-ns/ns428
 capabilities:
   - name: core/record_total
+    title: "Spouse or common-law partner's net income"
     unit: ca/cad
     consumes:
       records: ca/schedule_5.spouse_net_income_line_4

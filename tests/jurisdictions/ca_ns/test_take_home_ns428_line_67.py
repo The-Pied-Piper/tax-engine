@@ -1,4 +1,4 @@
-"""NS428 (2025) line 67, column 1: line 65 plus line 66.
+"""NS428 (2025) line 67, columns 1 and 2: line 65 plus line 66.
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 67: Line 65 plus
 line 66". For a salary-only filer line 66 is 0, so line 67 is the net income: 19,835.00 /
@@ -36,7 +36,7 @@ def test_line_67_adds_the_repayments_to_the_net_income(tmp_path: Path) -> None:
 
 
 def test_line_67_is_one_untitled_sum_of_lines_65_and_66() -> None:
-    assert s.part("ns428_line_67.yaml")["capabilities"] == [
+    assert s.part("ns428_line_67.yaml")["capabilities"][:1] == [
         {
             "name": "core/sum",
             "reference": "67 (column 1)",
@@ -62,3 +62,27 @@ def test_the_kind_is_a_registered_signed_amount_kind() -> None:
     assert isinstance(kind, AmountKind)
     assert not non_negative(kind)
     assert kind is ns_catalog.NS428_FAMILY_INCOME_LINE_67
+
+
+def test_column_2_adds_the_partner_repayments_to_the_partner_net_income(tmp_path: Path) -> None:
+    given = {s.PARTNER_NET_INCOME: "5000.00", s.INPUTS["spouse_uccb_repayment"]: "100.00"}
+
+    assert s.line(tmp_path, "20000", s.LINE_67_C2, given) == D("5100.00")
+
+
+def test_column_2_counts_a_repayment_given_without_a_partner_net_income(tmp_path: Path) -> None:
+    given = {s.INPUTS["spouse_uccb_repayment"]: "100.00"}
+
+    assert s.line(tmp_path, "20000", s.LINE_67_C2, given) == D("100.00")
+
+
+def test_the_column_2_step_is_one_untitled_sum_reading_a_blank_line_65_as_0() -> None:
+    assert s.part("ns428_line_67.yaml")["capabilities"][1] == {
+        "name": "core/sum",
+        "reference": "67 (column 2)",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-ns/cent_rounding"},
+        "consumes": {"parts": [s.LINE_65_C2, s.LINE_66_C2]},
+        "blank": {s.LINE_65_C2: "0"},
+        "produces": {"output": s.LINE_67_C2},
+    }

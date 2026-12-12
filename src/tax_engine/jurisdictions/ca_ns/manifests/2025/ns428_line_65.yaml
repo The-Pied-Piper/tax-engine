@@ -3,8 +3,12 @@
 # negative, show in brackets")". The T1 form exports the net income before its floor
 # (`ca/t1_taxable_income.net_income_signed`), and another form reads an export only as a record
 # list, so the one step is core/record_total over those records, as NL428 line 88 is. The result
-# is signed, because the form asks for a negative net income shown in brackets. Column 2 (your
-# spouse or common-law partner) is not modelled yet (deferred).
+# is signed, because the form asks for a negative net income shown in brackets.
+# Column 2 "Your spouse or common-law partner" (same form text): the partner's net income is the
+# figure Schedule 5 line 4 already asks for (`ca/schedule_5.spouse_net_income_line_4`), asked once.
+# Line 12 already totals it into `ca-ns/ns428_spouse_net_income` (signed, blank when no partner net
+# income is given), so line 65 column 2 is that partner net income total and has no step of its own; line 67 column 2
+# reads it.
 form:
   name: ca-ns/ns428
 capabilities:
