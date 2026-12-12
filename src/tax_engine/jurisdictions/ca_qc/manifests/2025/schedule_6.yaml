@@ -7,7 +7,7 @@
 # zero). Each line's capability goes in a part of its own with the same `form.name`. Earlier lines'
 # kinds are read inside the form by later lines and are not exported. The spouse's own income (column 2 of
 # Parts A and B) and line 14 (secondary earner exemption, which needs it) are left out (owner ruling,
-# 19 Nov 2026; ticket #2368).
+# 19 Nov 2026).
 form:
   name: ca-qc/schedule_6
   title: "Schedule 6: Canada Workers Benefit"
