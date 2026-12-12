@@ -1832,6 +1832,14 @@ CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
 dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
 19, 21 and 24 choose by it."""
 
+CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
+"""Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
+spouse? 1 Yes or 2 No"): the T1 identification form's checked answer to the spouse or common-law
+partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. Lines
+17, 19, 21 and 24 choose by it; not a line of the form."""
+
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income
 from line 10100 and line 10400 of the return": the employment income and the other employment income
@@ -1934,7 +1942,23 @@ CWB_BASE_AMOUNT = AmountKind.declare(CATALOG, "cwb_base_amount", non_negative=Tr
 """Base amount, Schedule 6 (5005-S6) line 17 "If you had an eligible spouse or you had both an
 eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.": the printed $2,400
 (the same with or without an eligible dependant when there is no spouse), a dataset figure, claimed
-whole."""
+whole.
+
+Line 17 chooses it, or the $3,600 (`ca-qc/cwb_base_amount_with_eligible_spouse`) when the filer had
+an eligible spouse."""
+
+CWB_BASE_AMOUNT_WITH_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_base_amount_with_eligible_spouse", non_negative=True
+)
+"""Base amount with an eligible spouse, Schedule 6 (5005-S6) line 17 "If you had an eligible spouse
+or you had both an eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.":
+the printed $3,600, claimed whole, a dataset figure; line 17 chooses it when the filer had an
+eligible spouse."""
+
+CWB_BASE_AMOUNT_LINE_17 = AmountKind.declare(CATALOG, "cwb_base_amount_line_17", non_negative=True)
+"""Base amount, Schedule 6 (5005-S6) line 17 "If you had an eligible spouse or you had both an
+eligible spouse and an eligible dependant, enter $3,600. If not, enter $2,400.": the $3,600 when the
+filer had an eligible spouse, else the $2,400."""
 
 CWB_WORKING_INCOME_OVER_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "cwb_working_income_over_base_amount", non_negative=True
@@ -1959,10 +1983,28 @@ when the answer to line 38100 is yes."""
 CWB_RATE_LINE_19 = AmountKind.declare(CATALOG, "cwb_rate_line_19", non_negative=True)
 """Rate, Schedule 6 (5005-S6) line 19 "If you had an eligible dependant but did not have an eligible
 spouse, enter 20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If
-not, enter 37.3%.": the 20% when the checked answer of line 38100 is yes, else the 37.3%.
+not, enter 37.3%.": the rate of the filer's family status, chosen by the eligible spouse and the
+checked answer of line 38100: 20% (dependant only), 23.9% (both), else 37.3%."""
 
-The 23.9% (an eligible spouse and an eligible dependant) is not triggered: spouse lines are left
-out."""
+CWB_RATE_WITH_ELIGIBLE_SPOUSE_AND_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_rate_with_eligible_spouse_and_dependant", non_negative=True
+)
+"""Rate with an eligible spouse and an eligible dependant, Schedule 6 (5005-S6) line 19 "If you had
+an eligible dependant but did not have an eligible spouse, enter 20%. If you had both an eligible
+spouse and an eligible dependant, enter 23.9%. If not, enter 37.3%.": the printed 23.9%, read as a
+rate; line 19 chooses it when the filer had both."""
+
+CWB_RATE_WITHOUT_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_rate_without_eligible_spouse", non_negative=True
+)
+"""Rate for a filer with no eligible spouse, Schedule 6 (5005-S6) line 19: the 20% when the checked
+answer of line 38100 is yes, else the 37.3%; not a line of the form."""
+
+CWB_RATE_WITH_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_rate_with_eligible_spouse", non_negative=True
+)
+"""Rate for a filer with an eligible spouse, Schedule 6 (5005-S6) line 19: the 23.9% when the
+checked answer of line 38100 is yes, else the 37.3% ("If not"); not a line of the form."""
 
 CWB_WORKING_INCOME_RATE_LINE_20 = AmountKind.declare(
     CATALOG, "cwb_working_income_rate_line_20", non_negative=True
@@ -2000,20 +2042,44 @@ requirements" and Schedule D eligibility requirements): 1 or 0, blank when the y
 line of the form."""
 
 CWB_MAXIMUM_CLAIM = AmountKind.declare(CATALOG, "cwb_maximum_claim", non_negative=True)
-"""Maximum benefit claim, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
-eligible dependant, enter $3,812.06. ... If you had an eligible dependant but did not have an
-eligible spouse, enter $2,044.00. ...": the $2,044.00 when the checked answer of line 38100 is yes,
-else the $3,812.06, before the age test; not a line of the form."""
+"""Maximum benefit claim for a filer with no eligible spouse, Schedule 6 (5005-S6) line 21 "If you
+did not have an eligible spouse or an eligible dependant, enter $3,812.06. ... If you had an
+eligible dependant but did not have an eligible spouse, enter $2,044.00. ...": the $2,044.00 when
+the checked answer of line 38100 is yes, else the $3,812.06; not a line of the form."""
+
+CWB_MAXIMUM_WITH_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_maximum_with_eligible_spouse", non_negative=True
+)
+"""Maximum with an eligible spouse and no eligible dependant, Schedule 6 (5005-S6) line 21 "... If
+you had an eligible spouse but did not have an eligible dependant, enter $5,943.38. ...": the
+printed $5,943.38, claimed whole, a dataset figure."""
+
+CWB_MAXIMUM_WITH_ELIGIBLE_SPOUSE_AND_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_maximum_with_eligible_spouse_and_dependant", non_negative=True
+)
+"""Maximum with an eligible spouse and an eligible dependant, Schedule 6 (5005-S6) line 21 "... If
+you had both an eligible spouse and an eligible dependant, enter $3,808.23.": the printed $3,808.23,
+claimed whole, a dataset figure."""
+
+CWB_MAXIMUM_CLAIM_WITH_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_maximum_claim_with_eligible_spouse", non_negative=True
+)
+"""Maximum benefit claim for a filer with an eligible spouse, Schedule 6 (5005-S6) line 21: the
+$3,808.23 when the checked answer of line 38100 is yes, else the $5,943.38; not a line of the
+form."""
+
+CWB_MAXIMUM_CHOSEN = AmountKind.declare(CATALOG, "cwb_maximum_chosen", non_negative=True)
+"""The figure line 21 prints for the filer: the claim with an eligible spouse
+(`ca-qc/cwb_maximum_claim_with_eligible_spouse`) when the filer had one, else the claim without
+(`ca-qc/cwb_maximum_claim`), before the aged 19 or older flag is applied; not a line of the form."""
 
 CWB_MAXIMUM_LINE_21 = AmountKind.declare(CATALOG, "cwb_maximum_line_21", non_negative=True)
 """Maximum benefit, Schedule 6 (5005-S6) line 21 "If you did not have an eligible spouse or an
 eligible dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible
 dependant, enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse,
 enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23.":
-the $2,044.00 when the checked answer of line 38100 is yes, else the $3,812.06, times the aged 19
-or older flag: 0.00 for a filer under 19.
-
-The $5,943.38 and $3,808.23 (an eligible spouse) are not triggered: spouse lines are left out."""
+the figure of the filer's family status (`ca-qc/cwb_maximum_chosen`) times the aged 19 or older
+flag: 0.00 for a filer under 19."""
 
 CWB_BASIC_BENEFIT_LINE_22 = AmountKind.declare(
     CATALOG, "cwb_basic_benefit_line_22", non_negative=True
@@ -2044,9 +2110,36 @@ CWB_REDUCTION_THRESHOLD_LINE_24 = AmountKind.declare(
 eligible dependant, enter $14,170.05. If you had an eligible spouse but did not have an eligible
 dependant, enter $21,787.19. If you had an eligible dependant but did not have an eligible spouse,
 enter $14,341.56. If you had both an eligible spouse and an eligible dependant, enter $22,007.75.":
-the $14,341.56 when the checked answer of line 38100 is yes, else the $14,170.05.
+the figure of the filer's family status, chosen by the eligible spouse and the checked answer of
+line 38100."""
 
-The $21,787.19 and $22,007.75 (an eligible spouse) are not triggered: spouse lines are left out."""
+CWB_REDUCTION_THRESHOLD_WITH_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_with_eligible_spouse", non_negative=True
+)
+"""Reduction threshold with an eligible spouse and no eligible dependant, Schedule 6 (5005-S6) line
+24 "... If you had an eligible spouse but did not have an eligible dependant, enter $21,787.19.
+...": the printed $21,787.19, claimed whole, a dataset figure."""
+
+CWB_REDUCTION_THRESHOLD_WITH_ELIGIBLE_SPOUSE_AND_DEPENDANT = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_with_eligible_spouse_and_dependant", non_negative=True
+)
+"""Reduction threshold with an eligible spouse and an eligible dependant, Schedule 6 (5005-S6) line
+24 "... If you had both an eligible spouse and an eligible dependant, enter $22,007.75.": the
+printed $22,007.75, claimed whole, a dataset figure."""
+
+CWB_REDUCTION_THRESHOLD_WITHOUT_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_without_eligible_spouse", non_negative=True
+)
+"""Reduction threshold for a filer with no eligible spouse, Schedule 6 (5005-S6) line 24: the
+$14,341.56 when the checked answer of line 38100 is yes, else the $14,170.05; not a line of the
+form."""
+
+CWB_REDUCTION_THRESHOLD_FOR_ELIGIBLE_SPOUSE = AmountKind.declare(
+    CATALOG, "cwb_reduction_threshold_for_eligible_spouse", non_negative=True
+)
+"""Reduction threshold for a filer with an eligible spouse, Schedule 6 (5005-S6) line 24: the
+$22,007.75 when the checked answer of line 38100 is yes, else the $21,787.19; not a line of the
+form."""
 
 CWB_NET_INCOME_OVER_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "cwb_net_income_over_base_amount", non_negative=True

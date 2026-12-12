@@ -2,10 +2,11 @@
 # dependant, enter $3,812.06. If you had an eligible spouse but did not have an eligible dependant,
 # enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse, enter
 # $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23." The
-# spouse columns are left out (owner ruling, 19 Nov 2026), so the two printed figures that apply are
-# $3,812.06 and $2,044.00. Each is a dataset figure claimed whole by core/credit_amount;
-# core/choose_by_count picks the $2,044.00 when the checked answer of line 38100 is 1, else the
-# $3,812.06. No salary reaches that choice.
+# four printed figures are dataset figures, each claimed whole by core/credit_amount. Two
+# core/choose_by_count steps choose by the checked answer of line 38100, one for a filer with no
+# eligible spouse ($2,044.00 or $3,812.06) and one for a filer with an eligible spouse ($3,808.23 or
+# $5,943.38), and a third chooses between them by the eligible spouse (`ca-qc/cwb_eligible_spouse`,
+# from schedule_6_eligible_spouse.yaml). No salary reaches that choice.
 #
 # The schedule's opening conditions (page 1) say "Complete this schedule if you met all of the
 # following conditions in 2025: ... You were, at the end of the year, 19 years of age or older, or
@@ -15,8 +16,8 @@
 # shared Schedule 6 line 21 and MB479 line 7:
 # 1. core/first_record_count: the flag (blank passes on and is read as 1 by the last step, so a
 #    request that leaves the year out keeps the benefit; not a line of the form).
-# 2 and 3. the two printed figures; 4. the choice between them (not lines of the form).
-# 5. core/times_count: the chosen figure times the flag is line 21: the figure when 19 or older,
+# 2 to 5. the four printed figures; 6 to 8. the choices between them (not lines of the form).
+# 9. core/times_count: the chosen figure times the flag is line 21: the figure when 19 or older,
 #    $0.00 when under 19, so lines 22 and 28 are 0.00 as well.
 form:
   name: ca-qc/schedule_6
@@ -44,6 +45,20 @@ capabilities:
       amount: ca-qc/cwb_maximum_with_eligible_dependant
     produces:
       output: ca-qc/cwb_maximum_with_eligible_dependant
+  - name: core/credit_amount
+    title: "Maximum with an eligible spouse"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_maximum_with_eligible_spouse
+    produces:
+      output: ca-qc/cwb_maximum_with_eligible_spouse
+  - name: core/credit_amount
+    title: "Maximum with an eligible spouse and an eligible dependant"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_maximum_with_eligible_spouse_and_dependant
+    produces:
+      output: ca-qc/cwb_maximum_with_eligible_spouse_and_dependant
   - name: core/choose_by_count
     title: "Maximum benefit claim"
     unit: ca/cad
@@ -53,6 +68,24 @@ capabilities:
       when_any: ca-qc/cwb_maximum_with_eligible_dependant
     produces:
       output: ca-qc/cwb_maximum_claim
+  - name: core/choose_by_count
+    title: "Maximum benefit claim with an eligible spouse"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      when_none: ca-qc/cwb_maximum_with_eligible_spouse
+      when_any: ca-qc/cwb_maximum_with_eligible_spouse_and_dependant
+    produces:
+      output: ca-qc/cwb_maximum_claim_with_eligible_spouse
+  - name: core/choose_by_count
+    title: "Maximum benefit for the filer"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_spouse
+      when_none: ca-qc/cwb_maximum_claim
+      when_any: ca-qc/cwb_maximum_claim_with_eligible_spouse
+    produces:
+      output: ca-qc/cwb_maximum_chosen
   - name: core/times_count
     title: "Maximum benefit"
     reference: "21"
@@ -60,7 +93,7 @@ capabilities:
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      amount: ca-qc/cwb_maximum_claim
+      amount: ca-qc/cwb_maximum_chosen
       count: ca-qc/cwb_age_19_or_older
     blank:
       count: "1"

@@ -26,8 +26,10 @@ CARRIED_FORWARD = "carried forward unchanged from the 2025 file"
 CARRIED_FORWARD_FAMILIES = [
     "cent_rounding",
     "cwb_base_amount",
+    "cwb_base_amount_with_eligible_spouse",
     "cwb_rate",
     "cwb_rate_with_eligible_dependant",
+    "cwb_rate_with_eligible_spouse_and_dependant",
     "cwb_reduction_rate",
     "exact_rounding",
     "schedule_b_line_20_conditions",

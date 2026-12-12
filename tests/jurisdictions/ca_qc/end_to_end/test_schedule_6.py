@@ -12,7 +12,8 @@ types in the gross salary (`ca/employment_income`) and, where a case says so, th
 `tests/jurisdictions/ca_qc/support.py`, as Quebec is not in `registrations.JURISDICTIONS`. This is
 not a worked return: no return file, no slips, one form. A filer who lived alone, or is a tenant,
 gets the same figures: these lines do not read those answers.
-Spouse columns are left out (owner ruling, 19 Nov 2026).
+The spouse's own income columns are left out (owner ruling, 19 Nov 2026): a filer
+with a spouse is computed as if the spouse had no income.
 
 Form text: CRA 5005-S6 (2025), Schedule 6, Canada Workers Benefit (pages 4 and 5), raw text under
 canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/:
@@ -77,9 +78,10 @@ T1_PARTS = sorted(
 FORM_PART = "capabilities: []\n"
 FORM = "ca-qc/schedule_6"
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 # The Quebec kind of each printed line (every `ca/cwb_*` kind of the shared form, as `ca-qc/cwb_*`).
 LINES = {
-    "17": "ca-qc/cwb_base_amount",
+    "17": "ca-qc/cwb_base_amount_line_17",
     "18": "ca-qc/cwb_working_income_over_base_amount",
     "19": "ca-qc/cwb_rate_line_19",
     "20": "ca-qc/cwb_working_income_rate_line_20",
@@ -93,9 +95,14 @@ LINES = {
 
 
 def schedule_6(
-    take_home_service: TakeHomeService, salary: str, dependant: int | None = None
+    take_home_service: TakeHomeService,
+    salary: str,
+    dependant: int | None = None,
+    spouse: int | None = None,
 ) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if spouse is not None:
+        given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
     worksheets = take_home_service(
@@ -288,6 +295,68 @@ def test_the_eligible_dependant_column_matches_the_printed_form(
     take_home_service: TakeHomeService, salary: str, expected: dict[str, str]
 ) -> None:
     sheet = schedule_6(take_home_service, salary, 1)
+
+    assert {line: figure(sheet, line) for line in expected} == {
+        line: D(value) for line, value in expected.items()
+    }
+
+
+@pytest.mark.parametrize(
+    ("dependant", "spouse", "expected"),
+    [
+        # An eligible spouse and no eligible dependant: the third printed column of lines 21 and
+        # 24; the "If not" rate of line 19 (37.3%).
+        (0, 1, {"17": "3600.00", "19": "0.373", "21": "5943.38", "24": "21787.19"}),
+        # Both an eligible spouse and an eligible dependant: the fourth printed column.
+        (1, 1, {"17": "3600.00", "19": "0.239", "21": "3808.23", "24": "22007.75"}),
+    ],
+)
+def test_lines_17_19_21_and_24_print_the_eligible_spouse_figures(
+    take_home_service: TakeHomeService, dependant: int, spouse: int, expected: dict[str, str]
+) -> None:
+    sheet = schedule_6(take_home_service, "20000", dependant, spouse)
+
+    assert {line: figure(sheet, line) for line in expected} == {
+        line: D(value) for line, value in expected.items()
+    }
+
+
+@pytest.mark.parametrize(
+    ("dependant", "expected"),
+    [
+        # Line 16 is 30,000; line 18 is 26,400.00 (line 17 3,600.00); line 20 is 37.3% of it,
+        # 9,847.20, over line 21 (5,943.38). Line 23 is 29,735.00; line 25 is 29,735.00 less
+        # 21,787.19 = 7,947.81; line 27 is 1,589.562, so 1,589.56; line 28 is 4,353.82.
+        (
+            0,
+            {
+                "18": "26400.00",
+                "20": "9847.20",
+                "22": "5943.38",
+                "25": "7947.81",
+                "27": "1589.56",
+                "28": "4353.82",
+            },
+        ),
+        # Line 20 is 23.9% of 26,400.00, 6,309.60, over line 21 (3,808.23). Line 25 is 29,735.00
+        # less 22,007.75 = 7,727.25; line 27 is 1,545.45; line 28 is 2,262.78.
+        (
+            1,
+            {
+                "18": "26400.00",
+                "20": "6309.60",
+                "22": "3808.23",
+                "25": "7727.25",
+                "27": "1545.45",
+                "28": "2262.78",
+            },
+        ),
+    ],
+)
+def test_the_eligible_spouse_columns_match_the_printed_form(
+    take_home_service: TakeHomeService, dependant: int, expected: dict[str, str]
+) -> None:
+    sheet = schedule_6(take_home_service, "30000", dependant, 1)
 
     assert {line: figure(sheet, line) for line in expected} == {
         line: D(value) for line, value in expected.items()

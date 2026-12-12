@@ -76,6 +76,7 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/age_65_or_older",
         "ca/age_19_or_older",
         "ca/spouse_or_parent",
+        "ca/spouse_or_common_law_partner_on_december_31_checked",
         "ca-qc/age_18_or_older",
     ]
     assert form["supplies"] == {

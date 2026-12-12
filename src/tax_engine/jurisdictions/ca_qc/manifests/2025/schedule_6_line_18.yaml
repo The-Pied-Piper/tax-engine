@@ -3,7 +3,7 @@
 #
 # Line 16 is "Family working income from line 6", a copy of line 6, so step 1 reads line 6 directly
 # (`ca-qc/cwb_family_working_income`, from schedule_6_line_6.yaml), not a copy of it. Line 17 is the
-# base amount (`ca-qc/cwb_base_amount`, from schedule_6_line_17.yaml). The result is not below zero.
+# base amount (`ca-qc/cwb_base_amount_line_17`, from schedule_6_line_17.yaml). The result is not below zero.
 form:
   name: ca-qc/schedule_6
 capabilities:
@@ -14,6 +14,6 @@ capabilities:
       rounding: ca-qc/cent_rounding
     consumes:
       amount: ca-qc/cwb_family_working_income
-      less: ca-qc/cwb_base_amount
+      less: ca-qc/cwb_base_amount_line_17
     produces:
       output: ca-qc/cwb_working_income_over_base_amount

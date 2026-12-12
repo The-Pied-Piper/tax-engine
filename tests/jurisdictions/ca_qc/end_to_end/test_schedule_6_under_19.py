@@ -84,11 +84,20 @@ def test_a_filer_under_19_who_answers_no_to_both_is_paid_nothing(
     assert _benefit(take_home_service, 2007, 0, 0) == D("0.00")
 
 
-@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (None, 1), (1, 1), (1, 0), (0, 1)])
-def test_a_filer_under_19_with_a_spouse_or_a_child_is_paid_as_a_filer_19_or_older(
+@pytest.mark.parametrize(("spouse", "parent"), [(None, 1), (0, 1)])
+def test_a_filer_under_19_who_is_a_parent_is_paid_as_a_filer_19_or_older(
     take_home_service: TakeHomeService, spouse: int | None, parent: int | None
 ) -> None:
     assert _benefit(take_home_service, 2007, spouse, parent) == D("2679.07")
+
+
+@pytest.mark.parametrize(("spouse", "parent"), [(1, None), (1, 1), (1, 0)])
+def test_a_filer_under_19_with_a_spouse_is_paid_the_eligible_spouse_figures(
+    take_home_service: TakeHomeService, spouse: int | None, parent: int | None
+) -> None:
+    # Line 22 is line 21's $5,943.38 (line 20 is 37.3% of $16,400, over it); line 25 is below the
+    # eligible spouse threshold of $21,787.19, so nothing is reduced.
+    assert _benefit(take_home_service, 2007, spouse, parent) == D("5943.38")
 
 
 @pytest.mark.parametrize(("spouse", "parent"), [(2, None), (None, 2)])

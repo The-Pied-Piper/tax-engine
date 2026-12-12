@@ -1,4 +1,4 @@
-# The T1 identification step (5005-R, 2025, Step 1), as far as the engine reads it: the filer's year of birth and, optional beside it, the month of birth (Schedule 8 line A condition a) counts months from it), the input of `t1_birth_year_inputs.yaml`, exported for the forms that read it, checked once to be no earlier than the tax year less 120 (`t1_birth_year_earliest.yaml`) and no later than the tax year (`t1_birth_year_checked.yaml`), with the aged 65 or older flag worked out from the checked year once (`t1_birth_year_age_65_or_older.yaml`), which 5005-R line 79 and Schedule B line 22 read, and the aged 19 or older flag (`t1_birth_year_age_19_or_older.yaml`), which Schedule 6 line 21 reads, and the spouse or parent flag (`t1_birth_year_spouse_or_parent.yaml`), which the shared Schedule 6 lines 21, 24 and 26 read, and the aged 18 or older flag (`t1_birth_year_age_18_or_older.yaml`), which Schedule P line 90 and the solidarity credit read. Quebec's Schedule 8 line A reads it too, through `supplies`, because the Quebec return does not import the federal T1 forms.
+# The T1 identification step (5005-R, 2025, Step 1), as far as the engine reads it: the filer's year of birth and, optional beside it, the month of birth (Schedule 8 line A condition a) counts months from it), the input of `t1_birth_year_inputs.yaml`, exported for the forms that read it, checked once to be no earlier than the tax year less 120 (`t1_birth_year_earliest.yaml`) and no later than the tax year (`t1_birth_year_checked.yaml`), with the aged 65 or older flag worked out from the checked year once (`t1_birth_year_age_65_or_older.yaml`), which 5005-R line 79 and Schedule B line 22 read, and the aged 19 or older flag (`t1_birth_year_age_19_or_older.yaml`), which Schedule 6 line 21 reads, and the spouse or parent flag (`t1_birth_year_spouse_or_parent.yaml`), which the shared Schedule 6 lines 21, 24 and 26 read, and the checked spouse or common-law partner answer (`ca/spouse_or_common_law_partner_on_december_31_checked`), which Quebec's own Schedule 6 lines 17, 19, 21 and 24 read, and the aged 18 or older flag (`t1_birth_year_age_18_or_older.yaml`), which Schedule P line 90 and the solidarity credit read. Quebec's Schedule 8 line A reads it too, through `supplies`, because the Quebec return does not import the federal T1 forms.
 form:
   name: ca-qc/t1_birth_year
   title: "T1 Income Tax and Benefit Return"
@@ -9,6 +9,7 @@ form:
     - ca/age_65_or_older
     - ca/age_19_or_older
     - ca/spouse_or_parent
+    - ca/spouse_or_common_law_partner_on_december_31_checked
     - ca-qc/age_18_or_older
   supplies:
     ca/t1_lines_copied_by_provinces.birth_year: ca/birth_year

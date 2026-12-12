@@ -1,11 +1,13 @@
 # Quebec's own Schedule 6 (Canada workers benefit, 5005-S6) 2025. Quebec prints the form with four
 # columns (no spouse or dependant, spouse, dependant, both), so lines 19, 21 and 24 choose their
-# figure by the eligible dependant answer (line 38100) and the form is Quebec's own, not the shared
+# figure by the eligible dependant answer (line 38100) and, for the spouse columns, by the T1's spouse or
+# common-law partner answer (`schedule_6_eligible_spouse.yaml`), and the form is Quebec's own, not the shared
 # `ca/schedule_6` with dataset swaps. This part names the form, and the form's export is the figure
 # T1 line 45300 reads: line 28 (`ca-qc/cwb_benefit_line_28`, "Line 22 minus line 27", floored at
 # zero). Each line's capability goes in a part of its own with the same `form.name`. Earlier lines'
-# kinds are read inside the form by later lines and are not exported. The spouse columns and line 14
-# (secondary earner exemption, which needs an eligible spouse) are left out (owner ruling, 19 Nov 2026).
+# kinds are read inside the form by later lines and are not exported. The spouse's own income (column 2 of
+# Parts A and B) and line 14 (secondary earner exemption, which needs it) are left out (owner ruling,
+# 19 Nov 2026).
 form:
   name: ca-qc/schedule_6
   title: "Schedule 6: Canada Workers Benefit"

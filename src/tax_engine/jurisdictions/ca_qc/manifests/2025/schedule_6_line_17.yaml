@@ -1,15 +1,33 @@
 # Schedule 6 (5005-S6, 2025) line 17: "If you had an eligible spouse or you had both an eligible
 # spouse and an eligible dependant, enter $3,600. If not, enter $2,400." A filer without a spouse
-# enters $2,400 with or without an eligible dependant, so the $2,400 is the printed figure, a dataset
-# figure, and step 1 claims it whole through core/credit_amount. No salary reaches this line.
+# enters $2,400 with or without an eligible dependant. Both printed figures are dataset figures, each
+# claimed whole through core/credit_amount, and core/choose_by_count picks the $3,600 when the filer
+# had an eligible spouse (`ca-qc/cwb_eligible_spouse`, from schedule_6_eligible_spouse.yaml), else
+# the $2,400. No salary reaches this line.
 form:
   name: ca-qc/schedule_6
 capabilities:
   - name: core/credit_amount
-    title: "Base amount"
-    reference: "17"
+    title: "Base amount with no eligible spouse"
     unit: ca/cad
     params:
       amount: ca-qc/cwb_base_amount
     produces:
       output: ca-qc/cwb_base_amount
+  - name: core/credit_amount
+    title: "Base amount with an eligible spouse"
+    unit: ca/cad
+    params:
+      amount: ca-qc/cwb_base_amount_with_eligible_spouse
+    produces:
+      output: ca-qc/cwb_base_amount_with_eligible_spouse
+  - name: core/choose_by_count
+    title: "Base amount"
+    reference: "17"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/cwb_eligible_spouse
+      when_none: ca-qc/cwb_base_amount
+      when_any: ca-qc/cwb_base_amount_with_eligible_spouse
+    produces:
+      output: ca-qc/cwb_base_amount_line_17
