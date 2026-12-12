@@ -50,7 +50,11 @@ def _answer(
     *,
     rates: bool = False,
 ) -> TakeHomeResult:
-    inputs = {} if net_income is None else {CLAIMS[claim]: D(net_income)}
+    inputs: dict[str, Decimal | int] = {}
+    if net_income is not None:
+        inputs[CLAIMS[claim]] = D(net_income)
+        if claim == "partner":
+            inputs["ca/spouse_or_common_law_partner_on_december_31"] = 1
     request = TakeHomeRequest(
         JurisdictionCode(f"CA-{code}"), year, salary, include_rates=rates, inputs=inputs
     )

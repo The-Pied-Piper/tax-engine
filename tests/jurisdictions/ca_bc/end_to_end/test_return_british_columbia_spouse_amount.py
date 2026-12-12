@@ -20,6 +20,7 @@ marginal rate of itself, give or take the cent the tax is held to.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -39,9 +40,10 @@ PARTNER = "ca/spouse_net_income_line_4"
 
 def _sheets(salary: str, partner: str | None) -> TaxCalculationResult:
     kinds = artifact_kinds()
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
     return build_tax_computation().compute(
         TaxCalculationRequest(BRITISH_COLUMBIA, 2025, tuple(given))
     )
@@ -90,7 +92,10 @@ def test_the_total_payable_with_a_partner_of_zero() -> None:
 def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
     salary: str,
 ) -> None:
-    inputs = {PARTNER: D("0")}
+    inputs: dict[str, Decimal | int] = {
+        PARTNER: D("0"),
+        "ca/spouse_or_common_law_partner_on_december_31": 1,
+    }
     low = build_take_home().compute(
         TakeHomeRequest(BRITISH_COLUMBIA, 2025, D(salary), include_rates=True, inputs=inputs)
     )

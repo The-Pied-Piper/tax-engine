@@ -56,6 +56,7 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 
 
@@ -69,6 +70,7 @@ def _sheets(
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind(SPOUSE), 1))
     if dependant is not None:
         given.append(Artifact(kinds.kind(DEPENDANT), D(dependant)))
     if birth_year is not None:
@@ -152,7 +154,7 @@ def test_an_amount_claimed_on_line_30300_and_line_30400_is_refused() -> None:
 
 
 def _marginal_rate(salary: str, partner: str | None) -> Decimal:
-    inputs = {} if partner is None else {PARTNER: D(partner)}
+    inputs: dict[str, Decimal | int] = {} if partner is None else {PARTNER: D(partner), SPOUSE: 1}
     answer = build_take_home().compute(
         TakeHomeRequest(QUEBEC, 2025, D(salary), include_rates=True, inputs=inputs)
     )

@@ -46,6 +46,7 @@ LINES = [
 ]
 OPTIONAL_LINES = LINES[4:]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 PARTS = (
     *FEDERAL_PARTS,
@@ -92,7 +93,7 @@ def test_line_19_adds_each_optional_line_when_it_is_given(
 def test_a_partner_net_income_adds_line_13_into_line_19(
     take_home_service: TakeHomeService, partner: str, total: str
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: partner})
+    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: partner, SPOUSE: "1"})
 
     assert value(sheet, IDENTIFIER) == D(total)
 
@@ -124,7 +125,7 @@ def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) ->
 def test_the_trace_is_one_sum_of_the_six_lines_in_form_order_blanks_read_as_0(
     take_home_service: TakeHomeService,
 ) -> None:
-    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: "19174"})
+    sheet = _sheet(take_home_service, "20000", {PARTNER_NET_INCOME: "19174", SPOUSE: "1"})
     kinds = nunavut_kinds()
 
     (line,) = [

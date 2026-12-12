@@ -27,6 +27,7 @@ At $70,000 the amount does not fall, so the marginal rate stays 0.3434, and the 
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -46,9 +47,10 @@ PARTNER = "ca/spouse_net_income_line_4"
 
 def _sheets(salary: str, partner: str | None) -> TaxCalculationResult:
     kinds = artifact_kinds()
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
     return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
 
 
@@ -95,7 +97,11 @@ def test_a_partner_net_income_that_is_a_loss_is_added_to_the_basic_personal_amou
 
 
 def _rates(salary: str, partner: str | None) -> tuple[Decimal, Decimal]:
-    inputs = {} if partner is None else {PARTNER: D(partner)}
+    inputs: dict[str, Decimal | int] = (
+        {}
+        if partner is None
+        else {PARTNER: D(partner), "ca/spouse_or_common_law_partner_on_december_31": 1}
+    )
     answer = build_take_home().compute(
         TakeHomeRequest(ONTARIO, 2025, D(salary), include_rates=True, inputs=inputs)
     )
@@ -115,10 +121,20 @@ def test_the_marginal_rate_counts_the_fall_of_the_spouse_amount_inside_the_taper
 
 def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes() -> None:
     low = build_take_home().compute(
-        TakeHomeRequest(ONTARIO, 2025, D("200000"), inputs={PARTNER: D("0")})
+        TakeHomeRequest(
+            ONTARIO,
+            2025,
+            D("200000"),
+            inputs={PARTNER: D("0"), "ca/spouse_or_common_law_partner_on_december_31": 1},
+        )
     )
     high = build_take_home().compute(
-        TakeHomeRequest(ONTARIO, 2025, D("200100"), inputs={PARTNER: D("0")})
+        TakeHomeRequest(
+            ONTARIO,
+            2025,
+            D("200100"),
+            inputs={PARTNER: D("0"), "ca/spouse_or_common_law_partner_on_december_31": 1},
+        )
     )
 
     # The tax is in whole cents, so a $100 raise can differ from the rate by one in 10,000.

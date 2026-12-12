@@ -334,6 +334,22 @@ common-law partner's net income from line 23600 of their return (Note 1)": the a
 gives it, an optional input. It is signed because a partner's net income can be a loss and the form
 prints no floor; a blank input is read as blank, which is no claim."""
 
+SCHEDULE_5_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "schedule_5_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner, Schedule 5 line 30300: the T1's checked answer to the
+spouse or common-law partner on December 31 question
+(`ca/spouse_or_common_law_partner_on_december_31_checked`), 1 or 0, never blank
+(`schedule_5_line_4.yaml`). Not a line of the form."""
+
+SPOUSE_NET_INCOME_LINE_4_IF_SPOUSE = AmountKind.declare(
+    CATALOG, "spouse_net_income_line_4_if_spouse", non_negative=False
+)
+"""Spouse's or common-law partner's net income, Schedule 5 line 30300, line 4: the amount of
+`ca/spouse_net_income_line_4` for a filer with a spouse or common-law partner, blank for one
+without, which is no claim, as a blank input is. Signed, as the input is. The figure every form
+that asks for the partner's net income reads (`schedule_5_line_4.yaml`). Not a line of the form."""
+
 SPOUSE_AMOUNT_LINE_3 = AmountKind.declare(CATALOG, "spouse_amount_line_3", non_negative=True)
 """Basis of the spouse or common-law partner amount, Schedule 5 line 30300, line 3 "Line 1 plus
 line 2". Line 2 (the Canada caregiver $2,687) is left blank, so the sum is line 1."""
