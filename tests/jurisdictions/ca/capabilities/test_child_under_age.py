@@ -22,7 +22,6 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
-from tax_engine.jurisdictions.ca.capabilities.child_under_age import ChildUnderAge
 
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.capability import Capability
@@ -31,6 +30,7 @@ from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.datasets import ParameterDataset
 from tax_engine.domain.parameters.rounding import NO_ROUNDING
+from tax_engine.jurisdictions.ca.capabilities.child_under_age import ChildUnderAge
 from tax_engine.jurisdictions.ca.trace import ChildUnderAgeLine
 from tests.capabilities import bundled_capabilities
 
