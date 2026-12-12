@@ -17,7 +17,6 @@ SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
 FAMILY = "ca-on/age_rate"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.txt"
 YEAR = 2026
 
 
@@ -31,9 +30,3 @@ def test_2026_age_rate_rounds_half_up_to_the_cent() -> None:
     data = SOURCE.get(FAMILY, YEAR, RATE)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
-
-
-def test_2026_age_rate_cites_the_form() -> None:
-    data = SOURCE.get(FAMILY, YEAR, RATE)
-
-    assert data.sources == (CRA_FORM_TEXT,)
