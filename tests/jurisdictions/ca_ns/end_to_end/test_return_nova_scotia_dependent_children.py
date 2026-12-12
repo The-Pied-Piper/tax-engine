@@ -45,11 +45,11 @@ def test_the_children_reduction_reaches_line_84_and_the_income_tax(
     salary: str, children: str, line_75: str, line_84: str, income_tax: str
 ) -> None:
     kinds = artifact_kinds()
-    given = (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(kinds.kind(CHILDREN), D(children)))
+    given = (Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(kinds.kind(CHILDREN), int(children)))
     sheets = build_tax_computation().compute(TaxCalculationRequest(NOVA_SCOTIA, 2025, given))
     (ns428,) = sheets["ca-ns/ns428"]
     answer = build_take_home().compute(
-        TakeHomeRequest(NOVA_SCOTIA, 2025, D(salary), inputs={CHILDREN: D(children)})
+        TakeHomeRequest(NOVA_SCOTIA, 2025, D(salary), inputs={CHILDREN: int(children)})
     )
 
     assert ns428.get(kinds.kind("ca-ns/ns428_dependent_children_reduction_line_75")).value == D(
@@ -63,7 +63,7 @@ def test_the_children_reduction_reaches_line_84_and_the_income_tax(
 def test_the_marginal_rate_with_children_is_what_a_hundred_dollar_raise_takes_off_the_take_home(
     salary: str,
 ) -> None:
-    inputs = {CHILDREN: D("2")}
+    inputs = {CHILDREN: 2}
     low = build_take_home().compute(
         TakeHomeRequest(NOVA_SCOTIA, 2025, D(salary), include_rates=True, inputs=inputs)
     )
