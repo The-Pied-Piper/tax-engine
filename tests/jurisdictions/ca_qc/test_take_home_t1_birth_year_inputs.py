@@ -75,6 +75,7 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/birth_month",
         "ca/age_65_or_older",
         "ca/age_19_or_older",
+        "ca/spouse_or_parent",
         "ca-qc/age_18_or_older",
     ]
     assert form["supplies"] == {
@@ -82,7 +83,27 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/t1_lines_copied_by_provinces.birth_month": "ca/birth_month",
         "ca/t1_lines_copied_by_provinces.age_65_or_older": "ca/age_65_or_older",
         "ca/t1_lines_copied_by_provinces.age_19_or_older": "ca/age_19_or_older",
+        "ca/t1_lines_copied_by_provinces.spouse_or_parent": "ca/spouse_or_parent",
     }
+
+
+def test_the_spouse_or_parent_part_reads_the_two_checked_answers_with_the_shared_conditions() -> (
+    None
+):
+    part = _part("t1_birth_year_spouse_or_parent.yaml")
+
+    assert part["form"] == {"name": "ca-qc/t1_birth_year"}
+    (step,) = part["capabilities"]
+    assert step["name"] == "ca/count_by_conditions"
+    assert step["params"] == {"conditions": "ca/spouse_or_parent_conditions"}
+    assert step["consumes"] == {
+        "counts": [
+            "ca/spouse_or_common_law_partner_on_december_31_checked",
+            "ca/parent_of_a_child_checked",
+        ],
+        "amounts": [],
+    }
+    assert step["produces"] == {"output": "ca/spouse_or_parent"}
 
 
 def test_the_age_65_part_works_out_the_flag_from_the_year_with_the_tax_year_cutoff() -> None:

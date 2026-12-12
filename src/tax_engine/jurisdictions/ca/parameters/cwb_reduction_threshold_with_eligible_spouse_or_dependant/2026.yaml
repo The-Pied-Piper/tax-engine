@@ -1,0 +1,11 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026) named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Canada workers benefit reduction threshold for a filer with an eligible spouse or an eligible dependant, 2026 tax year (Schedule 6, form 5000-S6),
+# line 24: "If you had an eligible spouse or an eligible dependant, enter $30,639. If not, enter $26,855." The $31,251 is the figure for a filer with an eligible spouse or dependant,
+# claimed whole through core/credit_amount; line 24 chooses it when the answer is yes. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "31251"
