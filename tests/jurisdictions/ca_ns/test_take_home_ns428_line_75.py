@@ -33,14 +33,14 @@ def test_line_75_is_the_count_times_165(
     assert s.line(tmp_path, "20000", s.LINE_75, given) == D(line_75)
 
 
-def test_the_part_is_one_multiply_step() -> None:
+def test_the_part_is_one_times_count_step() -> None:
     assert s.part("ns428_line_75.yaml")["capabilities"] == [
         {
-            "name": "core/multiply",
+            "name": "core/times_count",
             "reference": "75 box B",
             "unit": "ca/cad",
             "params": {"rounding": "ca-ns/cent_rounding"},
-            "consumes": {"multiplicand": s.LINE_75_INPUT, "multiplier": s.LINE_75_AMOUNT},
+            "consumes": {"amount": s.LINE_75_AMOUNT, "count": s.LINE_75_INPUT},
             "produces": {"output": s.LINE_75},
         }
     ]

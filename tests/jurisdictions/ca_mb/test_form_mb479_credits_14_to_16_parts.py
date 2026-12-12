@@ -18,7 +18,7 @@ import yaml
 
 import tax_engine.jurisdictions.ca_mb
 import tax_engine.jurisdictions.ca_mb.catalog as mb_catalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_mb.support import manitoba_kinds
 from tests.kinds import non_negative
 
@@ -46,21 +46,27 @@ def _load(name: str) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("line", LINES)
-def test_the_product_is_one_multiply_step_on_the_form(line: str) -> None:
+def test_the_product_is_one_step_on_the_form(line: str) -> None:
     number, amount, out = LINES[line]
+    number_id = f"ca-mb/mb479_{number}_line_{line}"
+    amount_id = f"ca-mb/{amount}"
+    # Line 16 counts children, so a whole number: its factor is a count read by times_count.
+    if line == "16":
+        name = "core/times_count"
+        consumes = {"amount": amount_id, "count": number_id}
+    else:
+        name = "core/multiply"
+        consumes = {"multiplicand": number_id, "multiplier": amount_id}
 
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
         "capabilities": [
             {
-                "name": "core/multiply",
+                "name": name,
                 "reference": f"{line} box B",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca-mb/cent_rounding"},
-                "consumes": {
-                    "multiplicand": f"ca-mb/mb479_{number}_line_{line}",
-                    "multiplier": f"ca-mb/{amount}",
-                },
+                "consumes": consumes,
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
             }
         ],
@@ -127,6 +133,10 @@ def test_each_kind_is_a_registered_non_negative_decimal_amount_kind(line: str) -
     for identifier, constant in declared.items():
         kind = manitoba_kinds().kind(identifier)
         assert kind is constant
-        assert isinstance(kind, AmountKind)
-        assert kind.value_type is Decimal
+        if line == "16" and identifier.endswith(f"{number}_line_16"):
+            assert isinstance(kind, CountKind)
+            assert kind.value_type is int
+        else:
+            assert isinstance(kind, AmountKind)
+            assert kind.value_type is Decimal
         assert non_negative(kind)

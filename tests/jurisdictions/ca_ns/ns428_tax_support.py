@@ -170,7 +170,8 @@ def sheet(
     kinds = nova_scotia_kinds()
     typed: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     for identifier, amount in (given or {}).items():
-        typed.append(Artifact(kinds.kind(identifier), D(amount)))
+        kind = kinds.kind(identifier)
+        typed.append(Artifact(kind, kind.value_type(amount)))
     worksheets = service(tmp_path, exports).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, tuple(typed))
     )

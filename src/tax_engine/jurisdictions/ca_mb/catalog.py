@@ -876,7 +876,7 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
 multiplied by $62 =": the number in box A times $62, rounded to the cent; line 17 adds it."""
 
-MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = AmountKind.declare(
+MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
 )
 """Number of dependent children, MB479 line 16 box A "Number of dependent children Line 60999": the
