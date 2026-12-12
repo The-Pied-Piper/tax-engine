@@ -1,0 +1,41 @@
+# Form NS428 (CRA 5003-C) line 15. "Line 15: Enter whichever is more: $874 or your dependant's net
+# income from line 23600 of their return." Three steps. The dependant's net income is the same figure
+# Schedule 5 line 30400 line 4 asks for, so the input is Schedule 5's
+# (`ca/schedule_5.eligible_dependant_net_income_line_4`) and this form never asks it again; a form
+# reads another form's export only as a record list, so core/record_total totals the one figure into
+# a copy that carries no reference or title (as line 12 does), signed because the form prints no
+# floor on it. The printed $874 is the `ca-ns/eligible_dependant_amount_income_floor` dataset, which
+# core/credit_amount produces as an artifact first so the line can read it (as line 12 does for its
+# own $874). core/greater_of is line 15: the more of the two, never rounded. A request that gives no
+# dependant net income leaves the copy blank, which is no claim: the blank is passed on, so line 15
+# and line 16 are blank.
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_net_income_line_4
+    blank:
+      records:
+        ca/eligible_dependant_net_income_line_4: pass_on
+    produces:
+      output: ca-ns/ns428_eligible_dependant_net_income
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-ns/eligible_dependant_amount_income_floor
+    produces:
+      output: ca-ns/eligible_dependant_amount_income_floor
+  - name: core/greater_of
+    title: "Eligible dependant's net income, at least $874"
+    reference: "15"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-ns/eligible_dependant_amount_income_floor
+        - ca-ns/ns428_eligible_dependant_net_income
+    blank:
+      amounts: pass_on
+    produces:
+      output: ca-ns/ns428_eligible_dependant_income_line_15

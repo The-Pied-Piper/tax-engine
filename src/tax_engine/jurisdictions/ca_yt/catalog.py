@@ -79,8 +79,9 @@ YT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_12 = AmountKind.declare(
     CATALOG, "yt428_eligible_dependant_amount_line_12", non_negative=True
 )
 """Amount for an eligible dependant (amount from line 30400 of your return), YT428 line 12 "Line 12
-and line 58160: Amount for an eligible dependant (amount from line 30400 of your return)": the
-amount as the filer gives it, an optional input; a blank input is read as blank."""
+and line 58160: Amount for an eligible dependant (amount from line 30400 of your return)": a copy
+of the amount claimed on line 30400 of the return, 0.00 where no dependant net income is given,
+which is no claim."""
 
 
 YT428_CAREGIVER_SPOUSE_OR_ELIGIBLE_DEPENDANT_AMOUNT_LINE_13 = AmountKind.declare(
@@ -767,6 +768,29 @@ MARGINAL_YUKON_SPOUSE_CREDIT_RATE = AmountKind.declare(
 )
 """Yukon tax a further dollar of salary adds through the spouse or common-law partner amount: the
 amount is the basic personal amount less the partner's net income, so it falls with the basic
+personal amount (YT428 line 9), and each dollar of that fall is tax at the credit rate (YT428 line
+44). An exact product, not printed on the form."""
+
+MARGINAL_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "marginal_eligible_dependant_amount_claimed", non_negative=True
+)
+"""The amount for an eligible dependant (line 30400 of the return, Schedule 5 line 5 read as 0
+where blank), which YT428 line 12 copies: the Schedule 5 export
+`ca/eligible_dependant_amount_allowed` totalled into the return summary's own artifact, the base of
+the eligible dependant amount gate."""
+
+MARGINAL_ELIGIBLE_DEPENDANT_AMOUNT_GATE = AmountKind.declare(
+    CATALOG, "marginal_eligible_dependant_amount_gate", non_negative=True
+)
+"""Eligible dependant amount gate: 0 where the amount claimed is 0.00 (no dependant net income, or
+an amount already reduced to nothing) and 1 where it is at least one cent, from the
+`ca-yt/marginal_rate_gate` dataset. A plain figure, not printed on the form."""
+
+MARGINAL_YUKON_ELIGIBLE_DEPENDANT_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_yukon_eligible_dependant_credit_rate", non_negative=True
+)
+"""Yukon tax a further dollar of salary adds through the amount for an eligible dependant: the
+amount is the basic personal amount less the dependant's net income, so it falls with the basic
 personal amount (YT428 line 9), and each dollar of that fall is tax at the credit rate (YT428 line
 44). An exact product, not printed on the form."""
 

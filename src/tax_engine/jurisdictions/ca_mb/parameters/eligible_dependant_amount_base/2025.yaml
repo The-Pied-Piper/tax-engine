@@ -1,0 +1,8 @@
+# Amount for an eligible dependant, base, 2025 (Form MB428, CRA 5007-C): "Line 14: Base amount 9,134.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-mb/eligible_dependant_amount_base
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-c/5007-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "9134.00"

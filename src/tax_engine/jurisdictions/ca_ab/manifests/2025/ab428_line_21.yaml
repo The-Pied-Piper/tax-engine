@@ -1,0 +1,15 @@
+# AB428 (2025) line 21, the amount for an eligible dependant's base. Form AB428 (CRA
+# 5009-c-25e): "Line 21: Base amount 22,323.00". The printed 22,323.00 is the `ca-ab/
+# eligible_dependant_amount_base` dataset, claimed whole through core/credit_amount, so it is the
+# same at every salary.
+form:
+  name: ca-ab/ab428_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "21"
+    unit: ca/cad
+    params:
+      amount: ca-ab/eligible_dependant_amount_base
+    produces:
+      output: ca-ab/eligible_dependant_amount_base
