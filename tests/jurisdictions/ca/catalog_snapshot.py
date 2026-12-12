@@ -1783,6 +1783,7 @@ REGISTERED = frozenset(
         "ca/cwb_spouse_net_income_less_uccb_rdsp_line_12",
         "ca/cwb_eligible_spouse",
         "ca/cwb_spouse_or_common_law_partner",
+        "ca/cwb_parent_of_a_child",
         "ca/cwb_eligible_spouse_line_38101",
         "ca/cwb_eligible_spouse_checked_line_38101",
         "ca/cwb_spouse_working_income_line_5",
@@ -2816,6 +2817,7 @@ COUNTS = frozenset(
     {
         "ca/cwb_eligible_spouse",
         "ca/cwb_spouse_or_common_law_partner",
+        "ca/cwb_parent_of_a_child",
         "ca/cwb_eligible_spouse_line_38101",
         "ca/cwb_eligible_spouse_checked_line_38101",
         "ca/cwb_age_19_or_older",

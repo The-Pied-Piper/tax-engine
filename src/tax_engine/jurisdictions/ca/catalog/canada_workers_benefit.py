@@ -326,10 +326,14 @@ CWB_ELIGIBLE_SPOUSE_OR_DEPENDANT = CountKind.declare(
     CATALOG, "cwb_eligible_spouse_or_dependant", non_negative=True
 )
 """Had an eligible spouse or an eligible dependant as Schedule 6 reads it (line 21 "If you had an
-eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."): the T1's
-`ca/spouse_or_parent` (worked out once there from the spouse and parent answers), taken from the
-export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0. Lines 21, 24 and
-26 choose their printed figure by it. Not a line of the form."""
+eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."): 1 with an eligible
+spouse (`ca/cwb_eligible_spouse`) or a parent answer of yes (`ca/cwb_parent_of_a_child`), else 0.
+Lines 21, 24 and 26 choose their printed figure by it. Not a line of the form."""
+
+CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
+"""Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
+answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
+Wider than the form's eligible dependant. Not a line of the form."""
 
 CWB_MAXIMUM_CLAIM_WITH_ELIGIBLE_SPOUSE_OR_DEPENDANT = AmountKind.declare(
     CATALOG, "cwb_maximum_claim_with_eligible_spouse_or_dependant", non_negative=True
