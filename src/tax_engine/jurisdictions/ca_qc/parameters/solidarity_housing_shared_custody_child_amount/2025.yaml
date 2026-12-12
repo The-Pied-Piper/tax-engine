@@ -1,8 +1,9 @@
-# Quebec solidarity tax credit, housing supplement for a child in shared custody, for the payment period July 2026 to June
-# 2027 (the credit of the 2025 return): "supplément pour enfant, enfant faisant l'objet d'une garde partagée 79", Table C.9 of the Quebec Ministry of
-# Finance fiche 110201 (Dépenses fiscales 2025), a web page, so the figure is a listed check until a
-# printed source is found. Claimed whole. A dollars-and-cents figure, so it rounds half-up to the
-# cent, the project's choice, which changes nothing.
+# Quebec solidarity tax credit, housing supplement for a child in shared custody, for the payment
+# period July 2026 to June 2027 (the credit of the 2025 return): "supplément pour enfant, enfant
+# faisant l'objet d'une garde partagée 79", Table C.9 of the Quebec Ministry of Finance fiche
+# 110201 (Dépenses fiscales 2025), a web page, so the figure is a listed check until a printed
+# source is found. Claimed whole. A dollars-and-cents figure, so it rounds half-up to the cent,
+# the project's choice, which changes nothing.
 family: ca-qc/solidarity_housing_shared_custody_child_amount
 tax_year: 2025
 kind: credit

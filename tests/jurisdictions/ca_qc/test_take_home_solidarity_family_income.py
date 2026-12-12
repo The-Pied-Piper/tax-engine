@@ -7,11 +7,12 @@ as a record list, so the first step is `core/record_total` over
 `ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's net income is the figure Schedule 5
 line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank
 read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes
-through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind, and the last step is a
-plain `core/sum` of the two, with no floor on the total. The tests run the real net income lines on
-the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 / 200,000
-(hand-computed from the printed lines, not an official example).
-"""
+through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is
+added only when Schedule D line 40 (`ca-qc/solidarity_spouse`) is yes: `core/times_count` of the
+floored figure by that count gives the claimed figure, and the last step is a plain `core/sum` of
+line 275 and the claimed figure, with no floor on the total. The tests run the real net income lines
+on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
+200,000 (hand-computed from the printed lines, not an official example)."""
 
 from __future__ import annotations
 
@@ -29,11 +30,19 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_FAMILY_INCOME,
     SOLIDARITY_SPOUSE_NET_INCOME,
+    SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED,
     SOLIDARITY_SPOUSE_NET_INCOME_LINE_275,
 )
 from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.solidarity_maximum_support import FORM
+from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
+    AMOUNTS_PART,
+    ANSWERS_PART,
+    FORM,
+    MAXIMUM_PART,
+    SPOUSE_ANSWER,
+    form_part,
+)
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_net_income_support import (
     HEADER,
@@ -60,24 +69,35 @@ NET_INCOME_PARTS = (
     "tp1_net_income_line_298.yaml",
     "tp1_net_income_line_299.yaml",
 )
-FORM_PART = f"form:\n  name: {FORM}\n  required: true\n  exports:\n    - {IDENTIFIER}\n"
+# The maximum part produces `ca-qc/solidarity_spouse`, which the family income now reads.
+SOLIDARITY_PARTS = (AMOUNTS_PART, ANSWERS_PART, MAXIMUM_PART, PART)
+FORM_PART = form_part(IDENTIFIER, (MAXIMUM_PART, PART))
 
 
 @pytest.mark.parametrize(
-    ("salary", "partner", "expected"),
+    ("salary", "partner", "spouse", "expected"),
     [
-        ("20000", None, "18635.00"),
-        ("70000", "5000.50", "72915.50"),
-        ("200000", "-500", "197506.00"),
-        ("20000", "-30000", "18635.00"),
+        ("20000", None, 1, "18635.00"),
+        ("70000", "5000.50", 1, "72915.50"),
+        ("200000", "-500", 1, "197506.00"),
+        ("20000", "-30000", 1, "18635.00"),
+        ("70000", "10000", 0, "67915.00"),
+        ("70000", "10000", 1, "77915.00"),
     ],
 )
-def test_family_income_is_line_275_plus_the_partner_net_income_floored_at_0(
-    take_home_service: TakeHomeService, salary: str, partner: str | None, expected: str
+def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_yes(
+    take_home_service: TakeHomeService,
+    salary: str,
+    partner: str | None,
+    spouse: int,
+    expected: str,
 ) -> None:
-    service = take_home_service(HEADER, FORM_PART, *UPSTREAM_PARTS, *NET_INCOME_PARTS, PART)
+    service = take_home_service(
+        HEADER, FORM_PART, *UPSTREAM_PARTS, *NET_INCOME_PARTS, *SOLIDARITY_PARTS
+    )
     starting: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), spouse),
     ]
     if partner is not None:
         starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
@@ -95,7 +115,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_and_add() -> None:
+def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_and_add() -> None:
     part = _part()
 
     assert part["form"] == {"name": FORM}
@@ -121,13 +141,23 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_and_add()
             "produces": {"output": "ca-qc/solidarity_spouse_net_income_line_275"},
         },
         {
+            "name": "core/times_count",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/solidarity_spouse_net_income_line_275",
+                "count": "ca-qc/solidarity_spouse",
+            },
+            "produces": {"output": "ca-qc/solidarity_spouse_net_income_claimed"},
+        },
+        {
             "name": "core/sum",
             "unit": "ca/cad",
             "params": {"rounding": "ca-qc/cent_rounding"},
             "consumes": {
                 "parts": [
                     "ca-qc/solidarity_net_income_line_275",
-                    "ca-qc/solidarity_spouse_net_income_line_275",
+                    "ca-qc/solidarity_spouse_net_income_claimed",
                 ]
             },
             "produces": {"output": IDENTIFIER},
@@ -152,3 +182,10 @@ def test_the_floored_partner_kind_is_a_registered_non_negative_amount() -> None:
     assert quebec_kinds().kind(identifier) is SOLIDARITY_SPOUSE_NET_INCOME_LINE_275
     assert isinstance(SOLIDARITY_SPOUSE_NET_INCOME_LINE_275, AmountKind)
     assert non_negative(SOLIDARITY_SPOUSE_NET_INCOME_LINE_275)
+
+
+def test_the_claimed_partner_kind_is_a_registered_non_negative_amount() -> None:
+    identifier = "ca-qc/solidarity_spouse_net_income_claimed"
+    assert quebec_kinds().kind(identifier) is SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED
+    assert isinstance(SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED, AmountKind)
+    assert non_negative(SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED)

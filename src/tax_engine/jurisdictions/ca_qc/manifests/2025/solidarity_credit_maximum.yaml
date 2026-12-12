@@ -1,21 +1,20 @@
 # Solidarity tax credit, the maximum before reduction (fiche 110201, Table C.9, July 2026 to June
-# 2027, and the Revenu Quebec page "Calculation of the Credit"): the QST component (the base amount
-# plus the living-alone amount, which belongs to the QST component by owner ruling) and the housing
-# component (the basic housing amount, 746 for one owner or tenant, 906 for a couple alone and 906
-# shared among more than one, twice for a couple, for a tenant, subtenant or owner, and the child
-# supplements, 158 per child and 79 per child in shared custody), added. A partner adds the spouse
-# amount (363) to the QST component, read from Schedule D line 40 "On
-# December 31, 2025, were you living with your spouse?" (its own optional answer, checked by
-# `ca/yes_or_no_count`); the couple alone, one or two owners or
-# tenants, takes the couple amount, a larger number shares the multiple amount twice (906 x 2), the
-# quotient rounded once. The child supplements belong to the housing component, so they are zero
-# when it is not received. The figures are a listed check: the fiche is a web
-# page. The answers are read from `solidarity_credit_answers.yaml`; the printed amounts from
-# `solidarity_credit_amounts.yaml`. The checks mirror NL428 line 40 (`ca/yes_or_no_count`,
-# `core/times_count`, `core/choose_by_count`). Every dollars-and-cents result is rounded half-up to
-# the cent through ca-qc/cent_rounding; the division by the number of owners or tenants is kept as an
-# exact fraction and rounded once. The form prints no line for these figures, so no step has a
-# reference or a title.
+# 2027, and the Revenu Quebec page "Calculation of the Credit"): the QST component (the base
+# amount plus the living-alone amount, which belongs to the QST component by owner ruling) and the
+# housing component (the basic housing amount, 746 for one owner or tenant, 906 for a couple alone
+# and 906 shared among more than one, twice for a couple, for a tenant, subtenant or owner, and
+# the child supplements, 158 per child and 79 per child in shared custody), added. A partner adds
+# the spouse amount (363) to the QST component, read from Schedule D line 40 "On December 31,
+# 2025, were you living with your spouse?" (its own optional answer, checked by
+# `ca/yes_or_no_count`); the couple alone, one or two owners or tenants, takes the couple amount,
+# a larger number shares the multiple amount twice (906 x 2), the quotient rounded once. The child
+# supplements belong to the housing component, so they are zero when it is not received. The
+# figures are a listed check: the fiche is a web page. The answers are read from
+# `solidarity_credit_answers.yaml`; the printed amounts from `solidarity_credit_amounts.yaml`. The
+# checks mirror NL428 line 40 (`ca/yes_or_no_count`, `core/times_count`, `core/choose_by_count`).
+# Every dollars-and-cents result is rounded half-up to the cent through ca-qc/cent_rounding; the
+# division by the number of owners or tenants is kept as an exact fraction and rounded once. The
+# form prints no line for these figures, so no step has a reference or a title.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
