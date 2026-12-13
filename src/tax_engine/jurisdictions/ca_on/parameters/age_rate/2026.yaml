@@ -1,10 +1,11 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026) does not print this figure and the 2026 form is not yet published, so it is unconfirmed.
+# Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the Fall Statement page prints the 15 per cent reduction rate for the 2026 Age Credit.
+# The comment below describes the earlier source the 2025 figure came from.
 # Age amount reduction rate, 2026 (Worksheet ON428, CRA 5006-D): "Line 58080 - Age amount", line 5 "Applicable rate 15%". The worksheet's "enter 0" shortcut follows from the arithmetic, so it is not a dataset. Line 6 is a dollars-and-cents box, so the product rounds half-up to the cent, the project's choice.
 family: ca-on/age_rate
 tax_year: 2026
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.txt
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
 rounding: {increment: "0.01", mode: half_up}
 rate: "0.15"
