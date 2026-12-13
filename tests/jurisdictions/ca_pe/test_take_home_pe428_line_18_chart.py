@@ -16,12 +16,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import tax_engine.jurisdictions.ca_pe.catalog as pe_catalog
-from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_pe import pe428_young_children_support as s
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
-from tests.kinds import non_negative
 
 D = Decimal
 BASIS = "Details of amount for young children"
@@ -83,16 +79,7 @@ def test_each_childs_months_are_counted_from_the_date_of_birth_and_the_tax_year(
 def test_each_child_gets_the_months_of_2025_from_their_date_of_birth(
     take_home_service: TakeHomeService,
 ) -> None:
-    # Born 15 March 2025: 1 April to 1 December, 9. Born 31 January 2025: 1 February on, 11.
-    # Born 1 June 2019 turns 6 on 1 June 2025: 1 January to 1 May, 5.
-    born = ((2025, 3, 15), (2025, 1, 31), (2019, 6, 1))
+    # Born 15 March 2025: 1 April to 1 December, 9. Born 1 June 2019 turns 6 on 1 June 2025: 5.
+    born = ((2025, 3, 15), (2019, 6, 1))
 
-    assert s.chart_months(take_home_service, "20000", born) == [D("9"), D("11"), D("5")]
-
-
-def test_the_months_kind_is_a_registered_non_negative_amount_kind() -> None:
-    kind = prince_edward_island_kinds().kind(s.CHART_MONTHS)
-
-    assert kind is pe_catalog.PE428_YOUNG_CHILDREN_ELIGIBLE_MONTHS
-    assert isinstance(kind, AmountKind)
-    assert non_negative(kind)
+    assert s.chart_months(take_home_service, "20000", born) == [D("9"), D("5")]

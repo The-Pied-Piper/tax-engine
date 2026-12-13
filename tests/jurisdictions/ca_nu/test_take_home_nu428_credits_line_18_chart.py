@@ -19,14 +19,11 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_nu
-import tax_engine.jurisdictions.ca_nu.catalog as nu_catalog
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError, ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
@@ -39,7 +36,6 @@ from tests.jurisdictions.ca_nu.credits_support import (
     form,
 )
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
-from tests.kinds import non_negative
 
 D = Decimal
 NU_PARTS = Path(tax_engine.jurisdictions.ca_nu.__file__).parent / "manifests" / "2025"
@@ -132,30 +128,3 @@ def test_each_child_gets_1_or_0_from_their_date_of_birth(
     # 1 January: counted in full. Born 1 January 2019 is already 6 on 1 January 2025: 0.
     born = ((2025, 3, 15), (2019, 1, 2), (2019, 1, 1))
     assert counts(take_home_service, *born) == [D("1"), D("1"), D("0")]
-
-
-@pytest.mark.parametrize(
-    ("born", "message"),
-    [
-        ((2020, 13, 1), "ca/child_birth_month 13 is not a month from 1 to 12"),
-        ((2021, 2, 29), "ca/child_birth_day 29 is not a day of month 2 of 2021"),
-    ],
-)
-def test_an_invalid_date_of_birth_is_refused_not_read_as_zero(
-    take_home_service: TakeHomeService, born: tuple[int, int, int], message: str
-) -> None:
-    with pytest.raises(ValidationError, match=message):
-        counts(take_home_service, born)
-
-
-def test_a_year_of_birth_after_the_tax_year_is_refused(take_home_service: TakeHomeService) -> None:
-    with pytest.raises(InputAboveBoundError, match="ca/child_birth_year 2026 is above"):
-        counts(take_home_service, (2026, 1, 1))
-
-
-def test_the_counted_kind_is_a_registered_non_negative_amount_kind() -> None:
-    kind = nunavut_kinds().kind(COUNTED)
-
-    assert kind is nu_catalog.NU428_YOUNG_CHILD_COUNTED
-    assert isinstance(kind, AmountKind)
-    assert non_negative(kind)

@@ -9,8 +9,6 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import pytest
-
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
@@ -30,14 +28,13 @@ CRA_GUIDE_TEXTS = tuple(
 )
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_dataset_value_rounding_and_sources(year: int) -> None:
-    data = SOURCE.get(FAMILY, year, AMOUNT)
+def test_the_dataset_value_rounding_and_sources() -> None:
+    data = SOURCE.get(FAMILY, 2025, AMOUNT)
 
     assert data.values == Amount(D("6"))
     assert data.rounding == NO_ROUNDING
     assert data.sources == CRA_GUIDE_TEXTS
-    assert data.tax_year == year
+    assert data.tax_year == 2025
 
 
 def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:

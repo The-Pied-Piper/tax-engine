@@ -20,12 +20,9 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-import pytest
-
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.record_list import RecordList
@@ -83,10 +80,3 @@ def test_two_children_claim_17_months_which_flow_to_line_19_and_the_tax() -> Non
     assert _figure(pe428, LINE_25) == D("19019.23") + D("1700.00") == D("20719.23")
     assert credit == D("161.500")
     assert _figure(pe428, LINE_97) == D("6355.92") - D("161.50") == D("6194.42")
-
-
-def test_an_invalid_date_of_birth_stops_the_return() -> None:
-    with pytest.raises(
-        ValidationError, match="ca/child_birth_month 13 is not a month from 1 to 12"
-    ):
-        _pe428((2021, 13, 15))

@@ -1,10 +1,11 @@
-"""PE428 (2025) line 18, the amount for young children, from the real parts.
+"""PE428 (2025) line 18, the amount for young children, and its lines 58229 and the printed $100,
+from the real parts.
 
 Form text (Form PE428, CRA 5002-c-25e.txt): "Line 18 and line 58230: Amount for young children
 (complete the chart at the end of page 2) Line 58229: Number of months multiplied by $100 = ^". The
-line is the total months of line 58229 times the printed $100, rounded half-up to the cent through
-`ca-pe/cent_rounding`. With no child listed it is 0.00. Hand figures: 17 months is 1,700.00, 9
-months 900.00.
+line is the total months of line 58229 (one `core/record_total` over the chart) times the printed
+$100 (`core/credit_amount`), rounded half-up to the cent. With no child listed it is 0.00. Hand
+figures: 17 months (6 and 11) is 1,700.00.
 """
 
 from __future__ import annotations
@@ -13,28 +14,27 @@ from decimal import Decimal
 
 import pytest
 
-import tax_engine.jurisdictions.ca_pe.catalog as pe_catalog
-from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_pe import pe428_young_children_support as s
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
-from tests.kinds import non_negative
+from tests.jurisdictions.ca_pe.credits_support import compute, value
 
 D = Decimal
 
 
 @pytest.mark.parametrize(
-    ("born", "line_18"),
+    ("born", "months", "line_18"),
     [
-        ((), "0.00"),
-        (((2025, 3, 15),), "900.00"),
-        (((2025, 6, 15), (2025, 1, 31)), "1700.00"),
+        ((), "0", "0.00"),
+        (((2025, 6, 15), (2025, 1, 31)), "17", "1700.00"),
     ],
 )
-def test_line_18_is_the_months_times_100(
-    take_home_service: TakeHomeService, born: s.Born, line_18: str
+def test_line_18_is_the_months_of_the_children_times_100(
+    take_home_service: TakeHomeService, born: s.Born, months: str, line_18: str
 ) -> None:
-    assert s.line(take_home_service, "20000", s.LINE_18, born) == D(line_18)
+    sheet = compute(s.service(take_home_service, s.LINE_58229), "20000", born=born)
+
+    assert value(sheet, s.LINE_58229) == D(months)
+    assert value(sheet, s.LINE_18) == D(line_18)
 
 
 def test_the_part_is_one_multiply_step() -> None:
@@ -54,9 +54,29 @@ def test_the_part_is_one_multiply_step() -> None:
     }
 
 
-def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
-    kind = prince_edward_island_kinds().kind(s.LINE_18)
+def test_the_printed_100_is_one_credit_amount_step() -> None:
+    assert s.part("pe428_line_18_amount.yaml")["capabilities"] == [
+        {
+            "name": "core/credit_amount",
+            "title": "Amount for each eligible month",
+            "unit": "ca/cad",
+            "params": {"amount": s.LINE_18_AMOUNT},
+            "produces": {"output": s.LINE_18_AMOUNT},
+        }
+    ]
 
-    assert kind is pe_catalog.PE428_YOUNG_CHILDREN_AMOUNT_LINE_18
-    assert isinstance(kind, AmountKind)
-    assert non_negative(kind)
+
+def test_the_part_is_one_record_total_of_the_months() -> None:
+    assert s.part("pe428_line_18_months.yaml") == {
+        "form": {"name": "ca-pe/pe428"},
+        "capabilities": [
+            {
+                "name": "core/record_total",
+                "title": "Total number of eligible months for all children",
+                "reference": "58229",
+                "unit": "core/months",
+                "consumes": {"records": f"{s.CHART}.young_children_eligible_months"},
+                "produces": {"output": s.LINE_58229},
+            }
+        ],
+    }

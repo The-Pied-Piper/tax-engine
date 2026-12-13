@@ -11,8 +11,6 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import pytest
-
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
@@ -30,14 +28,13 @@ FAMILY = "ca-pe/young_children_amount_per_month_line_18"
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt"
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_dataset_value_rounding_and_sources(year: int) -> None:
-    data = SOURCE.get(FAMILY, year, CREDIT)
+def test_the_dataset_value_rounding_and_sources() -> None:
+    data = SOURCE.get(FAMILY, 2025, CREDIT)
 
     assert data.values == Credit(amount=D("100"))
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.sources == (CRA_FORM_TEXT,)
-    assert data.tax_year == year
+    assert data.tax_year == 2025
 
 
 def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:

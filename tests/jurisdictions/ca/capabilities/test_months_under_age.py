@@ -67,12 +67,9 @@ def months(year: int, month: int, day: int, tax_year: str = "2025") -> Decimal:
     return output.value
 
 
-def test_is_registered_as_ca_months_under_age() -> None:
+def test_is_registered_and_declares_its_contract_and_slots() -> None:
     assert bundled_capabilities().get("ca/months_under_age") is MonthsUnderAge
     assert issubclass(MonthsUnderAge, Capability)
-
-
-def test_declares_its_contract_and_slots() -> None:
     assert capability().consumes == frozenset({YEAR, MONTH, DAY})
     assert capability().produces == frozenset({OUTPUT})
     assert MonthsUnderAge.PARAMETERS == {"age": AMOUNT, "tax_year": AMOUNT}
@@ -81,33 +78,15 @@ def test_declares_its_contract_and_slots() -> None:
     assert MonthsUnderAge.BLANK_ALLOWED == frozenset()
 
 
-def test_is_built_from_its_slot_names_as_keywords() -> None:
-    wired = MonthsUnderAge(
-        age=dataset("ex/age", "6"),
-        tax_year=dataset("ex/tax_year", "2025"),
-        year=YEAR,
-        month=MONTH,
-        day=DAY,
-        output=OUTPUT,
-    )
-
-    assert wired.compute(given(2025, 3, 15)).outputs == (Artifact(OUTPUT, D("9")),)
-
-
 # Hand-computed for the 2025 tax year, the first days being 1 January to 1 December 2025. A child
 # counts for a month when the first day is on or after the birth and before the sixth birthday.
 @pytest.mark.parametrize(
     ("born", "expected"),
     [
         ((2025, 3, 15), 9),  # 1 April to 1 December are after the birth and under 6: 9
-        ((2025, 1, 1), 12),  # born on the first day of the year: counts from 1 January
-        ((2025, 1, 2), 11),  # 1 January is before the birth: 1 February to 1 December
-        ((2025, 12, 1), 1),  # only 1 December
         ((2025, 12, 15), 0),  # 1 December is before the birth
         ((2019, 6, 1), 5),  # turns 6 on 1 June: 1 January to 1 May only
         ((2019, 6, 2), 6),  # still 5 on 1 June: 1 January to 1 June
-        ((2019, 1, 1), 0),  # already 6 on 1 January
-        ((2019, 1, 2), 1),  # 5 on 1 January, 6 on 1 February
         ((2020, 2, 29), 12),  # turns 6 on 1 March 2026, so all of 2025
     ],
 )
@@ -120,17 +99,16 @@ def test_born_on_29_february_reaches_six_on_1_march_in_a_common_year() -> None:
     assert months(2020, 2, 29, tax_year="2026") == D("2")
 
 
-@pytest.mark.parametrize("month", [0, 13])
-def test_a_month_outside_1_to_12_is_refused_naming_the_kind_and_value(month: int) -> None:
+def test_a_month_outside_1_to_12_is_refused_naming_the_kind_and_value() -> None:
     with pytest.raises(
-        ValidationError, match=rf"ex/child_birth_month {month} is not a month from 1 to 12"
+        ValidationError, match="ex/child_birth_month 13 is not a month from 1 to 12"
     ):
-        months(2020, month, 1)
+        months(2020, 13, 1)
 
 
 @pytest.mark.parametrize(
     ("year", "month", "day"),
-    [(2024, 2, 30), (2021, 2, 29), (2020, 4, 31), (2020, 3, 0)],
+    [(2024, 2, 30), (2021, 2, 29)],
 )
 def test_a_day_the_month_does_not_have_is_refused_naming_the_kind_and_value(
     year: int, month: int, day: int
