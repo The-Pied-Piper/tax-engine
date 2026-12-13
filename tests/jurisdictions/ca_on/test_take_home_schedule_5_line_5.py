@@ -24,7 +24,7 @@ def test_the_part_declares_the_form_line() -> None:
             "params": {"rounding": "ca/cent_rounding"},
             "consumes": {
                 "amount": "ca/spouse_amount_line_3",
-                "less": "ca/spouse_net_income_line_4",
+                "less": "ca/spouse_net_income_line_4_if_spouse",
             },
             "blank": {"less": "pass_on"},
             "produces": {"output": "ca/spouse_amount_line_30300"},

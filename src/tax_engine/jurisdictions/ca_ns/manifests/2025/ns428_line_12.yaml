@@ -1,7 +1,7 @@
 # Form NS428 (CRA 5003-C) line 12. "Line 12: Enter whichever is more: $874 or your spouse's or
 # common-law partner's net income from line 23600 of their return." Three steps. The partner's net
 # income is the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's
-# (`ca/schedule_5.spouse_net_income_line_4`) and this form never asks it again; a form reads another
+# (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this form never asks it again; a form reads another
 # form's export only as a record list, so core/record_total totals the one figure into a copy that
 # carries no reference, only a plain-words title that the sentences of lines 12 and 67 name it by (a
 # numbered line's sentence may not name a figure by its internal label), signed because the form
@@ -17,10 +17,10 @@ capabilities:
     title: "Spouse or common-law partner's net income"
     unit: ca/cad
     consumes:
-      records: ca/schedule_5.spouse_net_income_line_4
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
     blank:
       records:
-        ca/spouse_net_income_line_4: pass_on
+        ca/spouse_net_income_line_4_if_spouse: pass_on
     produces:
       output: ca-ns/ns428_spouse_net_income
   - name: core/credit_amount

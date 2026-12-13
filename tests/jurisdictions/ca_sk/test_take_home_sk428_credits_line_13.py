@@ -44,7 +44,8 @@ EXPORTS = (LINE_13, LINE_20)
 
 def _sheet(tmp_path: Path, partner: str | None) -> Worksheet:
     kind = saskatchewan_kinds().kind("ca/spouse_net_income_line_4")
-    given = () if partner is None else (Artifact(kind, D(partner)),)
+    spouse = saskatchewan_kinds().kind("ca/spouse_or_common_law_partner_on_december_31")
+    given = () if partner is None else (Artifact(kind, D(partner)), Artifact(spouse, 1))
     return s.sheet(tmp_path, "70000", LINES, EXPORTS, given)
 
 

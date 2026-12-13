@@ -33,7 +33,10 @@ def _figures(given: dict[str, str]) -> tuple[Decimal, Decimal]:
     kinds = artifact_kinds()
     typed = (
         Artifact(EMPLOYMENT_INCOME, D("20000")),
-        *(Artifact(kinds.kind(name), D(amount)) for name, amount in given.items()),
+        *(
+            Artifact(kinds.kind(name), kinds.kind(name).value_type(amount))
+            for name, amount in given.items()
+        ),
     )
     sheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-NS"), 2025, typed)
@@ -55,6 +58,7 @@ def _figures(given: dict[str, str]) -> tuple[Decimal, Decimal]:
         (
             {
                 "ca/spouse_net_income_line_4": "5000.00",
+                "ca/spouse_or_common_law_partner_on_december_31": "1",
                 "ca-ns/ns428_uccb_repayment_line_21300_column_2": "100.00",
                 "ca-ns/ns428_rdsp_income_repayment_line_23200_column_2": "50.00",
                 "ca-ns/ns428_uccb_income_line_11700_column_2": "400.00",

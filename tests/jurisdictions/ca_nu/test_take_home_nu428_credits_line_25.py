@@ -82,6 +82,7 @@ def test_line_25_adds_an_optional_personal_amount_and_a_self_employment_amount(
 ) -> None:
     given = {
         "ca/spouse_net_income_line_4": "18274.00",
+        "ca/spouse_or_common_law_partner_on_december_31": "1",
         "ca/self_employment_cpp_qpp_contributions": "100.25",
     }
     sheet = _sheet(take_home_service, "20000", given)

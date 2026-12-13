@@ -22,12 +22,17 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_pe
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.services.tax_computation import TaxComputationService
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.trace import SumLine
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_pe.catalog import PE428_CREDITS_SUBTOTAL_LINE_25
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_pe.conftest import TakeHomeService
-from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_pe.credits_support import FEDERAL_PARTS, HEADER, form, value
 from tests.jurisdictions.ca_pe.support import prince_edward_island_kinds
 from tests.kinds import non_negative
 
@@ -62,6 +67,20 @@ PARTS = (
 )
 
 
+def compute(service: TaxComputationService, salary: str, given: dict[str, str] | None) -> Any:
+    """credits_support.compute, giving the spouse answer (a count) as an int."""
+    kinds = prince_edward_island_kinds()
+    inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    for identifier, amount in (given or {}).items():
+        kind = kinds.kind(identifier)
+        inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))
+    worksheets = service.compute(
+        TaxCalculationRequest(JurisdictionCode("CA-PE"), 2025, tuple(inputs))
+    )
+    (sheet,) = worksheets["ca-pe/pe428"]
+    return sheet
+
+
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
@@ -84,6 +103,7 @@ def test_line_25_adds_an_optional_personal_amount_and_a_self_employment_amount(
 ) -> None:
     given = {
         "ca/spouse_net_income_line_4": "12687.00",
+        "ca/spouse_or_common_law_partner_on_december_31": "1",
         "ca/self_employment_cpp_qpp_contributions": "100.25",
     }
     sheet = _sheet(take_home_service, "20000", given)

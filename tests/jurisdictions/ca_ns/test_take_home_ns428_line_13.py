@@ -30,7 +30,10 @@ NEEDS = ("ns428_line_11.yaml", "ns428_line_12.yaml", "ns428_line_13.yaml")
 def _line_13(tmp_path: Path, partner: str | None) -> Any:
     given: tuple[Artifact[Any], ...] = ()
     if partner is not None:
-        given = (Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)),)
+        given = (
+            Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)),
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        )
     return s.sheet(tmp_path, "70000", NEEDS, (LINE_13,), given).get(s.kind(LINE_13))
 
 

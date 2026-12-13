@@ -2,7 +2,8 @@
 
 Form text (Form NL428, CRA 5001-c-25e.txt): "Line 19: Your spouse's or common-law partner's net
 income from line 23600 of their return". It is the figure Schedule 5 line 4 asks for, so line 19
-reads Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4`) and never asks again. It is
+reads Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and never asks
+again. It is
 signed, and a request that gives no figure leaves it blank.
 
 The manifest part is loaded from the package, beside the real Schedule 5 and the T1 forms it reads.
@@ -14,6 +15,7 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -41,6 +43,7 @@ PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "20
 LINE_PART = PARTS / "nl428_credits_line_19.yaml"
 FORM = "ca-nl/nl428_credits"
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 FEDERAL_FORMS = (
     "schedule_5",
     "schedule_8",
@@ -90,10 +93,11 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def line_19(tmp_path: Path, partner: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+def line_19(tmp_path: Path, partner: str | None, spouse: int = 1) -> Decimal | None:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(newfoundland_kinds().kind(PARTNER), D(partner)))
+        given.append(Artifact(newfoundland_kinds().kind(SPOUSE), spouse))
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NL"), 2025, tuple(given))
     )
@@ -109,3 +113,7 @@ def test_line_19_is_the_partner_net_income_schedule_5_holds(tmp_path: Path, part
 
 def test_line_19_is_blank_when_no_partner_net_income_is_given(tmp_path: Path) -> None:
     assert line_19(tmp_path, None) is None
+
+
+def test_line_19_is_blank_when_the_spouse_answer_is_not_1(tmp_path: Path) -> None:
+    assert line_19(tmp_path, "5000", spouse=0) is None

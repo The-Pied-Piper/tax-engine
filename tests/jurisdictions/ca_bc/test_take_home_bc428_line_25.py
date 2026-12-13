@@ -19,6 +19,7 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -120,10 +121,15 @@ def _service(tmp_path: Path) -> TaxComputationService:
 def line_25(
     tmp_path: Path, salary: str, partner: str | None = None, dependant: str | None = None
 ) -> Decimal:
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(
             Artifact(british_columbia_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
+        given.append(
+            Artifact(
+                british_columbia_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1
+            )
         )
     if dependant is not None:
         given.append(

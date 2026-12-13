@@ -2,8 +2,8 @@
 
 Form text (Form NB428, CRA 5004-C): "Line 12: Your spouse's or common-law partner's net income
 from line 23600 of their return". It is the figure Schedule 5 line 4 asks for, so line 12 reads
-Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4`) and never asks again. It is signed,
-and a request that gives no figure leaves it blank.
+Schedule 5's export (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and never asks again.
+It is signed, and a request that gives no figure leaves it blank.
 
 
 The real parts are composed beside a test-local header and form declaration, because the shared
@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from decimal import Decimal
 from pathlib import Path
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -97,11 +98,16 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _value(tmp_path: Path, partner: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+def _value(tmp_path: Path, partner: str | None, spouse: int = 1) -> Decimal | None:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(
             Artifact(new_brunswick_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
+        given.append(
+            Artifact(
+                new_brunswick_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), spouse
+            )
         )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(given))
@@ -118,3 +124,9 @@ def test_line_12_is_the_partner_net_income_schedule_5_holds(tmp_path: Path, part
 
 def test_line_12_is_blank_when_no_partner_net_income_is_given(tmp_path: Path) -> None:
     assert _value(tmp_path, None) is None
+
+
+def test_line_12_is_blank_when_the_partner_net_income_comes_without_a_spouse_answer(
+    tmp_path: Path,
+) -> None:
+    assert _value(tmp_path, "20000", spouse=0) is None
