@@ -1,12 +1,18 @@
-"""The solidarity credit's family income: TP-1 line 275, "Net income".
+"""The solidarity credit's family income: TP-1 line 275, "Net income", plus the partner's.
 
-Source: Revenu Quebec "Calculation of the Credit" (a web page) and Schedule D. The credit for July
-2026 to June 2027 is reduced from the net income of the 2025 return. Line 275 is the export of the
-TP-1 net income form, which another form reads as a record list, so the step is `core/record_total`
-over `ca-qc/tp1_net_income.tp1_net_income_line_275`. The tests run the real net income lines on the
-salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 / 200,000
-(hand-computed from the printed lines, not an official example).
-"""
+Source: Revenu Quebec "Calculation of the Credit" (a web page) and Schedule D: the credit for July
+2026 to June 2027 is reduced from "line 275 of your return plus, if you had a spouse, line 275 of
+your spouse's return". Line 275 is the export of the TP-1 net income form, which another form reads
+as a record list, so the first step is `core/record_total` over
+`ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's net income is the figure Schedule 5
+line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank
+read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes
+through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is
+added only when Schedule D line 40 (`ca-qc/solidarity_spouse`) is yes: `core/times_count` of the
+floored figure by that count gives the claimed figure, and the last step is a plain `core/sum` of
+line 275 and the claimed figure, with no floor on the total. The tests run the real net income lines
+on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
+200,000 (hand-computed from the printed lines, not an official example)."""
 
 from __future__ import annotations
 
@@ -23,9 +29,20 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_FAMILY_INCOME,
+    SOLIDARITY_SPOUSE_NET_INCOME,
+    SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED,
+    SOLIDARITY_SPOUSE_NET_INCOME_LINE_275,
 )
+from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.solidarity_maximum_support import FORM
+from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
+    AMOUNTS_PART,
+    ANSWERS_PART,
+    FORM,
+    MAXIMUM_PART,
+    SPOUSE_ANSWER,
+    form_part,
+)
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_net_income_support import (
     HEADER,
@@ -52,20 +69,38 @@ NET_INCOME_PARTS = (
     "tp1_net_income_line_298.yaml",
     "tp1_net_income_line_299.yaml",
 )
-FORM_PART = f"form:\n  name: {FORM}\n  required: true\n  exports:\n    - {IDENTIFIER}\n"
+# The maximum part produces `ca-qc/solidarity_spouse`, which the family income now reads.
+SOLIDARITY_PARTS = (AMOUNTS_PART, ANSWERS_PART, MAXIMUM_PART, PART)
+FORM_PART = form_part(IDENTIFIER, (MAXIMUM_PART, PART))
 
 
 @pytest.mark.parametrize(
-    ("salary", "expected"),
-    [("20000", "18635.00"), ("70000", "67915.00"), ("200000", "197506.00")],
+    ("salary", "partner", "spouse", "expected"),
+    [
+        ("20000", None, 1, "18635.00"),
+        ("70000", "5000.50", 1, "72915.50"),
+        ("200000", "-500", 1, "197506.00"),
+        ("20000", "-30000", 1, "18635.00"),
+        ("70000", "10000", 0, "67915.00"),
+        ("70000", "10000", 1, "77915.00"),
+    ],
 )
-def test_family_income_is_line_275(
-    take_home_service: TakeHomeService, salary: str, expected: str
+def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_yes(
+    take_home_service: TakeHomeService,
+    salary: str,
+    partner: str | None,
+    spouse: int,
+    expected: str,
 ) -> None:
-    service = take_home_service(HEADER, FORM_PART, *UPSTREAM_PARTS, *NET_INCOME_PARTS, PART)
+    service = take_home_service(
+        HEADER, FORM_PART, *UPSTREAM_PARTS, *NET_INCOME_PARTS, *SOLIDARITY_PARTS
+    )
     starting: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), spouse),
     ]
+    if partner is not None:
+        starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
 
     (sheet,) = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(starting))
@@ -80,22 +115,77 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_the_step_totals_line_275() -> None:
+def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_and_add() -> None:
     part = _part()
 
     assert part["form"] == {"name": FORM}
-    (step,) = part["capabilities"]
-    assert step == {
-        "name": "core/record_total",
-        "unit": "ca/cad",
-        "consumes": {"records": "ca-qc/tp1_net_income.tp1_net_income_line_275"},
-        "produces": {"output": IDENTIFIER},
-    }
-    assert "reference" not in step
-    assert "title" not in step
+    assert part["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "unit": "ca/cad",
+            "consumes": {"records": "ca-qc/tp1_net_income.tp1_net_income_line_275"},
+            "produces": {"output": "ca-qc/solidarity_net_income_line_275"},
+        },
+        {
+            "name": "core/record_total",
+            "unit": "ca/cad",
+            "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4"},
+            "blank": {"records": {"ca/spouse_net_income_line_4": "0"}},
+            "produces": {"output": "ca-qc/solidarity_spouse_net_income"},
+        },
+        {
+            "name": "core/sum_not_below_zero",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {"parts": ["ca-qc/solidarity_spouse_net_income"]},
+            "produces": {"output": "ca-qc/solidarity_spouse_net_income_line_275"},
+        },
+        {
+            "name": "core/times_count",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/solidarity_spouse_net_income_line_275",
+                "count": "ca-qc/solidarity_spouse",
+            },
+            "produces": {"output": "ca-qc/solidarity_spouse_net_income_claimed"},
+        },
+        {
+            "name": "core/sum",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-qc/solidarity_net_income_line_275",
+                    "ca-qc/solidarity_spouse_net_income_claimed",
+                ]
+            },
+            "produces": {"output": IDENTIFIER},
+        },
+    ]
 
 
 def test_the_output_kind_is_a_registered_non_negative_amount() -> None:
     assert quebec_kinds().kind(IDENTIFIER) is SOLIDARITY_FAMILY_INCOME
     assert isinstance(SOLIDARITY_FAMILY_INCOME, AmountKind)
     assert non_negative(SOLIDARITY_FAMILY_INCOME)
+
+
+def test_the_partner_net_income_kind_is_a_registered_signed_amount() -> None:
+    assert quebec_kinds().kind("ca-qc/solidarity_spouse_net_income") is SOLIDARITY_SPOUSE_NET_INCOME
+    assert isinstance(SOLIDARITY_SPOUSE_NET_INCOME, AmountKind)
+    assert not non_negative(SOLIDARITY_SPOUSE_NET_INCOME)
+
+
+def test_the_floored_partner_kind_is_a_registered_non_negative_amount() -> None:
+    identifier = "ca-qc/solidarity_spouse_net_income_line_275"
+    assert quebec_kinds().kind(identifier) is SOLIDARITY_SPOUSE_NET_INCOME_LINE_275
+    assert isinstance(SOLIDARITY_SPOUSE_NET_INCOME_LINE_275, AmountKind)
+    assert non_negative(SOLIDARITY_SPOUSE_NET_INCOME_LINE_275)
+
+
+def test_the_claimed_partner_kind_is_a_registered_non_negative_amount() -> None:
+    identifier = "ca-qc/solidarity_spouse_net_income_claimed"
+    assert quebec_kinds().kind(identifier) is SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED
+    assert isinstance(SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED, AmountKind)
+    assert non_negative(SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED)

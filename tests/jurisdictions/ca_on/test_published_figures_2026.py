@@ -12,9 +12,10 @@ import pytest
 
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
-from tax_engine.domain.parameters.amount import AMOUNT, Amount
-from tax_engine.domain.parameters.credit import CREDIT
+from tax_engine.domain.parameters.amount import AMOUNT
+from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.kind import ParameterKind
+from tax_engine.domain.parameters.rate import RATE
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
 from tax_engine.domain.registry import Namespace
 
@@ -38,6 +39,8 @@ FIGURES: list[tuple[str, ParameterKind[Any], str]] = [
     ("spouse_amount_maximum", CREDIT, "11029"),
     ("eligible_dependant_amount_base", CREDIT, "12132.00"),
     ("eligible_dependant_amount_maximum", CREDIT, "11029"),
+    ("age_income_threshold", CREDIT, "47210"),
+    ("age_rate", RATE, "0.15"),
 ]
 
 
@@ -46,7 +49,7 @@ def test_2026_figure_is_the_published_one(name: str, kind: ParameterKind[Any], f
     data = SOURCE.get(f"ca-on/{name}", 2026, kind)
 
     values = data.values
-    value = values.value if isinstance(values, Amount) else values.amount
+    value = values.amount if isinstance(values, Credit) else values.value
     assert value == D(figure)
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.sources == (FALL_STATEMENT,)

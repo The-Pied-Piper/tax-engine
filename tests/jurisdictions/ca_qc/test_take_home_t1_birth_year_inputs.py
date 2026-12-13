@@ -77,6 +77,7 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/age_19_or_older",
         "ca/spouse_or_parent",
         "ca/spouse_or_common_law_partner_on_december_31_checked",
+        "ca/parent_of_a_child_checked",
         "ca-qc/age_18_or_older",
     ]
     assert form["supplies"] == {
@@ -87,6 +88,9 @@ def test_the_form_exports_the_birth_year_and_supplies_the_federal_name() -> None
         "ca/t1_lines_copied_by_provinces.spouse_or_parent": "ca/spouse_or_parent",
         "ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked": (
             "ca/spouse_or_common_law_partner_on_december_31_checked"
+        ),
+        "ca/t1_lines_copied_by_provinces.parent_of_a_child_checked": (
+            "ca/parent_of_a_child_checked"
         ),
     }
 

@@ -1,0 +1,17 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 83: "Multiply line 82 by 10%." The printed 10% is
+# held in the rate dataset `ca-qc/work_premium_reduction_rate` (the one section 2 uses), so it has no
+# step of its own; the product is rounded half-up to the cent by the rate dataset. The form prints no
+# label for the line, so the step is untitled.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/apply_rate
+    reference: "83 section 1"
+    unit: ca/cad
+    params:
+      rate: ca-qc/work_premium_reduction_rate
+    consumes:
+      base: ca-qc/schedule_p_with_spouse_family_income_over_threshold_line_82
+    produces:
+      output: ca-qc/schedule_p_with_spouse_reduction_line_83

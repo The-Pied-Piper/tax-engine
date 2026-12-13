@@ -10,6 +10,7 @@ form:
     - ca/age_19_or_older
     - ca/spouse_or_parent
     - ca/spouse_or_common_law_partner_on_december_31_checked
+    - ca/parent_of_a_child_checked
     - ca-qc/age_18_or_older
   supplies:
     ca/t1_lines_copied_by_provinces.birth_year: ca/birth_year
@@ -18,4 +19,5 @@ form:
     ca/t1_lines_copied_by_provinces.age_19_or_older: ca/age_19_or_older
     ca/t1_lines_copied_by_provinces.spouse_or_parent: ca/spouse_or_parent
     ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked: ca/spouse_or_common_law_partner_on_december_31_checked
+    ca/t1_lines_copied_by_provinces.parent_of_a_child_checked: ca/parent_of_a_child_checked
 capabilities: []

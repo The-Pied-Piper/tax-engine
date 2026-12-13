@@ -1,9 +1,11 @@
 """MB479 (2025) line 12, computed from the real part files through the real engine.
 
 Form text (Form MB479, CRA 5007-TC, 5007-tc-25e.txt): "Line 12 and line 60900: Add lines 9 to 11."
-Lines 9, 10 and 11 are optional inputs of a part (`mb479_line_12_inputs.yaml`), loaded beside the
-real `mb479_line_12.yaml` under a header made up here. A line left blank is read as 0, and the sum
-is rounded half-up to the cent. The hand figures are asserted (not a CRA example).
+Line 9 is built from the T1's spouse answer (the real `mb479_line_9.yaml` over the real T1 lines
+copied by provinces form); lines 10 and 11 are optional inputs of a part
+(`mb479_line_12_inputs.yaml`). They are loaded beside the real `mb479_line_12.yaml` under a header
+made up here. A line 10 or 11 left blank is read as 0, and the sum is rounded half-up to the cent.
+The hand figures are asserted (not a CRA example).
 """
 
 from __future__ import annotations
@@ -13,11 +15,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
 
 FILE = "mb479_line_12.yaml"
 OUTPUT = "ca-mb/mb479_spouse_credits_line_12"
 LINE_9 = "ca-mb/mb479_basic_credit_spouse_line_9"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 LINE_10 = "ca-mb/mb479_age_credit_spouse_line_10"
 LINE_11 = "ca-mb/mb479_disability_credit_spouse_line_11"
 
@@ -28,9 +32,12 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
         FILE,
         {},
         OUTPUT,
-        extra_parts=(MB_PARTS / "mb479_line_12_inputs.yaml",),
+        extra_parts=(
+            *form_parts("t1_lines_copied_by_provinces"),
+            MB_PARTS / "mb479_line_9.yaml",
+            MB_PARTS / "mb479_line_12_inputs.yaml",
+        ),
         part_inputs=given,
-        outputs=() if given else (LINE_9,),
         form_name="ca-mb/mb479",
     )
     return str(value)
@@ -40,19 +47,20 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
     ("given", "expected"),
     [
         ({}, "0.00"),
-        ({LINE_9: "195"}, "195.00"),
+        ({SPOUSE: "1"}, "195.00"),
+        ({SPOUSE: "0"}, "0.00"),
         ({LINE_10: "113"}, "113.00"),
         ({LINE_11: "113"}, "113.00"),
-        ({LINE_9: "195", LINE_11: "113"}, "308.00"),
-        ({LINE_9: "195", LINE_10: "113", LINE_11: "113"}, "421.00"),
-        ({LINE_9: "0.005"}, "0.01"),
+        ({SPOUSE: "1", LINE_11: "113"}, "308.00"),
+        ({SPOUSE: "1", LINE_10: "113", LINE_11: "113"}, "421.00"),
+        ({LINE_10: "0.005"}, "0.01"),
     ],
 )
 def test_line_12_adds_lines_9_to_11(tmp_path: Path, given: dict[str, str], expected: str) -> None:
     assert _line_12(tmp_path, given) == expected
 
 
-def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_line() -> None:
+def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_input_line() -> None:
     part = yaml.safe_load((MB_PARTS / FILE).read_text("utf-8"))
 
     assert list(part) == ["form", "capabilities"]
@@ -75,6 +83,6 @@ def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_line() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
         "consumes": {"parts": [LINE_9, LINE_10, LINE_11]},
-        "blank": {LINE_9: "0", LINE_10: "0", LINE_11: "0"},
+        "blank": {LINE_10: "0", LINE_11: "0"},
         "produces": {"output": OUTPUT},
     }

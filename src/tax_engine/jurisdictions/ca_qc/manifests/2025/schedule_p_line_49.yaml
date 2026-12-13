@@ -1,0 +1,33 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part A line 49, column "Your spouse on December 31, 2025": "Subtract line
+# 22 from line 18 and, if applicable, subtract line 42 from line 38. Work income". Step 1 is the
+# subtraction of line 42 (an optional input, a blank read as 0) from line 38
+# (schedule_p_spouse_line_38.yaml); the form prints no floor, as line 29 prints none, so
+# core/subtract gives a negative figure as is, rounded half-up to the cent (`ca-qc/cent_rounding`).
+# The spouse column is completed only for a filer who had a spouse on December 31, so step 2 counts the
+# figure only then (`ca-qc/schedule_p_spouse_on_december_31`) and is 0 otherwise; it is not a line of the form.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/subtract
+    title: "Work income, spouse (entered)"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_p_spouse_line_38
+      less: ca-qc/schedule_p_spouse_line_42
+    blank:
+      less: "0"
+    produces:
+      output: ca-qc/schedule_p_spouse_work_income_entered_line_49
+  - name: core/times_count
+    title: "Work income, spouse"
+    reference: "49"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_p_spouse_work_income_entered_line_49
+      count: ca-qc/schedule_p_spouse_on_december_31
+    produces:
+      output: ca-qc/schedule_p_spouse_work_income_line_49

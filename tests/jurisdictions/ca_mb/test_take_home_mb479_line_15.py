@@ -14,7 +14,10 @@ from pathlib import Path
 
 import pytest
 
+from tax_engine.adapters.text import read_artifact
+from tax_engine.domain.errors import InvalidTextError
 from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
+from tests.jurisdictions.ca_mb.support import manitoba_kinds
 
 D = Decimal
 INPUT = "ca-mb/mb479_disabled_dependants_number_line_15"
@@ -36,3 +39,11 @@ def test_line_15(tmp_path: Path, count: str, expected: str) -> None:
     )
 
     assert value == D(expected)
+
+
+def test_a_fraction_of_a_dependant_is_refused_and_a_whole_number_is_read() -> None:
+    kind = manitoba_kinds().kind(INPUT)
+
+    assert read_artifact(kind, "2").value == 2
+    with pytest.raises(InvalidTextError, match="whole number"):
+        read_artifact(kind, "1.5")

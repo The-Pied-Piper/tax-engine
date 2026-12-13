@@ -72,6 +72,7 @@ LINE_24 = "ca-nl/nl428_infirm_dependants_amount_line_24"
 LINES = [LINE_16, LINE_17, LINE_20, LINE_23, LINE_24]
 OPTIONAL_LINES = [LINE_20, LINE_23, LINE_24]
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -157,7 +158,8 @@ def _sheet(tmp_path: Path, salary: str, given_lines: dict[str, str] | None = Non
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     kinds = newfoundland_kinds()
     for identifier, amount in (given_lines or {}).items():
-        given.append(Artifact(kinds.kind(identifier), D(amount)))
+        value = int(amount) if identifier == SPOUSE else D(amount)
+        given.append(Artifact(kinds.kind(identifier), value))
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NL"), 2025, tuple(given))
     )
@@ -191,7 +193,7 @@ def test_line_25_adds_the_eligible_dependant_amount_when_line_22_is_given(tmp_pa
 
 def test_line_25_adds_the_spouse_amount_when_a_partner_net_income_is_given(tmp_path: Path) -> None:
     # Line 18 9,948.00 less 5,000.00 is 4,948.00, under the 9,043 maximum.
-    sheet = _sheet(tmp_path, "20000", {PARTNER_NET_INCOME: "5000"})
+    sheet = _sheet(tmp_path, "20000", {PARTNER_NET_INCOME: "5000", SPOUSE: "1"})
 
     assert _value(sheet, LINE_20) == D("4948.00")
     assert _value(sheet, IDENTIFIER) == D("16015.00")

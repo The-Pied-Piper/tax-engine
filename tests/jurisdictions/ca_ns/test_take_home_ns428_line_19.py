@@ -126,11 +126,14 @@ def _value(
     dependant: str | None = None,
     born: tuple[tuple[int, int, int], ...] = (),
 ) -> Decimal:
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if born:
         given.append(children(*born))
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1)
+        )
     if dependant is not None:
         given.append(
             Artifact(artifact_kinds().kind("ca/eligible_dependant_net_income_line_4"), D(dependant))

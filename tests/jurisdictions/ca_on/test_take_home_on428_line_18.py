@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -78,12 +79,15 @@ def line_18(
     partner: str | None = None,
     dependant: str | None = None,
 ) -> Decimal:
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if dependant is not None:
         kind = artifact_kinds().kind("ca/eligible_dependant_net_income_line_4")
         given.append(Artifact(kind, D(dependant)))
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1)
+        )
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )

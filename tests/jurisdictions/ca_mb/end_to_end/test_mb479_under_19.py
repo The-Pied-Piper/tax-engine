@@ -150,9 +150,11 @@ def test_a_filer_under_19_with_a_spouse_or_a_parent_has_the_credits_of_a_filer_1
 ) -> None:
     sheet = _mb479(year, "10000", year - 17, spouse, parent)
 
-    # Under 18 pays no CPP, so the family income is the whole salary: 195.00 less 1% of 10,000.00.
+    # Under 18 pays no CPP, so the family income is the whole salary: the credits less 1% of
+    # 10,000.00. A parent claims 195.00 (line 7), 95.00 after the cut; a spouse adds the 195.00 of
+    # line 9, 390.00 less 100.00, 290.00.
     assert _figure(sheet, LINE_7) == D("195.00")
-    assert _figure(sheet, LINE_81) == D("95.00")
+    assert _figure(sheet, LINE_81) == D("290.00" if spouse else "95.00")
 
 
 @pytest.mark.parametrize("year", [2025, 2026])

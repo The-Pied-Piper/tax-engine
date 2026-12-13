@@ -9,6 +9,7 @@ claims nothing, so the line is 0.00.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -27,9 +28,12 @@ PARTS = (*FEDERAL_PARTS, "yt428_credits_line_11.yaml")
 
 
 def line_11(take_home_service: TakeHomeService, partner: str | None) -> Decimal:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1)
+        )
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
     worksheets = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-YT"), 2025, tuple(given))

@@ -1,0 +1,45 @@
+# Form NS428 (CRA 5003-C) line 73 and line 61990: "Reduction for an eligible dependant claimed on line
+# 58160 Claim $300". The guide (5003-PC): "Claim $300 if you claimed an amount for an eligible
+# dependant on line 58160 of your Form NS428. ... You cannot claim this amount if you have claimed an
+# amount on line 72." Built as ca-nl/nl428 line 97 is, three steps.
+# 1. core/amount_by_band over line 16 (`ca-ns/ns428_eligible_dependant_amount_line_16`, line 58160):
+# the `ca-ns/low_income_reduction_dependant_gate` dataset gives the printed 300 where line 16 is above
+# 0 and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0.
+# 2. core/subtract_not_below_zero: that figure less line 72, so the most
+# line 73 may be is the whole figure, or 0 where line 72 is claimed.
+# 3. core/at_most is line 73: the step 1 figure passed on, or the return refused when it is above that
+# most (both lines claimed). Steps 1 and 2 are not lines of the form: plain-words titles, no
+# reference.
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/amount_by_band
+    title: "Reduction for an eligible dependant, before the line 72 check"
+    unit: ca/cad
+    params:
+      table: ca-ns/low_income_reduction_dependant_gate
+    consumes:
+      base: ca-ns/ns428_eligible_dependant_amount_line_16
+    blank:
+      base: "0"
+    produces:
+      output: ca-ns/ns428_low_income_reduction_dependant_before_check_line_73
+  - name: core/subtract_not_below_zero
+    title: "Most the reduction for an eligible dependant may be, less line 72"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      amount: ca-ns/ns428_low_income_reduction_dependant_before_check_line_73
+      less: ca-ns/ns428_low_income_reduction_spouse_line_72
+    produces:
+      output: ca-ns/ns428_low_income_reduction_dependant_most_line_73
+  - name: core/at_most
+    title: "Reduction for an eligible dependant claimed on line 58160"
+    reference: "73"
+    unit: ca/cad
+    consumes:
+      amount: ca-ns/ns428_low_income_reduction_dependant_before_check_line_73
+      bound: ca-ns/ns428_low_income_reduction_dependant_most_line_73
+    produces:
+      output: ca-ns/ns428_low_income_reduction_dependant_line_73

@@ -3,9 +3,9 @@
 Form text (Form MB479, CRA 5007-TC, 5007-tc-25e.txt): "Line 17 and line 61050: Add lines 7, 8, and
 12 to 16. Total credits". Line 17 is one core/sum over the line 7 basic credit (195.00), line 8 (the
 age credit for self, 113.00 when the T1's year of birth says born in 1960 or earlier, else 0.00,
-never blank), the optional input of the line 17 inputs part (line 13, eligible dependant), line 12
-(the sum of lines 9 to 11, with its own inputs) and the product boxes of lines 14, 15 and 16. A
-salary-only filer leaves line 13 blank, and lines 9 to 11 blank too: each blank input is read as 0
+never blank), line 13 (eligible dependant), line 12 (the sum of lines 9 to 11: line 9 is built from
+the T1's spouse answer, lines 10 and 11 are inputs) and the product boxes of lines 14, 15 and 16. A
+salary-only filer leaves lines 10 and 11 blank: each blank input is read as 0
 and its step prints its own "left blank, taken as 0" row; line 8, line 12 and lines 14 to 16 are
 0.00, so the total is the basic credit alone.
 
@@ -37,9 +37,11 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_mb.catalog import (
-    MB479_BASIC_CREDIT_SPOUSE_LINE_9,
     MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
@@ -72,6 +74,7 @@ PARTS = (
     MB_PARTS / "mb479_line_8.yaml",
     MB_PARTS / "mb479_line_13.yaml",
     MB428_LINE_16_STUB,
+    MB_PARTS / "mb479_line_9.yaml",
     MB_PARTS / "mb479_line_12_inputs.yaml",
     MB_PARTS / "mb479_line_12.yaml",
     *(
@@ -85,7 +88,7 @@ FORM_NAME = "ca-mb/mb479"
 KIND = "ca-mb/mb479_total_credits_line_17"
 BASIC = "ca-mb/mb479_basic_credit_line_7"
 INPUTS: tuple[ArtifactKind[Any], ...] = (
-    MB479_BASIC_CREDIT_SPOUSE_LINE_9,
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
     MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
     MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
@@ -117,10 +120,11 @@ FORM = dedent("""\
     """)
 
 SALARIES = ["10000", "200000"]
-# One value per input, in INPUTS order, each alone: the credit it adds to the basic 195.00. The last
-# three are counts (2 disability claims is 226.00, 2 disabled dependants 124.00, 2 children 52.00).
+# One value per input, in INPUTS order, each alone: the credit it adds to the basic 195.00. The
+# first is the T1's yes answer (line 9, 195.00); the last three are counts (2 disability claims is
+# 226.00, 2 disabled dependants 124.00, 2 children 52.00).
 ALONE = [
-    ("195", "390.00"),
+    ("1", "390.00"),
     ("2", "421.00"),
     ("2", "319.00"),
     ("2", "247.00"),
@@ -207,10 +211,10 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    # Four inputs of line 17, line 16 of MB428 and line 9 (again) read as 0.00 by line 13, and three
-    # more of the lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22
-    # sum, line 21 in the line 28 subtraction).
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 9
+    # Three inputs of line 17, line 16 of MB428 read as 0.00 by line 13, and three more of the
+    # lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22 sum, line 21
+    # in the line 28 subtraction).
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 7
 
 
 @pytest.mark.parametrize(
@@ -229,7 +233,7 @@ def test_line_13_is_0_when_the_spouse_basic_credit_of_line_9_is_claimed(tmp_path
     sheet = _sheet(
         tmp_path,
         Artifact(manitoba_kinds().kind(LINE_16), D("9134")),
-        Artifact(MB479_BASIC_CREDIT_SPOUSE_LINE_9, D("195")),
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
     )
 
     assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D("0.00")
@@ -241,7 +245,7 @@ def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> No
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 8
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 6
 
 
 def _part() -> dict[str, Any]:

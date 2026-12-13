@@ -36,6 +36,9 @@ IDENTIFIER = "ca-qc/solidarity_housing_multiple_amount_per_occupant"
         ({"occupants": 3}, "302.00"),
         ({"occupants": 4}, "226.50"),
         ({"occupants": 7}, "129.43"),
+        # A partner shares 906 x 2 among the occupants, the quotient rounded once (not 2 x 82.36).
+        ({"spouse": 1, "occupants": 3}, "604.00"),
+        ({"spouse": 1, "occupants": 11}, "164.73"),
     ],
 )
 def test_housing_multiple_amount_per_occupant_is_the_printed_figure(
@@ -62,7 +65,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
-            "amount": "ca-qc/solidarity_housing_multiple_amount",
+            "amount": "ca-qc/solidarity_housing_multiple_amount_for_household",
             "count": "ca-qc/solidarity_occupants_lines_33_36",
         },
         "blank": {"count": "1"},

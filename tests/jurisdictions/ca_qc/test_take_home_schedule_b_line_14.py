@@ -45,7 +45,10 @@ def test_line_14_adds_the_partner_net_income_to_line_10(
     given = (
         ()
         if partner is None
-        else (Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)),)
+        else (
+            Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)),
+            Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        )
     )
     value = schedule_b_sheet(take_home_service, salary, EXPORTS, PARTS, *given).get(
         SCHEDULE_B_LINE_14

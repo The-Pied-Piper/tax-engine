@@ -36,6 +36,8 @@ IDENTIFIER = "ca-qc/solidarity_maximum_before_reduction"
         ({"tenant": 1}, "1109.00"),
         ({"tenant": 1, "occupants": 3}, "665.00"),
         ({"alone": 1, "tenant": 1, "occupants": 4}, "761.50"),
+        # A partner, a tenant, two children and one in shared custody: 726 + 906 + 2 x 158 + 79.
+        ({"spouse": 1, "tenant": 1, "children": 2, "shared_children": 1}, "2027.00"),
     ],
 )
 def test_maximum_before_reduction_is_the_printed_figure(
@@ -62,7 +64,11 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
-            "parts": ["ca-qc/solidarity_qst_component_amount", "ca-qc/solidarity_housing_amount"]
+            "parts": [
+                "ca-qc/solidarity_qst_component_amount",
+                "ca-qc/solidarity_housing_amount",
+                "ca-qc/solidarity_housing_child_supplement_claimed",
+            ]
         },
         "produces": {"output": IDENTIFIER},
     }

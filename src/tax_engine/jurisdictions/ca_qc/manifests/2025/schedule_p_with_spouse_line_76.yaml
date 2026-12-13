@@ -1,0 +1,18 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 76: "Multiply line 72 by line 74 or line 75 (as
+# applicable)." Line 74 is the chosen rate (schedule_p_with_spouse_line_74.yaml); line 75 does not apply
+# (column 2 is left out). Rounded half-up to the cent (`ca-qc/cent_rounding`). The form prints no
+# label for the line, so the step is untitled.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/multiply_by_rate
+    reference: "76 section 1"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      base: ca-qc/schedule_p_with_spouse_income_over_exempt_line_72
+      rate: ca-qc/schedule_p_with_spouse_rate_line_74
+    produces:
+      output: ca-qc/schedule_p_with_spouse_before_reduction_line_76

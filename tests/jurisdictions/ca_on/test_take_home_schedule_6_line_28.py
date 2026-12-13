@@ -43,6 +43,8 @@ PARTS = (
     "schedule_6_line_5.yaml",
     "schedule_6_line_5_column_2_inputs.yaml",
     "schedule_6_line_5_column_2.yaml",
+    "schedule_6_line_38101_inputs.yaml",
+    "schedule_6_line_38101.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_line_6.yaml",
     "schedule_6_line_7.yaml",

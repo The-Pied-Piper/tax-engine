@@ -1,18 +1,33 @@
-# Form NS428 (Nova Scotia Tax, CRA 5003-C) line 74 "Add lines 71 to 73. (maximum $600)". One
-# core/capped_amount step: the basic reduction (line 71) not above the printed maximum, the
-# `ca-ns/low_income_reduction_maximum` dataset ($600). Lines 72 and 73 are deferred, so the base is
-# line 71 alone. Line 76 adds line 75 to this line (ns428_line_76.yaml); line 78 "Amount from line
-# 76" is a copy with no step of its own (owner ruling, 18 Nov 2026). The form prints no title for
-# the line, so the step has none.
+# Form NS428 (Nova Scotia Tax, CRA 5003-C) line 74 "Add lines 71 to 73. (maximum $600)". Two steps,
+# as line 13 is built: core/sum adds line 71 (`ca-ns/low_income_reduction_basic`), line 72 and
+# line 73, each 0.00 where there is no partner or eligible dependant, rounded half-up to
+# the cent through ca-ns/cent_rounding; then core/capped_amount holds that sum to the printed maximum,
+# the `ca-ns/low_income_reduction_maximum` dataset ($600). The line's reference is on the final step
+# only. Line 76 adds line 75 to this line (ns428_line_76.yaml); line 78 "Amount from line 76" is a
+# copy with no step of its own (owner ruling, 18 Nov 2026). The form prints no title for the line, so
+# the final step has none; the sum is not a line of the form and has a plain-words title, which the
+# line's trace names it by.
 form:
   name: ca-ns/ns428
 capabilities:
+  - name: core/sum
+    title: "Lines 71 to 73 added"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      parts:
+        - ca-ns/low_income_reduction_basic
+        - ca-ns/ns428_low_income_reduction_spouse_line_72
+        - ca-ns/ns428_low_income_reduction_dependant_line_73
+    produces:
+      output: ca-ns/ns428_low_income_reduction_line_74_before_maximum
   - name: core/capped_amount
     reference: "74"
     unit: ca/cad
     params:
       cap: ca-ns/low_income_reduction_maximum
     consumes:
-      base: ca-ns/low_income_reduction_basic
+      base: ca-ns/ns428_low_income_reduction_line_74_before_maximum
     produces:
       output: ca-ns/ns428_low_income_reduction_line_74

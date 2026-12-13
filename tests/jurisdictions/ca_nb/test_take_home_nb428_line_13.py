@@ -20,6 +20,7 @@ from collections.abc import Iterator
 from decimal import Decimal
 from pathlib import Path
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
@@ -102,10 +103,15 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 
 def _value(tmp_path: Path, partner: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if partner is not None:
         given.append(
             Artifact(new_brunswick_kinds().kind("ca/spouse_net_income_line_4"), D(partner))
+        )
+        given.append(
+            Artifact(
+                new_brunswick_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1
+            )
         )
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(given))

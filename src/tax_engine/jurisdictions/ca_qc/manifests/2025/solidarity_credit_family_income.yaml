@@ -1,10 +1,17 @@
-# Solidarity tax credit, the family income: TP-1 line 275, "Net income" (Schedule D reads it as
-# the income the credit is reduced from; Revenu Quebec "Calculation of the Credit"). Line 275 is
-# the export of the TP-1 net income form, which another form reads only as a record list
+# Solidarity tax credit, the family income: TP-1 line 275, "Net income", plus the partner's.
+# Schedule D reduces the credit from "line 275 of your return plus, if you had a spouse, line 275
+# of your spouse's return" (Revenu Quebec "Calculation of the Credit"). Line 275 is the export of
+# the TP-1 net income form, which another form reads only as a record list
 # (`ca-qc/tp1_net_income.tp1_net_income_line_275`), so core/record_total totals it, as Schedule P
-# line 10 reads line 101. Rounding is none: core/record_total never rounds. The credit is for the
-# payment period July 2026 to June 2027, from the 2025 return. The form prints no line for this
-# figure, so the step has no reference or title.
+# line 10 reads line 101. The partner's net income is the figure Schedule 5 line 4 asks for
+# (`ca/schedule_5.spouse_net_income_line_4`), totalled the way Schedule B line 12 reads it, a
+# blank read as 0; it is signed. TP-1 line 275 is floored per person on its own return, so the
+# partner's figure is floored at 0 alone (a loss adds 0). The partner's income counts only when
+# Schedule D line 40 "On December 31, 2025, were you living with your spouse?"
+# (`ca-qc/solidarity_spouse`) is yes, so core/times_count multiplies the floored figure by that
+# count. The claimed figure is then added to line 275, with no floor on the total, rounded half-up
+# to the cent. The credit is for the payment period July 2026 to June 2027, from the 2025 return.
+# The form prints no line for these figures, so no step has a reference or title.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
@@ -12,5 +19,42 @@ capabilities:
     unit: ca/cad
     consumes:
       records: ca-qc/tp1_net_income.tp1_net_income_line_275
+    produces:
+      output: ca-qc/solidarity_net_income_line_275
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4
+    blank:
+      records:
+        ca/spouse_net_income_line_4: "0"
+    produces:
+      output: ca-qc/solidarity_spouse_net_income
+  - name: core/sum_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/solidarity_spouse_net_income
+    produces:
+      output: ca-qc/solidarity_spouse_net_income_line_275
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/solidarity_spouse_net_income_line_275
+      count: ca-qc/solidarity_spouse
+    produces:
+      output: ca-qc/solidarity_spouse_net_income_claimed
+  - name: core/sum
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/solidarity_net_income_line_275
+        - ca-qc/solidarity_spouse_net_income_claimed
     produces:
       output: ca-qc/solidarity_family_income

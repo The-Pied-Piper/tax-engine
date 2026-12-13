@@ -1,7 +1,7 @@
 # Schedule P (TP-1.D.P-V, 2025-12) Part F "Tax credits respecting the work premium", line 90: "Add
-# lines 88 and 89. Carry the result to line 456 of your return." Line 88 ("Amount from line 60") and
-# line 89 ("Amount from line 87") are copies and have no step: the step reads line 60 and line 87
-# directly. One core/sum, rounded half-up to the cent (`ca-qc/cent_rounding`).
+# lines 88 and 89. Carry the result to line 456 of your return." Line 88 ("Amount from line 60") is a copy and has no step:
+# the step reads line 60 directly. Line 89 ("Amount from line 87") is the step of schedule_p_line_89.yaml,
+# which chooses the section of Part E the filer completes. One core/sum, rounded half-up to the cent (`ca-qc/cent_rounding`).
 #
 # The guide's "Basic requirements" for line 456 (TP-1.G-V, 2025-12): "You were born before January 1,
 # 2008 (or you were born after December 31, 2007, and one of the following applies to your situation:
@@ -34,7 +34,7 @@ capabilities:
     consumes:
       parts:
         - ca-qc/schedule_p_supplement_line_60
-        - ca-qc/schedule_p_work_premium_line_87
+        - ca-qc/schedule_p_work_premium_line_89
     produces:
       output: ca-qc/schedule_p_tax_credits_before_age_test
   - name: core/times_count

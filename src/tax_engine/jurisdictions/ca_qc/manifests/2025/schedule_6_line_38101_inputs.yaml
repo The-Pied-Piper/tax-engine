@@ -1,0 +1,13 @@
+# Schedule 6 (5005-S6, 2025) line 38101's input, the eligible spouse answer. Step 2 prints: "Line
+# 38101: Do you have an eligible spouse? 1 Yes or 2 No". An eligible spouse is narrower than a spouse
+# or common-law partner, so the answer is its own input, a count, 1 for yes and 0 for no. A caller who
+# gives none gets the T1's spouse or common-law partner answer (schedule_6_eligible_spouse.yaml).
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_eligible_spouse_line_38101
+    title: "Do you have an eligible spouse? (1 for yes, 0 for no)"
+    reference: "38101"
+    required: false
+    default: null
+    basis: "Line 38101: Do you have an eligible spouse? 1 Yes or 2 No"

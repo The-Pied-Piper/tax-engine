@@ -41,6 +41,33 @@ SOLIDARITY_HOUSING_MULTIPLE_AMOUNT = AmountKind.declare(
 2027): the printed figure before the division by the number of owners, tenants or subtenants (note
 2), claimed whole."""
 
+SOLIDARITY_QST_SPOUSE_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_qst_spouse_amount", non_negative=True
+)
+"""Solidarity tax credit, QST component, spouse amount ("montant pour conjoint" 363, Table C.9 of
+fiche 110201, July 2026 to June 2027): the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_COUPLE_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_couple_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, basic housing amount for a couple ("montant de base
+pour frais de logement, pour un couple", 906, Table C.9 of fiche 110201, July 2026 to June 2027):
+the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, supplement for a child ("supplément pour enfant, enfant
+ne faisant pas l'objet d'une garde partagée", 158, Table C.9 of fiche 110201, July 2026 to June
+2027): the printed figure, claimed whole."""
+
+SOLIDARITY_HOUSING_SHARED_CUSTODY_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_shared_custody_child_amount", non_negative=True
+)
+"""Solidarity tax credit, housing component, supplement for a child in shared custody ("supplément
+pour enfant, enfant faisant l'objet d'une garde partagée", 79, Table C.9 of fiche 110201, July 2026
+to June 2027): the printed figure, claimed whole."""
+
 SOLIDARITY_REDUCTION_THRESHOLD = AmountKind.declare(
     CATALOG, "solidarity_reduction_threshold", non_negative=True
 )
@@ -1832,13 +1859,33 @@ CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
 dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
 19, 21 and 24 choose by it."""
 
+CWB_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "cwb_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner, as Schedule 6 (5005-S6) reads it before line 38101: the T1
+identification form's checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`, 1 or 0, never blank. Not a line of the form."""
+
+CWB_ELIGIBLE_SPOUSE_LINE_38101 = CountKind.declare(
+    CATALOG, "cwb_eligible_spouse_line_38101", non_negative=True
+)
+"""Eligible spouse answer, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse? 1 Yes or
+2 No": 1 for yes, 0 for no, read as the spouse or common-law partner answer when the caller gives
+none."""
+
+CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
+    CATALOG, "cwb_eligible_spouse_checked_line_38101", non_negative=True
+)
+"""Eligible spouse answer, checked, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse?
+1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
-spouse? 1 Yes or 2 No"): the T1 identification form's checked answer to the spouse or common-law
-partner on December 31 question
-(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
-`core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. Lines
-17, 19, 21 and 24 choose by it; not a line of the form."""
+spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
+(`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
+(`ca-qc/cwb_eligible_spouse_checked_line_38101`), else 0, never blank. Lines 17, 19, 21 and 24
+choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income
@@ -1979,8 +2026,8 @@ income, an optional input, 0 when left out."""
 
 CWB_SPOUSE_NET_INCOME_LINE_7 = AmountKind.declare(CATALOG, "cwb_spouse_net_income_line_7")
 """Schedule 6 (5005-S6) line 7, column 2 "Your eligible spouse": the partner's net income Schedule 5
-line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when the
-filer gave none. Signed, as the form prints no floor."""
+line 4 asks for (`ca/schedule_5.spouse_net_income_line_4_if_spouse`), the same figure, read as 0
+when the filer gave none. Signed, as the form prints no floor."""
 
 CWB_SPOUSE_NET_INCOME_TOTAL_LINE_10 = AmountKind.declare(
     CATALOG, "cwb_spouse_net_income_total_line_10"
@@ -2301,6 +2348,188 @@ SCHEDULE_P_WORK_PREMIUM_RATE_LINE_74 = AmountKind.declare(
 """Work premium rate, Schedule P Part E, section 2, line 74 "If you designated a child on line 50,
 enter 30%. Otherwise, enter 11.6%.": the 30% when the checked answer of line 50 is yes, else the
 11.6%. Line 76 multiplies line 72 by it."""
+
+SCHEDULE_P_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "schedule_p_spouse_on_december_31", non_negative=True
+)
+"""Had a spouse on December 31, as Schedule P reads it (the "Your spouse on December 31, 2025"
+column and Part E, section 1 "Individual with a spouse on December 31, 2025"): the T1 identification
+form's checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`: 1 or 0, never blank because that answer reads as 0 when left out. The
+spouse lines and Part E choose by it; not a line of the form."""
+
+SCHEDULE_P_SPOUSE_LINE_30 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_30")
+"""Schedule P line 30, "Amount from line 101 of your return, plus the amount from line 105 if it is
+positive, minus the amount from box 211 of your RL-1 slip", column "Your spouse on December 31,
+2025": the figure of the spouse's return, as the caller gives it; blank when the caller has none,
+and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_32 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_32")
+"""Schedule P line 32, "Amount from line 107 of the return", column "Your spouse on December 31,
+2025": the spouse's line 107, as the caller gives it; blank when the caller has none, and the lines
+that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_33 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_33")
+"""Schedule P line 33, "Net amount of research grants", column "Your spouse on December 31, 2025":
+the spouse's net research grants, as the caller gives it; blank when the caller has none, and the
+lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_34 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_34", non_negative=True
+)
+"""Schedule P line 34, "Total of lines 22 through 26.1 of Schedule L. Do not include losses.",
+column "Your spouse on December 31, 2025": the spouse's figure, as the caller gives it; blank when
+the caller has none, and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_35 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_35")
+"""Schedule P line 35, "Wage Earner Protection Program (WEPP) payments", column "Your spouse on
+December 31, 2025": the spouse's payments, as the caller gives it; blank when the caller has none,
+and the lines that add or subtract it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_42 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_42", non_negative=True
+)
+"""Schedule P line 42, "Amount included in one of the above sources of income and entitling you to a
+deduction on line 293 of your return", column "Your spouse on December 31, 2025": the spouse's
+amount, as the caller gives it; blank when the caller has none, and the lines that add or subtract
+it read it as 0."""
+
+SCHEDULE_P_SPOUSE_LINE_38 = AmountKind.declare(CATALOG, "schedule_p_spouse_line_38")
+"""Schedule P line 38, "Add lines 10 through 15 and, if applicable, lines 30 through 35", column
+"Your spouse on December 31, 2025": the sum of lines 30, 32, 33, 34 and 35, rounded half-up to the
+cent."""
+
+SCHEDULE_P_SPOUSE_WORK_INCOME_ENTERED_LINE_49 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_work_income_entered_line_49"
+)
+"""Schedule P line 49, "Subtract line 22 from line 18 and, if applicable, subtract line 42 from line
+38. Work income", column "Your spouse on December 31, 2025": line 38 less line 42, rounded half-up
+to the cent. The form prints no floor. Counted only for a filer who had a spouse
+(`ca-qc/schedule_p_spouse_work_income_line_49`)."""
+
+SCHEDULE_P_SPOUSE_WORK_INCOME_LINE_49 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_work_income_line_49"
+)
+"""Schedule P line 49, "Work income", column "Your spouse on December 31, 2025": the spouse's work
+income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the cent.
+Signed. Not a line of the form."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_entered_line_53"
+)
+"""Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)",
+as the caller gives it: the partner's net income Schedule 5 line 4 asks for
+(`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
+loss is allowed. Not a line of the form."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53"
+)
+"""Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)":
+the partner's net income for a filer who had a spouse on December 31, 0 for one without, rounded
+half-up to the cent. Signed."""
+
+SCHEDULE_P_FAMILY_INCOME_LINE_54 = AmountKind.declare(CATALOG, "schedule_p_family_income_line_54")
+"""Schedule P Part C line 54, "Add lines 52 and 53", "Family income", rounded half-up to the cent.
+Signed, as the partner's net income may be a loss."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_64 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_64")
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 64, "Add lines 29 and 49": the work income of the filer and of the spouse, rounded
+half-up to the cent. Signed, as line 29 prints no floor."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_CEILING_LINE_66 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_ceiling_line_66", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 66: the printed 19,534, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_LINE_68 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_line_68"
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 68, "Amount from line 64 or line 66, whichever is less": the work income of line 64
+up to 19,534."""
+
+SCHEDULE_P_WITH_SPOUSE_EXEMPT_AMOUNT_LINE_70 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_exempt_amount_line_70", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 70: the printed 3,600, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_INCOME_OVER_EXEMPT_LINE_72 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_income_over_exempt_line_72", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 72, "Subtract line 70 from line 68. If the result is negative, enter 0", rounded
+half-up to the cent."""
+
+SCHEDULE_P_WORK_PREMIUM_RATE_DESIGNATED_CHILD_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_p_work_premium_rate_designated_child_with_spouse", non_negative=True
+)
+"""Work premium rate with a spouse and a designated child, Schedule P Part E, section 1, line 74 "If
+you designated a child on line 50, enter 25%. Otherwise, enter 11.6%.": the printed 25%, read as a
+rate; line 74 chooses it when the checked answer of line 50 is yes."""
+
+SCHEDULE_P_WITH_SPOUSE_RATE_LINE_74 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_rate_line_74", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 74 "If you designated a child on line 50, enter 25%. Otherwise, enter 11.6%.": the
+25% when the checked answer of line 50 is yes, else the 11.6%
+(`ca-qc/schedule_p_work_premium_rate_no_designated_child`). Line 76 multiplies line 72 by it."""
+
+SCHEDULE_P_WITH_SPOUSE_BEFORE_REDUCTION_LINE_76 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_before_reduction_line_76", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 76, "Multiply line 72 by line 74 or line 75 (as applicable)": the work premium before
+the family-income reduction, rounded half-up to the cent."""
+
+SCHEDULE_P_WITH_SPOUSE_REDUCTION_THRESHOLD_LINE_80 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_reduction_threshold_line_80", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 80: the printed 19,534, claimed whole."""
+
+SCHEDULE_P_WITH_SPOUSE_FAMILY_INCOME_OVER_THRESHOLD_LINE_82 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_family_income_over_threshold_line_82", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 82, "Subtract line 80 from line 78. If the result is negative, enter 0", rounded
+half-up to the cent. Line 78 is "Amount from line 54", a copy with no step."""
+
+SCHEDULE_P_WITH_SPOUSE_REDUCTION_LINE_83 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_reduction_line_83", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 83, "Multiply line 82 by 10%": the reduction of the work premium by family income,
+rounded half-up to the cent."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_84 = AmountKind.declare(
+    CATALOG, "schedule_p_with_spouse_line_84", non_negative=True
+)
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 84, "Subtract line 83 from line 76. If the result is negative, enter 0", the work
+premium after the reduction, rounded half-up to the cent. Line 85 ("Amount from line 84 in column 1
+or column 2, whichever is greater") is this figure, as column 2 is left out."""
+
+SCHEDULE_P_SPOUSE_LINE_89_LINE_86 = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_line_89_line_86", non_negative=True
+)
+"""Schedule P Part E, section 1, line 86, "Amount on line 89 of your spouse's Schedule P (spouse on
+December 31, 2025)", as the caller gives it: a figure of the spouse's return, so an optional input;
+blank when the caller has none, and line 87 reads it as 0."""
+
+SCHEDULE_P_WITH_SPOUSE_LINE_87 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_87")
+"""Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
+premium", line 87, "Subtract line 86 from line 85. Carry the result to line 89 below.", rounded
+half-up to the cent. The form prints no floor."""
+
+SCHEDULE_P_WORK_PREMIUM_LINE_89 = AmountKind.declare(CATALOG, "schedule_p_work_premium_line_89")
+"""Schedule P Part F line 89, "Amount from line 87": line 87 of Part E, section 1 for a filer who
+had a spouse on December 31, else line 87 of section 2 (`ca-qc/schedule_p_work_premium_line_87`)."""
 
 EI_OVERPAYMENT_LINE_157 = AmountKind.declare(CATALOG, "ei_overpayment_line_157", non_negative=True)
 """Employment insurance (EI) overpayment, 5005-R line 157 and line 45000: the T2204 line 15 amount
@@ -3271,6 +3500,15 @@ SOLIDARITY_TENANT_OR_OWNER_LINES_32_36 = CountKind.declare(
 2025) or lines 35 and 36 (owner): 1 when the filer was a tenant, a subtenant or an owner, 0 when
 neither, read as 0 when the caller gives no answer."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?": 1 for yes, 0 for no, read as 0 when the caller gives no answer.
+
+Not triggered: a spouse's own tenancy or ownership (Part B, lines 44 to 52) has no answer of its
+own, the tenant or owner answer covers either spouse."""
+
 SOLIDARITY_OCCUPANTS_LINES_33_36 = CountKind.declare(
     CATALOG, "solidarity_occupants_lines_33_36", non_negative=True
 )
@@ -3308,6 +3546,106 @@ SOLIDARITY_HOUSING_AMOUNT = AmountKind.declare(
 )
 """Solidarity tax credit, housing component amount (fiche 110201, Table C.9): the basic housing
 amount when the filer is a tenant, a subtenant or an owner, 0 otherwise."""
+
+SOLIDARITY_NET_INCOME_LINE_275 = AmountKind.declare(
+    CATALOG, "solidarity_net_income_line_275", non_negative=True
+)
+"""Solidarity tax credit, family income, the filer's own part: TP-1 line 275 "Net income", read from
+the export of the TP-1 net income form (core/record_total) and added to the partner's net income."""
+
+SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
+    CATALOG, "solidarity_spouse_net_income", non_negative=False
+)
+"""Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
+return" (if you had a spouse), the figure Schedule 5 line 4 asks for, read as 0 when the caller
+gives none. Signed here; the next step floors it at 0."""
+
+SOLIDARITY_SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
+    CATALOG, "solidarity_spouse_net_income_line_275", non_negative=True
+)
+"""Solidarity tax credit, family income, the partner's part floored: Schedule D "line 275 of your
+spouse's return" (if you had a spouse): the partner's net income floored at 0, as line 275 is on the
+partner's own return, so a loss adds 0 to the family income.
+
+Not triggered: no floor on the sum of the two figures."""
+
+SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED = AmountKind.declare(
+    CATALOG, "solidarity_spouse_net_income_claimed", non_negative=True
+)
+"""Solidarity tax credit, family income, the partner's part counted: Schedule D "line 275 of your
+spouse's return" (if you had a spouse): the partner's floored net income
+(`ca-qc/solidarity_spouse_net_income_line_275`) when line 40 is yes, 0 otherwise.
+
+Not triggered: no floor on the sum with the filer's own line 275."""
+
+SOLIDARITY_CHILDREN = CountKind.declare(CATALOG, "solidarity_children", non_negative=True)
+"""Solidarity tax credit answer, Schedule D page 1 "the number of children under 18 for whom you or
+your spouse received the Family Allowance" (information from Retraite Quebec), the children not in
+shared custody: the form prints no line for it, so the answer has no reference; read as 0 when the
+caller gives none."""
+
+SOLIDARITY_SHARED_CUSTODY_CHILDREN = CountKind.declare(
+    CATALOG, "solidarity_shared_custody_children", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D page 1 "the number of children under 18 for whom you or
+your spouse received the Family Allowance", the children in shared custody, none of them counted in
+`ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
+0 when the caller gives none."""
+
+SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
+"""Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+
+SOLIDARITY_QST_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "solidarity_qst_spouse_amount_claimed", non_negative=True
+)
+"""Solidarity tax credit, spouse amount claimed (fiche 110201, Table C.9): the QST spouse amount
+when the filer lived with a spouse, 0 otherwise."""
+
+SOLIDARITY_HOUSING_MULTIPLE_AMOUNT_FOR_SPOUSE = AmountKind.declare(
+    CATALOG, "solidarity_housing_multiple_amount_for_spouse", non_negative=True
+)
+"""Solidarity tax credit, housing amount for multiple owners or tenants, the partner's share
+(fiche 110201, Table C.9): a further multiple amount when the filer lived with a spouse, 0
+otherwise."""
+
+SOLIDARITY_HOUSING_MULTIPLE_AMOUNT_FOR_HOUSEHOLD = AmountKind.declare(
+    CATALOG, "solidarity_housing_multiple_amount_for_household", non_negative=True
+)
+"""Solidarity tax credit, housing amount for multiple owners or tenants, for the household (fiche
+110201, Table C.9): the multiple amount, twice when the filer lived with a spouse, before the
+division by the number of owners or tenants."""
+
+SOLIDARITY_HOUSING_UNSHARED_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_unshared_amount", non_negative=True
+)
+"""Solidarity tax credit, basic housing amount when it is not shared (fiche 110201, Table C.9): the
+single amount, or the couple amount when the filer lived with a spouse."""
+
+SOLIDARITY_HOUSING_CHILDREN_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_children_amount", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for the children not in shared custody (fiche 110201,
+Table C.9): the child amount times their number."""
+
+SOLIDARITY_HOUSING_SHARED_CUSTODY_CHILDREN_AMOUNT = AmountKind.declare(
+    CATALOG, "solidarity_housing_shared_custody_children_amount", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for the children in shared custody (fiche 110201, Table
+C.9): the shared-custody child amount times their number."""
+
+SOLIDARITY_HOUSING_CHILD_SUPPLEMENT = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_supplement", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for children (fiche 110201, Table C.9): the two child
+supplements added."""
+
+SOLIDARITY_HOUSING_CHILD_SUPPLEMENT_CLAIMED = AmountKind.declare(
+    CATALOG, "solidarity_housing_child_supplement_claimed", non_negative=True
+)
+"""Solidarity tax credit, housing supplement for children claimed (fiche 110201, Table C.9): the
+supplement when the housing component is received, 0 otherwise."""
 TP1_TOTALS_LINE_432 = AmountKind.declare(CATALOG, "tp1_totals_line_432", non_negative=True)
 """TP-1 page 5 "Amount from line 432": a copy of the tax form's line 432, the income tax after
 credits. Produced by one core/record_total over the tax form's export (`tp1_totals_line_432.yaml`).

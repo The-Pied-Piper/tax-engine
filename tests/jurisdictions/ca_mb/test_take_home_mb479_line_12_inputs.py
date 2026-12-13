@@ -3,8 +3,9 @@
 Form MB479 (CRA 5007-TC, 5007-tc-25e.txt): "Line 9: Basic credit for spouse or common-law partner
 Claim $195", "Line 10: Age credit for spouse or common-law partner (if they were born in 1960 or
 earlier) Claim $113", "Line 11: Disability credit for spouse or common-law partner Claim $113".
-Each is the credit claimed. A salary-only caller claims none of them, so a request that leaves one
-out is read as blank, and the step of line 12 reads each blank as 0.
+Each is the credit claimed. A salary-only caller claims neither, so a request that leaves one out is
+read as blank, and the step of line 12 reads each blank as 0. Line 9 is built from the T1's spouse
+answer, not an input.
 
 The real part is loaded under a test-local header over the Manitoba package list of `support.py`.
 """
@@ -23,7 +24,6 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_mb.catalog import (
     MB479_AGE_CREDIT_SPOUSE_LINE_10,
-    MB479_BASIC_CREDIT_SPOUSE_LINE_9,
     MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
 )
 from tests.jurisdictions.ca_mb.support import (
@@ -46,12 +46,6 @@ capabilities: []
 """
 # (kind, identifier, reference, printed title), in the order of the form.
 LINES = [
-    (
-        MB479_BASIC_CREDIT_SPOUSE_LINE_9,
-        "ca-mb/mb479_basic_credit_spouse_line_9",
-        "9",
-        "Basic credit for spouse or common-law partner",
-    ),
     (
         MB479_AGE_CREDIT_SPOUSE_LINE_10,
         "ca-mb/mb479_age_credit_spouse_line_10",
@@ -92,7 +86,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_declares_only_the_three_spouse_credit_inputs() -> None:
+def test_the_part_declares_only_the_two_spouse_credit_inputs() -> None:
     part = _part()
 
     assert list(part) == ["form", "inputs"]

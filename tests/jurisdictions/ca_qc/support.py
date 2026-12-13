@@ -125,6 +125,21 @@ def schedule_6_parts() -> tuple[str, ...]:
     return tuple(sorted(path.name for path in MANIFEST.parent.glob("schedule_6*.yaml")))
 
 
+def schedule_p_spouse_parts() -> tuple[str, ...]:
+    """The Schedule P parts a filer with a spouse adds (the spouse column, family income, Part E
+    section 1 and line 89), with the T1 birth year parts that give the spouse answer."""
+    return (
+        "schedule_p_spouse.yaml",
+        *sorted(path.name for path in MANIFEST.parent.glob("schedule_p_spouse_line_*.yaml")),
+        "schedule_p_line_49.yaml",
+        "schedule_p_line_53.yaml",
+        "schedule_p_line_54.yaml",
+        *sorted(path.name for path in MANIFEST.parent.glob("schedule_p_with_spouse_line_*.yaml")),
+        "schedule_p_line_89.yaml",
+        *T1_BIRTH_YEAR_PARTS,
+    )
+
+
 def schedule_8_parts() -> tuple[str, ...]:
     """The file names of Quebec's own Schedule 8 (5005-S8, form `ca-qc/schedule_8`): the form
     declaration and every line part beside the manifest, in file-name order."""

@@ -10,6 +10,15 @@ $70,000 and $200,000, whose line 275 is 18,635.00, 67,915.00 and 197,506.00. The
 are hand-computed from the printed figures, not an official example: the credit is the maximum
 less the reduction (6% of the income over 43,195, or 3% when no housing component is received),
 and never less than the QST component less the 3% reduction.
+
+A partner and children (fiche 110201, Table C.9, QST "montant pour conjoint" 363, housing "pour un
+couple" 906, "supplément pour enfant" 158 and, in shared custody, 79; Schedule D: the family income
+is "line 275 of your return plus, if you had a spouse, line 275 of your spouse's return"). A tenant
+with a partner, two children and one child in shared custody, a salary of $70,000 (line 275 of
+67,915.00) and a partner net income of 5,000.50: the QST component is 363 + 363 = 726.00, the
+housing component 906 + 2 x 158 + 79 = 1,301.00, the maximum 2,027.00, the family income
+72,915.50, the income over 43,195 is 29,720.50, 6% of it 1,783.23, so the credit is 2,027.00 -
+1,783.23 = 243.77 (the QST component less 3% of it, 726.00 - 891.62, is below 0).
 """
 
 from __future__ import annotations
@@ -33,8 +42,11 @@ from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
     ALONE,
     ANSWERS_PART,
+    CHILDREN,
     FORM,
     OCCUPANTS,
+    SHARED_CUSTODY_CHILDREN,
+    SPOUSE_ANSWER,
     TENANT,
 )
 from tests.jurisdictions.ca_qc.support import quebec_kinds
@@ -77,15 +89,30 @@ def sheet(
     alone: int | None = None,
     tenant: int | None = None,
     occupants: int | None = None,
+    spouse: int | None = None,
+    children: int | None = None,
+    shared_children: int | None = None,
+    partner_income: str | None = None,
 ) -> Worksheet:
     """The solidarity credit sheet for a salary and the optional answers (a left-out answer takes
     its default)."""
     given: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
     ]
-    for name, answer in ((ALONE, alone), (TENANT, tenant), (OCCUPANTS, occupants)):
+    for name, answer in (
+        (ALONE, alone),
+        (TENANT, tenant),
+        (OCCUPANTS, occupants),
+        (SPOUSE_ANSWER, spouse),
+        (CHILDREN, children),
+        (SHARED_CUSTODY_CHILDREN, shared_children),
+    ):
         if answer is not None:
             given.append(Artifact(quebec_kinds().kind(name), answer))
+    if partner_income is not None:
+        given.append(
+            Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner_income))
+        )
     service = take_home_service(HEADER, FORM_PART, *PARTS)
     (worksheet,) = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given))
@@ -142,9 +169,27 @@ def test_alone_and_a_tenant_receive_the_three_components(
     ],
 )
 def test_the_answers_move_the_maximum_and_the_credit_at_a_low_income(
-    take_home_service: TakeHomeService, answers: dict[str, int], maximum: str, credit: str
+    take_home_service: TakeHomeService, answers: dict[str, Any], maximum: str, credit: str
 ) -> None:
     worksheet = sheet(take_home_service, "20000", **answers)
 
     assert str(worksheet.get(SOLIDARITY_MAXIMUM_BEFORE_REDUCTION).value) == maximum
     assert str(worksheet.get(SOLIDARITY_CREDIT_AFTER_REDUCTION).value) == credit
+
+
+def test_a_partner_and_children_move_the_family_income_the_maximum_and_the_credit(
+    take_home_service: TakeHomeService,
+) -> None:
+    worksheet = sheet(
+        take_home_service,
+        "70000",
+        tenant=1,
+        spouse=1,
+        children=2,
+        shared_children=1,
+        partner_income="5000.50",
+    )
+
+    assert str(worksheet.get(SOLIDARITY_FAMILY_INCOME).value) == "72915.50"
+    assert str(worksheet.get(SOLIDARITY_MAXIMUM_BEFORE_REDUCTION).value) == "2027.00"
+    assert str(worksheet.get(SOLIDARITY_CREDIT_AFTER_REDUCTION).value) == "243.77"

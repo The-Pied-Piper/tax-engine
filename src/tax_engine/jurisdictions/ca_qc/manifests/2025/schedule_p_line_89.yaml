@@ -1,0 +1,18 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part F line 89: "Amount from line 87". Part E has two sections and the filer
+# completes one: section 1 "Individual with a spouse on December 31, 2025" or section 2 "Individual
+# without a spouse". core/choose_by_count picks line 87 of section 1
+# (schedule_p_with_spouse_line_87.yaml) when the filer had a spouse
+# (`ca-qc/schedule_p_spouse_on_december_31`), else line 87 of section 2 (schedule_p_line_84.yaml).
+# Line 90 adds it to line 88.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/choose_by_count
+    reference: "89"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/schedule_p_spouse_on_december_31
+      when_none: ca-qc/schedule_p_work_premium_line_87
+      when_any: ca-qc/schedule_p_with_spouse_line_87
+    produces:
+      output: ca-qc/schedule_p_work_premium_line_89

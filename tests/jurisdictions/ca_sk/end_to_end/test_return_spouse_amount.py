@@ -22,6 +22,7 @@ is the one without a partner at $70,000 (0.3738) and $110,000 (0.3300), and at $
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -37,13 +38,15 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 SASKATCHEWAN = JurisdictionCode("CA-SK")
 PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 
 
 def _sheets(salary: str, partner: str | None) -> TaxCalculationResult:
     kinds = artifact_kinds()
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind(SPOUSE), 1))
     return build_tax_computation().compute(TaxCalculationRequest(SASKATCHEWAN, 2025, tuple(given)))
 
 
@@ -73,7 +76,7 @@ def test_the_partner_amount_reaches_line_20_and_the_total_payable(
 
 
 def _rates(salary: str, partner: str | None) -> tuple[Decimal, Decimal]:
-    inputs = {} if partner is None else {PARTNER: D(partner)}
+    inputs: dict[str, Decimal | int] = {} if partner is None else {PARTNER: D(partner), SPOUSE: 1}
     answer = build_take_home().compute(
         TakeHomeRequest(SASKATCHEWAN, 2025, D(salary), include_rates=True, inputs=inputs)
     )
@@ -96,7 +99,7 @@ def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes(
 ) -> None:
     assert _rates(salary, "0")[1] == D(with_partner)
     assert _rates(salary, None)[1] == D(without)
-    inputs = {PARTNER: D("0")}
+    inputs: dict[str, Decimal | int] = {PARTNER: D("0"), SPOUSE: 1}
     low = build_take_home().compute(TakeHomeRequest(SASKATCHEWAN, 2025, D(salary), inputs=inputs))
     high = build_take_home().compute(
         TakeHomeRequest(SASKATCHEWAN, 2025, D(salary) + 100, inputs=inputs)

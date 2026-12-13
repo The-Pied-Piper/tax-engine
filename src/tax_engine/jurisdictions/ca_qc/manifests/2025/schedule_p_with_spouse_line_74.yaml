@@ -1,0 +1,25 @@
+# Schedule P (TP-1.D.P-V, 2025-12) Part E, section 1 "Individual with a spouse on December 31,
+# 2025", column 1 "Work premium", line 74: "If you designated a child on line 50,
+# enter 25%. Otherwise, enter 11.6%." The printed 25% is a dataset figure read as a rate by
+# core/rate_figure (`ca-qc/work_premium_rate_designated_child_with_spouse`); the 11.6% is the rate step of
+# section 2 (schedule_p_line_74.yaml, `ca-qc/work_premium_rate`). core/choose_by_count picks the 25%
+# when the checked answer of line 50 is 1, else the 11.6%. Line 76 multiplies line 72 by it.
+form:
+  name: ca-qc/schedule_p
+capabilities:
+  - name: core/rate_figure
+    title: "Rate with a designated child, spouse"
+    unit: core/percent
+    params:
+      rate: ca-qc/work_premium_rate_designated_child_with_spouse
+    produces:
+      output: ca-qc/schedule_p_work_premium_rate_designated_child_with_spouse
+  - name: core/choose_by_count
+    reference: "74 section 1"
+    unit: core/percent
+    consumes:
+      count: ca-qc/schedule_p_designated_child_checked_line_50
+      when_none: ca-qc/schedule_p_work_premium_rate_no_designated_child
+      when_any: ca-qc/schedule_p_work_premium_rate_designated_child_with_spouse
+    produces:
+      output: ca-qc/schedule_p_with_spouse_rate_line_74

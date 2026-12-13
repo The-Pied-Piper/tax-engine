@@ -20,6 +20,7 @@ from tax_engine.domain.worksheet import Worksheet
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_c_support import PART_A, PART_C
 from tests.jurisdictions.ca_qc.schedule_k_part_d_support import PART_B, PART_D
+from tests.jurisdictions.ca_qc.support import schedule_p_spouse_parts
 from tests.jurisdictions.ca_qc.tp1_net_income_support import HEADER, slip_artifacts
 from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_413_CHAIN, LINE_414_PARTS
 
@@ -105,6 +106,7 @@ SCHEDULE_P_PARTS = (
     "schedule_p_line_83.yaml",
     "schedule_p_line_84.yaml",
     "schedule_p_line_90.yaml",
+    *schedule_p_spouse_parts(),
 )
 # Every part the chain over lines 432, 446, 447 and 456 needs besides the totals parts under test;
 # a part shared by two forms is listed once.
