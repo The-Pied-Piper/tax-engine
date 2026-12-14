@@ -5,8 +5,8 @@
 # December 31, 2017, you cannot claim your unused tuition and education amounts." and "If you resided in
 # Ontario on December 31, 2017, but were not resident in Ontario on the last day of any year since
 # 2021, your unused Ontario tuition and education amounts balance will be zero.") are conditions on the
-# amount on the notice of assessment, which already is 0 in those cases, so the filer enters line 1 as
-# the notice states it and the schedule takes no residency input of its own.
+# claim. The schedule has no residency line, so none is built: the filer enters line 1 as the notice of
+# assessment states it, and the engine does not check residency.
 form:
   name: ca-on/on_s11
 inputs:
