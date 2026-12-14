@@ -1,0 +1,14 @@
+# Form ON428 (2025, CRA 5006-c-25e) line 33 and line 58560: "Your unused tuition and education amounts
+# (attach Schedule ON(S11))". Schedule ON(S11) line 5 says to enter its amount on line 58560, so the
+# step is a record total over that export (`ca-on/on_s11.on_s11_amount_claimed_line_5`). Line 35 adds it.
+form:
+  name: ca-on/on428_tax
+capabilities:
+  - name: core/record_total
+    title: "Your unused tuition and education amounts"
+    reference: "33"
+    unit: ca/cad
+    consumes:
+      records: ca-on/on_s11.on_s11_amount_claimed_line_5
+    produces:
+      output: ca-on/on428_unused_tuition_line_33

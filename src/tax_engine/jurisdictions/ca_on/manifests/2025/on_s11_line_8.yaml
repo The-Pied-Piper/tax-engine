@@ -1,0 +1,18 @@
+# Schedule ON(S11) (CRA 5006-s11-25e), carryforward section. Line 6 is a copy of line 1 and line 7 a
+# copy of line 5, so they have no steps of their own. "Line 8: Line 6 minus line 7 Unused provincial
+# tuition and education amounts available to carry forward to a future year =" is line 1 minus line 5.
+# Line 5 is at most line 1, so the difference is never negative.
+form:
+  name: ca-on/on_s11
+capabilities:
+  - name: core/subtract
+    title: "Unused provincial tuition and education amounts available to carry forward to a future year"
+    reference: "8"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/on_s11_unused_amounts_line_1
+      less: ca-on/on_s11_amount_claimed_line_5
+    produces:
+      output: ca-on/on_s11_carry_forward_line_8

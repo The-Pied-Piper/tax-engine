@@ -1,0 +1,14 @@
+# Schedule ON(S11) Ontario Tuition and Education Amounts 2025 (CRA 5006-s11-25e). This part names the
+# form and its exports; line parts carry capabilities. Exports: line 5, the unused Ontario tuition and
+# education amounts claimed for 2025 (`ca-on/on_s11_amount_claimed_line_5`), which line 5 says to enter
+# on line 58560 of Form ON428 (line 33, read by `ca-on/on428_tax`), and line 8, the amount available to
+# carry forward (`ca-on/on_s11_carry_forward_line_8`). The schedule reads lines 8 and 31 of the first
+# part of Form ON428 (`ca-on/on428`), which is why that form is split in two.
+form:
+  name: ca-on/on_s11
+  title: "Schedule ON(S11): Ontario Tuition and Education Amounts"
+  required: true
+  exports:
+    - ca-on/on_s11_amount_claimed_line_5
+    - ca-on/on_s11_carry_forward_line_8
+capabilities: []

@@ -185,6 +185,54 @@ ON428_STUDENT_LOAN_INTEREST_LINE_32 = AmountKind.declare(
 loans (amount from line 31900 of your return)": a record total of the T1's export
 (`ca/student_loan_interest_line_31900`), 0 for a salary-only caller."""
 
+ON428_UNUSED_TUITION_LINE_33 = AmountKind.declare(
+    CATALOG, "on428_unused_tuition_line_33", non_negative=True
+)
+"""Your unused tuition and education amounts, ON428 line 33 (line 58560) "Your unused tuition and
+education amounts (attach Schedule ON(S11))": a record total of Schedule ON(S11) line 5."""
+
+ON_S11_UNUSED_AMOUNTS_LINE_1 = AmountKind.declare(
+    CATALOG, "on_s11_unused_amounts_line_1", non_negative=True
+)
+"""Schedule ON(S11) line 1 "Enter your unused Ontario tuition and education amounts from your 2024
+notice of assessment or reassessment": a caller input, read as 0 when it is left out."""
+
+ON_S11_TAXABLE_INCOME = AmountKind.declare(CATALOG, "on_s11_taxable_income", non_negative=True)
+"""Schedule ON(S11) line 2, the amount from line 26000 of the return (T1 taxable income), the figure
+tested against the $52,886 threshold. Not a printed line of the schedule."""
+
+ON_S11_ONTARIO_TAX_ON_TAXABLE_INCOME = AmountKind.declare(
+    CATALOG, "on_s11_ontario_tax_on_taxable_income", non_negative=True
+)
+"""Schedule ON(S11) line 2, the "Amount from line 8 of your Form ON428" that is divided by 5.05%
+over the threshold. Not a printed line of the schedule."""
+
+ON_S11_INCOME_BASE_LINE_2 = AmountKind.declare(
+    CATALOG, "on_s11_income_base_line_2", non_negative=True
+)
+"""Schedule ON(S11) line 2: line 26000 if it is $52,886 or less, otherwise ON428 line 8 divided by
+5.05%."""
+
+ON_S11_CREDITS_LINE_3 = AmountKind.declare(CATALOG, "on_s11_credits_line_3", non_negative=True)
+"""Schedule ON(S11) line 3 "Enter the amount from line 31 of your Form ON428"."""
+
+ON_S11_INCOME_BASE_LESS_CREDITS_LINE_4 = AmountKind.declare(
+    CATALOG, "on_s11_income_base_less_credits_line_4", non_negative=True
+)
+"""Schedule ON(S11) line 4 "Line 2 minus line 3 (if negative, enter "0")"."""
+
+ON_S11_AMOUNT_CLAIMED_LINE_5 = AmountKind.declare(
+    CATALOG, "on_s11_amount_claimed_line_5", non_negative=True
+)
+"""Schedule ON(S11) line 5, your unused Ontario tuition and education amounts claimed for 2025:
+the lesser of line 1 and line 4, entered on ON428 line 58560 (line 33)."""
+
+ON_S11_CARRY_FORWARD_LINE_8 = AmountKind.declare(
+    CATALOG, "on_s11_carry_forward_line_8", non_negative=True
+)
+"""Schedule ON(S11) line 8 "Line 6 minus line 7": the unused provincial tuition and education
+amounts available to carry forward to a future year (line 6 is line 1, line 7 is line 5)."""
+
 ON428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_34 = AmountKind.declare(
     CATALOG, "on428_amounts_transferred_from_spouse_line_34", non_negative=True
 )
@@ -284,8 +332,8 @@ ON428_CREDITS_WITH_TRANSFERS_LINE_35 = AmountKind.declare(
     CATALOG, "on428_credits_with_transfers_line_35", non_negative=True
 )
 """Total of the credits with the student loan, tuition and transfer amounts, ON428 line 35 "Add
-lines 31 to 34.": line 33 is not built, so the sum adds line 31, the line 32 student loan interest
-and the line 34 amounts transferred from a spouse."""
+lines 31 to 34.": the sum adds line 31, the line 32 student loan interest, the line 33 unused
+tuition and education amounts and the line 34 amounts transferred from a spouse."""
 
 ON428_MEDICAL_EXPENSES_LINE_36 = AmountKind.declare(
     CATALOG, "on428_medical_expenses_line_36", non_negative=True

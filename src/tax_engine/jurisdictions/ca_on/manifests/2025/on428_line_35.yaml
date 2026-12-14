@@ -1,10 +1,10 @@
 # Form ON428 (2025, CRA 5006-c-25e) line 35, "Line 35: Add lines 31 to 34.": the credits with
 # transfers. It sums line 31 (`ca-on/on428_credits_with_disability_line_31`), line 32, the student
-# loan interest (`ca-on/on428_student_loan_interest_line_32`), and line 34, the amounts transferred
+# loan interest (`ca-on/on428_student_loan_interest_line_32`), line 33, the unused tuition and
+# education amounts (`ca-on/on428_unused_tuition_line_33`), and line 34, the amounts transferred
 # from a spouse (`ca-on/on428_amounts_transferred_from_spouse_line_34`), each read from the part
 # that computes it; line 31 is on the first part of the form (`ca-on/on428`, lines 1 to 31), so the
-# first step is core/record_total over that part's line 31 export. Line 33 is left out because it is
-# not built.
+# first step is core/record_total over that part's line 31 export.
 # Line 35 is the output `ca-on/on428_credits_with_transfers_line_35`.
 form:
   name: ca-on/on428_tax
@@ -25,6 +25,7 @@ capabilities:
       parts:
         - ca-on/on428_credits_from_line_31_line_35
         - ca-on/on428_student_loan_interest_line_32
+        - ca-on/on428_unused_tuition_line_33
         - ca-on/on428_amounts_transferred_from_spouse_line_34
     produces:
       output: ca-on/on428_credits_with_transfers_line_35
