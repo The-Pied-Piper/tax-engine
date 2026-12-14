@@ -23,6 +23,7 @@ RENDERERS = "tax_engine.jurisdictions.ca_on.trace_english"
 
 HOMES: dict[str, tuple[str, ...]] = {
     "amount_needing_a_figure": ("AmountNeedingAFigureLine",),
+    "figure_needed_for_amount": ("FigureNeededForAmountLine",),
     "surtax_factor": ("SurtaxFactorLine",),
 }
 

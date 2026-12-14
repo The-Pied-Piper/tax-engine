@@ -306,16 +306,28 @@ from line 8 of their Form ON428 divided by 5.05%": their taxable income up to th
 it their line 8 divided by the rate."""
 
 ON428_S2_LINE_6_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_6_input", non_negative=True)
-"""Schedule ON(S2) line 6 "Amount from line 58040 of their Form ON428": an input read as 0 when left
-out."""
+"""Schedule ON(S2) line 6 "Amount from line 58040 of their Form ON428": an input, blank
+when left out."""
+
+ON428_S2_LINE_6_CHECKED = AmountKind.declare(CATALOG, "on428_s2_line_6_checked", non_negative=True)
+"""Schedule ON(S2) line 6, passed on unchanged once given: refused when left out while line 4 is
+above 0, read as 0 when left out and line 4 is 0."""
 
 ON428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_7_input", non_negative=True)
-"""Schedule ON(S2) line 7 "Amount from line 24 of their Form ON428": an input read as 0 when left
-out."""
+"""Schedule ON(S2) line 7 "Amount from line 24 of their Form ON428": an input, blank
+when left out."""
+
+ON428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "on428_s2_line_7_checked", non_negative=True)
+"""Schedule ON(S2) line 7, passed on unchanged once given: refused when left out while line 4 is
+above 0, read as 0 when left out and line 4 is 0."""
 
 ON428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_8_input", non_negative=True)
-"""Schedule ON(S2) line 8 "Amount from line 58560 of their Form ON428": an input read as 0 when left
-out."""
+"""Schedule ON(S2) line 8 "Amount from line 58560 of their Form ON428": an input, blank
+when left out."""
+
+ON428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "on428_s2_line_8_checked", non_negative=True)
+"""Schedule ON(S2) line 8, passed on unchanged once given: refused when left out while line 4 is
+above 0, read as 0 when left out and line 4 is 0."""
 
 ON428_S2_DEDUCTIONS_LINE_9 = AmountKind.declare(
     CATALOG, "on428_s2_deductions_line_9", non_negative=True

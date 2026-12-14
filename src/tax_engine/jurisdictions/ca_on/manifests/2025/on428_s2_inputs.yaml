@@ -2,9 +2,10 @@
 # Schedule ON(S2) (CRA 5006-s2-25e): "If your spouse or common-law partner is filing a return, use
 # the amounts they entered on their Form ON428." The engine does not compute their return, so
 # lines 1, 2, 3, 6, 7 and 8, and the two figures line 5 reads (their line 26000 and their Form ON428
-# line 8), are inputs. A caller with no spouse transfer leaves them out, so each is read as 0, and
-# line 11 is 0; the two figures line 5 reads are read as blank instead, as line 5 refuses one left
-# blank when the form needs it.
+# line 8), are inputs. A caller with no spouse transfer leaves them out, so lines 1 to 3 are read as
+# 0, and line 11 is 0. The two figures line 5 reads, and lines 6 to 8, are read as blank instead: line 5
+# refuses one left blank when the form needs it, and line 9's part refuses a line 6, 7 or 8 left
+# blank while line 4 is above 0.
 form:
   name: ca-on/on428_s2
 inputs:
@@ -46,19 +47,19 @@ inputs:
     reference: "6"
     unit: ca/cad
     required: false
-    default: "0"
+    default: null
     basis: 'Line 6: Amount from line 58040 of their Form ON428'
   - name: ca-on/on428_s2_line_7_input
     title: "Amount from line 24 of their Form ON428"
     reference: "7"
     unit: ca/cad
     required: false
-    default: "0"
+    default: null
     basis: 'Line 7: Amount from line 24 of their Form ON428'
   - name: ca-on/on428_s2_line_8_input
     title: "Amount from line 58560 of their Form ON428"
     reference: "8"
     unit: ca/cad
     required: false
-    default: "0"
+    default: null
     basis: 'Line 8: Amount from line 58560 of their Form ON428'

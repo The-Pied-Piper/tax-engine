@@ -5,9 +5,9 @@ Form text (CRA 5006-s2-25e.txt, Schedule ON(S2)): "Enter the amount from line 58
 ON428" (line 1), "line 58360" (line 2), "line 58440" (line 3), "Enter the amount from line 26000 of
 their return" and "Amount from line 8 of their Form ON428" (line 5), "line 58040" (line 6), "line
 24" (line 7), "line 58560" (line 8) of their Form ON428. The engine does not compute their return,
-so each is an input, optional and read as 0 when a request leaves it out, except the two figures
-line 5 reads, which are read blank (line 5's module pins what it does with a blank). The value of
-the blank case is pinned by the line 9 module.
+so each is an input, optional and read as 0 when a request leaves it out for lines 1 to 3; the two
+figures line 5 reads and lines 6 to 8 are read blank (line 5's and line 9's modules pin what they do
+with a blank).
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ NAMES = [
     "ca-on/on428_s2_line_7_input",
     "ca-on/on428_s2_line_8_input",
 ]
-BLANK_NAMES = {NAMES[3], NAMES[4]}
+BLANK_NAMES = {NAMES[3], NAMES[4], NAMES[5], NAMES[6], NAMES[7]}
 
 
 def test_the_part_declares_eight_optional_cad_inputs_defaulting_in_line_order() -> None:
