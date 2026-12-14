@@ -133,6 +133,9 @@ def test_ignores_artifacts_it_does_not_consume() -> None:
     assert result.outputs == (Artifact(OUTPUT, D("4")),)
 
 
+# --- computing --------------------------------------------------------------------------------
+
+
 @pytest.mark.parametrize(
     ("first", "second"),
     [("0", "0"), ("40000", None), (None, "3000"), ("40000", "3000")],
@@ -173,6 +176,9 @@ def test_a_missing_figure_is_a_missing_artifact() -> None:
         capability().run(inputs("1", "1", "1")[:2])
 
 
+# --- trace ------------------------------------------------------------------------------------
+
+
 def test_traces_the_figures_that_were_given_in_slot_order() -> None:
     (line,) = capability().run(inputs("5", None, "3")).trace
 
@@ -188,6 +194,16 @@ def test_traces_no_figure_for_an_amount_of_zero() -> None:
     assert line.label == OUTPUT.label
 
 
+def test_trace_value_is_the_output_and_holds_no_text() -> None:
+    result = capability().run(inputs("5", "1", None))
+
+    (line,) = result.trace
+    (output,) = result.outputs
+    assert isinstance(line, AmountNeedingAFigureLine)
+    assert line.amount == output.value
+    assert not any(isinstance(getattr(line, f.name), str) for f in fields(line))
+
+
 def test_the_line_fields_are_in_this_order() -> None:
     assert [field.name for field in fields(AmountNeedingAFigureLine)] == [
         "output",
@@ -195,6 +211,9 @@ def test_the_line_fields_are_in_this_order() -> None:
         "amount_value",
         "given",
     ]
+
+
+# --- English trace ----------------------------------------------------------------------------
 
 
 def test_the_english_sentences() -> None:
