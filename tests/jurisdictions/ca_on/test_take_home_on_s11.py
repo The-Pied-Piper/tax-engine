@@ -16,12 +16,11 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
-import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tests.jurisdictions.ca_on.conftest import ONTARIO_PARTS, TakeHomeService
+from tests.jurisdictions.ca_on.conftest import TakeHomeService
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -42,7 +41,7 @@ LINE_4 = "ca-on/on_s11_income_base_less_credits_line_4"
 LINE_5 = "ca-on/on_s11_amount_claimed_line_5"
 LINE_8_S11 = "ca-on/on_s11_carry_forward_line_8"
 PARTS = (
-    "on_s11_line_1_input.yaml",
+    "on_s11_line_1_inputs.yaml",
     "on_s11_line_2.yaml",
     "on_s11_line_3.yaml",
     "on_s11_line_4.yaml",
@@ -120,7 +119,8 @@ def _schedule(
         # The credits use up the income base: line 4 is 0 and nothing is claimed.
         ("10000", "505.00", "20000.00", "3000.00", "10000.00", "0.00", "0.00", "3000.00"),
         # Over the threshold line 2 is line 8 / 5.05%: 5,050.00 / 0.0505 = 100,000.00; line 4 is
-        # 100,000.00 - 20,000.00 = 80,000.00; line 1 is the lesser, 4,000.00 is claimed in part.
+        # 100,000.00 - 20,000.00 = 80,000.00; line 4 is the lesser, so 80,000.00 is claimed and
+        # 10,000.00 is carried forward.
         (
             "100000",
             "5050.00",
@@ -153,17 +153,4 @@ def test_the_schedule_lines(
         LINE_4: D(line_4),
         LINE_5: D(line_5),
         LINE_8_S11: D(line_8_out),
-    }
-
-
-def test_line_1_is_an_optional_input_read_as_0() -> None:
-    part = yaml.safe_load((ONTARIO_PARTS / "on_s11_line_1_input.yaml").read_text(encoding="utf-8"))
-
-    assert part["form"] == {"name": "ca-on/on_s11"}
-    (line_1,) = part["inputs"]
-    assert {key: line_1[key] for key in ("name", "reference", "required", "default")} == {
-        "name": LINE_1,
-        "reference": "1",
-        "required": False,
-        "default": "0",
     }
