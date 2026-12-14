@@ -55,7 +55,10 @@ def test_the_part_declares_the_birth_year_and_the_two_age_19_answers() -> None:
             "required": False,
             "default": None,
             "basis": (
-                'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; '
+                'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law, '
+                "or a partner who died in the year (guide TP-1.G: a spouse includes one who was "
+                "your spouse at the time of their death in 2025, if you were not separated and "
+                "had no new spouse on December 31); "
                 'Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
             ),
         },

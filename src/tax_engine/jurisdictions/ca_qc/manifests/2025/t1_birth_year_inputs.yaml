@@ -22,7 +22,7 @@ inputs:
     title: "Spouse or common-law partner at the end of the year, or who died during it (1 for yes, 0 for no)"
     required: false
     default: null
-    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
+    basis: 'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law, or a partner who died in the year (guide TP-1.G: a spouse includes one who was your spouse at the time of their death in 2025, if you were not separated and had no new spouse on December 31); Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
   - name: ca/parent_of_a_child
     title: "Parent of a child (1 for yes, 0 for no)"
     required: false
