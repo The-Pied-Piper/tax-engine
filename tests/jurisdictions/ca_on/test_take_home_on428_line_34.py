@@ -18,11 +18,13 @@ import yaml
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_34,
     ON428_S2_AMOUNTS_TRANSFERRED_LINE_11,
 )
 from tests.jurisdictions.ca_on.conftest import ONTARIO_PARTS, TakeHomeService
+from tests.kinds import bundled_kinds, non_negative
 
 D = Decimal
 PART = "on428_line_34.yaml"
@@ -81,3 +83,11 @@ def test_the_part_is_one_record_total_of_the_s2_export_titled_and_referenced() -
             "produces": {"output": "ca-on/on428_amounts_transferred_from_spouse_line_34"},
         }
     ]
+
+
+def test_the_line_is_a_registered_non_negative_decimal_amount_kind() -> None:
+    kind = bundled_kinds().kind(ON428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_34.identifier)
+
+    assert isinstance(kind, AmountKind)
+    assert kind.value_type is Decimal
+    assert non_negative(kind)

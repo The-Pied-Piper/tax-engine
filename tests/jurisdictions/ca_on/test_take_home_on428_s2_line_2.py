@@ -2,7 +2,7 @@
 
 Form text (CRA 5006-s2-25e.txt): "line 58360 of their Form ON428. (maximum $1,762)". As on ON428
 line 27, no arithmetic is printed: the first step, core/credit_amount, supplies the printed maximum
-from the `ca-on/s2_pension_income_amount_maximum` dataset (not a line of the form, so no
+from the `ca-on/pension_income_amount_maximum` dataset (not a line of the form, so no
 reference); the second, core/at_most, is line 2: the entered amount passed on unchanged, refused
 (not capped) above the maximum. The input is read as 0 when left out (on428_s2_inputs.yaml).
 
@@ -29,9 +29,17 @@ from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_PENSION_INCOME_AMOUNT_LINE_2,
 )
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
-from tests.jurisdictions.ca_on.s2_support import S2_PARTS
 
 D = Decimal
+PARTS = (
+    "on428_s2_inputs.yaml",
+    "on428_s2_line_2.yaml",
+    "on428_s2_line_4.yaml",
+    "on428_s2_line_5.yaml",
+    "on428_s2_line_9.yaml",
+    "on428_s2_line_10.yaml",
+    "on428_s2_line_11.yaml",
+)
 PART = "on428_s2_line_2.yaml"
 
 MAXIMUM = "ca-on/on428_s2_pension_income_amount_maximum_line_2"
@@ -59,7 +67,7 @@ def _line_2(take_home_service: TakeHomeService, pension: str | None = None) -> D
     given: list[Artifact[Any]] = []
     if pension is not None:
         given.append(Artifact(ON428_S2_PENSION_INCOME_AMOUNT_LINE_2, D(pension)))
-    worksheets = take_home_service(HEADER, FORM, *S2_PARTS).compute(
+    worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-on/on428_s2"]
@@ -97,7 +105,7 @@ def test_the_part_is_the_maximum_step_then_line_2() -> None:
     assert {k: v for k, v in first.items() if k != "title"} == {
         "name": "core/credit_amount",
         "unit": "ca/cad",
-        "params": {"amount": "ca-on/s2_pension_income_amount_maximum"},
+        "params": {"amount": "ca-on/pension_income_amount_maximum"},
         "produces": {"output": MAXIMUM},
     }
     assert {k: v for k, v in second.items() if k != "title"} == {
