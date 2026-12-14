@@ -48,7 +48,10 @@ def test_the_part_declares_the_birth_year_and_the_two_age_19_answers() -> None:
         },
         {
             "name": "ca/spouse_or_common_law_partner_on_december_31",
-            "title": "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)",
+            "title": (
+                "Spouse or common-law partner at the end of the year, or who died during it "
+                "(1 for yes, 0 for no)"
+            ),
             "required": False,
             "default": None,
             "basis": (
