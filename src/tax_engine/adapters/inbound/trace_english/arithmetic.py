@@ -18,6 +18,7 @@ from tax_engine.domain.trace.arithmetic import (
     CountAtLeastFigureLine,
     CountAtLeastLine,
     CountAtMostFigureLine,
+    CountAtMostFigureWithOthersLine,
     CountAtMostLine,
     CountNotRefusedLine,
     CountWithoutRecordsLine,
@@ -666,6 +667,21 @@ class CountAtMostFigureRenderer:
         """The English sentence for `line`."""
         return (
             f"{names.figure(line.count_kind, line.count)}, at most {names.parameter(line.maximum)}"
+        )
+
+
+@english_renderer
+class CountAtMostFigureWithOthersRenderer:
+    """English text for CountAtMostFigureWithOthersLine."""
+
+    line_class = CountAtMostFigureWithOthersLine
+
+    def render(self, line: CountAtMostFigureWithOthersLine, names: EnglishNames) -> str:
+        """The English sentence for `line`."""
+        shared = EnglishFigures.listing([names.figure(kind, count) for kind, count in line.others])
+        return (
+            f"{names.figure(line.count_kind, line.count)}, together with {shared}, "
+            f"at most {names.parameter(line.maximum)}"
         )
 
 
