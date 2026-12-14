@@ -12,7 +12,7 @@ capabilities:
     params:
       rounding: ca-on/cent_rounding
     consumes:
-      amount: ca-on/on428_s2_transferable_amounts_line_4
+      amount: ca-on/on428_s2_transferable_amounts_checked_line_4
       less: ca-on/on428_s2_adjusted_income_line_10
     produces:
       output: ca-on/on428_s2_amounts_transferred_line_11

@@ -6,6 +6,9 @@ this package imports them all.
 
 from __future__ import annotations
 
-from tax_engine.jurisdictions.ca_on.trace_english import surtax_factor
+from tax_engine.jurisdictions.ca_on.trace_english import (
+    amount_needing_a_figure,
+    surtax_factor,
+)
 
-__all__ = ["surtax_factor"]
+__all__ = ["amount_needing_a_figure", "surtax_factor"]

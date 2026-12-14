@@ -278,6 +278,13 @@ ON428_S2_TRANSFERABLE_AMOUNTS_LINE_4 = AmountKind.declare(
 """Schedule ON(S2) line 4 "Add lines 1 to 3.": the spouse's age amount, pension income amount
 (after its maximum check) and disability amount."""
 
+ON428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_4 = AmountKind.declare(
+    CATALOG, "on428_s2_transferable_amounts_checked_line_4", non_negative=True
+)
+"""Schedule ON(S2) line 4 "Add lines 1 to 3.", passed on unchanged once the figures line 5 reads
+are known: refused when it is above 0 and both their line 26000 and their Form ON428 line 8 were
+left out, as line 5 would then read 0 and the whole of line 4 would be transferable."""
+
 ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT = AmountKind.declare(
     CATALOG, "on428_s2_spouse_taxable_income_line_5_input", non_negative=True
 )

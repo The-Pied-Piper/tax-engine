@@ -27,6 +27,7 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2,
     ON428_S2_PENSION_INCOME_AMOUNT_LINE_2,
+    ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT,
 )
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
@@ -64,7 +65,8 @@ FORM = dedent("""\
 
 
 def _line_2(take_home_service: TakeHomeService, pension: str | None = None) -> Decimal:
-    given: list[Artifact[Any]] = []
+    # Their line 26000 is given so a pension above 0 is not refused for want of line 5's figures.
+    given: list[Artifact[Any]] = [Artifact(ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT, D("40000"))]
     if pension is not None:
         given.append(Artifact(ON428_S2_PENSION_INCOME_AMOUNT_LINE_2, D(pension)))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(

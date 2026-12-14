@@ -1,8 +1,8 @@
 """Schedule ON(S2) (2025) line 11, the amounts transferred, the form's export.
 
 Form text (CRA 5006-s2-25e.txt): "Line 4 minus line 10 (if negative, enter 0)", entered on line
-58640 of Form ON428. One core/subtract_not_below_zero, to the cent. Lines 4 and 10 are test-local
-starting inputs because their own parts have their own modules.
+58640 of Form ON428. One core/subtract_not_below_zero, to the cent. Lines 4 (as checked by its own
+part) and 10 are test-local starting inputs because their own parts have their own modules.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_ADJUSTED_INCOME_LINE_10,
     ON428_S2_AMOUNTS_TRANSFERRED_LINE_11,
-    ON428_S2_TRANSFERABLE_AMOUNTS_LINE_4,
+    ON428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_4,
 )
 from tests.jurisdictions.ca_on.conftest import ONTARIO_PARTS, TakeHomeService
 
@@ -39,7 +39,7 @@ FORM = dedent("""\
       exports:
         - ca-on/on428_s2_amounts_transferred_line_11
     inputs:
-      - name: ca-on/on428_s2_transferable_amounts_line_4
+      - name: ca-on/on428_s2_transferable_amounts_checked_line_4
         required: true
       - name: ca-on/on428_s2_adjusted_income_line_10
         required: true
@@ -64,7 +64,7 @@ def test_line_11_is_line_4_minus_line_10_not_below_zero(
             JurisdictionCode("CA-ON"),
             2025,
             (
-                Artifact(ON428_S2_TRANSFERABLE_AMOUNTS_LINE_4, D(line_4)),
+                Artifact(ON428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_4, D(line_4)),
                 Artifact(ON428_S2_ADJUSTED_INCOME_LINE_10, D(line_10)),
             ),
         )
@@ -85,7 +85,7 @@ def test_the_part_is_one_subtract_not_below_zero_step() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-on/cent_rounding"},
         "consumes": {
-            "amount": "ca-on/on428_s2_transferable_amounts_line_4",
+            "amount": "ca-on/on428_s2_transferable_amounts_checked_line_4",
             "less": "ca-on/on428_s2_adjusted_income_line_10",
         },
         "produces": {"output": "ca-on/on428_s2_amounts_transferred_line_11"},
