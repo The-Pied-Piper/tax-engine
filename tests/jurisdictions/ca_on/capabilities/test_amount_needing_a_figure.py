@@ -55,6 +55,15 @@ def inputs(amount: str, first: str | None, second: str | None) -> tuple[Artifact
     )
 
 
+def compute(amount: str, first: str | None, second: str | None) -> Artifact[Any]:
+    (output,) = capability().compute(inputs(amount, first, second)).outputs
+    return output
+
+
+def trace_of(amount: str, first: str | None, second: str | None) -> tuple[Any, ...]:
+    return capability().compute(inputs(amount, first, second)).trace
+
+
 def test_is_registered_as_ca_on_amount_needing_a_figure() -> None:
     assert bundled_capabilities().get("ca-on/amount_needing_a_figure") is AmountNeedingAFigure
 
@@ -125,14 +134,6 @@ def test_is_not_generic_over_artifacts() -> None:
     assert not getattr(AmountNeedingAFigure, "__parameters__", ())
 
 
-def test_ignores_artifacts_it_does_not_consume() -> None:
-    other = AmountKind("ex/other")
-
-    result = capability().compute((Artifact(other, D("9")), *inputs("4", "1", None)))
-
-    assert result.outputs == (Artifact(OUTPUT, D("4")),)
-
-
 # --- computing --------------------------------------------------------------------------------
 
 
@@ -143,15 +144,11 @@ def test_ignores_artifacts_it_does_not_consume() -> None:
 def test_an_amount_is_passed_on_unchanged_when_a_figure_is_given(
     first: str | None, second: str | None
 ) -> None:
-    result = capability().run(inputs("4735.50", first, second))
-
-    assert result.outputs == (Artifact(OUTPUT, D("4735.50")),)
+    assert compute("4735.50", first, second) == Artifact(OUTPUT, D("4735.50"))
 
 
 def test_an_amount_of_zero_needs_no_figure() -> None:
-    result = capability().run(inputs("0", None, None))
-
-    assert result.outputs == (Artifact(OUTPUT, D("0")),)
+    assert compute("0", None, None) == Artifact(OUTPUT, D("0"))
 
 
 def test_an_amount_above_zero_with_both_figures_blank_is_refused_naming_them() -> None:
@@ -171,6 +168,14 @@ def test_a_blank_amount_is_refused() -> None:
         capability().run((Artifact(AMOUNT, BLANK), *inputs("0", "1", "1")[1:]))
 
 
+def test_ignores_artifacts_it_does_not_consume() -> None:
+    other = AmountKind("ex/other")
+
+    result = capability().compute((Artifact(other, D("9")), *inputs("4", "1", None)))
+
+    assert result.outputs == (Artifact(OUTPUT, D("4")),)
+
+
 def test_a_missing_figure_is_a_missing_artifact() -> None:
     with pytest.raises(MissingArtifactError, match="second_figure"):
         capability().run(inputs("1", "1", "1")[:2])
@@ -179,29 +184,23 @@ def test_a_missing_figure_is_a_missing_artifact() -> None:
 # --- trace ------------------------------------------------------------------------------------
 
 
-def test_traces_the_figures_that_were_given_in_slot_order() -> None:
-    (line,) = capability().run(inputs("5", None, "3")).trace
+def test_traces_one_line_naming_the_figures_that_were_given_in_slot_order() -> None:
+    assert trace_of("5", None, "3") == (
+        AmountNeedingAFigureLine(OUTPUT, AMOUNT, D("5"), (SECOND,)),
+    )
 
-    assert line == AmountNeedingAFigureLine(OUTPUT, AMOUNT, D("5"), (SECOND,))
+
+def test_traces_both_figures_when_both_were_given() -> None:
+    assert trace_of("5", "1", "3") == (
+        AmountNeedingAFigureLine(OUTPUT, AMOUNT, D("5"), (FIRST, SECOND)),
+    )
 
 
 def test_traces_no_figure_for_an_amount_of_zero() -> None:
-    (line,) = capability().run(inputs("0", None, None)).trace
+    (line,) = trace_of("0", None, None)
 
     assert isinstance(line, AmountNeedingAFigureLine)
     assert line.given == ()
-    assert line.amount == D("0")
-    assert line.label == OUTPUT.label
-
-
-def test_trace_value_is_the_output_and_holds_no_text() -> None:
-    result = capability().run(inputs("5", "1", None))
-
-    (line,) = result.trace
-    (output,) = result.outputs
-    assert isinstance(line, AmountNeedingAFigureLine)
-    assert line.amount == output.value
-    assert not any(isinstance(getattr(line, f.name), str) for f in fields(line))
 
 
 def test_the_line_fields_are_in_this_order() -> None:
@@ -213,15 +212,31 @@ def test_the_line_fields_are_in_this_order() -> None:
     ]
 
 
+def test_trace_amount_is_the_output_and_its_label_is_the_outputs() -> None:
+    (line,) = trace_of("5", "1", None)
+
+    assert isinstance(line, AmountNeedingAFigureLine)
+    assert line.amount == compute("5", "1", None).value
+    assert line.label == OUTPUT.label
+
+
+def test_trace_holds_no_text() -> None:
+    for line in trace_of("5", "1", None):
+        assert not any(isinstance(getattr(line, f.name), str) for f in fields(line))
+
+
 # --- English trace ----------------------------------------------------------------------------
+#
+# Every sentence ends "gives <amount>"; the amount is shown in cents like every figure of the form.
 
 
-def test_the_english_sentences() -> None:
-    renderer = EnglishTraceRenderer()
-
-    assert renderer.render_all(capability().run(inputs("5", "1", "3")).trace) == (
+def test_the_english_sentence_for_an_amount_claimed_with_figures_given() -> None:
+    assert EnglishTraceRenderer().render_all(trace_of("5", "1", "3")) == (
         "Claim (5.00) is claimed with first figure and second figure given, gives 5.00.",
     )
-    assert renderer.render_all(capability().run(inputs("0", None, None)).trace) == (
+
+
+def test_the_english_sentence_for_an_amount_of_zero() -> None:
+    assert EnglishTraceRenderer().render_all(trace_of("0", None, None)) == (
         "Claim (0.00) claims nothing, so no figure is needed, gives 0.00.",
     )
