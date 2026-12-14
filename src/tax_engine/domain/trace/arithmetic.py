@@ -56,6 +56,7 @@ __all__ = [
     "CountAtLeastLine",
     "CountAtMostLine",
     "CountAtMostFigureLine",
+    "CountAtMostFigureWithOthersLine",
     "CountAtLeastFigureLine",
     "CountNotRefusedLine",
     "MoreThanPerUnitLine",
@@ -920,6 +921,31 @@ class CountAtMostFigureLine(TraceLine):
     output: ArtifactKind[int]
     count_kind: ArtifactKind[int]
     count: int
+    maximum: ParameterDataset[Amount]
+
+    @property
+    def amount(self) -> Decimal:
+        """The count, as produced."""
+        return Decimal(self.count)
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class CountAtMostFigureWithOthersLine(TraceLine):
+    """`output` = `count_kind` (worth `count`), unchanged, its total with the `others` (each a kind
+    and its count) being at most the `maximum` dataset's figure.
+
+    A total above the figure is an error and records no line.
+    """
+
+    output: ArtifactKind[int]
+    count_kind: ArtifactKind[int]
+    count: int
+    others: tuple[tuple[ArtifactKind[int], int], ...]
     maximum: ParameterDataset[Amount]
 
     @property
