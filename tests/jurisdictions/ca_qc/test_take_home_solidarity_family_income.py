@@ -75,21 +75,26 @@ FORM_PART = form_part(IDENTIFIER, (MAXIMUM_PART, PART))
 
 
 @pytest.mark.parametrize(
-    ("salary", "partner", "spouse", "expected"),
+    ("salary", "partner", "had_spouse", "line_40", "expected"),
     [
-        ("20000", None, 1, "18635.00"),
-        ("70000", "5000.50", 1, "72915.50"),
-        ("200000", "-500", 1, "197506.00"),
-        ("20000", "-30000", 1, "18635.00"),
-        ("70000", "10000", 0, "67915.00"),
-        ("70000", "10000", 1, "77915.00"),
+        ("20000", None, 1, 1, "18635.00"),
+        ("70000", "5000.50", 1, 1, "72915.50"),
+        ("200000", "-500", 1, 1, "197506.00"),
+        ("20000", "-30000", 1, 1, "18635.00"),
+        ("70000", "10000", 0, 0, "67915.00"),
+        ("70000", "10000", 1, 1, "77915.00"),
+        # A spouse who did not live with the filer still counts (Schedule D Part B).
+        ("70000", "10000", 1, 0, "77915.00"),
+        # Line 40 alone does not add the partner's income.
+        ("70000", "10000", 0, 1, "67915.00"),
     ],
 )
-def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_yes(
+def test_family_income_is_line_275_plus_the_partner_net_income_when_had_a_spouse_on_december_31(
     take_home_service: TakeHomeService,
     salary: str,
     partner: str | None,
-    spouse: int,
+    had_spouse: int,
+    line_40: int,
     expected: str,
 ) -> None:
     service = take_home_service(
@@ -97,7 +102,8 @@ def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_y
     )
     starting: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
-        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), spouse),
+        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), line_40),
+        Artifact(quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), had_spouse),
     ]
     if partner is not None:
         starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
@@ -120,6 +126,14 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
 
     assert part["form"] == {"name": FORM}
     assert part["capabilities"] == [
+        {
+            "name": "core/first_record_count",
+            "title": "Had a spouse on December 31",
+            "consumes": {
+                "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
+            },
+            "produces": {"output": "ca-qc/solidarity_family_income_spouse"},
+        },
         {
             "name": "core/record_total",
             "unit": "ca/cad",
@@ -146,7 +160,7 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
             "params": {"rounding": "ca-qc/cent_rounding"},
             "consumes": {
                 "amount": "ca-qc/solidarity_spouse_net_income_line_275",
-                "count": "ca-qc/solidarity_spouse",
+                "count": "ca-qc/solidarity_family_income_spouse",
             },
             "produces": {"output": "ca-qc/solidarity_spouse_net_income_claimed"},
         },
