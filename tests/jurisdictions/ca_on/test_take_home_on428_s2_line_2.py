@@ -25,6 +25,9 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca_on.catalog import (
+    ON428_S2_LINE_6_INPUT,
+    ON428_S2_LINE_7_INPUT,
+    ON428_S2_LINE_8_INPUT,
     ON428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2,
     ON428_S2_PENSION_INCOME_AMOUNT_LINE_2,
     ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT,
@@ -66,7 +69,14 @@ FORM = dedent("""\
 
 def _line_2(take_home_service: TakeHomeService, pension: str | None = None) -> Decimal:
     # Their line 26000 is given so a pension above 0 is not refused for want of line 5's figures.
-    given: list[Artifact[Any]] = [Artifact(ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT, D("40000"))]
+    # Lines 6 to 8 are given as 0 for the same reason.
+    given: list[Artifact[Any]] = [
+        Artifact(ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT, D("40000")),
+        *(
+            Artifact(kind, D("0"))
+            for kind in (ON428_S2_LINE_6_INPUT, ON428_S2_LINE_7_INPUT, ON428_S2_LINE_8_INPUT)
+        ),
+    ]
     if pension is not None:
         given.append(Artifact(ON428_S2_PENSION_INCOME_AMOUNT_LINE_2, D(pension)))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(

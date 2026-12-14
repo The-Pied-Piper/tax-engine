@@ -23,6 +23,9 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_AGE_AMOUNT_LINE_1,
     ON428_S2_DISABILITY_AMOUNT_LINE_3,
+    ON428_S2_LINE_6_INPUT,
+    ON428_S2_LINE_7_INPUT,
+    ON428_S2_LINE_8_INPUT,
     ON428_S2_PENSION_INCOME_AMOUNT_LINE_2,
     ON428_S2_SPOUSE_TAX_LINE_5_INPUT,
     ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT,
@@ -73,6 +76,10 @@ def _line_4(
             (ON428_S2_DISABILITY_AMOUNT_LINE_3, disability),
             (ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT, line_26000),
             (ON428_S2_SPOUSE_TAX_LINE_5_INPUT, line_8),
+            # Lines 6 to 8 are given as 0 so a line 4 above 0 is not refused for want of them.
+            (ON428_S2_LINE_6_INPUT, "0"),
+            (ON428_S2_LINE_7_INPUT, "0"),
+            (ON428_S2_LINE_8_INPUT, "0"),
         )
         if value is not None
     ]
