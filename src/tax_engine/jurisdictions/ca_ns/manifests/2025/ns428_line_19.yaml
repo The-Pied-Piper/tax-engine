@@ -1,9 +1,9 @@
 # Form NS428 (CRA 5003-C) line 19, the sum of lines 9 to 18. "Add lines 9 to 18." The take-home
-# scope claims no infirm dependant or young children amounts (lines 17 and 18, not built), so line 9
-# (basic personal amount, ca-ns/basic_personal_amount), line 10 (age amount, 0.00 unless born in 1960
-# or earlier), line 13 (spouse or common-law partner amount) and line 16 (amount for an eligible
-# dependant) are summed; lines 13 and 16 are blank where no partner or dependant net income is given,
-# and each is read as 0. A sum, so the step is built (same as
+# scope claims no infirm dependant amount (line 17, not built), so line 9 (basic personal amount,
+# ca-ns/basic_personal_amount), line 10 (age amount, 0.00 unless born in 1960 or earlier), line 13
+# (spouse or common-law partner amount), line 16 (amount for an eligible dependant) and line 18
+# (amount for young children, 0.00 with no child listed) are summed; lines 13 and 16 are blank where
+# no partner or dependant net income is given, and each is read as 0. A sum, so the step is built (same as
 # ca-sk/sk428_credits line 20, sk428_credits_line_20.yaml, and ca-nl/nl428_credits line 25). The
 # form prints no label for line 19, so the step has no title. Line 20 reads "Amount from line 19 of
 # the previous page", a copy, and has no step of its own.
@@ -21,6 +21,7 @@ capabilities:
         - ca-ns/ns428_age_amount_line_10
         - ca-ns/ns428_spouse_amount_line_13
         - ca-ns/ns428_eligible_dependant_amount_line_16
+        - ca-ns/ns428_young_children_amount_line_18
     blank:
       ca-ns/ns428_spouse_amount_line_13: "0"
       ca-ns/ns428_eligible_dependant_amount_line_16: "0"

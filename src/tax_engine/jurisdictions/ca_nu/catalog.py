@@ -216,20 +216,42 @@ NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
 line 58200: Amount for infirm dependants age 18 or older (use Worksheet NU428)": the amount as
 the filer gives it, an optional input; a blank input is read as blank."""
 
+NU428_YOUNG_CHILD_COUNTED = AmountKind.declare(CATALOG, "young_child_counted", non_negative=True)
+"""Child counted, the chart "Details of amount for young children" (CRA 5014-C, last page) of one
+child: 1 when the child was "less than 6 years of age at any time in 2025" (guide 5014-PC, line
+58230), else 0, the export of the column form `ca-nu/young_children_chart`."""
+
+NU428_YOUNG_CHILDREN_NUMBER_LINE_63710 = AmountKind.declare(
+    CATALOG, "nu428_young_children_number_line_63710", non_negative=True
+)
+"""Number of children, NU428 line 18 "Line 63710: Number of children multiplied by $1,200 =": the 1
+or 0 of each child's column added, 0 with no child listed."""
+
+NU428_YOUNG_CHILDREN_AMOUNT_PER_CHILD_LINE_18 = AmountKind.declare(
+    CATALOG, "young_children_amount_per_child_line_18", non_negative=True
+)
+"""Amount for each child, NU428 line 18 "Number of children multiplied by $1,200 =": the printed
+$1,200, from the `ca-nu/young_children_amount_per_child_line_18` dataset."""
+
 NU428_YOUNG_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
     CATALOG, "nu428_young_children_amount_line_18", non_negative=True
 )
-"""Amount for young children less than 6 years of age, NU428 line 18 "Line 18 and line 58230: Amount
-for young children less than 6 years of age (complete the chart on the last page)": the amount as
-the filer gives it, an optional input; a blank input is read as blank."""
+"""Amount for young children less than 6 years of age, NU428 line 18 and line 58230 "Amount for
+young children less than 6 years of age (complete the chart on the last page) Line 63710: Number of
+children multiplied by $1,200 =": the number of children times $1,200, rounded to the cent; 0.00
+with no child listed. A part of line 19.
+
+Not triggered: the guide's other conditions (the child living with the filer at the end of the
+year, no special allowance, no claim for the child as an eligible dependant, the lower net income
+spouse claiming) are the filer's answers, as the caller lists only the children claimed."""
 
 NU428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "nu428_credits_subtotal_line_19", non_negative=True
 )
 """Nunavut credits subtotal, NU428 line 19 "Line 19: Add lines 9, 10, 13, and 16 to 18. = ^": the
 basic personal amount plus the age amount, the spouse or common-law partner amount (line 13), the
-amount for an eligible dependant (line 16) and the optional lines 17 and 18, each read as 0 when
-blank."""
+amount for an eligible dependant (line 16), the optional line 17 and the amount for young children
+(line 18, 0.00 with no child listed), each blank one read as 0."""
 
 NU428_CPP_CONTRIBUTIONS_LINE_20 = AmountKind.declare(
     CATALOG, "nu428_cpp_contributions_line_20", non_negative=True

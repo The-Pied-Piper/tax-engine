@@ -135,19 +135,44 @@ PE428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
 line 58200: Amount for infirm dependants age 18 or older (use Worksheet PE428)": the amount as the
 filer gives it, an optional input; a blank input is read as blank."""
 
+PE428_YOUNG_CHILDREN_ELIGIBLE_MONTHS = AmountKind.declare(
+    CATALOG, "young_children_eligible_months", non_negative=True
+)
+"""Number of eligible months of one child, the chart "Details of amount for young children" (CRA
+5002-C, end of page 2) "Number of eligible months": the months of the tax year that start on or
+after the child's date of birth while the child is under 6 years of age, the export of the column
+form `ca-pe/young_children_chart`."""
+
+PE428_YOUNG_CHILDREN_MONTHS_LINE_58229 = AmountKind.declare(
+    CATALOG, "pe428_young_children_months_line_58229", non_negative=True
+)
+"""Total number of eligible months, PE428 line 18 "Line 58229: Number of months" and the chart's
+"Total number of eligible months for all children =": the months of each child's column added, 0
+with no child listed."""
+
+PE428_YOUNG_CHILDREN_AMOUNT_PER_MONTH_LINE_18 = AmountKind.declare(
+    CATALOG, "young_children_amount_per_month_line_18", non_negative=True
+)
+"""Amount for each eligible month, PE428 line 18 "Number of months multiplied by $100 =": the
+printed $100, from the `ca-pe/young_children_amount_per_month_line_18` dataset."""
+
 PE428_YOUNG_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
     CATALOG, "pe428_young_children_amount_line_18", non_negative=True
 )
-"""Amount for young children (complete the chart at the end of page 2), PE428 line 18 "Line 18 and
-line 58230: Amount for young children (complete the chart at the end of page 2)": the amount as
-the filer gives it, an optional input; a blank input is read as blank."""
+"""Amount for young children, PE428 line 18 and line 58230 "Amount for young children (complete the
+chart at the end of page 2) Line 58229: Number of months multiplied by $100 =": the total months
+times $100, rounded to the cent; 0.00 with no child listed. A part of line 19.
+
+Not triggered: the guide's other conditions (the child living with the filer, no one else claiming
+the child, no special allowance, the lower net income spouse claiming) are the filer's answers, as
+the caller lists only the children claimed."""
 
 PE428_CREDITS_SUBTOTAL_LINE_19 = AmountKind.declare(
     CATALOG, "pe428_credits_subtotal_line_19", non_negative=True
 )
 """Prince Edward Island credits subtotal, PE428 line 19 "Line 19: Add lines 9, 10, 13, and 16 to
-18. = ^": the sum of the personal amounts claimed, the basic personal amount plus the optional
-lines 10, 13, 16, 17 and 18 read as 0 when blank."""
+18. = ^": the sum of the personal amounts claimed, the basic personal amount, line 18 (amount for
+young children) and the optional lines 10, 13, 16 and 17 read as 0 when blank."""
 
 PE428_CPP_CONTRIBUTIONS_LINE_20 = AmountKind.declare(
     CATALOG, "pe428_cpp_contributions_line_20", non_negative=True

@@ -15,6 +15,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.record_list import RecordList
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
@@ -28,6 +29,16 @@ HEADER = dedent("""\
     outputs: []
     capabilities: []
     """)
+# The real parts of NU428 line 18, in order: the column form of the chart, its input, the count of
+# one child, line 63710, the printed $1,200 and line 18.
+CHART_PARTS = (
+    "nu428_credits_line_18_chart.yaml",
+    "nu428_credits_line_18_chart_input.yaml",
+    "nu428_credits_line_18_chart_counted.yaml",
+    "nu428_credits_line_63710.yaml",
+    "nu428_credits_line_18_amount.yaml",
+    "nu428_credits_line_18.yaml",
+)
 # The T1 employment income form owns the salary input; Schedule 8, T2204 and the T1 lines copied by
 # provinces give the CPP and EI amounts and the self-employed amounts the credits copy.
 SALARY_PARTS = form_part_names("t1_employment_income")
@@ -45,12 +56,27 @@ def form(*exports: str) -> str:
     return f"form:\n  name: {FORM_NAME}\n  required: true\n  exports:\n{listed}capabilities: []\n"
 
 
+def children(*born: tuple[int, int, int]) -> Artifact[Any]:
+    """The shared list of children, one record for each date of birth (year, month, day)."""
+    kinds = nunavut_kinds()
+    list_kind: Any = kinds.kind("ca/children")
+    fields = [kinds.kind(f"ca/child_birth_{part}") for part in ("year", "month", "day")]
+    records = [dict(zip(fields, date, strict=True)) for date in born]
+    return Artifact(list_kind, RecordList(list_kind.fields, records))
+
+
 def compute(
-    service: TaxComputationService, salary: str, given: dict[str, str] | None = None
+    service: TaxComputationService,
+    salary: str,
+    given: dict[str, str] | None = None,
+    born: tuple[tuple[int, int, int], ...] = (),
 ) -> Any:
-    """The NU428 form's worksheet for a salary and any optional inputs a test types in."""
+    """The NU428 form's worksheet for a salary, any optional inputs a test types in and the
+    children with the dates of birth in `born`."""
     kinds = nunavut_kinds()
     inputs: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if born:
+        inputs.append(children(*born))
     for identifier, amount in (given or {}).items():
         kind = kinds.kind(identifier)
         inputs.append(Artifact(kind, int(amount) if kind.value_type is int else D(amount)))

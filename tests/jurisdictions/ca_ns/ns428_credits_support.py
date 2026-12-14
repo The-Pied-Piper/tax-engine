@@ -47,6 +47,16 @@ FEDERAL_FORM_NAMES = (
     "t1_lines_copied_by_provinces",
     "schedule_9",
 )
+# The real parts of NS428 line 18, in order: the column form of the chart, its input, the months of
+# one child, line 58229, the printed $100 and line 18.
+CHART_PARTS = (
+    "ns428_line_18_chart.yaml",
+    "ns428_line_18_chart_input.yaml",
+    "ns428_line_18_chart_months.yaml",
+    "ns428_line_18_months.yaml",
+    "ns428_line_18_amount.yaml",
+    "ns428_line_18.yaml",
+)
 # The real NS428 parts that give line 26, which line 29 reads, in line order (the part file names).
 CHAIN = (
     "ns428_line_9.yaml",
@@ -59,6 +69,7 @@ CHAIN = (
     "ns428_line_14.yaml",
     "ns428_line_15.yaml",
     "ns428_line_16.yaml",
+    *CHART_PARTS,
     "ns428_line_19.yaml",
     "ns428_line_21.yaml",
     "ns428_line_22.yaml",

@@ -1,0 +1,28 @@
+# Form NS428 (CRA 5003-C, last page) chart "Details of amount for young children (If you need more
+# space, attach a separate piece of paper.) Child's name, Relationship to you, Date of birth
+# (Year/Month/Day), Number of eligible months"; guide 5003-PC line 58230: "Complete the chart
+# "Details of amount for young children" on your Form NS428. Enter the details for each child you are
+# claiming including the number of eligible months you are claiming for that child." The amount is
+# priced per child, so this column form runs once for each child the caller lists, and a caller with
+# no child lists none (`min_instances: 0`). Its fields are the date of birth; its one step counts the
+# child's eligible months (ns428_line_18_chart_months.yaml) and exports them, and line 58229 adds
+# them up (ns428_line_18_months.yaml). The chart takes no name, relationship or other claim
+# condition: the caller lists only the children they claim.
+form:
+  name: ca-ns/young_children_chart
+  required: true
+  instances: ca/children
+  min_instances: 0
+  exports:
+    - ca-ns/young_children_eligible_months
+  fields:
+    - name: ca/child_birth_year
+      title: "Year of birth"
+      required: true
+    - name: ca/child_birth_month
+      title: "Month of birth"
+      required: true
+    - name: ca/child_birth_day
+      title: "Day of birth"
+      required: true
+capabilities: []

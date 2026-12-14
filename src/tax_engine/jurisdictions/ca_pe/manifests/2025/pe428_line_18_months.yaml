@@ -1,0 +1,15 @@
+# Form PE428 (CRA 5002-C) line 58229 and the chart's "Total number of eligible months for all
+# children = ^": "Enter the total number of months on line 58229 of page 1." One core/record_total
+# over the eligible months of each child's column (pe428_line_18_chart_months.yaml). A caller who
+# lists no child has 0.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/record_total
+    title: "Total number of eligible months for all children"
+    reference: "58229"
+    unit: core/months
+    consumes:
+      records: ca-pe/young_children_chart.young_children_eligible_months
+    produces:
+      output: ca-pe/pe428_young_children_months_line_58229

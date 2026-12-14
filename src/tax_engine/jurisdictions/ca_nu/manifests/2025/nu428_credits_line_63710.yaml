@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) line 18: "Line 63710: Number of children multiplied by $1,200 =", and guide
+# 5014-PC: "Enter the number of children you are claiming this amount for on line 63710". One
+# core/record_total over the 1 or 0 of each child's column of the chart
+# (nu428_credits_line_18_chart_counted.yaml). A caller who lists no child has 0.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/record_total
+    title: "Number of children"
+    reference: "63710"
+    consumes:
+      records: ca-nu/young_children_chart.young_child_counted
+    produces:
+      output: ca-nu/nu428_young_children_number_line_63710

@@ -1,0 +1,15 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published, so the $100 is unconfirmed.
+# Nova Scotia amount for young children, amount for each eligible month, 2026 tax year (Form NS428
+# line 18): "Line 18 and line 58230: Amount for young children (complete the chart on the last page
+# of this form) Line 58229: Number of months multiplied by $100 =". The printed $100 is the amount
+# for each eligible month counted in the total above it, claimed whole, so it takes the credit
+# kind. Line 18 is a dollars-and-cents box, so the amount rounds half-up to the cent, as every printed
+# line of the form does (the form states no other rule).
+family: ca-ns/young_children_amount_per_month_line_18
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "100"

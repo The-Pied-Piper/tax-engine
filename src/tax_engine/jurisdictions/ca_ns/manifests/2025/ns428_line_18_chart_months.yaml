@@ -1,0 +1,20 @@
+# Form NS428 (CRA 5003-C) chart "Details of amount for young children", "Number of eligible months",
+# and guide 5003-PC line 58230: "The child was less than 6 years of age and living with you on the
+# first day of the month". One ca/months_under_age step for one child's column: the months of the
+# tax year (`ca/latest_birth_year`, the tax year itself) that start on or after the date of birth
+# while the child is under the age (`ca/young_child_age_limit`, the printed 6).
+form:
+  name: ca-ns/young_children_chart
+capabilities:
+  - name: ca/months_under_age
+    title: "Number of eligible months"
+    unit: core/months
+    params:
+      age: ca/young_child_age_limit
+      tax_year: ca/latest_birth_year
+    consumes:
+      year: ca/child_birth_year
+      month: ca/child_birth_month
+      day: ca/child_birth_day
+    produces:
+      output: ca-ns/young_children_eligible_months

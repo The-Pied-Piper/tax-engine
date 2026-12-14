@@ -1,0 +1,13 @@
+# Form PE428 (CRA 5002-C) chart "Details of amount for young children" "Date of birth
+# (Year/Month/Day)" and "Line 18 and line 58230: Amount for young children (complete the chart at
+# the end of page 2)". The shared list of children (`ca/children`) is the input of the column form
+# `ca-pe/young_children_chart`, which runs once for each record (the date of birth). A caller with
+# no child lists none, so it defaults to an empty list and line 18 is 0.00.
+form:
+  name: ca-pe/young_children_chart
+inputs:
+  - name: ca/children
+    title: "Children for the amount for young children"
+    required: false
+    default: []
+    basis: "Details of amount for young children"
