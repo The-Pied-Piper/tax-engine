@@ -1,7 +1,9 @@
 # Form MB479 line 24: the days at address divided by 365, 2025 (CRA 5007-TC). The form prints no
-# rounding for the quotient, which is inexact (182 / 365), so it rounds half-up to twelve decimals,
-# the project's choice and far finer than a cent, so that line 25 equals the exact product for every
-# whole day count; line 25 then rounds its product with line 23 to the cent.
+# rounding for the quotient, so none is read into it: not the cent, which would turn 182 / 365 into
+# 0.50 and move line 25 by dollars. The quotient is inexact and an artifact holds a Decimal, so it
+# rounds half-up to twelve decimals, a bound far finer than any cent. Lines 25 and 52 then round
+# their product to the cent as before: no whole day count puts the exact product on a half-cent, so
+# they equal the exact fraction rounded once.
 family: ca-mb/homeowners_credit_days_ratio_rounding
 tax_year: 2025
 kind: rounding_only

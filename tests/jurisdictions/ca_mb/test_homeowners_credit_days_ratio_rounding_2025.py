@@ -7,6 +7,7 @@ rounds its product to the cent."""
 from __future__ import annotations
 
 from decimal import Decimal
+from fractions import Fraction
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.rounding import RoundingMode, RoundTo
@@ -27,3 +28,14 @@ def test_2025_days_ratio_rounds_half_up_to_twelve_decimals() -> None:
 
 def test_2025_days_ratio_cites_the_form() -> None:
     assert SOURCE.get(FAMILY, 2025, ROUNDING_ONLY).sources == (CRA_FORM_TEXT,)
+
+
+def test_2025_days_ratio_leaves_line_25_equal_to_the_exact_product_for_every_day_count() -> None:
+    rounding = SOURCE.get(FAMILY, 2025, ROUNDING_ONLY).rounding
+    cent = RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
+
+    for days in range(366):
+        ratio = rounding.apply(Fraction(days, 365))
+        assert cent.apply(Fraction(1500) * Fraction(ratio)) == cent.apply(
+            Fraction(1500 * days, 365)
+        )
