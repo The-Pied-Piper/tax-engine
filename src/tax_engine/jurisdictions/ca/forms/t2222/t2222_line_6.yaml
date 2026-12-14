@@ -2,17 +2,25 @@
 # multiplied by $5.50" The days are the input `ca/t2222_line_6_days` (blank is 0, no Zone B) and the
 # $5.50 is the dataset `ca/northern_intermediate_residency_amount_per_day`; the product rounds
 # half-up to the cent by that dataset. Step 1 (not a line of the form, so it has no reference) checks
-# the days against the days of the tax year, the dataset line 1 uses (`ca/t2222_days_in_year`,
-# core/count_at_most_figure): more days than the year has are refused, not capped. Step 2 is line 6.
+# the days against the days of the tax year, the dataset line 1 uses (`ca/t2222_days_in_year`), and
+# shares that figure with the days of line 1 (core/count_at_most_figure_with_others): the days of
+# lines 1 and 6 together may not exceed the days in the year, so more days than the year has are
+# refused, not capped. The guide (t2222-25e, "Step 2 - Calculate your residency deduction") says of
+# the basic residency amount "Claim this amount for the number of days in the year that you lived in
+# a prescribed zone" and prints no combined bound for the two zones; the refusal is Umar's decision
+# (14 Dec 2026). A filer in Zone B all year enters 0 for line 1.
+# Step 2 is line 6.
 form:
   name: ca/t2222
 capabilities:
-  - name: core/count_at_most_figure
-    title: "Days in an intermediate zone, at most the days in the tax year"
+  - name: core/count_at_most_figure_with_others
+    title: "Days in an intermediate zone, with the days in a prescribed zone, at most the days in the tax year"
     params:
       maximum: ca/t2222_days_in_year
     consumes:
       count: ca/t2222_line_6_days
+      others:
+        - ca/t2222_line_1_days_checked
     produces:
       output: ca/t2222_line_6_days_checked
   - name: core/per_unit_amount

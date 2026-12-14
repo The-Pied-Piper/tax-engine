@@ -27,6 +27,7 @@ from tax_engine.domain.trace import (
     CountAtLeastFigureLine,
     CountAtLeastLine,
     CountAtMostFigureLine,
+    CountAtMostFigureWithOthersLine,
     CountAtMostLine,
     CountNotRefusedLine,
     CountWithoutRecordsLine,
@@ -336,6 +337,14 @@ def test_a_count_at_most_a_dataset_figure() -> None:
 
     assert render(CountAtMostFigureLine(MINIMUM, CHILDREN, 3, cap)) == (
         "Children (3), at most the most children (5.00)."
+    )
+
+
+def test_a_count_at_most_a_dataset_figure_together_with_other_counts() -> None:
+    cap = amount_dataset("ex/most_children", "5")
+
+    assert render(CountAtMostFigureWithOthersLine(MINIMUM, CHILDREN, 3, ((FLAG, 1),), cap)) == (
+        "Children (3), together with flag (1), at most the most children (5.00)."
     )
 
 
