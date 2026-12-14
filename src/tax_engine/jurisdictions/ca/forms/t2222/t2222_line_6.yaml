@@ -4,10 +4,11 @@
 # half-up to the cent by that dataset. Step 1 (not a line of the form, so it has no reference) checks
 # the days against the days of the tax year, the dataset line 1 uses (`ca/t2222_days_in_year`), and
 # shares that figure with the days of line 1 (core/count_at_most_figure_with_others): the days of
-# lines 1 and 6 together may not exceed the days in the year, the guide saying of the basic residency
-# amount "Claim this amount for the number of days in the year that you lived in a prescribed zone"
-# (T2222 2025, "Step 2"), so more days than the year has are refused, not capped. A filer in Zone B
-# all year enters 0 for line 1.
+# lines 1 and 6 together may not exceed the days in the year, so more days than the year has are
+# refused, not capped. The guide (t2222-25e, "Step 2 - Calculate your residency deduction") says of
+# the basic residency amount "Claim this amount for the number of days in the year that you lived in
+# a prescribed zone" and prints no combined bound for the two zones; the refusal is Umar's decision
+# (14 Dec 2026). A filer in Zone B all year enters 0 for line 1.
 # Step 2 is line 6.
 form:
   name: ca/t2222
