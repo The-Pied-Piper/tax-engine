@@ -9,9 +9,9 @@ line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12
 read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes
 through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is
 added only when the filer had a spouse on December 31 (`ca-qc/solidarity_family_income_spouse`, not
-line 40): `core/times_count` of the floored figure by that count gives the claimed figure, and the last step is a plain `core/sum` of
-line 275 and the claimed figure, with no floor on the total. The tests run the real net income lines
-on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
+line 40): `core/times_count` of the floored figure by that count gives the claimed figure, and the
+last step is a plain `core/sum` of line 275 and the claimed figure, with no floor on the total. The tests run the
+real net income lines on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
 200,000 (hand-computed from the printed lines, not an official example)."""
 
 from __future__ import annotations
