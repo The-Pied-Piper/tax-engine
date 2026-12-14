@@ -56,8 +56,8 @@ def test_days_in_both_zones_above_the_days_in_the_year_are_refused(
 ) -> None:
     with pytest.raises(
         InputAboveBoundError,
-        match="ca/t2222_line_6_days plus ca/t2222_line_1_days_checked total .* "
-        "is above ca/t2222_days_in_year 365",
+        match=f"ca/t2222_line_6_days {zone_b} plus ca/t2222_line_1_days_checked {zone_a} total "
+        f"{zone_a + zone_b} is above ca/t2222_days_in_year 365",
     ):
         worksheets(tmp_path, "70000", *days(zone_a, 0), *zone_b_days(zone_b))
 

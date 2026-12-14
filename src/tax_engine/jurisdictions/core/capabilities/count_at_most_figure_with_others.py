@@ -68,11 +68,11 @@ class CountAtMostFigureWithOthers(Capability):
         others = tuple((kind, self._input(inputs, kind).value) for kind in self._others)
         total = count + sum(value for _kind, value in others)
         if total > self._limit:
-            names = " plus ".join(
-                (self._count.identifier, *(kind.identifier for kind, _value in others))
+            parts = " plus ".join(
+                f"{kind.identifier} {value}" for kind, value in ((self._count, count), *others)
             )
             raise InputAboveBoundError(
-                f"{names} total {total} is above {self._maximum.family} {self._limit}"
+                f"{parts} total {total} is above {self._maximum.family} {self._limit}"
             )
         return CapabilityResult(
             outputs=(Artifact(self._output, count),),

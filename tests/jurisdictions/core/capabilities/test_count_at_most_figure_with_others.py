@@ -115,7 +115,7 @@ def test_a_figure_written_12_00_is_read_as_a_whole_number() -> None:
 def test_a_total_above_the_figure_is_refused_naming_every_kind_and_the_figure() -> None:
     with pytest.raises(
         InputAboveBoundError,
-        match="ex/months_claimed plus ex/other_months plus ex/another_months total 13 "
+        match="ex/months_claimed 5 plus ex/other_months 4 plus ex/another_months 4 total 13 "
         "is above ex/year_months 12",
     ):
         compute(5, 4, 4)
@@ -124,6 +124,11 @@ def test_a_total_above_the_figure_is_refused_naming_every_kind_and_the_figure() 
 def test_a_count_above_the_figure_alone_is_refused() -> None:
     with pytest.raises(InputAboveBoundError, match="total 13 "):
         compute(13, 0)
+
+
+def test_a_total_above_a_zero_figure_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError, match=r"ex/months_claimed 1 .*ex/year_months 0"):
+        compute(1, 0, 0, "0")
 
 
 # --- trace ------------------------------------------------------------------------------------
@@ -156,6 +161,16 @@ def test_pass_on_blanks_the_output_for_a_blank_count() -> None:
 
     assert result.outputs == (Artifact(ALLOWED, BLANK),)
     assert result.trace == (BlankPassedOnLine(ALLOWED, (MONTHS,)),)
+
+
+def test_a_filled_total_above_the_figure_is_still_refused_when_pass_on_is_declared() -> None:
+    with pytest.raises(InputAboveBoundError):
+        capability().with_blank_rules({"count": PASS_ON}).run(given(13, 0))
+
+
+def test_rejects_a_count_listed_twice() -> None:
+    with pytest.raises(InvalidCapabilityError, match="CountAtMostFigureWithOthers"):
+        CountAtMostFigureWithOthers(dataset("12"), MONTHS, (OTHER, MONTHS), ALLOWED)
 
 
 def test_a_blank_other_count_is_refused() -> None:
