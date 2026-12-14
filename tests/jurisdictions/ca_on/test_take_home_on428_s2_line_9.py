@@ -24,10 +24,17 @@ from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_LINE_8_INPUT,
 )
 from tests.jurisdictions.ca_on.conftest import ONTARIO_PARTS, TakeHomeService
-from tests.jurisdictions.ca_on.s2_support import S2_PARTS
 
 D = Decimal
-PARTS = S2_PARTS
+PARTS = (
+    "on428_s2_inputs.yaml",
+    "on428_s2_line_2.yaml",
+    "on428_s2_line_4.yaml",
+    "on428_s2_line_5.yaml",
+    "on428_s2_line_9.yaml",
+    "on428_s2_line_10.yaml",
+    "on428_s2_line_11.yaml",
+)
 HEADER = dedent("""\
     jurisdiction: CA-ON
     version: 1
