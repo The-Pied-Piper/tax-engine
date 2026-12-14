@@ -1,0 +1,17 @@
+# Schedule AB(S2) (2025) line 9. Form text (5009-s2-25e): "Line 9: Add lines 6 to 8. = ^"
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 6 to 8"
+    reference: "9"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/schedule_ab_s2_amount_line_6
+        - ca-ab/schedule_ab_s2_amount_line_7
+        - ca-ab/schedule_ab_s2_amount_line_8
+    produces:
+      output: ca-ab/schedule_ab_s2_amounts_line_9

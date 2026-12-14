@@ -1,0 +1,11 @@
+# Schedule AB(S2) line 2 maximum, 2025 tax year (5009-S2-25e): "Line 2 and line 59050: Enter the
+# amount from line 58360 of their Form AB428. (maximum $1,719)". The printed maximum a claim may not
+# exceed; the check is its own step. A dollars-and-cents figure, so it rounds half-up to the cent,
+# the project's choice, which changes nothing.
+family: ca-ab/schedule_ab_s2_pension_income_amount_maximum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s2/5009-s2-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1719"

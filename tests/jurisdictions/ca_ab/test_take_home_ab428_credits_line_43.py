@@ -1,7 +1,8 @@
 """AB428 (2025) line 43, add lines 39 to 42, from the salary alone, real parts.
 
 Form text (Form AB428, CRA 5009-c-25e.txt, read 2026-11-12): "Line 43: Add lines 39 to 42. = ^".
-Line 42 is not built; line 40, "Interest paid on your student loans", is a record total of the T1
+Line 42 (Schedule AB(S2) line 11, 0 without spouse figures) is added too;
+line 40, "Interest paid on your student loans", is a record total of the T1
 export (0 for a salary-only filer); line 41, "Your unused tuition and education amounts (attach
 Schedule AB(S11))", is an optional input, blank for a salary-only filer. Line 43 is one core/sum
 over line 39, line 40 and the rounded line 41 (`ca-ab/ab428_unused_tuition_rounded_line_41`,
@@ -111,6 +112,8 @@ def _part_files() -> Iterator[Path]:
     yield ALBERTA_PARTS / "ab428_credits_line_40.yaml"
     yield ALBERTA_PARTS / "ab428_line_41_input.yaml"
     yield ALBERTA_PARTS / "ab428_credits_line_41.yaml"
+    yield from sorted(ALBERTA_PARTS.glob("schedule_ab_s2*.yaml"))
+    yield ALBERTA_PARTS / "ab428_credits_line_42.yaml"
     yield LINE_PART
 
 
@@ -194,6 +197,7 @@ def test_the_part_names_the_form_and_has_one_sum_step_like_ontario_line_44() -> 
                 "ca-ab/ab428_credits_subtotal_line_39",
                 "ca-ab/ab428_student_loan_interest_line_40",
                 "ca-ab/ab428_unused_tuition_rounded_line_41",
+                "ca-ab/ab428_amounts_transferred_line_42",
             ]
         },
         "produces": {"output": IDENTIFIER},

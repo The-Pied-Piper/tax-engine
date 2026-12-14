@@ -1,0 +1,20 @@
+# Schedule AB(S2) (2025) line 5. Form text (5009-s2-25e): "Enter the amount from line 26000 of their
+# return on line 5 if it is $60,000 or less. If it is more than $60,000, enter the result of the
+# following calculation: Line 5: Amount from line 8 or line 15 (whichever applies) of their Form
+# AB428 ^ divided by 8% = ^". One ca/amount_or_divided_by_rate step, as federal Schedule 11 line 11
+# is: the taxable income at or below the $60,000 threshold, otherwise the AB428 tax divided by 8%
+# (the `ca-ab/schedule_ab_s2_taxable_income_limit` dataset).
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: ca/amount_or_divided_by_rate
+    title: "Spouse's or common-law partner's taxable income"
+    reference: "5"
+    unit: ca/cad
+    params:
+      limit: ca-ab/schedule_ab_s2_taxable_income_limit
+    consumes:
+      amount: ca-ab/schedule_ab_s2_taxable_income_line_5_input
+      dividend: ca-ab/schedule_ab_s2_ab428_tax_line_5_input
+    produces:
+      output: ca-ab/schedule_ab_s2_taxable_income_line_5

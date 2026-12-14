@@ -1,0 +1,12 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the same figure as the 2026 file of ca-ab/pension_income_amount_maximum (1,719 x 1.02 = 1,753.38, rounded down to 1,753), which this schedule's line 2 copies from AB428 line 34. Unconfirmed: no source states Alberta's 2026 pension income amount maximum.
+# The 2026 Schedule AB(S2) is not yet published; the figure is not confirmed against it.
+# MUST BE REPLACED from the printed figure when CRA posts the 2026 Schedule AB(S2) (expected January or February).
+# Schedule AB(S2) line 2 maximum, 2026 tax year. Rounds half-up to the cent like 2025.
+family: ca-ab/schedule_ab_s2_pension_income_amount_maximum
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s2/5009-s2-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1753"
