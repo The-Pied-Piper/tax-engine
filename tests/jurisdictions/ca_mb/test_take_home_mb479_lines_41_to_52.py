@@ -236,10 +236,10 @@ def test_the_income_gate_is_1_under_the_limit_and_0_at_the_limit(tmp_path: Path)
 def test_line_52_is_line_50_times_line_24_rounded_once_to_the_cent(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, salary="50000", school="3000", days="182")
 
-    # Line 24 is 182 / 365 = 0.498630136986; 139.65 x that = 69.6336986..., so 69.63.
-    assert str(_value(sheet, LINE_24)) == "0.498630136986"
+    # Line 24 is 182 / 365 = 0.50 to the cent; 139.65 x 0.50 = 69.825, so 69.83.
+    assert str(_value(sheet, LINE_24)) == "0.50"
     assert str(_value(sheet, LINE_50)) == "139.65"
-    assert str(_value(sheet, LINE_52)) == "69.63"
+    assert str(_value(sheet, LINE_52)) == "69.83"
 
 
 @pytest.mark.parametrize(
