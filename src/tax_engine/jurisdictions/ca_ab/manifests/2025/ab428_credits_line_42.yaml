@@ -1,0 +1,17 @@
+# Form AB428 (CRA 5009-c-25e) line 42: "Line 42 and line 58640: Amounts transferred from your spouse
+# or common-law partner (attach Schedule AB(S2))". Schedule AB(S2) line 11 is that figure ("Enter
+# this amount on line 58640 of your Form AB428"), and another form reads an export only as a record
+# list, so the one step is core/record_total over the Schedule AB(S2) export, as line 2 of Worksheet
+# AB428 is over line 41. Schedule AB(S2) always produces a figure (its inputs read 0), so this step
+# has no blank rule. Line 43 adds it.
+form:
+  name: ca-ab/ab428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "42"
+    unit: ca/cad
+    consumes:
+      records: ca-ab/schedule_ab_s2.schedule_ab_s2_amounts_transferred_line_11
+    produces:
+      output: ca-ab/ab428_amounts_transferred_line_42

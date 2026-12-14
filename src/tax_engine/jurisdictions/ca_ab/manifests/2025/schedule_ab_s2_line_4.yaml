@@ -1,0 +1,17 @@
+# Schedule AB(S2) (2025) line 4. Form text (5009-s2-25e): "Line 4: Add lines 1 to 3. = ^"
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 1 to 3"
+    reference: "4"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/schedule_ab_s2_age_amount_line_1
+        - ca-ab/schedule_ab_s2_pension_income_amount_line_2
+        - ca-ab/schedule_ab_s2_disability_amount_line_3
+    produces:
+      output: ca-ab/schedule_ab_s2_amounts_line_4

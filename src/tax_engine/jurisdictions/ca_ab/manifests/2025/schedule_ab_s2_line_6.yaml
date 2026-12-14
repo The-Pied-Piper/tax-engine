@@ -1,0 +1,16 @@
+# Schedule AB(S2) (2025) line 6. Form text (5009-s2-25e): "Line 6: Amount from line 58040 of their Form AB428 ^"
+# The spouse's figure (an optional input read as 0) rounded to the cent by one core/sum over it alone.
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/sum
+    title: "Amount from line 58040 of their Form AB428"
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/schedule_ab_s2_amount_line_6_input
+    produces:
+      output: ca-ab/schedule_ab_s2_amount_line_6

@@ -483,9 +483,9 @@ disability amounts) are not built, so the sum reads line 36 alone."""
 AB428_CREDITS_SUBTOTAL_LINE_43 = AmountKind.declare(
     CATALOG, "ab428_credits_subtotal_line_43", non_negative=True
 )
-"""Credits subtotal, AB428 line 43 "Line 43: Add lines 39 to 42. = ^": line 42 is not
-built, so the sum adds line 39, the line 40 student loan interest and the line 41 unused tuition and
-education amounts."""
+"""Credits subtotal, AB428 line 43 "Line 43: Add lines 39 to 42. = ^": the sum of line 39, the
+line 40 student loan interest, the line 41 unused tuition and education amounts and the line 42
+amounts transferred from the spouse or common-law partner."""
 
 AB428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
     CATALOG, "ab428_bracket_lower_bound_line_3", non_negative=True
@@ -756,3 +756,136 @@ MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negativ
 the EI (T2204 line 16) per further dollar of salary, the sum of the federal marginal rate, the
 Alberta marginal rate and the contribution rate, on the return summary. Calculated from the forms'
 rates, not printed on the form."""
+
+SCHEDULE_AB_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_age_amount_line_1_input", non_negative=True
+)
+"""Age amount, Schedule AB(S2) line 1 and line 59020 "Enter the amount from line 58080 of their
+Form AB428": the spouse's or common-law partner's figure, an optional input read as 0 when left
+out."""
+
+SCHEDULE_AB_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_age_amount_line_1", non_negative=True
+)
+"""Age amount, Schedule AB(S2) line 1 and line 59020 "Enter the amount from line 58080 of their
+Form AB428": the input rounded to the cent; line 4 adds it."""
+
+SCHEDULE_AB_S2_PENSION_INCOME_AMOUNT_LINE_2_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_pension_income_amount_line_2_input", non_negative=True
+)
+"""Pension income amount, Schedule AB(S2) line 2 and line 59050 "Enter the amount from line 58360
+of their Form AB428. (maximum $1,719)": the spouse's or common-law partner's figure, an optional
+input read as 0 when left out."""
+
+SCHEDULE_AB_S2_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_pension_income_amount_maximum", non_negative=True
+)
+"""Pension income amount maximum, Schedule AB(S2) line 2 "(maximum $1,719)": the printed maximum
+line 2 may not exceed, a dataset figure."""
+
+SCHEDULE_AB_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Pension income amount, Schedule AB(S2) line 2 and line 59050 "(maximum $1,719)": the input,
+checked not to exceed the maximum and passed on unchanged; line 4 adds it."""
+
+SCHEDULE_AB_S2_DISABILITY_AMOUNT_LINE_3_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_disability_amount_line_3_input", non_negative=True
+)
+"""Disability amount, Schedule AB(S2) line 3 and line 59070 "Enter the amount from line 58440 of
+their Form AB428": the spouse's or common-law partner's figure, an optional input read as 0 when
+left out."""
+
+SCHEDULE_AB_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_disability_amount_line_3", non_negative=True
+)
+"""Disability amount, Schedule AB(S2) line 3 and line 59070 "Enter the amount from line 58440 of
+their Form AB428": the input rounded to the cent; line 4 adds it."""
+
+SCHEDULE_AB_S2_AMOUNTS_LINE_4 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amounts_line_4", non_negative=True
+)
+"""Amounts, Schedule AB(S2) line 4 "Line 4: Add lines 1 to 3. = ^": the sum of the age, pension
+income and disability amounts."""
+
+SCHEDULE_AB_S2_TAXABLE_INCOME_LINE_5_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_taxable_income_line_5_input", non_negative=True
+)
+"""Taxable income, Schedule AB(S2) line 5 "Enter the amount from line 26000 of their return on line
+5 if it is $60,000 or less": the spouse's or common-law partner's taxable income, an optional
+input read as 0 when left out."""
+
+SCHEDULE_AB_S2_AB428_TAX_LINE_5_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_ab428_tax_line_5_input", non_negative=True
+)
+"""Their AB428 tax, Schedule AB(S2) line 5 "Amount from line 8 or line 15 (whichever applies) of
+their Form AB428": the figure divided by 8% when their taxable income is over $60,000, an
+optional input read as 0 when left out."""
+
+SCHEDULE_AB_S2_TAXABLE_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_taxable_income_line_5", non_negative=True
+)
+"""Spouse's or common-law partner's taxable income, Schedule AB(S2) line 5 "divided by 8% = ^":
+their taxable income at or below $60,000, otherwise their AB428 tax divided by 8%."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_6_input", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 6 "Line 6: Amount from line 58040 of their Form AB428": the
+spouse's or common-law partner's figure, an optional input read as 0 when left out."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_6 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_6", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 6 "Line 6: Amount from line 58040 of their Form AB428": the input
+rounded to the cent; line 9 adds it."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_7_input", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 7 "Line 7: Amount from line 32 of their Form AB428": the spouse's
+or common-law partner's figure, an optional input read as 0 when left out."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_7 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_7", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 7 "Line 7: Amount from line 32 of their Form AB428": the input
+rounded to the cent; line 9 adds it."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_8_INPUT = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_8_input", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 8 "Line 8: Amount from line 58560 of their Form AB428": the
+spouse's or common-law partner's figure, an optional input read as 0 when left out."""
+
+SCHEDULE_AB_S2_AMOUNT_LINE_8 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amount_line_8", non_negative=True
+)
+"""Amount, Schedule AB(S2) line 8 "Line 8: Amount from line 58560 of their Form AB428": the input
+rounded to the cent; line 9 adds it."""
+
+SCHEDULE_AB_S2_AMOUNTS_LINE_9 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amounts_line_9", non_negative=True
+)
+"""Amounts, Schedule AB(S2) line 9 "Line 9: Add lines 6 to 8. = ^": the sum of lines 6 to 8."""
+
+SCHEDULE_AB_S2_ADJUSTED_TAXABLE_INCOME_LINE_10 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_adjusted_taxable_income_line_10", non_negative=True
+)
+"""Adjusted taxable income, Schedule AB(S2) line 10 and line 59120 "Line 5 minus line 9 (if
+negative, enter "0")": the spouse's or common-law partner's adjusted taxable income, not below
+0."""
+
+SCHEDULE_AB_S2_AMOUNTS_TRANSFERRED_LINE_11 = AmountKind.declare(
+    CATALOG, "schedule_ab_s2_amounts_transferred_line_11", non_negative=True
+)
+"""Provincial amounts transferred, Schedule AB(S2) line 11 "Line 4 minus line 10 (if negative,
+enter "0") Enter this amount on line 58640 of your Form AB428": line 4 less line 10, not below
+0; AB428 line 42 reads it."""
+
+AB428_AMOUNTS_TRANSFERRED_LINE_42 = AmountKind.declare(
+    CATALOG, "ab428_amounts_transferred_line_42", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, AB428 line 42 and line 58640
+"Amounts transferred from your spouse or common-law partner (attach Schedule AB(S2))": a record
+total of the Schedule AB(S2) export (line 11), 0 without spouse figures; line 43 adds it."""

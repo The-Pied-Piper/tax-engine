@@ -1,0 +1,16 @@
+# Schedule AB(S2) (2025) line 2. Form text (5009-s2-25e): "Line 2 and line 59050: Enter the amount
+# from line 58360 of their Form AB428. (maximum $1,719) ^". The spouse's amount (an optional input
+# read as 0) may not exceed the printed maximum: core/at_most passes it on unchanged, and an amount
+# above the maximum is rejected, not capped.
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/at_most
+    title: "Pension income amount"
+    reference: "2"
+    unit: ca/cad
+    consumes:
+      amount: ca-ab/schedule_ab_s2_pension_income_amount_line_2_input
+      bound: ca-ab/schedule_ab_s2_pension_income_amount_maximum
+    produces:
+      output: ca-ab/schedule_ab_s2_pension_income_amount_line_2

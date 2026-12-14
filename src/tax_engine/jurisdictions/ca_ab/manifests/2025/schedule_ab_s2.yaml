@@ -1,0 +1,13 @@
+# Schedule AB(S2) (CRA 5009-S2) 2025, "Provincial Amounts Transferred from your Spouse or Common-Law
+# Partner": "Complete this schedule to claim a transfer of the unused part of your spouse's or
+# common-law partner's provincial amounts below." This part names the form and its export: line 11
+# (`ca-ab/schedule_ab_s2_amounts_transferred_line_11`), which the form says to enter on line 58640 of
+# Form AB428 (AB428 line 42 reads it). Line parts carry the capabilities and the inputs part the
+# spouse's figures.
+form:
+  name: ca-ab/schedule_ab_s2
+  title: "Schedule AB(S2)"
+  required: true
+  exports:
+    - ca-ab/schedule_ab_s2_amounts_transferred_line_11
+capabilities: []

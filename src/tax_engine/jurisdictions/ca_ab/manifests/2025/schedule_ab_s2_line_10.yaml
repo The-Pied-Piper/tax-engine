@@ -1,0 +1,16 @@
+# Schedule AB(S2) (2025) line 10. Form text (5009-s2-25e): "Line 10 and line 59120: Line 5 minus line 9 (if negative, enter "0") = ^"
+# One core/subtract_not_below_zero step: the form's own floor.
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's adjusted taxable income"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      amount: ca-ab/schedule_ab_s2_taxable_income_line_5
+      less: ca-ab/schedule_ab_s2_amounts_line_9
+    produces:
+      output: ca-ab/schedule_ab_s2_adjusted_taxable_income_line_10
