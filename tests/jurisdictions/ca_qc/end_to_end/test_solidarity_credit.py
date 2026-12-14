@@ -93,6 +93,7 @@ def sheet(
     children: int | None = None,
     shared_children: int | None = None,
     partner_income: str | None = None,
+    had_spouse: int | None = None,
 ) -> Worksheet:
     """The solidarity credit sheet for a salary and the optional answers (a left-out answer takes
     its default)."""
@@ -109,6 +110,12 @@ def sheet(
     ):
         if answer is not None:
             given.append(Artifact(quebec_kinds().kind(name), answer))
+    if had_spouse is not None:
+        given.append(
+            Artifact(
+                quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), had_spouse
+            )
+        )
     if partner_income is not None:
         given.append(
             Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner_income))
@@ -185,6 +192,7 @@ def test_a_partner_and_children_move_the_family_income_the_maximum_and_the_credi
         "70000",
         tenant=1,
         spouse=1,
+        had_spouse=1,
         children=2,
         shared_children=1,
         partner_income="5000.50",
@@ -193,3 +201,11 @@ def test_a_partner_and_children_move_the_family_income_the_maximum_and_the_credi
     assert str(worksheet.get(SOLIDARITY_FAMILY_INCOME).value) == "72915.50"
     assert str(worksheet.get(SOLIDARITY_MAXIMUM_BEFORE_REDUCTION).value) == "2027.00"
     assert str(worksheet.get(SOLIDARITY_CREDIT_AFTER_REDUCTION).value) == "243.77"
+
+
+def test_a_spouse_who_does_not_live_with_the_filer_still_adds_the_partner_income(
+    take_home_service: TakeHomeService,
+) -> None:
+    worksheet = sheet(take_home_service, "70000", spouse=0, had_spouse=1, partner_income="5000.50")
+
+    assert str(worksheet.get(SOLIDARITY_FAMILY_INCOME).value) == "72915.50"

@@ -8,11 +8,12 @@ as a record list, so the first step is `core/record_total` over
 line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank
 read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes
 through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is
-added only when Schedule D line 40 (`ca-qc/solidarity_spouse`) is yes: `core/times_count` of the
-floored figure by that count gives the claimed figure, and the last step is a plain `core/sum` of
-line 275 and the claimed figure, with no floor on the total. The tests run the real net income lines
-on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
-200,000 (hand-computed from the printed lines, not an official example)."""
+added only when the filer had a spouse on December 31 (`ca-qc/solidarity_family_income_spouse`, not
+line 40): `core/times_count` of the floored figure by that count gives the claimed figure, and the
+last step is a plain `core/sum` of line 275 and the claimed figure, with no floor on the total. The
+tests run the real net income lines on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at
+a salary of 20,000 / 70,000 / 200,000 (hand-computed from the printed lines, not an official
+example)."""
 
 from __future__ import annotations
 
@@ -69,27 +70,32 @@ NET_INCOME_PARTS = (
     "tp1_net_income_line_298.yaml",
     "tp1_net_income_line_299.yaml",
 )
-# The maximum part produces `ca-qc/solidarity_spouse`, which the family income now reads.
+# The maximum part still produces `ca-qc/solidarity_spouse`, which the spouse amounts read.
 SOLIDARITY_PARTS = (AMOUNTS_PART, ANSWERS_PART, MAXIMUM_PART, PART)
 FORM_PART = form_part(IDENTIFIER, (MAXIMUM_PART, PART))
 
 
 @pytest.mark.parametrize(
-    ("salary", "partner", "spouse", "expected"),
+    ("salary", "partner", "had_spouse", "line_40", "expected"),
     [
-        ("20000", None, 1, "18635.00"),
-        ("70000", "5000.50", 1, "72915.50"),
-        ("200000", "-500", 1, "197506.00"),
-        ("20000", "-30000", 1, "18635.00"),
-        ("70000", "10000", 0, "67915.00"),
-        ("70000", "10000", 1, "77915.00"),
+        ("20000", None, 1, 1, "18635.00"),
+        ("70000", "5000.50", 1, 1, "72915.50"),
+        ("200000", "-500", 1, 1, "197506.00"),
+        ("20000", "-30000", 1, 1, "18635.00"),
+        ("70000", "10000", 0, 0, "67915.00"),
+        ("70000", "10000", 1, 1, "77915.00"),
+        # A spouse who did not live with the filer still counts (Schedule D Part B).
+        ("70000", "10000", 1, 0, "77915.00"),
+        # Line 40 alone does not add the partner's income.
+        ("70000", "10000", 0, 1, "67915.00"),
     ],
 )
-def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_yes(
+def test_family_income_is_line_275_plus_the_partner_net_income_when_had_a_spouse_on_december_31(
     take_home_service: TakeHomeService,
     salary: str,
     partner: str | None,
-    spouse: int,
+    had_spouse: int,
+    line_40: int,
     expected: str,
 ) -> None:
     service = take_home_service(
@@ -97,7 +103,8 @@ def test_family_income_is_line_275_plus_the_partner_net_income_when_line_40_is_y
     )
     starting: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D(salary)),
-        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), spouse),
+        Artifact(quebec_kinds().kind(SPOUSE_ANSWER), line_40),
+        Artifact(quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), had_spouse),
     ]
     if partner is not None:
         starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
@@ -120,6 +127,14 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
 
     assert part["form"] == {"name": FORM}
     assert part["capabilities"] == [
+        {
+            "name": "core/first_record_count",
+            "title": "Had a spouse on December 31",
+            "consumes": {
+                "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
+            },
+            "produces": {"output": "ca-qc/solidarity_family_income_spouse"},
+        },
         {
             "name": "core/record_total",
             "unit": "ca/cad",
@@ -146,7 +161,7 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
             "params": {"rounding": "ca-qc/cent_rounding"},
             "consumes": {
                 "amount": "ca-qc/solidarity_spouse_net_income_line_275",
-                "count": "ca-qc/solidarity_spouse",
+                "count": "ca-qc/solidarity_family_income_spouse",
             },
             "produces": {"output": "ca-qc/solidarity_spouse_net_income_claimed"},
         },
