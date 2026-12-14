@@ -1,0 +1,17 @@
+# ON428 (2025) line 34 and line 58640. Form ON428 (CRA 5006-c-25e): "Line 34 and line 58640:
+# Amounts transferred from your spouse or common-law partner (attach Schedule ON(S2))". Schedule
+# ON(S2) line 11 says to enter its result on line 58640. Another form's export is read only as a
+# record list, so the one step is core/record_total over that export
+# (`ca-on/on428_s2.on428_s2_amounts_transferred_line_11`). A caller with no spouse figures has line
+# 11 of 0, so line 34 is 0. Line 35 adds it.
+form:
+  name: ca-on/on428_tax
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "34"
+    unit: ca/cad
+    consumes:
+      records: ca-on/on428_s2.on428_s2_amounts_transferred_line_11
+    produces:
+      output: ca-on/on428_amounts_transferred_from_spouse_line_34

@@ -1,0 +1,13 @@
+# Schedule ON(S2) 2025 (CRA 5006-s2-25e), amounts transferred from your spouse or common-law partner.
+# This part names the form and its export; line parts carry capabilities. Every figure from the
+# spouse's own Form ON428 or return is an input (on428_s2_inputs.yaml), as the engine computes one
+# return, not theirs. Export: line 11, which says "Enter this amount on line 58640 of your Form
+# ON428" (`ca-on/on428_s2_amounts_transferred_line_11`), read by ON428 line 34. The form needs
+# nothing from the filer's own return.
+form:
+  name: ca-on/on428_s2
+  title: "Schedule ON(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+  required: true
+  exports:
+    - ca-on/on428_s2_amounts_transferred_line_11
+capabilities: []

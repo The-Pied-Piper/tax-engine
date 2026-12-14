@@ -1,0 +1,19 @@
+# Schedule ON(S2) (2025) line 9. Schedule ON(S2) (CRA 5006-s2-25e): "Line 9: Add lines 6 to 8." One
+# core/sum in line order over the three inputs of lines 6, 7 and 8 (on428_s2_inputs.yaml), each
+# read as 0 when left out.
+form:
+  name: ca-on/on428_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 6 to 8"
+    reference: "9"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts:
+        - ca-on/on428_s2_line_6_input
+        - ca-on/on428_s2_line_7_input
+        - ca-on/on428_s2_line_8_input
+    produces:
+      output: ca-on/on428_s2_deductions_line_9
