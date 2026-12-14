@@ -1,6 +1,10 @@
 # Schedule ON(S2) (2025) line 4. Schedule ON(S2) (CRA 5006-s2-25e): "Line 4: Add lines 1 to 3." One
 # core/sum in line order: line 1 (age amount), line 2 (the pension income amount after its maximum
 # check) and line 3 (disability amount). Each input is read as 0 when left out, so the sum is too.
+# The second step is not a line of the form, so it has no reference: line 5 reads their line 26000 and
+# their Form ON428 line 8, and with both left out reads 0, which would make the whole of line 4
+# transferable, so line 4 above 0 with both left out is refused (asking for their line 26000) and the sum
+# passes on unchanged otherwise. Line 11 reads the checked sum.
 form:
   name: ca-on/on428_s2
 capabilities:
@@ -17,3 +21,15 @@ capabilities:
         - ca-on/on428_s2_disability_amount_line_3
     produces:
       output: ca-on/on428_s2_transferable_amounts_line_4
+  - name: ca-on/amount_needing_a_figure
+    title: "Transferable amounts, with their income figures given"
+    unit: ca/cad
+    consumes:
+      amount: ca-on/on428_s2_transferable_amounts_line_4
+      first: ca-on/on428_s2_spouse_taxable_income_line_5_input
+      second: ca-on/on428_s2_spouse_tax_line_5_input
+    blank:
+      first: compute
+      second: compute
+    produces:
+      output: ca-on/on428_s2_transferable_amounts_checked_line_4

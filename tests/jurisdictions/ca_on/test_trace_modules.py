@@ -22,6 +22,7 @@ PACKAGE = "tax_engine.jurisdictions.ca_on.trace"
 RENDERERS = "tax_engine.jurisdictions.ca_on.trace_english"
 
 HOMES: dict[str, tuple[str, ...]] = {
+    "amount_needing_a_figure": ("AmountNeedingAFigureLine",),
     "surtax_factor": ("SurtaxFactorLine",),
 }
 
