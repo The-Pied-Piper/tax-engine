@@ -1,5 +1,5 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file ($60,000 and 8%); the 2026 form is not yet published, so it is unconfirmed (the threshold may be indexed).
+# Derivation: the 2025 threshold is the top of the 8% bracket ($60,000); Alberta's Personal income tax page (Treasury Board and Finance, "Table 1. 2025 and 2026 tax brackets") gives that bracket as "Up to $61,200" in 2026, so the threshold is $61,200. The rate stays 8% (the same table). A government page, not the form: unconfirmed until the 2026 form is out.
 # The 2026 Schedule AB(S2) is not yet published; the figures are not confirmed against it.
 # MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule AB(S2) (expected January or February).
 # Schedule AB(S2) line 5 threshold and rate, 2026 tax year. Rounds half-up to the cent like 2025.
@@ -9,5 +9,5 @@ kind: threshold_rate
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s2/5009-s2-25e.txt
 rounding: {increment: "0.01", mode: half_up}
-threshold: "60000"
+threshold: "61200"
 rate: "0.08"
