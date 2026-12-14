@@ -5,9 +5,8 @@ rate (5.05% divides as 2,000/101). Rounded once; under `rounding: none` an inexa
 `decimal.Inexact`.
 
 Either figure may be blank under `compute`. Both blank is a return with no figure to enter, read as
-0 and 0. One blank with the other given is refused, naming it, when the form needs it: the
-`dividend` over the threshold, or the `amount` when a `dividend` is given, as the branch is then
-unknown.
+0 and 0. A blank `dividend` over the threshold is refused, naming it. A blank `amount` with a
+`dividend` given is refused too, naming it, as it is not known which branch applies.
 """
 
 # Schedule 11 line 11: "Enter the amount from line 26000 of your return on line 11 if it is $57,375
@@ -57,10 +56,8 @@ class AmountOrDividedByRate(Capability):
         self._output = output
 
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
-        amount_given = self._input(inputs, self._amount)
-        dividend_given = self._input(inputs, self._dividend)
-        amount = BLANK if amount_given.is_blank else amount_given.value
-        dividend = BLANK if dividend_given.is_blank else dividend_given.value
+        amount = self._figure(inputs, self._amount)
+        dividend = self._figure(inputs, self._dividend)
         limit, rounding = self._limit.values, self._limit.rounding
         if amount is BLANK and dividend is BLANK:
             amount = dividend = Decimal(0)
@@ -87,6 +84,11 @@ class AmountOrDividedByRate(Capability):
                 ),
             ),
         )
+
+    def _figure(self, inputs: tuple[Artifact[Any], ...], kind: Money) -> Decimal | Blank:
+        """The figure of `kind`, or BLANK when the filer left it blank."""
+        artifact = self._input(inputs, kind)
+        return BLANK if artifact.is_blank else artifact.value
 
     def _given(
         self, amount: Decimal | Blank, dividend: Decimal | Blank, threshold: Decimal

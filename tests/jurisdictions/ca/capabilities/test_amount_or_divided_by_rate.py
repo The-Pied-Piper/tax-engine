@@ -405,6 +405,17 @@ def test_a_blank_amount_with_a_dividend_given_is_refused_naming_it() -> None:
         capability().compute((Artifact(AMOUNT, BLANK), Artifact(DIVIDEND, D("3000"))))
 
 
+def test_allows_a_blank_amount_and_a_blank_dividend_and_nothing_else() -> None:
+    assert AmountOrDividedByRate.BLANK_ALLOWED == frozenset({"amount", "dividend"})
+
+
+def test_refuses_a_blank_without_a_manifest_rule() -> None:
+    with pytest.raises(BlankNotAllowedError, match="amount"):
+        capability().run((Artifact(AMOUNT, BLANK), Artifact(DIVIDEND, D("3000"))))
+    with pytest.raises(BlankNotAllowedError, match="dividend"):
+        capability().run((Artifact(AMOUNT, D("40000")), Artifact(DIVIDEND, BLANK)))
+
+
 def test_has_one_output() -> None:
     assert len(capability().compute(inputs("60000", "3321.67")).outputs) == 1
 
