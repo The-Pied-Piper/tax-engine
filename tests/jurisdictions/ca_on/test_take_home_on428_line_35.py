@@ -35,15 +35,27 @@ outputs: []
 capabilities: []
 """
 
-FORM = f"""\
+# Line 31 is on the first part of the form, so the test declares a first part of its own that gets
+# line 31 as an input and exports it; line 32 stays an input of the second part.
+FIRST_PART = f"""\
 form:
   name: ca-on/on428
   required: true
   exports:
-    - {LINE_35}
+    - {LINE_31}
 inputs:
   - name: {LINE_31}
     required: true
+capabilities: []
+"""
+
+FORM = f"""\
+form:
+  name: ca-on/on428_tax
+  required: true
+  exports:
+    - {LINE_35}
+inputs:
   - name: {LINE_32}
     required: true
 capabilities: []
@@ -52,13 +64,13 @@ capabilities: []
 
 def _line_35(take_home_service: TakeHomeService, line_31: str, line_32: str) -> Decimal:
     kinds = bundled_kinds()
-    worksheet = take_home_service(HEADER, FORM, PART).compute(
+    worksheet = take_home_service(HEADER, FORM, PART, other_forms=(FIRST_PART,)).compute(
         TaxCalculationRequest(
             CODE,
             2025,
             (Artifact(kinds.kind(LINE_31), D(line_31)), Artifact(kinds.kind(LINE_32), D(line_32))),
         ),
-    )["ca-on/on428"][0]
+    )["ca-on/on428_tax"][0]
     value = worksheet.get(kinds.kind(LINE_35)).value
     assert isinstance(value, Decimal)
     return value

@@ -5,7 +5,7 @@
 # as 0, not blank.
 # Box A of line 87 (the owner's naming); the 25% result is box B, in the line 87 part.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 inputs:
   - name: ca-on/on428_qualifying_food_donations_line_87
     reference: "87 box A"

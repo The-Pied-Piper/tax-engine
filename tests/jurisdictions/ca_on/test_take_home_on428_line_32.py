@@ -38,7 +38,7 @@ STEP: dict[str, Any] = {
 def test_the_part_is_one_record_total_of_the_t1_export() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     (step,) = part["capabilities"]
     # The title is wording; every other key is pinned.
     assert {key: value for key, value in step.items() if key != "title"} == STEP

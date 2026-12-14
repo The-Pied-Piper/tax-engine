@@ -34,7 +34,7 @@ LINE_60 = "ca-on/on428_minimum_tax_carryover_line_60"
 PARTS = ("on428_line_60.yaml",)
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_60}
@@ -49,7 +49,7 @@ capabilities: []
 
 def _steps(name: str) -> list[dict[str, Any]]:
     part = yaml.safe_load((ONTARIO_PARTS / name).read_text(encoding="utf-8"))
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     assert "inputs" not in part
     return list(part["capabilities"])
 
@@ -73,7 +73,7 @@ def test_line_60_is_the_lesser_of_lines_58_and_59(
 
     (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
 
     assert sheet.get(kinds.kind(LINE_60)).value == D(expected)
 

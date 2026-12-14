@@ -3,7 +3,7 @@
 # source part (`ca-on/on428_tax_minus_credits_line_53`). A single part is still a sum, so the step
 # is built, as line 18 does.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Amount from line 53"

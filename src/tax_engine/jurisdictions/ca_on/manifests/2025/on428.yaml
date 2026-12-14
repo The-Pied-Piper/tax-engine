@@ -16,13 +16,9 @@ form:
   title: "Form ON428: Ontario Tax"
   required: true
   exports:
-    - ca-on/on428_ontario_tax_line_90
-    - ca-on/on428_surtax_base_line_65
+    - ca-on/on428_tax_on_taxable_income_line_8
+    - ca-on/on428_credits_with_disability_line_31
     - ca-on/on428_bracket_column_rate_line_5
-    - ca-on/on428_tax_after_lift_credit_line_86
-    - ca-on/on428_ontario_tax_reduction_line_80
     - ca-on/worksheet_on428_age_amount_line_4
     - ca-on/on428_age_amount_claimed_line_10
-  supplies:
-    ca/provincial_tax.amount: ca-on/on428_ontario_tax_line_90
 capabilities: []

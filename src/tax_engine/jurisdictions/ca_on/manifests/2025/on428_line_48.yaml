@@ -6,7 +6,7 @@
 # result (box B, this step). The form does not name them; "box A" and "box B" are the owner's naming,
 # as on line 87.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     title: "Amount from line 14 of your federal Schedule 9"

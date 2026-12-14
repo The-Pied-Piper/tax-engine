@@ -4,7 +4,7 @@
 # calculation: 20% of line 65 above $5,710, never below 0, rounded half-up to the cent. The
 # threshold and rate are held in the `ca-on/surtax_line_66` dataset.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/tiered_surcharge
     reference: "66"

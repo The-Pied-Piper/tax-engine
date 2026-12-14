@@ -34,7 +34,7 @@ HEADER = "jurisdiction: CA-ON\nversion: 1\nvalid_from_tax_year: 2025\noutputs: [
 FORM = (
     f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {OUTPUT}
@@ -50,7 +50,7 @@ def _compute(take_home_service: TakeHomeService, values: tuple[str, ...]) -> Dec
     given = [Artifact(kinds.kind(n), D(v)) for n, v in zip(INPUTS, values, strict=True)]
     worksheet = take_home_service(HEADER, FORM, PART).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"][0]
+    )["ca-on/on428_tax"][0]
     value = worksheet.get(kinds.kind(OUTPUT)).value
     assert isinstance(value, Decimal)
     return value

@@ -4,7 +4,7 @@
 # form reads another form's export only as a record list), as AB428 line 40 is. A salary-only caller
 # has no such amount, so the total is 0. Line 35 adds it; line 44 and the Ontario credit follow.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     title: "Interest paid on your student loans (amount from line 31900 of your return)"

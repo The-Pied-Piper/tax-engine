@@ -3,7 +3,7 @@
 # source part, and line 82 is read directly as an optional input that a salary-only caller leaves
 # out, read as blank and then as 0 by the blank rule of core/subtract_not_below_zero.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "83"

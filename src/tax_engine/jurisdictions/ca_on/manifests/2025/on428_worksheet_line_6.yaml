@@ -3,7 +3,7 @@
 # (`ca-on/on428_worksheet_surtax_20_percent_tier_line_4`) and line 5
 # (`ca-on/on428_worksheet_surtax_36_percent_tier_line_5`).
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Line 4 plus line 5"

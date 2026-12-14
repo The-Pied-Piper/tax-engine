@@ -10,7 +10,7 @@
 # out is read as blank; the line 36 steps (on428_line_36.yaml) read that blank as 0, each category input through a
 # core/sum step of its own, so no capped step reads a blank.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 inputs:
   - name: ca-on/on428_medical_expenses_line_36
     title: "Maximum allowable amounts for attendant care, an adapted van, and moving expenses"

@@ -34,7 +34,7 @@ def test_a_limited_attendant_care_claim_raises_line_36_and_line_41() -> None:
     ]
     (sheet,) = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
 
     allowed = sheet.get(kinds.kind("ca-on/on428_medical_expenses_allowed_line_36")).value
     assert allowed == D("37627.00")
@@ -53,7 +53,7 @@ def test_an_adapted_van_claim_is_raised_to_the_ontario_maximum() -> None:
     ]
     (sheet,) = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
 
     allowed = sheet.get(kinds.kind("ca-on/on428_medical_expenses_allowed_line_36")).value
     assert allowed == D("23813.00")

@@ -3,7 +3,7 @@
 # source part, and line 87 is read from its own part (`on428_line_87.yaml`), which is always
 # produced, as 0 when the donations are left out. Not below zero.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "88"

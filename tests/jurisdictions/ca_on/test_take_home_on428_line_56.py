@@ -31,7 +31,7 @@ LINE_56 = "ca-on/on428_tax_minus_credits_line_56"
 PARTS = ("on428_line_56.yaml",)
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_56}
@@ -44,7 +44,7 @@ capabilities: []
 
 def _steps(name: str) -> list[dict[str, Any]]:
     part = yaml.safe_load((ONTARIO_PARTS / name).read_text(encoding="utf-8"))
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     assert "inputs" not in part
     return list(part["capabilities"])
 
@@ -55,7 +55,7 @@ def test_line_56_is_the_amount_from_line_53(take_home_service: TakeHomeService) 
 
     (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(CODE, 2025, (given,))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
 
     assert sheet.get(kinds.kind(LINE_56)).value == D("3311.45")
 

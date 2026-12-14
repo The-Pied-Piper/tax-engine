@@ -2,7 +2,7 @@
 # tax with the surtax. Line 62 is a copy of line 61, so the step reads line 61 and line 68 from
 # their source parts and adds them with core/sum.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     reference: "69"

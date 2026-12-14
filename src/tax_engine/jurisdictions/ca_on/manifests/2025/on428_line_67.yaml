@@ -4,7 +4,7 @@
 # `ca-on/surtax_line_67` dataset, so line 67 is one tiered surcharge: line 65 minus 7,307, times
 # 36%, rounded half-up to the cent, and 0 when line 65 is under the threshold.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/tiered_surcharge
     reference: "67"

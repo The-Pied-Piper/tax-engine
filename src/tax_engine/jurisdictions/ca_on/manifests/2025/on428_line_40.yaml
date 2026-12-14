@@ -5,7 +5,7 @@
 # core/capped_amount step, rounded half-up to the cent by the dataset's rule. The form prints no
 # label for the line, so the step has no title. Line 39 is always a figure, so nothing is blank.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/capped_amount
     reference: "40"

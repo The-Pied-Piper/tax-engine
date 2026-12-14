@@ -3,7 +3,7 @@
 # record list (`ca/t1_taxable_income.net_income`), so its step is a core/record_total over it, as
 # line 1 is. The form prints no label for the line, so the step has no title.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     reference: "37"

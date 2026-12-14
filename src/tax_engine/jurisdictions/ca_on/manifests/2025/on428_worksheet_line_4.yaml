@@ -6,7 +6,7 @@
 # amount on line 3 is more than $5,710, complete lines 4 to 9" needs no step: at or below $5,710 the
 # tier gives 0, and lines 6 and 8 follow as 0.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/tiered_surcharge
     reference: "72 worksheet line 4"

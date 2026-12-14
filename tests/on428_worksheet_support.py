@@ -30,7 +30,7 @@ capabilities: []
 def steps(part: str) -> list[dict[str, Any]]:
     """The capability steps of the real Ontario part file `part`, which must declare no input."""
     loaded = yaml.safe_load((ONTARIO_PARTS / part).read_text(encoding="utf-8"))
-    assert loaded["form"] == {"name": "ca-on/on428"}
+    assert loaded["form"] == {"name": "ca-on/on428_tax"}
     assert "inputs" not in loaded
     return list(loaded["capabilities"])
 
@@ -42,14 +42,14 @@ def figure(
     required input and given its amount."""
     inputs = "".join(f"  - name: {name}\n    required: true\n" for name in given)
     form = (
-        "form:\n  name: ca-on/on428\n  required: true\n  exports:\n"
+        "form:\n  name: ca-on/on428_tax\n  required: true\n  exports:\n"
         f"    - {output}\ninputs:\n{inputs}capabilities: []\n"
     )
     kinds = bundled_kinds()
     starting = [Artifact(kinds.kind(name), Decimal(value)) for name, value in given.items()]
     (sheet,) = take_home_service(HEADER, form, part).compute(
         TaxCalculationRequest(CODE, 2025, tuple(starting))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
     value = sheet.get(kinds.kind(output)).value
     assert isinstance(value, Decimal)
     return value

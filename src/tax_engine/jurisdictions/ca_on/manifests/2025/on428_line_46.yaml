@@ -3,7 +3,7 @@
 # Line 45 is a printed rate, held in the `ca-on/credit_rate` dataset, so line 46 is one calculation:
 # 5.05% of line 44, rounded half-up to the cent. Line 44 is read from its source part, not copied.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/apply_rate
     reference: "46"

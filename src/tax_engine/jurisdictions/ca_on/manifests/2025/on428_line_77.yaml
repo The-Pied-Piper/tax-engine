@@ -2,7 +2,7 @@
 # for dependent children and for dependants with an impairment) are left out: a single filer with no
 # such dependants has none of them. Line 77 is the sum of line 74 alone, with core/sum.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     reference: "77"

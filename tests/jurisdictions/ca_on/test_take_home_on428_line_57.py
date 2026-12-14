@@ -30,7 +30,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
-FORM = "ca-on/on428"
+FORM = "ca-on/on428_tax"
 PART = Path(tax_engine.jurisdictions.ca_on.__file__).parent / "manifests/2025/on428_line_57.yaml"
 DIVIDENDS = "ca/taxable_dividends"
 OTHER_THAN_ELIGIBLE = "ca/taxable_dividends_other_than_eligible"

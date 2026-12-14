@@ -95,7 +95,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-on/on428.on428_surtax_base_line_65
+      records: ca-on/on428_tax.on428_surtax_base_line_65
     produces:
       output: ca-on/ontario_surtax_base
   - name: ca-on/surtax_factor
@@ -275,7 +275,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-on/on428.on428_ontario_tax_reduction_line_80
+      records: ca-on/on428_tax.on428_ontario_tax_reduction_line_80
     produces:
       output: ca-on/ontario_tax_reduction_return
   - name: core/amount_by_band_rate
@@ -379,7 +379,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-on/on428.on428_tax_after_lift_credit_line_86
+      records: ca-on/on428_tax.on428_tax_after_lift_credit_line_86
     produces:
       output: ca-on/ontario_tax_after_lift_return
   - name: core/amount_by_band_rate

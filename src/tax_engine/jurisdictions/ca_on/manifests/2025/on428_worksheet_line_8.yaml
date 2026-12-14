@@ -5,7 +5,7 @@
 # (`ca-on/on428_worksheet_surtax_total_line_6`) less that figure. The worksheet prints no floor, so
 # the difference is signed.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract
     title: "Ontario surtax on additional tax"

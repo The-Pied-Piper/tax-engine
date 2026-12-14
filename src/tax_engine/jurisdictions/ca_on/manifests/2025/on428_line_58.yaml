@@ -3,7 +3,7 @@
 # Ontario dividend tax credit (`ca-on/on428_dividend_tax_credit_line_57`), not below 0. Line 57 is
 # the worksheet's result (`on428_line_57.yaml`), always computed, so the step has no blank rule.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     title: "Line 56 minus line 57"

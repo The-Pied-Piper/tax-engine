@@ -4,7 +4,7 @@
 # as ON428 line 67, so it reads the same dataset (`ca-on/surtax_line_67`): one tiered surcharge,
 # 36% of line 3 above $7,307, never below 0, rounded half-up to the cent.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/tiered_surcharge
     reference: "72 worksheet line 5"

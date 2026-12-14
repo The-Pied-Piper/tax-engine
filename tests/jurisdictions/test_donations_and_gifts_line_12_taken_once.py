@@ -56,7 +56,7 @@ COPIES = {
         "ca-nl/nl428_donations_amount_line_60",
     ),
     "CA-ON": (
-        "ca-on/on428",
+        "ca-on/on428_tax",
         "ca-on/on428_donations_amount_line_47",
         "ca-on/on428_donations_amount_line_48",
     ),

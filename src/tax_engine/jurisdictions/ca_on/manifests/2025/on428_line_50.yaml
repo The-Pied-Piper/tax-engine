@@ -4,7 +4,7 @@
 # lines 47 and 48, on428_line_49.yaml). Line 50 is their sum in line
 # order, the output `ca-on/on428_non_refundable_credits_line_50`.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Ontario non-refundable tax credits"

@@ -4,7 +4,7 @@
 # the way the form takes it. A request that leaves the line out is read as blank; the line 43
 # step reads that blank as 0.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 inputs:
   - name: ca-on/on428_other_dependants_medical_expenses_line_42
     title: "Allowable amount of medical expenses for other dependants (use Worksheet ON428)"

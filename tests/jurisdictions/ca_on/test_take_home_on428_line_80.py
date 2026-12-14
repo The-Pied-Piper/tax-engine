@@ -61,7 +61,7 @@ capabilities: []
 
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_80}
@@ -77,7 +77,7 @@ capabilities: []
 # The steps test also exports the two intermediate kinds, so the test can read each step.
 STEPS_FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_80}
@@ -109,7 +109,7 @@ def _worksheet(
     ]
     return take_home_service(HEADER, form, PART).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"][0]
+    )["ca-on/on428_tax"][0]
 
 
 def _line_80(

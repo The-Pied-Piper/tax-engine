@@ -27,7 +27,7 @@ LINE_1 = "ca-on/on428_worksheet_basic_additional_tax_line_1"
 PARTS = (*form_part_names("t691"), "on428_worksheet_line_1.yaml")
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_1}
@@ -42,7 +42,7 @@ def _line_1(take_home_service: TakeHomeService, part_5_line_11: str | None) -> D
         given.append(Artifact(kinds.kind(PART_5_LINE_11_INPUT), D(part_5_line_11)))
     (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
     value = sheet.get(kinds.kind(LINE_1)).value
     assert isinstance(value, Decimal)
     return value

@@ -5,7 +5,7 @@
 # continue on line 69." That needs no step: both tiers give 0 at or below their thresholds, so the
 # sum is 0. Line 68 is the output `ca-on/on428_surtax_total_line_68`.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Ontario surtax"

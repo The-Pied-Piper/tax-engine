@@ -64,7 +64,7 @@ def test_line_37_is_the_t1_net_income(salary: str, expected: str) -> None:
             JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
         )
     )
-    (sheet,) = worksheets["ca-on/on428"]
+    (sheet,) = worksheets["ca-on/on428_tax"]
 
     assert sheet.get(ON428_NET_INCOME_LINE_37).value == D(expected)
 
@@ -73,7 +73,7 @@ def _step() -> dict[str, Any]:
     part = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
     assert isinstance(part, dict)
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     (step,) = part["capabilities"]
     assert isinstance(step, dict)
     return step

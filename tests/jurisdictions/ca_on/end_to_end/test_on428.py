@@ -39,8 +39,8 @@ import pytest
 
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
-from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import NegativeArtifactError
+from tax_engine.domain.artifact import Artifact, ArtifactKind
+from tax_engine.domain.errors import MissingArtifactError, NegativeArtifactError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
@@ -238,14 +238,30 @@ BRACKET_COLUMN_TRACE: list[tuple[str, str, str, str, str]] = [
 ]
 
 
-def on428(take_home_service: TakeHomeService, salary: str) -> Worksheet:
+class OntarioTax:
+    """Both parts of the form (same title): lines 1 to 31 on `ca-on/on428`, lines 32 to 90 on
+    `ca-on/on428_tax`. A line is read from the part that owns it."""
+
+    def __init__(self, first: Worksheet, second: Worksheet) -> None:
+        self.first = first
+        self.second = second
+
+    def get[V](self, kind: ArtifactKind[V]) -> Artifact[V]:
+        try:
+            return self.first.get(kind)
+        except MissingArtifactError:
+            return self.second.get(kind)
+
+
+def on428(take_home_service: TakeHomeService, salary: str) -> OntarioTax:
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(
             JurisdictionCode("CA-ON"), 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),)
         )
     )
-    (sheet,) = worksheets["ca-on/on428"]
-    return sheet
+    (first,) = worksheets["ca-on/on428"]
+    (second,) = worksheets["ca-on/on428_tax"]
+    return OntarioTax(first, second)
 
 
 @pytest.mark.parametrize(("salary", "expected"), CASES)
@@ -269,7 +285,7 @@ def test_lines_3_5_and_7_trace_the_output_and_the_base_they_read(
     at_start: str,
 ) -> None:
     sheet = on428(take_home_service, salary)
-    text = EnglishTraceRenderer().render_all(sheet.trace, sheet)
+    text = EnglishTraceRenderer().render_all(sheet.first.trace, sheet.first)
 
     assert [line for line in text if line.startswith(f"Line 1 (CA${base}) falls in ")] == [
         f"Line 1 (CA${base}) falls in the bracket that starts at CA${lower}.",
@@ -295,29 +311,39 @@ def test_the_form_exports_lines_90_65_5_86_80_and_the_age_worksheet(
     code = JurisdictionCode("CA-ON")
     (form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca-on/on428")
     assert tuple(kind.identifier for kind in form.exports) == (
-        ON428_ONTARIO_TAX_LINE_90.identifier,
-        ON428_SURTAX_BASE_LINE_65.identifier,
+        ON428_TAX_ON_TAXABLE_INCOME_LINE_8.identifier,
+        ON428_CREDITS_WITH_DISABILITY_LINE_31.identifier,
         ON428_BRACKET_COLUMN_RATE_LINE_5.identifier,
-        ON428_TAX_AFTER_LIFT_CREDIT_LINE_86.identifier,
-        ON428_ONTARIO_TAX_REDUCTION_LINE_80.identifier,
         WORKSHEET_ON428_AGE_AMOUNT_LINE_4.identifier,
         ON428_AGE_AMOUNT_CLAIMED_LINE_10.identifier,
+    )
+    (second_form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca-on/on428_tax")
+    assert tuple(kind.identifier for kind in second_form.exports) == (
+        ON428_ONTARIO_TAX_LINE_90.identifier,
+        ON428_SURTAX_BASE_LINE_65.identifier,
+        ON428_TAX_AFTER_LIFT_CREDIT_LINE_86.identifier,
+        ON428_ONTARIO_TAX_REDUCTION_LINE_80.identifier,
     )
 
     worksheets = service.compute(
         TaxCalculationRequest(code, 2025, (Artifact(EMPLOYMENT_INCOME, D("70000")),))
     )
-    (sheet,) = worksheets["ca-on/on428"]
+    (first,) = worksheets["ca-on/on428"]
+    (second,) = worksheets["ca-on/on428_tax"]
 
-    assert [sheet.get(kind).value for kind in form.exports] == [
-        D("3911.45"),
-        D("3311.45"),
+    assert [first.get(kind).value for kind in form.exports] == [
+        D("4175.82"),
+        D("17116.23"),
         D("0.0915"),
-        D("3311.45"),
-        D("0.00"),
         # Net income 70,000 - 665.00 (CPP enhanced) = 69,335.00, less the 46,330.00 threshold;
         # no birth year, so no age amount is claimed.
         D("23005.00"),
+        D("0.00"),
+    ]
+    assert [second.get(kind).value for kind in second_form.exports] == [
+        D("3911.45"),
+        D("3311.45"),
+        D("3311.45"),
         D("0.00"),
     ]
 

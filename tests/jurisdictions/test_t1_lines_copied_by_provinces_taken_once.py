@@ -69,7 +69,7 @@ CARRYOVER = {
     "CA-BC": ("ca-bc/bc428", "ca-bc/bc428_minimum_tax_carryover_line_66", D("0.349")),
     "CA-MB": ("ca-mb/mb428", "ca-mb/mb428_minimum_tax_carryover_line_63", D("0.5")),
     "CA-NL": ("ca-nl/nl428", "ca-nl/nl428_minimum_tax_carryover_line_68", D("0.6")),
-    "CA-ON": ("ca-on/on428", "ca-on/on428_minimum_tax_carryover_line_60", D("0.2463")),
+    "CA-ON": ("ca-on/on428_tax", "ca-on/on428_minimum_tax_carryover_line_60", D("0.2463")),
     "CA-SK": ("ca-sk/sk428", "ca-sk/sk428_minimum_tax_carryover_line_65", D("0.5")),
 }
 NL_COPIES = {
@@ -186,17 +186,17 @@ def test_on428_line_32_is_the_amount_given_on_t1_line_31900() -> None:
     worksheets = _compute("CA-ON", {STUDENT_LOAN_INTEREST: "222.22"})
     line_32 = "ca-on/on428_student_loan_interest_line_32"
 
-    assert _figure(worksheets, "ca-on/on428", line_32) == D("222.22")
-    assert _figure(_compute("CA-ON", {}), "ca-on/on428", line_32) == D("0.00")
+    assert _figure(worksheets, "ca-on/on428_tax", line_32) == D("222.22")
+    assert _figure(_compute("CA-ON", {}), "ca-on/on428_tax", line_32) == D("0.00")
     # Line 35 adds it, and line 46 takes the Ontario credit rate (5.05%) of the larger line 44.
     line_35 = "ca-on/on428_credits_with_transfers_line_35"
     line_46 = "ca-on/on428_credit_amounts_at_credit_rate_line_46"
     without = _compute("CA-ON", {})
-    assert _figure(worksheets, "ca-on/on428", line_35) - _figure(
-        without, "ca-on/on428", line_35
+    assert _figure(worksheets, "ca-on/on428_tax", line_35) - _figure(
+        without, "ca-on/on428_tax", line_35
     ) == D("222.22")
-    assert _figure(worksheets, "ca-on/on428", line_46) - _figure(
-        without, "ca-on/on428", line_46
+    assert _figure(worksheets, "ca-on/on428_tax", line_46) - _figure(
+        without, "ca-on/on428_tax", line_46
     ) == D("11.22")
 
 
