@@ -1,0 +1,18 @@
+# Schedule ON(S2) (2025) line 11. Schedule ON(S2) (CRA 5006-s2-25e): "Line 11: Line 4 minus line 10
+# (if negative, enter "0") Enter this amount on line 58640 of your Form ON428. Provincial amounts
+# transferred from your spouse or common-law partner =". One core/subtract_not_below_zero: line 4
+# less line 10, to the cent, 0 when negative. It is the form's export, which ON428 line 34 reads.
+form:
+  name: ca-on/on428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Provincial amounts transferred from your spouse or common-law partner"
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/on428_s2_transferable_amounts_line_4
+      less: ca-on/on428_s2_adjusted_income_line_10
+    produces:
+      output: ca-on/on428_s2_amounts_transferred_line_11

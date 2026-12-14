@@ -1,0 +1,17 @@
+# Schedule ON(S2) (2025) line 10 and line 59120. Schedule ON(S2) (CRA 5006-s2-25e): "Line 10 and
+# line 59120: Line 5 minus line 9 (if negative, enter "0") =". One core/subtract_not_below_zero:
+# line 5 less line 9, to the cent, 0 when negative.
+form:
+  name: ca-on/on428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's adjusted taxable income"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/on428_s2_spouse_income_line_5
+      less: ca-on/on428_s2_deductions_line_9
+    produces:
+      output: ca-on/on428_s2_adjusted_income_line_10
