@@ -1,8 +1,13 @@
 """AmountOrDividedByRate: an amount, or another figure divided by a rate, chosen by a threshold.
 
 At or below the `limit` threshold the output is `amount`, over it `dividend` divided exactly by the
-rate (5.05% divides as 2,000/101); both figures are required. Rounded once; under `rounding: none`
-an inexact division raises `decimal.Inexact`.
+rate (5.05% divides as 2,000/101). Rounded once; under `rounding: none` an inexact division raises
+`decimal.Inexact`.
+
+Either figure may be blank under `compute`. Both blank is a return with no figure to enter, read as
+0 and 0. One blank with the other given is refused, naming it, when the form needs it: the
+`dividend` over the threshold, or the `amount` when a `dividend` is given, as the branch is then
+unknown.
 """
 
 # Schedule 11 line 11: "Enter the amount from line 26000 of your return on line 11 if it is $57,375
@@ -17,7 +22,9 @@ from fractions import Fraction as ExactFraction
 from typing import Any, ClassVar
 
 from tax_engine.domain.artifact import Artifact, Money
+from tax_engine.domain.blank import BLANK, Blank
 from tax_engine.domain.capability import Capability, CapabilityResult, capability
+from tax_engine.domain.errors import BlankNotAllowedError
 from tax_engine.domain.parameters.datasets import ParameterDataset
 from tax_engine.domain.parameters.kind import ParameterKind
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE, ThresholdRate
@@ -32,6 +39,7 @@ class AmountOrDividedByRate(Capability):
     PARAMETERS: ClassVar[Mapping[str, ParameterKind[ThresholdRate]]] = {"limit": THRESHOLD_RATE}
     CONSUMES: ClassVar[Mapping[str, type]] = {"amount": Decimal, "dividend": Decimal}
     PRODUCES: ClassVar[Mapping[str, type]] = {"output": Decimal}
+    BLANK_ALLOWED: ClassVar[frozenset[str]] = frozenset({"amount", "dividend"})
 
     def __init__(
         self,
@@ -49,9 +57,14 @@ class AmountOrDividedByRate(Capability):
         self._output = output
 
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
-        amount = self._input(inputs, self._amount).value
-        dividend = self._input(inputs, self._dividend).value
+        amount_given = self._input(inputs, self._amount)
+        dividend_given = self._input(inputs, self._dividend)
+        amount = BLANK if amount_given.is_blank else amount_given.value
+        dividend = BLANK if dividend_given.is_blank else dividend_given.value
         limit, rounding = self._limit.values, self._limit.rounding
+        if amount is BLANK and dividend is BLANK:
+            amount = dividend = Decimal(0)
+        amount, dividend = self._given(amount, dividend, limit.threshold)
         # Inclusive: an amount equal to the threshold passes through.
         chosen = (
             amount
@@ -74,3 +87,22 @@ class AmountOrDividedByRate(Capability):
                 ),
             ),
         )
+
+    def _given(
+        self, amount: Decimal | Blank, dividend: Decimal | Blank, threshold: Decimal
+    ) -> tuple[Decimal, Decimal]:
+        """The two figures as numbers, refusing a blank the form needs: the amount when a dividend
+        is given, or the dividend when the amount is over the threshold."""
+        if amount is BLANK:
+            raise BlankNotAllowedError(
+                f"AmountOrDividedByRate: {self._amount.label!r} was left blank, so it cannot be "
+                f"told whether {self._output.label!r} is it or {self._dividend.label!r} divided"
+            )
+        if dividend is BLANK:
+            if amount > threshold:
+                raise BlankNotAllowedError(
+                    f"AmountOrDividedByRate: {self._dividend.label!r} was left blank, so "
+                    f"{self._output.label!r} cannot be worked out over {threshold}"
+                )
+            dividend = Decimal(0)
+        return amount, dividend

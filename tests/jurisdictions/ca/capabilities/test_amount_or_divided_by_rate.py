@@ -30,7 +30,9 @@ import pytest
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact, ArtifactRegistry
+from tax_engine.domain.blank import BLANK
 from tax_engine.domain.errors import (
+    BlankNotAllowedError,
     CapabilityContractError,
     InvalidCapabilityError,
     MissingArtifactError,
@@ -377,6 +379,30 @@ def test_missing_amount_is_a_missing_artifact() -> None:
 def test_missing_dividend_is_a_missing_artifact_even_at_or_below_the_threshold() -> None:
     with pytest.raises(MissingArtifactError, match="dividend"):
         capability().compute((Artifact(AMOUNT, D("50000")),))
+
+
+def test_both_blank_is_zero_and_zero() -> None:
+    (output,) = capability().compute((Artifact(AMOUNT, BLANK), Artifact(DIVIDEND, BLANK))).outputs
+
+    assert output == Artifact(OUTPUT, D("0.00"))
+
+
+def test_a_blank_dividend_at_or_below_the_threshold_is_not_needed() -> None:
+    (output,) = (
+        capability().compute((Artifact(AMOUNT, D("40000")), Artifact(DIVIDEND, BLANK))).outputs
+    )
+
+    assert output == Artifact(OUTPUT, D("40000.00"))
+
+
+def test_a_blank_dividend_over_the_threshold_is_refused_naming_it() -> None:
+    with pytest.raises(BlankNotAllowedError, match="dividend. was left blank"):
+        capability().compute((Artifact(AMOUNT, D("70000")), Artifact(DIVIDEND, BLANK)))
+
+
+def test_a_blank_amount_with_a_dividend_given_is_refused_naming_it() -> None:
+    with pytest.raises(BlankNotAllowedError, match="amount. was left blank"):
+        capability().compute((Artifact(AMOUNT, BLANK), Artifact(DIVIDEND, D("3000"))))
 
 
 def test_has_one_output() -> None:

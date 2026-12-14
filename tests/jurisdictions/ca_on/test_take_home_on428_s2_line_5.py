@@ -21,6 +21,7 @@ import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import BlankNotAllowedError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca_on.catalog import (
     ON428_S2_SPOUSE_INCOME_LINE_5,
@@ -91,6 +92,22 @@ def test_line_5_is_their_taxable_income_up_to_52886_and_their_tax_over_5_05_perc
     assert _line_5(take_home_service, taxable_income, tax) == D(expected)
 
 
+@pytest.mark.parametrize(
+    ("taxable_income", "tax", "left_out"),
+    [
+        # Over 52,886 with their line 8 left out: the transfer must not be claimed in full.
+        ("70000.00", None, "on428_s2_spouse_tax_line_5_input"),
+        # Their line 26000 left out with their line 8 given: which branch is unknown.
+        (None, "3000.00", "on428_s2_spouse_taxable_income_line_5_input"),
+    ],
+)
+def test_line_5_refuses_the_missing_figure_the_form_needs(
+    take_home_service: TakeHomeService, taxable_income: str | None, tax: str | None, left_out: str
+) -> None:
+    with pytest.raises(BlankNotAllowedError, match=left_out):
+        _line_5(take_home_service, taxable_income, tax)
+
+
 def test_the_part_is_one_amount_or_divided_by_rate_step() -> None:
     part = yaml.safe_load((ONTARIO_PARTS / "on428_s2_line_5.yaml").read_text(encoding="utf-8"))
     (step,) = part["capabilities"]
@@ -105,5 +122,6 @@ def test_the_part_is_one_amount_or_divided_by_rate_step() -> None:
             "amount": "ca-on/on428_s2_spouse_taxable_income_line_5_input",
             "dividend": "ca-on/on428_s2_spouse_tax_line_5_input",
         },
+        "blank": {"amount": "compute", "dividend": "compute"},
         "produces": {"output": "ca-on/on428_s2_spouse_income_line_5"},
     }
