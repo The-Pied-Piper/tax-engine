@@ -8,7 +8,7 @@ line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 
 Line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the 1,500 dataset); line
 24 is three steps: the 365 dataset (core/credit_amount), the days checked against it
-(core/at_most, a refusal above 365), and core/divide, rounded to twelve decimals; line 25
+(core/at_most, a refusal above 365), and core/divide, rounded to the cent; line 25
 core/multiply, line 23 times line 24 to the cent; line 26 core/lesser_of; line 28 is three steps:
 the age-16 flag (core/first_record_count, Guide 5007-PC page 11: 16 or older at the end of the
 year, a blank birth year claims), line 26 minus line 21 (core/subtract_not_below_zero, blank line
@@ -156,8 +156,8 @@ def _figures(sheet: Worksheet) -> tuple[str, ...]:
         # line 22, line 25, line 26, line 28
         ("2000", "0", "365", ("2000.00", "1500.00", "1500.00", "1500.00")),
         ("1200", "800", "365", ("2000.00", "1500.00", "1500.00", "700.00")),
-        # Line 24 is 182 / 365 = 0.498630136986; 1,500 x that = 747.945205..., so 747.95.
-        ("2000", "0", "182", ("2000.00", "747.95", "747.95", "747.95")),
+        # Line 24 is 182 / 365 = 0.50 to the cent; 1,500 x 0.50 = 750.00.
+        ("2000", "0", "182", ("2000.00", "750.00", "750.00", "750.00")),
         ("400", "0", "365", ("400.00", "1500.00", "400.00", "400.00")),
         # The advance (1,600) is above line 26 (1,500), so line 28 stops at 0.
         ("0", "1600", "365", ("1600.00", "1500.00", "1500.00", "0.00")),
@@ -311,10 +311,10 @@ def test_a_day_above_the_days_of_the_year_is_refused_not_capped(tmp_path: Path) 
         _sheet(tmp_path, school="2000", advance="0", days="366")
 
 
-def test_line_24_is_the_days_divided_by_365_to_twelve_decimals(tmp_path: Path) -> None:
+def test_line_24_is_the_days_divided_by_365_to_the_cent(tmp_path: Path) -> None:
     sheet = _sheet(tmp_path, school="2000", advance="0", days="182")
 
-    assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.498630136986"
+    assert str(sheet.get(manitoba_kinds().kind(LINE_24)).value) == "0.50"
 
 
 def test_a_filer_under_16_at_the_end_of_the_year_has_no_homeowners_credit(tmp_path: Path) -> None:
