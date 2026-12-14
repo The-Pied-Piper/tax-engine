@@ -4,6 +4,7 @@
 # =". One ca/amount_or_divided_by_rate step, as Schedule 11's line 11 is: the amount is their line
 # 26000, the dividend their Form ON428 line 8 (both inputs, on428_s2_inputs.yaml), and the printed
 # threshold and rate are the `ca-on/s2_spouse_income_limit` dataset, which also rounds the result.
+# Both figures are read blank when left out; the step refuses the one the form needs and is missing.
 form:
   name: ca-on/on428_s2
 capabilities:
@@ -16,5 +17,8 @@ capabilities:
     consumes:
       amount: ca-on/on428_s2_spouse_taxable_income_line_5_input
       dividend: ca-on/on428_s2_spouse_tax_line_5_input
+    blank:
+      amount: compute
+      dividend: compute
     produces:
       output: ca-on/on428_s2_spouse_income_line_5
