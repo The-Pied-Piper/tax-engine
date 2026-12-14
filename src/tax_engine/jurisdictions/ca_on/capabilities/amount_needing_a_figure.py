@@ -3,7 +3,8 @@ neither of two figures it rests on was given.
 
 Schedule ON(S2) line 5 reads their line 26000 and their Form ON428 line 8, and lines 10 and 11 turn
 line 5 into the transfer of line 4. Both figures left out read as 0 on line 5, which makes the whole
-of line 4 transferable, so an amount above 0 with both left out is refused, naming both. An amount
+of line 4 transferable, so an amount above 0 with both left out is refused, naming both and asking
+for their net income (line 26000). An amount
 of 0 claims nothing, so it needs neither figure and is passed on. A blank `amount` is refused.
 """
 
@@ -49,7 +50,8 @@ class AmountNeedingAFigure(Capability):
         if amount > 0 and not given:
             raise BlankNotAllowedError(
                 f"{type(self).__name__}: {self._first.label!r} and {self._second.label!r} were "
-                f"both left blank, so {self._output.label!r} of {amount} cannot be claimed"
+                f"both left blank, so {self._output.label!r} of {amount} cannot be claimed; give "
+                "their net income (line 26000 of their return)"
             )
         return CapabilityResult(
             outputs=(Artifact(self._output, amount),),

@@ -9,9 +9,11 @@ It records one `AmountNeedingAFigureLine` naming the figures that were given.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import fields
 from decimal import Decimal
-from typing import Any
+from types import MappingProxyType
+from typing import Any, assert_type, cast
 
 import pytest
 
@@ -19,8 +21,12 @@ import tax_engine.jurisdictions.ca_on.trace_english  # noqa: F401  (registers th
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.blank import BLANK, COMPUTE
-from tax_engine.domain.errors import BlankNotAllowedError, MissingArtifactError
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.errors import (
+    BlankNotAllowedError,
+    InvalidCapabilityError,
+    MissingArtifactError,
+)
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.jurisdictions.ca_on.capabilities.amount_needing_a_figure import (
     AmountNeedingAFigure,
 )
@@ -54,6 +60,16 @@ def test_is_registered_as_ca_on_amount_needing_a_figure() -> None:
 
 
 def test_declares_its_contract() -> None:
+    assert capability().consumes == frozenset({AMOUNT, FIRST, SECOND})
+    assert capability().produces == frozenset({OUTPUT})
+
+
+def test_leaves_its_contract_to_the_base() -> None:
+    assert "consumes" not in vars(AmountNeedingAFigure)
+    assert "produces" not in vars(AmountNeedingAFigure)
+
+
+def test_declares_its_slots() -> None:
     assert AmountNeedingAFigure.CONSUMES == {
         "amount": Decimal,
         "first": Decimal,
@@ -61,6 +77,60 @@ def test_declares_its_contract() -> None:
     }
     assert AmountNeedingAFigure.PRODUCES == {"output": Decimal}
     assert AmountNeedingAFigure.BLANK_ALLOWED == frozenset({"first", "second"})
+    assert not AmountNeedingAFigure.is_list_slot("amount")
+
+
+def test_its_slots_are_read_only() -> None:
+    for slots in (AmountNeedingAFigure.CONSUMES, AmountNeedingAFigure.PRODUCES):
+        assert isinstance(slots, MappingProxyType)
+
+
+def test_its_slots_are_typed_as_read_only_mappings() -> None:
+    assert_type(AmountNeedingAFigure.CONSUMES, Mapping[str, type])
+    assert_type(AmountNeedingAFigure.PRODUCES, Mapping[str, type])
+
+
+def test_its_slots_cannot_be_changed() -> None:
+    for slots in (AmountNeedingAFigure.CONSUMES, AmountNeedingAFigure.PRODUCES):
+        with pytest.raises(TypeError):
+            cast(Any, slots)["extra"] = Decimal
+
+
+def test_is_built_from_its_slot_names_as_keywords() -> None:
+    wired = AmountNeedingAFigure(amount=AMOUNT, first=FIRST, second=SECOND, output=OUTPUT)
+
+    assert wired.consumes == frozenset({AMOUNT, FIRST, SECOND})
+
+
+def test_rejects_one_kind_as_both_amount_and_output() -> None:
+    with pytest.raises(InvalidCapabilityError, match="AmountNeedingAFigure") as raised:
+        AmountNeedingAFigure(AMOUNT, FIRST, SECOND, AMOUNT)
+
+    message = str(raised.value)
+    assert "'amount'" in message
+    assert "'output'" in message
+
+
+def test_mypy_rejects_wiring_an_artifact_kind_of_another_value_type() -> None:
+    count = CountKind("ex/count")
+    # An ArtifactKind[int] is not Money; the ignore fails under mypy (warn_unused_ignores) if
+    # wiring an artifact kind of another value type is ever accepted. At run time, building it
+    # fails too.
+    with pytest.raises(InvalidCapabilityError, match="AmountNeedingAFigure.*'amount'"):
+        AmountNeedingAFigure(count, FIRST, SECOND, OUTPUT)  # type: ignore[arg-type]
+
+
+def test_is_not_generic_over_artifacts() -> None:
+    assert not getattr(AmountNeedingAFigure, "__type_params__", ())
+    assert not getattr(AmountNeedingAFigure, "__parameters__", ())
+
+
+def test_ignores_artifacts_it_does_not_consume() -> None:
+    other = AmountKind("ex/other")
+
+    result = capability().compute((Artifact(other, D("9")), *inputs("4", "1", None)))
+
+    assert result.outputs == (Artifact(OUTPUT, D("4")),)
 
 
 @pytest.mark.parametrize(
@@ -82,7 +152,7 @@ def test_an_amount_of_zero_needs_no_figure() -> None:
 
 
 def test_an_amount_above_zero_with_both_figures_blank_is_refused_naming_them() -> None:
-    with pytest.raises(BlankNotAllowedError, match="first_figure.*second_figure"):
+    with pytest.raises(BlankNotAllowedError, match="first_figure.*second_figure.*line 26000"):
         capability().run(inputs("0.01", None, None))
 
 

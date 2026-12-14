@@ -113,16 +113,19 @@ def test_line_4_above_zero_is_kept_when_their_line_26000_is_given_without_their_
 def test_line_4_above_zero_is_refused_when_both_figures_line_5_reads_are_left_out(
     take_home_service: TakeHomeService,
 ) -> None:
-    with pytest.raises(BlankNotAllowedError, match="taxable_income_line_5_input.*tax_line_5_input"):
+    with pytest.raises(
+        BlankNotAllowedError, match="taxable_income_line_5_input.*tax_line_5_input.*line 26000"
+    ):
         _line_4(take_home_service, "1234.50", None, None)
 
 
-def test_the_first_step_is_the_cent_rounded_sum_of_lines_1_to_3() -> None:
+def test_the_part_is_the_sum_of_lines_1_to_3_then_the_figure_check() -> None:
     part = yaml.safe_load((ONTARIO_PARTS / "on428_s2_line_4.yaml").read_text(encoding="utf-8"))
-    step, _ = part["capabilities"]
+    first, second = part["capabilities"]
 
     assert part["form"] == {"name": "ca-on/on428_s2"}
-    assert {k: v for k, v in step.items() if k != "title"} == {
+    # Titles are wording; every other key is pinned.
+    assert {k: v for k, v in first.items() if k != "title"} == {
         "name": "core/sum",
         "reference": "4",
         "unit": "ca/cad",
@@ -136,13 +139,8 @@ def test_the_first_step_is_the_cent_rounded_sum_of_lines_1_to_3() -> None:
         },
         "produces": {"output": "ca-on/on428_s2_transferable_amounts_line_4"},
     }
-
-
-def test_the_part_then_passes_line_4_through_amount_needing_a_figure() -> None:
-    part = yaml.safe_load((ONTARIO_PARTS / "on428_s2_line_4.yaml").read_text(encoding="utf-8"))
-    _, step = part["capabilities"]
-
-    assert {k: v for k, v in step.items() if k != "title"} == {
+    assert "reference" not in second
+    assert {k: v for k, v in second.items() if k != "title"} == {
         "name": "ca-on/amount_needing_a_figure",
         "unit": "ca/cad",
         "consumes": {

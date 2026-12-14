@@ -3,7 +3,7 @@
 # check) and line 3 (disability amount). Each input is read as 0 when left out, so the sum is too.
 # The second step is not a line of the form, so it has no reference: line 5 reads their line 26000 and
 # their Form ON428 line 8, and with both left out reads 0, which would make the whole of line 4
-# transferable, so line 4 above 0 with both left out is refused (naming their line 26000) and the sum
+# transferable, so line 4 above 0 with both left out is refused (asking for their line 26000) and the sum
 # passes on unchanged otherwise. Line 11 reads the checked sum.
 form:
   name: ca-on/on428_s2
