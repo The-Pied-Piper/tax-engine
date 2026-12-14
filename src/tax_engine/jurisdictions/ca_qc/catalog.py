@@ -3574,7 +3574,8 @@ SOLIDARITY_SPOUSE_NET_INCOME_CLAIMED = AmountKind.declare(
 )
 """Solidarity tax credit, family income, the partner's part counted: Schedule D "line 275 of your
 spouse's return" (if you had a spouse): the partner's floored net income
-(`ca-qc/solidarity_spouse_net_income_line_275`) when line 40 is yes, 0 otherwise.
+(`ca-qc/solidarity_spouse_net_income_line_275`) when the filer had a spouse on December 31
+(`ca-qc/solidarity_family_income_spouse`), 0 otherwise.
 
 Not triggered: no floor on the sum with the filer's own line 275."""
 
@@ -3596,6 +3597,16 @@ SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
 spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
 `ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+
+SOLIDARITY_FAMILY_INCOME_SPOUSE = CountKind.declare(
+    CATALOG, "solidarity_family_income_spouse", non_negative=True
+)
+"""Had a spouse on December 31, as the solidarity credit's family income reads it (Schedule D Part B
+"Complete this part only if, on December 31, 2025, you had a spouse"): the T1 identification form's
+checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count`. It does not depend on line 40, so a spouse who did not live with the
+filer still counts. Never blank, because that answer reads as 0 when left out."""
 
 SOLIDARITY_QST_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
     CATALOG, "solidarity_qst_spouse_amount_claimed", non_negative=True
