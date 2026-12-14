@@ -1,0 +1,10 @@
+# Income threshold and rate for the spouse's taxable income on Schedule ON(S2) line 5, 2025 tax year (CRA 5006-s2-25e): "Enter the amount from line 26000 of their return on line 5 if it is $52,886 or less. If it is more than $52,886, enter the result of the following calculation: Amount from line 8 of their Form ON428 divided by 5.05% =". At or below the threshold line 5 is their taxable income; above it, their Form ON428 line 8 divided by the rate.
+# Line 5 is a dollars-and-cents box, so the result rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/s2_spouse_income_limit
+tax_year: 2025
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+threshold: "52886"
+rate: "0.0505"

@@ -1,0 +1,20 @@
+# Schedule ON(S2) (2025) line 5. Schedule ON(S2) (CRA 5006-s2-25e): "Line 5: Enter the amount from
+# line 26000 of their return on line 5 if it is $52,886 or less. If it is more than $52,886, enter
+# the result of the following calculation: Amount from line 8 of their Form ON428 divided by 5.05%
+# =". One ca/amount_or_divided_by_rate step, as Schedule 11's line 11 is: the amount is their line
+# 26000, the dividend their Form ON428 line 8 (both inputs, on428_s2_inputs.yaml), and the printed
+# threshold and rate are the `ca-on/s2_spouse_income_limit` dataset, which also rounds the result.
+form:
+  name: ca-on/on428_s2
+capabilities:
+  - name: ca/amount_or_divided_by_rate
+    title: "Spouse's or common-law partner's taxable income"
+    reference: "5"
+    unit: ca/cad
+    params:
+      limit: ca-on/s2_spouse_income_limit
+    consumes:
+      amount: ca-on/on428_s2_spouse_taxable_income_line_5_input
+      dividend: ca-on/on428_s2_spouse_tax_line_5_input
+    produces:
+      output: ca-on/on428_s2_spouse_income_line_5

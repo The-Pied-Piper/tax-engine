@@ -223,6 +223,16 @@ def test_on428_a_exports_the_line_19_reduction_and_the_line_20_credit() -> None:
     assert set(on428_a.exports) == {"ca-on/lift_credit_single", "ca-on/lift_reduction"}
 
 
+def test_on428_s2_is_its_own_form_titled_and_exporting_line_11() -> None:
+    (s2,) = (form for form in _manifest().forms if form.name == "ca-on/on428_s2")
+
+    assert s2.title == (
+        "Schedule ON(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+    )
+    assert s2.required
+    assert set(s2.exports) == {"ca-on/on428_s2_amounts_transferred_line_11"}
+
+
 def _return_steps() -> list[tuple[str, dict[str, str], dict[str, Any], dict[str, str]]]:
     """The steps of the return as (name, params, consumes, produces)."""
     (default,) = (form for form in _manifest().forms if form.name == "ca-on/return")
