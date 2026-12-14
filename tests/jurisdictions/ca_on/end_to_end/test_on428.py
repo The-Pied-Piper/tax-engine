@@ -302,7 +302,7 @@ def test_the_form_exports_line_90_the_figure_t1_line_42800_reads(
     assert sheet.get(ON428_ONTARIO_TAX_LINE_90).value == D("3911.45")
 
 
-def test_the_form_exports_lines_90_65_5_86_80_and_the_age_worksheet(
+def test_the_two_parts_export_lines_8_31_5_and_the_age_worksheet_and_lines_90_65_86_80(
     take_home_service: TakeHomeService,
 ) -> None:
     # Every other line is read only inside the form: the form exports lines 90, 65, 5, 86 and 80,

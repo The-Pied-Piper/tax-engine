@@ -442,10 +442,10 @@ ON428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
     CATALOG, "on428_tax_on_taxable_income_line_8", non_negative=True
 )
 """Ontario tax on taxable income, ON428 line 8 "Line 6 plus line 7 Ontario tax on taxable income =":
-line 6 plus line 7."""
+line 6 plus line 7. The second part of the form reads it as line 51 (line 53)."""
 
-ON428_TAX_ON_TAXABLE_INCOME_LINE_51 = AmountKind.declare(
-    CATALOG, "on428_tax_on_taxable_income_line_51", non_negative=True
+ON428_TAX_FROM_LINE_8_LINE_51 = AmountKind.declare(
+    CATALOG, "on428_tax_from_line_8_line_51", non_negative=True
 )
 """Ontario tax on taxable income copied to ON428 line 51 "Line 51: Amount from line 8" (the form's
 second part reads line 8 of its first part)."""
@@ -822,7 +822,8 @@ ON428_CREDITS_WITH_DISABILITY_LINE_31 = AmountKind.declare(
     CATALOG, "on428_credits_with_disability_line_31", non_negative=True
 )
 """Total of the credits with the disability amounts, ON428 line 31 "Add lines 28 to 30.": the sum
-of line 28 with the disability amounts of lines 29 and 30."""
+of line 28 with the disability amounts of lines 29 and 30. The second part of the form reads it
+for line 35."""
 
 ON428_CREDITS_FROM_LINE_31_LINE_35 = AmountKind.declare(
     CATALOG, "on428_credits_from_line_31_line_35", non_negative=True

@@ -1,11 +1,12 @@
 """ON428 (2025) line 53, tax minus credits, computed from the real part file through the engine.
 
 Form text (Form ON428, CRA 5006-c-25e.txt): "Line 53: Line 51 minus line 52 (if negative, enter
-"0") =". Line 51 is a copy of line 8 and line 52 is a copy of line 50, so line 53 is one
-calculation: line 8 minus line 50, not below zero. The inputs are
-`ca-on/on428_tax_on_taxable_income_line_8` (line 8) and
-`ca-on/on428_non_refundable_credits_line_50` (line 50), both produced by other parts,
-so this test declares them as inputs in a header of its own and loads the take-home folder's
+"0") =". Line 51 is a copy of line 8, on the first part of the form (`ca-on/on428`), so the part
+is a `core/record_total` step over that part's line 8 export (line 51) and then line 51 minus line
+50, not below zero (line 52 is a copy of line 50, read directly). Line 8 comes from the first
+part, which this test declares with line 8 as its input and export; line 50
+(`ca-on/on428_non_refundable_credits_line_50`) is an input of the test's second part, which
+loads the take-home folder's
 `on428_line_53.yaml` beside it. The output is `ca-on/on428_tax_minus_credits_line_53`,
 exported by the form.
 """
@@ -15,11 +16,12 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
+import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tests.jurisdictions.ca_on.conftest import TakeHomeService
+from tests.jurisdictions.ca_on.conftest import ONTARIO_PARTS, TakeHomeService
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -93,3 +95,23 @@ def test_line_53_is_line_8_minus_line_50_not_below_zero(
     take_home_service: TakeHomeService, line_8: str, line_50: str, line_53: str
 ) -> None:
     assert _line_53(take_home_service, line_8, line_50) == D(line_53)
+
+
+def test_the_part_copies_line_8_from_the_first_part_as_line_51_then_subtracts_line_50() -> None:
+    steps = yaml.safe_load((ONTARIO_PARTS / PART).read_text(encoding="utf-8"))["capabilities"]
+
+    assert [(s["name"], s.get("reference"), s["consumes"]) for s in steps] == [
+        (
+            "core/record_total",
+            "51",
+            {"records": "ca-on/on428.on428_tax_on_taxable_income_line_8"},
+        ),
+        (
+            "core/subtract_not_below_zero",
+            "53",
+            {
+                "amount": "ca-on/on428_tax_from_line_8_line_51",
+                "less": "ca-on/on428_non_refundable_credits_line_50",
+            },
+        ),
+    ]
