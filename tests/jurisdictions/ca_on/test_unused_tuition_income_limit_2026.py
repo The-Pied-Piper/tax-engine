@@ -1,14 +1,14 @@
-"""The `ca-on/unused_tuition_income_limit` datasets, Schedule ON(S11) (5006-s11-25e.txt) line 2:
+"""The 2026 `ca-on/unused_tuition_income_limit` dataset, Schedule ON(S11) line 2 (provisional).
+
 "Enter the amount from line 26000 of your return on line 2 if it is $52,886 or less. If it is more
 than $52,886, enter the result of the following calculation: Amount from line 8 of your Form ON428
-divided by 5.05% =". 2026 is provisional (the 2026 schedule is not published).
+divided by 5.05% =". Rounds half-up to the cent, the project's choice, as the form states no
+rounding rule.
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
-
-import pytest
 
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
@@ -21,19 +21,23 @@ SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
 FAMILY = "ca-on/unused_tuition_income_limit"
+CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf"
+YEAR = 2026
 
 
-@pytest.mark.parametrize(("year", "threshold"), [(2025, "52886"), (2026, "53891")])
-def test_the_threshold_and_the_5_05_percent_rate(year: int, threshold: str) -> None:
-    data = SOURCE.get(FAMILY, year, THRESHOLD_RATE)
+def test_2026_threshold_and_rate_are_53891_and_5_05_percent() -> None:
+    data = SOURCE.get(FAMILY, YEAR, THRESHOLD_RATE)
 
-    assert data.values == ThresholdRate(rate=Rate(D("0.0505")), threshold=D(threshold))
+    assert data.values == ThresholdRate(rate=Rate(D("0.0505")), threshold=D("53891"))
+
+
+def test_2026_rounds_half_up_to_the_cent() -> None:
+    data = SOURCE.get(FAMILY, YEAR, THRESHOLD_RATE)
+
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2025_cites_the_form() -> None:
-    data = SOURCE.get(FAMILY, 2025, THRESHOLD_RATE)
+def test_2026_cites_t4127() -> None:
+    data = SOURCE.get(FAMILY, YEAR, THRESHOLD_RATE)
 
-    assert data.sources == (
-        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s11/5006-s11-25e.txt",
-    )
+    assert data.sources == (CRA_FORM_TEXT,)

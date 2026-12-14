@@ -1,7 +1,12 @@
 # Schedule ON(S11) (CRA 5006-s11-25e) line 1: "Line 1: Enter your unused Ontario tuition and education
 # amounts from your 2024 notice of assessment or reassessment." The figure comes from the notice of
 # assessment, so it is an input, taken the way the form takes it. A caller who gives none has no unused
-# amount, so the line is read as 0.
+# amount, so the line is read as 0. The schedule's two Notes ("If you did not reside in Ontario on
+# December 31, 2017, you cannot claim your unused tuition and education amounts." and "If you resided in
+# Ontario on December 31, 2017, but were not resident in Ontario on the last day of any year since
+# 2021, your unused Ontario tuition and education amounts balance will be zero.") are conditions on the
+# amount on the notice of assessment, which already is 0 in those cases, so the filer enters line 1 as
+# the notice states it and the schedule takes no residency input of its own.
 form:
   name: ca-on/on_s11
 inputs:

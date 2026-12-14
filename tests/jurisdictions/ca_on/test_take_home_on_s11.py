@@ -16,6 +16,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
+import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
@@ -155,9 +156,14 @@ def test_the_schedule_lines(
     }
 
 
-def test_line_1_is_an_optional_input_read_as_0_and_the_parts_name_the_schedule() -> None:
-    text = (ONTARIO_PARTS / "on_s11_line_1_input.yaml").read_text(encoding="utf-8")
+def test_line_1_is_an_optional_input_read_as_0() -> None:
+    part = yaml.safe_load((ONTARIO_PARTS / "on_s11_line_1_input.yaml").read_text(encoding="utf-8"))
 
-    assert "name: ca-on/on_s11" in text
-    assert 'default: "0"' in text
-    assert "required: false" in text
+    assert part["form"] == {"name": "ca-on/on_s11"}
+    (line_1,) = part["inputs"]
+    assert {key: line_1[key] for key in ("name", "reference", "required", "default")} == {
+        "name": LINE_1,
+        "reference": "1",
+        "required": False,
+        "default": "0",
+    }
