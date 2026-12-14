@@ -7,7 +7,7 @@
 # boxes: the amount (box A, the first step) and the multiplied result (box B, the second); the form
 # does not name them, "box A" and "box B" are the owner's naming, as on line 47.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     title: "Amount from line 40427 of your return"

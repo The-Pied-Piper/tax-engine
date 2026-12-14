@@ -1,9 +1,9 @@
 # Worksheet ON428 (2025, CRA 5006-d-25e), "Line 72 - Ontario additional tax for minimum tax purposes",
-# line 6 (ca-on/on428): "Line 6: Line 4 plus line 5 =": the surtax on line 3, the sum of line 4
+# line 6 (ca-on/on428_tax): "Line 6: Line 4 plus line 5 =": the surtax on line 3, the sum of line 4
 # (`ca-on/on428_worksheet_surtax_20_percent_tier_line_4`) and line 5
 # (`ca-on/on428_worksheet_surtax_36_percent_tier_line_5`).
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Line 4 plus line 5"

@@ -1,16 +1,26 @@
 # Form ON428 (Ontario Tax, 2025, 5006-c-25e) line 53 (ca-on/on428): "Line 53: Line 51 minus line 52
-# (if negative, enter "0") =". Line 51 is a copy of line 8 and line 52 is a copy of line 50, so the
-# step reads those source lines directly: line 53 is line 8 minus line 50, not below zero.
+# (if negative, enter "0") =". Line 51 is a copy of line 8, which is on the first part of the form
+# (`ca-on/on428`, lines 1 to 31), so the first step is core/record_total over that part's line 8
+# export. Line 52 is a copy of line 50, so the second step reads that source line directly: line 53
+# is line 51 minus line 50, not below zero.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
+  - name: core/record_total
+    title: "Ontario tax on taxable income from line 8"
+    reference: "51"
+    unit: ca/cad
+    consumes:
+      records: ca-on/on428.on428_tax_on_taxable_income_line_8
+    produces:
+      output: ca-on/on428_tax_from_line_8_line_51
   - name: core/subtract_not_below_zero
     reference: "53"
     unit: ca/cad
     params:
       rounding: ca-on/cent_rounding
     consumes:
-      amount: ca-on/on428_tax_on_taxable_income_line_8
+      amount: ca-on/on428_tax_from_line_8_line_51
       less: ca-on/on428_non_refundable_credits_line_50
     produces:
       output: ca-on/on428_tax_minus_credits_line_53

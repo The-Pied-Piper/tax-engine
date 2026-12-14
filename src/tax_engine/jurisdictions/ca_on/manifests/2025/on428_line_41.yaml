@@ -6,7 +6,7 @@
 # that adds the increase, so line 36 and line 41 are 0.00. The form prints no label for the line, so the step
 # has no title.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "41"

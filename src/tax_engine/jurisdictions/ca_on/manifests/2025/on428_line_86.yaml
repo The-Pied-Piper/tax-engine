@@ -4,7 +4,7 @@
 # (`ca-on/on428_lift_credit_line_85`), which is computed on the line before, not below zero. Line 85
 # is always built, so it has no blank rule.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "86"

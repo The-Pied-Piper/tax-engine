@@ -38,7 +38,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-on/on428
+      name: ca-on/on428_tax
       required: true
       exports:
         - ca-on/on428_non_refundable_credits_line_50
@@ -58,7 +58,7 @@ def line_50(take_home_service: TakeHomeService, line_46: str, line_49: str) -> D
     worksheets = take_home_service(HEADER, FORM, PART).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-on/on428"]
+    (sheet,) = worksheets["ca-on/on428_tax"]
     return sheet.get(ON428_NON_REFUNDABLE_CREDITS_LINE_50).value
 
 

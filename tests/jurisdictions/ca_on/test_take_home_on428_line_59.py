@@ -36,7 +36,7 @@ EXPORT = "ca/t1_lines_copied_by_provinces.minimum_tax_carryover_line_40427"
 PARTS = (*form_part_names("t1_lines_copied_by_provinces"), "on428_line_59.yaml")
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_59}
@@ -46,7 +46,7 @@ capabilities: []
 
 def _steps(name: str) -> list[dict[str, Any]]:
     part = yaml.safe_load((ONTARIO_PARTS / name).read_text(encoding="utf-8"))
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     assert "inputs" not in part
     return list(part["capabilities"])
 
@@ -58,7 +58,7 @@ def _line_59(take_home_service: TakeHomeService, line_40427: str | None) -> Deci
         given.append(Artifact(kinds.kind(LINE_40427), D(line_40427)))
     (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
     value = sheet.get(kinds.kind(LINE_59)).value
     assert isinstance(value, Decimal)
     return value

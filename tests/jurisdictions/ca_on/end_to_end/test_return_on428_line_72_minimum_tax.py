@@ -53,7 +53,7 @@ def _on428(salary: str, part_5_line_11: str | None) -> dict[str, Decimal]:
     if part_5_line_11 is not None:
         given.append(Artifact(kinds.kind(PART_5_LINE_11), D(part_5_line_11)))
     (sheet,) = build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))[
-        "ca-on/on428"
+        "ca-on/on428_tax"
     ]
     names = [
         *WORKSHEET,

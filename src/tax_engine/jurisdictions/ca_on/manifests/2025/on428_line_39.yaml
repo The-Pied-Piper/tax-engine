@@ -4,7 +4,7 @@
 # to line 37 (`ca-on/on428_net_income_line_37`), rounded half-up to the cent by the dataset's rule.
 # The form prints no label for the line, so the step has no title.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/apply_rate
     reference: "39"

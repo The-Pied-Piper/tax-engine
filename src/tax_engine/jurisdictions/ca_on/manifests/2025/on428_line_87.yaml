@@ -6,7 +6,7 @@
 # The line has two boxes: the donations (box A, the input) and the 25% result (box B, this step).
 # The form does not name them; "box A" and "box B" are the owner's naming.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/apply_rate
     title: "Community food program donation tax credit for farmers"

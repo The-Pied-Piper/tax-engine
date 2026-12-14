@@ -53,7 +53,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent(f"""\
     form:
-      name: ca-on/on428
+      name: ca-on/on428_tax
       required: true
       exports:
         - {LINE_85}
@@ -70,7 +70,7 @@ def _on428(take_home_service: TakeHomeService, salary: str, line_83: str) -> Wor
     given = [Artifact(EMPLOYMENT_INCOME, D(salary)), Artifact(kinds.kind(LINE_83), D(line_83))]
     (sheet,) = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
     return sheet
 
 

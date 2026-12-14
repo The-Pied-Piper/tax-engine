@@ -1,11 +1,11 @@
 # Worksheet ON428 (2025, CRA 5006-d-25e), "Line 72 - Ontario additional tax for minimum tax purposes",
-# lines 7 and 8 (ca-on/on428): "Line 7: Amount from line 68 of your Form ON428" and "Line 8: Line 6
+# lines 7 and 8 (ca-on/on428_tax): "Line 7: Amount from line 68 of your Form ON428" and "Line 8: Line 6
 # minus line 7 =": the surtax on the additional tax. Line 7 is a copy of line 68, read from its source
 # part (`ca-on/on428_surtax_total_line_68`). Line 8 is line 6
 # (`ca-on/on428_worksheet_surtax_total_line_6`) less that figure. The worksheet prints no floor, so
 # the difference is signed.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract
     title: "Ontario surtax on additional tax"

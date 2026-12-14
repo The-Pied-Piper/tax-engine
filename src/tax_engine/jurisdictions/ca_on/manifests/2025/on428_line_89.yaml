@@ -6,7 +6,7 @@
 # income falls in and gives its figure, rounded half-up to the cent by the `health_premium_rows`
 # dataset's rule. The chart's rows are the `ca-on/health_premium_rows` dataset.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     reference: "1"

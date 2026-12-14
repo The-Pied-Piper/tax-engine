@@ -8,7 +8,7 @@
 # A filer with no T691 Part 5 line 11 has line 1 of 0 and line 8 of 0, so line 72 is 0. The output is
 # `ca-on/on428_additional_tax_for_minimum_tax_line_72`, read by lines 73 and 80.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Ontario additional tax for minimum tax purposes"

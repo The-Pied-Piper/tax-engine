@@ -1,5 +1,5 @@
 # Worksheet ON428 (2025, CRA 5006-d-25e), "Line 72 - Ontario additional tax for minimum tax purposes",
-# line 1 (ca-on/on428), "Ontario basic additional tax: Line 1: Amount from line 11 of Part 5 of your
+# line 1 (ca-on/on428_tax), "Ontario basic additional tax: Line 1: Amount from line 11 of Part 5 of your
 # Form T691 multiplied by 24.63% =". The amount is the T691's Part 5 line 11: the T691 owns the input
 # and exports the line (`ca/t691_part_5_line_11_amount`), so the first step totals that export (a
 # form reads another form's export only as a record list) and the second applies the rate. The 24.63%
@@ -7,7 +7,7 @@
 # boxes: the amount (box A, the first step) and the multiplied result (box B, the second); the form
 # does not name them, "box A" and "box B" are the owner's naming, as on line 59.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     title: "Amount from line 11 of Part 5 of your Form T691"

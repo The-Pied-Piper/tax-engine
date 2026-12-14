@@ -3,7 +3,7 @@
 # no split income leaves the line out, so a request that leaves it out is read as blank, and the
 # line 55 part reads that blank as 0.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 inputs:
   - name: ca-on/on428_tax_on_split_income_line_54
     title: "Ontario tax on split income"

@@ -46,6 +46,7 @@ def test_the_dependant_amount_reaches_line_18_and_the_ontario_tax(
     given = (Artifact(EMPLOYMENT_INCOME, D("70000")), Artifact(kinds.kind(DEPENDANT), D(dependant)))
     sheets = build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, given))
     (on428,) = sheets["ca-on/on428"]
+    (on428_tax,) = sheets["ca-on/on428_tax"]
 
     assert on428.get(kinds.kind("ca-on/on428_eligible_dependant_net_income_line_15")).value == D(
         dependant
@@ -56,7 +57,7 @@ def test_the_dependant_amount_reaches_line_18_and_the_ontario_tax(
     assert on428.get(kinds.kind("ca-on/on428_personal_amounts_subtotal_line_18")).value == D(
         line_18
     )
-    assert on428.get(kinds.kind("ca-on/on428_ontario_tax_line_90")).value == D(line_90)
+    assert on428_tax.get(kinds.kind("ca-on/on428_ontario_tax_line_90")).value == D(line_90)
 
 
 def test_a_filer_with_no_dependant_net_income_claims_nothing() -> None:

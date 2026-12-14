@@ -50,7 +50,7 @@ CREDIT = {
     "CA-AB": ("ca-ab/ab428", "ca-ab/ab428_dividend_tax_credit_line_63", D("57.44")),
     "CA-BC": ("ca-bc/bc428", "ca-bc/bc428_dividend_tax_credit_line_65", D("79.84")),
     "CA-MB": ("ca-mb/mb428", "ca-mb/mb428_dividend_tax_credit_line_62", D("51.13")),
-    "CA-ON": ("ca-on/on428", "ca-on/on428_dividend_tax_credit_line_57", D("71.95")),
+    "CA-ON": ("ca-on/on428_tax", "ca-on/on428_dividend_tax_credit_line_57", D("71.95")),
     "CA-SK": ("ca-sk/sk428", "ca-sk/sk428_dividend_tax_credit_line_64", D("76.08")),
 }
 OLD_INPUTS = tuple(name for _, name, _ in CREDIT.values())

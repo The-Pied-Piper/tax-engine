@@ -36,7 +36,7 @@ from tests.kinds import bundled_kinds
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
-FORM = "ca-on/on428"
+FORM = "ca-on/on428_tax"
 LINE_1 = "ca-on/on428_taxable_income_line_89"
 LINE_89 = "ca-on/on428_ontario_health_premium_line_89"
 # The real parts composed beside the test's header: the salary, the real Schedule 8, the real T1

@@ -5,7 +5,7 @@
 # records (same as on428_line_21.yaml and on428_line_19.yaml). The output is the line 85 kind,
 # `ca-on/on428_lift_credit_line_85`, which line 86 reads.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
     title: "Low-income individuals and families tax (LIFT) credit"

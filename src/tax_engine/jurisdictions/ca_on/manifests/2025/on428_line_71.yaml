@@ -4,7 +4,7 @@
 # worksheet always produces a figure (0.00 for a caller who gives no dividends), so the step has no
 # blank rule.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "71"

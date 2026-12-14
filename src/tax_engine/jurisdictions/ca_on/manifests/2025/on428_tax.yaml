@@ -1,0 +1,23 @@
+# Form ON428 Ontario Tax 2025 (CRA 5006-c), lines 32 to 90, the second part of the form. The form is
+# split in two with the same title (Umar, 2026-11-20, split forms share a title) so Schedule ON(S11)
+# can sit between the parts: S11 reads lines 8 and 31 of the first part (`ca-on/on428`, lines 1 to 31)
+# and line 33 of this part reads S11. Lines of the first part are read here as record lists (line 31
+# by line 35, line 8 by line 51). Exports: line 90, the Ontario tax (`ca-on/on428_ontario_tax_line_90`),
+# which line 90 says to enter on line 42800 of the return; line 65, the surtax base
+# (`ca-on/on428_surtax_base_line_65`), line 86, the Ontario tax after the LIFT credit
+# (`ca-on/on428_tax_after_lift_credit_line_86`), and line 80, the Ontario tax reduction
+# (`ca-on/on428_ontario_tax_reduction_line_80`), which the return reads for the surtax factor, the
+# rates and the reduction's phase-out. The form supplies line 90 as `ca/provincial_tax.amount`, the
+# name the federal T1 reads.
+form:
+  name: ca-on/on428_tax
+  title: "Form ON428: Ontario Tax"
+  required: true
+  exports:
+    - ca-on/on428_ontario_tax_line_90
+    - ca-on/on428_surtax_base_line_65
+    - ca-on/on428_tax_after_lift_credit_line_86
+    - ca-on/on428_ontario_tax_reduction_line_80
+  supplies:
+    ca/provincial_tax.amount: ca-on/on428_ontario_tax_line_90
+capabilities: []

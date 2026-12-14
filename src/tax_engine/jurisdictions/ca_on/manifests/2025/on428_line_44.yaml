@@ -5,7 +5,7 @@
 # salary-only caller has no medical expenses, so it is 0.00), so nothing is blank. Line 44 is the
 # output `ca-on/on428_total_credit_amounts_line_44`.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     reference: "44"

@@ -32,7 +32,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-on/on428
+      name: ca-on/on428_tax
       required: true
       exports:
         - ca-on/on428_basic_reduction_line_74
@@ -43,7 +43,7 @@ def line_74(take_home_service: TakeHomeService, salary: str) -> Decimal:
     worksheets = take_home_service(HEADER, FORM, PART).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025)
     )
-    (sheet,) = worksheets["ca-on/on428"]
+    (sheet,) = worksheets["ca-on/on428_tax"]
     value = sheet.get(ON428_BASIC_REDUCTION_LINE_74).value
     assert isinstance(value, Decimal)
     return value

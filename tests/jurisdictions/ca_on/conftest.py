@@ -63,24 +63,32 @@ class TakeHomeService(Protocol):
     """Builds the engine over a temporary Ontario manifest made of a test header, a form
     declaration and real part files of the take-home folder."""
 
-    def __call__(self, header: str, form: str, *parts: str) -> TaxComputationService: ...
+    def __call__(
+        self, header: str, form: str, *parts: str, other_forms: tuple[str, ...] = ()
+    ) -> TaxComputationService: ...
 
 
 @pytest.fixture
 def take_home_service(tmp_path: Path) -> TakeHomeService:
     """A builder of services over a temporary Ontario take-home manifest.
 
-    The builder writes `header` and `form` to the temporary folder, copies each named part file
+    The builder writes `header` and `form` (and any `other_forms`, for a test whose part reads a
+    form declared apart, such as the first part of a split form) to the temporary folder, copies
+    each named part file
     (for example "schedule_8_line_1.yaml") from the package's take-home folder beside them, and
     points the Ontario namespace at that folder. The two texts sort ahead of the parts, because
     the folder is composed in file-name order. Every other namespace is the bundled one.
     """
 
-    def build(header: str, form: str, *parts: str) -> TaxComputationService:
+    def build(
+        header: str, form: str, *parts: str, other_forms: tuple[str, ...] = ()
+    ) -> TaxComputationService:
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
         (folder / "01_form.yaml").write_text(form, encoding="utf-8")
+        for number, other in enumerate(other_forms):
+            (folder / f"01_other_form_{number}.yaml").write_text(other, encoding="utf-8")
         for number, part in enumerate(dict.fromkeys(parts), start=2):
             found = next(TAKE_HOME.rglob(part))
             (folder / f"{number:02d}_{part}").write_text(

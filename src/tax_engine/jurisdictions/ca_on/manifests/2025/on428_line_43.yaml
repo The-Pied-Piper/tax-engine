@@ -4,7 +4,7 @@
 # (on428_line_42_inputs.yaml) that a salary-only caller leaves blank, read as 0. Line 43 adds them
 # with core/sum, in line order, and line 44 reads it.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Medical expenses"

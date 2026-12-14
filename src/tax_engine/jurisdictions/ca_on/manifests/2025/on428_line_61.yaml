@@ -3,7 +3,7 @@
 # part, and line 60 is the lesser of line 58 and line 59 (`ca-on/on428_line_60.yaml`), which is 0
 # for a salary-only caller, so the step needs no blank rule.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "61"

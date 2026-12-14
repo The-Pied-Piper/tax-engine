@@ -2,7 +2,7 @@
 # enter "0") =": the Ontario tax after the tax reduction. Line 73 is read from its source part, and
 # line 80 (the Ontario tax reduction) comes from another part. The result is not below zero.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "81"

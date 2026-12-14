@@ -26,7 +26,7 @@
 # cent. Only step 20 has the reference "36"; the others are not lines of the form (steps 11, 15 and
 # 19 have titles because the sentence of line 36 names them). Line 41 reads step 20.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     unit: ca/cad

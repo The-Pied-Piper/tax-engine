@@ -96,7 +96,7 @@ def test_the_return_base_is_line_65_of_on428(
     take_home_service: TakeHomeService, salary: str, line_65: str, factor: str
 ) -> None:
     worksheets = _run(take_home_service, salary)
-    (on428,) = worksheets["ca-on/on428"]
+    (on428,) = worksheets["ca-on/on428_tax"]
     (summary,) = worksheets["ca-on/return"]
 
     assert on428.get(ON428_SURTAX_BASE_LINE_65).value == D(line_65)

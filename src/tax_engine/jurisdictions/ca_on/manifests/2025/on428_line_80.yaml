@@ -20,7 +20,7 @@
 # there is one. The product is the line 80 output `ca-on/on428_ontario_tax_reduction_line_80`, read
 # by line 81 and exported by the form.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     title: "Reduction before any exceptions"

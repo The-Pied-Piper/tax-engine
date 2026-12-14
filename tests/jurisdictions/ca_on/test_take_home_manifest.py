@@ -178,7 +178,7 @@ def test_the_federal_forms_are_imported_in_the_order_the_manifest_lists_them() -
 
 
 def test_the_t1_reads_the_provincial_tax_ontario_supplies() -> None:
-    (on428,) = (form for form in _manifest().forms if form.name == "ca-on/on428")
+    (on428,) = (form for form in _manifest().forms if form.name == "ca-on/on428_tax")
 
     assert dict(on428.supplies) == {"ca/provincial_tax.amount": "ca-on/on428_ontario_tax_line_90"}
 
@@ -197,17 +197,23 @@ def test_the_ontario_manifest_declares_the_federal_inputs_by_importing_their_for
     } <= set(inputs_of(_manifest()))
 
 
-def test_on428_exports_lines_90_86_and_80_line_65_the_line_5_rate_and_the_age_worksheet() -> None:
+def test_on428_exports_lines_8_31_5_and_the_age_worksheet_and_on428_tax_the_rest() -> None:
     (on428,) = (form for form in _manifest().forms if form.name == "ca-on/on428")
+    (on428_tax,) = (form for form in _manifest().forms if form.name == "ca-on/on428_tax")
 
+    assert on428.title == on428_tax.title
     assert set(on428.exports) == {
-        "ca-on/on428_ontario_tax_line_90",
-        "ca-on/on428_surtax_base_line_65",
+        "ca-on/on428_tax_on_taxable_income_line_8",
+        "ca-on/on428_credits_with_disability_line_31",
         "ca-on/on428_bracket_column_rate_line_5",
-        "ca-on/on428_tax_after_lift_credit_line_86",
-        "ca-on/on428_ontario_tax_reduction_line_80",
         "ca-on/worksheet_on428_age_amount_line_4",
         "ca-on/on428_age_amount_claimed_line_10",
+    }
+    assert set(on428_tax.exports) == {
+        "ca-on/on428_ontario_tax_line_90",
+        "ca-on/on428_surtax_base_line_65",
+        "ca-on/on428_tax_after_lift_credit_line_86",
+        "ca-on/on428_ontario_tax_reduction_line_80",
     }
 
 
@@ -235,7 +241,7 @@ def test_the_return_reads_line_65_into_its_own_artifact_and_gives_the_surtax_fac
     assert (
         "core/record_total",
         {},
-        {"records": "ca-on/on428.on428_surtax_base_line_65"},
+        {"records": "ca-on/on428_tax.on428_surtax_base_line_65"},
         {"output": "ca-on/ontario_surtax_base"},
     ) in steps
     assert (

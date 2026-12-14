@@ -568,7 +568,7 @@ def test_line_167_adds_the_ontario_tax_once_and_never_the_health_premium_again(
     worksheets = run(take_home_service, "70000")
     t1 = sheet(worksheets, "ca/t1_tax_and_credits")
 
-    assert sheet(worksheets, "ca-on/on428").get(ON428_ONTARIO_TAX_LINE_90).value == D("3911.45")
+    assert sheet(worksheets, "ca-on/on428_tax").get(ON428_ONTARIO_TAX_LINE_90).value == D("3911.45")
     assert t1.get(REFUND_OR_BALANCE_OWING).value == (
         t1.get(FEDERAL_TAX_AFTER_CREDITS).value + t1.get(PROVINCIAL_TAX_LINE_42800).value
     )
@@ -584,6 +584,7 @@ def test_the_bracket_lines_follow_the_printed_columns_at_every_salary(
     worksheets = run(take_home_service, salary)
     t1 = sheet(worksheets, "ca/t1_tax_and_credits")
     on428 = sheet(worksheets, "ca-on/on428")
+    on428_tax = sheet(worksheets, "ca-on/on428_tax")
     taxable = D(salary) - enhanced_cpp_deduction(D(salary))
 
     assert t1.get(FEDERAL_TAX_TAXABLE_INCOME_LINE_70).value == taxable
@@ -594,7 +595,7 @@ def test_the_bracket_lines_follow_the_printed_columns_at_every_salary(
     assert (
         line_167
         == t1.get(FEDERAL_TAX_AFTER_CREDITS).value
-        + on428.get(ON428_ONTARIO_TAX_LINE_90).value
+        + on428_tax.get(ON428_ONTARIO_TAX_LINE_90).value
         - t1.get(CWB_LINE_45300).value
         - t1.get(EI_OVERPAYMENT_LINE_45000).value
     )

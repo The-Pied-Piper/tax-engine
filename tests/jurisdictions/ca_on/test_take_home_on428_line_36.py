@@ -57,7 +57,7 @@ OUTPUT = "ca-on/on428_medical_expenses_allowed_line_36"
 HEADER = "jurisdiction: CA-ON\nversion: 1\nvalid_from_tax_year: 2025\noutputs: []\n"
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {OUTPUT}
@@ -80,7 +80,9 @@ def _line_36(take_home_service: TakeHomeService, **given: str) -> Decimal:
         for key, value in given.items()
     ]
     service = take_home_service(HEADER, FORM, INPUTS_PART, PART)
-    (sheet,) = service.compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))["ca-on/on428"]
+    (sheet,) = service.compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))[
+        "ca-on/on428_tax"
+    ]
     value = sheet.get(kinds.kind(OUTPUT)).value
     assert isinstance(value, Decimal)
     return value
@@ -132,7 +134,7 @@ def test_a_yes_or_no_answer_above_1_is_refused(
 
 def _steps() -> list[dict[str, Any]]:
     part = yaml.safe_load((ONTARIO_PARTS / PART).read_text(encoding="utf-8"))
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}
     steps = part["capabilities"]
     assert isinstance(steps, list)
     return steps

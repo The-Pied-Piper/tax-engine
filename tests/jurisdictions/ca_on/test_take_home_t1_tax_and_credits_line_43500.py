@@ -40,7 +40,7 @@ from tests.kinds import bundled_kinds, non_negative
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 FORM = "ca/t1_tax_and_credits"
-ON428_FORM = "ca-on/on428"
+ON428_FORM = "ca-on/on428_tax"
 LINE_142 = "ca/net_federal_tax"
 LINE_42800 = "ca/provincial_tax_line_42800"
 LINE_43500 = "ca/total_payable"

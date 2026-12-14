@@ -6,7 +6,7 @@
 # `ca-on/on428_ontario_tax_line_90`. The instruction to enter it on T1 line 42800 needs no step:
 # the T1 General reads line 90 for that line.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/sum
     title: "Ontario tax"

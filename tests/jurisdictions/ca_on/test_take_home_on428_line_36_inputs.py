@@ -47,7 +47,7 @@ capabilities: []
 """
 FORM = """\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - ca-on/on428_medical_expenses_allowed_line_36
@@ -100,4 +100,4 @@ def test_each_category_input_is_an_optional_blank_non_negative_input(
 def test_the_part_declares_its_form_then_its_inputs() -> None:
     part = yaml.safe_load(PART.read_text())
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": "ca-on/on428"}
+    assert part["form"] == {"name": "ca-on/on428_tax"}

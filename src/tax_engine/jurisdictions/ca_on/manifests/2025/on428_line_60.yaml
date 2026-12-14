@@ -4,7 +4,7 @@
 # (`ca-on/on428_minimum_tax_carryover_limit_line_59`). A salary-only caller has no line 40427, so
 # line 59 is 0 and line 60 is 0.
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
 capabilities:
   - name: core/lesser_of
     title: "Ontario minimum tax carryover"

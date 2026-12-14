@@ -61,14 +61,16 @@ def test_the_partner_amount_reaches_line_18_and_the_ontario_tax(
     partner: str, line_13: str, line_18: str, line_90: str
 ) -> None:
     kinds = artifact_kinds()
-    (on428,) = _sheets("70000", partner)["ca-on/on428"]
+    sheets = _sheets("70000", partner)
+    (on428,) = sheets["ca-on/on428"]
+    (on428_tax,) = sheets["ca-on/on428_tax"]
 
     assert on428.get(kinds.kind("ca-on/on428_spouse_net_income_line_12")).value == D(partner)
     assert on428.get(kinds.kind("ca-on/on428_spouse_amount_line_13")).value == D(line_13)
     assert on428.get(kinds.kind("ca-on/on428_personal_amounts_subtotal_line_18")).value == D(
         line_18
     )
-    assert on428.get(kinds.kind("ca-on/on428_ontario_tax_line_90")).value == D(line_90)
+    assert on428_tax.get(kinds.kind("ca-on/on428_ontario_tax_line_90")).value == D(line_90)
 
 
 def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_moves() -> None:

@@ -193,7 +193,7 @@ def test_the_ontario_gate_follows_line_86_and_not_line_81() -> None:
     summary = _summary("20000")
     (on428,) = build_tax_computation().compute(
         TaxCalculationRequest(ONTARIO, 2025, (Artifact(EMPLOYMENT_INCOME, D("20000")),))
-    )["ca-on/on428"]
+    )["ca-on/on428_tax"]
 
     assert on428.get(kinds.kind("ca-on/on428_tax_after_tax_reduction_line_81")).value > 0
     assert on428.get(kinds.kind("ca-on/on428_tax_after_lift_credit_line_86")).value == D("0")

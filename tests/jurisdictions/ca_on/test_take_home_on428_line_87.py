@@ -41,7 +41,7 @@ capabilities: []
 
 FORM = f"""\
 form:
-  name: ca-on/on428
+  name: ca-on/on428_tax
   required: true
   exports:
     - {LINE_87}
@@ -54,7 +54,7 @@ def _line_87(take_home_service: TakeHomeService, donations: str | None) -> Decim
     given = [] if donations is None else [Artifact(kinds.kind(DONATIONS), D(donations))]
     worksheet = take_home_service(HEADER, FORM, INPUTS_PART, PART).compute(
         TaxCalculationRequest(CODE, 2025, tuple(given))
-    )["ca-on/on428"][0]
+    )["ca-on/on428_tax"][0]
     value = worksheet.get(kinds.kind(LINE_87)).value
     assert isinstance(value, Decimal)
     return value
