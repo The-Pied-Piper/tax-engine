@@ -2,8 +2,9 @@
 
 Form text (Form AB428, CRA 5009-c-25e.txt, read 2026-11-12): "Line 43: Add lines 39 to 42. = ^".
 Line 42 (Schedule AB(S2) line 11, 0 without spouse figures) is added too; line 40, "Interest paid
-on your student loans", is a record total of the T1 export (0 for a salary-only filer); line 41, "Your unused tuition and
-education amounts (attach Schedule AB(S11))", is an optional input, blank for a salary-only filer. Line 43 is one core/sum
+on your student loans", is a record total of the T1 export (0 for a salary-only filer); line 41,
+"Your unused tuition and education amounts (attach Schedule AB(S11))", is an optional input, blank
+for a salary-only filer. Line 43 is one core/sum
 over line 39, line 40 and the rounded line 41 (`ca-ab/ab428_unused_tuition_rounded_line_41`,
 the line 41 step's output), as Ontario line 44 is; neither is ever blank, so line 43 has no
 blank rule.
