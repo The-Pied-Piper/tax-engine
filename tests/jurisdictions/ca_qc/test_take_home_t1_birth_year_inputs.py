@@ -48,11 +48,17 @@ def test_the_part_declares_the_birth_year_and_the_two_age_19_answers() -> None:
         },
         {
             "name": "ca/spouse_or_common_law_partner_on_december_31",
-            "title": "Spouse or common-law partner at the end of the year (1 for yes, 0 for no)",
+            "title": (
+                "Spouse or common-law partner at the end of the year, or who died during it "
+                "(1 for yes, 0 for no)"
+            ),
             "required": False,
             "default": None,
             "basis": (
-                'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law; '
+                'T1 "Marital status on December 31": Box 1 Married or Box 2 Living common-law, '
+                "or a partner who died in the year (guide TP-1.G: a spouse includes one who was "
+                "your spouse at the time of their death in 2025, if you were not separated and "
+                "had no new spouse on December 31); "
                 'Schedule 6 (5005-S6): "you resided with your spouse or common-law partner".'
             ),
         },
