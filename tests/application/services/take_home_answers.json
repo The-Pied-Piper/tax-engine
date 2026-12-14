@@ -91,7 +91,7 @@
   "trace_forms": [
    {
     "form": "ca-on/on428_s2",
-    "lines": 15
+    "lines": 13
    },
    {
     "form": "ca/schedule_9",
@@ -174,7 +174,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "38cce1ae3e61071edebc1f9a368ad2782f8a06b594acba34dce0bb3c645722dd"
+  "trace_sha256": "64c7cc4ee855d14ec9e0fd6c8e8e71ccf2132f00a7dde3b78ce68a824bc3974c"
  },
  {
   "jurisdiction": "CA-ON",
@@ -313,7 +313,7 @@
   "trace_forms": [
    {
     "form": "ca-on/on428_s2",
-    "lines": 15
+    "lines": 13
    },
    {
     "form": "ca/schedule_9",
@@ -396,7 +396,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "f8032eab8124912a9e75ee29c2f50aa53f47e2046d129051a7bddec1fb1e5645"
+  "trace_sha256": "6292917bf67494ccb889e92c07040596b503e852402623dc719b57fc0b40f72f"
  },
  {
   "jurisdiction": "CA-ON",
