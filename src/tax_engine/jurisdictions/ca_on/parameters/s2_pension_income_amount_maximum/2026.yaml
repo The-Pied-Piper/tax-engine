@@ -1,5 +1,7 @@
 # Provisional: taken from the Ontario 2026 Fall Statement page "Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2026" (fetched 2026-12-09); to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: the 2026 indexed pension income amount as published by Ontario (1,796), the same figure as ON428 line 27, replaces the 2025 figure (1,762).
+# The 2026 Schedule ON(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule ON(S2) (expected January or February).
 # Schedule ON(S2) line 2: spouse's pension income amount, maximum, 2026. The 2025 schedule prints "Enter the amount from line 58360 of their Form ON428. (maximum $1,762)", a figure with no cents, claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-on/s2_pension_income_amount_maximum
 tax_year: 2026

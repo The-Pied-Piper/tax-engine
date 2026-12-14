@@ -5,6 +5,7 @@ form:
   name: ca-on/on428_s2
 capabilities:
   - name: core/sum
+    title: "Add lines 6 to 8"
     reference: "9"
     unit: ca/cad
     params:
