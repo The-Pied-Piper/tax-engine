@@ -1,0 +1,12 @@
+# Provisional: taken from T4127 (Jan 2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the 2025 schedule prints the first Ontario bracket limit (52,886) and rate (5.05%); the 2026
+# threshold is the first bracket limit of `ca-on/brackets` 2026 (53,891) and the rate is unchanged.
+# Line 2 is a dollars-and-cents box, so the result rounds half-up to the cent, the project's choice.
+family: ca-on/unused_tuition_income_limit
+tax_year: 2026
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+threshold: "53891"
+rate: "0.0505"

@@ -99,6 +99,7 @@ PARTS = (
     "t1_tax_and_credits_line_41700.yaml",
     "t1_tax_and_credits_line_42000.yaml",
     *(part.name for part in sorted(TAKE_HOME.rglob("on428*.yaml"))),
+    *(part.name for part in sorted(TAKE_HOME.rglob("on_s11*.yaml"))),
     *form_part_names("schedule_6"),
     "t1_tax_and_credits_line_43500.yaml",
     "t1_tax_and_credits_line_47900.yaml",

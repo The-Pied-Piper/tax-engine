@@ -2,7 +2,7 @@
 # transfers. It sums line 31 (`ca-on/on428_credits_with_disability_line_31`) and line 32, the student
 # loan interest (`ca-on/on428_student_loan_interest_line_32`), each read from the part that computes
 # it; line 31 is on the first part of the form (`ca-on/on428`, lines 1 to 31), so the first step is
-# core/record_total over that part's line 31 export. Lines 33 and 34 are left out because they are not built.
+# core/record_total over that part's line 31 export. Line 33 is the unused tuition and education amounts (`ca-on/on428_unused_tuition_line_33`); line 34 is left out because it is not built.
 # Line 35 is the output `ca-on/on428_credits_with_transfers_line_35`.
 form:
   name: ca-on/on428_tax
@@ -23,5 +23,6 @@ capabilities:
       parts:
         - ca-on/on428_credits_from_line_31_line_35
         - ca-on/on428_student_loan_interest_line_32
+        - ca-on/on428_unused_tuition_line_33
     produces:
       output: ca-on/on428_credits_with_transfers_line_35

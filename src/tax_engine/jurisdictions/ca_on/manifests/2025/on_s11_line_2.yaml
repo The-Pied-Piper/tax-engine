@@ -1,0 +1,35 @@
+# Schedule ON(S11) (CRA 5006-s11-25e) line 2: "Enter the amount from line 26000 of your return on
+# line 2 if it is $52,886 or less. If it is more than $52,886, enter the result of the following
+# calculation: Amount from line 8 of your Form ON428 divided by 5.05% =". The first two steps read
+# the two figures: line 26000 from the T1 (an export, so a record total) and line 8 from the first
+# part of Form ON428 (`ca-on/on428`). They are not lines of the schedule, so they carry no
+# reference. The third, ca/amount_or_divided_by_rate, is line 2: the dataset holds the printed
+# $52,886 and 5.05%.
+form:
+  name: ca-on/on_s11
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 26000 of your return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_deductions_from_net_income.taxable_income
+    produces:
+      output: ca-on/on_s11_taxable_income
+  - name: core/record_total
+    title: "Amount from line 8 of your Form ON428"
+    unit: ca/cad
+    consumes:
+      records: ca-on/on428.on428_tax_on_taxable_income_line_8
+    produces:
+      output: ca-on/on_s11_ontario_tax_on_taxable_income
+  - name: ca/amount_or_divided_by_rate
+    title: "Income base for the unused tuition and education amounts"
+    reference: "2"
+    unit: ca/cad
+    params:
+      limit: ca-on/unused_tuition_income_limit
+    consumes:
+      amount: ca-on/on_s11_taxable_income
+      dividend: ca-on/on_s11_ontario_tax_on_taxable_income
+    produces:
+      output: ca-on/on_s11_income_base_line_2

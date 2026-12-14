@@ -1,0 +1,14 @@
+# Schedule ON(S11) (CRA 5006-s11-25e) line 3: "Enter the amount from line 31 of your Form ON428."
+# Line 31 is on the first part of Form ON428 (`ca-on/on428`), an export, so the step is a record
+# total over it.
+form:
+  name: ca-on/on_s11
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 31 of your Form ON428"
+    reference: "3"
+    unit: ca/cad
+    consumes:
+      records: ca-on/on428.on428_credits_with_disability_line_31
+    produces:
+      output: ca-on/on_s11_credits_line_3

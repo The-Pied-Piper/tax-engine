@@ -118,6 +118,7 @@ PARTS = (
     *form_part_names("t691"),
     *(part.name for part in ON428_A),
     *(part.name for part in ON428),
+    *(part.name for part in sorted(TAKE_HOME.glob("on_s11*.yaml"))),
 )
 
 # Amount lines by form line. Line 2 is a copy of line 1 and line 1 is the taxable income the

@@ -1,11 +1,11 @@
 """ON428 (2025) line 35, computed from the real part file through the real engine.
 
 Form text (Form ON428, CRA 5006-c-25e.txt): "Line 35: Add lines 31 to 34." Line 35 is one
-core/sum over line 31 and line 32, the student loan interest
-(`ca-on/on428_student_loan_interest_line_32`). Line 31 is on the first part of the form
-(`ca-on/on428`), so a `core/record_total` step reads that part's line 31 export first. Lines 33 and
-34 are not built. This test declares a first part with line 31 as its input and export, line 32 as
-an input of the second part, and loads the take-home folder's `on428_line_35.yaml` beside it.
+core/sum over line 31, line 32 (`ca-on/on428_student_loan_interest_line_32`) and line 33
+(`ca-on/on428_unused_tuition_line_33`). Line 31 is on the first part of the form (`ca-on/on428`), so
+a `core/record_total` step reads that part's line 31 export first. Line 34 is not built. This test
+declares a first part with line 31 as its input and export, lines 32 and 33 as inputs of the second
+part, and loads the take-home folder's `on428_line_35.yaml` beside it.
 The output is `ca-on/on428_credits_with_transfers_line_35`, exported by the form.
 """
 
@@ -26,6 +26,7 @@ D = Decimal
 CODE = JurisdictionCode("CA-ON")
 LINE_31 = "ca-on/on428_credits_with_disability_line_31"
 LINE_32 = "ca-on/on428_student_loan_interest_line_32"
+LINE_33 = "ca-on/on428_unused_tuition_line_33"
 LINE_35 = "ca-on/on428_credits_with_transfers_line_35"
 PART = "on428_line_35.yaml"
 
@@ -60,17 +61,25 @@ form:
 inputs:
   - name: {LINE_32}
     required: true
+  - name: {LINE_33}
+    required: true
 capabilities: []
 """
 
 
-def _line_35(take_home_service: TakeHomeService, line_31: str, line_32: str) -> Decimal:
+def _line_35(
+    take_home_service: TakeHomeService, line_31: str, line_32: str, line_33: str
+) -> Decimal:
     kinds = bundled_kinds()
     worksheet = take_home_service(HEADER, FORM, PART, other_forms=(FIRST_PART,)).compute(
         TaxCalculationRequest(
             CODE,
             2025,
-            (Artifact(kinds.kind(LINE_31), D(line_31)), Artifact(kinds.kind(LINE_32), D(line_32))),
+            (
+                Artifact(kinds.kind(LINE_31), D(line_31)),
+                Artifact(kinds.kind(LINE_32), D(line_32)),
+                Artifact(kinds.kind(LINE_33), D(line_33)),
+            ),
         ),
     )["ca-on/on428_tax"][0]
     value = worksheet.get(kinds.kind(LINE_35)).value
@@ -79,18 +88,20 @@ def _line_35(take_home_service: TakeHomeService, line_31: str, line_32: str) -> 
 
 
 @pytest.mark.parametrize(
-    ("line_31", "line_32", "line_35"),
+    ("line_31", "line_32", "line_33", "line_35"),
     [
         # A $20,000 salary: line 31 is 13,891.75 and line 32 is 0, so line 35 is 13,891.75.
-        ("13891.75", "0", "13891.75"),
+        ("13891.75", "0", "0", "13891.75"),
         # 500.00 of student loan interest is added to line 31.
-        ("13891.75", "500.00", "14391.75"),
+        ("13891.75", "500.00", "0", "14391.75"),
+        # 1,200.00 of unused tuition is added too.
+        ("13891.75", "500.00", "1200.00", "15591.75"),
     ],
 )
-def test_line_35_adds_lines_31_and_32(
-    take_home_service: TakeHomeService, line_31: str, line_32: str, line_35: str
+def test_line_35_adds_lines_31_to_33(
+    take_home_service: TakeHomeService, line_31: str, line_32: str, line_33: str, line_35: str
 ) -> None:
-    assert _line_35(take_home_service, line_31, line_32) == D(line_35)
+    assert _line_35(take_home_service, line_31, line_32, line_33) == D(line_35)
 
 
 def test_the_part_reads_line_31_from_the_first_part_then_sums() -> None:
@@ -100,6 +111,6 @@ def test_the_part_reads_line_31_from_the_first_part_then_sums() -> None:
         ("core/record_total", {"records": "ca-on/on428.on428_credits_with_disability_line_31"}),
         (
             "core/sum",
-            {"parts": ["ca-on/on428_credits_from_line_31_line_35", LINE_32]},
+            {"parts": ["ca-on/on428_credits_from_line_31_line_35", LINE_32, LINE_33]},
         ),
     ]

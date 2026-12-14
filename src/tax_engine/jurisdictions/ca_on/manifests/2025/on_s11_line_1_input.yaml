@@ -1,0 +1,14 @@
+# Schedule ON(S11) (CRA 5006-s11-25e) line 1: "Line 1: Enter your unused Ontario tuition and education
+# amounts from your 2024 notice of assessment or reassessment." The figure comes from the notice of
+# assessment, so it is an input, taken the way the form takes it. A caller who gives none has no unused
+# amount, so the line is read as 0.
+form:
+  name: ca-on/on_s11
+inputs:
+  - name: ca-on/on_s11_unused_amounts_line_1
+    title: "Your unused Ontario tuition and education amounts from your notice of assessment or reassessment for the year before"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 1: Enter your unused Ontario tuition and education amounts from your 2024 notice of assessment or reassessment.'

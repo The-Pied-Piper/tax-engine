@@ -1,0 +1,15 @@
+# Schedule ON(S11) (CRA 5006-s11-25e) line 5: "Line 5: Enter whichever is less: amount from line 1 or
+# line 4. Enter this amount on line 58560 of your Form ON428."
+form:
+  name: ca-on/on_s11
+capabilities:
+  - name: core/lesser_of
+    title: "Your unused Ontario tuition and education amounts claimed for 2025"
+    reference: "5"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-on/on_s11_unused_amounts_line_1
+        - ca-on/on_s11_income_base_less_credits_line_4
+    produces:
+      output: ca-on/on_s11_amount_claimed_line_5
