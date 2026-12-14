@@ -232,6 +232,16 @@ def test_on_s11_exports_the_line_5_claim_and_the_line_8_carry_forward() -> None:
     }
 
 
+def test_on428_s2_is_its_own_form_titled_and_exporting_line_11() -> None:
+    (s2,) = (form for form in _manifest().forms if form.name == "ca-on/on428_s2")
+
+    assert s2.title == (
+        "Schedule ON(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+    )
+    assert s2.required
+    assert set(s2.exports) == {"ca-on/on428_s2_amounts_transferred_line_11"}
+
+
 def _return_steps() -> list[tuple[str, dict[str, str], dict[str, Any], dict[str, str]]]:
     """The steps of the return as (name, params, consumes, produces)."""
     (default,) = (form for form in _manifest().forms if form.name == "ca-on/return")

@@ -233,12 +233,107 @@ ON_S11_CARRY_FORWARD_LINE_8 = AmountKind.declare(
 """Schedule ON(S11) line 8 "Line 6 minus line 7": the unused provincial tuition and education
 amounts available to carry forward to a future year (line 6 is line 1, line 7 is line 5)."""
 
+ON428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_34 = AmountKind.declare(
+    CATALOG, "on428_amounts_transferred_from_spouse_line_34", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, ON428 line 34 and line 58640 "Amounts
+transferred from your spouse or common-law partner (attach Schedule ON(S2))": a record total of
+Schedule ON(S2) line 11, 0 when no spouse figures are given."""
+
+ON428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "on428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule ON(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form ON428": the
+spouse's age amount, an input read as 0 when left out."""
+
+ON428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "on428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule ON(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form ON428.
+(maximum $1,762)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+ON428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "on428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule ON(S2) line 2 "(maximum $1,762)": the printed maximum, from the
+`ca-on/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+ON428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "on428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule ON(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form ON428.
+(maximum $1,762)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+ON428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "on428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule ON(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form ON428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+ON428_S2_TRANSFERABLE_AMOUNTS_LINE_4 = AmountKind.declare(
+    CATALOG, "on428_s2_transferable_amounts_line_4", non_negative=True
+)
+"""Schedule ON(S2) line 4 "Add lines 1 to 3.": the spouse's age amount, pension income amount
+(after its maximum check) and disability amount."""
+
+ON428_S2_SPOUSE_TAXABLE_INCOME_LINE_5_INPUT = AmountKind.declare(
+    CATALOG, "on428_s2_spouse_taxable_income_line_5_input", non_negative=True
+)
+"""Schedule ON(S2) line 5 "Enter the amount from line 26000 of their return on line 5 if it is
+$52,886 or less": their taxable income, an input read as 0 when left out."""
+
+ON428_S2_SPOUSE_TAX_LINE_5_INPUT = AmountKind.declare(
+    CATALOG, "on428_s2_spouse_tax_line_5_input", non_negative=True
+)
+"""Schedule ON(S2) line 5 "Amount from line 8 of their Form ON428 divided by 5.05%": their line 8,
+an input read as 0 when left out."""
+
+ON428_S2_SPOUSE_INCOME_LINE_5 = AmountKind.declare(
+    CATALOG, "on428_s2_spouse_income_line_5", non_negative=True
+)
+"""Schedule ON(S2) line 5 "Enter the amount from line 26000 of their return on line 5 if it is
+$52,886 or less. If it is more than $52,886, enter the result of the following calculation: Amount
+from line 8 of their Form ON428 divided by 5.05%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+ON428_S2_LINE_6_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_6_input", non_negative=True)
+"""Schedule ON(S2) line 6 "Amount from line 58040 of their Form ON428": an input read as 0 when left
+out."""
+
+ON428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_7_input", non_negative=True)
+"""Schedule ON(S2) line 7 "Amount from line 24 of their Form ON428": an input read as 0 when left
+out."""
+
+ON428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "on428_s2_line_8_input", non_negative=True)
+"""Schedule ON(S2) line 8 "Amount from line 58560 of their Form ON428": an input read as 0 when left
+out."""
+
+ON428_S2_DEDUCTIONS_LINE_9 = AmountKind.declare(
+    CATALOG, "on428_s2_deductions_line_9", non_negative=True
+)
+"""Schedule ON(S2) line 9 "Add lines 6 to 8.": the sum of lines 6, 7 and 8."""
+
+ON428_S2_ADJUSTED_INCOME_LINE_10 = AmountKind.declare(
+    CATALOG, "on428_s2_adjusted_income_line_10", non_negative=True
+)
+"""Schedule ON(S2) line 10 and line 59120 "Line 5 minus line 9 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+ON428_S2_AMOUNTS_TRANSFERRED_LINE_11 = AmountKind.declare(
+    CATALOG, "on428_s2_amounts_transferred_line_11", non_negative=True
+)
+"""Schedule ON(S2) line 11 "Line 4 minus line 10 (if negative, enter "0") Enter this amount on line
+58640 of your Form ON428": the amounts transferred from the spouse, not below zero; the form's
+export, read by ON428 line 34."""
+
 ON428_CREDITS_WITH_TRANSFERS_LINE_35 = AmountKind.declare(
     CATALOG, "on428_credits_with_transfers_line_35", non_negative=True
 )
 """Total of the credits with the student loan, tuition and transfer amounts, ON428 line 35 "Add
-lines 31 to 34.": line 34 is not built, so the sum adds line 31, the line 32 student loan
-interest and the line 33 unused tuition and education amounts."""
+lines 31 to 34.": the sum adds line 31, the line 32 student loan interest, the line 33 unused
+tuition and education amounts and the line 34 amounts transferred from a spouse."""
 
 ON428_MEDICAL_EXPENSES_LINE_36 = AmountKind.declare(
     CATALOG, "on428_medical_expenses_line_36", non_negative=True

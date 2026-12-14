@@ -1,0 +1,63 @@
+# Schedule ON(S2) (2025) inputs, each a figure from the spouse's or common-law partner's own return.
+# Schedule ON(S2) (CRA 5006-s2-25e): "If your spouse or common-law partner is filing a return, use
+# the amounts they entered on their Form ON428." The engine does not compute their return, so
+# lines 1, 2, 3, 6, 7 and 8, and the two figures line 5 reads (their line 26000 and their Form ON428
+# line 8), are inputs. A caller with no spouse transfer leaves them out, so each is read as 0, not
+# blank, and line 11 is 0.
+form:
+  name: ca-on/on428_s2
+inputs:
+  - name: ca-on/on428_s2_age_amount_line_1
+    title: "Age amount"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 1 and line 59020: Enter the amount from line 58080 of their Form ON428.'
+  - name: ca-on/on428_s2_pension_income_amount_line_2
+    title: "Pension income amount"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 2 and line 59050: Enter the amount from line 58360 of their Form ON428. (maximum $1,762)'
+  - name: ca-on/on428_s2_disability_amount_line_3
+    title: "Disability amount"
+    reference: "3"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 3 and line 59070: Enter the amount from line 58440 of their Form ON428.'
+  - name: ca-on/on428_s2_spouse_taxable_income_line_5_input
+    title: "Amount from line 26000 of their return"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 5: Enter the amount from line 26000 of their return on line 5 if it is $52,886 or less.'
+  - name: ca-on/on428_s2_spouse_tax_line_5_input
+    title: "Amount from line 8 of their Form ON428"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'If it is more than $52,886, enter the result of the following calculation: Amount from line 8 of their Form ON428 divided by 5.05%'
+  - name: ca-on/on428_s2_line_6_input
+    title: "Amount from line 58040 of their Form ON428"
+    reference: "6"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 6: Amount from line 58040 of their Form ON428'
+  - name: ca-on/on428_s2_line_7_input
+    title: "Amount from line 24 of their Form ON428"
+    reference: "7"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 7: Amount from line 24 of their Form ON428'
+  - name: ca-on/on428_s2_line_8_input
+    title: "Amount from line 58560 of their Form ON428"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 8: Amount from line 58560 of their Form ON428'

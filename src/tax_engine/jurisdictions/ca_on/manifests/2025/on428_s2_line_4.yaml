@@ -1,0 +1,19 @@
+# Schedule ON(S2) (2025) line 4. Schedule ON(S2) (CRA 5006-s2-25e): "Line 4: Add lines 1 to 3." One
+# core/sum in line order: line 1 (age amount), line 2 (the pension income amount after its maximum
+# check) and line 3 (disability amount). Each input is read as 0 when left out, so the sum is too.
+form:
+  name: ca-on/on428_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 1 to 3"
+    reference: "4"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts:
+        - ca-on/on428_s2_age_amount_line_1
+        - ca-on/on428_s2_pension_income_amount_checked_line_2
+        - ca-on/on428_s2_disability_amount_line_3
+    produces:
+      output: ca-on/on428_s2_transferable_amounts_line_4
