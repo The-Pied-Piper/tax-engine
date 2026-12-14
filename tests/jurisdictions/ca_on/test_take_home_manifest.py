@@ -189,7 +189,7 @@ def test_the_ontario_manifest_declares_the_federal_inputs_by_importing_their_for
         for path in Path(tax_engine.jurisdictions.ca_on.__file__).parent.rglob("*_inputs.yaml")
     }
 
-    assert not {name for name in own if not name.startswith("on428_")}
+    assert not {name for name in own if not name.startswith(("on428_", "on_s11_"))}
     assert {
         "ca/cpp_months",
         "ca/other_employment_income",
@@ -221,6 +221,15 @@ def test_on428_a_exports_the_line_19_reduction_and_the_line_20_credit() -> None:
     (on428_a,) = (form for form in _manifest().forms if form.name == "ca-on/on428_a")
 
     assert set(on428_a.exports) == {"ca-on/lift_credit_single", "ca-on/lift_reduction"}
+
+
+def test_on_s11_exports_the_line_5_claim_and_the_line_8_carry_forward() -> None:
+    (on_s11,) = (form for form in _manifest().forms if form.name == "ca-on/on_s11")
+
+    assert set(on_s11.exports) == {
+        "ca-on/on_s11_amount_claimed_line_5",
+        "ca-on/on_s11_carry_forward_line_8",
+    }
 
 
 def _return_steps() -> list[tuple[str, dict[str, str], dict[str, Any], dict[str, str]]]:

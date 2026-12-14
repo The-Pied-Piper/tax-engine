@@ -107,6 +107,7 @@ FORM = "{}\n"
 # parts are the ones that do not start with `on428_a`.
 ON428_A = sorted(TAKE_HOME.glob("on428_a*.yaml"))
 ON428 = [part for part in sorted(TAKE_HOME.glob("on428*.yaml")) if part not in ON428_A]
+ON_S11 = sorted(TAKE_HOME.glob("on_s11*.yaml"))
 PARTS = (
     *form_part_names("schedule_5"),
     *form_part_names("schedule_8"),
@@ -118,7 +119,7 @@ PARTS = (
     *form_part_names("t691"),
     *(part.name for part in ON428_A),
     *(part.name for part in ON428),
-    *(part.name for part in sorted(TAKE_HOME.glob("on_s11*.yaml"))),
+    *(part.name for part in ON_S11),
 )
 
 # Amount lines by form line. Line 2 is a copy of line 1 and line 1 is the taxable income the
