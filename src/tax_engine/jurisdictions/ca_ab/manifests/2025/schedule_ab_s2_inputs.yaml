@@ -1,0 +1,64 @@
+# Schedule AB(S2) (CRA 5009-S2-25e) inputs. "If your spouse or common-law partner is filing a return,
+# use the amounts that they entered on their Form AB428." Every figure is the spouse's or
+# common-law partner's own (an input of this form, as the repo rule has it for figures from another
+# person's return). A request that leaves one out is read as 0: a caller without a spouse transfer
+# has none.
+form:
+  name: ca-ab/schedule_ab_s2
+inputs:
+  - name: ca-ab/schedule_ab_s2_age_amount_line_1_input
+    title: "Age amount"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 1 and line 59020: Enter the amount from line 58080 of their Form AB428.'
+  - name: ca-ab/schedule_ab_s2_pension_income_amount_line_2_input
+    title: "Pension income amount"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 2 and line 59050: Enter the amount from line 58360 of their Form AB428. (maximum $1,719)'
+  - name: ca-ab/schedule_ab_s2_disability_amount_line_3_input
+    title: "Disability amount"
+    reference: "3"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 3 and line 59070: Enter the amount from line 58440 of their Form AB428.'
+  - name: ca-ab/schedule_ab_s2_taxable_income_line_5_input
+    title: "Spouse's or common-law partner's taxable income"
+    reference: "5"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Enter the amount from line 26000 of their return on line 5 if it is $60,000 or less.'
+  - name: ca-ab/schedule_ab_s2_ab428_tax_line_5_input
+    title: "Amount from line 8 or line 15 of their Form AB428"
+    reference: "5"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 5: Amount from line 8 or line 15 (whichever applies) of their Form AB428'
+  - name: ca-ab/schedule_ab_s2_amount_line_6_input
+    title: "Amount from line 58040 of their Form AB428"
+    reference: "6"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 6: Amount from line 58040 of their Form AB428'
+  - name: ca-ab/schedule_ab_s2_amount_line_7_input
+    title: "Amount from line 32 of their Form AB428"
+    reference: "7"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 7: Amount from line 32 of their Form AB428'
+  - name: ca-ab/schedule_ab_s2_amount_line_8_input
+    title: "Amount from line 58560 of their Form AB428"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 8: Amount from line 58560 of their Form AB428'

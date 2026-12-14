@@ -1,0 +1,16 @@
+# Schedule AB(S2) (2025) line 11. Form text (5009-s2-25e): "Line 11: Line 4 minus line 10 (if negative, enter "0") Enter this amount on line 58640 of your Form AB428. Provincial amounts transferred from your spouse or common-law partner = ^"
+# One core/subtract_not_below_zero step: the form's own floor.
+form:
+  name: ca-ab/schedule_ab_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Provincial amounts transferred from your spouse or common-law partner"
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      amount: ca-ab/schedule_ab_s2_amounts_line_4
+      less: ca-ab/schedule_ab_s2_adjusted_taxable_income_line_10
+    produces:
+      output: ca-ab/schedule_ab_s2_amounts_transferred_line_11
