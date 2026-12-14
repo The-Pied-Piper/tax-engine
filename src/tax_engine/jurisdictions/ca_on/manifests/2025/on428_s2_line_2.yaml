@@ -2,7 +2,7 @@
 # 5006-s2-25e): "Line 2 and line 59050: Enter the amount from line 58360 of their Form ON428.
 # (maximum $1,762)". No arithmetic is printed, so line 2 is an entry line in two steps, as ON428
 # line 27 is. The first, core/credit_amount, supplies the printed maximum from the
-# `ca-on/pension_income_amount_maximum` dataset; it is not a line of the form, so it has no
+# `ca-on/s2_pension_income_amount_maximum` dataset; it is not a line of the form, so it has no
 # reference. The second, core/at_most, is line 2: the entered amount (on428_s2_inputs.yaml) passed
 # on unchanged. An entry above the printed maximum is refused, not capped. The input is read as 0
 # when left out, so no blank rule is needed.
@@ -13,7 +13,7 @@ capabilities:
     title: "Most they can claim for pension income"
     unit: ca/cad
     params:
-      amount: ca-on/pension_income_amount_maximum
+      amount: ca-on/s2_pension_income_amount_maximum
     produces:
       output: ca-on/on428_s2_pension_income_amount_maximum_line_2
   - name: core/at_most

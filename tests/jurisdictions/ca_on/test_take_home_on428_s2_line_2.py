@@ -2,7 +2,7 @@
 
 Form text (CRA 5006-s2-25e.txt): "line 58360 of their Form ON428. (maximum $1,762)". As on ON428
 line 27, no arithmetic is printed: the first step, core/credit_amount, supplies the printed maximum
-from the `ca-on/pension_income_amount_maximum` dataset (not a line of the form, so no
+from the `ca-on/s2_pension_income_amount_maximum` dataset (not a line of the form, so no
 reference); the second, core/at_most, is line 2: the entered amount passed on unchanged, refused
 (not capped) above the maximum. The input is read as 0 when left out (on428_s2_inputs.yaml).
 
@@ -105,7 +105,7 @@ def test_the_part_is_the_maximum_step_then_line_2() -> None:
     assert {k: v for k, v in first.items() if k != "title"} == {
         "name": "core/credit_amount",
         "unit": "ca/cad",
-        "params": {"amount": "ca-on/pension_income_amount_maximum"},
+        "params": {"amount": "ca-on/s2_pension_income_amount_maximum"},
         "produces": {"output": MAXIMUM},
     }
     assert {k: v for k, v in second.items() if k != "title"} == {

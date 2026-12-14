@@ -209,7 +209,7 @@ ON428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
     CATALOG, "on428_s2_pension_income_amount_maximum_line_2", non_negative=True
 )
 """Schedule ON(S2) line 2 "(maximum $1,762)": the printed maximum, from the
-`ca-on/pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+`ca-on/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
 
 ON428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
     CATALOG, "on428_s2_pension_income_amount_checked_line_2", non_negative=True
