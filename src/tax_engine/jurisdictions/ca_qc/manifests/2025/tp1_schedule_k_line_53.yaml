@@ -1,0 +1,14 @@
+# Schedule K (2025) line 53, Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "You were under
+# 18 and not married." The answer is checked through ca/yes_or_no_count, which refuses a count above
+# 1, so the situation cannot be checked twice. Mirrors line 50 (`tp1_schedule_k_line_50.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Under 18 and not married, checked"
+    consumes:
+      count: ca-qc/schedule_k_under_18_not_married_line_53
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_under_18_not_married_checked_line_53

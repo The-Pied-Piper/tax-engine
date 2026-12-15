@@ -44,7 +44,6 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     PPIP_PREMIUMS_LINE_91,
     REFUND_OR_BALANCE_OWING_LINE_172,
     SCHEDULE_B_LIVED_ALONE_LINE_20,
-    SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50,
     SOLIDARITY_CREDIT,
     SOLIDARITY_LIVED_ALONE_LINE_12,
     SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
@@ -56,6 +55,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     TP1_RL1_SLIP_BOX_I,
     TP1_WORK_PREMIUM_TAX_CREDITS_LINE_456,
 )
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import group_plan_all_year
 
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
@@ -71,7 +71,7 @@ def _sheets(salary: str, scenario: str) -> dict[str, Worksheet]:
     """The one sheet of each form the engine computes for a salary and a scenario."""
     answers = {
         DEFAULT: [],
-        GROUP_PLAN: [Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1)],
+        GROUP_PLAN: [*group_plan_all_year()],
         ALONE_AND_TENANT: [
             # Schedule B line 20 and Schedule D line 12 are the same fact entered on two forms.
             Artifact(SCHEDULE_B_LIVED_ALONE_LINE_20, 1),

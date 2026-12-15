@@ -13,13 +13,12 @@ from typing import Any
 import pytest
 import yaml
 
-from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
-    SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50,
     TP1_DRUG_INSURANCE_PREMIUM_LINE_447,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import group_plan_all_year
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_totals_support import (
     EXPECTED,
@@ -47,8 +46,9 @@ def test_line_447_is_the_schedule_k_premium(
 def test_line_447_for_a_person_covered_by_a_group_drug_plan(
     take_home_service: TakeHomeService, salary: str, expected: str
 ) -> None:
-    given = Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1)
-    sheet = totals_sheet(take_home_service, salary, totals_form(IDENTIFIER), LINE_447_PARTS, given)
+    sheet = totals_sheet(
+        take_home_service, salary, totals_form(IDENTIFIER), LINE_447_PARTS, *group_plan_all_year()
+    )
 
     assert str(sheet.get(TP1_DRUG_INSURANCE_PREMIUM_LINE_447).value) == expected
 
