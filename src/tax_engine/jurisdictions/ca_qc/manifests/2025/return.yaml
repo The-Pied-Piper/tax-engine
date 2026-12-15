@@ -41,6 +41,12 @@
 # rate x two `ca/marginal_rate_gate` gates x the part of a further dollar left in net income. The
 # two terms and the bracket rate are summed before the line 432 gate.
 #
+# The filer's own premium (Schedule K line 90) adds a term of the column rate (line 80) while line 48
+# is above 0, line 86 is under line 89 and above 0, scaled by the months not checked on box 62 over
+# 12 (line 85 takes the premium for the months checked off line 84) and counted only while line 83
+# is under its printed maximum (the sum of lines 81 and 82 is cut by it once line 83 is at it, and a
+# further dollar of income then changes no line).
+#
 # The spouse's premium (Schedule K line 97) adds its own term to the marginal rate when the filer
 # chose to pay it and had a spouse (`ca-qc/marginal_pays_spouse_premium_count`): the same column rate
 # and income gate as the filer's own premium, counted only while line 93 is under line 96 (the

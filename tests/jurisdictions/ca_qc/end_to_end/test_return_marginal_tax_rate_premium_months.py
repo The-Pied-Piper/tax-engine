@@ -80,15 +80,4 @@ def test_no_premium_term_while_line_84_is_at_its_maximum(
 def test_the_premium_rate_is_scaled_by_the_months_not_checked(
     months: tuple[str, ...], rate: str
 ) -> None:
-    kinds = bundled_kinds()
-    given = (
-        Artifact(EMPLOYMENT_INCOME, D("28000")),
-        Artifact(kinds.kind("ca-qc/schedule_k_group_plan_covered_line_50"), 1),
-        *(Artifact(kinds.kind(month_id(month)), 1) for month in months),
-    )
-    worksheets = build_tax_computation().compute(
-        TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, given)
-    )
-    (summary,) = worksheets["ca-qc/return"]
-
-    assert summary.get(kinds.kind("ca-qc/marginal_tax_rate")).value == D(rate)
+    assert _marginal_rate(2025, "28000", months) == D(rate)
