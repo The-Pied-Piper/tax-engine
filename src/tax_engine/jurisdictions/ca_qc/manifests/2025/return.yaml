@@ -631,12 +631,59 @@ capabilities:
       denominator: ca-qc/marginal_premium_months_in_year
     produces:
       output: ca-qc/marginal_premium_rate_on_income_for_months
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_column_premium_before_maximum
+    produces:
+      output: ca-qc/marginal_premium_before_maximum
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_column_premium_line_83
+    produces:
+      output: ca-qc/marginal_premium_line_83
+  - name: core/subtract_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_premium_before_maximum
+      less: ca-qc/marginal_premium_line_83
+    produces:
+      output: ca-qc/marginal_premium_cut_by_maximum
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_premium_cut_by_maximum
+    produces:
+      output: ca-qc/marginal_premium_maximum_reached_gate
   - name: core/multiply_by_rate
     unit: core/percent
     params:
       rounding: ca-qc/exact_rounding
     consumes:
       base: ca-qc/marginal_premium_rate_on_income_for_months
+      rate: ca-qc/marginal_premium_maximum_reached_gate
+    produces:
+      output: ca-qc/marginal_premium_rate_on_income_at_maximum
+  - name: core/subtract
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_premium_rate_on_income_for_months
+      less: ca-qc/marginal_premium_rate_on_income_at_maximum
+    produces:
+      output: ca-qc/marginal_premium_rate_on_income_below_maximum
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_premium_rate_on_income_below_maximum
       rate: ca-qc/marginal_premium_maximum_gate
     produces:
       output: ca-qc/marginal_premium_rate_on_income_before_payable_gate
