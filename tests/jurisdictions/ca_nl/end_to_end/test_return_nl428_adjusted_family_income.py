@@ -100,3 +100,43 @@ def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes()
         (f.amount for f in low.figures), D(0)
     )
     assert abs(change / 100 - low.marginal_tax_rate.value) <= D("0.0001")
+
+
+@pytest.mark.parametrize(
+    ("given", "expected"),
+    [
+        # Net income 8,000.00; repayments 150.00 and income 650.25 as in the docstring.
+        (
+            {**PARTNER, **COLUMN_2_INPUTS},
+            ("8000.00", "150.00", "8150.00", "650.25", "7499.75"),
+        ),
+        # A repayment given without a partner net income still counts: line 88 is blank, read as 0.
+        (
+            {"ca-nl/nl428_uccb_repayment_line_21300_column_2": "100.00"},
+            (None, "100.00", "100.00", "0.00", "100.00"),
+        ),
+        # Nothing given: only the sums of the left-out inputs exist, and line 92 is 0.
+        ({}, (None, "0.00", "0.00", "0.00", "0.00")),
+    ],
+)
+def test_column_2_of_lines_88_to_92_reads_a_blank_as_0(
+    given: dict[str, str], expected: tuple[str | None, ...]
+) -> None:
+    kinds = artifact_kinds()
+    request = TaxCalculationRequest(
+        NEWFOUNDLAND, 2025, (Artifact(EMPLOYMENT_INCOME, D("42000")), *_inputs(given))
+    )
+    (nl428,) = build_tax_computation().compute(request)["ca-nl/nl428"]
+    lines = (
+        "nl428_spouse_net_income_line_88",
+        "nl428_spouse_uccb_rdsp_repayments_line_89",
+        "nl428_spouse_family_income_line_90",
+        "nl428_spouse_uccb_rdsp_income_line_91",
+        "nl428_spouse_family_income_less_uccb_rdsp_line_92",
+    )
+
+    found = tuple(nl428.get(kinds.kind(f"ca-nl/{line}")) for line in lines)
+
+    assert tuple(None if a.is_blank else a.value for a in found) == tuple(
+        None if e is None else D(e) for e in expected
+    )
