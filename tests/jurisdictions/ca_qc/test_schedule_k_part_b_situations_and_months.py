@@ -19,8 +19,8 @@ import yaml
 
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS
-from tests.jurisdictions.ca_qc.schedule_k_part_b_support import FORM
-from tests.jurisdictions.ca_qc.schedule_k_part_d_support import MONTHS
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import MONTHS
+from tests.jurisdictions.ca_qc.schedule_k_support import FORM_NAME
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
@@ -131,7 +131,7 @@ def test_each_check_or_months_part_is_one_step(file: str, step: dict[str, Any]) 
     part = _part(file)
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": FORM}
+    assert part["form"] == {"name": FORM_NAME}
     assert part["capabilities"] == [step]
 
 
@@ -139,7 +139,7 @@ def test_the_situation_input_part_declares_lines_51_to_59_as_optional_with_the_d
     part = _part("tp1_schedule_k_lines_51_to_59_input.yaml")
 
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": FORM}
+    assert part["form"] == {"name": FORM_NAME}
     assert part["inputs"] == [
         {
             "name": f"ca-qc/schedule_k_{slug}_line_{line}",
@@ -157,7 +157,7 @@ def test_the_month_input_part_declares_the_twelve_months_as_optional_with_the_de
     part = _part("tp1_schedule_k_months_input.yaml")
 
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": FORM}
+    assert part["form"] == {"name": FORM_NAME}
     assert part["inputs"] == [
         {
             "name": f"ca-qc/schedule_k_month_{month}",

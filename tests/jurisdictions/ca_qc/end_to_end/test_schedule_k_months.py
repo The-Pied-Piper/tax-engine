@@ -31,6 +31,9 @@ Salary 70,000 (line 84 766.00):
 - March and September: boxes 60 and 61 are 1 each, box 62 2; line 85 = 766.00 x 2 / 12 = 127.67
   (127.666...), 86 = 638.33, 88 = 62.00 + 63.83 = 125.83, 89 = 629.17, line 98 = 629.17.
 - all twelve months: box 62 12, line 85 766.00, 86 0.00, line 98 0.00.
+- line 59 yes alone (no month checked): guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73
+  of Schedule K)": "Enter '12' on line 62 or 76 of Schedule K", so box 62 = 12 with boxes 60 and 61
+  at 0; line 85 = 766.00 x 12 / 12 = 766.00, 86 = 0.00, 90 = 0.00, line 98 0.00.
 Salary 28,000 (line 84 561.93):
 - no month: 85 0.00, 86 561.93, 88 0.00, 89 755.00, line 98 561.93.
 - January to June: line 85 = 561.93 x 6 / 12 = 280.965, so 280.97 (half up), 86 = 280.96, 88 372.00,
@@ -52,15 +55,13 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import MONTHS
 
 D = Decimal
-MONTHS = (
-    "january", "february", "march", "april", "may", "june",
-    "july", "august", "september", "october", "november", "december",
-)  # fmt: skip
 FIRST_HALF = MONTHS[:6]
 LINE_50 = "ca-qc/schedule_k_group_plan_covered_line_50"
 LINE_52 = "ca-qc/schedule_k_last_resort_assistance_line_52"
+LINE_59 = "ca-qc/schedule_k_other_situations_line_59"
 BOXES = {
     "60": "ca-qc/schedule_k_months_january_to_june_box_60",
     "61": "ca-qc/schedule_k_months_july_to_december_box_61",
@@ -107,6 +108,13 @@ def test_the_premium_follows_the_months_checked_under_a_group_plan(
 
     assert tuple(figure(sheet, box) for box in ("60", "61", "62")) == tuple(D(b) for b in boxes)
     assert figure(sheet, "98") == D(premium)
+
+
+def test_line_59_alone_enters_12_months_and_no_premium_is_payable() -> None:
+    sheet = schedule_k("70000", (LINE_59,), ())
+
+    assert tuple(figure(sheet, box) for box in ("60", "61", "62")) == (D("0"), D("0"), D("12"))
+    assert figure(sheet, "98") == D("0.00")
 
 
 def test_two_situations_sharing_the_same_months_count_each_month_once() -> None:

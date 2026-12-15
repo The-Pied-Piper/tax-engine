@@ -968,10 +968,24 @@ SCHEDULE_K_MONTHS_JULY_TO_DECEMBER_BOX_61 = AmountKind.declare(
 """Number of months checked from July to December, Schedule K box 61: the six month checks of July
 to December added, in months."""
 
+SCHEDULE_K_MONTHS_CHECKED_BOXES_60_61 = AmountKind.declare(
+    CATALOG, "schedule_k_months_checked_boxes_60_61", non_negative=True
+)
+"""Schedule K, "Add boxes 60 and 61", in months: boxes 60 and 61 added, the first part of box 62
+(`tp1_schedule_k_box_62_months_checked.yaml`)."""
+
+SCHEDULE_K_OTHER_SITUATIONS_MONTHS_LINE_59 = AmountKind.declare(
+    CATALOG, "schedule_k_other_situations_months_line_59", non_negative=True
+)
+"""The months a checked Schedule K line 59 enters on box 62, in months: 12 when line 59 is checked,
+0 when not (guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)": "Enter
+'12' on line 62 or 76 of Schedule K, as applicable")."""
+
 SCHEDULE_K_MONTHS_TOTAL_BOX_62 = AmountKind.declare(
     CATALOG, "schedule_k_months_total_box_62", non_negative=True
 )
-"""Months checked, Add boxes 60 and 61, Schedule K box 62: boxes 60 and 61 added, in months."""
+"""Months checked, Schedule K box 62: the greater of boxes 60 and 61 added and the 12 months a
+checked line 59 enters, in months."""
 
 SCHEDULE_K_SPOUSE_GROUP_PLAN_COVERED_LINE_64 = CountKind.declare(
     CATALOG, "schedule_k_spouse_group_plan_covered_line_64", non_negative=True
@@ -5055,6 +5069,31 @@ MARGINAL_PREMIUM_RATE_ON_INCOME_BEFORE_MAXIMUM = AmountKind.declare(
 """Schedule K premium rate on a further dollar of premium income before the maximum premium: the
 column rate (line 80) counted only above a line 48 of 0. An exact product, not printed on any
 form."""
+
+MARGINAL_PREMIUM_MONTHS_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_premium_months_checked", non_negative=True
+)
+"""Schedule K box 62, the months checked in the year, totalled into the return summary's own
+artifact."""
+
+MARGINAL_PREMIUM_MONTHS_IN_YEAR = AmountKind.declare(
+    CATALOG, "marginal_premium_months_in_year", non_negative=True
+)
+"""The printed 12 of Schedule K line 85, totalled into the return summary's own artifact."""
+
+MARGINAL_PREMIUM_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_premium_months_not_checked", non_negative=True
+)
+"""The months of the year not checked on Schedule K box 62: the months in which a premium is
+payable, so the months a further dollar of premium income is charged for."""
+
+MARGINAL_PREMIUM_RATE_ON_INCOME_FOR_MONTHS = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_on_income_for_months", non_negative=True
+)
+"""Schedule K premium rate on a further dollar of premium income before the maximum premium, scaled
+by the months not checked over 12 (line 85 takes the premium for the months checked off line 84,
+so line 86 grows by this share). One exact fraction rounded once, as the take-home marginal rates
+are (`ca/take_home_average_rate_rounding`). Not printed on any form."""
 
 MARGINAL_PPIP_UNDER_THRESHOLD_COUNT = CountKind.declare(
     CATALOG, "marginal_ppip_under_threshold_count"
