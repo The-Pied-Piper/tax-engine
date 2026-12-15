@@ -38,7 +38,7 @@ def test_the_part_is_two_record_totals_and_a_sum_with_no_input_of_its_own() -> N
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": "ca-nl/nl428"}
-    first, second, total = part["capabilities"]
+    first, second, total, _column_2 = part["capabilities"]
     assert [first["name"], second["name"], total["name"]] == [
         "core/record_total",
         "core/record_total",

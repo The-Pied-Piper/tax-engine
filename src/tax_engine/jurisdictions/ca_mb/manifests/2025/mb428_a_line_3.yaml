@@ -1,0 +1,54 @@
+# Schedule MB428-A (CRA 5007-A) line 3: "Amount for an eligible dependant claimed on line 58160 of
+# your Form MB428 Claim $2,065". Line 58160 is MB428 line 16, on the other form `ca-mb/mb428_credits`
+# (lines 1 to 40). Built as MB479 line 13 is, four steps:
+# 1. core/record_total: that form's line 16 export, read as a record list (a copy; not a line of
+#    this form). Line 16 is blank when no dependant net income is given, and is read as 0.00.
+# 2. ca/count_by_conditions: 1 when that amount is above 0 (claimed), else 0, from the
+#    `ca-mb/family_tax_benefit_eligible_dependant_amount_conditions` dataset (not a line of the
+#    form).
+# 3. core/credit_amount: the printed 2,065.00, the
+#    `ca-mb/family_tax_benefit_eligible_dependant_amount_line_3` dataset; not a line of the form.
+# 4. core/times_count: that claim times the count of step 2 is line 3, never blank. Line 10 adds it.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant claimed on line 58160 of your Form MB428"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_credits.mb428_eligible_dependant_amount_line_16
+    blank:
+      records:
+        ca-mb/mb428_eligible_dependant_amount_line_16: "0"
+    produces:
+      output: ca-mb/mb428_a_eligible_dependant_amount_line_58160
+  - name: ca/count_by_conditions
+    title: "Can claim the amount for an eligible dependant"
+    params:
+      conditions: ca-mb/family_tax_benefit_eligible_dependant_amount_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-mb/mb428_a_eligible_dependant_amount_line_58160
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-mb/mb428_a_eligible_dependant_amount_can_claim
+  - name: core/credit_amount
+    title: "Eligible dependant amount claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_eligible_dependant_amount_line_3
+    produces:
+      output: ca-mb/mb428_a_eligible_dependant_amount_claim_line_3
+  - name: core/times_count
+    title: "Amount for an eligible dependant claimed on line 58160 of your Form MB428"
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_eligible_dependant_amount_claim_line_3
+      count: ca-mb/mb428_a_eligible_dependant_amount_can_claim
+    produces:
+      output: ca-mb/mb428_a_eligible_dependant_amount_line_3

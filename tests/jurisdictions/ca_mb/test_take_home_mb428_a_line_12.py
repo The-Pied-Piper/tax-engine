@@ -7,10 +7,11 @@ line 10 (`amount`) and line 11 (`less`), rounded half-up to the cent by `ca-mb/c
 kind `ca-mb/mb428_a_family_tax_benefit_line_12` is the form's existing non-negative amount.
 
 The test composes the T1 employment income form, the real federal parts the T1 taxable income form
-needs (the same as the line 11 product test), the real `mb428_a_line_1.yaml`,
-`mb428_a_line_10.yaml`, `mb428_a_line_11.yaml` and `mb428_a_line_11_product.yaml` parts and the new
-`mb428_a_line_12.yaml`, and types in only the salary. The Schedule MB428-A form declaration is made
-up here, exporting lines 10, 11 and 12.
+needs (the same as the line 11 product test), the real parts of lines 1 to 11
+(`mb428_a_support.SCHEDULE_PARTS`) and the new `mb428_a_line_12.yaml`, and types in only the
+salary. Lines 13 and 16 of MB428 and the three MB479 counts, which lines 2, 3 and 7 to 9 read, are
+left blank and 0. The Schedule MB428-A form declaration is made up here, exporting lines 10, 11 and
+12.
 
 The figures are hand-computed from the printed form (not a CRA example): line 10 is 2,065.00 at
 every salary; line 11 is 894.15, 1,785.15, 6,240.15 and 17,903.34 at the four salaries, so line 12
@@ -46,7 +47,9 @@ from tax_engine.domain.trace import SubtractedNotBelowZeroLine
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
+from tests.jurisdictions.ca_mb.mb428_a_support import MB479_COUNTS_FORM, SCHEDULE_PARTS
 from tests.jurisdictions.ca_mb.support import (
+    MB428_LINES_13_AND_16_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -63,14 +66,6 @@ LINE_10 = "ca-mb/mb428_a_line_10"
 LINE_11 = "ca-mb/mb428_a_line_11"
 ROUNDING = "ca-mb/cent_rounding"
 FORM_NAME = "ca-mb/mb428_a"
-# The real Manitoba parts under line 12, in dependency order.
-LINE_PARTS = (
-    "mb428_a_line_1.yaml",
-    "mb428_a_line_4.yaml",
-    "mb428_a_line_10.yaml",
-    "mb428_a_line_11.yaml",
-    "mb428_a_line_11_product.yaml",
-)
 # The real federal parts the T1 taxable-income form needs, beside the salary and line 11.
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -106,7 +101,8 @@ def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
     for name in FEDERAL_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
-    for name in LINE_PARTS:
+    yield MB428_LINES_13_AND_16_STUB
+    for name in SCHEDULE_PARTS:
         yield MB_PARTS / name
     yield PART
 
@@ -118,6 +114,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "01_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{found.name}").write_text(text, encoding="utf-8")

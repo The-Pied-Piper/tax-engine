@@ -4,6 +4,11 @@
 # UCCB and RDSP income, `ca-nl/nl428_uccb_rdsp_income_line_91`), rounded half-up to the cent by the
 # dataset's rule. Line 91 is the total of the two T1 income lines (the form's own line 91 step), so
 # it is never blank. The form prints no title for the line, so the step has none.
+# Column 2 "Your spouse or common-law partner" (same form text) takes the partner's line 91 off the
+# partner's line 90 the same way; neither line is ever blank (a missing partner net income is read
+# as 0 on line 90), so a filer with no partner has 0 here. Line 93 "Add the amounts from line 92 of
+# columns 1 and 2" is its own step (nl428_line_93.yaml) and line 99 "Amount from line 93" is a copy
+# of it.
 form:
   name: ca-nl/nl428
 capabilities:
@@ -17,3 +22,13 @@ capabilities:
       less: ca-nl/nl428_uccb_rdsp_income_line_91
     produces:
       output: ca-nl/nl428_family_income_less_uccb_rdsp_line_92
+  - name: core/subtract_not_below_zero
+    reference: "92 (column 2)"
+    unit: ca/cad
+    params:
+      rounding: ca-nl/cent_rounding
+    consumes:
+      amount: ca-nl/nl428_spouse_family_income_line_90
+      less: ca-nl/nl428_spouse_uccb_rdsp_income_line_91
+    produces:
+      output: ca-nl/nl428_spouse_family_income_less_uccb_rdsp_line_92

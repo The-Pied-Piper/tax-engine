@@ -1,0 +1,19 @@
+# Provisional: indexed from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file: the condition is the form's wording, not a figure.
+# Condition of the low-income reduction's second eligibility test on Form NB428, 2026 tax year, taken as printed in 2025.
+family: ca-nb/low_income_reduction_family_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You have a spouse or common-law partner
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}
+  - text: You have an eligible dependant
+    parts:
+      - tests:
+          - {reads: amount, position: "2", relation: more_than, than: "0"}

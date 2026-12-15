@@ -876,6 +876,82 @@ NL428_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_92 = AmountKind.declare(
 (you): the family income of line 90 less the UCCB and RDSP income of line 91, not below 0, so the
 kind is non-negative."""
 
+NL428_SPOUSE_NET_INCOME_LINE_88 = AmountKind.declare(
+    CATALOG, "nl428_spouse_net_income_line_88", non_negative=False
+)
+"""Net income, NL428 line 88 column 2 "Your spouse or common-law partner" "Line 88: Net income from
+line 23600 of the return": a copy of Schedule 5 line 4, the one input for that figure. Signed
+because the form prints no floor on it; blank where no figure is given."""
+
+NL428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nl428_uccb_repayment_line_21300_column_2", non_negative=True
+)
+"""NL428 line 89 column 2 "Your spouse or common-law partner", the part from line 21300 (UCCB
+repayment): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NL428_RDSP_INCOME_REPAYMENT_LINE_23200_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nl428_rdsp_income_repayment_line_23200_column_2", non_negative=True
+)
+"""NL428 line 89 column 2 "Your spouse or common-law partner", the RDSP income repayment included
+on line 23200: an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NL428_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_89 = AmountKind.declare(
+    CATALOG, "nl428_spouse_uccb_rdsp_repayments_line_89", non_negative=True
+)
+"""UCCB and RDSP repayments, NL428 line 89 column 2 "Your spouse or common-law partner" "Total of
+the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered
+disability savings plan (RDSP) income repayment (included on line 23200 of the return)": the sum of
+the two partner inputs, each left out read as 0."""
+
+NL428_SPOUSE_FAMILY_INCOME_LINE_90 = AmountKind.declare(
+    CATALOG, "nl428_spouse_family_income_line_90", non_negative=False
+)
+"""NL428 line 90 column 2 "Your spouse or common-law partner" "Line 88 plus line 89": the partner's
+net income plus the partner's UCCB and RDSP repayments. Signed like line 88; a missing partner net
+income is read as 0."""
+
+NL428_UCCB_INCOME_LINE_11700_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nl428_uccb_income_line_11700_column_2", non_negative=True
+)
+"""NL428 line 91 column 2 "Your spouse or common-law partner", the part from line 11700 (UCCB
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NL428_RDSP_INCOME_LINE_12500_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nl428_rdsp_income_line_12500_column_2", non_negative=True
+)
+"""NL428 line 91 column 2 "Your spouse or common-law partner", the part from line 12500 (RDSP
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NL428_SPOUSE_UCCB_RDSP_INCOME_LINE_91 = AmountKind.declare(
+    CATALOG, "nl428_spouse_uccb_rdsp_income_line_91", non_negative=True
+)
+"""UCCB and RDSP income, NL428 line 91 column 2 "Your spouse or common-law partner" "Total of the
+UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)": the sum of
+the two partner inputs, each left out read as 0."""
+
+NL428_SPOUSE_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_92 = AmountKind.declare(
+    CATALOG, "nl428_spouse_family_income_less_uccb_rdsp_line_92", non_negative=True
+)
+"""NL428 line 92 column 2 "Your spouse or common-law partner" "Line 90 minus line 91 (if negative,
+enter "0")".
+
+Not triggered without a partner: it is 0, and line 93 adds it."""
+
+NL428_ADJUSTED_FAMILY_INCOME_LINE_93 = AmountKind.declare(
+    CATALOG, "nl428_adjusted_family_income_line_93", non_negative=True
+)
+"""Adjusted family income, NL428 line 93 "Add the amounts from line 92 of columns 1 and 2. Enter
+this amount on line 99": line 92 of column 1 plus line 92 of column 2, which is 0 when no partner is
+given. Line 99 is a copy of it and line 101 reads it."""
+
 NL428_ELIGIBLE_DEPENDANT_CLAIMED_LINE_97 = AmountKind.declare(
     CATALOG, "nl428_eligible_dependant_claimed_line_97", non_negative=True
 )
@@ -943,7 +1019,7 @@ to 97 added, and not more than the printed $1,554."""
 
 NL428_LINE_101 = AmountKind.declare(CATALOG, "nl428_line_101", non_negative=True)
 """NL428 line 101 "Line 101: Line 99 minus line 100 (if negative, enter "0") =": line 99 (a copy of
-line 93, the adjusted family income, which for a single filer is line 92) less line 100 (the
+line 93, the adjusted family income of both columns) less line 100 (the
 low-income threshold), floored at 0 as the form prints, rounded half-up to the cent."""
 
 NL428_LINE_103 = AmountKind.declare(CATALOG, "nl428_line_103", non_negative=True)

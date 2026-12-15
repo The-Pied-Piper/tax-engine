@@ -95,8 +95,10 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
     "nb428_line_72.yaml",
     "nb428_line_73.yaml",
+    "nb428_line_73_column_2_inputs.yaml",
 )
 
 HEADER = dedent("""\
@@ -120,6 +122,8 @@ FORM = dedent("""\
         - ca-nb/nb428_uccb_income_line_11700
         - ca-nb/nb428_rdsp_income_line_12500
         - ca-nb/nb428_uccb_rdsp_income_line_73
+        - ca-nb/nb428_spouse_family_income_line_72
+        - ca-nb/nb428_spouse_uccb_rdsp_income_line_73
     capabilities: []
     """)
 
@@ -315,7 +319,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
         {
             "name": "core/sum",
             "title": "UCCB income (line 11700) and RDSP income (line 12500)",
-            "reference": "73",
+            "reference": "73 (column 1)",
             "unit": "ca/cad",
             "params": {"rounding": "ca-nb/cent_rounding"},
             "consumes": {
@@ -325,5 +329,22 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
                 ]
             },
             "produces": {"output": "ca-nb/nb428_uccb_rdsp_income_line_73"},
+        },
+        {
+            "name": "core/sum",
+            "reference": "73 (column 2)",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-nb/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-nb/nb428_uccb_income_line_11700_column_2",
+                    "ca-nb/nb428_rdsp_income_line_12500_column_2",
+                ]
+            },
+            "blank": {
+                "ca-nb/nb428_uccb_income_line_11700_column_2": "0",
+                "ca-nb/nb428_rdsp_income_line_12500_column_2": "0",
+            },
+            "produces": {"output": "ca-nb/nb428_spouse_uccb_rdsp_income_line_73"},
         },
     ]

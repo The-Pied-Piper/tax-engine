@@ -95,10 +95,15 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
     "nb428_line_72.yaml",
     "nb428_line_73.yaml",
+    "nb428_line_73_column_2_inputs.yaml",
     "nb428_line_74.yaml",
+    "nb428_line_75.yaml",
     "nb428_line_77.yaml",
+    "nb428_line_78.yaml",
+    "nb428_line_79.yaml",
 )
 
 HEADER = dedent("""\
@@ -124,6 +129,8 @@ FORM = dedent("""\
         - ca-nb/nb428_uccb_rdsp_income_line_73
         - ca-nb/nb428_adjusted_family_income_line_74
         - ca-nb/low_income_reduction_basic
+        - ca-nb/nb428_adjusted_family_income_line_75
+        - ca-nb/nb428_low_income_reduction_dependant_line_79
     capabilities: []
     """)
 

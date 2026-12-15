@@ -6,8 +6,10 @@ dependent child, enter $16,570."
 The number of dependent children is an optional input, read as 0 when left out. Two
 `ca/count_by_conditions` read the two questions the line asks (a dependent child: more than 0; more
 than one: more than 1), `core/choose_by_count` picks the printed $16,570 or $12,350, and
-`core/times_count` makes the figure 0 when the filer had no dependent child. Line 42, for a filer
-with a spouse, has no step. The expected figures are the printed amounts.
+`core/times_count` makes the entered figure 0 when the filer had no dependent child. The line is for
+a filer without a spouse: a third `ca/count_by_conditions` (`ca-qc/schedule_k_no_spouse_conditions`,
+the spouse answer is 0) and a last `core/times_count` make it 0 with a spouse, whose figure is on
+line 42. The expected figures are the printed amounts.
 """
 
 from __future__ import annotations
@@ -22,11 +24,21 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.schedule_k_support import schedule_k_sheet
+from tests.jurisdictions.ca_qc.schedule_k_support import (
+    SPOUSE_FLAG,
+    SPOUSE_PARTS,
+    partner,
+    schedule_k_sheet,
+)
 
 EXPORT = "ca-qc/schedule_k_amount_line_44"
 PART = "tp1_schedule_k_line_44.yaml"
-PARTS = ("tp1_schedule_k_line_44_input.yaml", "tp1_schedule_k_line_44_amounts.yaml", PART)
+PARTS = (
+    *SPOUSE_PARTS,
+    "tp1_schedule_k_line_44_input.yaml",
+    "tp1_schedule_k_line_44_amounts.yaml",
+    PART,
+)
 
 
 @pytest.mark.parametrize("salary", ["20000", "70000", "200000"])
@@ -49,13 +61,22 @@ def test_line_44_is_the_printed_amount_for_the_number_of_dependent_children(
     assert str(sheet.get(SCHEDULE_K_AMOUNT_LINE_44).value) == expected
 
 
+def test_a_spouse_answer_of_yes_makes_line_44_zero_whatever_the_number_of_children(
+    take_home_service: TakeHomeService,
+) -> None:
+    given = (*partner("1"), (SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44, "2"))
+    sheet = schedule_k_sheet(take_home_service, "70000", EXPORT, PARTS, *given)
+
+    assert str(sheet.get(SCHEDULE_K_AMOUNT_LINE_44).value) == "0.00"
+
+
 def _part() -> dict[str, Any]:
     part = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
     assert isinstance(part, dict)
     return part
 
 
-def test_the_part_is_two_conditions_one_choice_and_one_count_with_line_44_on_the_last() -> None:
+def test_the_part_is_the_entered_amount_then_a_no_spouse_count_with_line_44_on_the_last() -> None:
     steps = _part()["capabilities"]
 
     assert [step["name"] for step in steps] == [
@@ -63,8 +84,10 @@ def test_the_part_is_two_conditions_one_choice_and_one_count_with_line_44_on_the
         "ca/count_by_conditions",
         "core/choose_by_count",
         "core/times_count",
+        "ca/count_by_conditions",
+        "core/times_count",
     ]
-    assert [step.get("reference") for step in steps] == [None, None, None, "44"]
+    assert [step.get("reference") for step in steps] == [None, None, None, None, None, "44"]
     assert [step["params"]["conditions"] for step in steps[:2]] == [
         "ca-qc/schedule_k_had_dependent_child_conditions",
         "ca-qc/schedule_k_more_than_one_dependent_child_conditions",
@@ -74,4 +97,12 @@ def test_the_part_is_two_conditions_one_choice_and_one_count_with_line_44_on_the
         "when_none": "ca-qc/schedule_k_line_44_one_child_amount",
         "when_any": "ca-qc/schedule_k_line_44_more_than_one_child_amount",
     }
-    assert steps[3]["produces"] == {"output": EXPORT}
+    assert steps[3]["produces"] == {"output": "ca-qc/schedule_k_amount_entered_line_44"}
+    assert steps[4]["params"] == {"conditions": "ca-qc/schedule_k_no_spouse_conditions"}
+    assert steps[4]["consumes"] == {"counts": [SPOUSE_FLAG], "amounts": []}
+    assert steps[4]["produces"] == {"output": "ca-qc/schedule_k_had_no_spouse_line_44"}
+    assert steps[5]["consumes"] == {
+        "amount": "ca-qc/schedule_k_amount_entered_line_44",
+        "count": "ca-qc/schedule_k_had_no_spouse_line_44",
+    }
+    assert steps[5]["produces"] == {"output": EXPORT}

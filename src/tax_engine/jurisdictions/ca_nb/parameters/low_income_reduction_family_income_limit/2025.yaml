@@ -1,0 +1,10 @@
+# New Brunswick low-income reduction, family income limit, 2025 tax year (Form NB428, eligibility
+# test above line 70): "You have an eligible dependant or spouse or common-law partner and your
+# adjusted family income (calculated using the chart below) is less than $75,387".
+family: ca-nb/low_income_reduction_family_income_limit
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "75387"

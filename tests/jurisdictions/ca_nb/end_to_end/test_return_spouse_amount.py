@@ -10,6 +10,15 @@ Hand-computed at $70,000. Partner net income 0 and 1,051.00 both give 10,499.00;
 9.4%, so the tax on line 97 falls from 5,676.89 by 9.4% of line 13: 10,499.00 gives 986.91
 (4,689.98), 6,550.00 gives 615.70 (5,061.19) and 1,550.00 (partner 10,000) gives 145.70 (5,531.19).
 
+The low-income reduction (lines 70 to 86) with a partner. Net income is 69,335.00 and the answer
+"spouse or common-law partner on December 31" is yes, so line 78 and line 80 are 802.00 + 802.00 =
+1,604.00 and the second eligibility test applies: adjusted family income (line 75) is 69,335.00 plus
+the partner's net income, under 75,387. Partner 0: line 83 is 47,415.00, line 85 is 1,422.45 and
+line 86 is 181.55, so line 97 is 4,689.98 - 181.55 = 4,508.43. Partner 1,051: line 83 is 48,466.00,
+line 85 is 1,453.98, line 86 is 150.02, line 97 is 4,539.96. Partner 5,000: line 83 is 52,415.00,
+line 85 is 1,572.45, line 86 is 31.55, line 97 is 5,029.64. From partner 10,000 the adjusted family
+income, 79,335.00, is not under 75,387, so line 86 is 0 and line 97 is unchanged.
+
 The rates. The amount is a printed figure, not a share of the filer's income, so the marginal rate
 with a partner is still what a $100 raise takes in income tax, give or take the cent the tax is
 held to (salaries above the CPP and EI maximums, where the rate is the income tax rate alone).
@@ -57,9 +66,9 @@ def _nb428(partner: str | None) -> dict[str, Decimal | None]:
 @pytest.mark.parametrize(
     ("partner", "line_13", "line_18", "line_97"),
     [
-        ("0", "10499.00", "23895.00", "4689.98"),
-        ("1051", "10499.00", "23895.00", "4689.98"),
-        ("5000", "6550.00", "19946.00", "5061.19"),
+        ("0", "10499.00", "23895.00", "4508.43"),
+        ("1051", "10499.00", "23895.00", "4539.96"),
+        ("5000", "6550.00", "19946.00", "5029.64"),
         ("10000", "1550.00", "14946.00", "5531.19"),
         ("11550", "0.00", "13396.00", "5676.89"),
     ],

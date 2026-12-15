@@ -35,7 +35,7 @@ def _credits(salary: str, **given: str) -> Worksheet:
     artifacts += [Artifact(inputs[name], D(value)) for name, value in given.items()]
     (sheet,) = build_tax_computation().compute(
         TaxCalculationRequest(MANITOBA, 2025, tuple(artifacts))
-    )["ca-mb/mb428_credits"]
+    )["ca-mb/mb428_credits_part_2"]
     return sheet
 
 

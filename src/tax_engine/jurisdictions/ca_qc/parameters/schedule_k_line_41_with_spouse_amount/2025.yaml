@@ -1,0 +1,11 @@
+# Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 41: "If you had a spouse on December 31,
+# 2025, enter $32,240; otherwise, enter $19,890." For a filer with a spouse the figure is the printed
+# $32,240, taken as printed and claimed whole; the $19,890 of a filer without a spouse is
+# `ca-qc/schedule_k_line_41_amount`. Half-up to the cent changes nothing.
+family: ca-qc/schedule_k_line_41_with_spouse_amount
+tax_year: 2025
+kind: credit
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A
+rounding: {increment: "0.01", mode: half_up}
+amount: "32240"

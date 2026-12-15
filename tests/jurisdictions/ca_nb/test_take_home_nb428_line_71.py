@@ -95,6 +95,7 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
 )
 
 HEADER = dedent("""\
@@ -114,6 +115,7 @@ FORM = dedent("""\
         - ca-nb/nb428_uccb_repayment_line_21300
         - ca-nb/nb428_rdsp_income_repayment_line_23200
         - ca-nb/nb428_uccb_rdsp_repayments_line_71
+        - ca-nb/nb428_spouse_uccb_rdsp_repayments_line_71
     capabilities: []
     """)
 
@@ -309,7 +311,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
         {
             "name": "core/sum",
             "title": "UCCB repayment (line 21300) and RDSP income repayment (in line 23200)",
-            "reference": "71",
+            "reference": "71 (column 1)",
             "unit": "ca/cad",
             "params": {"rounding": "ca-nb/cent_rounding"},
             "consumes": {
@@ -319,5 +321,22 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
                 ]
             },
             "produces": {"output": "ca-nb/nb428_uccb_rdsp_repayments_line_71"},
+        },
+        {
+            "name": "core/sum",
+            "reference": "71 (column 2)",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-nb/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-nb/nb428_uccb_repayment_line_21300_column_2",
+                    "ca-nb/nb428_rdsp_income_repayment_line_23200_column_2",
+                ]
+            },
+            "blank": {
+                "ca-nb/nb428_uccb_repayment_line_21300_column_2": "0",
+                "ca-nb/nb428_rdsp_income_repayment_line_23200_column_2": "0",
+            },
+            "produces": {"output": "ca-nb/nb428_spouse_uccb_rdsp_repayments_line_71"},
         },
     ]
