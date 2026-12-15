@@ -2,8 +2,8 @@
 # credits), Part C (lines 55 to 67, the tax after credits) and the lines after them, which read each
 # other directly. This part names the form and its exports; line parts carry capabilities. Line 55
 # is a copy of line 8 and line 58 a copy of line 54, so they have no step: the lines after them read
-# lines 8 and 54 directly; line 74 is a copy of line 67 and line 82 a copy of line 73, so the lines after them read those
-# directly.
+# lines 8 and 54 directly; line 74 is a copy of line 67 and line 82 a copy of line 73, so the lines
+# after them read those directly.
 # Exports: line 5 (`ca-pe/pe428_bracket_rate_line_5`), the bracket rate the return summary reads for the
 # Prince Edward Island marginal rate; worksheet line 4 (`ca-pe/worksheet_pe428_age_amount_line_4`) and
 # line 10 before the printed maximum check (`ca-pe/pe428_age_amount_claimed_line_10`), which tell the
