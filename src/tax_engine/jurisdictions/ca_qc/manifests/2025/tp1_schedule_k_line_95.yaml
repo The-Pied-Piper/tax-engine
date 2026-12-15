@@ -1,0 +1,18 @@
+# Schedule K (2025) Part C, line 95: "Number of months entered in box 74 x $62.00; Number of months
+# entered in box 75 x $63.83. Add the results." One step: core/sum of the two rows, rounded half-up
+# to the cent (`ca-qc/cent_rounding`). The form prints no label for the line, so the step is
+# untitled.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/sum
+    reference: "95"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/schedule_k_amount_for_months_box_74
+        - ca-qc/schedule_k_amount_for_months_box_75
+    produces:
+      output: ca-qc/schedule_k_spouse_months_premium_line_95

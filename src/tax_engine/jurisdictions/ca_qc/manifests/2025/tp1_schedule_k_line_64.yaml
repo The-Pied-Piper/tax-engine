@@ -1,0 +1,16 @@
+# Schedule K (2025) line 64, the spouse's group plan answer (Revenu Quebec TP-1.D.K-V (2025-12),
+# Part B, section 2): the answer is checked through ca/yes_or_no_count, which refuses a count above
+# 1, so the situation cannot be checked twice, as line 50 does for the filer
+# (`tp1_schedule_k_line_50.yaml`). The line is not completed by a filer who does not pay the
+# spouse's premium, so the answer reads as 0 when left out.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Spouse covered by a group drug plan, checked"
+    consumes:
+      count: ca-qc/schedule_k_spouse_group_plan_covered_line_64
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_group_plan_covered_checked_line_64

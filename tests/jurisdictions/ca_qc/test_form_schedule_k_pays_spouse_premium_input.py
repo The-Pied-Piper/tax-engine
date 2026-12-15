@@ -1,8 +1,11 @@
-"""The Schedule K line 97 input (2025), as the Quebec take-home manifest part declares it.
+"""The Schedule K "pay your spouse's premium" input (2025), as the Quebec take-home manifest part
+declares it.
 
 Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C: "If you wish to pay your spouse's premium,
-complete lines 91 through 97", line 97 "+ 97". The take-home skips lines 91 to 96, so the printed
-sum is an optional input, left blank by a single filer; line 98 reads the blank as 0.
+complete lines 91 through 97". The choice is the filer's, and the engine is not an optimizer, so it
+is an optional input, a count of 1 for yes and 0 for no, taken the way the form takes it. A request
+that leaves it out is read as 0, not paying (the optional-answer ruling of line 50, 19 Nov 2026).
+It replaces the lump line 97 input, which this ticket removes.
 
 The real part is loaded under a test-local header and form declaration over the Quebec package list
 of `support.py`.
@@ -18,17 +21,16 @@ import yaml
 
 import tax_engine.jurisdictions.ca_qc
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.manifest import Manifest
-from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_K_SPOUSE_PREMIUM_LINE_97
 from tests.jurisdictions.ca_qc.support import quebec_kinds, quebec_packages, quebec_units
 from tests.kinds import non_negative
 from tests.manifest_support import input_named
 
-IDENTIFIER = SCHEDULE_K_SPOUSE_PREMIUM_LINE_97.identifier
+IDENTIFIER = "ca-qc/schedule_k_pays_spouse_premium"
 PRINTED_BASIS = "If you wish to pay your spouse's premium, complete lines 91 through 97"
 PART = Path(tax_engine.jurisdictions.ca_qc.__file__).parent / (
-    "manifests/2025/tp1_schedule_k_line_97_input.yaml"
+    "manifests/2025/tp1_schedule_k_pays_spouse_premium_input.yaml"
 )
 HEADER = """\
 jurisdiction: CA-QC
@@ -37,12 +39,12 @@ valid_from_tax_year: 2025
 outputs: []
 capabilities: []
 """
-FORM = """\
+FORM = f"""\
 form:
   name: ca-qc/tp1_schedule_k
   required: true
   exports:
-    - ca-qc/schedule_k_spouse_premium_line_97
+    - {IDENTIFIER}
 capabilities: []
 """
 
@@ -63,7 +65,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_declares_only_the_line_97_input_as_optional() -> None:
+def test_the_part_declares_only_the_choice_as_optional_with_the_default_0() -> None:
     part = _part()
 
     assert list(part) == ["form", "inputs"]
@@ -71,26 +73,24 @@ def test_the_part_declares_only_the_line_97_input_as_optional() -> None:
     (declaration,) = part["inputs"]
     assert declaration == {
         "name": IDENTIFIER,
-        "reference": "97",
-        "unit": "ca/cad",
         "required": False,
-        "default": None,
+        "default": "0",
         "basis": PRINTED_BASIS,
     }
 
 
-def test_the_amount_is_a_registered_non_negative_decimal_amount() -> None:
+def test_the_choice_is_a_registered_non_negative_count() -> None:
     kind = quebec_kinds().kind(IDENTIFIER)
 
-    assert IDENTIFIER == "ca-qc/schedule_k_spouse_premium_line_97"
-    assert kind is SCHEDULE_K_SPOUSE_PREMIUM_LINE_97
-    assert isinstance(kind, AmountKind)
+    assert isinstance(kind, CountKind)
+    assert kind.value_type is int
     assert non_negative(kind)
 
 
-def test_a_request_that_leaves_out_the_amount_is_left_blank(tmp_path: Path) -> None:
+def test_a_request_that_leaves_out_the_choice_is_read_as_0(tmp_path: Path) -> None:
     declaration = input_named(_manifest(tmp_path), IDENTIFIER)
     default = declaration.default_artifact(quebec_kinds().kind(IDENTIFIER))
 
     assert not declaration.required
-    assert default is not None and default.is_blank
+    assert default is not None and not default.is_blank
+    assert default.value == 0

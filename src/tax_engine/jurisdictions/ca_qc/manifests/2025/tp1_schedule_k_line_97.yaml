@@ -1,0 +1,42 @@
+# Schedule K (2025) Part C, line 97: "Enter the amount from line 93 or line 96, whichever is less." (+ 97,
+# under "If you wish to pay your spouse's premium, complete lines 91 through 97"; Revenu Quebec
+# TP-1.D.K-V (2025-12)). Step 1 is core/lesser_of over the two lines, listed in form order so a tie
+# keeps line 93, as line 90 does. The lines are completed only by a filer who chose to pay the
+# spouse's premium (`tp1_schedule_k_pays_spouse_premium_input.yaml`) and had a spouse on December 31
+# (`ca-qc/schedule_k_spouse_on_december_31`): step 2 is a ca/count_by_conditions
+# (`ca-qc/schedule_k_pays_spouse_premium_conditions`) that is 1 only then, and step 3 counts the
+# figure through core/times_count, so line 97 is 0 otherwise, as Schedule P line 49 counts its
+# spouse column (`schedule_p_line_49.yaml`). Only the last step prints the line's reference.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/lesser_of
+    title: "Premium for the spouse (entered)"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-qc/schedule_k_spouse_premium_after_months_line_93
+        - ca-qc/schedule_k_spouse_premium_remaining_line_96
+    produces:
+      output: ca-qc/schedule_k_spouse_premium_entered_line_97
+  - name: ca/count_by_conditions
+    title: "Pays the spouse's premium"
+    params:
+      conditions: ca-qc/schedule_k_pays_spouse_premium_conditions
+    consumes:
+      counts:
+        - ca-qc/schedule_k_pays_spouse_premium
+        - ca-qc/schedule_k_spouse_on_december_31
+      amounts: []
+    produces:
+      output: ca-qc/schedule_k_pays_spouse_premium_line_97
+  - name: core/times_count
+    reference: "97"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_spouse_premium_entered_line_97
+      count: ca-qc/schedule_k_pays_spouse_premium_line_97
+    produces:
+      output: ca-qc/schedule_k_spouse_premium_line_97

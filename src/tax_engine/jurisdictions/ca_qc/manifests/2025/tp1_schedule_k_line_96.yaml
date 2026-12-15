@@ -1,0 +1,16 @@
+# Schedule K (2025) Part C, line 96: "Subtract line 95 from line 94." One step: core/subtract,
+# rounded half-up to the cent (`ca-qc/cent_rounding`). The form prints no label for the line, so the
+# step is untitled.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/subtract
+    reference: "96"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_spouse_maximum_premium_line_94
+      less: ca-qc/schedule_k_spouse_months_premium_line_95
+    produces:
+      output: ca-qc/schedule_k_spouse_premium_remaining_line_96
