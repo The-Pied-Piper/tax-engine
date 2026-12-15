@@ -4,6 +4,9 @@
 # record list, so each part is totalled by core/record_total first (as line 7 reads line 23600 on
 # Schedule 6), and the printed total adds the two in line order. A salary-only caller has neither,
 # so the total is 0.
+# Column 2 "Your spouse or common-law partner" (same form text): the partner's return is not ours,
+# so the two partner figures are inputs of this form (nl428_line_91_column_2_inputs.yaml), and the
+# column 2 total is one core/sum over them, each left out read as 0.
 form:
   name: ca-nl/nl428
 capabilities:
@@ -31,3 +34,15 @@ capabilities:
       parts: [ca-nl/nl428_uccb_income_line_11700, ca-nl/nl428_rdsp_income_line_12500]
     produces:
       output: ca-nl/nl428_uccb_rdsp_income_line_91
+  - name: core/sum
+    reference: "91 (column 2)"
+    unit: ca/cad
+    params:
+      rounding: ca-nl/cent_rounding
+    consumes:
+      parts: [ca-nl/nl428_uccb_income_line_11700_column_2, ca-nl/nl428_rdsp_income_line_12500_column_2]
+    blank:
+      ca-nl/nl428_uccb_income_line_11700_column_2: "0"
+      ca-nl/nl428_rdsp_income_line_12500_column_2: "0"
+    produces:
+      output: ca-nl/nl428_spouse_uccb_rdsp_income_line_91
