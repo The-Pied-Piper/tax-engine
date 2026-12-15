@@ -1,7 +1,10 @@
 # Form MB479 Manitoba Credits 2025 (CRA 5007-TC), lines 1 to 81. This part names the form and its
 # export; the form is one form, so its lines read each other directly. Export: line 81, the Manitoba
 # credits (`ca-mb/mb479_manitoba_credits_line_81`), which line 81 says to enter on line 47900 of the
-# return.
+# return. The form also exports the three counts of its lines 14, 15 and 16 (the number of disability
+# claims, of disabled dependants and of dependent children, `ca-mb/mb479_disability_claims_number_line_14`,
+# `ca-mb/mb479_disabled_dependants_number_line_15` and `ca-mb/mb479_dependent_children_number_line_16`),
+# which Schedule MB428-A lines 7, 8 and 9 read.
 # The form supplies line 81 as `ca/provincial_credits.amount`, the name the federal T1 reads.
 form:
   name: ca-mb/mb479
@@ -9,6 +12,9 @@ form:
   required: true
   exports:
     - ca-mb/mb479_manitoba_credits_line_81
+    - ca-mb/mb479_disability_claims_number_line_14
+    - ca-mb/mb479_disabled_dependants_number_line_15
+    - ca-mb/mb479_dependent_children_number_line_16
   supplies:
     ca/provincial_credits.amount: ca-mb/mb479_manitoba_credits_line_81
 capabilities: []

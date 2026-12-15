@@ -1,0 +1,33 @@
+# Schedule MB428-A (CRA 5007-A) line 8: "Number of disabled dependants Line 60740 multiplied by $2,752 =".
+# Built as line 4 is, three steps: a core/first_record_count step that reads the number the
+# credits form MB479 asks for on its line 15 (`ca-mb/mb479.mb479_disabled_dependants_number_line_15`, an
+# optional input of that form, 0 when left out; not a line of this form; this form asks nothing
+# new), a core/credit_amount step for the printed $2,752 (`ca-mb/family_tax_benefit_disabled_dependants_amount_line_8`),
+# and a core/times_count step of the claim by the count, which is line 8.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/first_record_count
+    title: "Number of disabled dependants number"
+    consumes:
+      records: ca-mb/mb479.mb479_disabled_dependants_number_line_15
+    produces:
+      output: ca-mb/mb428_a_disabled_dependants_number_line_8
+  - name: core/credit_amount
+    title: "Number of disabled dependants claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_disabled_dependants_amount_line_8
+    produces:
+      output: ca-mb/mb428_a_disabled_dependants_amount_claim_line_8
+  - name: core/times_count
+    title: "Number of disabled dependants"
+    reference: "8"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_disabled_dependants_amount_claim_line_8
+      count: ca-mb/mb428_a_disabled_dependants_number_line_8
+    produces:
+      output: ca-mb/mb428_a_disabled_dependants_amount_line_8

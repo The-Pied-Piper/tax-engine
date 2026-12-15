@@ -1,0 +1,53 @@
+# Schedule MB428-A (CRA 5007-A) line 2: "Amount for dependent spouse or common-law partner claimed on
+# line 58120 of your Form MB428 Claim $2,065". Line 58120 is MB428 line 13, on the other form
+# `ca-mb/mb428_credits` (lines 1 to 40). Built as MB479 line 13 is, four steps:
+# 1. core/record_total: that form's line 13 export, read as a record list (a copy; not a line of
+#    this form). Line 13 is blank when no partner net income is given, and is read as 0.00.
+# 2. ca/count_by_conditions: 1 when that amount is above 0 (claimed), else 0, from the
+#    `ca-mb/family_tax_benefit_spouse_amount_conditions` dataset (not a line of the form).
+# 3. core/credit_amount: the printed 2,065.00, the `ca-mb/family_tax_benefit_spouse_amount_line_2`
+#    dataset; not a line of the form.
+# 4. core/times_count: that claim times the count of step 2 is line 2, never blank. Line 10 adds it.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/record_total
+    title: "Amount for dependent spouse or common-law partner claimed on line 58120 of your Form MB428"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_credits.mb428_spouse_amount_line_13
+    blank:
+      records:
+        ca-mb/mb428_spouse_amount_line_13: "0"
+    produces:
+      output: ca-mb/mb428_a_spouse_amount_line_58120
+  - name: ca/count_by_conditions
+    title: "Can claim the amount for a dependent spouse or common-law partner"
+    params:
+      conditions: ca-mb/family_tax_benefit_spouse_amount_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-mb/mb428_a_spouse_amount_line_58120
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-mb/mb428_a_spouse_amount_can_claim
+  - name: core/credit_amount
+    title: "Spouse or common-law partner amount claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_spouse_amount_line_2
+    produces:
+      output: ca-mb/mb428_a_spouse_amount_claim_line_2
+  - name: core/times_count
+    title: "Amount for dependent spouse or common-law partner claimed on line 58120 of your Form MB428"
+    reference: "2"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_spouse_amount_claim_line_2
+      count: ca-mb/mb428_a_spouse_amount_can_claim
+    produces:
+      output: ca-mb/mb428_a_spouse_amount_line_2

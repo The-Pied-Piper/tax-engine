@@ -3,7 +3,7 @@
 # (`ca/t1_taxable_income.net_income`), so its step is a core/record_total over it, as Schedule
 # MB428-A line 11 is. The form prints no label for the line, so the step has no title.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/record_total
     reference: "44"

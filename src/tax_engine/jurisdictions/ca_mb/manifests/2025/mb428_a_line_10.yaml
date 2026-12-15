@@ -1,8 +1,12 @@
 # Schedule MB428-A (CRA 5007-A) 2025, line 10, the sum of lines 1 to 9. Schedule MB428-A: "Line 10:
-# Add lines 1 to 9. = ^". Line 1 (the basic amount, ca-mb/mb428_a_basic_amount_line_1) and line 4
-# (the age amount for self, ca-mb/mb428_a_age_amount_line_4, 0.00 unless the optional year of birth
-# says born in 1960 or earlier) are summed. The other lines of the block (2, 3 and 5 to 9) are
-# not built: they exist only for blank optional inputs and are skipped.
+# Add lines 1 to 9. = ^". It sums line 1 (the basic amount, ca-mb/mb428_a_basic_amount_line_1), line 2
+# (the amount for a dependent spouse or common-law partner, ca-mb/mb428_a_spouse_amount_line_2),
+# line 3 (the amount for an eligible dependant, ca-mb/mb428_a_eligible_dependant_amount_line_3),
+# line 4 (the age amount for self, ca-mb/mb428_a_age_amount_line_4, 0.00 unless the optional year of
+# birth says born in 1960 or earlier), line 7 (disability claims, ca-mb/mb428_a_disability_amount_line_7),
+# line 8 (disabled dependants, ca-mb/mb428_a_disabled_dependants_amount_line_8) and line 9 (dependent
+# children, ca-mb/mb428_a_dependent_children_amount_line_9). Lines 5 and 6 (the age and disability
+# amounts for a spouse or common-law partner) are not built.
 form:
   name: ca-mb/mb428_a
 capabilities:
@@ -12,6 +16,13 @@ capabilities:
     params:
       rounding: ca-mb/cent_rounding
     consumes:
-      parts: [ca-mb/mb428_a_basic_amount_line_1, ca-mb/mb428_a_age_amount_line_4]
+      parts:
+        - ca-mb/mb428_a_basic_amount_line_1
+        - ca-mb/mb428_a_spouse_amount_line_2
+        - ca-mb/mb428_a_eligible_dependant_amount_line_3
+        - ca-mb/mb428_a_age_amount_line_4
+        - ca-mb/mb428_a_disability_amount_line_7
+        - ca-mb/mb428_a_disabled_dependants_amount_line_8
+        - ca-mb/mb428_a_dependent_children_amount_line_9
     produces:
       output: ca-mb/mb428_a_line_10

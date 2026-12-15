@@ -59,12 +59,14 @@ def test_the_partner_amount_reaches_line_18_and_the_manitoba_credits(
     partner: str, line_13: str, line_18: str, line_57: str
 ) -> None:
     kinds = artifact_kinds()
-    (mb428,) = _sheets("70000", partner)["ca-mb/mb428_credits"]
+    sheets = _sheets("70000", partner)
+    (mb428,) = sheets["ca-mb/mb428_credits"]
+    (part_2,) = sheets["ca-mb/mb428_credits_part_2"]
 
     assert mb428.get(kinds.kind("ca-mb/mb428_spouse_net_income_line_12")).value == D(partner)
     assert mb428.get(kinds.kind("ca-mb/mb428_spouse_amount_line_13")).value == D(line_13)
     assert mb428.get(kinds.kind("ca-mb/mb428_credits_subtotal_line_18")).value == D(line_18)
-    assert mb428.get(kinds.kind("ca-mb/mb428_non_refundable_credits_line_57")).value == D(line_57)
+    assert part_2.get(kinds.kind("ca-mb/mb428_non_refundable_credits_line_57")).value == D(line_57)
 
 
 def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_moves() -> None:

@@ -30,7 +30,7 @@ from tests.jurisdictions.ca_mb.support import (
 
 D = Decimal
 MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
-FORM_NAME = "ca-mb/mb428_credits"
+FORM_NAME = "ca-mb/mb428_credits_part_2"
 
 
 def compute_line(
