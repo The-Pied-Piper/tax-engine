@@ -598,17 +598,375 @@ SCHEDULE_K_GROUP_PLAN_COVERED_CHECKED_LINE_50 = CountKind.declare(
 """Group drug plan answer, checked, Schedule K line 50: the answer, refused above 1 so that the
 situation cannot be checked twice."""
 
+SCHEDULE_K_MESS_CLAIM_SLIP_LINE_51 = CountKind.declare(
+    CATALOG, "schedule_k_mess_claim_slip_line_51", non_negative=True
+)
+"""MESS claim slip, Schedule K line 51 "You held a valid claim slip issued by the Ministère de
+l’Emploi et de la Solidarité sociale (MESS)": 1 for yes, 0 for no, read as 0 when the caller
+gives no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_MESS_CLAIM_SLIP_CHECKED_LINE_51 = CountKind.declare(
+    CATALOG, "schedule_k_mess_claim_slip_checked_line_51", non_negative=True
+)
+"""MESS claim slip, checked, Schedule K line 51: the answer, refused above 1 so that the situation
+cannot be checked twice."""
+
+SCHEDULE_K_LAST_RESORT_ASSISTANCE_LINE_52 = CountKind.declare(
+    CATALOG, "schedule_k_last_resort_assistance_line_52", non_negative=True
+)
+"""Last-resort assistance, Schedule K line 52 "You received last-resort financial assistance or
+payments under the Aim for Employment Program or the Basic Income Program": 1 for yes, 0 for no,
+read as 0 when the caller gives no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_LAST_RESORT_ASSISTANCE_CHECKED_LINE_52 = CountKind.declare(
+    CATALOG, "schedule_k_last_resort_assistance_checked_line_52", non_negative=True
+)
+"""Last-resort assistance, checked, Schedule K line 52: the answer, refused above 1 so that the
+situation cannot be checked twice."""
+
+SCHEDULE_K_UNDER_18_NOT_MARRIED_LINE_53 = CountKind.declare(
+    CATALOG, "schedule_k_under_18_not_married_line_53", non_negative=True
+)
+"""Under 18 and not married, Schedule K line 53 "You were under 18 and not married": 1 for yes, 0
+for no, read as 0 when the caller gives no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_UNDER_18_NOT_MARRIED_CHECKED_LINE_53 = CountKind.declare(
+    CATALOG, "schedule_k_under_18_not_married_checked_line_53", non_negative=True
+)
+"""Under 18 and not married, checked, Schedule K line 53: the answer, refused above 1 so that the
+situation cannot be checked twice."""
+
+SCHEDULE_K_FULL_TIME_STUDENT_LINE_54 = CountKind.declare(
+    CATALOG, "schedule_k_full_time_student_line_54", non_negative=True
+)
+"""Full-time student, Schedule K line 54 "You were at least 18 but under 26, attended an educational
+institution on a full-time basis and, at the time, did not have a spouse (see line 447 in the
+guide)": 1 for yes, 0 for no, read as 0 when the caller gives no answer. The months it applied are
+the month checks."""
+
+SCHEDULE_K_FULL_TIME_STUDENT_CHECKED_LINE_54 = CountKind.declare(
+    CATALOG, "schedule_k_full_time_student_checked_line_54", non_negative=True
+)
+"""Full-time student, checked, Schedule K line 54: the answer, refused above 1 so that the situation
+cannot be checked twice."""
+
+SCHEDULE_K_REGISTERED_INDIAN_OR_INUK_LINE_55 = CountKind.declare(
+    CATALOG, "schedule_k_registered_indian_or_inuk_line_55", non_negative=True
+)
+"""Registered Indian or Inuk, Schedule K line 55 "You were an Indian registered with Indigenous
+Services Canada (ISC) or were recognized as an Inuk by that department": 1 for yes, 0 for no, read
+as 0 when the caller gives no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_REGISTERED_INDIAN_OR_INUK_CHECKED_LINE_55 = CountKind.declare(
+    CATALOG, "schedule_k_registered_indian_or_inuk_checked_line_55", non_negative=True
+)
+"""Registered Indian or Inuk, checked, Schedule K line 55: the answer, refused above 1 so that the
+situation cannot be checked twice."""
+
+SCHEDULE_K_JAMES_BAY_BENEFICIARY_LINE_56 = CountKind.declare(
+    CATALOG, "schedule_k_james_bay_beneficiary_line_56", non_negative=True
+)
+"""James Bay beneficiary, Schedule K line 56 "You were a beneficiary under the James Bay and
+Northern Québec Agreement or the Northeastern Québec Agreement": 1 for yes, 0 for no, read as 0
+when the caller gives no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_JAMES_BAY_BENEFICIARY_CHECKED_LINE_56 = CountKind.declare(
+    CATALOG, "schedule_k_james_bay_beneficiary_checked_line_56", non_negative=True
+)
+"""James Bay beneficiary, checked, Schedule K line 56: the answer, refused above 1 so that the
+situation cannot be checked twice."""
+
+SCHEDULE_K_CHSLD_RESIDENT_LINE_57 = CountKind.declare(
+    CATALOG, "schedule_k_chsld_resident_line_57", non_negative=True
+)
+"""CHSLD resident, Schedule K line 57 "You were in a residential and long-term care centre (CHSLD)":
+1 for yes, 0 for no, read as 0 when the caller gives no answer. The months it applied are the
+month checks."""
+
+SCHEDULE_K_CHSLD_RESIDENT_CHECKED_LINE_57 = CountKind.declare(
+    CATALOG, "schedule_k_chsld_resident_checked_line_57", non_negative=True
+)
+"""CHSLD resident, checked, Schedule K line 57: the answer, refused above 1 so that the situation
+cannot be checked twice."""
+
+SCHEDULE_K_FUNCTIONAL_IMPAIRMENT_LINE_58 = CountKind.declare(
+    CATALOG, "schedule_k_functional_impairment_line_58", non_negative=True
+)
+"""Functional impairment, Schedule K line 58 "You had a functional impairment that occurred before
+you turned 18 (see line 447 in the guide)": 1 for yes, 0 for no, read as 0 when the caller gives
+no answer. The months it applied are the month checks."""
+
+SCHEDULE_K_FUNCTIONAL_IMPAIRMENT_CHECKED_LINE_58 = CountKind.declare(
+    CATALOG, "schedule_k_functional_impairment_checked_line_58", non_negative=True
+)
+"""Functional impairment, checked, Schedule K line 58: the answer, refused above 1 so that the
+situation cannot be checked twice."""
+
+SCHEDULE_K_OTHER_SITUATIONS_LINE_59 = CountKind.declare(
+    CATALOG, "schedule_k_other_situations_line_59", non_negative=True
+)
+"""Other situations, Schedule K line 59 "One of the situations described under “Other situations” at
+line 447 in the guide applied to you": 1 for yes, 0 for no, read as 0 when the caller gives no
+answer. The months it applied are the month checks."""
+
+SCHEDULE_K_OTHER_SITUATIONS_CHECKED_LINE_59 = CountKind.declare(
+    CATALOG, "schedule_k_other_situations_checked_line_59", non_negative=True
+)
+"""Other situations, checked, Schedule K line 59: the answer, refused above 1 so that the situation
+cannot be checked twice."""
+
+SCHEDULE_K_MONTH_JANUARY = CountKind.declare(CATALOG, "schedule_k_month_january", non_negative=True)
+"""January, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when
+checked, 0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50
+to 59."""
+
+SCHEDULE_K_MONTH_JANUARY_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_january_checked", non_negative=True
+)
+"""January, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_JANUARY_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_january_months", non_negative=True
+)
+"""January, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_FEBRUARY = CountKind.declare(
+    CATALOG, "schedule_k_month_february", non_negative=True
+)
+"""February, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when checked,
+0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_FEBRUARY_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_february_checked", non_negative=True
+)
+"""February, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_FEBRUARY_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_february_months", non_negative=True
+)
+"""February, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_MARCH = CountKind.declare(CATALOG, "schedule_k_month_march", non_negative=True)
+"""March, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when
+checked, 0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50
+to 59."""
+
+SCHEDULE_K_MONTH_MARCH_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_march_checked", non_negative=True
+)
+"""March, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_MARCH_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_march_months", non_negative=True
+)
+"""March, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_APRIL = CountKind.declare(CATALOG, "schedule_k_month_april", non_negative=True)
+"""April, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when
+checked, 0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50
+to 59."""
+
+SCHEDULE_K_MONTH_APRIL_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_april_checked", non_negative=True
+)
+"""April, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_APRIL_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_april_months", non_negative=True
+)
+"""April, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_MAY = CountKind.declare(CATALOG, "schedule_k_month_may", non_negative=True)
+"""May, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s) applied
+to you (for at least one day). Do not check the same month more than once": 1 when checked, 0
+when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_MAY_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_may_checked", non_negative=True
+)
+"""May, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the month
+cannot be checked twice."""
+
+SCHEDULE_K_MONTH_MAY_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_may_months", non_negative=True
+)
+"""May, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_JUNE = CountKind.declare(CATALOG, "schedule_k_month_june", non_negative=True)
+"""June, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s) applied
+to you (for at least one day). Do not check the same month more than once": 1 when checked, 0
+when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_JUNE_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_june_checked", non_negative=True
+)
+"""June, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_JUNE_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_june_months", non_negative=True
+)
+"""June, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_JULY = CountKind.declare(CATALOG, "schedule_k_month_july", non_negative=True)
+"""July, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s) applied
+to you (for at least one day). Do not check the same month more than once": 1 when checked, 0
+when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_JULY_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_july_checked", non_negative=True
+)
+"""July, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_JULY_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_july_months", non_negative=True
+)
+"""July, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_AUGUST = CountKind.declare(CATALOG, "schedule_k_month_august", non_negative=True)
+"""August, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when
+checked, 0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50
+to 59."""
+
+SCHEDULE_K_MONTH_AUGUST_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_august_checked", non_negative=True
+)
+"""August, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_AUGUST_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_august_months", non_negative=True
+)
+"""August, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_SEPTEMBER = CountKind.declare(
+    CATALOG, "schedule_k_month_september", non_negative=True
+)
+"""September, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when checked,
+0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_SEPTEMBER_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_september_checked", non_negative=True
+)
+"""September, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_SEPTEMBER_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_september_months", non_negative=True
+)
+"""September, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_OCTOBER = CountKind.declare(CATALOG, "schedule_k_month_october", non_negative=True)
+"""October, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when
+checked, 0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50
+to 59."""
+
+SCHEDULE_K_MONTH_OCTOBER_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_october_checked", non_negative=True
+)
+"""October, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_OCTOBER_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_october_months", non_negative=True
+)
+"""October, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_NOVEMBER = CountKind.declare(
+    CATALOG, "schedule_k_month_november", non_negative=True
+)
+"""November, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when checked,
+0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_NOVEMBER_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_november_checked", non_negative=True
+)
+"""November, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_NOVEMBER_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_november_months", non_negative=True
+)
+"""November, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
+SCHEDULE_K_MONTH_DECEMBER = CountKind.declare(
+    CATALOG, "schedule_k_month_december", non_negative=True
+)
+"""December, Schedule K Part B section 1 Month(s) "check the month(s) for which the situation(s)
+applied to you (for at least one day). Do not check the same month more than once": 1 when checked,
+0 when not, read as 0 when the caller gives no answer. The column is shared by lines 50 to 59."""
+
+SCHEDULE_K_MONTH_DECEMBER_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_month_december_checked", non_negative=True
+)
+"""December, checked, Schedule K Part B section 1 Month(s): the answer, refused above 1 so that the
+month cannot be checked twice."""
+
+SCHEDULE_K_MONTH_DECEMBER_MONTHS = AmountKind.declare(
+    CATALOG, "schedule_k_month_december_months", non_negative=True
+)
+"""December, in months, Schedule K Part B section 1 Month(s) "check the month(s) for which the
+situation(s) applied to you (for at least one day)": the checked answer as a figure of months, 1 for
+a month checked and 0 for a month not checked, from the `ca-qc/schedule_k_month_months` dataset.
+Boxes 60 and 61 add these figures."""
+
 SCHEDULE_K_MONTHS_JANUARY_TO_JUNE_BOX_60 = AmountKind.declare(
     CATALOG, "schedule_k_months_january_to_june_box_60", non_negative=True
 )
-"""Number of months checked from January to June, Schedule K box 60: 6 when line 50 is yes (the
-answer means covered all year), 0 when no, in months."""
+"""Number of months checked from January to June, Schedule K box 60: the six month checks of January
+to June added, in months."""
 
 SCHEDULE_K_MONTHS_JULY_TO_DECEMBER_BOX_61 = AmountKind.declare(
     CATALOG, "schedule_k_months_july_to_december_box_61", non_negative=True
 )
-"""Number of months checked from July to December, Schedule K box 61: 6 when line 50 is yes (the
-answer means covered all year), 0 when no, in months."""
+"""Number of months checked from July to December, Schedule K box 61: the six month checks of July
+to December added, in months."""
 
 SCHEDULE_K_MONTHS_TOTAL_BOX_62 = AmountKind.declare(
     CATALOG, "schedule_k_months_total_box_62", non_negative=True

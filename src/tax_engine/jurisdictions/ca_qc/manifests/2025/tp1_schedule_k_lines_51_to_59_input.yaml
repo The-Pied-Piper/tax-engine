@@ -1,0 +1,63 @@
+# Schedule K (2025) Part B, section 1, lines 51 to 59 inputs (Revenu Quebec TP-1.D.K-V (2025-12)):
+# "Did any of the following apply in 2025? If so, check YES for each applicable situation and check
+# the month(s) for which the situation(s) applied to you (for at least one day). Do not check the
+# same month more than once." Each Yes box is a count, 1 for yes and 0 for no; a caller who gives no
+# answer gets the default 0, not checked, as for line 50. Which months the situations applied is
+# answered through the month checks (`tp1_schedule_k_months_input.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+inputs:
+  - name: ca-qc/schedule_k_mess_claim_slip_line_51
+    title: "You held a valid claim slip issued by the Ministère de l’Emploi et de la Solidarité sociale (MESS)"
+    reference: "51"
+    required: false
+    default: "0"
+    basis: "You held a valid claim slip issued by the Ministère de l’Emploi et de la Solidarité sociale (MESS)"
+  - name: ca-qc/schedule_k_last_resort_assistance_line_52
+    title: "You received last-resort financial assistance or payments under the Aim for Employment Program or the Basic Income Program"
+    reference: "52"
+    required: false
+    default: "0"
+    basis: "You received last-resort financial assistance or payments under the Aim for Employment Program or the Basic Income Program"
+  - name: ca-qc/schedule_k_under_18_not_married_line_53
+    title: "You were under 18 and not married"
+    reference: "53"
+    required: false
+    default: "0"
+    basis: "You were under 18 and not married"
+  - name: ca-qc/schedule_k_full_time_student_line_54
+    title: "You were at least 18 but under 26, attended an educational institution on a full-time basis and, at the time, did not have a spouse"
+    reference: "54"
+    required: false
+    default: "0"
+    basis: "You were at least 18 but under 26, attended an educational institution on a full-time basis and, at the time, did not have a spouse (see line 447 in the guide)"
+  - name: ca-qc/schedule_k_registered_indian_or_inuk_line_55
+    title: "You were an Indian registered with Indigenous Services Canada (ISC) or were recognized as an Inuk by that department"
+    reference: "55"
+    required: false
+    default: "0"
+    basis: "You were an Indian registered with Indigenous Services Canada (ISC) or were recognized as an Inuk by that department"
+  - name: ca-qc/schedule_k_james_bay_beneficiary_line_56
+    title: "You were a beneficiary under the James Bay and Northern Québec Agreement or the Northeastern Québec Agreement"
+    reference: "56"
+    required: false
+    default: "0"
+    basis: "You were a beneficiary under the James Bay and Northern Québec Agreement or the Northeastern Québec Agreement"
+  - name: ca-qc/schedule_k_chsld_resident_line_57
+    title: "You were in a residential and long-term care centre (CHSLD)"
+    reference: "57"
+    required: false
+    default: "0"
+    basis: "You were in a residential and long-term care centre (CHSLD)"
+  - name: ca-qc/schedule_k_functional_impairment_line_58
+    title: "You had a functional impairment that occurred before you turned 18"
+    reference: "58"
+    required: false
+    default: "0"
+    basis: "You had a functional impairment that occurred before you turned 18 (see line 447 in the guide)"
+  - name: ca-qc/schedule_k_other_situations_line_59
+    title: "One of the situations described under “Other situations” at line 447 in the guide applied to you"
+    reference: "59"
+    required: false
+    default: "0"
+    basis: "One of the situations described under “Other situations” at line 447 in the guide applied to you"

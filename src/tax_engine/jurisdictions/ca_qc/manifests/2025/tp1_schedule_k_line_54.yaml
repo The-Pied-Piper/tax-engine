@@ -1,0 +1,16 @@
+# Schedule K (2025) line 54, Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "You were at
+# least 18 but under 26, attended an educational institution on a full-time basis and, at the time,
+# did not have a spouse (see line 447 in the guide)." The answer is checked through
+# ca/yes_or_no_count, which refuses a count above 1, so the situation cannot be checked twice.
+# Mirrors line 50 (`tp1_schedule_k_line_50.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Full-time student, checked"
+    consumes:
+      count: ca-qc/schedule_k_full_time_student_line_54
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_full_time_student_checked_line_54

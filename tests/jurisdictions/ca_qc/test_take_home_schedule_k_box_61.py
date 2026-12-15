@@ -1,104 +1,82 @@
 """Schedule K (2025) box 61, the months checked from July to December, as the real parts wire it.
 
 Form text (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 1): "Number of months
-checked from July to December ... 61". The form prints no table; the box counts the months checked
-for line 50, and the answer to line 50 means covered all year (owner's optional-answer ruling, 19
-Nov 2026), so a yes is 6 months of the half and a no is 0. The `ca-qc/schedule_k_months_box_61`
-dataset holds those two rows and `ca/amount_by_count` reads the checked answer. The months are
-hand-computed, not printed, and do not depend on the salary.
+checked from July to December ... 61", beside the Month(s) column July to December. The box adds the
+six month figures (each the checked count as months, 1 or 0), so the months checked are
+counted; months from January to June and line 50 do not count. The figures are hand-counted,
+not printed, and do not depend on the salary.
 
-The real input part, the line 50 part and the box 61 part are composed under a test-local header
-and form declaration over the Quebec package list of `support.py`.
+The real month input part, the six check and months parts and the box 61 part are composed
+under a test-local header and form declaration over the Quebec package list of `support.py`.
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
-from textwrap import dedent
-from typing import Any
 
 import pytest
 import yaml
 
-from tax_engine.application.models.calculation_request import TaxCalculationRequest
-from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InputAboveBoundError
-from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
-from tax_engine.jurisdictions.ca_qc.catalog import (
-    SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50,
-    SCHEDULE_K_MONTHS_JULY_TO_DECEMBER_BOX_61,
-)
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_K_MONTHS_JULY_TO_DECEMBER_BOX_61
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import (
+    BOX_PARTS,
+    FORM,
+    box_value,
+    month_id,
+)
+from tests.jurisdictions.ca_qc.schedule_k_part_d_support import MONTHS
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 D = Decimal
-INPUT_PART = QUEBEC_PARTS / "tp1_schedule_k_line_50_input.yaml"
-LINE_50_PART = QUEBEC_PARTS / "tp1_schedule_k_line_50.yaml"
-LINE_PART = QUEBEC_PARTS / "tp1_schedule_k_box_61.yaml"
-FORM = "ca-qc/tp1_schedule_k"
+HALF = ("july", "august", "september", "october", "november", "december")
+PART = "tp1_schedule_k_box_61.yaml"
 BOX_61 = "ca-qc/schedule_k_months_july_to_december_box_61"
-HEADER = dedent("""\
-    jurisdiction: CA-QC
-    version: 1
-    valid_from_tax_year: 2025
-    outputs: []
-    capabilities: []
-    """)
-FORM_PART = dedent(f"""\
-    form:
-      name: {FORM}
-      required: true
-      exports:
-        - {BOX_61}
-    capabilities: []
-    """)
 
 
-def _box_61(take_home_service: TakeHomeService, salary: str, answer: int | None = None) -> Decimal:
-    given: list[Artifact[Any]] = []
-    if answer is not None:
-        given.append(Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, answer))
-    worksheets = take_home_service(
-        HEADER, FORM_PART, *(part.name for part in (INPUT_PART, LINE_50_PART, LINE_PART))
-    ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
-    (sheet,) = worksheets[FORM]
-    return sheet.get(SCHEDULE_K_MONTHS_JULY_TO_DECEMBER_BOX_61).value
+def _box_61(take_home_service: TakeHomeService, checked: dict[str, int]) -> Decimal:
+    return box_value(take_home_service, MONTHS, BOX_PARTS, BOX_61, checked)
 
 
-@pytest.mark.parametrize("salary", ["20000", "70000", "200000"])
-def test_box_61_is_0_by_default(take_home_service: TakeHomeService, salary: str) -> None:
-    assert _box_61(take_home_service, salary) == D("0.00")
+def test_box_61_is_6_when_every_month_of_the_half_is_checked(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert _box_61(take_home_service, dict.fromkeys(HALF, 1)) == D("6.00")
 
 
-@pytest.mark.parametrize("salary", ["20000", "70000", "200000"])
-def test_box_61_is_6_when_line_50_is_yes(take_home_service: TakeHomeService, salary: str) -> None:
-    assert _box_61(take_home_service, salary, 1) == D("6.00")
+def test_box_61_counts_the_months_checked_and_leaves_out_the_other_half(
+    take_home_service: TakeHomeService,
+) -> None:
+    checked = {"january": 1, "march": 1, "june": 1, "july": 1, "december": 1}
+
+    assert _box_61(take_home_service, checked) == D("2.00")
 
 
-def test_box_61_is_0_when_line_50_is_no(take_home_service: TakeHomeService) -> None:
-    assert _box_61(take_home_service, "70000", 0) == D("0.00")
+def test_box_61_is_0_when_no_month_is_checked(take_home_service: TakeHomeService) -> None:
+    assert _box_61(take_home_service, {}) == D("0.00")
 
 
-def test_an_answer_above_1_is_refused_before_box_61(take_home_service: TakeHomeService) -> None:
+def test_a_month_answer_of_2_is_refused(take_home_service: TakeHomeService) -> None:
     with pytest.raises(InputAboveBoundError):
-        _box_61(take_home_service, "70000", 2)
+        _box_61(take_home_service, {"october": 2})
 
 
-def test_the_part_is_one_amount_by_count_step_on_the_checked_answer() -> None:
-    part = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
+def test_the_part_is_one_sum_of_the_six_month_checks() -> None:
+    part = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM}
     (step,) = part["capabilities"]
     assert step == {
-        "name": "ca/amount_by_count",
+        "name": "core/sum",
         "title": "Number of months checked from July to December",
         "reference": "61",
         "unit": "core/months",
-        "params": {"table": "ca-qc/schedule_k_months_box_61"},
-        "consumes": {"count": "ca-qc/schedule_k_group_plan_covered_checked_line_50"},
+        "params": {"rounding": "ca-qc/cent_rounding"},
+        "consumes": {"parts": [f"{month_id(month)}_months" for month in HALF]},
         "produces": {"output": BOX_61},
     }
 

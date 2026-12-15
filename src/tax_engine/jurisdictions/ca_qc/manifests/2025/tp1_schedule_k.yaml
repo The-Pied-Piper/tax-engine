@@ -9,12 +9,24 @@
 # which TP-1 line 447 carries. Lines 93 and 96 (`ca-qc/schedule_k_spouse_premium_after_months_line_93`,
 # `ca-qc/schedule_k_spouse_premium_remaining_line_96`) and the count of whether line 97 applies
 # (`ca-qc/schedule_k_pays_spouse_premium_line_97`) are exported for the return summary's marginal
-# rate, as lines 80, 86 and 89 are for the filer's own premium.
+# rate, as lines 80, 86 and 89 are for the filer's own premium. The ten checked answers of lines 50
+# to 59 are exported too: the form prints them as Yes boxes and no printed line reads them, so each
+# is a recorded answer, not an orphan.
 form:
   name: ca-qc/tp1_schedule_k
   title: "Schedule K: Premium Payable Under the Québec Prescription Drug Insurance Plan"
   required: true
   exports:
+    - ca-qc/schedule_k_group_plan_covered_checked_line_50
+    - ca-qc/schedule_k_mess_claim_slip_checked_line_51
+    - ca-qc/schedule_k_last_resort_assistance_checked_line_52
+    - ca-qc/schedule_k_under_18_not_married_checked_line_53
+    - ca-qc/schedule_k_full_time_student_checked_line_54
+    - ca-qc/schedule_k_registered_indian_or_inuk_checked_line_55
+    - ca-qc/schedule_k_james_bay_beneficiary_checked_line_56
+    - ca-qc/schedule_k_chsld_resident_checked_line_57
+    - ca-qc/schedule_k_functional_impairment_checked_line_58
+    - ca-qc/schedule_k_other_situations_checked_line_59
     - ca-qc/schedule_k_months_total_box_62
     - ca-qc/schedule_k_premium_income_line_48
     - ca-qc/schedule_k_column_rate_line_80
