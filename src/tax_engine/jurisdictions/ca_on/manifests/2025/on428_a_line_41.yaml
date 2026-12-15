@@ -1,0 +1,19 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 41: "Line 29 minus line 40 (if negative, enter "0")
+# Enter this amount on line 62140 of your Form ON428." Line 29 is "Amount from line 5 of the previous
+# page (maximum $875)", a copy of line 5 (`ca-on/lift_maximum_credit`, already capped at 875). One
+# core/subtract_not_below_zero step. The output is the LIFT credit for a filer with a spouse or
+# common-law partner (`ca-on/lift_credit_family`); on428_a_credit.yaml chooses between it and
+# line 20.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "41"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/lift_maximum_credit
+      less: ca-on/lift_family_reduction_line_40
+    produces:
+      output: ca-on/lift_credit_family

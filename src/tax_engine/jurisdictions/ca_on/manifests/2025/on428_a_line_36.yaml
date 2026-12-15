@@ -1,0 +1,14 @@
+# ON428-A (2025) Part B line 36: "Family income threshold 65,0000.00". The printed "65,0000.00" is a
+# misprint for 65,000.00. The figure is a dataset figure (`ca-on/lift_family_income_threshold`), so
+# the step claims it whole through core/credit_amount and no income reaches this line.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/credit_amount
+    title: "Family income threshold"
+    reference: "36"
+    unit: ca/cad
+    params:
+      amount: ca-on/lift_family_income_threshold
+    produces:
+      output: ca-on/lift_family_income_threshold_line_36

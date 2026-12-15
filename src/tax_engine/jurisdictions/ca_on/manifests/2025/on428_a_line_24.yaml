@@ -1,0 +1,22 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 24: "Add lines 21 to 23.". One core/sum step over line 21
+# (the partner's net income, blank when none is given), line 22 and line 23 (the partner's inputs,
+# blank when left out), each blank read as 0 so a repayment given without a net income still
+# counts. Signed, because line 21 may be negative.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/sum
+    title: "Add lines 21 to 23"
+    reference: "24"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts:
+        - ca-on/lift_spouse_net_income_line_21
+        - ca-on/lift_spouse_uccb_repayment_line_22
+        - ca-on/lift_spouse_rdsp_repayment_line_23
+    blank:
+      parts: "0"
+    produces:
+      output: ca-on/lift_spouse_income_and_repayments_line_24

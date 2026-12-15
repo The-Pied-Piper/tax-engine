@@ -1,0 +1,15 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 40: "Line 38 multiplied by the percentage from line
+# 39". Line 39 "Applicable rate 5%" is a printed figure, held in the `ca-on/lift_family_rate`
+# dataset, so line 40 is one calculation: 5% of line 38.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/apply_rate
+    reference: "40"
+    unit: ca/cad
+    params:
+      rate: ca-on/lift_family_rate
+    consumes:
+      base: ca-on/lift_family_larger_excess_line_38
+    produces:
+      output: ca-on/lift_family_reduction_line_40

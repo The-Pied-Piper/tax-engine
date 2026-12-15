@@ -40,6 +40,7 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_employment_income"),
     *form_part_names("t1_taxable_income"),
+    *form_part_names("t1_lines_copied_by_provinces", "schedule_5"),
     *(part.name for part in sorted(TAKE_HOME.rglob("on428_a*.yaml"))),
     "on428_line_85.yaml",
     "on428_line_86.yaml",
