@@ -55,7 +55,12 @@ NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / 
 PART_88 = NL_PARTS / "nl428_line_88.yaml"
 PART_90 = NL_PARTS / "nl428_line_90.yaml"
 # The real parts, in composition order: line 88, the line 89 input, line 90.
-NL_LINE_PARTS = (PART_88, NL_PARTS / "nl428_line_89.yaml", PART_90)
+NL_LINE_PARTS = (
+    PART_88,
+    NL_PARTS / "nl428_line_89_column_2_inputs.yaml",
+    NL_PARTS / "nl428_line_89.yaml",
+    PART_90,
+)
 T1_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
 )
@@ -74,14 +79,16 @@ TAX_FORM_TEXT = dedent(f"""\
       required: true
       exports:
         - {LINE_90}
+        - ca-nl/nl428_spouse_family_income_line_90
     capabilities: []
     """)
 
 
 def _part_files() -> Iterator[tuple[str, str]]:
     """Each part's name and text, in composition order."""
-    for found in form_parts("schedule_8"):
-        yield found.name, found.read_text(encoding="utf-8")
+    for form in ("schedule_5", "schedule_8"):
+        for found in form_parts(form):
+            yield found.name, found.read_text(encoding="utf-8")
     for name in T1_PARTS:
         found = next(FEDERAL_FORMS.rglob(name))
         yield (
@@ -149,7 +156,16 @@ def test_line_88_is_one_record_total_over_the_signed_net_income() -> None:
                 "unit": "ca/cad",
                 "consumes": {"records": "ca/t1_taxable_income.net_income_signed"},
                 "produces": {"output": LINE_88},
-            }
+            },
+            {
+                "name": "core/record_total",
+                "title": "Net income from line 23600 of the return",
+                "reference": "88 (column 2)",
+                "unit": "ca/cad",
+                "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
+                "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "pass_on"}},
+                "produces": {"output": "ca-nl/nl428_spouse_net_income_line_88"},
+            },
         ],
     }
 
@@ -167,6 +183,20 @@ def test_line_90_is_one_untitled_sum_step_over_lines_88_and_89() -> None:
                 "params": {"rounding": "ca-nl/cent_rounding"},
                 "consumes": {"parts": [LINE_88, LINE_89]},
                 "produces": {"output": LINE_90},
-            }
+            },
+            {
+                "name": "core/sum",
+                "reference": "90 (column 2)",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-nl/cent_rounding"},
+                "consumes": {
+                    "parts": [
+                        "ca-nl/nl428_spouse_net_income_line_88",
+                        "ca-nl/nl428_spouse_uccb_rdsp_repayments_line_89",
+                    ]
+                },
+                "blank": {"ca-nl/nl428_spouse_net_income_line_88": "0"},
+                "produces": {"output": "ca-nl/nl428_spouse_family_income_line_90"},
+            },
         ],
     }

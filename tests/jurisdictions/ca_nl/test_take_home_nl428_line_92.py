@@ -58,8 +58,10 @@ PART_92 = NL_PARTS / "nl428_line_92.yaml"
 # The real parts, in composition order: lines 88, 89 (input), 90, 91 (input) and 92.
 NL_LINE_PARTS = (
     NL_PARTS / "nl428_line_88.yaml",
+    NL_PARTS / "nl428_line_89_column_2_inputs.yaml",
     NL_PARTS / "nl428_line_89.yaml",
     NL_PARTS / "nl428_line_90.yaml",
+    NL_PARTS / "nl428_line_91_column_2_inputs.yaml",
     NL_PARTS / "nl428_line_91.yaml",
     PART_92,
 )
@@ -81,14 +83,16 @@ TAX_FORM_TEXT = dedent(f"""\
       required: true
       exports:
         - {LINE_92}
+        - ca-nl/nl428_spouse_family_income_less_uccb_rdsp_line_92
     capabilities: []
     """)
 
 
 def _part_files() -> Iterator[tuple[str, str]]:
     """Each part's name and text, in composition order."""
-    for found in form_parts("schedule_8"):
-        yield found.name, found.read_text(encoding="utf-8")
+    for form in ("schedule_5", "schedule_8"):
+        for found in form_parts(form):
+            yield found.name, found.read_text(encoding="utf-8")
     for name in T1_PARTS:
         found = next(FEDERAL_FORMS.rglob(name))
         yield (
@@ -155,7 +159,9 @@ def test_line_92_is_zero_when_line_91_is_more_than_line_90(tmp_path: Path) -> No
     assert sheet.get(NL428_FAMILY_INCOME_LESS_UCCB_RDSP_LINE_92).value == D("0.00")
 
 
-def test_line_92_is_one_untitled_subtract_not_below_zero_step_over_lines_90_and_91() -> None:
+def test_line_92_is_one_untitled_subtract_not_below_zero_step_per_column_over_lines_90_and_91() -> (
+    None
+):
     part: Any = yaml.safe_load(PART_92.read_text(encoding="utf-8"))
 
     assert part == {
@@ -168,6 +174,17 @@ def test_line_92_is_one_untitled_subtract_not_below_zero_step_over_lines_90_and_
                 "params": {"rounding": "ca-nl/cent_rounding"},
                 "consumes": {"amount": LINE_90, "less": LINE_91},
                 "produces": {"output": LINE_92},
-            }
+            },
+            {
+                "name": "core/subtract_not_below_zero",
+                "reference": "92 (column 2)",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-nl/cent_rounding"},
+                "consumes": {
+                    "amount": "ca-nl/nl428_spouse_family_income_line_90",
+                    "less": "ca-nl/nl428_spouse_uccb_rdsp_income_line_91",
+                },
+                "produces": {"output": "ca-nl/nl428_spouse_family_income_less_uccb_rdsp_line_92"},
+            },
         ],
     }
