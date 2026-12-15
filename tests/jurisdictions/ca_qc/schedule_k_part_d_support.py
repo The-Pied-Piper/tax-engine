@@ -41,9 +41,18 @@ from tests.jurisdictions.ca_qc.schedule_k_support import (
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 
 D = Decimal
+MONTHS = (
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+)  # fmt: skip
 PART_B = (
     "tp1_schedule_k_line_50_input.yaml",
     "tp1_schedule_k_line_50.yaml",
+    "tp1_schedule_k_lines_51_to_59_input.yaml",
+    *(f"tp1_schedule_k_line_{line}.yaml" for line in range(51, 60)),
+    "tp1_schedule_k_months_input.yaml",
+    *(f"tp1_schedule_k_month_{month}.yaml" for month in MONTHS),
+    *(f"tp1_schedule_k_month_{month}_months.yaml" for month in MONTHS),
     "tp1_schedule_k_box_60.yaml",
     "tp1_schedule_k_box_61.yaml",
     "tp1_schedule_k_box_62.yaml",
@@ -305,7 +314,12 @@ def salary_sheet(
     inputs. Part B, section 2, is added when `parts` read box 76."""
     given: list[tuple[AmountKind | CountKind, str]] = []
     if answer == "yes":
+        # Covered, and every month checked (the form no longer reads line 50 as the whole year).
         given.append((SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, "1"))
+        for month in MONTHS:
+            kind = quebec_kinds().kind(f"ca-qc/schedule_k_month_{month}")
+            assert isinstance(kind, CountKind)
+            given.append((kind, "1"))
     given.extend(extra)
     section_2 = PART_B2 if SPOUSE_MONTHS[2] in consumed(parts) else ()
     chain = PART_A + PART_B + section_2 + PART_C + parts

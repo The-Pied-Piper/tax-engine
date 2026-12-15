@@ -1,18 +1,25 @@
-# Schedule K (2025) box 60, "Number of months checked from January to June" (Revenu Quebec TP-1.D.K-V
-# (2025-12), Part B, section 1): the months of the half in which line 50 applied, from the
-# `ca-qc/schedule_k_months_box_60` dataset by the checked answer to line 50 through
-# ca/amount_by_count. The months are a figure in months, not dollars. Mirrors Schedule 8 line B
-# (`schedule_8_line_b.yaml`).
+# Schedule K (2025) box 60, "Number of months checked from January to June" (Revenu Quebec
+# TP-1.D.K-V (2025-12), Part B, section 1): the months checked from January to June, the six month
+# figures added through core/sum. A month is checked once however many situations applied in it, so
+# the box counts months, not situations. The sum is exact (whole months) and its rounding is the
+# Quebec cent rounding, which changes nothing. The months are a figure in months, not dollars.
+# Mirrors box 62 (`tp1_schedule_k_box_62.yaml`).
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
-  - name: ca/amount_by_count
+  - name: core/sum
     title: "Number of months checked from January to June"
     reference: "60"
     unit: core/months
     params:
-      table: ca-qc/schedule_k_months_box_60
+      rounding: ca-qc/cent_rounding
     consumes:
-      count: ca-qc/schedule_k_group_plan_covered_checked_line_50
+      parts:
+        - ca-qc/schedule_k_month_january_months
+        - ca-qc/schedule_k_month_february_months
+        - ca-qc/schedule_k_month_march_months
+        - ca-qc/schedule_k_month_april_months
+        - ca-qc/schedule_k_month_may_months
+        - ca-qc/schedule_k_month_june_months
     produces:
       output: ca-qc/schedule_k_months_january_to_june_box_60

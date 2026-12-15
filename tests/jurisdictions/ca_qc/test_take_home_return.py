@@ -50,6 +50,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.return_support import EXPECTED, RETURN_PART, return_sheet
+from tests.jurisdictions.ca_qc.schedule_k_part_d_support import MONTHS
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_totals_support import SALARIES
 
@@ -165,8 +166,15 @@ def test_a_credit_typed_on_lines_451_2_to_466_moves_the_refund_or_balance_owing(
 def test_the_group_plan_case_drops_the_755_premium(
     take_home_service: TakeHomeService, salary: str, refund_or_balance: str, total_payable: str
 ) -> None:
+    # Covered, and every month checked: the months, not line 50, decide the months counted.
+    months = [
+        Artifact(quebec_kinds().kind(f"ca-qc/schedule_k_month_{month}"), 1) for month in MONTHS
+    ]
     sheet = return_sheet(
-        take_home_service, salary, Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1)
+        take_home_service,
+        salary,
+        Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1),
+        *months,
     )
 
     assert str(sheet.get(REFUND_OR_BALANCE_OWING).value) == refund_or_balance
