@@ -1,17 +1,31 @@
-# Form NB428 (CRA 5004-C) line 80: "Add lines 77 to 79 (maximum $1,604)". Lines 78 and 79 are the
-# spouse and eligible dependant reductions, not modelled, so the sum is line 77 alone; the printed
-# maximum is still applied: core/capped_amount takes the lesser of line 77
-# (`ca-nb/low_income_reduction_basic`) and the `ca-nb/low_income_reduction_maximum` dataset
-# ($1,604), as NL428 line 98 does.
+# Form NB428 (CRA 5004-C) line 80: "Add lines 77 to 79 (maximum $1,604)". Two steps, as ca-ns/ns428
+# line 74 is built: core/sum adds line 77 (`ca-nb/low_income_reduction_basic`), line 78 and line 79,
+# each 0.00 where there is no partner or eligible dependant, rounded half-up to the cent through
+# ca-nb/cent_rounding; then core/capped_amount holds that sum to the printed maximum, the
+# `ca-nb/low_income_reduction_maximum` dataset ($1,604). The line's reference is on the final step
+# only. The sum is not a line of the form and has a plain-words title, which the line's trace names
+# it by.
 form:
   name: ca-nb/nb428
 capabilities:
+  - name: core/sum
+    title: "Lines 77 to 79 added"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      parts:
+        - ca-nb/low_income_reduction_basic
+        - ca-nb/nb428_low_income_reduction_spouse_line_78
+        - ca-nb/nb428_low_income_reduction_dependant_line_79
+    produces:
+      output: ca-nb/nb428_low_income_reduction_line_80_before_maximum
   - name: core/capped_amount
     reference: "80"
     unit: ca/cad
     params:
       cap: ca-nb/low_income_reduction_maximum
     consumes:
-      base: ca-nb/low_income_reduction_basic
+      base: ca-nb/nb428_low_income_reduction_line_80_before_maximum
     produces:
       output: ca-nb/nb428_low_income_reduction_line_80

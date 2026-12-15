@@ -65,10 +65,13 @@ INPUTS = (
 
 
 def _steps(parts: tuple[str, ...]) -> list[dict[str, Any]]:
-    """The capability steps of the real part files `parts`."""
+    """The capability steps of the real Schedule K part files `parts`; a part of another form (the
+    T1 birth year parts that give the spouse answer) exports its own outputs."""
     steps: list[dict[str, Any]] = []
     for part in parts:
         declared = yaml.safe_load((QUEBEC_PARTS / part).read_text("utf-8"))
+        if declared["form"]["name"] != FORM_NAME:
+            continue
         steps.extend(declared.get("capabilities") or [])
     return steps
 

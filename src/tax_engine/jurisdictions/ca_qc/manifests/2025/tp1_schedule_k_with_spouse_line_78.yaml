@@ -1,0 +1,18 @@
+# Schedule K (2025) Part C, line 78: "Amount from line 48 (see the instructions above)" in line 77,
+# then line 78 prints 0,000 00 in column A and 5,000 00 in column B (Revenu Quebec TP-1.D.K-V
+# (2025-12), table "Individual with a spouse on December 31"). The with-a-spouse step beside the
+# without-a-spouse one in `tp1_schedule_k_line_78.yaml`, which chooses between them by the spouse
+# answer. Line 77 is a copy of line 48 and has no step of its own. The form prints no label for the
+# line, so the step is untitled.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/bracket_column_lower_bound
+    reference: "78 with a spouse"
+    unit: ca/cad
+    params:
+      schedule: ca-qc/schedule_k_brackets_with_spouse
+    consumes:
+      base: ca-qc/schedule_k_premium_income_line_48
+    produces:
+      output: ca-qc/schedule_k_column_lower_bound_line_78_with_spouse

@@ -4,7 +4,7 @@
 # core/record_total (`ca-mb/mb428_medical_expenses_line_43`), as NL428 line 48 is. A salary-only caller has none,
 # so it is 0.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/record_total
     title: "Amount from line 33099 of your return"

@@ -2920,13 +2920,53 @@ SCHEDULE_K_NET_INCOME_LINE_36 = AmountKind.declare(
 The amount arrives from the TP-1 net income form as a record list of one, so the one step is
 core/record_total (`tp1_schedule_k_line_36.yaml`)."""
 
+SCHEDULE_K_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "schedule_k_spouse_on_december_31", non_negative=True
+)
+"""Had a spouse on December 31, as Schedule K reads it (lines 41, 42, 44 and the Part C tables, "If
+you had a spouse on December 31, 2025"): the T1 identification form's checked answer to the spouse
+or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+`core/first_record_count` (`tp1_schedule_k_spouse.yaml`): 1 or 0, never blank because that answer
+reads as 0 when left out. Not a line of the form."""
+
+SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_net_income_line_37", non_negative=False
+)
+"""Spouse's net income, Schedule K line 37 "Amount from line 275 of your spouse's return (spouse on
+December 31, 2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's
+own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a loss; 0
+where none is given."""
+
+SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
+    CATALOG, "schedule_k_total_line_40", non_negative=False
+)
+"""Total, Schedule K line 40 "Add lines 36 and 37": line 36 and line 37 added, rounded half-up to
+the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Signed, as line 37 can be a loss; line
+48 then enters 0."""
+
+SCHEDULE_K_LINE_41_AMOUNT_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_line_41_amount_without_spouse", non_negative=True
+)
+"""Schedule K line 41 "If you had a spouse on December 31, 2025, enter $32,240; otherwise, enter
+$19,890", the printed $19,890 of a filer without a spouse, a dataset figure
+(`ca-qc/schedule_k_line_41_amount`) claimed whole by one core/credit_amount
+(`tp1_schedule_k_line_41_amounts.yaml`)."""
+
+SCHEDULE_K_LINE_41_AMOUNT_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_line_41_amount_with_spouse", non_negative=True
+)
+"""Schedule K line 41 "If you had a spouse on December 31, 2025, enter $32,240; otherwise, enter
+$19,890", the printed $32,240 of a filer with a spouse, a dataset figure
+(`ca-qc/schedule_k_line_41_with_spouse_amount`) claimed whole by one core/credit_amount
+(`tp1_schedule_k_line_41_amounts.yaml`)."""
+
 SCHEDULE_K_AMOUNT_LINE_41 = AmountKind.declare(
     CATALOG, "schedule_k_amount_line_41", non_negative=True
 )
 """Amount, Schedule K line 41 "If you had a spouse on December 31, 2025, enter $32,240; otherwise,
-enter $19,890": the printed $19,890 of a filer without a spouse, a dataset figure
-(`ca-qc/schedule_k_line_41_amount`) claimed whole by one core/credit_amount
-(`tp1_schedule_k_line_41.yaml`)."""
+enter $19,890": the printed $32,240 with a spouse, $19,890 without, chosen by one
+core/choose_by_count on the spouse answer (`tp1_schedule_k_line_41.yaml`)."""
 
 SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44 = CountKind.declare(
     CATALOG, "schedule_k_dependent_children_line_44", non_negative=True
@@ -2934,9 +2974,7 @@ SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44 = CountKind.declare(
 """Dependent children answer, Schedule K line 44 "If you did not have a spouse on December 31, 2025,
 but you had a dependent child (see line 447 in the guide for the definition), enter $12,350. If you
 had more than one dependent child, enter $16,570": the number of dependent children, read as 0 when
-the caller gives no answer. The take-home is a single filer (line 41 prints the figure of a filer
-without a spouse, owner ruling, 19 Nov 2026), so line 42, which is for a filer with a spouse, has
-no step."""
+the caller gives no answer. Line 42 reads the same answer for a filer with a spouse."""
 
 SCHEDULE_K_HAD_DEPENDENT_CHILD_LINE_44 = CountKind.declare(
     CATALOG, "schedule_k_had_dependent_child_line_44", non_negative=True
@@ -2972,19 +3010,67 @@ SCHEDULE_K_LINE_44_AMOUNT_FOR_THE_CHILDREN = AmountKind.declare(
 child: $16,570 for more than one, $12,350 for one. Chosen by one core/choose_by_count
 (`tp1_schedule_k_line_44.yaml`)."""
 
+SCHEDULE_K_AMOUNT_ENTERED_LINE_44 = AmountKind.declare(
+    CATALOG, "schedule_k_amount_entered_line_44", non_negative=True
+)
+"""Schedule K line 44 as entered, before the spouse answer is counted: the amount for the children
+when the filer had a dependent child, 0 when not. Produced by one core/times_count
+(`tp1_schedule_k_line_44.yaml`); not a line of the form."""
+
+SCHEDULE_K_HAD_NO_SPOUSE_LINE_44 = CountKind.declare(
+    CATALOG, "schedule_k_had_no_spouse_line_44", non_negative=True
+)
+"""Schedule K line 44, "If you did not have a spouse on December 31, 2025": 1 when the spouse
+answer is 0, 0 otherwise (`ca-qc/schedule_k_no_spouse_conditions`)."""
+
 SCHEDULE_K_AMOUNT_LINE_44 = AmountKind.declare(
     CATALOG, "schedule_k_amount_line_44", non_negative=True
 )
-"""Amount, Schedule K line 44, the dependent child amount of a filer without a spouse: the amount
-for the children when the filer had a dependent child, 0 when not. Produced by one core/times_count
+"""Amount, Schedule K line 44, the dependent child amount of a filer without a spouse: the entered
+amount when the filer did not have a spouse, 0 when the filer did. Produced by one core/times_count
 (`tp1_schedule_k_line_44.yaml`); line 46 adds it."""
+
+SCHEDULE_K_LINE_42_ONE_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "schedule_k_line_42_one_child_amount", non_negative=True
+)
+"""Schedule K line 42, the printed $4,220 for a filer with a spouse and a dependent child, a dataset
+figure (`ca-qc/schedule_k_line_42_one_child_amount`) claimed whole by one core/credit_amount
+(`tp1_schedule_k_line_42_amounts.yaml`)."""
+
+SCHEDULE_K_LINE_42_MORE_THAN_ONE_CHILD_AMOUNT = AmountKind.declare(
+    CATALOG, "schedule_k_line_42_more_than_one_child_amount", non_negative=True
+)
+"""Schedule K line 42, the printed $8,120 for a filer with a spouse and more than one dependent
+child, a dataset figure (`ca-qc/schedule_k_line_42_more_than_one_child_amount`) claimed whole by one
+core/credit_amount (`tp1_schedule_k_line_42_amounts.yaml`)."""
+
+SCHEDULE_K_LINE_42_AMOUNT_FOR_THE_CHILDREN = AmountKind.declare(
+    CATALOG, "schedule_k_line_42_amount_for_the_children", non_negative=True
+)
+"""Schedule K line 42, the printed amount that applies to a filer with at least one dependent child:
+$8,120 for more than one, $4,220 for one. Chosen by one core/choose_by_count
+(`tp1_schedule_k_line_42.yaml`)."""
+
+SCHEDULE_K_AMOUNT_ENTERED_LINE_42 = AmountKind.declare(
+    CATALOG, "schedule_k_amount_entered_line_42", non_negative=True
+)
+"""Schedule K line 42 as entered, before the spouse answer is counted: the amount for the children
+when the filer had a dependent child, 0 when not. Produced by one core/times_count
+(`tp1_schedule_k_line_42.yaml`); not a line of the form."""
+
+SCHEDULE_K_AMOUNT_LINE_42 = AmountKind.declare(
+    CATALOG, "schedule_k_amount_line_42", non_negative=True
+)
+"""Amount, Schedule K line 42 "If you had a spouse on December 31, 2025, and you had a dependent
+child (see line 447 in the guide for the definition), enter $4,220. If you had more than one
+dependent child, enter $8,120": the entered amount when the filer had a spouse, 0 when not. Produced
+by one core/times_count (`tp1_schedule_k_line_42.yaml`); line 46 adds it."""
 
 SCHEDULE_K_TOTAL_LINE_46 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_46", non_negative=True
 )
-"""Total, Schedule K line 46 "Add line 41 and, as applicable, line 42 or line 44": line 41 and line
-44 (line 42 is for a filer with a spouse and has no step), added by one core/sum
-(`tp1_schedule_k_line_46.yaml`)."""
+"""Total, Schedule K line 46 "Add line 41 and, as applicable, line 42 or line 44": lines 41, 42 and
+44 added, the one that does not apply being 0, by one core/sum (`tp1_schedule_k_line_46.yaml`)."""
 
 SCHEDULE_K_PREMIUM_INCOME_LINE_48 = AmountKind.declare(
     CATALOG, "schedule_k_premium_income_line_48", non_negative=True
@@ -3231,12 +3317,28 @@ TP1_CREDITS_LINES_395_TO_398_1_SUBTOTAL = AmountKind.declare(
 """Unprinted subtotal of the last parts of TP-1 line 399, so that its sentence stays short:
 lines 395 to 398.1 added up."""
 
+SCHEDULE_K_COLUMN_LOWER_BOUND_LINE_78_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_lower_bound_line_78_without_spouse", non_negative=True
+)
+"""Schedule K line 78, table "Individual without a spouse on December 31": the printed lower bound
+of the column that line 77 (a copy of line 48) falls in, 0.00 under column A ($5,000 or less) and
+5,000.00 under column B (more than $5,000). One core/bracket_column_lower_bound
+(`tp1_schedule_k_line_78.yaml`)."""
+
+SCHEDULE_K_COLUMN_LOWER_BOUND_LINE_78_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_lower_bound_line_78_with_spouse", non_negative=True
+)
+"""Schedule K line 78, table "Individual with a spouse on December 31": the printed lower bound of
+the column that line 77 falls in, 0.00 under column A and 5,000.00 under column B. One
+core/bracket_column_lower_bound (`tp1_schedule_k_with_spouse_line_78.yaml`)."""
+
 SCHEDULE_K_COLUMN_LOWER_BOUND_LINE_78 = AmountKind.declare(
     CATALOG, "schedule_k_column_lower_bound_line_78", non_negative=True
 )
 """Schedule K line 78, the printed lower bound of the column that line 77 (a copy of line 48) falls
-in: 0.00 under column A ($5,000 or less) and 5,000.00 under column B (more than $5,000). One
-core/bracket_column_lower_bound (`tp1_schedule_k_line_78.yaml`)."""
+in, of the table that applies: the one with a spouse for a filer who had a spouse on December 31,
+the one without otherwise. One core/choose_by_count on the spouse answer
+(`tp1_schedule_k_line_78.yaml`)."""
 
 SCHEDULE_K_INCOME_OVER_LOWER_BOUND_LINE_79 = AmountKind.declare(
     CATALOG, "schedule_k_income_over_lower_bound_line_79", non_negative=True
@@ -3245,11 +3347,26 @@ SCHEDULE_K_INCOME_OVER_LOWER_BOUND_LINE_79 = AmountKind.declare(
 bound, rounded half-up to the cent. One core/subtract_not_below_zero
 (`tp1_schedule_k_line_79.yaml`)."""
 
+SCHEDULE_K_COLUMN_RATE_LINE_80_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_rate_line_80_without_spouse", non_negative=True
+)
+"""Schedule K line 80, table "Individual without a spouse on December 31", the row "x 80 | 7.84% |
+11.76%": the printed rate of the column that line 48 falls in. One core/bracket_column_rate
+(`tp1_schedule_k_line_80.yaml`)."""
+
+SCHEDULE_K_COLUMN_RATE_LINE_80_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_rate_line_80_with_spouse", non_negative=True
+)
+"""Schedule K line 80, table "Individual with a spouse on December 31", the row "x 80 | 3.93% |
+5.89%": the printed rate of the column that line 48 falls in. One core/bracket_column_rate
+(`tp1_schedule_k_with_spouse_line_80.yaml`)."""
+
 SCHEDULE_K_COLUMN_RATE_LINE_80 = AmountKind.declare(
     CATALOG, "schedule_k_column_rate_line_80", non_negative=True
 )
-"""Schedule K line 80, the row "x 80 | 7.84% | 11.76%": the printed rate of the column that line 48
-falls in. One core/bracket_column_rate (`tp1_schedule_k_line_80.yaml`)."""
+"""Schedule K line 80, the printed rate of the column that line 48 falls in, of the table that
+applies (with or without a spouse on December 31). One core/choose_by_count on the spouse answer
+(`tp1_schedule_k_line_80.yaml`)."""
 
 SCHEDULE_K_PREMIUM_ON_EXCESS_LINE_81 = AmountKind.declare(
     CATALOG, "schedule_k_premium_on_excess_line_81", non_negative=True
@@ -3257,12 +3374,26 @@ SCHEDULE_K_PREMIUM_ON_EXCESS_LINE_81 = AmountKind.declare(
 """Schedule K line 81, "Multiply line 79 by line 80": line 79 times the column's rate, rounded
 half-up to the cent. One core/multiply_by_rate (`tp1_schedule_k_line_81.yaml`)."""
 
+SCHEDULE_K_COLUMN_CONSTANT_LINE_82_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_constant_line_82_without_spouse", non_negative=True
+)
+"""Schedule K line 82, table "Individual without a spouse on December 31", "+ 82 | 000 00 | 392
+00": the printed constant of the column that line 48 falls in (0.00 and 392.00), taken as printed.
+One core/bracket_column_tax_at_start (`tp1_schedule_k_line_82.yaml`)."""
+
+SCHEDULE_K_COLUMN_CONSTANT_LINE_82_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "schedule_k_column_constant_line_82_with_spouse", non_negative=True
+)
+"""Schedule K line 82, table "Individual with a spouse on December 31", "+ 82 | 000 00 | 196 50":
+the printed constant of the column that line 48 falls in (0.00 and 196.50), taken as printed. One
+core/bracket_column_tax_at_start (`tp1_schedule_k_with_spouse_line_82.yaml`)."""
+
 SCHEDULE_K_COLUMN_CONSTANT_LINE_82 = AmountKind.declare(
     CATALOG, "schedule_k_column_constant_line_82", non_negative=True
 )
-"""Schedule K line 82, "+ 82 | 000 00 | 392 00": the printed constant of the column that line 48
-falls in (0.00 and 392.00), taken as printed. One core/bracket_column_tax_at_start
-(`tp1_schedule_k_line_82.yaml`)."""
+"""Schedule K line 82, the printed constant of the column that line 48 falls in, of the table that
+applies (with or without a spouse on December 31), taken as printed. One core/choose_by_count on
+the spouse answer (`tp1_schedule_k_line_82.yaml`)."""
 
 SCHEDULE_K_COLUMN_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "schedule_k_column_premium_before_maximum", non_negative=True

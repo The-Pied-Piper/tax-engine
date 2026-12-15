@@ -1,0 +1,29 @@
+# Form BC479 (2025, CRA 5010-TC) line 10. "Line 10 and line 60350: Additional credit for your spouse
+# or common-law partner Claim $75". The guide (5010-PC) adds that the partner must have been a British
+# Columbia resident on December 31, 2025, which is not modelled.
+# The partner answer is the T1's checked "spouse or common-law partner on December 31" (1 or 0, a
+# blank read as 0), read once for the form by `bc479_spouse_or_common_law_partner.yaml`; it is not a
+# line of the form. Step 1 is core/credit_amount: the printed $75, the `ca-bc/sales_tax_credit_spouse`
+# dataset; not a line of the form, so it has a plain-words title and no reference. Step 2 is
+# core/times_count: that claim times the answer, so line 10 is 75.00 with a partner and 0.00 without.
+form:
+  name: ca-bc/bc479
+capabilities:
+  - name: core/credit_amount
+    title: "Printed additional credit for a spouse or common-law partner"
+    unit: ca/cad
+    params:
+      amount: ca-bc/sales_tax_credit_spouse
+    produces:
+      output: ca-bc/bc479_spouse_credit_claim_line_10
+  - name: core/times_count
+    title: "Additional credit for your spouse or common-law partner"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      amount: ca-bc/bc479_spouse_credit_claim_line_10
+      count: ca-bc/bc479_spouse_or_common_law_partner
+    produces:
+      output: ca-bc/bc479_spouse_credit_line_10

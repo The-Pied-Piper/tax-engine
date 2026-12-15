@@ -1,0 +1,33 @@
+# Schedule MB428-A (CRA 5007-A) line 7: "Number of disability claims Line 60720 multiplied by $2,752 =".
+# Built as line 4 is, three steps: a core/first_record_count step that reads the number the
+# credits form MB479 asks for on its line 14 (`ca-mb/mb479.mb479_disability_claims_number_line_14`, an
+# optional input of that form, 0 when left out; not a line of this form; this form asks nothing
+# new), a core/credit_amount step for the printed $2,752 (`ca-mb/family_tax_benefit_disability_amount_line_7`),
+# and a core/times_count step of the claim by the count, which is line 7.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/first_record_count
+    title: "Number of disability claims number"
+    consumes:
+      records: ca-mb/mb479.mb479_disability_claims_number_line_14
+    produces:
+      output: ca-mb/mb428_a_disability_claims_number_line_7
+  - name: core/credit_amount
+    title: "Number of disability claims claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_disability_amount_line_7
+    produces:
+      output: ca-mb/mb428_a_disability_amount_claim_line_7
+  - name: core/times_count
+    title: "Number of disability claims"
+    reference: "7"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_disability_amount_claim_line_7
+      count: ca-mb/mb428_a_disability_claims_number_line_7
+    produces:
+      output: ca-mb/mb428_a_disability_amount_line_7

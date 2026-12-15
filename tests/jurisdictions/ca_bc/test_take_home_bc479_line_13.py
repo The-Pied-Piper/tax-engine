@@ -13,8 +13,8 @@ The test composes the T1 employment income form, the real Schedule 8 parts, the 
 taxable income parts, the real line 1 to line 12 parts and the new line 13 part, and types in only
 the salary. The form declaration is made up here, exporting only line 13.
 
-Figures (hand-computed from the printed forms, not a CRA example): line 11 is 75.00 (the spouse
-branch of line 10 is not built) and line 12 is 37.30 / 96.70 at 17,000 / 20,000, so line 13 is 37.70
+Figures (hand-computed from the printed forms, not a CRA example): line 11 is 75.00 (line 10 is
+0.00 without a partner) and line 12 is 37.30 / 96.70 at 17,000 / 20,000, so line 13 is 37.70
 at 17,000 and 0.00 at 20,000 (and every higher salary). At 10,000 line 12 is 0.00, so line 13 is the
 whole 75.00.
 """
@@ -94,6 +94,8 @@ def _federal(name: str) -> Path:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
+    yield from form_parts("schedule_6")
     for name in T1_PARTS:
         yield _federal(name)
     yield BC_PARTS / "bc479_line_1.yaml"
@@ -101,10 +103,17 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc479_line_3.yaml"
     yield BC_PARTS / "bc479_line_4.yaml"
     yield BC_PARTS / "bc479_line_5.yaml"
+    yield BC_PARTS / "bc479_line_1_column_2.yaml"
+    yield BC_PARTS / "bc479_spouse_or_common_law_partner.yaml"
+    yield BC_PARTS / "bc479_line_2_column_2.yaml"
+    yield BC_PARTS / "bc479_line_3_column_2.yaml"
+    yield BC_PARTS / "bc479_line_4_column_2.yaml"
+    yield BC_PARTS / "bc479_line_5_column_2.yaml"
     yield BC_PARTS / "bc479_line_6.yaml"
     yield BC_PARTS / "bc479_line_7.yaml"
     yield BC_PARTS / "bc479_line_8.yaml"
     yield BC_PARTS / "bc479_line_9.yaml"
+    yield BC_PARTS / "bc479_line_10.yaml"
     yield BC_PARTS / "bc479_line_11.yaml"
     yield BC_PARTS / "bc479_line_12.yaml"
     yield LINE_PART

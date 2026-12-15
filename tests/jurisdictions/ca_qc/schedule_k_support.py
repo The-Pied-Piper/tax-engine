@@ -9,7 +9,7 @@ the next. Every optional input is left out unless a test gives it.
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Any
+from typing import Any, cast
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
@@ -17,7 +17,9 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_net_income_support import (
     HEADER,
     UPSTREAM_PARTS,
@@ -25,6 +27,11 @@ from tests.jurisdictions.ca_qc.tp1_net_income_support import (
 
 D = Decimal
 FORM_NAME = "ca-qc/tp1_schedule_k"
+SPOUSE_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+SPOUSE_FLAG = "ca-qc/schedule_k_spouse_on_december_31"
+# The part that counts the spouse answer, and the T1 birth year parts that hold the answer.
+SPOUSE_PARTS = ("tp1_schedule_k_spouse.yaml", *T1_BIRTH_YEAR_PARTS)
 NET_INCOME_PARTS = (
     "tp1_net_income.yaml",
     "tp1_net_income_line_201.yaml",
@@ -74,3 +81,23 @@ def schedule_k_sheet(
         TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(starting))
     )[FORM_NAME]
     return sheet
+
+
+def partner(
+    spouse: str, net_income: str | None = None
+) -> tuple[tuple[AmountKind | CountKind, str], ...]:
+    """The spouse answer (1 or 0) and, if given, the partner's net income (Schedule 5 line 4), as
+    the `given` of `schedule_k_sheet`."""
+    kinds = artifact_kinds()
+    answers: list[tuple[AmountKind | CountKind, str]] = [
+        (cast(CountKind, kinds.kind(SPOUSE_ANSWER)), spouse)
+    ]
+    if net_income is not None:
+        answers.append((cast(AmountKind, kinds.kind(PARTNER_NET_INCOME)), net_income))
+    return tuple(answers)
+
+
+def line_value(sheet: Worksheet, identifier: str) -> str:
+    """The figure of the artifact `identifier` on the sheet, as text (a kind a test names by
+    its identifier, so a kind that does not exist yet fails the test on the missing kind)."""
+    return str(sheet.get(quebec_kinds().kind(identifier)).value)

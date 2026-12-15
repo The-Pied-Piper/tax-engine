@@ -5,7 +5,7 @@
 # half-up to the cent by the dataset's rule. The form prints no label for the line, so the step has
 # no title. Line 46 is always a figure, so nothing is blank.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/capped_amount
     reference: "47"

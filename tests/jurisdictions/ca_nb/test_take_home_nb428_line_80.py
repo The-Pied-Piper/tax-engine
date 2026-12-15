@@ -95,10 +95,15 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
     "nb428_line_72.yaml",
     "nb428_line_73.yaml",
+    "nb428_line_73_column_2_inputs.yaml",
     "nb428_line_74.yaml",
+    "nb428_line_75.yaml",
     "nb428_line_77.yaml",
+    "nb428_line_78.yaml",
+    "nb428_line_79.yaml",
     "nb428_line_80.yaml",
 )
 
@@ -126,6 +131,7 @@ FORM = dedent("""\
         - ca-nb/nb428_adjusted_family_income_line_74
         - ca-nb/low_income_reduction_basic
         - ca-nb/nb428_low_income_reduction_line_80
+        - ca-nb/nb428_adjusted_family_income_line_75
     capabilities: []
     """)
 
@@ -238,11 +244,25 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
     assert part["form"] == {"name": "ca-nb/nb428"}
     assert part["capabilities"] == [
         {
+            "name": "core/sum",
+            "title": "Lines 77 to 79 added",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-nb/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-nb/low_income_reduction_basic",
+                    "ca-nb/nb428_low_income_reduction_spouse_line_78",
+                    "ca-nb/nb428_low_income_reduction_dependant_line_79",
+                ]
+            },
+            "produces": {"output": "ca-nb/nb428_low_income_reduction_line_80_before_maximum"},
+        },
+        {
             "name": "core/capped_amount",
             "reference": "80",
             "unit": "ca/cad",
             "params": {"cap": "ca-nb/low_income_reduction_maximum"},
-            "consumes": {"base": "ca-nb/low_income_reduction_basic"},
+            "consumes": {"base": "ca-nb/nb428_low_income_reduction_line_80_before_maximum"},
             "produces": {"output": "ca-nb/nb428_low_income_reduction_line_80"},
-        }
+        },
     ]

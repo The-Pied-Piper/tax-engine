@@ -1,0 +1,32 @@
+# Form BC479 (2025, CRA 5010-TC) line 2, column 2 "Your spouse or common-law partner". Line 2:
+# "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return) and the
+# registered disability savings plan (RDSP) income repayment (included on line 23200 of the
+# return)". These are figures of the partner's return, the one figure Schedule 6 line 9, column 2,
+# already asks, so the input is Schedule 6's (`ca/cwb_spouse_uccb_and_rdsp_repayment_line_9`) and this
+# form never asks it again; a form reads another form's export only as a record list, so
+# core/record_total totals it (0 when left out), and core/times_count counts it only for a filer
+# who had a partner on December 31.
+form:
+  name: ca-bc/bc479
+capabilities:
+  - name: core/record_total
+    title: "Amount from lines 21300 and 23200 of the partner's return (UCCB and RDSP repayments)"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_6.cwb_spouse_uccb_and_rdsp_repayment_line_9
+    blank:
+      records:
+        ca/cwb_spouse_uccb_and_rdsp_repayment_line_9: "0"
+    produces:
+      output: ca-bc/bc479_spouse_uccb_rdsp_repayments_entered
+  - name: core/times_count
+    title: "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return) and the registered disability savings plan (RDSP) income repayment (included on line 23200 of the return), your spouse or common-law partner"
+    reference: "2 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      amount: ca-bc/bc479_spouse_uccb_rdsp_repayments_entered
+      count: ca-bc/bc479_spouse_or_common_law_partner
+    produces:
+      output: ca-bc/bc479_spouse_uccb_rdsp_repayments_line_2_column_2
