@@ -313,7 +313,9 @@ def salary_sheet(
     given: list[tuple[AmountKind | CountKind, str]] = []
     if answer == "yes":
         # Covered, and every month checked (the form no longer reads line 50 as the whole year).
-        given.extend((artifact.kind, str(artifact.value)) for artifact in group_plan_all_year())
+        for artifact in group_plan_all_year():
+            assert isinstance(artifact.kind, CountKind)
+            given.append((artifact.kind, str(artifact.value)))
     given.extend(extra)
     section_2 = PART_B2 if SPOUSE_MONTHS[2] in consumed(parts) else ()
     # Line 59's months read the printed 12 of line 85, the first Part D part.
