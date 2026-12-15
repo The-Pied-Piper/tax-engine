@@ -632,6 +632,20 @@ the T1 return before its floor, read from the signed T1 net income export (`ca/n
 not the floored `ca/net_income`). Column 1 only. The form asks for the amount with a negative shown
 in brackets, so the kind is signed."""
 
+BC479_SPOUSE_NET_INCOME_LINE_1_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_net_income_line_1_column_2", non_negative=False
+)
+"""Net income, BC479 line 1 column 2 "Your spouse or common-law partner": the partner's net income
+from line 23600 of their return, the figure Schedule 5 line 4 asks for, read as 0 when left out. It
+is signed because the form asks for a negative net income shown in brackets."""
+
+BC479_ADJUSTED_NET_INCOME_LINE_5_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_adjusted_net_income_line_5_column_2", non_negative=True
+)
+"""Adjusted net income, BC479 line 5 column 2 "Your spouse or common-law partner": the partner's
+line 3 less line 4, floored at 0 as the form prints. The partner's UCCB and RDSP figures of lines 2
+and 4 are not asked, so they are read as 0 and the line is the partner's line 1 floored at 0."""
+
 BC428_NET_INCOME_LINE_74 = AmountKind.declare(
     CATALOG, "bc428_net_income_line_74", non_negative=True
 )
@@ -705,8 +719,7 @@ BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6 = AmountKind.declare(
     CATALOG, "bc479_adjusted_family_net_income_line_6", non_negative=True
 )
 """Adjusted family net income, BC479 line 6 "Line 6: Add the amounts from line 5 of columns 1 and
-2.": the sum of line 5 of the two columns; the spouse column is not built, so it is line 5 of column
-1 alone."""
+2.": the sum of line 5 of the two columns."""
 
 BC479_THRESHOLD_LINE_7 = AmountKind.declare(CATALOG, "bc479_threshold_line_7", non_negative=True)
 """Threshold, BC479 line 7 "Line 7: If you had a spouse or common-law partner on December 31, 2025,

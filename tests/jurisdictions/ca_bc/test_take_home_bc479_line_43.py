@@ -86,6 +86,7 @@ def _federal(name: str) -> Path:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
     for name in T1_PARTS:
         yield _federal(name)
     yield BC_PARTS / "bc479_line_1.yaml"
@@ -93,6 +94,8 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc479_line_3.yaml"
     yield BC_PARTS / "bc479_line_4.yaml"
     yield BC_PARTS / "bc479_line_5.yaml"
+    yield BC_PARTS / "bc479_line_1_column_2.yaml"
+    yield BC_PARTS / "bc479_line_5_column_2.yaml"
     yield BC_PARTS / "bc479_line_6.yaml"
     yield from LINE_PARTS
 

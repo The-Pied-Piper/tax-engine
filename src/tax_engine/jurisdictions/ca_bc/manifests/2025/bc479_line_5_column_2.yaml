@@ -1,0 +1,18 @@
+# Form BC479 (2025, CRA 5010-TC) line 5, column 2 "Your spouse or common-law partner". Line 5: "Line
+# 3 minus line 4 (if negative, enter "0")". The partner's lines 2 to 4 (UCCB and RDSP repayments and
+# income) are figures of the partner's return that the engine does not ask, so each is 0, line 3 is
+# the partner's line 1 and line 5 is that net income floored at 0, one core/sum_not_below_zero step
+# over the one part. The form prints no title for the line, so the step has none.
+form:
+  name: ca-bc/bc479
+capabilities:
+  - name: core/sum_not_below_zero
+    reference: "5 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      parts:
+        - ca-bc/bc479_spouse_net_income_line_1_column_2
+    produces:
+      output: ca-bc/bc479_adjusted_net_income_line_5_column_2

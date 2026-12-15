@@ -1,21 +1,22 @@
 """BC479 (2025) line 6, adjusted family net income, from the salary alone, real parts.
 
 Form text (Form BC479, CRA 5010-TC, as recorded on the ticket): "Line 6: Add the amounts from line
-5 of columns 1 and 2." with the printed label "Adjusted family net income". The spouse column
-(column 2) is not built: a single filer has column 1 only. So line 6 is one calculation, a sum of
-the single part, line 5 (`ca-bc/bc479_adjusted_net_income_line_5`), read through core/sum in
+5 of columns 1 and 2." with the printed label "Adjusted family net income". Line 6 is one
+calculation, a sum of line 5 of column 1 (`ca-bc/bc479_adjusted_net_income_line_5`) and line 5 of
+column 2 (`ca-bc/bc479_adjusted_net_income_line_5_column_2`), read through core/sum in
 `bc479_line_6.yaml` (title "Adjusted family net income", reference "6", rounded through
 `ca-bc/cent_rounding`). The output is `ca-bc/bc479_adjusted_family_net_income_line_6`, a
 non-negative kind.
 
-The test composes the T1 employment income form, the real Schedule 8 parts, the real T1
-taxable income parts, the real line 1 to line 5 parts and the new line 6 part, and types in only
-the salary (and, in other tests, line 4). The form declaration is made up here, exporting only
-line 6.
+The test composes the T1 employment income form, the real Schedule 8 and Schedule 5 parts, the
+real T1 taxable income parts, the real line 1 to line 5 parts of both columns and the new line 6
+part, and types in only the salary (and, in other tests, line 4 or the partner). The form
+declaration is made up here, exporting only line 6.
 
-Figures (hand-computed from the printed forms, not a CRA example): line 6 is line 5, which is
-16,865.00 / 198,926.00 at 17,000 / 200,000. With line 4 of 1,000.00 at 17,000, line 6 is 15,865.00.
-With line 4 above line 3, line 6 is 0.00.
+Figures (hand-computed from the printed forms, not a CRA example): without a partner line 6 is
+line 5 of column 1, which is 16,865.00 / 198,926.00 at 17,000 / 200,000. With line 4 of 1,000.00 at
+17,000, line 6 is 15,865.00. With line 4 above line 3, line 6 is 0.00. With a partner whose net
+income is 20,000.00, line 6 at 17,000 is 36,865.00.
 """
 
 from __future__ import annotations
@@ -60,6 +61,7 @@ D = Decimal
 CODE = JurisdictionCode("CA-BC")
 FORM = "ca-bc/bc479"
 LINE_5 = "ca-bc/bc479_adjusted_net_income_line_5"
+LINE_5_COLUMN_2 = "ca-bc/bc479_adjusted_net_income_line_5_column_2"
 LINE_6 = "ca-bc/bc479_adjusted_family_net_income_line_6"
 ROUNDING = "ca-bc/cent_rounding"
 BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / "2025"
@@ -91,6 +93,7 @@ def _federal(name: str) -> Path:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
     for name in T1_PARTS:
         yield _federal(name)
     yield BC_PARTS / "bc479_line_1.yaml"
@@ -98,6 +101,8 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc479_line_3.yaml"
     yield BC_PARTS / "bc479_line_4.yaml"
     yield BC_PARTS / "bc479_line_5.yaml"
+    yield BC_PARTS / "bc479_line_1_column_2.yaml"
+    yield BC_PARTS / "bc479_line_5_column_2.yaml"
     yield LINE_PART
 
 
@@ -123,8 +128,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _sheet(tmp_path: Path, salary: str, *extra: Artifact[Decimal]) -> Worksheet:
-    given = [Artifact(EMPLOYMENT_INCOME, D(salary)), *extra]
+def _sheet(tmp_path: Path, salary: str, *extra: Artifact[Any]) -> Worksheet:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary)), *extra]
     worksheets = _service(tmp_path).compute(TaxCalculationRequest(CODE, 2025, tuple(given)))
     (sheet,) = worksheets[FORM]
     return sheet
@@ -138,7 +143,7 @@ def _rounding() -> Any:
     ).get(ROUNDING, 2025, ROUNDING_ONLY)
 
 
-# salary, line 6 (column 1 only, so line 6 is line 5 of the same salary).
+# salary, line 6 (no partner, so line 6 is line 5 of column 1 of the same salary).
 CASES = [
     ("17000", "16865.00"),
     ("200000", "198926.00"),
@@ -146,7 +151,9 @@ CASES = [
 
 
 @pytest.mark.parametrize(("salary", "expected"), CASES)
-def test_line_6_is_line_5_for_a_single_filer(tmp_path: Path, salary: str, expected: str) -> None:
+def test_line_6_is_line_5_of_column_1_for_a_filer_without_a_partner(
+    tmp_path: Path, salary: str, expected: str
+) -> None:
     line_6 = _sheet(tmp_path, salary).get(BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6).value
 
     assert line_6 == D(expected)
@@ -181,14 +188,30 @@ def test_line_6_is_0_when_line_4_is_above_line_3(tmp_path: Path) -> None:
     assert not line_6.is_signed()
 
 
-def test_the_step_traces_one_sum_line_over_line_5_with_the_cent_rounding(tmp_path: Path) -> None:
+def test_line_6_adds_the_partner_column(tmp_path: Path) -> None:
+    kinds = british_columbia_kinds()
+    sheet = _sheet(
+        tmp_path,
+        "17000",
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        Artifact(kinds.kind("ca/spouse_net_income_line_4"), D("20000")),
+    )
+
+    line_6 = sheet.get(BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6).value
+    assert line_6 == D("36865.00")
+    assert str(line_6) == "36865.00"
+
+
+def test_the_step_traces_one_sum_line_over_line_5_of_both_columns_with_the_cent_rounding(
+    tmp_path: Path,
+) -> None:
     sheet = _sheet(tmp_path, "17000", Artifact(UCCB_INCOME, D("1000.00")))
     kinds = british_columbia_kinds()
 
     (line,) = [t for t in sheet.trace if isinstance(t, SumLine) and t.output is kinds.kind(LINE_6)]
     assert line == SumLine(
         output=kinds.kind(LINE_6),
-        parts=((kinds.kind(LINE_5), D("16865.00")),),
+        parts=((kinds.kind(LINE_5), D("16865.00")), (kinds.kind(LINE_5_COLUMN_2), D("0.00"))),
         rounding=_rounding().rounding,
         total=D("16865.00"),
     )
@@ -212,7 +235,7 @@ def test_the_part_names_the_form_and_has_one_sum_step_titled_adjusted_family_net
         "reference": "6",
         "unit": "ca/cad",
         "params": {"rounding": ROUNDING},
-        "consumes": {"parts": [LINE_5]},
+        "consumes": {"parts": [LINE_5, LINE_5_COLUMN_2]},
         "produces": {"output": LINE_6},
     }
 
