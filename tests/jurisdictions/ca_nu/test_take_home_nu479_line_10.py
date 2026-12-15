@@ -17,7 +17,7 @@ D = Decimal
 
 def test_line_10_is_the_printed_60000_whatever_the_salary(tmp_path: Path) -> None:
     for salary in ("20000", "80000"):
-        value = s.figure(s.sheet(tmp_path / salary, salary, exports=s.SUPPLEMENT_LINES), s.LINE_10)
+        value = s.figure(s.sheet(tmp_path / salary, salary, exports=s.ALL_LINES), s.LINE_10)
 
         assert value == D("60000.00")
         assert str(value) == "60000.00"

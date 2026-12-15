@@ -74,7 +74,6 @@ SINGLE_PARENT = "ca-nu/nu479_single_parent"
 LINE_13 = "ca-nu/nu479_cost_of_living_supplement_line_13"
 LINE_14 = "ca-nu/nu479_total_cost_of_living_credit_line_14"
 ALL_LINES = (LINE_1, LINE_2, LINE_3, LINE_4, LINE_5, LINE_8, LINE_10, LINE_11, LINE_13, LINE_14)
-SUPPLEMENT_LINES = ALL_LINES
 T1_PARENT = "ca/parent_of_a_child"
 T1_PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
 T1_LINE_24400 = "ca/t1_line_24400"

@@ -21,12 +21,22 @@ SOURCE = YamlParameterSource(
     nunavut_packages().roots(), nunavut_parameter_parsers(), nunavut_units()
 )
 FAMILY = "ca-nu/cost_of_living_supplement_rate"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-tc/5014-tc-25e.txt",)
+CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-tc/5014-tc-25e.txt"
 
 
-def test_2025_supplement_rate_is_0_02_not_rounded_and_cites_the_form() -> None:
+def test_2025_supplement_rate_is_0_02() -> None:
     data = SOURCE.get(FAMILY, 2025, RATE)
 
     assert data.values == Rate(D("0.02"))
+
+
+def test_2025_supplement_rate_is_not_rounded() -> None:
+    data = SOURCE.get(FAMILY, 2025, RATE)
+
     assert data.rounding == NO_ROUNDING
-    assert data.sources == SOURCES
+
+
+def test_2025_supplement_rate_cites_the_form() -> None:
+    data = SOURCE.get(FAMILY, 2025, RATE)
+
+    assert data.sources == (CRA_FORM_TEXT,)

@@ -26,7 +26,7 @@ D = Decimal
 def test_line_11_is_line_5_less_the_base_amount_not_below_0(
     tmp_path: Path, salary: str, line_5: str, expected: str
 ) -> None:
-    result = s.sheet(tmp_path, salary, exports=s.SUPPLEMENT_LINES)
+    result = s.sheet(tmp_path, salary, exports=s.ALL_LINES)
 
     assert s.figure(result, s.LINE_5) == D(line_5)
     value = s.figure(result, s.LINE_11)

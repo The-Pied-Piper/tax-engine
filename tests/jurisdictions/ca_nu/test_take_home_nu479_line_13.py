@@ -44,7 +44,7 @@ def test_line_13_is_2_percent_of_line_11_and_at_most_255_12_for_a_single_parent(
     tmp_path: Path, salary: str, expected: str
 ) -> None:
     assert s.supplement(s.net_income(D(salary)), True) == D(expected)
-    result = s.sheet(tmp_path, salary, parent=1, partner=0, exports=s.SUPPLEMENT_LINES)
+    result = s.sheet(tmp_path, salary, parent=1, partner=0, exports=s.ALL_LINES)
 
     assert s.figure(result, s.LINE_13) == D(expected)
     assert str(s.figure(result, s.LINE_13)) == expected
@@ -64,7 +64,7 @@ def test_line_13_is_2_percent_of_line_11_and_at_most_255_12_for_a_single_parent(
 def test_line_13_is_claimed_only_with_a_parent_answer_of_yes_and_a_partner_answer_not_yes(
     tmp_path: Path, parent: int | None, partner: int | None, single: bool
 ) -> None:
-    result = s.sheet(tmp_path, "80000", parent=parent, partner=partner, exports=s.SUPPLEMENT_LINES)
+    result = s.sheet(tmp_path, "80000", parent=parent, partner=partner, exports=s.ALL_LINES)
 
     value = s.figure(result, s.LINE_13)
     assert value == (D("255.12") if single else D("0.00"))

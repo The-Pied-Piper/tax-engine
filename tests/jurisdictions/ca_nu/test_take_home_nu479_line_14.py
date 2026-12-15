@@ -32,7 +32,7 @@ D = Decimal
 def test_line_14_is_line_8_plus_line_13(
     tmp_path: Path, salary: str, parent: int | None, line_8: str, line_13: str, expected: str
 ) -> None:
-    result = s.sheet(tmp_path, salary, parent=parent, partner=0, exports=s.SUPPLEMENT_LINES)
+    result = s.sheet(tmp_path, salary, parent=parent, partner=0, exports=s.ALL_LINES)
 
     assert s.figure(result, s.LINE_8) == D(line_8)
     assert s.figure(result, s.LINE_13) == D(line_13)

@@ -1,8 +1,7 @@
-"""The 2026 `ca-nu/cost_of_living_supplement_base_amount` dataset, Form NU479 (5014-TC) line 10.
+"""The 2026 `ca-nu/cost_of_living_supplement_base_amount` dataset, provisional.
 
-Form text (CRA 5014-tc-25e.txt): "Line 10: Base amount $60,000.00". A printed figure claimed
-whole, so the `credit` kind, rounded half-up to the cent. Provisional: carried forward unchanged
-from 2025 until the 2026 form is published."""
+Pins the 2026 figure, rounding, sources and the two header comment lines of the file: carried
+forward from the 2025 Form NU479 text until CRA publishes the 2026 form."""
 
 from __future__ import annotations
 
@@ -24,12 +23,22 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-nu/cost_of_living_supplement_base_amount"
 SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-tc/5014-tc-25e.txt",)
+PROVISIONAL_HEADER = (
+    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
+    " against the 2026 form text when CRA publishes it."
+)
+DERIVATION_PREFIX = "# Derivation: carried forward unchanged from the 2025 file"
 
 
-def test_2026_base_amount_is_60000_rounded_half_up_to_the_cent_and_cites_the_form() -> None:
+def test_2026_supplement_base_amount_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
     assert data.values == Credit(amount=D("60000"))
+
+
+def test_2026_supplement_base_amount_rounding_and_sources() -> None:
+    data = SOURCE.get(FAMILY, 2026, CREDIT)
+
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.sources == SOURCES
 
@@ -42,5 +51,5 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
         .splitlines()
     )
 
-    assert lines[0].startswith("# Provisional:")
-    assert lines[1].startswith("# Derivation: carried forward unchanged from the 2025 file")
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1].startswith(DERIVATION_PREFIX)

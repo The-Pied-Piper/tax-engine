@@ -1,8 +1,9 @@
-"""The 2026 `ca-nu/cost_of_living_supplement_maximum` dataset, Form NU479 (5014-TC) line 13.
+"""The 2026 `ca-nu/cost_of_living_supplement_maximum` dataset, provisional.
 
-Provisional: the Nunavut government income tax page states "Single parents with more than $60,000
-in adjusted net income can claim a refundable tax credit of up to $300" (2% of 15,000 over
-$60,000); to be confirmed against the 2026 form text when CRA publishes it."""
+Pins the 2026 figure, rounding, sources and the two header comment lines of the file. The Nunavut
+government income tax page states "Single parents with more than $60,000 in adjusted net income
+can claim a refundable tax credit of up to $300" (2% of 15,000 over $60,000); to be confirmed
+against the 2026 form text when CRA publishes it."""
 
 from __future__ import annotations
 
@@ -24,13 +25,23 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-nu/cost_of_living_supplement_maximum"
 SOURCES = ("https://www.gov.nu.ca/en/taxation-and-insurance/income-tax",)
+PROVISIONAL_HEADER = (
+    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
+    " against the 2026 form text when CRA publishes it."
+)
+DERIVATION_PREFIX = "# Derivation: carried forward unchanged from the 2025 file"
 
 
-def test_2026_supplement_maximum_is_300_rounded_half_up_to_the_cent_and_cites_its_source() -> None:
+def test_2026_supplement_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
     assert data.values == Amount(D("300"))
     assert data.unit == nunavut_units().unit("ca/cad")
+
+
+def test_2026_supplement_maximum_rounding_and_sources() -> None:
+    data = SOURCE.get(FAMILY, 2026, AMOUNT)
+
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
     assert data.sources == SOURCES
 
@@ -43,5 +54,5 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
         .splitlines()
     )
 
-    assert lines[0].startswith("# Provisional:")
-    assert lines[1].startswith("# Derivation: carried forward unchanged from the 2025 file")
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1].startswith(DERIVATION_PREFIX)

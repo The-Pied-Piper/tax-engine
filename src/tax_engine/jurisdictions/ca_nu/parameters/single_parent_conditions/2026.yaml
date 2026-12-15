@@ -17,7 +17,7 @@ sources:
 rounding: none
 count_when_any_applies: "1"
 conditions:
-  - text: You were a single parent at any time in 2025
+  - text: You were a single parent at any time in the year
     parts:
       - tests:
           - {reads: count, position: "1", relation: equal_to, than: "1"}
