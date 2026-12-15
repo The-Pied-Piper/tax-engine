@@ -20,6 +20,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_line_42_amount_for_the_children
   - name: core/times_count
+    title: "Amount for the dependent children, with a spouse (entered)"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

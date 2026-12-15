@@ -45,6 +45,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_line_44_amount_for_the_children
   - name: core/times_count
+    title: "Amount for the dependent children, without a spouse (entered)"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
@@ -54,6 +55,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_amount_entered_line_44
   - name: ca/count_by_conditions
+    title: "Had no spouse on December 31"
     params:
       conditions: ca-qc/schedule_k_no_spouse_conditions
     consumes:

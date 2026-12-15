@@ -7,12 +7,14 @@ form:
   name: ca-qc/tp1_schedule_k
 capabilities:
   - name: core/credit_amount
+    title: "Amount for a filer without a spouse"
     unit: ca/cad
     params:
       amount: ca-qc/schedule_k_line_41_amount
     produces:
       output: ca-qc/schedule_k_line_41_amount_without_spouse
   - name: core/credit_amount
+    title: "Amount for a filer with a spouse"
     unit: ca/cad
     params:
       amount: ca-qc/schedule_k_line_41_with_spouse_amount
