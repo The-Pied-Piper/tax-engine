@@ -1,0 +1,20 @@
+# Schedule K (2025) line 41 (Revenu Quebec TP-1.D.K-V (2025-12), Part A): "If you had a spouse on
+# December 31, 2025, enter $32,240; otherwise, enter $19,890." The two printed amounts, each a
+# dataset figure taken as printed and claimed whole. core/credit_amount makes each one an artifact
+# that line 41 (`tp1_schedule_k_line_41.yaml`) chooses between; no figure is calculated here and no
+# input is taken.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-qc/schedule_k_line_41_amount
+    produces:
+      output: ca-qc/schedule_k_line_41_amount_without_spouse
+  - name: core/credit_amount
+    unit: ca/cad
+    params:
+      amount: ca-qc/schedule_k_line_41_with_spouse_amount
+    produces:
+      output: ca-qc/schedule_k_line_41_amount_with_spouse

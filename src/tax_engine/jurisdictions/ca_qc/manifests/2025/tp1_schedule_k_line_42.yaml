@@ -1,0 +1,40 @@
+# Schedule K (2025) line 42: "If you had a spouse on December 31, 2025, and you had a dependent
+# child (see line 447 in the guide for the definition), enter $4,220. If you had more than one
+# dependent child, enter $8,120." (Revenu Quebec TP-1.D.K-V (2025-12), Part A). The two questions
+# about the children are the ones line 44 asks (`tp1_schedule_k_line_44.yaml`, the same dependent
+# children input), so this line reads those counts: core/choose_by_count picks $8,120 for more than
+# one and $4,220 otherwise; the first core/times_count makes it 0 when the filer had no dependent
+# child; the second counts it only when the filer had a spouse
+# (`ca-qc/schedule_k_spouse_on_december_31`), as Schedule P line 49 counts its spouse column, and
+# prints the line. The printed amounts come from `tp1_schedule_k_line_42_amounts.yaml`.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/choose_by_count
+    title: "Amount for the dependent children, with a spouse"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/schedule_k_more_than_one_dependent_child_line_44
+      when_none: ca-qc/schedule_k_line_42_one_child_amount
+      when_any: ca-qc/schedule_k_line_42_more_than_one_child_amount
+    produces:
+      output: ca-qc/schedule_k_line_42_amount_for_the_children
+  - name: core/times_count
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_line_42_amount_for_the_children
+      count: ca-qc/schedule_k_had_dependent_child_line_44
+    produces:
+      output: ca-qc/schedule_k_amount_entered_line_42
+  - name: core/times_count
+    reference: "42"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_amount_entered_line_42
+      count: ca-qc/schedule_k_spouse_on_december_31
+    produces:
+      output: ca-qc/schedule_k_amount_line_42

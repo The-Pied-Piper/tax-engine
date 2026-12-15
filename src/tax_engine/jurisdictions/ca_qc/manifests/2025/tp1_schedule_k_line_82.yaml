@@ -1,6 +1,9 @@
 # Schedule K (2025) Part C, line 82: "+ 82 | 000 00 | 392 00", the printed constant of the column
 # that line 48 falls in (line 77 is a copy of line 48 and has no step of its own), taken as printed.
 # The form prints no label for the line, so the step is untitled.
+# This step reads the table "Individual without a spouse on December 31"; the table with a spouse is
+# `tp1_schedule_k_line_82_with_spouse.yaml`, and the last step chooses between them by the spouse
+# answer (`ca-qc/schedule_k_spouse_on_december_31`).
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
@@ -11,5 +14,14 @@ capabilities:
       schedule: ca-qc/schedule_k_brackets
     consumes:
       base: ca-qc/schedule_k_premium_income_line_48
+    produces:
+      output: ca-qc/schedule_k_column_constant_line_82_without_spouse
+  - name: core/choose_by_count
+    title: "Line 82, table that applies"
+    unit: ca/cad
+    consumes:
+      count: ca-qc/schedule_k_spouse_on_december_31
+      when_none: ca-qc/schedule_k_column_constant_line_82_without_spouse
+      when_any: ca-qc/schedule_k_column_constant_line_82_with_spouse
     produces:
       output: ca-qc/schedule_k_column_constant_line_82

@@ -1,0 +1,191 @@
+"""Quebec Schedule K (TP-1.D.K-V, 2025-12) for a filer with a spouse on December 31, end to end:
+the worked returns A to D of the ticket (#2461) over the real manifest.
+
+Form text (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, confirmed 2026-12-15 on the ticket):
+Part A: "Amount from line 275 of your return ... 36"; "Amount from line 275 of your spouse's return
+(spouse on December 31, 2025) + 37"; "Add lines 36 and 37. = 40"; "If you had a spouse on December
+31, 2025, enter $32,240; otherwise, enter $19,890. 41"; "If you had a spouse on December 31, 2025,
+and you had a dependent child (see line 447 in the guide for the definition), enter $4,220. If you
+had more than one dependent child, enter $8,120. + 42"; "If you did not have a spouse on December
+31, 2025, but you had a dependent child ... enter $12,350. If you had more than one dependent
+child, enter $16,570. + 44"; "Add line 41 and, as applicable, line 42 or line 44. = 46"; "Subtract
+line 46 from line 40. If the result is negative, enter 0. ... = 48". Part C, table "Individual with
+a spouse on December 31": line 78 "0,000 00 | 5,000 00", line 80 "3.93% | 5.89%", line 82 "000 00 |
+196 50"; "Add lines 81 and 82 (maximum $766). = 83".
+
+Hand-computed at 2025, no group plan and no month checked (lines 85 and 88 are 0.00, so line 98 is
+line 83 while it is under 755.00). At a salary of $30,000 line 36 is 28,315.00 and at $20,000 it is
+18,635.00. Line 46 is line 41, 32,240.00, with no dependent child.
+
+- Return A, $30,000, partner net income 0: line 37 0.00, line 40 28,315.00, line 48 0.00 (below
+  32,240.00), column A: line 78 0.00, 79 0.00, 80 3.93%, 81 0.00, 82 0.00, 83 0.00, line 98 0.00.
+- Return B, $30,000, partner net income 5,000: line 40 33,315.00, line 48 1,075.00, column A: line
+  79 1,075.00, 81 = 1,075.00 x 3.93% = 42.2475, so 42.25, line 83 42.25, line 98 42.25.
+- Return C, $20,000, partner net income 25,000: line 40 43,635.00, line 48 11,395.00, column B: line
+  78 5,000.00, 79 6,395.00, 80 5.89%, 81 = 6,395.00 x 5.89% = 376.6655, so 376.67, 82 196.50, line
+  83 573.17, line 98 573.17.
+- Return D, $30,000, partner net income 0, one dependent child: line 41 32,240.00, line 42 4,220.00,
+  line 44 0.00 (a spouse), line 46 36,460.00, line 48 0.00, line 98 0.00.
+- Without a spouse (the answer 0, the partner's net income counting for nothing) the same salaries
+  give the single filer's figures: $30,000 line 37 0.00, 40 28,315.00, 41 19,890.00, 46 19,890.00,
+  line 48 8,425.00, column B 11.76%, 392.00, line 83 766.00, line 98 755.00 (the printed maximum);
+  $20,000 line 48 0.00, line 98 0.00.
+
+The take-home and the rates (the premium is a tax line, TP-1 line 447, so it changes both). The
+other figures are the engine's, which this ticket does not change: at $30,000 with a spouse the
+income tax after the abatement is 1,364.16 before the premium and the contributions are 1,431.00 +
+265.00 + 393.00 + 148.20 = 2,237.20; at $20,000 they are 128.01 and 891.00 + 165.00 + 262.00 + 98.80
+= 1,416.80. Deductions A: 1,364.16 + 2,237.20 = 3,601.36, take-home 26,398.64, average rate 3,601.36
+/ 30,000 = 0.12005, so 0.1200. B: the premium 42.25 makes it 3,643.61, take-home 26,356.39, 0.12145,
+so 0.1215. C: 128.01 + 573.17 + 1,416.80 = 2,117.98, take-home 17,882.02, 0.105899, so 0.1059. The
+marginal rate adds the premium row (the line 80 rate times the 0.99 of a salary dollar left in the
+taxable income at $30,000, 0.93 at $20,000) to the rest, which the engine gives as 0.22064 at
+$30,000 (Quebec 14% x 0.99 = 0.1386 and contributions 0.08204; no federal tax with a spouse) and
+0.323382 at $20,000 (federal 0.111142, Quebec 14% x 0.93 = 0.1302, contributions 0.08204). A: no
+premium income, 0.22064, so 0.2206. B: 0.22064 + 3.93% x 0.99 = 0.22064 + 0.038907 = 0.259547, so
+0.2595. C: 0.323382 + 5.89% x 0.93 = 0.323382 + 0.054777 = 0.378159, so 0.3782.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from tax_engine import build_take_home, build_tax_computation
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.models.take_home_request import TakeHomeRequest
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca_qc.catalog import (
+    SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44,
+    TP1_DRUG_INSURANCE_PREMIUM_LINE_447,
+)
+from tax_engine.registrations import artifact_kinds
+
+D = Decimal
+QUEBEC = JurisdictionCode("CA-QC")
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER = "ca/spouse_net_income_line_4"
+LINES = {
+    "36": "ca-qc/schedule_k_net_income_line_36",
+    "37": "ca-qc/schedule_k_spouse_net_income_line_37",
+    "40": "ca-qc/schedule_k_total_line_40",
+    "41": "ca-qc/schedule_k_amount_line_41",
+    "42": "ca-qc/schedule_k_amount_line_42",
+    "44": "ca-qc/schedule_k_amount_line_44",
+    "46": "ca-qc/schedule_k_total_line_46",
+    "48": "ca-qc/schedule_k_premium_income_line_48",
+    "78": "ca-qc/schedule_k_column_lower_bound_line_78",
+    "79": "ca-qc/schedule_k_income_over_lower_bound_line_79",
+    "80": "ca-qc/schedule_k_column_rate_line_80",
+    "81": "ca-qc/schedule_k_premium_on_excess_line_81",
+    "82": "ca-qc/schedule_k_column_constant_line_82",
+    "83": "ca-qc/schedule_k_column_premium_line_83",
+    "98": "ca-qc/schedule_k_premium_payable_line_98",
+}
+
+
+def _given(salary: str, spouse: int | None, partner: str, children: int | None) -> tuple[Any, ...]:
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
+    if spouse is not None:
+        given.append(Artifact(kinds.kind(SPOUSE), spouse))
+        given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+    if children is not None:
+        given.append(Artifact(SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44, children))
+    return tuple(given)
+
+
+def schedule_k(
+    salary: str, spouse: int | None, partner: str = "0", children: int | None = None
+) -> Worksheet:
+    request = TaxCalculationRequest(QUEBEC, 2025, _given(salary, spouse, partner, children))
+    (sheet,) = build_tax_computation().compute(request)["ca-qc/tp1_schedule_k"]
+    return sheet
+
+
+def figures(sheet: Worksheet, *numbers: str) -> dict[str, Decimal]:
+    kinds = artifact_kinds()
+    return {number: sheet.get(kinds.kind(LINES[number])).value for number in numbers}
+
+
+CASE_A = {
+    "36": "28315.00", "37": "0.00", "40": "28315.00", "41": "32240.00", "42": "0.00",
+    "44": "0.00", "46": "32240.00", "48": "0.00", "78": "0.00", "79": "0.00", "80": "0.0393",
+    "81": "0.00", "82": "0.00", "83": "0.00", "98": "0.00",
+}  # fmt: skip
+CASE_B = CASE_A | {
+    "37": "5000.00", "40": "33315.00", "48": "1075.00", "79": "1075.00", "81": "42.25",
+    "83": "42.25", "98": "42.25",
+}  # fmt: skip
+CASE_C = {
+    "36": "18635.00", "37": "25000.00", "40": "43635.00", "41": "32240.00", "42": "0.00",
+    "44": "0.00", "46": "32240.00", "48": "11395.00", "78": "5000.00", "79": "6395.00",
+    "80": "0.0589", "81": "376.67", "82": "196.50", "83": "573.17", "98": "573.17",
+}  # fmt: skip
+CASE_D = CASE_A | {"42": "4220.00", "46": "36460.00"}
+SINGLE_30000 = {
+    "36": "28315.00", "37": "0.00", "40": "28315.00", "41": "19890.00", "42": "0.00",
+    "44": "0.00", "46": "19890.00", "48": "8425.00", "78": "5000.00", "79": "3425.00",
+    "80": "0.1176", "81": "402.78", "82": "392.00", "83": "766.00", "98": "755.00",
+}  # fmt: skip
+SINGLE_20000 = {
+    "36": "18635.00", "37": "0.00", "40": "18635.00", "41": "19890.00", "46": "19890.00",
+    "48": "0.00", "98": "0.00",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("salary", "spouse", "partner", "children", "expected"),
+    [
+        ("30000", 1, "0", None, CASE_A),
+        ("30000", 1, "5000", None, CASE_B),
+        ("20000", 1, "25000", None, CASE_C),
+        ("30000", 1, "0", 1, CASE_D),
+        ("30000", 0, "5000", None, SINGLE_30000),
+        ("20000", 0, "25000", None, SINGLE_20000),
+    ],
+    ids=["A", "B", "C", "D", "B without a spouse", "C without a spouse"],
+)
+def test_the_lines_of_returns_a_to_d_and_of_the_same_returns_without_a_spouse(
+    salary: str, spouse: int, partner: str, children: int | None, expected: dict[str, str]
+) -> None:
+    sheet = schedule_k(salary, spouse, partner, children)
+
+    assert figures(sheet, *expected) == {line: D(value) for line, value in expected.items()}
+
+
+@pytest.mark.parametrize(
+    ("salary", "partner", "line_447", "take_home", "average", "marginal"),
+    [
+        ("30000", "0", "0.00", "26398.64", "0.1200", "0.2206"),
+        ("30000", "5000", "42.25", "26356.39", "0.1215", "0.2595"),
+        ("20000", "25000", "573.17", "17882.02", "0.1059", "0.3782"),
+    ],
+    ids=["A", "B", "C"],
+)
+def test_the_premium_reaches_tp1_line_447_the_take_home_and_both_rates(
+    salary: str, partner: str, line_447: str, take_home: str, average: str, marginal: str
+) -> None:
+    request = TaxCalculationRequest(QUEBEC, 2025, _given(salary, 1, partner, None))
+    (totals,) = build_tax_computation().compute(request)["ca-qc/tp1_totals"]
+    answer = build_take_home().compute(
+        TakeHomeRequest(
+            QUEBEC,
+            2025,
+            D(salary),
+            include_rates=True,
+            inputs={PARTNER: D(partner), SPOUSE: 1},
+        )
+    )
+
+    assert totals.get(TP1_DRUG_INSURANCE_PREMIUM_LINE_447).value == D(line_447)
+    assert answer.take_home == D(take_home)
+    assert answer.average_tax_rate is not None
+    assert answer.average_tax_rate.value == D(average)
+    assert answer.marginal_tax_rate is not None
+    assert answer.marginal_tax_rate.value == D(marginal)

@@ -5,8 +5,10 @@
 # ca/count_by_conditions (had a dependent child: more than 0; more than one: more than 1), as the
 # solidarity credit reads its occupants. core/choose_by_count picks $16,570 for more than one and
 # $12,350 otherwise; core/times_count makes it 0 when the filer had no dependent child. The count is
-# read as 0 when blank. The printed amounts come from `tp1_schedule_k_line_44_amounts.yaml`. Line 42,
-# for a filer with a spouse, has no step (see `tp1_schedule_k_line_44_input.yaml`).
+# read as 0 when blank. The printed amounts come from `tp1_schedule_k_line_44_amounts.yaml`. That figure
+# is the entered one: the line is for a filer who did not have a spouse, so a ca/count_by_conditions
+# (`ca-qc/schedule_k_no_spouse_conditions`, the spouse answer is 0) and a last core/times_count make
+# it 0 with a spouse, whose figure is on line 42 (`tp1_schedule_k_line_42.yaml`).
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
@@ -43,12 +45,30 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_line_44_amount_for_the_children
   - name: core/times_count
-    reference: "44"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
     consumes:
       amount: ca-qc/schedule_k_line_44_amount_for_the_children
       count: ca-qc/schedule_k_had_dependent_child_line_44
+    produces:
+      output: ca-qc/schedule_k_amount_entered_line_44
+  - name: ca/count_by_conditions
+    params:
+      conditions: ca-qc/schedule_k_no_spouse_conditions
+    consumes:
+      counts:
+        - ca-qc/schedule_k_spouse_on_december_31
+      amounts: []
+    produces:
+      output: ca-qc/schedule_k_had_no_spouse_line_44
+  - name: core/times_count
+    reference: "44"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_amount_entered_line_44
+      count: ca-qc/schedule_k_had_no_spouse_line_44
     produces:
       output: ca-qc/schedule_k_amount_line_44

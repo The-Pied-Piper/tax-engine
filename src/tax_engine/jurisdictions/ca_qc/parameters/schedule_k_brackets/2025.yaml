@@ -4,7 +4,7 @@
 # $5,000. In each column: line 78 the printed lower bound (0.00 and 5,000.00); line 80 the rate
 # (7.84% and 11.76%); line 82 the printed constant (0.00 and 392.00). Each bracket's `tax_at_start`
 # is the line 82 figure of its column, taken as printed: not recomputed from the rates, and not
-# rounded. The "individual with a spouse" table is left out with the spouse lines.
+# rounded. The table "Individual with a spouse on December 31" is `ca-qc/schedule_k_brackets_with_spouse`.
 # This dataset has no rounding rule, as the form states none. The take-home build rounds lines 79,
 # 81 and 83 half-up to the cent in its own parts (ca-qc/cent_rounding).
 # Column B has no upper end: the form's "more than $14,669, enter $766 on line 84" is the printed
