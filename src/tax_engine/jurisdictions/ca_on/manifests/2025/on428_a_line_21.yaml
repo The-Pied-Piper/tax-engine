@@ -5,13 +5,14 @@
 # again; a form reads another form's export only as a record list, so core/record_total totals the
 # one figure into line 21, as ON428 line 12 does. Signed, as the form prints no floor. A request
 # that gives no partner net income leaves it blank, which is no claim: the blank is passed on, and
-# line 24 reads it as 0.
+# line 24 reads it as 0. The step is a copy and carries no reference, as ON428 line 12's carries
+# none: line 24 is the printed line that reads it. It carries a plain-words title only, which line 24's
+# sentence names it by, as a numbered line's sentence may not name a figure by its internal label.
 form:
   name: ca-on/on428_a
 capabilities:
   - name: core/record_total
-    title: "Net income from line 23600 of your spouse's or common-law partner's return"
-    reference: "21"
+    title: "Spouse or common-law partner's net income"
     unit: ca/cad
     consumes:
       records: ca/schedule_5.spouse_net_income_line_4_if_spouse

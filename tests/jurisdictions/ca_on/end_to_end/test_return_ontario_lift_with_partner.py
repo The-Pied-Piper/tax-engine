@@ -35,7 +35,23 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca_on import catalog as on
+from tax_engine.jurisdictions.ca_on.catalog import (
+    LIFT_ADJUSTED_FAMILY_NET_INCOME_LINE_35,
+    LIFT_ADJUSTED_NET_INCOME,
+    LIFT_CREDIT,
+    LIFT_CREDIT_FAMILY,
+    LIFT_CREDIT_SINGLE,
+    LIFT_FAMILY_EXCESS_OVER_FAMILY_THRESHOLD_LINE_37,
+    LIFT_FAMILY_LARGER_EXCESS_LINE_38,
+    LIFT_FAMILY_REDUCTION_LINE_40,
+    LIFT_INCOME_AND_REPAYMENTS_LINE_9,
+    LIFT_NET_INCOME,
+    LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28,
+    LIFT_SPOUSE_INCOME_AND_REPAYMENTS_LINE_24,
+    LIFT_SPOUSE_UCCB_RDSP_INCOME_LINE_27,
+    LIFT_UCCB_RDSP_INCOME_LINE_12,
+    ON428_ONTARIO_TAX_LINE_90,
+)
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
@@ -63,7 +79,7 @@ def _lines(sheets: TaxCalculationResult, *kinds: AmountKind) -> list[Decimal]:
 
 def _line_90(sheets: TaxCalculationResult) -> Decimal:
     (on428_tax,) = sheets["ca-on/on428_tax"]
-    return on428_tax.get(on.ON428_ONTARIO_TAX_LINE_90).value
+    return on428_tax.get(ON428_ONTARIO_TAX_LINE_90).value
 
 
 @pytest.mark.parametrize(
@@ -81,11 +97,11 @@ def test_the_partner_income_reduces_the_credit_through_part_b(
 
     assert _lines(
         sheets,
-        on.LIFT_ADJUSTED_FAMILY_NET_INCOME_LINE_35,
-        on.LIFT_FAMILY_EXCESS_OVER_FAMILY_THRESHOLD_LINE_37,
-        on.LIFT_FAMILY_REDUCTION_LINE_40,
-        on.LIFT_CREDIT_FAMILY,
-        on.LIFT_CREDIT,
+        LIFT_ADJUSTED_FAMILY_NET_INCOME_LINE_35,
+        LIFT_FAMILY_EXCESS_OVER_FAMILY_THRESHOLD_LINE_37,
+        LIFT_FAMILY_REDUCTION_LINE_40,
+        LIFT_CREDIT_FAMILY,
+        LIFT_CREDIT,
     ) == [D(line_35), D(line_37), D(line_40), D(credit), D(credit)]
     assert _line_90(sheets) == D(line_90)
 
@@ -93,8 +109,8 @@ def test_the_partner_income_reduces_the_credit_through_part_b(
 def test_part_b_takes_the_more_of_line_32_and_line_37() -> None:
     # A $50,000 salary: line 13 is 49,535.00, line 32 is 17,035.00 and line 37 is 14,535.00 with a
     # partner of 30,000, so line 38 is line 32; with a partner of 40,000 line 37 is 24,535.00.
-    smaller = _lines(_sheets("50000", "30000"), on.LIFT_FAMILY_LARGER_EXCESS_LINE_38)
-    larger = _lines(_sheets("50000", "40000"), on.LIFT_FAMILY_LARGER_EXCESS_LINE_38)
+    smaller = _lines(_sheets("50000", "30000"), LIFT_FAMILY_LARGER_EXCESS_LINE_38)
+    larger = _lines(_sheets("50000", "40000"), LIFT_FAMILY_LARGER_EXCESS_LINE_38)
 
     assert smaller == [D("17035.00")]
     assert larger == [D("24535.00")]
@@ -104,14 +120,14 @@ def test_without_a_partner_the_credit_is_part_a_line_20() -> None:
     # A partner net income given with the answer no is not on the form: line 20 is the credit.
     sheets = _sheets("30000", "60000", answer=0)
 
-    assert _lines(sheets, on.LIFT_CREDIT, on.LIFT_CREDIT_SINGLE) == [D("875.00"), D("875.00")]
+    assert _lines(sheets, LIFT_CREDIT, LIFT_CREDIT_SINGLE) == [D("875.00"), D("875.00")]
     assert _line_90(sheets) == D("300.00")
 
 
 def test_a_partner_with_no_net_income_given_counts_as_no_income() -> None:
     sheets = _sheets("30000", None)
 
-    assert _lines(sheets, on.LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28, on.LIFT_CREDIT) == [
+    assert _lines(sheets, LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28, LIFT_CREDIT) == [
         D("0.00"),
         D("875.00"),
     ]
@@ -133,10 +149,10 @@ def test_the_partner_uccb_and_rdsp_lines_come_off_the_partner_net_income() -> No
 
     assert _lines(
         sheets,
-        on.LIFT_SPOUSE_INCOME_AND_REPAYMENTS_LINE_24,
-        on.LIFT_SPOUSE_UCCB_RDSP_INCOME_LINE_27,
-        on.LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28,
-        on.LIFT_CREDIT,
+        LIFT_SPOUSE_INCOME_AND_REPAYMENTS_LINE_24,
+        LIFT_SPOUSE_UCCB_RDSP_INCOME_LINE_27,
+        LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28,
+        LIFT_CREDIT,
     ) == [D("66000.00"), D("26000.00"), D("40000.00"), D("638.25")]
 
 
@@ -157,10 +173,10 @@ def test_the_filer_uccb_and_rdsp_lines_make_line_13_the_income_before_them() -> 
 
     assert _lines(
         sheets,
-        on.LIFT_NET_INCOME,
-        on.LIFT_INCOME_AND_REPAYMENTS_LINE_9,
-        on.LIFT_UCCB_RDSP_INCOME_LINE_12,
-        on.LIFT_ADJUSTED_NET_INCOME,
+        LIFT_NET_INCOME,
+        LIFT_INCOME_AND_REPAYMENTS_LINE_9,
+        LIFT_UCCB_RDSP_INCOME_LINE_12,
+        LIFT_ADJUSTED_NET_INCOME,
     ) == [D("33235.00"), D("34735.00"), D("5000.00"), D("29735.00")]
 
 

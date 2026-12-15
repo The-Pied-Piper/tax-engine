@@ -7,7 +7,7 @@
 # Ontario LIFT family income threshold, 2026 tax year (Schedule ON428-A, form 5006-A): Part B line
 # 36 "Family income threshold 65,0000.00", taken off line 35 "Line 33 plus line 34 Adjusted family
 # net income" by line 37 "Line 35 minus line 36 (if negative, enter "0")". The printed
-# "65,0000.00" is a misprint: the figure is twice the individual threshold, 65,000.00. It borrows
+# "65,0000.00" has a stray zero; it is read as 65,000.00, to be confirmed against the next printed form. It borrows
 # the credit kind because it is a printed amount taken whole.
 # Line 36 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's
 # choice, as the form states no rounding rule.

@@ -1,5 +1,6 @@
-# ON428-A (2025) Part B line 25, the partner's figure. Line 25: "Amount from line 11700 of your spouse's or common-law partner's return" (Schedule ON428-A, CRA
-# 5006-A-25E). The partner's return is not ours, so the printed partner figure is an input of this
+# ON428-A (2025) Part B line 25, the partner's figure (Schedule ON428-A, CRA 5006-A-25E).
+# Line 25: "Amount from line 11700 of your spouse's or common-law partner's return".
+# The partner's return is not ours, so the printed partner figure is an input of this
 # form. It is optional with no default and refuses a fraction of a cent (`whole_cents`): a request
 # that leaves it out is blank, which line 27 reads as 0.
 form:
