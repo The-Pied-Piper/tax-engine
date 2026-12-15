@@ -96,7 +96,7 @@ MEDICAL = {
         D("2919.96"),
     ),
     "CA-MB": (
-        "ca-mb/mb428_credits",
+        "ca-mb/mb428_credits_part_2",
         "ca-mb/mb428_medical_expenses_line_43",
         "ca-mb/mb428_medical_expenses_over_limit_line_48",
         D("3272.01"),

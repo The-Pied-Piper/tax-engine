@@ -4,7 +4,7 @@
 # figure (a salary-only caller has no medical expenses, so it is 0.00), so nothing is blank. Line 51
 # is the output `ca-mb/mb428_credits_total_line_51`, which is not exported yet.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/sum
     reference: "51"

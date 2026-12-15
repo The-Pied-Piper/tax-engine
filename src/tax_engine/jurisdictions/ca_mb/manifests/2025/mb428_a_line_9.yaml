@@ -1,0 +1,33 @@
+# Schedule MB428-A (CRA 5007-A) line 9: "Number of dependent children Line 60760 multiplied by $2,752 =".
+# Built as line 4 is, three steps: a core/first_record_count step that reads the number the
+# credits form MB479 asks for on its line 16 (`ca-mb/mb479.mb479_dependent_children_number_line_16`, an
+# optional input of that form, 0 when left out; not a line of this form; this form asks nothing
+# new), a core/credit_amount step for the printed $2,752 (`ca-mb/family_tax_benefit_dependent_children_amount_line_9`),
+# and a core/times_count step of the claim by the count, which is line 9.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/first_record_count
+    title: "Number of dependent children number"
+    consumes:
+      records: ca-mb/mb479.mb479_dependent_children_number_line_16
+    produces:
+      output: ca-mb/mb428_a_dependent_children_number_line_9
+  - name: core/credit_amount
+    title: "Number of dependent children claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_dependent_children_amount_line_9
+    produces:
+      output: ca-mb/mb428_a_dependent_children_amount_claim_line_9
+  - name: core/times_count
+    title: "Number of dependent children"
+    reference: "9"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_dependent_children_amount_claim_line_9
+      count: ca-mb/mb428_a_dependent_children_number_line_9
+    produces:
+      output: ca-mb/mb428_a_dependent_children_amount_line_9

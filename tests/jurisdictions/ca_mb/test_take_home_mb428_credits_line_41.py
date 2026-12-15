@@ -45,7 +45,9 @@ from tax_engine.domain.trace import RecordTotalLine
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
+from tests.jurisdictions.ca_mb.mb428_a_support import MB479_COUNTS_FORM, SCHEDULE_PARTS
 from tests.jurisdictions.ca_mb.support import (
+    MB428_LINES_13_AND_16_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -58,17 +60,9 @@ D = Decimal
 CENT = D("0.01")
 MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
 LINE_PART = MB_PARTS / "mb428_credits_line_41.yaml"
-FORM_NAME = "ca-mb/mb428_credits"
+FORM_NAME = "ca-mb/mb428_credits_part_2"
 KIND = "ca-mb/mb428_family_tax_benefit_line_41"
 SCHEDULE_KIND = "ca-mb/mb428_a_family_tax_benefit_line_12"
-SCHEDULE_PARTS = (
-    "mb428_a_line_1.yaml",
-    "mb428_a_line_4.yaml",
-    "mb428_a_line_10.yaml",
-    "mb428_a_line_11.yaml",
-    "mb428_a_line_11_product.yaml",
-    "mb428_a_line_12.yaml",
-)
 # The real federal parts the T1 taxable-income form needs, beside the salary and the schedule.
 T1_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -91,7 +85,7 @@ FORM = dedent("""\
     """)
 CREDITS_FORM = dedent("""\
     form:
-      name: ca-mb/mb428_credits
+      name: ca-mb/mb428_credits_part_2
       required: true
       exports:
         - ca-mb/mb428_family_tax_benefit_line_41
@@ -110,6 +104,7 @@ def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
+    yield MB428_LINES_13_AND_16_STUB
     for name in SCHEDULE_PARTS:
         yield MB_PARTS / name
     yield LINE_PART
@@ -121,6 +116,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
     (folder / "02_credits_form.yaml").write_text(CREDITS_FORM, encoding="utf-8")
+    (folder / "02_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=3):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"),
