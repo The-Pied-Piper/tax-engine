@@ -50,6 +50,7 @@ PART_PATH = (
     / "2025"
     / "bc479_line_7.yaml"
 )
+PARTNER_PART = PART_PATH.with_name("bc479_spouse_or_common_law_partner.yaml")
 KIND = "ca-bc/bc479_threshold_line_7"
 
 HEADER = dedent("""\
@@ -74,7 +75,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
     for number, part in enumerate(
-        (*form_parts("t1_lines_copied_by_provinces"), PART_PATH), start=2
+        (*form_parts("t1_lines_copied_by_provinces"), PARTNER_PART, PART_PATH), start=2
     ):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"), encoding="utf-8"
@@ -117,20 +118,11 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_the_answer_the_two_printed_amounts_and_the_choice() -> None:
-    count = "ca-bc/bc479_spouse_or_common_law_partner_on_december_31"
+def test_the_part_is_the_two_printed_amounts_and_the_choice() -> None:
+    count = "ca-bc/bc479_spouse_or_common_law_partner"
     assert _part() == {
         "form": {"name": "ca-bc/bc479"},
         "capabilities": [
-            {
-                "name": "core/first_record_count",
-                "title": "Spouse or common-law partner on December 31",
-                "consumes": {
-                    "records": "ca/t1_lines_copied_by_provinces."
-                    "spouse_or_common_law_partner_on_december_31_checked"
-                },
-                "produces": {"output": count},
-            },
             {
                 "name": "core/credit_amount",
                 "title": "Printed threshold without a spouse or common-law partner",

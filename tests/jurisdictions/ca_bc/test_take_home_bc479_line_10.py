@@ -42,6 +42,7 @@ D = Decimal
 BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / "2025"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
+    BC_PARTS / "bc479_spouse_or_common_law_partner.yaml",
     BC_PARTS / "bc479_line_10.yaml",
 )
 HEADER = dedent("""\
@@ -97,17 +98,8 @@ def test_line_10_is_75_with_a_partner_and_0_without(
 def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> None:
     part = yaml.safe_load((BC_PARTS / "bc479_line_10.yaml").read_text(encoding="utf-8"))
     claim = "ca-bc/bc479_spouse_credit_claim_line_10"
-    count = "ca-bc/bc479_spouse_credit_partner_on_december_31"
+    count = "ca-bc/bc479_spouse_or_common_law_partner"
     assert part["capabilities"] == [
-        {
-            "name": "core/first_record_count",
-            "title": "Spouse or common-law partner on December 31",
-            "consumes": {
-                "records": "ca/t1_lines_copied_by_provinces."
-                "spouse_or_common_law_partner_on_december_31_checked"
-            },
-            "produces": {"output": count},
-        },
         {
             "name": "core/credit_amount",
             "title": "Printed additional credit for a spouse or common-law partner",

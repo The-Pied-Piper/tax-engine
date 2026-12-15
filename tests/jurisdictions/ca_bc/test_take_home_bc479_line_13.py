@@ -13,8 +13,8 @@ The test composes the T1 employment income form, the real Schedule 8 parts, the 
 taxable income parts, the real line 1 to line 12 parts and the new line 13 part, and types in only
 the salary. The form declaration is made up here, exporting only line 13.
 
-Figures (hand-computed from the printed forms, not a CRA example): line 11 is 75.00 (the spouse
-branch of line 10 is not built) and line 12 is 37.30 / 96.70 at 17,000 / 20,000, so line 13 is 37.70
+Figures (hand-computed from the printed forms, not a CRA example): line 11 is 75.00 (line 10 is
+0.00 without a partner) and line 12 is 37.30 / 96.70 at 17,000 / 20,000, so line 13 is 37.70
 at 17,000 and 0.00 at 20,000 (and every higher salary). At 10,000 line 12 is 0.00, so line 13 is the
 whole 75.00.
 """
