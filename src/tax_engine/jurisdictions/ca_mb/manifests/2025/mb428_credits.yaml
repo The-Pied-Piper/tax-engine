@@ -1,12 +1,16 @@
-# Form MB428 Manitoba Tax 2025 (CRA 5007-c), lines 1 to 57. This part names the form and its
-# exports; line parts carry capabilities. Exports: line 5 (`ca-mb/mb428_bracket_rate_line_5`), the
-# rate of the column line 1 falls in, which the return summary reads for the marginal tax rate;
-# line 8 (`ca-mb/mb428_tax_on_taxable_income_line_8`), which line 58 on the tax form reads; and line
-# 57 (`ca-mb/mb428_non_refundable_credits_line_57`), which line 61 on the tax form reads; and Worksheet
-# MB428's age amount line 4 (`ca-mb/worksheet_mb428_age_amount_line_4`) with the age amount claimed on
-# line 10 before the printed maximum check (`ca-mb/mb428_age_amount_claimed_line_10`), which the return
-# summary reads for the fall of the age amount in the marginal tax rate; and line 16
-# (`ca-mb/mb428_eligible_dependant_amount_line_16`), which MB479 line 13 reads.
+# Form MB428 Manitoba Tax 2025 (CRA 5007-c), lines 1 to 40, the first part of the form. The second
+# part (`ca-mb/mb428_credits_part_2`, lines 41 to 57, same title) reads this part's line 36 as a
+# record list, so that Schedule MB428-A, which line 41 reads, can read lines 13 and 16 from here
+# without a loop. This part names the form and its exports; line parts carry capabilities.
+# Exports: line 5 (`ca-mb/mb428_bracket_rate_line_5`), the rate of the column line 1 falls in,
+# which the return summary reads for the marginal tax rate; line 8
+# (`ca-mb/mb428_tax_on_taxable_income_line_8`), which line 58 on the tax form reads; line 13
+# (`ca-mb/mb428_spouse_amount_line_13`) and line 16 (`ca-mb/mb428_eligible_dependant_amount_line_16`),
+# which Schedule MB428-A lines 2 and 3 and MB479 line 13 read; line 36
+# (`ca-mb/mb428_credits_subtotal_line_36`), which the second part reads for line 42; and Worksheet
+# MB428's age amount line 4 (`ca-mb/worksheet_mb428_age_amount_line_4`) with the age amount claimed
+# on line 10 before the printed maximum check (`ca-mb/mb428_age_amount_claimed_line_10`), which the
+# return summary reads for the fall of the age amount in the marginal tax rate.
 form:
   name: ca-mb/mb428_credits
   title: "Form MB428: Manitoba Tax"
@@ -14,8 +18,9 @@ form:
   exports:
     - ca-mb/mb428_bracket_rate_line_5
     - ca-mb/mb428_tax_on_taxable_income_line_8
-    - ca-mb/mb428_non_refundable_credits_line_57
     - ca-mb/worksheet_mb428_age_amount_line_4
     - ca-mb/mb428_age_amount_claimed_line_10
+    - ca-mb/mb428_spouse_amount_line_13
     - ca-mb/mb428_eligible_dependant_amount_line_16
+    - ca-mb/mb428_credits_subtotal_line_36
 capabilities: []

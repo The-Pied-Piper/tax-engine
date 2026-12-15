@@ -21,6 +21,12 @@ from tax_engine.domain.unit import UnitRegistry
 
 MB428_LINE_16_STUB = Path(__file__).parent / "mb428_line_16_stub.yaml"
 """A stand-in for the MB428 credits form that exports line 16, for tests of MB479 alone."""
+MB428_LINES_13_AND_16_STUB = Path(__file__).parent / "mb428_lines_13_and_16_stub.yaml"
+"""A stand-in for the first part of the MB428 credits form that exports lines 13 and 16, for tests
+of Schedule MB428-A alone."""
+MB479_COUNTS_STUB = Path(__file__).parent / "mb479_counts_stub.yaml"
+"""A stand-in for MB479 that exports only the three counts of lines 14 to 16, for tests of Schedule
+MB428-A alone."""
 
 
 @cache

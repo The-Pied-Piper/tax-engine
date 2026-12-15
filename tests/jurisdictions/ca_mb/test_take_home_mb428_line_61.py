@@ -2,19 +2,21 @@
 
 Form text (Form MB428, CRA 5007-c):
 "Line 61: Manitoba non-refundable tax credits from line 57 ^" (Part C, the credits). Line 61 is a
-copy of line 57, which sits on the other form `ca-mb/mb428_credits` (lines 1 to 57), so its one
-step is a `core/record_total` over that form's line 57 export, read as a record list (another form
-reads an export only as a record list). There is one table, so there is no choice between two lines
-and no blank.
+copy of line 57, which sits on the other form `ca-mb/mb428_credits_part_2` (lines 41 to 57), so its
+one step is a `core/record_total` over that form's line 57 export, read as a record list (another
+form reads an export only as a record list). There is one table, so there is no choice between two
+lines and no blank.
 
 The test composes the T1 employment income form, the real Schedule 8, T2204 and T1 taxable income
 parts, the real parts of Worksheet MB428 lines 1 to 9, Schedule MB428-A lines 1 to 12, MB428 lines
-9, 18, 19, 21, 28, 29, 33, 36, 41, 42 and 51 of `ca-mb/mb428_credits`, the line 31, line 50 and line
-56 input parts, the real `mb428_credits_line_53.yaml` and `mb428_credits_line_57.yaml`, and the new
-`mb428_line_61.yaml`, and types in only the salary. The header and the form declarations are made up
-here: the credits form exports only line 57, and `ca-mb/mb428` exports only line 61. The figures are
-line 57 as the engine produces it with line 56 blank (the line 57 test, hand-computed from the
-printed forms, not a CRA example): 1,883.15 / 1,858.10 / 2,176.12 / 2,183.07.
+9, 18, 19, 21, 28, 29, 33 and 36 of `ca-mb/mb428_credits` and lines 41, 42 and 51 of
+`ca-mb/mb428_credits_part_2`, the line 31, line 50 and line 56 input parts, the real
+`mb428_credits_line_53.yaml` and `mb428_credits_line_57.yaml`, and the new `mb428_line_61.yaml`, and
+types in only the salary. The header and the form declarations are made up here: the first part of
+the credits form exports lines 13, 16 and 36, the second part only line 57, and `ca-mb/mb428`
+exports only line 61. The figures are line 57 as the engine produces it with line 56 blank (the line
+57 test, hand-computed from the printed forms, not a CRA example): 1,883.15 / 1,858.10 / 2,176.12 /
+2,183.07.
 """
 
 from __future__ import annotations
@@ -44,6 +46,7 @@ from tax_engine.domain.trace import RecordTotalLine
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
+from tests.jurisdictions.ca_mb.mb428_a_support import MB479_COUNTS_FORM, SCHEDULE_PARTS
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
     manitoba_kinds,
@@ -68,6 +71,7 @@ LINE_56_PARTS = tuple(
 )
 FORM_NAME = "ca-mb/mb428"
 CREDITS_FORM_NAME = "ca-mb/mb428_credits"
+CREDITS_PART_2_FORM_NAME = "ca-mb/mb428_credits_part_2"
 LINE_57 = "ca-mb/mb428_non_refundable_credits_line_57"
 IDENTIFIER = "ca-mb/mb428_non_refundable_credits_line_61"
 TITLE = "Manitoba non-refundable tax credits"
@@ -105,14 +109,6 @@ CREDIT_PARTS = (
     "mb428_credits_line_49.yaml",
     "mb428_credits_line_50.yaml",
     "mb428_credits_line_51.yaml",
-)
-SCHEDULE_PARTS = (
-    "mb428_a_line_1.yaml",
-    "mb428_a_line_4.yaml",
-    "mb428_a_line_10.yaml",
-    "mb428_a_line_11.yaml",
-    "mb428_a_line_11_product.yaml",
-    "mb428_a_line_12.yaml",
 )
 WORKSHEET_PARTS = (
     "worksheet_mb428_line_1.yaml",
@@ -167,6 +163,17 @@ CREDITS_FORM = dedent(f"""\
       name: {CREDITS_FORM_NAME}
       required: true
       exports:
+        - ca-mb/mb428_spouse_amount_line_13
+        - ca-mb/mb428_eligible_dependant_amount_line_16
+        - ca-mb/mb428_credits_subtotal_line_36
+    capabilities: []
+    """)
+# The second part of the form, test-local: lines 41 to 57 are composed, so it exports only line 57.
+CREDITS_PART_2_FORM = dedent(f"""\
+    form:
+      name: {CREDITS_PART_2_FORM_NAME}
+      required: true
+      exports:
         - {LINE_57}
     capabilities: []
     """)
@@ -215,6 +222,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "01_form.yaml").write_text(WORKSHEET_FORM, encoding="utf-8")
     (folder / "02_schedule_form.yaml").write_text(SCHEDULE_FORM, encoding="utf-8")
     (folder / "03_credits_form.yaml").write_text(CREDITS_FORM, encoding="utf-8")
+    (folder / "03_credits_part_2_form.yaml").write_text(CREDITS_PART_2_FORM, encoding="utf-8")
+    (folder / "03_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
     (folder / "04_form.yaml").write_text(FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=5):
         (folder / f"{number:02d}_{part.name}").write_text(
@@ -249,7 +258,7 @@ def _line(sheet: Worksheet, identifier: str) -> Decimal:
 def test_line_61_is_line_57_read_across_the_forms(
     tmp_path: Path, salary: str, expected: str
 ) -> None:
-    line_57 = _line(_sheet(tmp_path, CREDITS_FORM_NAME, salary), LINE_57)
+    line_57 = _line(_sheet(tmp_path, CREDITS_PART_2_FORM_NAME, salary), LINE_57)
     line_61 = _line(_sheet(tmp_path / "other", FORM_NAME, salary), IDENTIFIER)
 
     assert line_57 == line_61 == D(expected)
@@ -305,7 +314,7 @@ def test_the_part_is_one_titled_record_total_over_the_credits_form_line_57_expor
         "title": TITLE,
         "reference": "61",
         "unit": "ca/cad",
-        "consumes": {"records": "ca-mb/mb428_credits.mb428_non_refundable_credits_line_57"},
+        "consumes": {"records": "ca-mb/mb428_credits_part_2.mb428_non_refundable_credits_line_57"},
         "produces": {"output": IDENTIFIER},
     }
 

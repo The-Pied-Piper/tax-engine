@@ -1414,10 +1414,6 @@
     "lines": 21
    },
    {
-    "form": "ca-mb/mb428_a",
-    "lines": 9
-   },
-   {
     "form": "ca-mb/worksheet_mb428",
     "lines": 9
    },
@@ -1447,11 +1443,19 @@
    },
    {
     "form": "ca-mb/mb428_credits",
-    "lines": 57
+    "lines": 40
    },
    {
     "form": "ca-mb/mb479",
     "lines": 134
+   },
+   {
+    "form": "ca-mb/mb428_a",
+    "lines": 30
+   },
+   {
+    "form": "ca-mb/mb428_credits_part_2",
+    "lines": 18
    },
    {
     "form": "ca/t691",
@@ -1478,7 +1482,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "43e05aff99b76dfde215fdfd0da5e95420490dcd5d15e8101514513f9f4a30b5"
+  "trace_sha256": "38b0e0f32d439a469868e763fc4e200441f1f3f08b53e5f810965f12c71df5b3"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1640,10 +1644,6 @@
     "lines": 21
    },
    {
-    "form": "ca-mb/mb428_a",
-    "lines": 9
-   },
-   {
     "form": "ca-mb/worksheet_mb428",
     "lines": 9
    },
@@ -1673,11 +1673,19 @@
    },
    {
     "form": "ca-mb/mb428_credits",
-    "lines": 57
+    "lines": 40
    },
    {
     "form": "ca-mb/mb479",
     "lines": 134
+   },
+   {
+    "form": "ca-mb/mb428_a",
+    "lines": 30
+   },
+   {
+    "form": "ca-mb/mb428_credits_part_2",
+    "lines": 18
    },
    {
     "form": "ca/t691",
@@ -1704,7 +1712,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "176c2f826f87f7a9ad6c71cf95e011e11a293f5b021165bf30fb92c1617eb92e"
+  "trace_sha256": "78d7b2c5ceb945feaeeb8b39841aeb5892fff065c803be2b9af9f29a32dec314"
  },
  {
   "jurisdiction": "CA-MB",

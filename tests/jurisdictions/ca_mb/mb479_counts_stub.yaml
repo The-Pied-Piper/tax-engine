@@ -1,0 +1,11 @@
+# A stand-in for the MB479 form in tests of Schedule MB428-A alone: it exports the three counts of
+# lines 14, 15 and 16, which Schedule MB428-A lines 7, 8 and 9 read across the forms. The counts are
+# the real inputs of the lines' own parts, composed beside this stand-in.
+form:
+  name: ca-mb/mb479
+  required: true
+  exports:
+    - ca-mb/mb479_disability_claims_number_line_14
+    - ca-mb/mb479_disabled_dependants_number_line_15
+    - ca-mb/mb479_dependent_children_number_line_16
+capabilities: []

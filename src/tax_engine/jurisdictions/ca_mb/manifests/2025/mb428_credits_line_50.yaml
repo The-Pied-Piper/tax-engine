@@ -3,7 +3,7 @@
 # medical expenses for other dependants (mb428_credits_line_49.yaml), 0.00 for a salary-only caller.
 # Line 50 adds them with core/sum, in line order, and line 51 reads it.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/sum
     title: "Medical expenses"

@@ -3,6 +3,9 @@
 Form text (Form MB428, Manitoba Tax, CRA 5007-c-25e.txt, read 2026-11-17): "Line 42: Add lines 36
 to 41. = ^". Lines 37 to 40 are blank optional inputs for a salary-only filer and are skipped, so
 line 42 is one core/sum over line 36 and line 41, as Alberta's line 43 skips lines 40 and 42.
+Line 36 is on the first part of the form (`ca-mb/mb428_credits`, lines 1 to 40) and line 42 on the
+second (`ca-mb/mb428_credits_part_2`), so the first step is a core/record_total over the first
+part's line 36 export.
 
 The test composes the T1 employment income form, the real Schedule 8, T2204 and T1 taxable income
 parts, the real parts of Worksheet MB428 lines 1 to 9, the real parts of lines 9, 18, 19, 21, 28,
@@ -39,6 +42,11 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
+from tests.jurisdictions.ca_mb.mb428_a_support import (
+    CREDITS_PART_1_FORM,
+    MB479_COUNTS_FORM,
+    SCHEDULE_PARTS,
+)
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
     manitoba_kinds,
@@ -54,7 +62,8 @@ LINE_PART = MB_PARTS / "mb428_credits_line_42.yaml"
 IDENTIFIER = "ca-mb/mb428_credits_subtotal_line_42"
 LINE_36 = "ca-mb/mb428_credits_subtotal_line_36"
 LINE_41 = "ca-mb/mb428_family_tax_benefit_line_41"
-FORM_NAME = "ca-mb/mb428_credits"
+LINE_36_COPY = "ca-mb/mb428_credits_from_line_36_line_42"
+FORM_NAME = "ca-mb/mb428_credits_part_2"
 CREDIT_PARTS = (
     "mb428_credits_line_9.yaml",
     "mb428_credits_line_10_worksheet_lines_1_to_3.yaml",
@@ -76,14 +85,6 @@ CREDIT_PARTS = (
     "mb428_credits_line_33.yaml",
     "mb428_credits_line_36.yaml",
     "mb428_credits_line_41.yaml",
-)
-SCHEDULE_PARTS = (
-    "mb428_a_line_1.yaml",
-    "mb428_a_line_4.yaml",
-    "mb428_a_line_10.yaml",
-    "mb428_a_line_11.yaml",
-    "mb428_a_line_11_product.yaml",
-    "mb428_a_line_12.yaml",
 )
 WORKSHEET_PARTS = (
     "worksheet_mb428_line_1.yaml",
@@ -135,7 +136,7 @@ SCHEDULE_FORM = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-mb/mb428_credits
+      name: ca-mb/mb428_credits_part_2
       required: true
       exports:
         - ca-mb/mb428_credits_subtotal_line_42
@@ -173,6 +174,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "01_form.yaml").write_text(WORKSHEET_FORM, encoding="utf-8")
     (folder / "02_schedule_form.yaml").write_text(SCHEDULE_FORM, encoding="utf-8")
     (folder / "03_credits_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "03_credits_part_1_form.yaml").write_text(CREDITS_PART_1_FORM, encoding="utf-8")
+    (folder / "03_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=4):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"),
@@ -216,28 +219,28 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_names_the_form_and_has_one_sum_step_like_alberta_line_43() -> None:
+def test_the_part_reads_line_36_from_the_first_part_of_the_form_then_sums() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM_NAME}
-    (step,) = part["capabilities"]
-    assert list(step) == [
-        "name",
-        "reference",
-        "unit",
-        "params",
-        "consumes",
-        "produces",
+    assert part["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Credits subtotal from line 36",
+            "unit": "ca/cad",
+            "consumes": {"records": "ca-mb/mb428_credits.mb428_credits_subtotal_line_36"},
+            "produces": {"output": LINE_36_COPY},
+        },
+        {
+            "name": "core/sum",
+            "reference": "42",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-mb/cent_rounding"},
+            "consumes": {"parts": [LINE_36_COPY, LINE_41]},
+            "produces": {"output": IDENTIFIER},
+        },
     ]
-    assert step == {
-        "name": "core/sum",
-        "reference": "42",
-        "unit": "ca/cad",
-        "params": {"rounding": "ca-mb/cent_rounding"},
-        "consumes": {"parts": [LINE_36, LINE_41]},
-        "produces": {"output": IDENTIFIER},
-    }
 
 
 def test_line_42_is_a_registered_non_negative_decimal_amount_kind() -> None:
