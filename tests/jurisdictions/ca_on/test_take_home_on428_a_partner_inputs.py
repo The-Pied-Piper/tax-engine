@@ -36,35 +36,62 @@ MANIFESTS = (
 )
 
 INPUTS = [
-    ("22", "lift_spouse_uccb_repayment_line_22", LIFT_SPOUSE_UCCB_REPAYMENT_LINE_22),
-    ("23", "lift_spouse_rdsp_repayment_line_23", LIFT_SPOUSE_RDSP_REPAYMENT_LINE_23),
-    ("25", "lift_spouse_uccb_income_line_25", LIFT_SPOUSE_UCCB_INCOME_LINE_25),
-    ("26", "lift_spouse_rdsp_income_line_26", LIFT_SPOUSE_RDSP_INCOME_LINE_26),
+    (
+        "22",
+        LIFT_SPOUSE_UCCB_REPAYMENT_LINE_22,
+        "Spouse or common-law partner's UCCB repayment",
+        "Amount from line 21300 of your spouse's or common-law partner's return",
+    ),
+    (
+        "23",
+        LIFT_SPOUSE_RDSP_REPAYMENT_LINE_23,
+        "Spouse or common-law partner's RDSP income repayment",
+        "Amount of RDSP income repayment included on line 23200 of your spouse's or "
+        "common-law partner's return",
+    ),
+    (
+        "25",
+        LIFT_SPOUSE_UCCB_INCOME_LINE_25,
+        "Spouse or common-law partner's UCCB income",
+        "Amount from line 11700 of your spouse's or common-law partner's return",
+    ),
+    (
+        "26",
+        LIFT_SPOUSE_RDSP_INCOME_LINE_26,
+        "Spouse or common-law partner's RDSP income",
+        "Amount of RDSP income included on line 12500 of your spouse's or common-law partner's "
+        "return",
+    ),
 ]
 
 
-@pytest.mark.parametrize(("line", "name", "constant"), INPUTS)
+@pytest.mark.parametrize(("line", "kind", "title", "basis"), INPUTS)
 def test_the_part_declares_only_the_one_optional_whole_cent_input(
-    line: str, name: str, constant: AmountKind
+    line: str, kind: AmountKind, title: str, basis: str
 ) -> None:
     part = yaml.safe_load((MANIFESTS / f"on428_a_line_{line}_input.yaml").read_text("utf-8"))
 
-    assert part["form"] == {"name": "ca-on/on428_a"}
-    (declared,) = part["inputs"]
-    assert declared["name"] == f"ca-on/{name}"
-    assert declared["reference"] == line
-    assert declared["unit"] == "ca/cad"
-    assert declared["required"] is False
-    assert declared["default"] is None
-    assert declared["whole_cents"] is True
+    assert part == {
+        "form": {"name": "ca-on/on428_a"},
+        "inputs": [
+            {
+                "name": kind.identifier,
+                "title": title,
+                "reference": line,
+                "unit": "ca/cad",
+                "required": False,
+                "default": None,
+                "whole_cents": True,
+                "basis": f"Line {line}: {basis}",
+            }
+        ],
+    }
 
 
-@pytest.mark.parametrize(("line", "name", "constant"), INPUTS)
+@pytest.mark.parametrize(("line", "kind", "title", "basis"), INPUTS)
 def test_the_kind_is_a_registered_non_negative_amount_kind(
-    line: str, name: str, constant: AmountKind
+    line: str, kind: AmountKind, title: str, basis: str
 ) -> None:
-    kind = bundled_kinds().kind(f"ca-on/{name}")
-
-    assert kind is constant
+    assert bundled_kinds().kind(kind.identifier) is kind
     assert isinstance(kind, AmountKind)
     assert non_negative(kind)
