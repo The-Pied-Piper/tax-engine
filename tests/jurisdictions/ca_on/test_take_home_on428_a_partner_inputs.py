@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+import tax_engine.jurisdictions.ca_on
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_on.catalog import (
     LIFT_SPOUSE_RDSP_INCOME_LINE_26,
@@ -25,15 +26,7 @@ from tax_engine.jurisdictions.ca_on.catalog import (
 )
 from tests.kinds import bundled_kinds, non_negative
 
-MANIFESTS = (
-    Path(__file__).parents[3]
-    / "src"
-    / "tax_engine"
-    / "jurisdictions"
-    / "ca_on"
-    / "manifests"
-    / "2025"
-)
+MANIFESTS = Path(tax_engine.jurisdictions.ca_on.__file__).parent / "manifests" / "2025"
 
 INPUTS = [
     (
