@@ -2,7 +2,7 @@
 
 Form text (Form BC479, CRA 5010-TC): "Line 10 and line 60350: Additional credit for your spouse or
 common-law partner Claim $75". The T1's one yes or no answer for a partner on December 31 (1 or 0,
-a blank read as 0) is read once (by line 7's part) and the printed $75 is claimed by it: 75.00 with
+a blank read as 0) is read and the printed $75 is claimed by it: 75.00 with
 a partner, 0.00 without.
 """
 
@@ -13,6 +13,7 @@ from pathlib import Path
 from textwrap import dedent
 
 import pytest
+import yaml
 
 import tax_engine.jurisdictions.ca_bc
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
@@ -41,7 +42,6 @@ D = Decimal
 BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / "2025"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
-    BC_PARTS / "bc479_line_7.yaml",
     BC_PARTS / "bc479_line_10.yaml",
 )
 HEADER = dedent("""\
@@ -57,7 +57,6 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-bc/bc479_spouse_credit_line_10
-        - ca-bc/bc479_threshold_line_7
     """)
 
 
@@ -96,11 +95,19 @@ def test_line_10_is_75_with_a_partner_and_0_without(
 
 
 def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> None:
-    import yaml
-
     part = yaml.safe_load((BC_PARTS / "bc479_line_10.yaml").read_text(encoding="utf-8"))
     claim = "ca-bc/bc479_spouse_credit_claim_line_10"
+    count = "ca-bc/bc479_spouse_credit_partner_on_december_31"
     assert part["capabilities"] == [
+        {
+            "name": "core/first_record_count",
+            "title": "Spouse or common-law partner on December 31",
+            "consumes": {
+                "records": "ca/t1_lines_copied_by_provinces."
+                "spouse_or_common_law_partner_on_december_31_checked"
+            },
+            "produces": {"output": count},
+        },
         {
             "name": "core/credit_amount",
             "title": "Printed additional credit for a spouse or common-law partner",
@@ -116,7 +123,7 @@ def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> Non
             "params": {"rounding": "ca-bc/cent_rounding"},
             "consumes": {
                 "amount": claim,
-                "count": "ca-bc/bc479_spouse_or_common_law_partner_on_december_31",
+                "count": count,
             },
             "produces": {"output": "ca-bc/bc479_spouse_credit_line_10"},
         },

@@ -711,9 +711,16 @@ BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6 = AmountKind.declare(
 BC479_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
     CATALOG, "bc479_spouse_or_common_law_partner_on_december_31", non_negative=True
 )
-"""Spouse or common-law partner on December 31, as Form BC479 lines 7 and 10 read it: the T1's
+"""Spouse or common-law partner on December 31, as Form BC479 line 7 reads it: the T1's
 `ca/spouse_or_common_law_partner_on_december_31_checked`, taken from the export of
 `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, a blank answer read as 0."""
+
+BC479_SPOUSE_CREDIT_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "bc479_spouse_credit_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, as Form BC479 line 10 reads it: the same T1 answer
+as line 7, taken from the export of `ca/t1_lines_copied_by_provinces` by
+`core/first_record_count`."""
 
 BC479_THRESHOLD_WITHOUT_SPOUSE = AmountKind.declare(
     CATALOG, "bc479_threshold_without_spouse", non_negative=True

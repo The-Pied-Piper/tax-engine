@@ -32,12 +32,10 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
-LINES = (
-    "bc479_threshold_line_7",
-    "bc479_spouse_credit_line_10",
-    "bc479_credit_before_reduction_line_11",
-    "bc479_sales_tax_credit_line_13",
-)
+LINE_7 = "ca-bc/bc479_threshold_line_7"
+LINE_10 = "ca-bc/bc479_spouse_credit_line_10"
+LINE_11 = "ca-bc/bc479_credit_before_reduction_line_11"
+LINE_13 = "ca-bc/bc479_sales_tax_credit_line_13"
 
 
 def _figures(year: int, salary: str, partner: int) -> tuple[Decimal, ...]:
@@ -52,11 +50,11 @@ def _figures(year: int, salary: str, partner: int) -> tuple[Decimal, ...]:
         )
     )
     (sheet,) = worksheets["ca-bc/bc479"]
-    return tuple(_figure(sheet, name) for name in LINES)
+    return tuple(_figure(sheet, name) for name in (LINE_7, LINE_10, LINE_11, LINE_13))
 
 
 def _figure(sheet: Worksheet, name: str) -> Decimal:
-    kind = artifact_kinds().kind(f"ca-bc/{name}")
+    kind = artifact_kinds().kind(name)
     assert isinstance(kind, AmountKind)
     return sheet.get(kind).value
 

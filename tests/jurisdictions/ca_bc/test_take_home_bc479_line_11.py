@@ -52,7 +52,6 @@ BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / 
 LINE_PART = BC_PARTS / "bc479_line_11.yaml"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
-    BC_PARTS / "bc479_line_7.yaml",
     BC_PARTS / "bc479_line_9.yaml",
     BC_PARTS / "bc479_line_10.yaml",
     LINE_PART,
@@ -71,7 +70,6 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-bc/bc479_credit_before_reduction_line_11
-        - ca-bc/bc479_threshold_line_7
     """)
 
 SALARIES = ["17000", "200000"]
