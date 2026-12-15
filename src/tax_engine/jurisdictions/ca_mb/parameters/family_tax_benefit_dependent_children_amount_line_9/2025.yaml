@@ -1,0 +1,8 @@
+# Schedule MB428-A line 9, 2025 (CRA 5007-A): "Number of dependent children Line 60760 multiplied by $2,752". The printed figure is claimed whole, so it takes the credit kind. The line is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-mb/family_tax_benefit_dependent_children_amount_line_9
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "2752"

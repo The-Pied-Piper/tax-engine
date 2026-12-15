@@ -59,7 +59,7 @@ def _credits(
         artifacts.append(Artifact(mb.WORKSHEET_MB428_OTHER_DEPENDANTS, columns))
     (sheet,) = build_tax_computation().compute(
         TaxCalculationRequest(MANITOBA, 2025, tuple(artifacts))
-    )["ca-mb/mb428_credits"]
+    )["ca-mb/mb428_credits_part_2"]
     return sheet
 
 

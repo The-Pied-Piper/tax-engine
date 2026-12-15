@@ -41,6 +41,11 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
+from tests.jurisdictions.ca_mb.mb428_a_support import (
+    CREDITS_PART_1_FORM,
+    MB479_COUNTS_FORM,
+    SCHEDULE_PARTS,
+)
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
     manitoba_kinds,
@@ -57,7 +62,7 @@ IDENTIFIER = "ca-mb/mb428_credits_total_line_51"
 LINE_42 = "ca-mb/mb428_credits_subtotal_line_42"
 LINE_50 = "ca-mb/mb428_medical_expenses_line_50"
 LINE_49 = "ca-mb/mb428_other_dependants_medical_expenses_line_49"
-FORM_NAME = "ca-mb/mb428_credits"
+FORM_NAME = "ca-mb/mb428_credits_part_2"
 CREDIT_PARTS = (
     "mb428_credits_line_9.yaml",
     "mb428_credits_line_10_worksheet_lines_1_to_3.yaml",
@@ -91,14 +96,6 @@ CREDIT_PARTS = (
     "worksheet_mb428_other_dependants_total.yaml",
     "mb428_credits_line_49.yaml",
     "mb428_credits_line_50.yaml",
-)
-SCHEDULE_PARTS = (
-    "mb428_a_line_1.yaml",
-    "mb428_a_line_4.yaml",
-    "mb428_a_line_10.yaml",
-    "mb428_a_line_11.yaml",
-    "mb428_a_line_11_product.yaml",
-    "mb428_a_line_12.yaml",
 )
 WORKSHEET_PARTS = (
     "worksheet_mb428_line_1.yaml",
@@ -150,7 +147,7 @@ SCHEDULE_FORM = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-mb/mb428_credits
+      name: ca-mb/mb428_credits_part_2
       required: true
       exports:
         - ca-mb/mb428_credits_total_line_51
@@ -188,6 +185,8 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "01_form.yaml").write_text(WORKSHEET_FORM, encoding="utf-8")
     (folder / "02_schedule_form.yaml").write_text(SCHEDULE_FORM, encoding="utf-8")
     (folder / "03_credits_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "03_credits_part_1_form.yaml").write_text(CREDITS_PART_1_FORM, encoding="utf-8")
+    (folder / "03_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=4):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"),

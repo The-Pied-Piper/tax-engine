@@ -62,7 +62,9 @@ def test_the_dependant_amount_reaches_line_18_and_the_manitoba_credits(
     dependant: str, line_16: str, line_18: str, line_57: str
 ) -> None:
     kinds = artifact_kinds()
-    (mb428,) = _sheets("70000", dependant)["ca-mb/mb428_credits"]
+    sheets = _sheets("70000", dependant)
+    (mb428,) = sheets["ca-mb/mb428_credits"]
+    (part_2,) = sheets["ca-mb/mb428_credits_part_2"]
 
     assert mb428.get(kinds.kind("ca-mb/mb428_eligible_dependant_net_income_line_15")).value == D(
         dependant
@@ -71,7 +73,7 @@ def test_the_dependant_amount_reaches_line_18_and_the_manitoba_credits(
         line_16
     )
     assert mb428.get(kinds.kind("ca-mb/mb428_credits_subtotal_line_18")).value == D(line_18)
-    assert mb428.get(kinds.kind("ca-mb/mb428_non_refundable_credits_line_57")).value == D(line_57)
+    assert part_2.get(kinds.kind("ca-mb/mb428_non_refundable_credits_line_57")).value == D(line_57)
 
 
 def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_moves() -> None:

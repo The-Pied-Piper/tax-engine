@@ -1,0 +1,11 @@
+# Form MB428 Manitoba Tax 2025 (CRA 5007-c), lines 41 to 57, the second part of the form. The first
+# part (`ca-mb/mb428_credits`, lines 1 to 40, same title) is read as a record list by line 42 (its
+# line 36 export). This part names the form and its export; line parts carry capabilities. Export:
+# line 57 (`ca-mb/mb428_non_refundable_credits_line_57`), which line 61 on the tax form reads.
+form:
+  name: ca-mb/mb428_credits_part_2
+  title: "Form MB428: Manitoba Tax"
+  required: true
+  exports:
+    - ca-mb/mb428_non_refundable_credits_line_57
+capabilities: []

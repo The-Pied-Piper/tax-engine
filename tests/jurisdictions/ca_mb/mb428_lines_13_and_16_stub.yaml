@@ -1,0 +1,25 @@
+# A stand-in for the first part of the MB428 credits form in tests of Schedule MB428-A alone: it
+# exports line 13 (the spouse or common-law partner amount) and line 16 (the amount for an eligible
+# dependant), which Schedule MB428-A lines 2 and 3 read across the forms, and takes each as an
+# optional input, blank when left out.
+form:
+  name: ca-mb/mb428_credits
+  required: true
+  exports:
+    - ca-mb/mb428_spouse_amount_line_13
+    - ca-mb/mb428_eligible_dependant_amount_line_16
+inputs:
+  - name: ca-mb/mb428_spouse_amount_line_13
+    title: "Spouse or common-law partner amount"
+    reference: "13"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 13 and line 58120: Line 11 minus line 12 (if negative, enter \"0\")"
+  - name: ca-mb/mb428_eligible_dependant_amount_line_16
+    title: "Amount for an eligible dependant"
+    reference: "16"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Line 16 and line 58160: Line 14 minus line 15 (if negative, enter \"0\")"
