@@ -1,0 +1,11 @@
+# Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 42: "If you had a spouse on December 31,
+# 2025, and you had a dependent child (see line 447 in the guide for the definition), enter $4,220. If
+# you had more than one dependent child, enter $8,120." The figure for you had a dependent child is the printed $4,220, taken as
+# printed and claimed whole. Half-up to the cent changes nothing.
+family: ca-qc/schedule_k_line_42_one_child_amount
+tax_year: 2025
+kind: credit
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A
+rounding: {increment: "0.01", mode: half_up}
+amount: "4220"

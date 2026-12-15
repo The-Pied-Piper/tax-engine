@@ -3,8 +3,7 @@
 # one dependent child, enter $16,570." (Revenu Quebec TP-1.D.K-V (2025-12), Part A). The form asks
 # whether the filer had a dependent child and whether more than one, so the input is the number of
 # dependent children, a count; line 44 (`tp1_schedule_k_line_44.yaml`) reads a blank as 0. Line 42, for
-# a filer with a spouse, has no step: line 41 prints the figure of a filer without a spouse (owner
-# ruling, 19 Nov 2026, spouse lines left out of the take-home).
+# a filer with a spouse, reads the same input (`tp1_schedule_k_line_42.yaml`).
 form:
   name: ca-qc/tp1_schedule_k
 inputs:
