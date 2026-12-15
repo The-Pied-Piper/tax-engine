@@ -43,6 +43,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.mb428_a_support import (
     CREDITS_PART_1_FORM,
+    MB428_S2_FORM,
     MB479_COUNTS_FORM,
     SCHEDULE_PARTS,
 )
@@ -85,6 +86,7 @@ CREDIT_PARTS = (
     "mb428_credits_line_36.yaml",
     "mb428_credits_line_41.yaml",
     "mb428_credits_line_42.yaml",
+    "mb428_credits_line_40.yaml",
     "mb428_credits_line_43.yaml",
     "mb428_credits_line_44.yaml",
     "mb428_credits_line_46.yaml",
@@ -187,6 +189,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     (folder / "03_credits_form.yaml").write_text(FORM, encoding="utf-8")
     (folder / "03_credits_part_1_form.yaml").write_text(CREDITS_PART_1_FORM, encoding="utf-8")
     (folder / "03_mb479_counts_form.yaml").write_text(MB479_COUNTS_FORM, encoding="utf-8")
+    (folder / "03_mb428_s2_form.yaml").write_text(MB428_S2_FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=4):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"),

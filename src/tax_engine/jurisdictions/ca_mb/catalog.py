@@ -836,6 +836,148 @@ MB428_CPP_EI_AND_OTHER_LINE_28 = AmountKind.declare(
 """CPP, EI and other credit amounts subtotal, MB428 line 28 "Line 28: Add lines 19 to 27. = ^": the
 sum of lines 19 and 21. Lines 20 and 22 to 27 are not built: a salary-only filer has none."""
 
+MB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_40 = AmountKind.declare(
+    CATALOG, "mb428_amounts_transferred_from_spouse_line_40", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, MB428 line 40 and line 58640 "Line 40
+and line 58640: Amounts transferred from your spouse or common-law partner (attach Schedule
+MB(S2))": a record total of Schedule MB(S2) line 12, 0 when no spouse figures are given."""
+
+MB428_AMOUNTS_TRANSFERRED_FROM_LINE_40_LINE_42 = AmountKind.declare(
+    CATALOG, "mb428_amounts_transferred_from_line_40_line_42", non_negative=True
+)
+"""Amounts transferred from a spouse copied to MB428 line 42 "Line 42: Add lines 36 to 41. = ^" (the
+form's second part reads line 40 of its first part)."""
+
+MB428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "mb428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule MB(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+MB428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule MB(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form MB428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+MB428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "mb428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule MB(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form MB428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form MB428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 "(maximum $1,000)": the printed maximum, from the
+`ca-mb/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form MB428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+MB428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule MB(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form MB428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+MB428_S2_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "mb428_s2_tuition_amount_line_4", non_negative=True
+)
+"""Schedule MB(S2) line 4 and line 59090 "Enter the provincial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition and education amounts, an input read as 0 when left
+out."""
+
+MB428_S2_TRANSFERABLE_AMOUNTS_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_s2_transferable_amounts_line_5", non_negative=True
+)
+"""Schedule MB(S2) line 5 "Add lines 1 to 4.": the spouse's age amount, pension income amount (after
+its maximum check), disability amount and tuition and education amounts."""
+
+MB428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_s2_transferable_amounts_checked_line_5", non_negative=True
+)
+"""Schedule MB(S2) line 5, passed on unchanged once their line 26000 or their Form MB428 line 8 is
+given: line 5 above 0 with both left out is refused. Not a line of the form."""
+
+MB428_S2_SPOUSE_TAXABLE_INCOME_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_taxable_income_line_6_input", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$47,000 or less": their taxable income, an input read as blank when left out."""
+
+MB428_S2_SPOUSE_TAX_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_tax_line_6_input", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Amount from line 8 of their Form MB428 divided by 10.8%": their line 8,
+an input read as blank when left out."""
+
+MB428_S2_SPOUSE_INCOME_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_income_line_6", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$47,000 or less. If it is more than $47,000, enter the result of the following calculation: Amount
+from line 8 of their Form MB428 divided by 10.8%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+MB428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_7_input", non_negative=True)
+"""Schedule MB(S2) line 7 "Amount from line 58040 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_8_input", non_negative=True)
+"""Schedule MB(S2) line 8 "Amount from line 28 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_9_input", non_negative=True)
+"""Schedule MB(S2) line 9 "Amount from line 58560 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_7_checked", non_negative=True)
+"""Schedule MB(S2) line 7, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_8_checked", non_negative=True)
+"""Schedule MB(S2) line 8, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_9_checked", non_negative=True)
+"""Schedule MB(S2) line 9, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_DEDUCTIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "mb428_s2_deductions_line_10", non_negative=True
+)
+"""Schedule MB(S2) line 10 "Add lines 7 to 9.": the sum of lines 7, 8 and 9."""
+
+MB428_S2_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "mb428_s2_adjusted_income_line_11", non_negative=True
+)
+"""Schedule MB(S2) line 11 and line 59120 "Line 6 minus line 10 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+MB428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "mb428_s2_amounts_transferred_line_12", non_negative=True
+)
+"""Schedule MB(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
+58640 of your Form MB428": the amounts transferred from the spouse, not below zero; the form's
+export, read by MB428 line 40."""
+
 MB428_FAMILY_TAX_BENEFIT_LINE_41 = AmountKind.declare(
     CATALOG, "mb428_family_tax_benefit_line_41", non_negative=True
 )
@@ -871,9 +1013,9 @@ part reads line 36 of its first part)."""
 MB428_CREDITS_SUBTOTAL_LINE_42 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_42", non_negative=True
 )
-"""Credits subtotal, MB428 line 42 "Line 42: Add lines 36 to 41. = ^": the sum of line 36 and the
-line 41 family tax benefit; lines 37 to 40, the optional student loan, tuition and transfer amounts,
-are left blank and not built."""
+"""Credits subtotal, MB428 line 42 "Line 42: Add lines 36 to 41. = ^": the sum of line 36, the
+line 40 amounts transferred from a spouse and the line 41 family tax benefit; lines 37 to 39, the
+optional student loan and tuition amounts, are left blank and not built."""
 
 MB428_CREDITS_TOTAL_LINE_51 = AmountKind.declare(
     CATALOG, "mb428_credits_total_line_51", non_negative=True

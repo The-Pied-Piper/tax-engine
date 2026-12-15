@@ -1,0 +1,22 @@
+# The spouse or common-law partner aged 65 or older at the end of the tax year, worked out once from
+# their checked year of birth (`ca/partner_birth_year_checked`), as the filer's own flag is worked out
+# (`t1_lines_copied_by_provinces_age_65_or_older.yaml`): it is the same test, "born in 1960 or
+# earlier", so it reads the same dataset (`ca/age_65_or_older_conditions`, 1960 for 2025 and 1961 for
+# 2026). Exported as `ca/partner_age_65_or_older` (1 or 0; blank when the year is blank) and read by
+# each line that prints "if your spouse or common-law partner was born in 1960 or earlier". Not a line
+# of the form.
+form:
+  name: ca/t1_lines_copied_by_provinces
+capabilities:
+  - name: ca/count_by_conditions
+    title: Spouse or common-law partner aged 65 or older at the end of the year
+    params:
+      conditions: ca/age_65_or_older_conditions
+    consumes:
+      counts:
+        - ca/partner_birth_year_checked
+      amounts: []
+    blank:
+      counts: pass_on
+    produces:
+      output: ca/partner_age_65_or_older

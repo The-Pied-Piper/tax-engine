@@ -1,0 +1,72 @@
+# Schedule MB(S2) (2025) inputs, each a figure from the spouse's or common-law partner's own return.
+# Schedule MB(S2) (CRA 5007-s2-25e): "If your spouse or common-law partner is filing a return, use
+# the amounts that they entered on their Form MB428." The engine does not compute their return, so
+# lines 1 to 4, 7, 8 and 9, and the two figures line 6 reads (their line 26000 and their Form MB428
+# line 8), are inputs. A caller with no spouse transfer leaves them out, so lines 1 to 4 are read as
+# 0, and line 12 is 0. The two figures line 6 reads, and lines 7 to 9, are read as blank instead:
+# line 6 refuses one left blank when the form needs it, and line 10's part refuses a line 7, 8 or 9
+# left blank while line 5 is above 0.
+form:
+  name: ca-mb/mb428_s2
+inputs:
+  - name: ca-mb/mb428_s2_age_amount_line_1_input
+    title: "Age amount"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 1 and line 59020: Enter the amount from line 58080 of their Form MB428.'
+  - name: ca-mb/mb428_s2_pension_income_amount_line_2
+    title: "Pension income amount"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 2 and line 59050: Enter the amount from line 58360 of their Form MB428. (maximum $1,000)'
+  - name: ca-mb/mb428_s2_disability_amount_line_3
+    title: "Disability amount"
+    reference: "3"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 3 and line 59070: Enter the amount from line 58440 of their Form MB428.'
+  - name: ca-mb/mb428_s2_tuition_amount_line_4
+    title: "Tuition and education amounts"
+    reference: "4"
+    unit: ca/cad
+    required: false
+    default: "0"
+    basis: 'Line 4 and line 59090: Enter the provincial amount designated to you from their forms T2202, TL11A, or TL11C.'
+  - name: ca-mb/mb428_s2_spouse_taxable_income_line_6_input
+    title: "Amount from line 26000 of their return"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 6: Enter the amount from line 26000 of their return on line 6 if it is $47,000 or less.'
+  - name: ca-mb/mb428_s2_spouse_tax_line_6_input
+    title: "Amount from line 8 of their Form MB428"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'If it is more than $47,000, enter the result of the following calculation: Amount from line 8 of their Form MB428 divided by 10.8%'
+  - name: ca-mb/mb428_s2_line_7_input
+    title: "Amount from line 58040 of their Form MB428"
+    reference: "7"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 7: Amount from line 58040 of their Form MB428'
+  - name: ca-mb/mb428_s2_line_8_input
+    title: "Amount from line 28 of their Form MB428"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 8: Amount from line 28 of their Form MB428'
+  - name: ca-mb/mb428_s2_line_9_input
+    title: "Amount from line 58560 of their Form MB428"
+    reference: "9"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: 'Line 9: Amount from line 58560 of their Form MB428'

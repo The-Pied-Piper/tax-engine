@@ -1,0 +1,154 @@
+"""Schedule MB(S2) (2025, amounts transferred from a spouse or common-law partner) and MB428 line
+40, through the real engine, from typed partner figures.
+
+Form text (CRA 5007-s2-25e.txt, Schedule MB(S2)): "Age amount (if your spouse or common-law partner
+was born in 1960 or earlier)" (line 1); "Add lines 1 to 4." (line 5); "Enter the amount from line
+26000 of their return on line 6 if it is $47,000 or less. If it is more than $47,000, enter the
+result of the following calculation: Amount from line 8 of their Form MB428 divided by 10.8%" (line
+6); "Add lines 7 to 9." (line 10); "Line 6 minus line 10 (if negative, enter 0)" (line 11); "Line 5
+minus line 11 (if negative, enter 0)" (line 12). MB428 line 40: "Amounts transferred from your
+spouse or common-law partner (attach Schedule MB(S2))".
+
+Hand-computed. Lower-income partner (born 1950): line 5 is 1,234.50 + 800.25 + 1,500.75 + 300.00 =
+3,835.50; line 6 is their 4,000.00 (under 47,000); line 10 is 1,200.10 + 800.20 + 450.30 = 2,450.60;
+line 11 is 1,549.40; line 12 is 2,286.10. Higher-income partner (their MB428 line 8 of 7,923.71):
+line 6 is 7,923.71 / 0.108 = 73,367.69 (to the cent), with line 10 of 20,149.23 line 11 is 53,218.46
+and line 12 is 0.00.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+import tax_engine.jurisdictions.ca_mb.catalog as mb
+from tax_engine import build_tax_computation
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import BlankNotAllowedError, InputAboveBoundError
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import PARTNER_BIRTH_YEAR
+
+D = Decimal
+MANITOBA = JurisdictionCode("CA-MB")
+LOW = {
+    "age_amount_line_1_input": "1234.50",
+    "pension_income_amount_line_2": "800.25",
+    "disability_amount_line_3": "1500.75",
+    "tuition_amount_line_4": "300.00",
+    "spouse_taxable_income_line_6_input": "4000.00",
+    "line_7_input": "1200.10",
+    "line_8_input": "800.20",
+    "line_9_input": "450.30",
+}
+HIGH = {
+    **LOW,
+    "spouse_taxable_income_line_6_input": "69335.00",
+    "spouse_tax_line_6_input": "7923.71",
+    "line_7_input": "15780.00",
+    "line_8_input": "4369.23",
+    "line_9_input": "0",
+}
+
+
+def _compute(
+    figures: dict[str, str], partner_birth_year: int | None = 1950, tax_year: int = 2025
+) -> dict[str, tuple[Worksheet, ...]]:
+    artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    artifacts += [
+        Artifact(getattr(mb, f"MB428_S2_{name.upper()}"), D(v)) for name, v in figures.items()
+    ]
+    if partner_birth_year is not None:
+        artifacts.append(Artifact(PARTNER_BIRTH_YEAR, partner_birth_year))
+    return build_tax_computation().compute(
+        TaxCalculationRequest(MANITOBA, tax_year, tuple(artifacts))
+    )
+
+
+def _s2(figures: dict[str, str], partner_birth_year: int | None = 1950) -> Worksheet:
+    (sheet,) = _compute(figures, partner_birth_year)["ca-mb/mb428_s2"]
+    return sheet
+
+
+@pytest.mark.parametrize(
+    ("figures", "expected"),
+    [
+        (LOW, {"5": "3835.50", "6": "4000.00", "10": "2450.60", "11": "1549.40", "12": "2286.10"}),
+        (HIGH, {"5": "3835.50", "6": "73367.69", "10": "20149.23", "11": "53218.46", "12": "0.00"}),
+        # Nothing typed in: every input is read as 0, so nothing transfers.
+        ({}, {"5": "0.00", "6": "0.00", "10": "0.00", "11": "0.00", "12": "0.00"}),
+    ],
+)
+def test_every_line_matches_the_printed_form(
+    figures: dict[str, str], expected: dict[str, str]
+) -> None:
+    kinds = {
+        "5": mb.MB428_S2_TRANSFERABLE_AMOUNTS_LINE_5,
+        "6": mb.MB428_S2_SPOUSE_INCOME_LINE_6,
+        "10": mb.MB428_S2_DEDUCTIONS_LINE_10,
+        "11": mb.MB428_S2_ADJUSTED_INCOME_LINE_11,
+        "12": mb.MB428_S2_AMOUNTS_TRANSFERRED_LINE_12,
+    }
+    sheet = _s2(figures)
+
+    assert {line: sheet.get(kinds[line]).value for line in expected} == {
+        line: D(value) for line, value in expected.items()
+    }
+
+
+@pytest.mark.parametrize(
+    ("partner_birth_year", "line_1"),
+    [(1960, "1234.50"), (1961, "0.00"), (None, "0.00")],
+)
+def test_line_1_counts_the_age_amount_only_for_a_partner_born_in_1960_or_earlier(
+    partner_birth_year: int | None, line_1: str
+) -> None:
+    sheet = _s2(LOW, partner_birth_year)
+
+    assert sheet.get(mb.MB428_S2_AGE_AMOUNT_LINE_1).value == D(line_1)
+
+
+def test_mb428_line_40_is_line_12_and_line_42_adds_it() -> None:
+    worksheets = _compute(LOW)
+    (credits,) = worksheets["ca-mb/mb428_credits"]
+    (credits_part_2,) = worksheets["ca-mb/mb428_credits_part_2"]
+    (without,) = _compute({})["ca-mb/mb428_credits_part_2"]
+
+    assert credits.get(mb.MB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_40).value == D("2286.10")
+    line_42 = credits_part_2.get(mb.MB428_CREDITS_SUBTOTAL_LINE_42).value
+    assert line_42 - without.get(mb.MB428_CREDITS_SUBTOTAL_LINE_42).value == D("2286.10")
+
+
+def test_the_form_carries_its_title() -> None:
+    assert _s2(LOW).form_title == (
+        "Schedule MB(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+    )
+
+
+def test_a_pension_income_amount_above_the_printed_maximum_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError):
+        _s2({**LOW, "pension_income_amount_line_2": "1000.01"})
+
+
+@pytest.mark.parametrize(
+    "left_out",
+    [
+        # Over 47,000 with their line 8 left out: the transfer must not be claimed in full.
+        {"spouse_tax_line_6_input": None, "spouse_taxable_income_line_6_input": "70000.00"},
+        # A transfer claimed with neither figure of line 6 given.
+        {"spouse_taxable_income_line_6_input": None},
+        # A transfer claimed with line 7 left blank.
+        {"line_7_input": None},
+    ],
+)
+def test_a_transfer_claimed_without_the_figures_the_form_needs_is_refused(
+    left_out: dict[str, str | None],
+) -> None:
+    figures = {k: v for k, v in {**LOW, **left_out}.items() if v is not None}
+
+    with pytest.raises(BlankNotAllowedError):
+        _s2(figures)

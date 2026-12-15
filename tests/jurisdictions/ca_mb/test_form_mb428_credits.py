@@ -40,6 +40,7 @@ FORMS = {
             "ca-mb/mb428_spouse_amount_line_13",
             "ca-mb/mb428_eligible_dependant_amount_line_16",
             "ca-mb/mb428_credits_subtotal_line_36",
+            "ca-mb/mb428_amounts_transferred_from_spouse_line_40",
         ],
     ),
     "part 2": (
