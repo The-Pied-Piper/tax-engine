@@ -181,13 +181,15 @@ CHAIN_68 = (*CHAIN_67, "pe428_line_68.yaml")
 
 CHAIN_69 = (*CHAIN_68, "pe428_line_69.yaml")
 
-CHAIN_70 = (*CHAIN_69, "pe428_line_70.yaml")
+CHAIN_70 = (*CHAIN_69, "pe428_line_69_column_2_input.yaml", "pe428_line_70.yaml")
 
 CHAIN_71 = (*CHAIN_70, "pe428_line_71.yaml")
 
-CHAIN_72 = (*CHAIN_71, "pe428_line_72.yaml")
+CHAIN_72 = (*CHAIN_71, "pe428_line_71_column_2_input.yaml", "pe428_line_72.yaml")
 
-CHAIN_75 = (*CHAIN_72, "pe428_line_75.yaml")
+CHAIN_73 = (*CHAIN_72, "pe428_line_73.yaml")
+
+CHAIN_75 = (*CHAIN_73, "pe428_line_75.yaml")
 
 CHAIN_81 = (
     *CHAIN_75,
@@ -208,6 +210,7 @@ EXPORTS_80 = (
     "ca-pe/pe428_family_income_line_70",
     "ca-pe/pe428_uccb_income_line_71",
     "ca-pe/pe428_adjusted_family_income_line_72",
+    "ca-pe/pe428_adjusted_family_income_line_73",
     "ca-pe/low_income_reduction_basic",
     "ca-pe/dependent_children_amount_line_80",
     "ca-pe/pe428_reduction_for_dependent_children_line_80",

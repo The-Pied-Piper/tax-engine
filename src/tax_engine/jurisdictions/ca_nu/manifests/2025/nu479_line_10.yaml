@@ -1,0 +1,14 @@
+# Form NU479 (2025, CRA 5014-TC) line 10. Line 9 "Amount from line 5" is a copy of line 5 and has no
+# step. Line 10: "Base amount $60,000.00", a printed figure claimed whole through core/credit_amount
+# from the `ca-nu/cost_of_living_supplement_base_amount` dataset.
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: core/credit_amount
+    title: "Base amount"
+    reference: "10"
+    unit: ca/cad
+    params:
+      amount: ca-nu/cost_of_living_supplement_base_amount
+    produces:
+      output: ca-nu/nu479_supplement_base_amount_line_10

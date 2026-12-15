@@ -1,0 +1,15 @@
+# Form NU479 (2025, CRA 5014-TC) line 14. Line 14: "Line 8 plus line 13 Total cost of living tax
+# credit".
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: core/sum
+    title: "Total cost of living tax credit"
+    reference: "14"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts: [ca-nu/nu479_basic_credit_line_8, ca-nu/nu479_cost_of_living_supplement_line_13]
+    produces:
+      output: ca-nu/nu479_total_cost_of_living_credit_line_14

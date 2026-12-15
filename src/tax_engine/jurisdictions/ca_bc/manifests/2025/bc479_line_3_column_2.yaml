@@ -1,0 +1,17 @@
+# Form BC479 (2025, CRA 5010-TC) line 3, column 2 "Your spouse or common-law partner". Line 3: "Line
+# 1 plus line 2". Line 1 (`ca-bc/bc479_spouse_net_income_line_1_column_2`) is signed, so the sum is
+# signed too. Neither part is ever blank.
+form:
+  name: ca-bc/bc479
+capabilities:
+  - name: core/sum
+    reference: "3 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      parts:
+        - ca-bc/bc479_spouse_net_income_line_1_column_2
+        - ca-bc/bc479_spouse_uccb_rdsp_repayments_line_2_column_2
+    produces:
+      output: ca-bc/bc479_spouse_income_with_repayments_line_3_column_2

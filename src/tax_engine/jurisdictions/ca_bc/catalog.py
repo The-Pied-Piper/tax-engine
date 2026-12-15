@@ -632,6 +632,55 @@ the T1 return before its floor, read from the signed T1 net income export (`ca/n
 not the floored `ca/net_income`). Column 1 only. The form asks for the amount with a negative shown
 in brackets, so the kind is signed."""
 
+BC479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "bc479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner on December 31, BC479 column 2: the T1's checked answer, 1 or
+0, never blank. It gates the partner's column. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_REPAYMENTS_ENTERED = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_repayments_entered", non_negative=True
+)
+"""BC479 line 2, column 2: the partner's UCCB and RDSP income repayments as typed (the figure
+Schedule 6 line 9, column 2, asks), read as 0 when left out. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_2_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_repayments_line_2_column_2", non_negative=True
+)
+"""UCCB and RDSP repayments, BC479 line 2 column 2 "Your spouse or common-law partner": the typed
+figure for a filer with a partner on December 31, 0 for one without."""
+
+BC479_SPOUSE_INCOME_WITH_REPAYMENTS_LINE_3_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_income_with_repayments_line_3_column_2", non_negative=False
+)
+"""BC479 line 3 column 2 "Line 1 plus line 2": the partner's net income plus the repayments, signed
+as line 1 is."""
+
+BC479_SPOUSE_UCCB_RDSP_INCOME_ENTERED = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_income_entered", non_negative=True
+)
+"""BC479 line 4, column 2: the partner's UCCB and RDSP income as typed (the figure Schedule 6 line
+11, column 2, asks), read as 0 when left out. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_INCOME_LINE_4_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_income_line_4_column_2", non_negative=True
+)
+"""UCCB and RDSP income, BC479 line 4 column 2 "Your spouse or common-law partner": the typed figure
+for a filer with a partner on December 31, 0 for one without."""
+
+BC479_SPOUSE_NET_INCOME_LINE_1_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_net_income_line_1_column_2", non_negative=False
+)
+"""Net income, BC479 line 1 column 2 "Your spouse or common-law partner": the partner's net income
+from line 23600 of their return, the figure Schedule 5 line 4 asks for, read as 0 when left out. It
+is signed because the form asks for a negative net income shown in brackets."""
+
+BC479_ADJUSTED_NET_INCOME_LINE_5_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_adjusted_net_income_line_5_column_2", non_negative=True
+)
+"""Adjusted net income, BC479 line 5 column 2 "Your spouse or common-law partner": the partner's
+line 3 less line 4, floored at 0 as the form prints."""
+
 BC428_NET_INCOME_LINE_74 = AmountKind.declare(
     CATALOG, "bc428_net_income_line_74", non_negative=True
 )
@@ -705,13 +754,36 @@ BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6 = AmountKind.declare(
     CATALOG, "bc479_adjusted_family_net_income_line_6", non_negative=True
 )
 """Adjusted family net income, BC479 line 6 "Line 6: Add the amounts from line 5 of columns 1 and
-2.": the sum of line 5 of the two columns; the spouse column is not built, so it is line 5 of column
-1 alone."""
+2.": the sum of line 5 of the two columns."""
+
+BC479_THRESHOLD_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "bc479_threshold_without_spouse", non_negative=True
+)
+"""Threshold, BC479 line 7 "If not, enter $15,000.": the printed figure, from the
+`ca-bc/sales_tax_credit_threshold` dataset."""
+
+BC479_THRESHOLD_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "bc479_threshold_with_spouse", non_negative=True
+)
+"""Threshold, BC479 line 7 "If you had a spouse or common-law partner on December 31, 2025, enter
+$18,000.": the printed figure, from the `ca-bc/sales_tax_credit_threshold_spouse` dataset."""
 
 BC479_THRESHOLD_LINE_7 = AmountKind.declare(CATALOG, "bc479_threshold_line_7", non_negative=True)
 """Threshold, BC479 line 7 "Line 7: If you had a spouse or common-law partner on December 31, 2025,
-enter $18,000. If not, enter $15,000.": the printed amount without a spouse, $15,000; the spouse
-amount is not built."""
+enter $18,000. If not, enter $15,000.": $18,000 with a spouse or common-law partner, else
+$15,000."""
+
+BC479_SPOUSE_CREDIT_CLAIM_LINE_10 = AmountKind.declare(
+    CATALOG, "bc479_spouse_credit_claim_line_10", non_negative=True
+)
+"""Additional credit claim, BC479 line 10 "Claim $75": the printed figure, from the
+`ca-bc/sales_tax_credit_spouse` dataset."""
+
+BC479_SPOUSE_CREDIT_LINE_10 = AmountKind.declare(
+    CATALOG, "bc479_spouse_credit_line_10", non_negative=True
+)
+"""Additional credit for your spouse or common-law partner, BC479 line 10 (line 60350): the claim
+with a spouse or common-law partner on December 31, else 0.00."""
 
 BC479_INCOME_FOR_SALES_TAX_CREDIT_LINE_8 = AmountKind.declare(
     CATALOG, "bc479_income_for_sales_tax_credit_line_8", non_negative=True

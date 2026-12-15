@@ -7,8 +7,8 @@ plus line 14 = ^". Line 15 is one core/sum step (`bc479_line_15.yaml`), rounded 
 (`ca-bc/bc479_home_renovation_credit_line_14`), producing `ca-bc/bc479_page_1_total_line_15`, a
 non-negative kind, reference "15", with no title (the form prints none). Neither part is ever blank
 (line 13 is a computed figure, line 14 reads its blank expenses as 0), so the step has no blank
-rule. Line 16 is a page carry with no step. The spouse branch of line 10 is not built, so
-there is no spouse gate here.
+rule. Line 16 is a page carry with no step. Line 10 is 0.00 without a partner, so line 11 is
+75.00 here.
 
 The test composes the T1 employment income form, the real Schedule 8 and T1 taxable income parts,
 the real line 1 to line 14 parts and the new line 15 part, and types in the salary and, in some
@@ -89,6 +89,8 @@ def _federal(name: str) -> Path:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
+    yield from form_parts("schedule_6")
     for name in T1_PARTS:
         yield _federal(name)
     yield BC_PARTS / "bc479_line_1.yaml"
@@ -96,10 +98,17 @@ def _part_files() -> Iterator[Path]:
     yield BC_PARTS / "bc479_line_3.yaml"
     yield BC_PARTS / "bc479_line_4.yaml"
     yield BC_PARTS / "bc479_line_5.yaml"
+    yield BC_PARTS / "bc479_line_1_column_2.yaml"
+    yield BC_PARTS / "bc479_spouse_or_common_law_partner.yaml"
+    yield BC_PARTS / "bc479_line_2_column_2.yaml"
+    yield BC_PARTS / "bc479_line_3_column_2.yaml"
+    yield BC_PARTS / "bc479_line_4_column_2.yaml"
+    yield BC_PARTS / "bc479_line_5_column_2.yaml"
     yield BC_PARTS / "bc479_line_6.yaml"
     yield BC_PARTS / "bc479_line_7.yaml"
     yield BC_PARTS / "bc479_line_8.yaml"
     yield BC_PARTS / "bc479_line_9.yaml"
+    yield BC_PARTS / "bc479_line_10.yaml"
     yield BC_PARTS / "bc479_line_11.yaml"
     yield BC_PARTS / "bc479_line_12.yaml"
     yield BC_PARTS / "bc479_line_13.yaml"

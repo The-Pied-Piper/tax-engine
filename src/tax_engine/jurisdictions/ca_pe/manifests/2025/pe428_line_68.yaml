@@ -4,8 +4,12 @@
 # (`ca/net_income_signed`), and another form reads an export only as a record list
 # (`ca/t1_taxable_income.net_income_signed`), so the one step is core/record_total over those
 # records, as NL428 line 88 is. The result is signed, because the form asks for a negative net
-# income shown in brackets. Column 2 (your spouse or common-law partner) is not modelled: the
-# take-home is a single filer's.
+# income shown in brackets.
+# Column 2 "Your spouse or common-law partner" (same form text): the partner's net income is the
+# figure Schedule 5 line 4 already asks for (`ca/schedule_5.spouse_net_income_line_4_if_spouse`),
+# asked once. Line 12 already totals it into `ca-pe/pe428_spouse_net_income_line_12` (signed, blank
+# when no partner net income is given), so line 68 column 2 is that total and has no step of its
+# own; line 70 column 2 reads it.
 form:
   name: ca-pe/pe428
 capabilities:

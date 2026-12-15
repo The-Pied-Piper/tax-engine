@@ -54,6 +54,8 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_NET_INCOME_TOTAL_LINE_10,
     CWB_REDUCTION_LINE_27,
     CWB_REDUCTION_THRESHOLD,
+    CWB_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11,
+    CWB_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9,
     CWB_WORKING_INCOME_OVER_BASE_AMOUNT,
     CWB_WORKING_INCOME_RATE_LINE_20,
     WORKING_INCOME,
@@ -155,19 +157,26 @@ def test_the_form_exports_line_28_the_figure_t1_line_45300_reads(
     assert sheet.get(CWB_BENEFIT_LINE_28).value == D("1201.00")
 
 
-def test_the_form_exports_exactly_line_28(take_home_service: TakeHomeService) -> None:
-    # Every earlier line is read only inside the form, so the form exports line 28 alone.
+def test_the_form_exports_line_28_and_the_partner_uccb_and_rdsp_inputs(
+    take_home_service: TakeHomeService,
+) -> None:
+    # Every earlier line is read only inside the form, so the form exports line 28, and the two
+    # partner inputs that BC479 lines 2 and 4 of column 2 read as record lists.
     service = take_home_service(HEADER, FORM, *PARTS)
     code = JurisdictionCode("CA-ON")
     (form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca/schedule_6")
-    assert form.exports == (CWB_BENEFIT_LINE_28,)
+    assert form.exports == (
+        CWB_BENEFIT_LINE_28,
+        CWB_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9,
+        CWB_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11,
+    )
 
     worksheets = service.compute(
         TaxCalculationRequest(code, 2025, (Artifact(EMPLOYMENT_INCOME, D("30000")),))
     )
     (sheet,) = worksheets["ca/schedule_6"]
 
-    assert [sheet.get(kind).value for kind in form.exports] == [D("1201.00")]
+    assert sheet.get(CWB_BENEFIT_LINE_28).value == D("1201.00")
 
 
 def test_the_benefit_at_seventy_thousand_is_zero(take_home_service: TakeHomeService) -> None:

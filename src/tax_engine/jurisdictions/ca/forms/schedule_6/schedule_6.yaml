@@ -1,11 +1,15 @@
 # Schedule 6 (Canada workers benefit, 5000-S6) 2025. This part names the form, and the form's
 # export is the figure T1 line 45300 reads: line 28 (`ca/cwb_benefit_line_28`, "Line 22 minus line
 # 27", floored at zero). Each line's capability goes in a part of its own with the same `form.name`.
-# Earlier lines' kinds are read inside the form by later lines and are not exported.
+# Earlier lines' kinds are read inside the form by later lines and are not exported. The eligible
+# spouse's UCCB and RDSP figures (lines 9 and 11, column 2) are also exported, as inputs, for the
+# forms that ask the same figures of the partner (BC479 lines 2 and 4, column 2).
 form:
   name: ca/schedule_6
   title: "Schedule 6: Canada Workers Benefit"
   required: true
   exports:
     - ca/cwb_benefit_line_28
+    - ca/cwb_spouse_uccb_and_rdsp_repayment_line_9
+    - ca/cwb_spouse_uccb_and_rdsp_income_line_11
 capabilities: []

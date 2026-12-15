@@ -1,0 +1,17 @@
+# PE428 (2025) line 69, column 2 (your spouse or common-law partner): the partner's input.
+# Line 69: "Amount from line 21300 of the return", under "Universal child care benefit (UCCB)
+# repayment:", Column 2 "Your spouse or common-law partner" (Form PE428, CRA 5002-C).
+# The partner's return is not ours, so the printed partner figure is an input of this form. It is
+# optional with no default and refuses a fraction of a cent (`whole_cents`): a request that leaves
+# it out is blank, which line 70 column 2 reads as 0.
+form:
+  name: ca-pe/pe428
+inputs:
+  - name: ca-pe/pe428_uccb_repayment_line_69_column_2
+    title: "Spouse or common-law partner's UCCB repayment"
+    reference: "69 (column 2)"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 69, column 2: the amount from line 21300 of the return (UCCB repayment)'
