@@ -155,7 +155,7 @@
    },
    {
     "form": "ca-on/on428_tax",
-    "lines": 95
+    "lines": 98
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -174,7 +174,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "a89f4f42d965faf5c43c5655cf73a3ad1f51520544305005130ae00761ed142d"
+  "trace_sha256": "7e3e6ba8cc023730909587adef753a7d1bef5e1b7fad167e6de9ecc797c06d8a"
  },
  {
   "jurisdiction": "CA-ON",
@@ -377,7 +377,7 @@
    },
    {
     "form": "ca-on/on428_tax",
-    "lines": 95
+    "lines": 98
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -396,7 +396,7 @@
     "lines": 44
    }
   ],
-  "trace_sha256": "6d384b36a58b1d3e9ea1fd5dd693614a3eadfe1d890eb69da5f900aed56d34a0"
+  "trace_sha256": "c13e142d5d2bf8b2b20c0009e6a24ba8d78ba4f4acc3723d3e3add441c639ad2"
  },
  {
   "jurisdiction": "CA-ON",

@@ -1,6 +1,7 @@
-# Form ON428 (CRA 5006-c-25e) line 77: "Line 77: Add lines 74 to 76. =". Lines 75 and 76 (the reduction
-# for dependent children and for dependants with an impairment) are left out: a single filer with no
-# such dependants has none of them. Line 77 is the sum of line 74 alone, with core/sum.
+# Form ON428 (CRA 5006-c-25e) line 77: "Line 77: Add lines 74 to 76. =". One core/sum over line 74
+# (the basic reduction) and line 75 (the reduction for dependent children, 0.00 with no children).
+# Line 76 (the reduction for dependants with an impairment) is not built: a single filer with no
+# such dependants has none of it.
 form:
   name: ca-on/on428_tax
 capabilities:
@@ -12,5 +13,6 @@ capabilities:
     consumes:
       parts:
         - ca-on/on428_basic_reduction_line_74
+        - ca-on/on428_dependent_children_reduction_line_75
     produces:
       output: ca-on/on428_tax_reduction_line_77
