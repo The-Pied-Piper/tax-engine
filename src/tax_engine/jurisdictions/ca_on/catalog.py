@@ -774,7 +774,28 @@ ON428_BASIC_REDUCTION_LINE_74 = AmountKind.declare(
     CATALOG, "on428_basic_reduction_line_74", non_negative=True
 )
 """Basic reduction, ON428 line 74 "Basic reduction 294.00": the amount claimed, the first part of
-line 77."""
+line 77.
+
+Line 76 (dependants with an impairment) is not built; line 75 is added by line 77."""
+
+ON428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = CountKind.declare(
+    CATALOG, "on428_dependent_children_number_line_75", non_negative=True
+)
+"""Number of dependent children, ON428 line 75 box A "Reduction for dependent children born in 2007
+or later: Line 75 and line 60969: Number of dependent children": the number as the filer gives it,
+an optional input; left out, it is 0."""
+
+ON428_DEPENDENT_CHILDREN_AMOUNT_LINE_75 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_75", non_negative=True
+)
+"""Amount for each dependent child, ON428 line 75 "multiplied by $544 =": the printed $544, from the
+`ca-on/dependent_children_amount_line_75` dataset."""
+
+ON428_DEPENDENT_CHILDREN_REDUCTION_LINE_75 = AmountKind.declare(
+    CATALOG, "on428_dependent_children_reduction_line_75", non_negative=True
+)
+"""Reduction for dependent children, ON428 line 75 box B "Number of dependent children multiplied
+by $544 =": the number in box A times $544, rounded to the cent; line 77 adds it."""
 
 ON428_TAX_AFTER_DIVIDEND_CREDIT_LINE_71 = AmountKind.declare(
     CATALOG, "on428_tax_after_dividend_credit_line_71", non_negative=True
@@ -842,8 +863,8 @@ line 72."""
 ON428_TAX_REDUCTION_LINE_77 = AmountKind.declare(
     CATALOG, "on428_tax_reduction_line_77", non_negative=True
 )
-"""Tax reduction, ON428 line 77 "Add lines 74 to 76": the sum of the reduction parts, which for a
-single filer with no dependants is the basic reduction on line 74 alone."""
+"""Tax reduction, ON428 line 77 "Add lines 74 to 76": the basic reduction on line 74 plus the
+reduction for dependent children on line 75. Line 76 is not built."""
 
 ON428_TAX_REDUCTION_DOUBLED_LINE_78 = AmountKind.declare(
     CATALOG, "on428_tax_reduction_doubled_line_78", non_negative=True

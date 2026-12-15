@@ -36,7 +36,7 @@
 # amount adds, less the Ontario credit on the contributions, times the surtax factor (ON428 lines 66 and 67: `ca-on/surtax_factor` gives 1 plus
 # the rate of each tier line 65 is over, line 65 read into `ca-on/ontario_surtax_base`). The Ontario
 # tax reduction (ON428 lines 74 to 81, line 80 read into `ca-on/ontario_tax_reduction_return`) is
-# phased out as income rises: while line 80 and line 81 are above 0, line 81 is 2 x line 73 - 588, so
+# phased out as income rises: while line 80 and line 81 are above 0, line 81 is 2 x line 73 less line 78 (2 x line 77), so
 # the tax rate counts twice: the reduction gate (`ca-on/ontario_reduction_gate`) times the rate with
 # the surtax is the phase-out rate, which the sum adds. The surtax is charged before the LIFT credit
 # (line 85) comes off at line 86, so the LIFT phase-out is added after the surtax and the reduction:
