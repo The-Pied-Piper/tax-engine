@@ -3,6 +3,10 @@
 # repayment, `ca-pe/pe428_uccb_repayment_line_69`). Line 69 is read from the T1 by the form's own
 # line 69 step, so it is never blank. Line 68 can be negative, so the result is signed. The form
 # prints no title for the line, so the step has none.
+# Column 2 "Your spouse or common-law partner" (same form text) adds the same two lines for the
+# partner: line 68 column 2 (the partner net income that line 12 copies, blank when none is given,
+# read as 0 here so a repayment given without a net income still counts) and line 69 column 2 (the
+# partner's UCCB repayment input, blank read as 0). Signed like column 1.
 form:
   name: ca-pe/pe428
 capabilities:
@@ -17,3 +21,17 @@ capabilities:
         - ca-pe/pe428_uccb_repayment_line_69
     produces:
       output: ca-pe/pe428_family_income_line_70
+  - name: core/sum
+    reference: "70 (column 2)"
+    unit: ca/cad
+    params:
+      rounding: ca-pe/cent_rounding
+    consumes:
+      parts:
+        - ca-pe/pe428_spouse_net_income_line_12
+        - ca-pe/pe428_uccb_repayment_line_69_column_2
+    blank:
+      ca-pe/pe428_spouse_net_income_line_12: "0"
+      ca-pe/pe428_uccb_repayment_line_69_column_2: "0"
+    produces:
+      output: ca-pe/pe428_spouse_family_income_line_70

@@ -36,6 +36,7 @@ EXPORTS = (
     "ca-pe/pe428_family_income_line_70",
     "ca-pe/pe428_uccb_income_line_71",
     "ca-pe/pe428_adjusted_family_income_line_72",
+    "ca-pe/pe428_adjusted_family_income_line_73",
     "ca-pe/low_income_reduction_basic",
     LINE_76,
     LINE_81,
