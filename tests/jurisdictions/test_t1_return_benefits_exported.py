@@ -83,8 +83,8 @@ def test_british_columbia_line_47900_is_the_bc479_line_45_and_is_0_with_no_rent(
     assert line_47900.value == D("0.00")
 
 
-def test_nunavut_line_47900_is_the_nu479_line_8_cost_of_living_credit() -> None:
-    # NU479 line 8: 2% of the net income 19,835.00 at a salary of 20,000.
+def test_nunavut_line_47900_is_the_nu479_line_14_cost_of_living_credit() -> None:
+    # NU479 line 14 at a salary of 20,000: line 8 is 2% of the net income 19,835.00, line 13 is 0.
     line_47900 = _t1("CA-NU", "20000").get(bundled_kinds().kind(LINE_47900))
 
     assert not line_47900.is_blank

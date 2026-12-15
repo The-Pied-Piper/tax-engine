@@ -1,11 +1,11 @@
 """The NU479 form declaration, loaded from the real part file beside a test header.
 
-Form text (Form NU479, CRA 5014-TC): "Nunavut Credits". The form exports line 8, the basic credit
-(lines 9 to 28, the single-parent supplement and the political contribution credit, are not
-built), and supplies it as `ca/provincial_credits.amount`, the name the federal T1 reads for line
-47900. Line 8 is declared as an input of the test header: this test loads only the form
-declaration (`nu479.yaml`), not the line parts, which have their own tests.
-"""
+Form text (Form NU479, CRA 5014-TC): "Nunavut Credits". The form exports line 14, the total cost
+of living tax credit (line 8 plus the single-parent supplement of line 13; lines 15 to 28, the
+political contribution credit, are not built), and supplies it as `ca/provincial_credits.amount`,
+the name the federal T1 reads for line 47900. Line 14 is declared as an input of the test header:
+this test loads only the form declaration (`nu479.yaml`), not the line parts, which have their own
+tests."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ OWNED_INPUTS = f"""\
 form:
   name: ca-nu/nu479
 inputs:
-  - name: {s.LINE_8}
+  - name: {s.LINE_14}
     required: true
 """
 T1_DEDUCTIONS = (
@@ -56,8 +56,8 @@ def test_the_form_is_declared_with_its_export_and_its_supply(tmp_path: Path) -> 
     (nu479,) = (form for form in manifest.forms if form.name == s.FORM_NAME)
     assert nu479.required is True
     assert nu479.title == "Form NU479: Nunavut Credits"
-    assert tuple(nu479.exports) == (s.LINE_8,)
-    assert dict(nu479.supplies) == {"ca/provincial_credits.amount": s.LINE_8}
+    assert tuple(nu479.exports) == (s.LINE_14,)
+    assert dict(nu479.supplies) == {"ca/provincial_credits.amount": s.LINE_14}
 
 
 def test_the_t1_deductions_form_exports_lines_24400_25000_and_25600_for_line_2_and_4() -> None:
