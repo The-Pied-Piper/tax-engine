@@ -657,6 +657,13 @@ complete lines 91 through 97": 1 for yes, 0 for no, read as 0 when the caller gi
 choice is the filer's, so it is an input; line 97 counts only when it is 1 and the filer had a
 spouse on December 31."""
 
+SCHEDULE_K_PAYS_SPOUSE_PREMIUM_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_pays_spouse_premium_checked", non_negative=True
+)
+"""Choice to pay the spouse's premium, checked, Schedule K Part C "If you wish to pay your spouse's
+premium, complete lines 91 through 97": the choice, refused above 1 so that the situation cannot be
+checked twice."""
+
 PPIP_PREMIUMS_GIVEN = AmountKind.declare(CATALOG, "ppip_premiums_given", non_negative=True)
 """PPIP premiums paid as given, 5005-R line 91 "Line 91 and line 31205: Provincial parental
 insurance plan (PPIP) premiums paid (box 55 of all T4 slips) (maximum $484.12)": the figure the

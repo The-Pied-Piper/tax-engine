@@ -5,7 +5,7 @@ Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C: "If you wish to pay your
 complete lines 91 through 97". The choice is the filer's, and the engine is not an optimizer, so it
 is an optional input, a count of 1 for yes and 0 for no, taken the way the form takes it. A request
 that leaves it out is read as 0, not paying (the optional-answer ruling of line 50, 19 Nov 2026).
-It replaces the lump line 97 input, which this ticket removes.
+The answer is checked by `tp1_schedule_k_pays_spouse_premium.yaml`.
 
 The real part is loaded under a test-local header and form declaration over the Quebec package list
 of `support.py`.
@@ -73,6 +73,7 @@ def test_the_part_declares_only_the_choice_as_optional_with_the_default_0() -> N
     (declaration,) = part["inputs"]
     assert declaration == {
         "name": IDENTIFIER,
+        "title": PRINTED_BASIS,
         "required": False,
         "default": "0",
         "basis": PRINTED_BASIS,

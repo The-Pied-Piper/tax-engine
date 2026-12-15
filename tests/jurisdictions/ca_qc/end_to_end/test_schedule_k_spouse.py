@@ -32,10 +32,14 @@ line 83 while it is under 755.00). At a salary of $30,000 line 36 is 28,315.00 a
   line 48 8,425.00, column B 11.76%, 392.00, line 83 766.00, line 98 755.00 (the printed maximum);
   $20,000 line 48 0.00, line 98 0.00.
 
-Spouse's premium (Part C lines 91 to 97; the ticket confirms only "If you wish to pay your spouse's
-premium, complete lines 91 through 97" and "+ 97", the wording of lines 92 to 96 is to be
-confirmed; the printed constants are 755.00 on line 94, $62.00 on the box 74 row, $63.83 on the box
-75 row and 12 on line 92). Line 91 is a copy of line 83. Line 92 is line 91 times box 76 over 12,
+Spouse's premium (Part C lines 91 to 97; the printed constants are 755.00 on line 94, $62.00 on
+the box 74 row, $63.83 on the box 75 row and 12 on line 92): "If you wish to pay your spouse's
+premium, complete lines 91 through 97"; "Amount from line 84 ... 91"; "Amount from line 91 x
+Number of months entered in box 76 / 12 ... 92"; "Subtract line 92 from line 91. = 93"; "Maximum
+premium for 2025 ... 94 755 00"; "Number of months entered in box 74 x $62.00"; "Number of months
+entered in box 75 x $63.83"; "Add the results. = 95"; "Subtract line 95 from line 94. = 96"; "Enter
+the amount from line 93 or line 96, whichever is less. + 97"; "Add lines 90 and 97. ... = 98".
+Line 91 is a copy of line 83. Line 92 is line 91 times box 76 over 12,
 line 93 is line 91 less line 92, line 95 is box 74 x 62.00 plus box 75 x 63.83, line 96 is 755.00
 less line 95, line 97 is the lesser of lines 93 and 96, line 98 is line 90 plus line 97.
 

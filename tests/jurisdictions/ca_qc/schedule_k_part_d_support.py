@@ -80,6 +80,7 @@ PART_D = (
     "tp1_schedule_k_line_95.yaml",
     "tp1_schedule_k_line_96.yaml",
     "tp1_schedule_k_pays_spouse_premium_input.yaml",
+    "tp1_schedule_k_pays_spouse_premium.yaml",
     "tp1_schedule_k_line_97.yaml",
     "tp1_schedule_k_line_98.yaml",
 )
@@ -89,7 +90,8 @@ SPOUSE_MONTHS = (
     "ca-qc/schedule_k_spouse_months_total_box_76",
 )
 # The optional answer "If you wish to pay your spouse's premium", a count of 1 for yes and 0 for no,
-# declared by `tp1_schedule_k_pays_spouse_premium_input.yaml`.
+# declared by `tp1_schedule_k_pays_spouse_premium_input.yaml` and checked by
+# `tp1_schedule_k_pays_spouse_premium.yaml`.
 PAYS_SPOUSE_PREMIUM = "ca-qc/schedule_k_pays_spouse_premium"
 LINE_64 = "ca-qc/schedule_k_spouse_group_plan_covered_line_64"
 # The kinds a test gives straight to the form, by identifier (looked up when read, so a kind that

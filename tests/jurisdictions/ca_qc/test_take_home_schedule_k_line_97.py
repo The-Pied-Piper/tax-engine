@@ -1,16 +1,15 @@
 """Revenu Quebec Schedule K (TP-1.D.K-V, 2025-12), Part C, line 97, the spouse's premium, as the
-Quebec take-home manifest wires it. Form text, confirmed on the ticket: "If you wish to pay your
-spouse's premium, complete lines 91 through 97", and line 97 prints "+ 97". The wording of the line
-itself is to be confirmed; the ticket's build plan gives it as the lesser of lines 93 and 96.
+Quebec take-home manifest wires it. Form text: "If you wish to pay your spouse's premium, complete
+lines 91 through 97" and, on line 97, "Enter the amount from line 93 or line 96, whichever is less.
++ 97".
 
-Line 97 replaces the lump input `ca-qc/schedule_k_spouse_premium_line_97`, which the take-home
-declared while it skipped lines 91 to 96. Three steps: `core/lesser_of` of lines 93 and 96 (the
-entered figure, a tie keeping line 93); `ca/count_by_conditions` (`ca-qc/schedule_k_pays_spouse_
-premium_conditions`) counts 1 when the filer chose to pay the spouse's premium (the optional answer,
-default 0) and had a spouse on December 31; `core/times_count` makes the figure 0 otherwise, as
-Schedule P line 49 counts its spouse column. The kind keeps the identifier of the removed input,
-now a computed line that line 98 reads. Line 83 and the spouse's boxes 74 and 75 are given
-straight to the form. The expected figures are hand-computed, not an official example.
+Line 97 is a computed line that line 98 reads (`ca-qc/schedule_k_spouse_premium_line_97`). Three
+steps: `core/lesser_of` of lines 93 and 96 (the entered figure, a tie keeping line 93);
+`ca/count_by_conditions` (`ca-qc/schedule_k_pays_spouse_premium_conditions`) counts 1 when the
+filer chose to pay the spouse's premium (the checked optional answer, default 0) and had a spouse
+on December 31; `core/times_count` makes the figure 0 otherwise, as Schedule P line 49 counts its
+spouse column. Line 83 and the spouse's boxes 74 and 75 are given straight to the form. The
+expected figures are hand-computed, not an official example.
 """
 
 from __future__ import annotations
@@ -24,7 +23,6 @@ from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_d_support import (
     PART_D,
-    PAYS_SPOUSE_PREMIUM,
     SPOUSE_COLUMNS,
     SPOUSE_INDEX,
     spouse_part_d,
@@ -34,8 +32,9 @@ from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 LINE = "ca-qc/schedule_k_spouse_premium_line_97"
-PARTS = (PART_D[0], *PART_D[11:22])
+PARTS = (PART_D[0], *PART_D[11:23])
 FILE = "tp1_schedule_k_line_97.yaml"
+PAYS_SPOUSE_PREMIUM_CHECKED = "ca-qc/schedule_k_pays_spouse_premium_checked"
 REMOVED_INPUT_PART = "tp1_schedule_k_line_97_input.yaml"
 
 
@@ -81,7 +80,7 @@ def test_the_part_is_the_lesser_of_the_conditions_count_and_the_gated_line() -> 
             "name": "ca/count_by_conditions",
             "title": "Pays the spouse's premium",
             "params": {"conditions": "ca-qc/schedule_k_pays_spouse_premium_conditions"},
-            "consumes": {"counts": [PAYS_SPOUSE_PREMIUM, SPOUSE_FLAG], "amounts": []},
+            "consumes": {"counts": [PAYS_SPOUSE_PREMIUM_CHECKED, SPOUSE_FLAG], "amounts": []},
             "produces": {"output": "ca-qc/schedule_k_pays_spouse_premium_line_97"},
         },
         {

@@ -1,0 +1,16 @@
+# Schedule K (2025) Part C, the choice to pay the spouse's premium, "If you wish to pay your
+# spouse's premium, complete lines 91 through 97" (Revenu Quebec TP-1.D.K-V (2025-12)): the answer
+# is checked through ca/yes_or_no_count, which refuses a count above 1, so the situation cannot be
+# checked twice, as line 64 does (`tp1_schedule_k_line_64.yaml`). The answer reads as 0 when left
+# out.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Pays the spouse's premium, checked"
+    consumes:
+      count: ca-qc/schedule_k_pays_spouse_premium
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_pays_spouse_premium_checked
