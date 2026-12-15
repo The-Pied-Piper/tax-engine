@@ -3330,7 +3330,7 @@ SCHEDULE_K_COLUMN_LOWER_BOUND_LINE_78_WITH_SPOUSE = AmountKind.declare(
 )
 """Schedule K line 78, table "Individual with a spouse on December 31": the printed lower bound of
 the column that line 77 falls in, 0.00 under column A and 5,000.00 under column B. One
-core/bracket_column_lower_bound (`tp1_schedule_k_line_78_with_spouse.yaml`)."""
+core/bracket_column_lower_bound (`tp1_schedule_k_with_spouse_line_78.yaml`)."""
 
 SCHEDULE_K_COLUMN_LOWER_BOUND_LINE_78 = AmountKind.declare(
     CATALOG, "schedule_k_column_lower_bound_line_78", non_negative=True
@@ -3359,7 +3359,7 @@ SCHEDULE_K_COLUMN_RATE_LINE_80_WITH_SPOUSE = AmountKind.declare(
 )
 """Schedule K line 80, table "Individual with a spouse on December 31", the row "x 80 | 3.93% |
 5.89%": the printed rate of the column that line 48 falls in. One core/bracket_column_rate
-(`tp1_schedule_k_line_80_with_spouse.yaml`)."""
+(`tp1_schedule_k_with_spouse_line_80.yaml`)."""
 
 SCHEDULE_K_COLUMN_RATE_LINE_80 = AmountKind.declare(
     CATALOG, "schedule_k_column_rate_line_80", non_negative=True
@@ -3386,7 +3386,7 @@ SCHEDULE_K_COLUMN_CONSTANT_LINE_82_WITH_SPOUSE = AmountKind.declare(
 )
 """Schedule K line 82, table "Individual with a spouse on December 31", "+ 82 | 000 00 | 196 50":
 the printed constant of the column that line 48 falls in (0.00 and 196.50), taken as printed. One
-core/bracket_column_tax_at_start (`tp1_schedule_k_line_82_with_spouse.yaml`)."""
+core/bracket_column_tax_at_start (`tp1_schedule_k_with_spouse_line_82.yaml`)."""
 
 SCHEDULE_K_COLUMN_CONSTANT_LINE_82 = AmountKind.declare(
     CATALOG, "schedule_k_column_constant_line_82", non_negative=True

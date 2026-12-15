@@ -1,5 +1,5 @@
 """Quebec Schedule K (TP-1.D.K-V, 2025-12) for a filer with a spouse on December 31, end to end:
-the worked returns A to D of the ticket (#2461) over the real manifest.
+the worked returns A to D of the ticket over the real manifest.
 
 Form text (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, confirmed 2026-12-15 on the ticket):
 Part A: "Amount from line 275 of your return ... 36"; "Amount from line 275 of your spouse's return

@@ -2,7 +2,7 @@
 # that line 48 falls in (line 77 is a copy of line 48 and has no step of its own). The form prints
 # no label for the line, so the step is untitled.
 # This step reads the table "Individual without a spouse on December 31"; the table with a spouse is
-# `tp1_schedule_k_line_80_with_spouse.yaml`, and the last step chooses between them by the spouse
+# `tp1_schedule_k_with_spouse_line_80.yaml`, and the last step chooses between them by the spouse
 # answer (`ca-qc/schedule_k_spouse_on_december_31`).
 form:
   name: ca-qc/tp1_schedule_k

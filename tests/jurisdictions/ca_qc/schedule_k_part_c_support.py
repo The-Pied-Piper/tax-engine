@@ -46,13 +46,13 @@ PART_A = (
     "tp1_schedule_k_line_48.yaml",
 )
 PART_C = (
-    "tp1_schedule_k_line_78_with_spouse.yaml",
+    "tp1_schedule_k_with_spouse_line_78.yaml",
     "tp1_schedule_k_line_78.yaml",
     "tp1_schedule_k_line_79.yaml",
-    "tp1_schedule_k_line_80_with_spouse.yaml",
+    "tp1_schedule_k_with_spouse_line_80.yaml",
     "tp1_schedule_k_line_80.yaml",
     "tp1_schedule_k_line_81.yaml",
-    "tp1_schedule_k_line_82_with_spouse.yaml",
+    "tp1_schedule_k_with_spouse_line_82.yaml",
     "tp1_schedule_k_line_82.yaml",
     "tp1_schedule_k_line_83.yaml",
 )

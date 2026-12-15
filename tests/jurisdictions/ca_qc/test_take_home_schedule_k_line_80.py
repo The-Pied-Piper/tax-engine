@@ -32,7 +32,7 @@ LINE = "ca-qc/schedule_k_column_rate_line_80"
 EXPORT = "ca-qc/schedule_k_column_premium_line_83"
 PARTS = PART_C
 FILE = "tp1_schedule_k_line_80.yaml"
-WITH_SPOUSE_FILE = "tp1_schedule_k_line_80_with_spouse.yaml"
+WITH_SPOUSE_FILE = "tp1_schedule_k_with_spouse_line_80.yaml"
 
 
 @pytest.mark.parametrize("line_48", list(COLUMNS))
