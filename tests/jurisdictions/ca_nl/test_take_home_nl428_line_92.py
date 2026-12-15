@@ -1,9 +1,10 @@
 """NL428 (2025) line 92, line 90 minus line 91 (not below 0), your column, real parts.
 
 Form text (Form NL428, CRA 5001-C, 5001-c-25e.txt): "Line 92: Line 90 minus line 91 (if negative,
-enter "0")". Column 1 (you) only. Line 92 is one core/subtract_not_below_zero step over line 90 and
-line 91 (the UCCB and RDSP income), an optional input a salary-only caller leaves out, so the step
-reads it as 0. The form prints no title for line 92, so its step is untitled.
+enter "0")". Column 1 (you) and column 2 (your spouse or common-law partner, the same step over
+their lines 90 and 91). Line 92 is one core/subtract_not_below_zero step over line 90 and line 91
+(the UCCB and RDSP income), an optional input a salary-only caller leaves out, so the step reads it
+as 0. The form prints no title for line 92, so its step is untitled.
 
 Figures (hand-computed, not a CRA example): line 90 is 19,835.00 / 198,926.00 at
 salaries of 20,000 / 200,000 and line 91 is blank, so line 92 is the same; with 100.00 on

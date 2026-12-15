@@ -2,10 +2,8 @@
 
 Form text (Form NL428, CRA 5001-C, 5001-c-25e.txt): "Line 99: Amount from line 93" and "Line
 101: Line 99 minus line 100 (if negative, enter "0") =". One core/subtract_not_below_zero step over
-line 92 and line 100, rounded half-up to the cent by `ca-nl/cent_rounding`. Line 93 adds line 92 of
-column 2 (your spouse or common-law partner), which the take-home leaves out (single filer, owner
-ruling 23 Nov 2026, as Quebec's spouse lines were in #1925), so lines 93 and 99 are copies of line
-92 of column 1 and have no step.
+line 93 and line 100, rounded half-up to the cent by `ca-nl/cent_rounding`. Line 93 adds line 92 of
+both columns (its own step) and line 99 is a copy of it with no step.
 The form prints no title for the line, so the step is untitled.
 
 Figures (hand-computed from the printed form, not a CRA example): line 92 is 19,835.00 / 69,335.00
@@ -49,6 +47,7 @@ NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / 
 LINE_PART = NL_PARTS / "nl428_line_101.yaml"
 LINE_22 = "ca/eligible_dependant_net_income_line_4"
 LINE_92 = "ca-nl/nl428_family_income_less_uccb_rdsp_line_92"
+LINE_93 = "ca-nl/nl428_adjusted_family_income_line_93"
 LINE_100 = "ca-nl/nl428_low_income_threshold_line_100"
 IDENTIFIER = "ca-nl/nl428_line_101"
 LINE_96 = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96"
@@ -241,7 +240,7 @@ def test_line_101_takes_the_larger_line_100_when_line_96_is_claimed(tmp_path: Pa
     assert _value(sheet, IDENTIFIER) == D("28875.00")
 
 
-def test_line_101_is_one_untitled_subtract_step_over_line_92_and_line_100() -> None:
+def test_line_101_is_one_untitled_subtract_step_over_line_93_and_line_100() -> None:
     part: Any = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
 
     assert part == {
@@ -252,7 +251,7 @@ def test_line_101_is_one_untitled_subtract_step_over_line_92_and_line_100() -> N
                 "reference": "101",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca-nl/cent_rounding"},
-                "consumes": {"amount": LINE_92, "less": LINE_100},
+                "consumes": {"amount": LINE_93, "less": LINE_100},
                 "produces": {"output": IDENTIFIER},
             }
         ],

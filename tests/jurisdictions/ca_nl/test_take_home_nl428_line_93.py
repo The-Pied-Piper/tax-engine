@@ -54,40 +54,6 @@ def test_line_101_reads_line_93() -> None:
 
 
 @pytest.mark.parametrize(
-    ("part", "names"),
-    [
-        (
-            "nl428_line_89_column_2_inputs.yaml",
-            [
-                "ca-nl/nl428_uccb_repayment_line_21300_column_2",
-                "ca-nl/nl428_rdsp_income_repayment_line_23200_column_2",
-            ],
-        ),
-        (
-            "nl428_line_91_column_2_inputs.yaml",
-            [
-                "ca-nl/nl428_uccb_income_line_11700_column_2",
-                "ca-nl/nl428_rdsp_income_line_12500_column_2",
-            ],
-        ),
-    ],
-)
-def test_the_partner_inputs_are_optional_whole_cent_amounts_with_no_default(
-    part: str, names: list[str]
-) -> None:
-    parsed = _part(part)
-
-    assert list(parsed) == ["form", "inputs"]
-    assert parsed["form"] == {"name": "ca-nl/nl428"}
-    assert [entry["name"] for entry in parsed["inputs"]] == names
-    for entry in parsed["inputs"]:
-        assert entry["required"] is False
-        assert entry["default"] is None
-        assert entry["whole_cents"] is True
-        assert entry["unit"] == "ca/cad"
-
-
-@pytest.mark.parametrize(
     ("identifier", "constant", "signed"),
     [
         (

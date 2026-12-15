@@ -159,8 +159,7 @@ def test_line_88_is_one_record_total_over_the_signed_net_income() -> None:
             },
             {
                 "name": "core/record_total",
-                "title": "Net income from line 23600 of the return",
-                "reference": "88 (column 2)",
+                "title": "Spouse or common-law partner's net income",
                 "unit": "ca/cad",
                 "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
                 "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "pass_on"}},
