@@ -6,7 +6,11 @@ instructions on line 23600 said "if negative, show in brackets") Column 1: You
 
 Column 1 is a copy of the T1 net income before its floor (`ca/net_income_signed`), read as a
 record list through core/record_total. The result is signed. Hand figures: 20,000 gives 19,835.00;
-70,000 gives 69,335.00. Column 2 (spouse) is not modelled.
+70,000 gives 69,335.00.
+
+Column 2 (your spouse or common-law partner, same form text) is the partner net income that line 12
+copies from Schedule 5 line 4 (`ca/spouse_net_income_line_4`), asked once and signed; no partner net
+income leaves it blank.
 
 The test builds the engine over the real federal parts and the real parts of lines 1 to 68 through
 the shared `take_home_service` fixture.
@@ -44,12 +48,18 @@ PARTS = CHAIN_68
 EXPORTS = (
     "ca-pe/pe428_tax_line_67",
     "ca-pe/pe428_net_income_line_68",
+    "ca-pe/pe428_spouse_net_income_line_12",
 )
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     ("20000", {}, {"ca-pe/pe428_net_income_line_68": "19835.00"}),
     ("30000", {}, {"ca-pe/pe428_net_income_line_68": "29735.00"}),
     ("70000", {}, {"ca-pe/pe428_net_income_line_68": "69335.00"}),
 ]
+
+
+PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+LINE_68_COLUMN_2 = "ca-pe/pe428_spouse_net_income_line_12"
 
 
 def _sheet(
@@ -112,3 +122,17 @@ def test_the_kind_is_a_registered_signed_decimal_amount_kind() -> None:
     assert isinstance(kind, AmountKind)
     assert kind.value_type is Decimal
     assert not non_negative(kind)
+
+
+def test_column_2_is_the_partner_net_income_signed(take_home_service: TakeHomeService) -> None:
+    sheet = _sheet(take_home_service, "20000", {PARTNER: "-500", SPOUSE: "1"})
+
+    assert value(sheet, LINE_68_COLUMN_2) == D("-500")
+
+
+def test_column_2_is_blank_when_no_partner_net_income_is_given(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = _sheet(take_home_service, "20000")
+
+    assert sheet.get(prince_edward_island_kinds().kind(LINE_68_COLUMN_2)).is_blank

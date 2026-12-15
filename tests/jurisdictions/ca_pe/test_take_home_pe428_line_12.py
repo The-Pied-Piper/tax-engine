@@ -84,7 +84,7 @@ def test_line_12_is_blank_when_the_partner_net_income_is_given_without_a_spouse(
     assert line_12(take_home_service, "20000", spouse) is None
 
 
-def test_the_part_is_one_untitled_unnumbered_record_total_that_passes_the_blank_on() -> None:
+def test_the_part_is_one_titled_unnumbered_record_total_that_passes_the_blank_on() -> None:
     part: Any = yaml.safe_load((PE_PARTS / PART_NAME).read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "capabilities"]
@@ -92,6 +92,7 @@ def test_the_part_is_one_untitled_unnumbered_record_total_that_passes_the_blank_
     assert part["capabilities"] == [
         {
             "name": "core/record_total",
+            "title": "Spouse or common-law partner's net income",
             "unit": "ca/cad",
             "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
             "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "pass_on"}},
