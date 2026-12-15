@@ -94,7 +94,13 @@ def test_a_claim_with_no_income_lowers_the_average_rate_and_not_the_marginal_rat
     assert alone.marginal_tax_rate is not None and with_claim.marginal_tax_rate is not None
 
     assert with_claim.average_tax_rate.value < alone.average_tax_rate.value
-    assert with_claim.marginal_tax_rate.value == alone.marginal_tax_rate.value
+    if code == "NB":
+        # A partner or dependant raises the income limit of the low-income tax reduction to
+        # 75,387, so at 70,000 the filer is in the reduction's 3% phase-out and a raise also
+        # shrinks the reduction: the marginal rate is higher, as the hand computation above shows.
+        assert with_claim.marginal_tax_rate.value > alone.marginal_tax_rate.value
+    else:
+        assert with_claim.marginal_tax_rate.value == alone.marginal_tax_rate.value
     # A net income above the base claims nothing, the same return as none given.
     assert high_income_claim.total_deductions == alone.total_deductions
     assert high_income_claim.marginal_tax_rate == alone.marginal_tax_rate
