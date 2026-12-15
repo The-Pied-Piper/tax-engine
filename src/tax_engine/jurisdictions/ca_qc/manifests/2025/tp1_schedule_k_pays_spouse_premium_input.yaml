@@ -1,0 +1,16 @@
+# Schedule K (2025) Part C, the choice to pay the spouse's premium, which a salary-only caller may
+# leave out.
+# "If you wish to pay your spouse's premium, complete lines 91 through 97" (Revenu Quebec
+# TP-1.D.K-V (2025-12)). The choice is the filer's and the engine is not an optimizer, so it is an
+# input, taken the way the form takes it: a count, 1 for yes and 0 for no. A caller who gives no
+# answer gets the default 0, not paying (the optional-answer ruling of line 50, 19 Nov 2026).
+# `tp1_schedule_k_pays_spouse_premium.yaml` refuses an answer above 1, and line 97 counts only when
+# the checked answer is 1 (`tp1_schedule_k_line_97.yaml`). It replaces the lump line 97 input.
+form:
+  name: ca-qc/tp1_schedule_k
+inputs:
+  - name: ca-qc/schedule_k_pays_spouse_premium
+    title: "If you wish to pay your spouse's premium, complete lines 91 through 97"
+    required: false
+    default: "0"
+    basis: "If you wish to pay your spouse's premium, complete lines 91 through 97"

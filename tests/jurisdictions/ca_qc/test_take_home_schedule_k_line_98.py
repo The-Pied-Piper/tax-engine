@@ -2,11 +2,12 @@
 wires it. Printed as "Add lines 90 and 97. Carry the result to line 447 of your return".
 
 `core/sum` adds line 90 and line 97, rounded half-up to the cent by `ca-qc/cent_rounding`. Line 97
-is an optional input read as 0 when left out. The group-plan answer to line 50 is checked at each
-salary, and a spouse premium is given in the last tests; the form exports the line for TP-1 line
-447. Line 84 and boxes 60 to 62 are given straight to the form, so a test can pick the months; the
-last tests run the real Part A, B and C chains from a salary. The expected figures are
-hand-computed from the printed lines, not an official example.
+is a computed line (the spouse's premium, 0 unless the filer chose to pay it), so the step has no
+blank rule. The group-plan answer to line 50 is checked at each salary, and a spouse's premium is
+added in the last test; the form exports the line for TP-1 line 447. Line 84 and boxes 60 to 62
+are given straight to the form, so a test can pick the months; the last tests run the real Part A,
+B and C chains from a salary. The expected figures are hand-computed from the printed lines, not an
+official example.
 """
 
 from __future__ import annotations
@@ -14,10 +15,7 @@ from __future__ import annotations
 import pytest
 import yaml
 
-from tax_engine.jurisdictions.ca_qc.catalog import (
-    SCHEDULE_K_PREMIUM_PAYABLE_LINE_98,
-    SCHEDULE_K_SPOUSE_PREMIUM_LINE_97,
-)
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_K_PREMIUM_PAYABLE_LINE_98
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_d_support import (
     COLUMNS,
@@ -32,7 +30,7 @@ from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 LINE = "ca-qc/schedule_k_premium_payable_line_98"
-PARTS = PART_D[:13]
+PARTS = PART_D
 FILE = "tp1_schedule_k_line_98.yaml"
 
 
@@ -75,7 +73,6 @@ def test_the_part_is_as_printed() -> None:
                     "ca-qc/schedule_k_spouse_premium_line_97",
                 ]
             },
-            "blank": {"ca-qc/schedule_k_spouse_premium_line_97": "0"},
             "produces": {"output": LINE},
         }
     ]
@@ -88,22 +85,21 @@ def test_the_kind_is_a_registered_non_negative_decimal_amount() -> None:
     assert non_negative(kind)
 
 
-@pytest.mark.parametrize(
-    ("salary", "answer", "expected"),
-    [("20000", "default", "100.00"), ("70000", "default", "855.00"), ("70000", "yes", "100.00")],
-)
-def test_line_98_adds_a_spouse_premium_given_on_line_97(
-    take_home_service: TakeHomeService, salary: str, answer: str, expected: str
+def test_line_98_adds_the_spouse_premium_of_line_97_to_line_90(
+    take_home_service: TakeHomeService,
 ) -> None:
-    sheet = salary_sheet(
+    # Line 83 766.00 and boxes 6 and 0: line 90 is 383.00. The spouse's boxes 3 and 2 and the
+    # choice to pay: line 92 is 319.17, line 95 313.66, line 96 441.34, line 97 441.34.
+    sheet = part_d(
         take_home_service,
-        salary,
-        answer,
+        ("766.00", "6", "0"),
         PARTS,
-        (SCHEDULE_K_SPOUSE_PREMIUM_LINE_97, "100.00"),
+        spouse_months=("3", "2"),
+        spouse=1,
+        pays=1,
     )
 
-    assert str(sheet.get(SCHEDULE_K_PREMIUM_PAYABLE_LINE_98).value) == expected
+    assert str(sheet.get(SCHEDULE_K_PREMIUM_PAYABLE_LINE_98).value) == "824.34"
 
 
 def test_the_form_declaration_exports_line_98() -> None:

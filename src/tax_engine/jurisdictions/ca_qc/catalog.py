@@ -615,6 +615,55 @@ SCHEDULE_K_MONTHS_TOTAL_BOX_62 = AmountKind.declare(
 )
 """Months checked, Add boxes 60 and 61, Schedule K box 62: boxes 60 and 61 added, in months."""
 
+SCHEDULE_K_SPOUSE_GROUP_PLAN_COVERED_LINE_64 = CountKind.declare(
+    CATALOG, "schedule_k_spouse_group_plan_covered_line_64", non_negative=True
+)
+"""Spouse's group drug plan answer, Schedule K line 64 "Your spouse was covered by basic
+prescription drug insurance provided by a group insurance plan (see line 447 in the guide) of which
+you, your spouse, your spouse's father or your spouse's mother was a member, and this plan covered
+the cost of medications": 1 for yes, 0 for no, read as 0 when the caller gives no answer.
+
+Not triggered unless the filer chooses to pay the spouse's premium and had a spouse on December 31;
+otherwise the answer changes no line that is counted."""
+
+SCHEDULE_K_SPOUSE_GROUP_PLAN_COVERED_CHECKED_LINE_64 = CountKind.declare(
+    CATALOG, "schedule_k_spouse_group_plan_covered_checked_line_64", non_negative=True
+)
+"""Spouse's group drug plan answer, checked, Schedule K line 64: the answer, refused above 1 so that
+the situation cannot be checked twice."""
+
+SCHEDULE_K_SPOUSE_MONTHS_JANUARY_TO_JUNE_BOX_74 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_months_january_to_june_box_74", non_negative=True
+)
+"""Number of months checked from January to June, Schedule K box 74 (section 2, your spouse): 6 when
+line 64 is yes (the answer means covered all year), 0 when no, in months."""
+
+SCHEDULE_K_SPOUSE_MONTHS_JULY_TO_DECEMBER_BOX_75 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_months_july_to_december_box_75", non_negative=True
+)
+"""Number of months checked from July to December, Schedule K box 75 (section 2, your spouse): 6
+when line 64 is yes (the answer means covered all year), 0 when no, in months."""
+
+SCHEDULE_K_SPOUSE_MONTHS_TOTAL_BOX_76 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_months_total_box_76", non_negative=True
+)
+"""Months checked, Add boxes 74 and 75, Schedule K box 76: boxes 74 and 75 added, in months."""
+
+SCHEDULE_K_PAYS_SPOUSE_PREMIUM = CountKind.declare(
+    CATALOG, "schedule_k_pays_spouse_premium", non_negative=True
+)
+"""Choice to pay the spouse's premium, Schedule K Part C "If you wish to pay your spouse's premium,
+complete lines 91 through 97": 1 for yes, 0 for no, read as 0 when the caller gives no answer. The
+choice is the filer's, so it is an input; line 97 counts only when it is 1 and the filer had a
+spouse on December 31."""
+
+SCHEDULE_K_PAYS_SPOUSE_PREMIUM_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_pays_spouse_premium_checked", non_negative=True
+)
+"""Choice to pay the spouse's premium, checked, Schedule K Part C "If you wish to pay your spouse's
+premium, complete lines 91 through 97": the choice, refused above 1 so that the situation cannot be
+checked twice."""
+
 PPIP_PREMIUMS_GIVEN = AmountKind.declare(CATALOG, "ppip_premiums_given", non_negative=True)
 """PPIP premiums paid as given, 5005-R line 91 "Line 91 and line 31205: Provincial parental
 insurance plan (PPIP) premiums paid (box 55 of all T4 slips) (maximum $484.12)": the figure the
@@ -3485,19 +3534,99 @@ SCHEDULE_K_PREMIUM_LINE_90 = AmountKind.declare(
 """Schedule K line 90, "Enter the amount from line 86 or line 89, whichever is less": the lesser
 of the two lines. One core/lesser_of (`tp1_schedule_k_line_90.yaml`)."""
 
+SCHEDULE_K_SPOUSE_PREMIUM_FOR_MONTHS_LINE_92 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_premium_for_months_line_92", non_negative=True
+)
+"""Schedule K line 92, "Amount from line 91 x Number of months entered in box 76 / 12": line 91 (a
+copy of line 83) times the spouse's months checked in the year over 12, formed as one exact fraction
+and rounded once, half-up to the cent. One core/apply_ratio (`tp1_schedule_k_line_92.yaml`)."""
+
+SCHEDULE_K_SPOUSE_PREMIUM_AFTER_MONTHS_LINE_93 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_premium_after_months_line_93", non_negative=True
+)
+"""Schedule K line 93, "Subtract line 92 from line 91": the spouse's premium left after the months
+covered by a group plan, rounded half-up to the cent. One core/subtract
+(`tp1_schedule_k_line_93.yaml`)."""
+
+SCHEDULE_K_SPOUSE_MAXIMUM_PREMIUM_LINE_94 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_maximum_premium_line_94", non_negative=True
+)
+"""Schedule K line 94, "Maximum premium for 2025": the printed 755.00, taken as printed from
+`ca-qc/schedule_k_line_94_maximum` and never recomputed. One core/credit_amount
+(`tp1_schedule_k_line_94.yaml`)."""
+
+SCHEDULE_K_MONTHLY_AMOUNT_BOX_74 = AmountKind.declare(
+    CATALOG, "schedule_k_monthly_amount_box_74", non_negative=True
+)
+"""The printed 62.00 of the Schedule K line 95 row "Number of months entered in box 74 x $62.00":
+the amount for each month, taken as printed from `ca-qc/schedule_k_monthly_amount_box_74`. One
+core/credit_amount (`tp1_schedule_k_line_95_box_74_amount.yaml`); it is not a line of the form."""
+
+SCHEDULE_K_AMOUNT_FOR_MONTHS_BOX_74 = AmountKind.declare(
+    CATALOG, "schedule_k_amount_for_months_box_74", non_negative=True
+)
+"""Schedule K line 95, the row "Number of months entered in box 74 x $62.00": the months of box 74
+times 62.00, rounded half-up to the cent. One core/multiply
+(`tp1_schedule_k_line_95_box_74.yaml`); line 95 adds the two rows."""
+
+SCHEDULE_K_MONTHLY_AMOUNT_BOX_75 = AmountKind.declare(
+    CATALOG, "schedule_k_monthly_amount_box_75", non_negative=True
+)
+"""The printed 63.83 of the Schedule K line 95 row "Number of months entered in box 75 x $63.83":
+the amount for each month, taken as printed from `ca-qc/schedule_k_monthly_amount_box_75`. One
+core/credit_amount (`tp1_schedule_k_line_95_box_75_amount.yaml`); it is not a line of the form."""
+
+SCHEDULE_K_AMOUNT_FOR_MONTHS_BOX_75 = AmountKind.declare(
+    CATALOG, "schedule_k_amount_for_months_box_75", non_negative=True
+)
+"""Schedule K line 95, the row "Number of months entered in box 75 x $63.83": the months of box 75
+times 63.83, rounded half-up to the cent. One core/multiply
+(`tp1_schedule_k_line_95_box_75.yaml`); line 95 adds the two rows."""
+
+SCHEDULE_K_SPOUSE_MONTHS_PREMIUM_LINE_95 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_months_premium_line_95", non_negative=True
+)
+"""Schedule K line 95, "Add the results": the two rows (box 74 months times 62.00 and box 75 months
+times 63.83) added, rounded half-up to the cent. One core/sum (`tp1_schedule_k_line_95.yaml`)."""
+
+SCHEDULE_K_SPOUSE_PREMIUM_REMAINING_LINE_96 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_premium_remaining_line_96", non_negative=True
+)
+"""Schedule K line 96, "Subtract line 95 from line 94": the maximum premium of 755.00 less the
+premium of the spouse's months checked, rounded half-up to the cent. One core/subtract
+(`tp1_schedule_k_line_96.yaml`)."""
+
+SCHEDULE_K_SPOUSE_PREMIUM_ENTERED_LINE_97 = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_premium_entered_line_97", non_negative=True
+)
+"""Schedule K line 97, "Enter the amount from line 93 or line 96, whichever is less", as entered:
+the lesser of the two lines, before the line is counted only for a filer who pays the spouse's
+premium. One core/lesser_of (`tp1_schedule_k_line_97.yaml`); not a line of the form."""
+
+SCHEDULE_K_PAYS_SPOUSE_PREMIUM_LINE_97 = CountKind.declare(
+    CATALOG, "schedule_k_pays_spouse_premium_line_97", non_negative=True
+)
+"""Schedule K line 97, "If you wish to pay your spouse's premium, complete lines 91 through 97": 1
+when the filer chose to pay it and had a spouse on December 31, 0 otherwise
+(`ca-qc/schedule_k_pays_spouse_premium_conditions`). Produced by one ca/count_by_conditions
+(`tp1_schedule_k_line_97.yaml`); not a line of the form."""
+
 SCHEDULE_K_SPOUSE_PREMIUM_LINE_97 = AmountKind.declare(
     CATALOG, "schedule_k_spouse_premium_line_97", non_negative=True
 )
-"""Spouse's premium, Schedule K line 97 ("+ 97", the sum of lines 91 through 97 for the spouse's
-premium): an input. A single filer pays no spouse's premium, so the caller leaves it out and
-line 98 reads it as 0."""
+"""Spouse's premium, Schedule K line 97 "Enter the amount from line 93 or line 96, whichever is
+less": the entered figure when the filer chose to pay the spouse's premium and had a spouse on
+December 31, 0 otherwise. One core/times_count (`tp1_schedule_k_line_97.yaml`); line 98 adds it.
+
+Not triggered when the filer does not pay the spouse's premium: the line is 0 and lines 91 to 96 and
+boxes 74 to 76 change nothing in the return."""
 
 SCHEDULE_K_PREMIUM_PAYABLE_LINE_98 = AmountKind.declare(
     CATALOG, "schedule_k_premium_payable_line_98", non_negative=True
 )
 """Premium payable under the Québec prescription drug insurance plan, Schedule K line 98, "Add
-lines 90 and 97": line 90 and the optional line 97 (read as 0 when left out) added, rounded
-half-up to the cent. One core/sum (`tp1_schedule_k_line_98.yaml`). The form exports it for
+lines 90 and 97": line 90 and line 97 (the computed spouse's premium, 0 unless chosen) added,
+rounded half-up to the cent. One core/sum (`tp1_schedule_k_line_98.yaml`). The form exports it for
 TP-1 line 447."""
 
 TP1_INCOME_TAX_ON_TAXABLE_INCOME_LINE_401 = AmountKind.declare(
@@ -4484,6 +4613,70 @@ MARGINAL_PREMIUM_RATE = AmountKind.declare(CATALOG, "marginal_premium_rate", non
 """Prescription drug insurance premium (TP-1 line 447) on a further dollar of salary: the premium
 rate on the premium income times the part of a salary dollar left in the net income. An exact
 product, not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_LINE_93 = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_line_93", non_negative=True
+)
+"""Schedule K line 93, totalled into the return summary's own artifact."""
+
+MARGINAL_SPOUSE_PREMIUM_LINE_96 = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_line_96", non_negative=True
+)
+"""Schedule K line 96, totalled into the return summary's own artifact."""
+
+MARGINAL_SPOUSE_PREMIUM_HEADROOM = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_headroom", non_negative=True
+)
+"""What Schedule K line 93 is below line 96, not below zero: 0 once the spouse's premium is at the
+maximum. Not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_MAXIMUM_GATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_maximum_gate", non_negative=True
+)
+"""Spouse's premium maximum gate: 1 while Schedule K line 93 is under line 96 and 0 once it is not,
+from the `ca/marginal_rate_gate` dataset. A plain figure, not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_BEFORE_PAYABLE_GATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate_on_income_before_payable_gate", non_negative=True
+)
+"""Schedule K premium rate on a further dollar of premium income before the spouse's payable gate:
+the column rate (line 80) counted only above a line 48 of 0 and below the spouse's maximum premium.
+An exact product, not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_PAYABLE_GATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_payable_gate", non_negative=True
+)
+"""Spouse's premium payable gate: 0 where Schedule K line 93, the spouse's premium left after the
+months covered by a group plan, is 0.00 and 1 where it is at least one cent, from the
+`ca/marginal_rate_gate` dataset. A plain figure, not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_BEFORE_CHOICE = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate_on_income_before_choice", non_negative=True
+)
+"""Schedule K spouse's premium rate on a further dollar of premium income before the choice to pay
+it: the column rate (line 80) counted only above a line 48 of 0, below the spouse's maximum premium
+and while a spouse's premium is payable (line 93 above 0). An exact product, not printed on any
+form."""
+
+MARGINAL_PAYS_SPOUSE_PREMIUM_COUNT = CountKind.declare(
+    CATALOG, "marginal_pays_spouse_premium_count", non_negative=True
+)
+"""Whether Schedule K line 97 applies (1 when the filer chose to pay the spouse's premium and had a
+spouse on December 31, 0 otherwise), read into the return summary's own artifact."""
+
+MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate_on_income", non_negative=True
+)
+"""Schedule K spouse's premium rate on a further dollar of premium income: the column rate (line 80)
+counted only above a line 48 of 0, below the spouse's maximum premium, while a spouse's premium is
+payable (line 93 above 0) and when the filer pays it. An exact product, not printed on any form."""
+
+MARGINAL_SPOUSE_PREMIUM_RATE = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate", non_negative=True
+)
+"""Spouse's prescription drug insurance premium (Schedule K line 97, carried to TP-1 line 447 by
+line 98) on a further dollar of salary: the spouse's premium rate on the premium income times the
+part of a salary dollar left in the net income. An exact product, not printed on any form."""
 
 MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
     CATALOG, "marginal_contribution_rate", non_negative=True

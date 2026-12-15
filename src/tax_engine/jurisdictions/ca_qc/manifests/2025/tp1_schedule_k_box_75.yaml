@@ -1,0 +1,18 @@
+# Schedule K (2025) box 75, "Number of months checked from July to December" (Revenu Quebec TP-1.D.K-V
+# (2025-12), Part B, section 2): the spouse's months of the half in which line 64 applied, from the
+# `ca-qc/schedule_k_months_box_75` dataset by the checked answer to line 64 through
+# ca/amount_by_count. The months are a figure in months, not dollars. Mirrors box 61
+# (`tp1_schedule_k_box_61.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/amount_by_count
+    title: "Number of months checked from July to December, spouse"
+    reference: "75"
+    unit: core/months
+    params:
+      table: ca-qc/schedule_k_months_box_75
+    consumes:
+      count: ca-qc/schedule_k_spouse_group_plan_covered_checked_line_64
+    produces:
+      output: ca-qc/schedule_k_spouse_months_july_to_december_box_75

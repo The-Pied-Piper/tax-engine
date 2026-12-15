@@ -1,0 +1,16 @@
+# Schedule K (2025) line 64's input, which a salary-only caller may leave out.
+# Part B, section 2, line 64: "Your spouse was covered by basic prescription drug insurance provided
+# by a group insurance plan (see line 447 in the guide) of which you, your spouse, your spouse's
+# father or your spouse's mother was a member, and this plan covered the cost of medications"
+# (Revenu Quebec TP-1.D.K-V (2025-12)). Section 2 is for a filer who wishes to pay the spouse's
+# premium. The answer is a count, 1 for yes and 0 for no. A caller who gives no answer gets the
+# default 0, not covered, as for line 50 (owner ruling 19 Nov 2026).
+form:
+  name: ca-qc/tp1_schedule_k
+inputs:
+  - name: ca-qc/schedule_k_spouse_group_plan_covered_line_64
+    title: "Your spouse was covered by basic prescription drug insurance provided by a group insurance plan of which you, your spouse, your spouse's father or your spouse's mother was a member, and this plan covered the cost of medications"
+    reference: "64"
+    required: false
+    default: "0"
+    basis: "Your spouse was covered by basic prescription drug insurance provided by a group insurance plan (see line 447 in the guide) of which you, your spouse, your spouse's father or your spouse's mother was a member, and this plan covered the cost of medications"

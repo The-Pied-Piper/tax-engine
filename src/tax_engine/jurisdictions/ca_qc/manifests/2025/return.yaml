@@ -41,6 +41,11 @@
 # rate x two `ca/marginal_rate_gate` gates x the part of a further dollar left in net income. The
 # two terms and the bracket rate are summed before the line 432 gate.
 #
+# The spouse's premium (Schedule K line 97) adds its own term to the marginal rate when the filer
+# chose to pay it and had a spouse (`ca-qc/marginal_pays_spouse_premium_count`): the same column rate
+# and income gate as the filer's own premium, counted only while line 93 is under line 96 (the
+# maximum of line 94 not yet reached) and while line 93 is above 0.
+#
 # The average tax rate (`ca-qc/average_tax_rate`, no form prints it, so its steps have no title or
 # line): the total payable above, the CPP (Schedule 8 lines 25 and 28, at the Quebec rate), the EI
 # premium (T2204 line 16) and the QPIP premium (the `ppip_premium` form's export) added by core/sum
@@ -630,6 +635,84 @@ capabilities:
       rate: ca-qc/marginal_taxable_income_rate
     produces:
       output: ca-qc/marginal_premium_rate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_premium_after_months_line_93
+    produces:
+      output: ca-qc/marginal_spouse_premium_line_93
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_premium_remaining_line_96
+    produces:
+      output: ca-qc/marginal_spouse_premium_line_96
+  - name: core/subtract_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_spouse_premium_line_96
+      less: ca-qc/marginal_spouse_premium_line_93
+    produces:
+      output: ca-qc/marginal_spouse_premium_headroom
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_spouse_premium_headroom
+    produces:
+      output: ca-qc/marginal_spouse_premium_maximum_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_premium_rate_on_income_before_maximum
+      rate: ca-qc/marginal_spouse_premium_maximum_gate
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate_on_income_before_payable_gate
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_spouse_premium_line_93
+    produces:
+      output: ca-qc/marginal_spouse_premium_payable_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_spouse_premium_rate_on_income_before_payable_gate
+      rate: ca-qc/marginal_spouse_premium_payable_gate
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate_on_income_before_choice
+  - name: core/first_record_count
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_pays_spouse_premium_line_97
+    produces:
+      output: ca-qc/marginal_pays_spouse_premium_count
+  - name: core/times_count
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_spouse_premium_rate_on_income_before_choice
+      count: ca-qc/marginal_pays_spouse_premium_count
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate_on_income
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_spouse_premium_rate_on_income
+      rate: ca-qc/marginal_taxable_income_rate
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate
   - name: core/sum
     unit: core/percent
     params:
@@ -649,6 +732,7 @@ capabilities:
         - ca-qc/marginal_federal_rate
         - ca-qc/marginal_tp1_income_tax_rate
         - ca-qc/marginal_premium_rate
+        - ca-qc/marginal_spouse_premium_rate
         - ca-qc/marginal_contribution_rate
     produces:
       output: ca-qc/marginal_tax_rate

@@ -1,0 +1,23 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when Revenu Quebec publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Condition of Schedule K line 97 (Revenu Quebec TP-1.D.K-V (2025-12), Part C): "If you wish to pay
+# your spouse's premium, complete lines 91 through 97." The spouse's premium counts only for a filer
+# who chose to pay it (the first count, the optional answer, is equal to 1) and had a spouse on
+# December 31 (the second count, the spouse answer, is equal to 1); both parts of the one condition
+# must hold. The count is 1 when it applies and 0 when it does not. The result is a count, not a
+# dollars-and-cents box, so there is no rounding.
+# The 2026 form is not yet published, so the figure is not yet confirmed against it.
+family: ca-qc/schedule_k_pays_spouse_premium_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Chose to pay the spouse's premium and had a spouse on December 31
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}

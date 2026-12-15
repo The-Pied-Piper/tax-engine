@@ -19,7 +19,7 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_c_support import PART_A, PART_C
-from tests.jurisdictions.ca_qc.schedule_k_part_d_support import PART_B, PART_D
+from tests.jurisdictions.ca_qc.schedule_k_part_d_support import PART_B, PART_B2, PART_D
 from tests.jurisdictions.ca_qc.support import schedule_p_spouse_parts
 from tests.jurisdictions.ca_qc.tp1_net_income_support import HEADER, slip_artifacts
 from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_413_CHAIN, LINE_414_PARTS
@@ -75,7 +75,7 @@ SCHEDULE_F_PARTS = (
     "tp1_schedule_f_line_82.yaml",
 )
 # The real Schedule K form (it exports line 98) and its parts: Parts A, B, C and D.
-SCHEDULE_K_PARTS = ("tp1_schedule_k.yaml", *PART_A, *PART_B, *PART_C, *PART_D)
+SCHEDULE_K_PARTS = ("tp1_schedule_k.yaml", *PART_A, *PART_B, *PART_B2, *PART_C, *PART_D)
 # The real Schedule P form (it exports line 90) and its parts.
 SCHEDULE_P_PARTS = (
     "schedule_p.yaml",
