@@ -733,12 +733,6 @@ MB428_A_DEPENDENT_CHILDREN_AMOUNT_LINE_9 = AmountKind.declare(
 """Amount for dependent children, Schedule MB428-A line 9 "Number of dependent children Line 60760
 multiplied by $2,752 =": the printed claim times the number of dependent children."""
 
-MB428_CREDITS_FROM_LINE_36_LINE_42 = AmountKind.declare(
-    CATALOG, "mb428_credits_from_line_36_line_42", non_negative=True
-)
-"""Credits subtotal copied to MB428 line 42 "Line 42: Add lines 36 to 41. = ^" (the form's second
-part reads line 36 of its first part)."""
-
 MB428_A_LINE_10 = AmountKind.declare(CATALOG, "mb428_a_line_10", non_negative=True)
 """Sum of lines 1 to 9, Schedule MB428-A line 10 "Line 10: Add lines 1 to 9.": the basic amount of
 the family tax benefit (line 1), the amounts for a dependent spouse or common-law partner and for an
@@ -867,6 +861,12 @@ MB428_CREDITS_SUBTOTAL_LINE_36 = AmountKind.declare(
 """Credits subtotal, MB428 line 36 "Line 36: Add lines 33 to 35. = ^": lines 34 and 35, the
 disability amounts, are not built, so the sum reads line 33 alone. The second part of the form reads
 it for line 42."""
+
+MB428_CREDITS_FROM_LINE_36_LINE_42 = AmountKind.declare(
+    CATALOG, "mb428_credits_from_line_36_line_42", non_negative=True
+)
+"""Credits subtotal copied to MB428 line 42 "Line 42: Add lines 36 to 41. = ^" (the form's second
+part reads line 36 of its first part)."""
 
 MB428_CREDITS_SUBTOTAL_LINE_42 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_42", non_negative=True

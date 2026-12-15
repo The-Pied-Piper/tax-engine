@@ -2,9 +2,10 @@
 
 Form text (CRA 5007-a-25e.txt): "Line 2: Amount for dependent spouse or common-law partner claimed
 on line 58120 of your Form MB428 Claim $2,065" and "Line 3: Amount for an eligible dependant
-claimed on line 58160 of your Form MB428 Claim $2,065". The form and its guide print no test for
-"claimed", so (the ticket's build plan) it is MB428 line 13 (line 58120) or line 16 (line 58160)
-above 0.00; a blank line, with no partner or dependant net income given, is not claimed. Built as
+claimed on line 58160 of your Form MB428 Claim $2,065". The form prints no test for "claimed";
+guide 5007-pc (lines 58120 and 58160) allows the claim when that person's net income is less than
+$9,134, which is MB428 line 13 (line 58120) or line 16 (line 58160) above 0.00; a blank line, with
+no partner or dependant net income given, is not claimed. Built as
 MB479 line 13 is: a copy of the MB428 line read across the forms (a blank is read as 0), the
 conditions dataset, the printed claim, and their product, which is the line. The two lines differ
 only in the line they read and the names they carry. See the line 10 test for the sum and the

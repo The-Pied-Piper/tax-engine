@@ -1,5 +1,7 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
 # Schedule MB428-A line 2: when it is claimed, 2026
-# Schedule MB428-A (CRA 5007-A) line 2 "claimed on line 58120 of your Form MB428": claimed means the amount on that MB428 line is above 0 (amount 1). The count is 1 when it applies, else 0; nothing is rounded.
+# Schedule MB428-A (CRA 5007-A) line 2 "claimed on line 58120 of your Form MB428": claimed means the amount on that MB428 line is above 0 (amount 1); guide 5007-PC (lines 58120 and 58160) allows the claim when the net income of the spouse or common-law partner or of the dependant is less than $9,134, which is the line being above 0. The count is 1 when it applies, else 0; nothing is rounded.
 family: ca-mb/family_tax_benefit_spouse_amount_conditions
 tax_year: 2026
 kind: conditions
@@ -12,5 +14,3 @@ conditions:
     parts:
       - tests:
           - {reads: amount, position: "1", relation: more_than, than: "0"}
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.

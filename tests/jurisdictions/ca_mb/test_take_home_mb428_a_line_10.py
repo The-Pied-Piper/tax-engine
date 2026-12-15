@@ -6,7 +6,7 @@ summed: the basic amount (2,065.00), the spouse or common-law partner amount (2,
 line 13 is above 0, else 0.00), the eligible dependant amount (2,065.00 when MB428 line 16 is above
 0, else 0.00), the age amount for self (2,065.00 when the T1's year of birth says born in 1960 or
 earlier, else 0.00) and 2,752.00 for each of the MB479 counts of lines 14, 15 and 16. Lines 5 and
-6 are not built (#2464). Each line is never blank, so a request that gives none of the optional
+6 are not built. Each line is never blank, so a request that gives none of the optional
 answers has 2,065.00.
 
 The manifest parts are loaded from the package. The header and the form's export are made up here,

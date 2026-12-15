@@ -21,8 +21,8 @@ from typing import Any
 import pytest
 import yaml
 
-from tests.jurisdictions.ca_mb.mb428_a_support import MB479_COUNTS_STUB
 from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
+from tests.jurisdictions.ca_mb.support import MB479_COUNTS_STUB
 
 # Line, the MB479 count it reads (the MB479 line number and the name of its kind), the name the
 # line's kinds carry and the title the printed line gives its count.

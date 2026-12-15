@@ -9,8 +9,9 @@ the schedule's line 12 back.
 
 from __future__ import annotations
 
-from pathlib import Path
 from textwrap import dedent
+
+from tests.jurisdictions.ca_mb.support import MB479_COUNTS_STUB
 
 SCHEDULE_PARTS = (
     "mb428_a_line_1.yaml",
@@ -30,8 +31,6 @@ SCHEDULE_PARTS = (
     "mb479_line_16_inputs.yaml",
 )
 
-# The MB479 declaration, test-local: only the three counts are composed, so it exports only those.
-MB479_COUNTS_STUB = Path(__file__).parent / "mb479_counts_stub.yaml"
 MB479_COUNTS_FORM = MB479_COUNTS_STUB.read_text(encoding="utf-8")
 
 # The first part of the MB428 credits form, test-local, for a test that composes the real lines 11
