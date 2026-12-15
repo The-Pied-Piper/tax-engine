@@ -41,7 +41,7 @@ MB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
 )
 """Spouse or common-law partner amount, MB428 line 13 (line 58120) "Line 11 minus line 12 (if
 negative, enter "0")": line 11 less line 12, not below zero; blank where no partner net income is
-given, which is no claim. A part of line 18."""
+given, which is no claim. A part of line 18; Schedule MB428-A line 2 reads it."""
 
 ELIGIBLE_DEPENDANT_AMOUNT_BASE = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_base", non_negative=True
@@ -61,7 +61,7 @@ MB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 )
 """Amount for an eligible dependant, MB428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
 enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
-which is no claim. A part of line 18."""
+which is no claim. A part of line 18; Schedule MB428-A line 3 and MB479 line 13 read it."""
 
 MB428_CREDITS_SUBTOTAL_LINE_18 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_18", non_negative=True
@@ -622,10 +622,129 @@ MB428_A_AGE_AMOUNT_LINE_4 = AmountKind.declare(
 """Age amount for self, Schedule MB428-A line 4 "Age amount for self if you were born in 1960 or
 earlier Claim $2,065": $2,065.00 when born in 1960 or earlier, 0.00 otherwise."""
 
+MB428_A_SPOUSE_AMOUNT_LINE_58120 = AmountKind.declare(
+    CATALOG, "mb428_a_spouse_amount_line_58120", non_negative=True
+)
+"""Amount for a dependent spouse or common-law partner claimed on MB428 line 58120, Schedule MB428-A
+line 2 "Amount for dependent spouse or common-law partner claimed on line 58120 of your Form MB428
+Claim $2,065": a copy of MB428 line 13, read from the first part of that form; 0.00 where it is
+blank."""
+
+MB428_A_SPOUSE_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_spouse_amount_can_claim", non_negative=True
+)
+"""Can claim the amount for a dependent spouse or common-law partner, Schedule MB428-A line 2: 1
+when the amount claimed on line 58120 of Form MB428 (MB428 line 13) is above 0.00, else 0."""
+
+MB428_A_SPOUSE_AMOUNT_CLAIM_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_a_spouse_amount_claim_line_2", non_negative=True
+)
+"""Spouse or common-law partner amount claim, Schedule MB428-A line 2 "Claim $2,065": the printed
+figure, from the `ca-mb/family_tax_benefit_spouse_amount_line_2` dataset."""
+
+MB428_A_SPOUSE_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_a_spouse_amount_line_2", non_negative=True
+)
+"""Amount for dependent spouse or common-law partner, Schedule MB428-A line 2 "Amount for dependent
+spouse or common-law partner claimed on line 58120 of your Form MB428 Claim $2,065": $2,065.00 when
+MB428 line 13 is above 0.00, 0.00 otherwise."""
+
+MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_LINE_58160 = AmountKind.declare(
+    CATALOG, "mb428_a_eligible_dependant_amount_line_58160", non_negative=True
+)
+"""Amount for an eligible dependant claimed on MB428 line 58160, Schedule MB428-A line 3 "Amount for
+an eligible dependant claimed on line 58160 of your Form MB428 Claim $2,065": a copy of MB428 line
+16, read from the first part of that form; 0.00 where it is blank."""
+
+MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_eligible_dependant_amount_can_claim", non_negative=True
+)
+"""Can claim the amount for an eligible dependant, Schedule MB428-A line 3: 1 when the amount
+claimed on line 58160 of Form MB428 (MB428 line 16) is above 0.00, else 0."""
+
+MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_CLAIM_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_a_eligible_dependant_amount_claim_line_3", non_negative=True
+)
+"""Eligible dependant amount claim, Schedule MB428-A line 3 "Claim $2,065": the printed figure, from
+the `ca-mb/family_tax_benefit_eligible_dependant_amount_line_3` dataset."""
+
+MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_a_eligible_dependant_amount_line_3", non_negative=True
+)
+"""Amount for an eligible dependant, Schedule MB428-A line 3 "Amount for an eligible dependant
+claimed on line 58160 of your Form MB428 Claim $2,065": $2,065.00 when MB428 line 16 is above 0.00,
+0.00 otherwise."""
+
+MB428_A_DISABILITY_CLAIMS_NUMBER_LINE_7 = CountKind.declare(
+    CATALOG, "mb428_a_disability_claims_number_line_7", non_negative=True
+)
+"""Number of disability claims, Schedule MB428-A line 7 "Number of disability claims Line 60720
+multiplied by $2,752": the count on MB479 line 14, taken from that form's export by
+`core/first_record_count`; 0 when left out."""
+
+MB428_A_DISABLED_DEPENDANTS_NUMBER_LINE_8 = CountKind.declare(
+    CATALOG, "mb428_a_disabled_dependants_number_line_8", non_negative=True
+)
+"""Number of disabled dependants, Schedule MB428-A line 8 "Number of disabled dependants Line 60740
+multiplied by $2,752": the count on MB479 line 15, taken from that form's export by
+`core/first_record_count`; 0 when left out."""
+
+MB428_A_DEPENDENT_CHILDREN_NUMBER_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_dependent_children_number_line_9", non_negative=True
+)
+"""Number of dependent children, Schedule MB428-A line 9 "Number of dependent children Line 60760
+multiplied by $2,752": the count on MB479 line 16, taken from that form's export by
+`core/first_record_count`; 0 when left out."""
+
+MB428_A_DISABILITY_AMOUNT_CLAIM_LINE_7 = AmountKind.declare(
+    CATALOG, "mb428_a_disability_amount_claim_line_7", non_negative=True
+)
+"""Disability claim amount, Schedule MB428-A line 7 "multiplied by $2,752": the printed figure, from
+the `ca-mb/family_tax_benefit_disability_amount_line_7` dataset."""
+
+MB428_A_DISABILITY_AMOUNT_LINE_7 = AmountKind.declare(
+    CATALOG, "mb428_a_disability_amount_line_7", non_negative=True
+)
+"""Disability amount for self or for a dependant other than the spouse, Schedule MB428-A line 7
+"Number of disability claims Line 60720 multiplied by $2,752 =": the printed claim times the number
+of disability claims."""
+
+MB428_A_DISABLED_DEPENDANTS_AMOUNT_CLAIM_LINE_8 = AmountKind.declare(
+    CATALOG, "mb428_a_disabled_dependants_amount_claim_line_8", non_negative=True
+)
+"""Disabled dependant claim amount, Schedule MB428-A line 8 "multiplied by $2,752": the printed
+figure, from the `ca-mb/family_tax_benefit_disabled_dependants_amount_line_8` dataset."""
+
+MB428_A_DISABLED_DEPENDANTS_AMOUNT_LINE_8 = AmountKind.declare(
+    CATALOG, "mb428_a_disabled_dependants_amount_line_8", non_negative=True
+)
+"""Amount for disabled dependants, Schedule MB428-A line 8 "Number of disabled dependants Line 60740
+multiplied by $2,752 =": the printed claim times the number of disabled dependants."""
+
+MB428_A_DEPENDENT_CHILDREN_AMOUNT_CLAIM_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_dependent_children_amount_claim_line_9", non_negative=True
+)
+"""Dependent child claim amount, Schedule MB428-A line 9 "multiplied by $2,752": the printed figure,
+from the `ca-mb/family_tax_benefit_dependent_children_amount_line_9` dataset."""
+
+MB428_A_DEPENDENT_CHILDREN_AMOUNT_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_dependent_children_amount_line_9", non_negative=True
+)
+"""Amount for dependent children, Schedule MB428-A line 9 "Number of dependent children Line 60760
+multiplied by $2,752 =": the printed claim times the number of dependent children."""
+
+MB428_CREDITS_FROM_LINE_36_LINE_42 = AmountKind.declare(
+    CATALOG, "mb428_credits_from_line_36_line_42", non_negative=True
+)
+"""Credits subtotal copied to MB428 line 42 "Line 42: Add lines 36 to 41. = ^" (the form's second
+part reads line 36 of its first part)."""
+
 MB428_A_LINE_10 = AmountKind.declare(CATALOG, "mb428_a_line_10", non_negative=True)
 """Sum of lines 1 to 9, Schedule MB428-A line 10 "Line 10: Add lines 1 to 9.": the basic amount of
-the family tax benefit (line 1) and the age amount for self (line 4, 0.00 unless born in 1960 or
-earlier), the lines of the block that are built."""
+the family tax benefit (line 1), the amounts for a dependent spouse or common-law partner and for an
+eligible dependant (lines 2 and 3), the age amount for self (line 4, 0.00 unless born in 1960 or
+earlier) and the amounts for disability claims, disabled dependants and dependent children (lines 7
+to 9), the lines of the block that are built; lines 5 and 6 are not built."""
 
 MB428_A_LINE_11 = AmountKind.declare(CATALOG, "mb428_a_line_11", non_negative=True)
 """Net income multiplied by 9%, Schedule MB428-A (CRA 5007-A) line 11 "Line 11: Net income from line
@@ -746,7 +865,8 @@ MB428_CREDITS_SUBTOTAL_LINE_36 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_36", non_negative=True
 )
 """Credits subtotal, MB428 line 36 "Line 36: Add lines 33 to 35. = ^": lines 34 and 35, the
-disability amounts, are not built, so the sum reads line 33 alone."""
+disability amounts, are not built, so the sum reads line 33 alone. The second part of the form reads
+it for line 42."""
 
 MB428_CREDITS_SUBTOTAL_LINE_42 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_42", non_negative=True

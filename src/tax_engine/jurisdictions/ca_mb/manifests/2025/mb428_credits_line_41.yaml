@@ -3,7 +3,7 @@
 # core/record_total over the schedule's line 12 export (same as mb428_credits_line_9.yaml and
 # mb428_credits_line_19.yaml). Form text read from CRA 5007-C.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/record_total
     title: "Family tax benefit"

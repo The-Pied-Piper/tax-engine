@@ -1,0 +1,14 @@
+# Schedule MB428-A line 2: when it is claimed, 2025
+# Schedule MB428-A (CRA 5007-A) line 2 "claimed on line 58120 of your Form MB428": claimed means the amount on that MB428 line is above 0 (amount 1). The count is 1 when it applies, else 0; nothing is rounded.
+family: ca-mb/family_tax_benefit_spouse_amount_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Amount for dependent spouse or common-law partner claimed on line 58120 of your Form MB428
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}

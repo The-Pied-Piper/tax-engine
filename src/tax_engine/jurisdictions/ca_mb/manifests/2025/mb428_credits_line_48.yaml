@@ -5,7 +5,7 @@
 # has no medical expenses, so a blank line 43 is read as 0 and line 48 is 0.00. The form prints no
 # label for the line, so the step has no title.
 form:
-  name: ca-mb/mb428_credits
+  name: ca-mb/mb428_credits_part_2
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "48"
