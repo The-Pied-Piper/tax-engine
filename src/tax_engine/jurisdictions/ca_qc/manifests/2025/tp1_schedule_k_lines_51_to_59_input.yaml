@@ -3,7 +3,14 @@
 # the month(s) for which the situation(s) applied to you (for at least one day). Do not check the
 # same month more than once." Each Yes box is a count, 1 for yes and 0 for no; a caller who gives no
 # answer gets the default 0, not checked, as for line 50. Which months the situations applied is
-# answered through the month checks (`tp1_schedule_k_months_input.yaml`).
+# answered through the month checks (`tp1_schedule_k_months_input.yaml`). Line 59 is the exception: the
+# guide (TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)") says to "Enter '12'
+# on line 62", so a checked line 59 counts 12 months (`tp1_schedule_k_line_59_months.yaml`). The guide
+# also says which months the caller must check for some situations (line 54: all 12 months for a
+# student 18 to 25 who was a dependant, registered and in school both terms, otherwise the months of
+# the period attended; line 58: the months of the functional impairment; the group plan outside
+# Quebec removes the months it covered from line 50). The caller answers those conditions: the form's
+# own arithmetic does not settle them, so the engine takes the months as given.
 form:
   name: ca-qc/tp1_schedule_k
 inputs:

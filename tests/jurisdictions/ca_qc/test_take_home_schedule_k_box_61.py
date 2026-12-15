@@ -23,11 +23,11 @@ from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_K_MONTHS_JULY_TO_DEC
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_b_support import (
     BOX_PARTS,
-    FORM,
+    MONTHS,
     box_value,
     month_id,
 )
-from tests.jurisdictions.ca_qc.schedule_k_part_d_support import MONTHS
+from tests.jurisdictions.ca_qc.schedule_k_support import FORM_NAME
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
@@ -68,7 +68,7 @@ def test_the_part_is_one_sum_of_the_six_month_checks() -> None:
     part = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": FORM}
+    assert part["form"] == {"name": FORM_NAME}
     (step,) = part["capabilities"]
     assert step == {
         "name": "core/sum",
