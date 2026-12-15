@@ -49,6 +49,7 @@ EXPORTS = (
     "ca-pe/pe428_family_income_line_70",
     "ca-pe/pe428_uccb_income_line_71",
     "ca-pe/pe428_adjusted_family_income_line_72",
+    "ca-pe/pe428_adjusted_family_income_line_73",
     "ca-pe/low_income_reduction_basic",
     "ca-pe/pe428_low_income_reductions_total_line_81",
     "ca-pe/low_income_reduction_base_amount",
@@ -89,7 +90,7 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_trace_is_one_floored_subtraction_of_line_83_from_line_72(
+def test_the_trace_is_one_floored_subtraction_of_line_83_from_line_73(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "30000")
@@ -100,7 +101,7 @@ def test_the_trace_is_one_floored_subtraction_of_line_83_from_line_72(
         for t in sheet.trace
         if isinstance(t, SubtractedNotBelowZeroLine) and t.output is kinds.kind(OUTPUT)
     ]
-    assert line.minuend.identifier == "ca-pe/pe428_adjusted_family_income_line_72"
+    assert line.minuend.identifier == "ca-pe/pe428_adjusted_family_income_line_73"
     assert line.minuend_amount == D("29735.00")
     assert line.subtrahend.identifier == "ca-pe/low_income_reduction_base_amount"
     assert line.subtrahend_amount == D("22650.00")
@@ -123,7 +124,7 @@ def test_the_part_is_the_steps_the_form_prints() -> None:
             "unit": "ca/cad",
             "params": {"rounding": "ca-pe/cent_rounding"},
             "consumes": {
-                "amount": "ca-pe/pe428_adjusted_family_income_line_72",
+                "amount": "ca-pe/pe428_adjusted_family_income_line_73",
                 "less": "ca-pe/low_income_reduction_base_amount",
             },
             "produces": {"output": "ca-pe/pe428_income_over_base_amount_line_84"},

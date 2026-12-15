@@ -11,6 +11,15 @@ credit rate on line 18 is 9.4%, so the tax on line 97 falls from 5,676.89 by 9.4
 10,499.00 gives 986.91 (4,689.98), 6,550.00 gives 615.70 (5,061.19) and 1,550.00 (dependant 10,000)
 gives 145.70 (5,531.19).
 
+The low-income reduction (lines 70 to 86) with a dependant. Net income is 69,335.00. Line 79 tests
+the amount claimed on line 30400 of the return (Schedule 5), which is above 0 for every dependant
+net income here, even where this form's line 16 is 0.00, so line 79 is 802.00 and line 80 is
+802.00 + 802.00 = 1,604.00, and the second eligibility test applies with the filer's own adjusted
+family income, 69,335.00, under 75,387. Line 83 is 47,415.00, line 85 is 1,422.45 and line 86 is
+181.55, so line 97 is the figure above less 181.55: 4,508.43, 4,508.43, 4,879.64 and 5,349.64. A
+dependant of 11,550 gives line 16 of 0.00 but the federal amount is still claimed, so line 79 is
+802.00 and line 97 is 5,676.89 - 181.55 = 5,495.34.
+
 The rates. The amount is a printed figure, not a share of the filer's income, so the marginal rate
 with a dependant is still what a $100 raise takes in income tax, give or take the cent the tax is
 held to (salaries above the CPP and EI maximums, where the rate is the income tax rate alone).
@@ -56,11 +65,11 @@ def _nb428(dependant: str | None) -> dict[str, Decimal | None]:
 @pytest.mark.parametrize(
     ("dependant", "line_16", "line_18", "line_97"),
     [
-        ("0", "10499.00", "23895.00", "4689.98"),
-        ("1051", "10499.00", "23895.00", "4689.98"),
-        ("5000", "6550.00", "19946.00", "5061.19"),
-        ("10000", "1550.00", "14946.00", "5531.19"),
-        ("11550", "0.00", "13396.00", "5676.89"),
+        ("0", "10499.00", "23895.00", "4508.43"),
+        ("1051", "10499.00", "23895.00", "4508.43"),
+        ("5000", "6550.00", "19946.00", "4879.64"),
+        ("10000", "1550.00", "14946.00", "5349.64"),
+        ("11550", "0.00", "13396.00", "5495.34"),
     ],
 )
 def test_the_dependant_amount_reaches_line_18_and_the_new_brunswick_tax(

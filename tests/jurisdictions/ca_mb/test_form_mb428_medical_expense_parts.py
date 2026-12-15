@@ -22,7 +22,7 @@ from tests.jurisdictions.ca_mb.support import manitoba_kinds
 from tests.kinds import non_negative
 
 MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
-FORM = {"name": "ca-mb/mb428_credits"}
+FORM = {"name": "ca-mb/mb428_credits_part_2"}
 STEPS = {
     "mb428_credits_line_44.yaml": {
         "name": "core/record_total",

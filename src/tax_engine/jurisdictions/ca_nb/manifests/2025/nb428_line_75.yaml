@@ -1,0 +1,21 @@
+# Form NB428 (CRA 5004-C) line 75: "Add the amounts from line 74 of columns 1 and 2, if any. Enter
+# this amount on line 81 of the next page. Adjusted family income". One core/sum step over line 74
+# column 1 (`ca-nb/nb428_adjusted_family_income_line_74`) and line 74 column 2, which is 0 when no
+# partner is given, so a filer with no partner has line 75 equal to line 74 of column 1. Line 81
+# "Amount from line 75 of the previous page" is a copy of this line with no step of its own (owner
+# ruling, 18 Nov 2026), and line 83 reads this line.
+form:
+  name: ca-nb/nb428
+capabilities:
+  - name: core/sum
+    title: "Adjusted family income"
+    reference: "75"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      parts:
+        - ca-nb/nb428_adjusted_family_income_line_74
+        - ca-nb/nb428_spouse_adjusted_family_income_line_74
+    produces:
+      output: ca-nb/nb428_adjusted_family_income_line_75

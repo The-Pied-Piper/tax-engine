@@ -45,6 +45,7 @@ EXPORTS = (
     "ca-pe/pe428_net_income_line_68",
     "ca-pe/pe428_uccb_repayment_line_69",
     "ca-pe/pe428_family_income_line_70",
+    "ca-pe/pe428_spouse_family_income_line_70",
     "ca-pe/pe428_uccb_income_line_71",
 )
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [

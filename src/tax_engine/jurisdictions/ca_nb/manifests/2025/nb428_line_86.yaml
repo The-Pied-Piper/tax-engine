@@ -1,17 +1,26 @@
 # Form NB428 (CRA 5004-C) line 86, the New Brunswick low-income tax reduction: "Line 80 minus line
-# 85 (if negative, enter "0")", and the eligibility test above line 70: "You are single and your
-# net income from line 23600 of your return is less than $48,653 ... If neither of these conditions
-# applies to you, enter "0" on line 86". The second condition (adjusted family income under
-# $75,387, for a filer with a spouse or an eligible dependant) cannot apply to a single filer and
-# is not built. Five steps, as NL428 line 104 does for its own gate.
+# 85 (if negative, enter "0")", and the eligibility test above line 70: "You are eligible to claim
+# the low-income tax reduction if either of the following applies: - You are single and your net
+# income from line 23600 of your return is less than $48,653 - You have an eligible dependant or
+# spouse or common-law partner and your adjusted family income (calculated using the chart below) is
+# less than $75,387. If neither of these conditions applies to you, enter "0" on line 86". Nine
+# steps, as NL428 line 104 does for its own gate.
 # 1. core/subtract_not_below_zero: line 80 less line 85, not below 0, the figure before the test;
 # not printed, so a plain-words title and no reference.
 # 2. core/credit_amount: the printed $48,653 (`ca-nb/low_income_reduction_single_income_limit`).
 # 3. core/subtract_not_below_zero: that limit less line 70, not below 0, so it is above 0 exactly
 # when net income is under the limit (48,653.00 itself is not "less than").
-# 4. core/amount_by_band: the `ca-nb/low_income_reduction_eligibility_gate` dataset gives 0 where
-# step 3 is 0.00 and 1 where it is one cent or more. A switch, not a CRA figure.
-# 5. core/multiply: step 1 times the gate, so line 86 is the figure of step 1 where the test is met
+# 4. core/credit_amount: the printed $75,387 (`ca-nb/low_income_reduction_family_income_limit`).
+# 5. core/subtract_not_below_zero: that limit less line 75 (the adjusted family income), not below
+# 0, above 0 exactly when the adjusted family income is under the limit.
+# 6. ca/count_by_conditions: 1 where an amount is claimed on line 78 (a spouse or common-law
+# partner) or on line 79 (an eligible dependant), else 0; the form's "You have an eligible
+# dependant or spouse or common-law partner", counted as ca-nl/nl428 line 100 counts its own.
+# 7. core/choose_by_count: the figure of step 5 where step 6 is 1 (the second condition applies),
+# the figure of step 3 where it is 0 (the filer is single).
+# 8. core/amount_by_band: the `ca-nb/low_income_reduction_eligibility_gate` dataset gives 0 where
+# step 7 is 0.00 and 1 where it is one cent or more. A switch, not a CRA figure.
+# 9. core/multiply: step 1 times the gate, so line 86 is the figure of step 1 where the test is met
 # and "0" otherwise, as the form prints.
 form:
   name: ca-nb/nb428
@@ -43,13 +52,52 @@ capabilities:
       less: ca-nb/nb428_net_income_line_70
     produces:
       output: ca-nb/nb428_income_under_single_limit
+  - name: core/credit_amount
+    title: "Family income limit for the low-income tax reduction"
+    unit: ca/cad
+    params:
+      amount: ca-nb/low_income_reduction_family_income_limit
+    produces:
+      output: ca-nb/low_income_reduction_family_income_limit
+  - name: core/subtract_not_below_zero
+    title: "Family income limit less adjusted family income"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/low_income_reduction_family_income_limit
+      less: ca-nb/nb428_adjusted_family_income_line_75
+    produces:
+      output: ca-nb/nb428_income_under_family_limit
+  - name: ca/count_by_conditions
+    title: "Amount claimed on line 78 or line 79, counted as 1 or 0"
+    params:
+      conditions: ca-nb/low_income_reduction_family_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-nb/nb428_low_income_reduction_spouse_line_78
+        - ca-nb/nb428_low_income_reduction_dependant_line_79
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-nb/nb428_low_income_reduction_family_conditions_count
+  - name: core/choose_by_count
+    title: "Income under the limit that applies"
+    unit: ca/cad
+    consumes:
+      count: ca-nb/nb428_low_income_reduction_family_conditions_count
+      when_none: ca-nb/nb428_income_under_single_limit
+      when_any: ca-nb/nb428_income_under_family_limit
+    produces:
+      output: ca-nb/nb428_income_under_limit
   - name: core/amount_by_band
-    title: "Multiplier that is 0 when your net income is not less than the single income limit"
+    title: "Multiplier that is 0 when your income is not less than the income limit that applies"
     unit: ca/cad
     params:
       table: ca-nb/low_income_reduction_eligibility_gate
     consumes:
-      base: ca-nb/nb428_income_under_single_limit
+      base: ca-nb/nb428_income_under_limit
     produces:
       output: ca-nb/nb428_line_86_eligibility_gate
   - name: core/multiply

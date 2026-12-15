@@ -72,8 +72,9 @@ PE428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
     CATALOG, "pe428_spouse_net_income_line_12", non_negative=False
 )
 """Spouse's or common-law partner's net income, PE428 line 12 "Your spouse's or common-law
-partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
-for that figure. Signed because the form prints no floor; blank where no figure is given."""
+partner's net income from line 23600 of their return", which is also line 68 column 2: a copy of
+Schedule 5 line 4, the one input for that figure. Signed because the form prints no floor; blank
+where no figure is given."""
 
 PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "pe428_spouse_or_common_law_partner_amount_maximum", non_negative=True
@@ -570,8 +571,45 @@ PE428_ADJUSTED_FAMILY_INCOME_LINE_72 = AmountKind.declare(
 )
 """Line 70 minus line 71, PE428 line 72 "Line 70 minus line 71 (if negative, enter "0")", column 1
 (you): the family income of line 70 less the UCCB income of line 71, not below 0. Line 73 ("Adjusted
-family income") adds the two columns, and column 2 is not modelled, so this is the adjusted family
-income."""
+family income", `PE428_ADJUSTED_FAMILY_INCOME_LINE_73`) adds the two columns."""
+
+PE428_UCCB_REPAYMENT_LINE_69_COLUMN_2 = AmountKind.declare(
+    CATALOG, "pe428_uccb_repayment_line_69_column_2", non_negative=True
+)
+"""PE428 line 69 column 2 "Your spouse or common-law partner", "Amount from line 21300 of the
+return" (UCCB repayment): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and line 70 column 2 reads it as 0."""
+
+PE428_SPOUSE_FAMILY_INCOME_LINE_70 = AmountKind.declare(
+    CATALOG, "pe428_spouse_family_income_line_70", non_negative=False
+)
+"""PE428 line 70 column 2 "Your spouse or common-law partner", "Line 68 plus line 69": the partner's
+net income (line 68 column 2, the total that line 12 already makes) plus the partner's UCCB
+repayment. Signed like line 68; a missing partner net income is read as 0."""
+
+PE428_UCCB_INCOME_LINE_71_COLUMN_2 = AmountKind.declare(
+    CATALOG, "pe428_uccb_income_line_71_column_2", non_negative=True
+)
+"""PE428 line 71 column 2 "Your spouse or common-law partner", "Amount from line 11700 of the
+return" (UCCB income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and line 72 column 2 reads it as 0."""
+
+PE428_SPOUSE_ADJUSTED_FAMILY_INCOME_LINE_72 = AmountKind.declare(
+    CATALOG, "pe428_spouse_adjusted_family_income_line_72", non_negative=True
+)
+"""PE428 line 72 column 2 "Your spouse or common-law partner", "Line 70 minus line 71 (if negative,
+enter "0")".
+
+Not triggered without a partner: it is 0, and line 73 adds it."""
+
+PE428_ADJUSTED_FAMILY_INCOME_LINE_73 = AmountKind.declare(
+    CATALOG, "pe428_adjusted_family_income_line_73", non_negative=True
+)
+"""Adjusted family income, PE428 line 73 "Add the amounts from line 72 of columns 1 and 2. Enter
+this amount on line 82 of the next page": line 72 of column 1 plus line 72 of column 2, which is 0
+when no partner is given. Line 82 is a copy of it and line 84 reads it."""
 
 LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
     CATALOG, "low_income_reduction_basic", non_negative=True

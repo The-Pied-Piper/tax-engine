@@ -336,7 +336,9 @@ NB428_NET_INCOME_LINE_70 = AmountKind.declare(
     CATALOG, "nb428_net_income_line_70", non_negative=True
 )
 """Net income, NB428 line 70 "Net income from line 23600": the T1 net income, read for the
-adjusted family income and for the low-income reduction's printed eligibility test."""
+adjusted family income and for the low-income reduction's printed eligibility test. Column 1 (you);
+column 2 (your spouse or common-law partner) is `NB428_SPOUSE_NET_INCOME_LINE_12`, the total that
+line 12 already makes."""
 
 NB428_UCCB_REPAYMENT_LINE_21300 = AmountKind.declare(
     CATALOG, "nb428_uccb_repayment_line_21300", non_negative=True
@@ -358,7 +360,37 @@ repayments added."""
 NB428_FAMILY_INCOME_LINE_72 = AmountKind.declare(
     CATALOG, "nb428_family_income_line_72", non_negative=True
 )
-"""NB428 line 72 "Line 70 plus line 71": the net income plus the UCCB and RDSP repayments."""
+"""NB428 line 72 "Line 70 plus line 71", column 1: the net income plus the UCCB and RDSP
+repayments."""
+
+NB428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nb428_uccb_repayment_line_21300_column_2", non_negative=True
+)
+"""NB428 line 71 column 2 "Your spouse or common-law partner", the part from line 21300 (UCCB
+repayment): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NB428_RDSP_INCOME_REPAYMENT_LINE_23200_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nb428_rdsp_income_repayment_line_23200_column_2", non_negative=True
+)
+"""NB428 line 71 column 2 "Your spouse or common-law partner", the RDSP income repayment included
+on line 23200: an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NB428_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_71 = AmountKind.declare(
+    CATALOG, "nb428_spouse_uccb_rdsp_repayments_line_71", non_negative=True
+)
+"""NB428 line 71 column 2 "Your spouse or common-law partner" "UCCB repayment (line 21300) and RDSP
+income repayment (in line 23200)": the sum of the two partner inputs, each left out read as 0."""
+
+NB428_SPOUSE_FAMILY_INCOME_LINE_72 = AmountKind.declare(
+    CATALOG, "nb428_spouse_family_income_line_72", non_negative=False
+)
+"""NB428 line 72 column 2 "Your spouse or common-law partner" "Line 70 plus line 71": the partner's
+net income plus the partner's UCCB and RDSP repayments. Signed like the partner's net income; a
+missing partner net income is read as 0."""
 
 NB428_UCCB_INCOME_LINE_11700 = AmountKind.declare(
     CATALOG, "nb428_uccb_income_line_11700", non_negative=True
@@ -373,13 +405,51 @@ NB428_RDSP_INCOME_LINE_12500 = AmountKind.declare(
 NB428_UCCB_RDSP_INCOME_LINE_73 = AmountKind.declare(
     CATALOG, "nb428_uccb_rdsp_income_line_73", non_negative=True
 )
-"""NB428 line 73 "UCCB income (line 11700) and RDSP income (line 12500)": the two incomes added."""
+"""NB428 line 73 "UCCB income (line 11700) and RDSP income (line 12500)", column 1: the two incomes
+added."""
+
+NB428_UCCB_INCOME_LINE_11700_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nb428_uccb_income_line_11700_column_2", non_negative=True
+)
+"""NB428 line 73 column 2 "Your spouse or common-law partner", the part from line 11700 (UCCB
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NB428_RDSP_INCOME_LINE_12500_COLUMN_2 = AmountKind.declare(
+    CATALOG, "nb428_rdsp_income_line_12500_column_2", non_negative=True
+)
+"""NB428 line 73 column 2 "Your spouse or common-law partner", the part from line 12500 (RDSP
+income): an optional input, as the partner's return is not ours.
+
+Not triggered when it is left out: it is blank, and the column 2 total reads it as 0."""
+
+NB428_SPOUSE_UCCB_RDSP_INCOME_LINE_73 = AmountKind.declare(
+    CATALOG, "nb428_spouse_uccb_rdsp_income_line_73", non_negative=True
+)
+"""NB428 line 73 column 2 "Your spouse or common-law partner" "UCCB income (line 11700) and RDSP
+income (line 12500)": the sum of the two partner inputs, each left out read as 0."""
 
 NB428_ADJUSTED_FAMILY_INCOME_LINE_74 = AmountKind.declare(
     CATALOG, "nb428_adjusted_family_income_line_74", non_negative=True
 )
-"""NB428 line 74 "Line 72 minus line 73 (if negative, enter "0")", column 1: the adjusted family
-income. Column 2 is not modelled, so line 75 (the two columns added) is this figure."""
+"""NB428 line 74 "Line 72 minus line 73 (if negative, enter "0")", column 1. Line 75 adds columns 1
+and 2 (`NB428_ADJUSTED_FAMILY_INCOME_LINE_75`)."""
+
+NB428_SPOUSE_ADJUSTED_FAMILY_INCOME_LINE_74 = AmountKind.declare(
+    CATALOG, "nb428_spouse_adjusted_family_income_line_74", non_negative=True
+)
+"""NB428 line 74 column 2 "Your spouse or common-law partner" "Line 72 minus line 73 (if negative,
+enter "0")".
+
+Not triggered without a partner: it is 0, and line 75 adds it."""
+
+NB428_ADJUSTED_FAMILY_INCOME_LINE_75 = AmountKind.declare(
+    CATALOG, "nb428_adjusted_family_income_line_75", non_negative=True
+)
+"""Adjusted family income, NB428 line 75 "Add the amounts from line 74 of columns 1 and 2, if any.
+Enter this amount on line 81": line 74 of column 1 plus line 74 of column 2, which is 0 when no
+partner is given. Line 81 is a copy of it and line 83 reads it."""
 
 LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
     CATALOG, "low_income_reduction_basic", non_negative=True
@@ -387,11 +457,59 @@ LOW_INCOME_REDUCTION_BASIC = AmountKind.declare(
 """Basic reduction, NB428 line 77 and line 61570 "Basic reduction Claim $802": the printed $802,
 claimed whole and not income-tested."""
 
+NB428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "nb428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for NB428 line 78: 1 or 0."""
+
+LOW_INCOME_REDUCTION_SPOUSE = AmountKind.declare(
+    CATALOG, "low_income_reduction_spouse", non_negative=True
+)
+"""Reduction for spouse or common-law partner, NB428 line 78 and line 61580 "Reduction for spouse or
+common-law partner Claim $802": the printed $802, the amount claimed with a partner."""
+
+NB428_LOW_INCOME_REDUCTION_SPOUSE_LINE_78 = AmountKind.declare(
+    CATALOG, "nb428_low_income_reduction_spouse_line_78", non_negative=True
+)
+"""NB428 line 78 "Reduction for spouse or common-law partner Claim $802": the printed $802 where the
+filer had a spouse or common-law partner on December 31, 0.00 where not."""
+
+NB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_30400 = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_amount_line_30400", non_negative=True
+)
+"""The amount for an eligible dependant claimed on line 30400 of the return, which NB428 line 79
+tests: a copy of the Schedule 5 amount allowed, 0.00 where nothing is claimed."""
+
+NB428_LOW_INCOME_REDUCTION_DEPENDANT_BEFORE_CHECK_LINE_79 = AmountKind.declare(
+    CATALOG, "nb428_low_income_reduction_dependant_before_check_line_79", non_negative=True
+)
+"""The printed $802 of NB428 line 79 where an amount is claimed for an eligible dependant on line
+30400 of the return, before the check against line 78; 0.00 where none is claimed."""
+
+NB428_LOW_INCOME_REDUCTION_DEPENDANT_MOST_LINE_79 = AmountKind.declare(
+    CATALOG, "nb428_low_income_reduction_dependant_most_line_79", non_negative=True
+)
+"""The most NB428 line 79 may be: the figure before the check less line 78, not below 0, so 0 where
+line 78 is claimed. The guide says the amount cannot be claimed if line 78 is."""
+
+NB428_LOW_INCOME_REDUCTION_DEPENDANT_LINE_79 = AmountKind.declare(
+    CATALOG, "nb428_low_income_reduction_dependant_line_79", non_negative=True
+)
+"""NB428 line 79 and line 61590 "Reduction for an eligible dependant claimed on line 30400 of your
+return Claim $802": the printed $802 where an amount is claimed for an eligible dependant; 0.00
+where none is."""
+
+NB428_LOW_INCOME_REDUCTION_LINE_80_BEFORE_MAXIMUM = AmountKind.declare(
+    CATALOG, "nb428_low_income_reduction_line_80_before_maximum", non_negative=True
+)
+"""NB428 line 80 "Add lines 77 to 79" before the printed maximum: lines 77, 78 and 79 added."""
+
 NB428_LOW_INCOME_REDUCTION_LINE_80 = AmountKind.declare(
     CATALOG, "nb428_low_income_reduction_line_80", non_negative=True
 )
-"""NB428 line 80 "Add lines 77 to 79 (maximum $1,604)": the basic reduction, not more than the
-printed $1,604. Lines 78 and 79 (the spouse and the eligible dependant) are not modelled."""
+"""NB428 line 80 "Add lines 77 to 79 (maximum $1,604)": lines 77 to 79 added, not more than the
+printed $1,604."""
 
 LOW_INCOME_REDUCTION_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "low_income_reduction_base_amount", non_negative=True
@@ -424,11 +542,38 @@ NB428_INCOME_UNDER_SINGLE_LIMIT = AmountKind.declare(
 """The single income limit less the net income of line 70, not below 0: above 0 exactly when the
 net income is under the limit. Not printed on the form."""
 
+LOW_INCOME_REDUCTION_FAMILY_INCOME_LIMIT = AmountKind.declare(
+    CATALOG, "low_income_reduction_family_income_limit", non_negative=True
+)
+"""Family income limit, the NB428 eligibility test "You have an eligible dependant or spouse or
+common-law partner and your adjusted family income ... is less than $75,387": the printed
+figure."""
+
+NB428_INCOME_UNDER_FAMILY_LIMIT = AmountKind.declare(
+    CATALOG, "nb428_income_under_family_limit", non_negative=True
+)
+"""The family income limit less the adjusted family income of line 75, not below 0: above 0 exactly
+when the adjusted family income is under the limit. Not printed on the form."""
+
+NB428_LOW_INCOME_REDUCTION_FAMILY_CONDITIONS_COUNT = CountKind.declare(
+    CATALOG, "nb428_low_income_reduction_family_conditions_count", non_negative=True
+)
+"""Conditions count for the NB428 eligibility test "You have an eligible dependant or spouse or
+common-law partner": 1 when an amount is claimed on line 78 or line 79, else 0."""
+
+NB428_INCOME_UNDER_LIMIT = AmountKind.declare(
+    CATALOG, "nb428_income_under_limit", non_negative=True
+)
+"""The income under the limit that applies: the figure under the family income limit where a spouse
+or an eligible dependant is claimed, else the figure under the single income limit. Not printed on
+the form."""
+
 NB428_LINE_86_ELIGIBILITY_GATE = AmountKind.declare(
     CATALOG, "nb428_line_86_eligibility_gate", non_negative=True
 )
-"""1 where the printed eligibility test is met (net income under the single limit), else 0, from
-the `ca-nb/low_income_reduction_eligibility_gate` dataset. A plain figure, not printed."""
+"""1 where the printed eligibility test is met (the income under the limit that applies is above
+0), else 0, from the `ca-nb/low_income_reduction_eligibility_gate` dataset. A plain figure, not
+printed."""
 
 NB428_LINE_86 = AmountKind.declare(CATALOG, "nb428_line_86", non_negative=True)
 """NB428 line 86 "Line 80 minus line 85 (if negative, enter "0")", New Brunswick low-income tax

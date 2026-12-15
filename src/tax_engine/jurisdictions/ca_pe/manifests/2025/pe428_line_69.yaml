@@ -3,7 +3,9 @@
 # this form does not ask for it: the T1 taxable income form owns the input and exports line 21300
 # (`ca/t1_taxable_income`). Another form reads an export only as a record list, so the one step is
 # core/record_total over those records (as NL428 line 89 reads line 21300). A salary-only caller
-# has no repayment, so it is 0. Column 2 is not modelled: the take-home is a single filer's.
+# has no repayment, so it is 0.
+# Column 2 "Your spouse or common-law partner" (same form text): the partner's return is not ours,
+# so the figure is an input of this form (pe428_line_69_column_2_input.yaml) and has no step.
 form:
   name: ca-pe/pe428
 capabilities:

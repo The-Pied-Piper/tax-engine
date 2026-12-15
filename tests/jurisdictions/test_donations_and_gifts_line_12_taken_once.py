@@ -46,7 +46,7 @@ COPIES = {
         "ca-ab/ab428_donations_amount_line_56",
     ),
     "CA-MB": (
-        "ca-mb/mb428_credits",
+        "ca-mb/mb428_credits_part_2",
         "ca-mb/mb428_donations_amount_line_54",
         "ca-mb/mb428_donations_amount_line_55",
     ),
