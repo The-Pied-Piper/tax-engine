@@ -65,7 +65,9 @@ def test_line_8_reaches_the_maximum_at_an_adjusted_net_income_of_75000(
 
 
 def test_line_8_is_a_rate_step_over_line_5_then_a_cap_step() -> None:
-    (rate_step,) = s.steps(name="core/apply_rate")
+    rate_step = next(
+        each for each in s.steps(name="core/apply_rate") if each["params"] == {"rate": s.RATE}
+    )
     (cap,) = s.steps(reference="8")
 
     assert rate_step["params"] == {"rate": s.RATE}
@@ -100,7 +102,7 @@ def test_below_the_maximum_the_rate_row_gives_the_credit_and_the_cap_row_keeps_i
     assert "2% of nu479 adjusted net income line 5 (19835.00) gives 396.7000 (not rounded)." in rows
     assert re.fullmatch(
         r"Lesser of .+ \(396\.7000\) and the .+ \(CA\$1500\.00\) gives 396\.70 " + re.escape(CENT),
-        [row for row in rows if row.startswith("Lesser of ")][-1],
+        [row for row in rows if row.startswith("Lesser of ")][0],
     )
 
 
@@ -113,7 +115,7 @@ def test_above_the_maximum_the_cap_row_gives_1500(tmp_path: Path) -> None:
     assert re.fullmatch(
         r"Lesser of .+ \(1778\.5200\) and the .+ \(CA\$1500\.00\) gives 1500\.00 "
         + re.escape(CENT),
-        [row for row in rows if row.startswith("Lesser of ")][-1],
+        [row for row in rows if row.startswith("Lesser of ")][0],
     )
 
 

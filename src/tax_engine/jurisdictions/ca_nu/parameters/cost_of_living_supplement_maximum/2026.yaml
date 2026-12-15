@@ -1,0 +1,13 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file would be 255.12, but the Nunavut government page states "Single parents with more than $60,000 in adjusted net income can claim a refundable tax credit of up to $300" (2% of 15,000 over $60,000), so the maximum is 300.
+# Nunavut cost of living tax credit supplement for single parents, maximum, 2026 tax year (Form NU479 line 13): "Cost of living supplement (maximum $255.12)" in 2025.
+# A ceiling on the computed supplement, not a refusal. A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nu/cost_of_living_supplement_maximum
+tax_year: 2026
+kind: amount
+title: "cost of living supplement maximum"
+unit: ca/cad
+sources:
+  - https://www.gov.nu.ca/en/taxation-and-insurance/income-tax
+rounding: {increment: "0.01", mode: half_up}
+amount: "300"

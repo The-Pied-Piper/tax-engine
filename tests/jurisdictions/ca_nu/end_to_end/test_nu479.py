@@ -1,4 +1,4 @@
-"""Form NU479 (2025, cost of living tax credit, lines 1 to 8) end to end over the real Nunavut
+"""Form NU479 (2025, cost of living tax credit, lines 1 to 14) end to end over the real Nunavut
 manifest: the credit reaches T1 lines 47900 and 167 and leaves the take-home alone.
 
 The registered engine (`build_tax_computation`) runs with the gross salary the only input (T1
@@ -10,9 +10,11 @@ is the figure the return gave before NU479 was built (20,000 and 70,000 are work
 
 Form text (Form NU479, CRA 5014-TC): "Line 8: Line 6 multiplied by the percentage from line 7
 Basic credit (maximum $1,500)", "Line 7: Applicable rate 2%" and line 21 "Enter this amount on
-line 47900 of your return". The built form ends at line 8 and supplies it for line 47900. T1 line
-166 adds line 47900 to the Canada workers benefit (T1 line 45300, 1,621.00 at salary 20,000 and
-0.00 above) and line 167 is line 148 minus line 166, so it falls by the credit.
+line 47900 of your return". The built form ends at line 14 ("Line 14: Line 8 plus line 13 Total
+cost of living tax credit"), which it exports and supplies for line 47900; with no single-parent
+answers line 13 is 0.00 and line 14 is line 8. T1 line 166 adds line 47900 to the Canada workers
+benefit (T1 line 45300, 1,621.00 at salary 20,000 and 0.00 above) and line 167 is line 148 minus
+line 166, so it falls by the credit.
 
 By hand, per salary (net income is the salary less the enhanced CPP deduction, line 23600):
 - 20,000: net income 19,835.00, credit 2% = 396.70; line 166 = 1,621.00 + 396.70 = 2,017.70;
@@ -51,15 +53,16 @@ NUNAVUT = JurisdictionCode("CA-NU")
 NU479 = "ca-nu/nu479"
 T1 = "ca/t1_tax_and_credits"
 RETURN = "ca-nu/return"
-LINE_8 = "ca-nu/nu479_basic_credit_line_8"
+LINE_14 = "ca-nu/nu479_total_cost_of_living_credit_line_14"
 LINE_47900 = "ca/provincial_credits_line_47900"
 LINE_148 = "ca/total_payable"
 LINE_166 = "ca/total_credits"
 LINE_45300 = "ca/cwb_line_45300"
 LINE_167 = "ca/refund_or_balance_owing"
 
-# Salary, NU479 line 8, T1 line 148 (line 43500), line 166, line 167, CPP (base plus enhanced),
-# CPP2, EI and the take-home (salary less line 148, CPP, CPP2 and EI).
+# Salary, NU479 line 14 (line 8 with no single-parent answers), T1 line 148 (line 43500), line
+# 166, line 167, CPP (base plus enhanced), CPP2, EI and the take-home (salary less line 148, CPP,
+# CPP2 and EI).
 CASES = [
     ("20000", "396.70", "0.00", "2017.70", "-2017.70", "981.75", "0", "328.00", "18690.25"),
     (
@@ -131,7 +134,7 @@ def test_the_credit_is_on_t1_lines_47900_and_167_and_the_take_home_is_unchanged(
     (t1,) = worksheets[T1]
     (summary,) = worksheets[RETURN]
 
-    assert _figure(nu479, LINE_8) == D(credit)
+    assert _figure(nu479, LINE_14) == D(credit)
     assert _figure(t1, LINE_47900) == D(credit)
     assert _figure(t1, LINE_148) == D(payable)
     assert _figure(t1, LINE_166) == D(line_166)
@@ -146,8 +149,8 @@ def test_the_credit_is_capped_at_1500_above_an_adjusted_net_income_of_75000() ->
 
     assert D("73214.00") * D("0.02") == D("1464.28")
     assert D("77054.00") * D("0.02") == D("1541.08")
-    assert _figure(below, LINE_8) == D("1464.28")
-    assert _figure(above, LINE_8) == D("1500.00")
+    assert _figure(below, LINE_14) == D("1464.28")
+    assert _figure(above, LINE_14) == D("1500.00")
 
 
 def test_t1_lines_24400_25000_and_25600_reach_the_credit() -> None:
@@ -157,5 +160,22 @@ def test_t1_lines_24400_25000_and_25600_reach_the_credit() -> None:
 
     assert _figure(nu479, "ca-nu/nu479_amounts_claimed_line_2") == D("1735.00")
     assert _figure(nu479, "ca-nu/nu479_adjusted_net_income_line_5") == D("27500.00")
-    assert _figure(nu479, LINE_8) == D("550.00")
+    assert _figure(nu479, LINE_14) == D("550.00")
     assert _figure(t1, LINE_47900) == D("550.00")
+
+
+def test_a_single_parent_adds_the_supplement_to_the_credit_on_t1_line_47900() -> None:
+    # Salary 80,000: line 5 78,974.00, line 8 1,500.00 (2% is 1,579.48, capped), line 11 18,974.00,
+    # 2% is 379.48 so line 13 is 255.12 and line 14 is 1,755.12. Parent answer yes, partner no.
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D("80000")),
+        Artifact(kinds.kind("ca/parent_of_a_child"), 1),
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 0),
+    ]
+    worksheets = build_tax_computation().compute(TaxCalculationRequest(NUNAVUT, 2025, tuple(given)))
+    (nu479,) = worksheets[NU479]
+    (t1,) = worksheets[T1]
+
+    assert _figure(nu479, LINE_14) == D("1755.12")
+    assert _figure(t1, LINE_47900) == D("1755.12")

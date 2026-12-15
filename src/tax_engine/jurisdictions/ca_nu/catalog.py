@@ -76,10 +76,59 @@ NU479_BASIC_CREDIT_LINE_8 = AmountKind.declare(
 """Basic credit, Form NU479 Line 8 "Line 6 multiplied by the percentage from line 7 Basic credit
 (maximum $1,500)": 2% of the adjusted net income, at most $1,500. Supplied for T1 line 47900.
 
-Not built: lines 9 to 14 (the supplement for single parents; the engine takes no single-parent
-fact, so a single parent with an adjusted net income over $60,000 would get up to $255.12 more) and
-lines 15 to 28 (the political contribution credit, always 0 for a salary-only filer). This is the
-basic credit only, not the form's total."""
+Not built: lines 15 to 28 (the political contribution credit, always 0 for a salary-only filer).
+This is the basic credit only; line 14 adds the supplement."""
+
+NU479_SUPPLEMENT_BASE_AMOUNT_LINE_10 = AmountKind.declare(
+    CATALOG, "nu479_supplement_base_amount_line_10", non_negative=True
+)
+"""Base amount, Form NU479 Line 10 "Base amount $60,000.00": the printed figure, from the
+`ca-nu/cost_of_living_supplement_base_amount` dataset."""
+
+NU479_ADJUSTED_NET_INCOME_OVER_BASE_LINE_11 = AmountKind.declare(
+    CATALOG, "nu479_adjusted_net_income_over_base_line_11", non_negative=True
+)
+"""Adjusted net income over the base amount, Form NU479 Line 11 "Line 5 minus line 10 (if negative,
+enter "0")": line 5 less line 10, floored at 0."""
+
+NU479_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_parent_of_a_child", non_negative=True)
+"""Was a parent of a child: the T1's checked answer, 1 or 0, a blank read as 0. Not a printed
+line."""
+
+NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "nu479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner on December 31: the T1's checked answer, 1 or 0, a blank read
+as 0. Not a printed line."""
+
+NU479_SINGLE_PARENT = CountKind.declare(CATALOG, "nu479_single_parent", non_negative=True)
+"""Was a single parent, as guide 5014-PC puts it, mapped to the T1 answers: 1 when the parent answer
+is yes and the partner answer is not yes, else 0. Line 13 multiplies by it. Not a printed line."""
+
+NU479_SUPPLEMENT_BEFORE_MAXIMUM = AmountKind.declare(
+    CATALOG, "nu479_supplement_before_maximum", non_negative=True
+)
+"""Cost of living supplement before the maximum, Form NU479 Line 13 "Cost of living supplement
+(maximum $255.12)": 2% of line 11, before the printed maximum is applied. Not a printed line."""
+
+NU479_SUPPLEMENT_CLAIM = AmountKind.declare(CATALOG, "nu479_supplement_claim", non_negative=True)
+"""Cost of living supplement claim, Form NU479 Line 13: the supplement before the maximum, at most
+the printed maximum, before the single-parent count. Not a printed line."""
+
+NU479_COST_OF_LIVING_SUPPLEMENT_LINE_13 = AmountKind.declare(
+    CATALOG, "nu479_cost_of_living_supplement_line_13", non_negative=True
+)
+"""Cost of living supplement, Form NU479 Line 13 "Cost of living supplement (maximum $255.12)": 2%
+of line 11, at most the maximum, for a single parent; 0.00 otherwise.
+
+Not triggered: for a filer who is not a single parent, or whose adjusted net income is $60,000 or
+less, it is 0.00."""
+
+NU479_TOTAL_COST_OF_LIVING_CREDIT_LINE_14 = AmountKind.declare(
+    CATALOG, "nu479_total_cost_of_living_credit_line_14", non_negative=True
+)
+"""Total cost of living tax credit, Form NU479 Line 14 "Line 8 plus line 13 Total cost of living tax
+credit": the basic credit plus the supplement. Supplied for T1 line 47900."""
 
 NU428_BRACKET_LOWER_BOUND_LINE_3 = AmountKind.declare(
     CATALOG, "nu428_bracket_lower_bound_line_3", non_negative=True

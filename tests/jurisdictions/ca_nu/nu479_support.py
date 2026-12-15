@@ -1,4 +1,4 @@
-"""What the NU479 (cost of living tax credit, lines 1 to 8, 2025) tests share: composing the real
+"""What the NU479 (cost of living tax credit, lines 1 to 14, 2025) tests share: composing the real
 parts over a test-local form declaration, the figures the form prints and its arithmetic in Decimal.
 
 Each test composes the real Schedule 8, T1 and NU479 line parts and types in the salary and, where
@@ -11,7 +11,11 @@ of your return.", "Line 3: Line 1 minus line 2 (if negative, enter "0")", "Line 
 Enter the amount claimed for foreign income from line 25600 of your return that is exempt under a
 tax treaty.", "Line 5: Line 3 minus line 4 (if negative, enter "0") Adjusted net income", "Line 6:
 Amount from line 5", "Line 7: Applicable rate 2%", "Line 8: Line 6 multiplied by the percentage
-from line 7 Basic credit (maximum $1,500)".
+from line 7 Basic credit (maximum $1,500)", "Line 10: Base amount $60,000.00", "Line 11: Line 5
+minus line 10 (if negative, enter "0")", "Line 12: Applicable rate 2%", "Line 13: Cost of living
+supplement (maximum $255.12)" and "Line 14: Line 8 plus line 13 Total cost of living tax credit".
+The single-parent test is the guide's (CRA 5014-PC, "Cost of living supplement for single
+parents"), mapped to the T1's parent answer yes and partner answer not yes.
 """
 
 from __future__ import annotations
@@ -49,6 +53,10 @@ FORM_NAME = "ca-nu/nu479"
 FORM_PART = NU_PARTS / "nu479.yaml"
 RATE = "ca-nu/cost_of_living_credit_rate"
 MAXIMUM = "ca-nu/cost_of_living_credit_maximum"
+SUPPLEMENT_BASE = "ca-nu/cost_of_living_supplement_base_amount"
+SUPPLEMENT_RATE = "ca-nu/cost_of_living_supplement_rate"
+SUPPLEMENT_MAXIMUM = "ca-nu/cost_of_living_supplement_maximum"
+SINGLE_PARENT_CONDITIONS = "ca-nu/single_parent_conditions"
 CENT_ROUNDING = "ca-nu/cent_rounding"
 LINE_1 = "ca-nu/nu479_net_income_line_1"
 LINE_2 = "ca-nu/nu479_amounts_claimed_line_2"
@@ -56,7 +64,19 @@ LINE_3 = "ca-nu/nu479_net_income_less_amounts_claimed_line_3"
 LINE_4 = "ca-nu/nu479_foreign_income_exempt_under_treaty_line_4"
 LINE_5 = "ca-nu/nu479_adjusted_net_income_line_5"
 LINE_8 = "ca-nu/nu479_basic_credit_line_8"
-ALL_LINES = (LINE_1, LINE_2, LINE_3, LINE_4, LINE_5, LINE_8)
+LINE_10 = "ca-nu/nu479_supplement_base_amount_line_10"
+LINE_11 = "ca-nu/nu479_adjusted_net_income_over_base_line_11"
+BEFORE_MAXIMUM = "ca-nu/nu479_supplement_before_maximum"
+CLAIM = "ca-nu/nu479_supplement_claim"
+PARENT = "ca-nu/nu479_parent_of_a_child"
+PARTNER = "ca-nu/nu479_spouse_or_common_law_partner"
+SINGLE_PARENT = "ca-nu/nu479_single_parent"
+LINE_13 = "ca-nu/nu479_cost_of_living_supplement_line_13"
+LINE_14 = "ca-nu/nu479_total_cost_of_living_credit_line_14"
+ALL_LINES = (LINE_1, LINE_2, LINE_3, LINE_4, LINE_5, LINE_8, LINE_10, LINE_11, LINE_13, LINE_14)
+SUPPLEMENT_LINES = ALL_LINES
+T1_PARENT = "ca/parent_of_a_child"
+T1_PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
 T1_LINE_24400 = "ca/t1_line_24400"
 T1_LINE_25000 = "ca/t1_line_25000"
 T1_LINE_25600 = "ca/t1_line_25600"
@@ -98,6 +118,13 @@ def net_income(salary: Decimal) -> Decimal:
 def basic_credit(adjusted_net_income: Decimal) -> Decimal:
     """Line 8: 2% of line 6 (line 5), rounded half-up to the cent, then at most $1,500."""
     return min(cent(adjusted_net_income * D("0.02")), D("1500"))
+
+
+def supplement(adjusted_net_income: Decimal, single_parent: bool) -> Decimal:
+    """Line 13: 2% of line 11 (line 5 less 60,000, not below 0), at most 255.12, rounded half-up
+    to the cent, for a single parent; 0.00 otherwise."""
+    over = max(adjusted_net_income - D("60000"), D(0))
+    return min(cent(over * D("0.02")), D("255.12")) if single_parent else D("0.00")
 
 
 def line_parts() -> list[Path]:
@@ -173,6 +200,8 @@ def worksheets(
     t1_24400: str | None = None,
     t1_25000: str | None = None,
     t1_25600: str | None = None,
+    parent: int | None = None,
+    partner: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
     real_form: bool = False,
     federal: tuple[str, ...] = (),
@@ -187,6 +216,9 @@ def worksheets(
     ):
         if value is not None:
             given.append(Artifact(kinds.kind(identifier), D(value)))
+    for identifier, answer in ((T1_PARENT, parent), (T1_PARTNER, partner)):
+        if answer is not None:
+            given.append(Artifact(kinds.kind(identifier), answer))
     return service(
         tmp_path, exports, real_form=real_form, federal=federal, declarations=declarations
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given)))
@@ -199,9 +231,19 @@ def sheet(
     t1_24400: str | None = None,
     t1_25000: str | None = None,
     t1_25600: str | None = None,
+    parent: int | None = None,
+    partner: int | None = None,
+    exports: tuple[str, ...] = ALL_LINES,
 ) -> Worksheet:
     (result,) = worksheets(
-        tmp_path, salary, t1_24400=t1_24400, t1_25000=t1_25000, t1_25600=t1_25600
+        tmp_path,
+        salary,
+        t1_24400=t1_24400,
+        t1_25000=t1_25000,
+        t1_25600=t1_25600,
+        parent=parent,
+        partner=partner,
+        exports=exports,
     )[FORM_NAME]
     return result
 
