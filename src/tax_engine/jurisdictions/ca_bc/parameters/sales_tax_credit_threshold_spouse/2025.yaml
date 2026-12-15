@@ -1,0 +1,13 @@
+# British Columbia sales tax credit threshold with a spouse or common-law partner, 2025 tax year (Form BC479 line 7). Not
+# income-tested.
+# Line 7: "If you had a spouse or common-law partner on December 31, 2025, enter $18,000." The single filer's $15,000 is
+# the `ca-bc/sales_tax_credit_threshold` dataset.
+# Line 7 is a dollars box, so the amount rounds half-up to the cent, the project's choice, as the
+# form states no rounding rule.
+family: ca-bc/sales_tax_credit_threshold_spouse
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-tc/5010-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "18000"
