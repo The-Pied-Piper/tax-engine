@@ -1,7 +1,7 @@
 # New Brunswick reduction for an eligible dependant gate, 2025 tax year (Form NB428 line 79 and
 # line 61590): "Reduction for an eligible dependant claimed on line 30400 of your return Claim
 # $802". The form prints no table; the rows are a switch that gives the printed $802 only where the
-# base is above 0: NB428 line 16 (line 58160), the amount for an eligible dependant. A base of 0.00
+# base is above 0: the amount for an eligible dependant claimed on line 30400 of the return. A base of 0.00
 # gives 0 and a base of one cent or more gives 802. A base exactly at a row's `over` is in the lower
 # band, so the second row starts above 0.005.
 family: ca-nb/low_income_reduction_dependant_gate

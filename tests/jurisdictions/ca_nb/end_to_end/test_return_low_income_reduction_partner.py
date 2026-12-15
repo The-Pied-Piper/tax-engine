@@ -13,6 +13,9 @@ less the CPP deduction of 365.00); line 67 is 1,248.06, line 82 is 21,920.00 and
   17,715.00, line 85 is 531.45, line 86 is 1,604.00 - 531.45 = 1,072.55 and line 87 is 175.51.
 - No partner: line 80 is 802.00 and line 86 is 802.00 - 531.45 = 270.55 (net income under 48,653).
 - Eligible dependant, no partner: line 79 is 802.00, so lines 80 to 87 are as with a partner.
+- Dependant net income 13,000 at a salary of 55,000 (net income 54,485.00): the federal amount on
+  line 30400 is 3,129.00, so line 79 is 802.00 although this form's line 16 is 0.00, line 83 is
+  32,565.00, line 85 is 976.95, line 86 is 1,604.00 - 976.95 = 627.05 and line 87 is 3,057.13.
 - Partner net income 60,000 at a salary of 30,000 (net income 29,735.00): line 75 is 89,735.00, not
   under 75,387, so line 86 is 0.00 and line 87 is the whole 1,366.31.
 - Partner net income 10,000 with a UCCB repayment of 500.00 and an RDSP income repayment of 100.50
@@ -107,6 +110,17 @@ def _lines_of(
                 line_80="1604.00",
                 line_86="1072.55",
                 line_87="175.51",
+            ),
+        ),
+        (
+            "55000",
+            {DEPENDANT_INCOME: "13000"},
+            _expected(
+                line_79="802.00",
+                line_80="1604.00",
+                line_85="976.95",
+                line_86="627.05",
+                line_87="3057.13",
             ),
         ),
         (

@@ -475,12 +475,17 @@ NB428_LOW_INCOME_REDUCTION_SPOUSE_LINE_78 = AmountKind.declare(
 """NB428 line 78 "Reduction for spouse or common-law partner Claim $802": the printed $802 where the
 filer had a spouse or common-law partner on December 31, 0.00 where not."""
 
+NB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_30400 = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_amount_line_30400", non_negative=True
+)
+"""The amount for an eligible dependant claimed on line 30400 of the return, which NB428 line 79
+tests: a copy of the Schedule 5 amount allowed, 0.00 where nothing is claimed."""
+
 NB428_LOW_INCOME_REDUCTION_DEPENDANT_BEFORE_CHECK_LINE_79 = AmountKind.declare(
     CATALOG, "nb428_low_income_reduction_dependant_before_check_line_79", non_negative=True
 )
-"""The printed $802 of NB428 line 79 where an amount is claimed for an eligible dependant (line 16
-above 0), before the check against line 78; 0.00 where line 16 is 0.00 or blank, which is no
-claim."""
+"""The printed $802 of NB428 line 79 where an amount is claimed for an eligible dependant on line
+30400 of the return, before the check against line 78; 0.00 where none is claimed."""
 
 NB428_LOW_INCOME_REDUCTION_DEPENDANT_MOST_LINE_79 = AmountKind.declare(
     CATALOG, "nb428_low_income_reduction_dependant_most_line_79", non_negative=True

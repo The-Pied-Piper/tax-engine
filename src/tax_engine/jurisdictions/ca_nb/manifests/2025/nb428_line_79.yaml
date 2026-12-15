@@ -1,28 +1,37 @@
 # Form NB428 (CRA 5004-C) line 79 and line 61590: "Reduction for an eligible dependant claimed on
 # line 30400 of your return Claim $802". The guide (5004-PC): "Claim $802 if you claimed an amount
 # for an eligible dependant on line 30400 of your return and you did not claim a reduction for your
-# spouse or common-law partner on line 78." The amount for an eligible dependant is this form's
-# line 16 (line 58160). Built as ca-ns/ns428 line 73 is, three steps.
-# 1. core/amount_by_band over line 16 (`ca-nb/nb428_eligible_dependant_amount_line_16`): the
-# `ca-nb/low_income_reduction_dependant_gate` dataset gives the printed 802 where line 16 is above
-# 0 and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0.
-# 2. core/subtract_not_below_zero: that figure less line 78, so the most line 79 may be is the whole
+# spouse or common-law partner on line 78." Built as ca-ns/ns428 line 73 is, with the amount claimed
+# on line 30400 of the return (this form's own line 16 is the New Brunswick credit, not that
+# claim). Four steps.
+# 1. core/record_total: the amount claimed on line 30400 of the return, which T1 line 80 totals from
+# Schedule 5 (`ca/schedule_5.eligible_dependant_amount_allowed`, never blank, 0.00 where nothing is
+# claimed), as ca-yt/yt428_credits line 12 copies it; a copy with a plain-words title and no
+# reference.
+# 2. core/amount_by_band over that amount: the `ca-nb/low_income_reduction_dependant_gate` dataset
+# gives the printed 802 where it is above 0 and 0 where it is 0.00.
+# 3. core/subtract_not_below_zero: that figure less line 78, so the most line 79 may be is the whole
 # figure, or 0 where line 78 is claimed (the guide: not claimed with line 78).
-# 3. core/at_most is line 79: the step 1 figure passed on, or the return refused when it is above
-# that most (both lines claimed). Steps 1 and 2 are not lines of the form: plain-words titles, no
+# 4. core/at_most is line 79: the step 2 figure passed on, or the return refused when it is above
+# that most (both lines claimed). Steps 1 to 3 are not lines of the form: plain-words titles, no
 # reference.
 form:
   name: ca-nb/nb428
 capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant claimed on line 30400 of your return"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_amount_allowed
+    produces:
+      output: ca-nb/nb428_eligible_dependant_amount_line_30400
   - name: core/amount_by_band
     title: "Reduction for an eligible dependant, before the line 78 check"
     unit: ca/cad
     params:
       table: ca-nb/low_income_reduction_dependant_gate
     consumes:
-      base: ca-nb/nb428_eligible_dependant_amount_line_16
-    blank:
-      base: "0"
+      base: ca-nb/nb428_eligible_dependant_amount_line_30400
     produces:
       output: ca-nb/nb428_low_income_reduction_dependant_before_check_line_79
   - name: core/subtract_not_below_zero
