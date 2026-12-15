@@ -213,7 +213,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
         {
             "name": "core/record_total",
             "title": "Net income from line 23600",
-            "reference": "70",
+            "reference": "70 (column 1)",
             "unit": "ca/cad",
             "consumes": {"records": "ca/t1_taxable_income.net_income"},
             "produces": {"output": "ca-nb/nb428_net_income_line_70"},

@@ -95,9 +95,12 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
     "nb428_line_72.yaml",
     "nb428_line_73.yaml",
+    "nb428_line_73_column_2_inputs.yaml",
     "nb428_line_74.yaml",
+    "nb428_line_75.yaml",
 )
 
 HEADER = dedent("""\
@@ -122,6 +125,7 @@ FORM = dedent("""\
         - ca-nb/nb428_rdsp_income_line_12500
         - ca-nb/nb428_uccb_rdsp_income_line_73
         - ca-nb/nb428_adjusted_family_income_line_74
+        - ca-nb/nb428_adjusted_family_income_line_75
     capabilities: []
     """)
 
@@ -251,5 +255,16 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
                 "less": "ca-nb/nb428_uccb_rdsp_income_line_73",
             },
             "produces": {"output": "ca-nb/nb428_adjusted_family_income_line_74"},
-        }
+        },
+        {
+            "name": "core/subtract_not_below_zero",
+            "reference": "74 (column 2)",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-nb/cent_rounding"},
+            "consumes": {
+                "amount": "ca-nb/nb428_spouse_family_income_line_72",
+                "less": "ca-nb/nb428_spouse_uccb_rdsp_income_line_73",
+            },
+            "produces": {"output": "ca-nb/nb428_spouse_adjusted_family_income_line_74"},
+        },
     ]

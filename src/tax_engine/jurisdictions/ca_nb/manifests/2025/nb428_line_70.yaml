@@ -1,14 +1,17 @@
 # Form NB428 (CRA 5004-C) line 70, adjusted family income, column 1 (you): "Net income from line
 # 23600." The T1 form exports its net income (`ca/net_income`, line 23600), and another form reads
 # an export only as a record list (`ca/t1_taxable_income.net_income`), so the one step is
-# core/record_total over those records, as NS428 line 39 is. Column 2 (the spouse or common-law
-# partner) is not modelled: the take-home is a single filer's.
+# core/record_total over those records, as NS428 line 39 is. Column 2 "Your spouse or common-law
+# partner" (same form text): the partner's net income is the figure Schedule 5 line 4 already asks
+# for. Line 12 already totals it into `ca-nb/nb428_spouse_net_income_line_12` (signed, blank when no
+# partner net income is given), so line 70 column 2 is that total and has no step of its own;
+# line 72 column 2 reads it.
 form:
   name: ca-nb/nb428
 capabilities:
   - name: core/record_total
     title: "Net income from line 23600"
-    reference: "70"
+    reference: "70 (column 1)"
     unit: ca/cad
     consumes:
       records: ca/t1_taxable_income.net_income
