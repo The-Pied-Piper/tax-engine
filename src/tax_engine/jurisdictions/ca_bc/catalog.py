@@ -632,6 +632,42 @@ the T1 return before its floor, read from the signed T1 net income export (`ca/n
 not the floored `ca/net_income`). Column 1 only. The form asks for the amount with a negative shown
 in brackets, so the kind is signed."""
 
+BC479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "bc479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner on December 31, BC479 column 2: the T1's checked answer, 1 or
+0, never blank. It gates the partner's column. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_REPAYMENTS_ENTERED = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_repayments_entered", non_negative=True
+)
+"""BC479 line 2, column 2: the partner's UCCB and RDSP income repayments as typed (the figure
+Schedule 6 line 9, column 2, asks), read as 0 when left out. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_2_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_repayments_line_2_column_2", non_negative=True
+)
+"""UCCB and RDSP repayments, BC479 line 2 column 2 "Your spouse or common-law partner": the typed
+figure for a filer with a partner on December 31, 0 for one without."""
+
+BC479_SPOUSE_INCOME_WITH_REPAYMENTS_LINE_3_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_income_with_repayments_line_3_column_2", non_negative=False
+)
+"""BC479 line 3 column 2 "Line 1 plus line 2": the partner's net income plus the repayments, signed
+as line 1 is."""
+
+BC479_SPOUSE_UCCB_RDSP_INCOME_ENTERED = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_income_entered", non_negative=True
+)
+"""BC479 line 4, column 2: the partner's UCCB and RDSP income as typed (the figure Schedule 6 line
+11, column 2, asks), read as 0 when left out. Not a line of the form."""
+
+BC479_SPOUSE_UCCB_RDSP_INCOME_LINE_4_COLUMN_2 = AmountKind.declare(
+    CATALOG, "bc479_spouse_uccb_rdsp_income_line_4_column_2", non_negative=True
+)
+"""UCCB and RDSP income, BC479 line 4 column 2 "Your spouse or common-law partner": the typed figure
+for a filer with a partner on December 31, 0 for one without."""
+
 BC479_SPOUSE_NET_INCOME_LINE_1_COLUMN_2 = AmountKind.declare(
     CATALOG, "bc479_spouse_net_income_line_1_column_2", non_negative=False
 )
@@ -643,8 +679,7 @@ BC479_ADJUSTED_NET_INCOME_LINE_5_COLUMN_2 = AmountKind.declare(
     CATALOG, "bc479_adjusted_net_income_line_5_column_2", non_negative=True
 )
 """Adjusted net income, BC479 line 5 column 2 "Your spouse or common-law partner": the partner's
-line 3 less line 4, floored at 0 as the form prints. The partner's UCCB and RDSP figures of lines 2
-and 4 are not asked, so they are read as 0 and the line is the partner's line 1 floored at 0."""
+line 3 less line 4, floored at 0 as the form prints."""
 
 BC428_NET_INCOME_LINE_74 = AmountKind.declare(
     CATALOG, "bc428_net_income_line_74", non_negative=True

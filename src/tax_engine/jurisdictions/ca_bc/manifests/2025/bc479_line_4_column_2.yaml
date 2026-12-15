@@ -1,0 +1,29 @@
+# Form BC479 (2025, CRA 5010-TC) line 4, column 2 "Your spouse or common-law partner". Line 4:
+# "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the
+# return)". The one figure Schedule 6 line 11, column 2, already asks, so the input is Schedule 6's
+# (`ca/cwb_spouse_uccb_and_rdsp_income_line_11`), read as a record list and totalled (0 when left
+# out), then counted only for a filer who had a partner on December 31 (as line 2, column 2).
+form:
+  name: ca-bc/bc479
+capabilities:
+  - name: core/record_total
+    title: "Amount from lines 11700 and 12500 of the partner's return (UCCB and RDSP income)"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_6.cwb_spouse_uccb_and_rdsp_income_line_11
+    blank:
+      records:
+        ca/cwb_spouse_uccb_and_rdsp_income_line_11: "0"
+    produces:
+      output: ca-bc/bc479_spouse_uccb_rdsp_income_entered
+  - name: core/times_count
+    title: "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return), your spouse or common-law partner"
+    reference: "4 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      amount: ca-bc/bc479_spouse_uccb_rdsp_income_entered
+      count: ca-bc/bc479_spouse_or_common_law_partner
+    produces:
+      output: ca-bc/bc479_spouse_uccb_rdsp_income_line_4_column_2
