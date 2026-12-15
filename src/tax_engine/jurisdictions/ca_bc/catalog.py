@@ -708,10 +708,41 @@ BC479_ADJUSTED_FAMILY_NET_INCOME_LINE_6 = AmountKind.declare(
 2.": the sum of line 5 of the two columns; the spouse column is not built, so it is line 5 of column
 1 alone."""
 
+BC479_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "bc479_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, as Form BC479 lines 7 and 10 read it: the T1's
+`ca/spouse_or_common_law_partner_on_december_31_checked`, taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, a blank answer read as 0."""
+
+BC479_THRESHOLD_WITHOUT_SPOUSE = AmountKind.declare(
+    CATALOG, "bc479_threshold_without_spouse", non_negative=True
+)
+"""Threshold, BC479 line 7 "If not, enter $15,000.": the printed figure, from the
+`ca-bc/sales_tax_credit_threshold` dataset."""
+
+BC479_THRESHOLD_WITH_SPOUSE = AmountKind.declare(
+    CATALOG, "bc479_threshold_with_spouse", non_negative=True
+)
+"""Threshold, BC479 line 7 "If you had a spouse or common-law partner on December 31, 2025, enter
+$18,000.": the printed figure, from the `ca-bc/sales_tax_credit_threshold_spouse` dataset."""
+
 BC479_THRESHOLD_LINE_7 = AmountKind.declare(CATALOG, "bc479_threshold_line_7", non_negative=True)
 """Threshold, BC479 line 7 "Line 7: If you had a spouse or common-law partner on December 31, 2025,
-enter $18,000. If not, enter $15,000.": the printed amount without a spouse, $15,000; the spouse
-amount is not built."""
+enter $18,000. If not, enter $15,000.": $18,000 with a spouse or common-law partner, else
+$15,000."""
+
+BC479_SPOUSE_CREDIT_CLAIM_LINE_10 = AmountKind.declare(
+    CATALOG, "bc479_spouse_credit_claim_line_10", non_negative=True
+)
+"""Additional credit claim, BC479 line 10 "Claim $75": the printed figure, from the
+`ca-bc/sales_tax_credit_spouse` dataset."""
+
+BC479_SPOUSE_CREDIT_LINE_10 = AmountKind.declare(
+    CATALOG, "bc479_spouse_credit_line_10", non_negative=True
+)
+"""Additional credit for your spouse or common-law partner, BC479 line 10 (line 60350): the claim
+with a spouse or common-law partner on December 31, else 0.00."""
 
 BC479_INCOME_FOR_SALES_TAX_CREDIT_LINE_8 = AmountKind.declare(
     CATALOG, "bc479_income_for_sales_tax_credit_line_8", non_negative=True

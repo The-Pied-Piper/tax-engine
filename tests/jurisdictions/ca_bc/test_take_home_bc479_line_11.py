@@ -3,9 +3,8 @@
 Form text (Form BC479, CRA 5010-TC, read 2026-11-14): "Line 11: Line 9 plus line 10 = ^". Line 9 is
 the basic sales tax credit (`ca-bc/bc479_basic_sales_tax_credit_line_9`, claim $75). Line 10, the
 spouse or common-law partner additional credit (claim $75, the `ca-bc/sales_tax_credit_spouse`
-dataset), is the spouse branch and is not built for a single filer, as line 7's $18,000 branch is
-not. Line 11 is one core/sum over line 9, untitled because the form prints no title after the line
-number.
+dataset), is 0.00 without a partner. Line 11 is one core/sum over lines 9 and 10, untitled because
+the form prints no title after the line number.
 
 The test composes the real line 9 part, the T1's copied-lines form (line 9 reads the year of
 birth from it; none is typed in, so line 9 is claimed in full) and the new `bc479_line_11.yaml`, and
@@ -29,10 +28,14 @@ from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSour
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
+from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_CREDIT_BEFORE_REDUCTION_LINE_11
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_bc.support import (
@@ -49,7 +52,9 @@ BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / 
 LINE_PART = BC_PARTS / "bc479_line_11.yaml"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
+    BC_PARTS / "bc479_line_7.yaml",
     BC_PARTS / "bc479_line_9.yaml",
+    BC_PARTS / "bc479_line_10.yaml",
     LINE_PART,
 )
 
@@ -66,6 +71,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-bc/bc479_credit_before_reduction_line_11
+        - ca-bc/bc479_threshold_line_7
     """)
 
 SALARIES = ["17000", "200000"]
@@ -94,8 +100,13 @@ def _service(tmp_path: Path) -> TaxComputationService:
     )
 
 
-def _sheet(tmp_path: Path, salary: str) -> Worksheet:
-    worksheets = _service(tmp_path).compute(TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025))
+def _sheet(tmp_path: Path, salary: str, partner: int | None = None) -> Worksheet:
+    given = (
+        () if partner is None else (Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),)
+    )
+    worksheets = _service(tmp_path).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025, given)
+    )
     (sheet,) = worksheets["ca-bc/bc479"]
     return sheet
 
@@ -107,13 +118,19 @@ def test_line_11_is_line_9_for_a_single_filer(tmp_path: Path, salary: str) -> No
     assert value == D("75.00")
 
 
+def test_line_11_adds_the_spouse_credit_for_a_filer_with_a_partner(tmp_path: Path) -> None:
+    value = _sheet(tmp_path, "17000", partner=1).get(BC479_CREDIT_BEFORE_REDUCTION_LINE_11).value
+
+    assert value == D("150.00")
+
+
 def _part() -> dict[str, Any]:
     part = yaml.safe_load(LINE_PART.read_text(encoding="utf-8"))
     assert isinstance(part, dict)
     return part
 
 
-def test_the_part_names_the_form_and_has_one_untitled_sum_step_over_line_9() -> None:
+def test_the_part_names_the_form_and_has_one_untitled_sum_step_over_lines_9_and_10() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
@@ -139,6 +156,7 @@ def test_the_part_names_the_form_and_has_one_untitled_sum_step_over_line_9() -> 
         "consumes": {
             "parts": [
                 "ca-bc/bc479_basic_sales_tax_credit_line_9",
+                "ca-bc/bc479_spouse_credit_line_10",
             ]
         },
         "produces": {"output": BC479_CREDIT_BEFORE_REDUCTION_LINE_11.identifier},
