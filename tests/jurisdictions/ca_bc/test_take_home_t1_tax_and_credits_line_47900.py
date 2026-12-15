@@ -77,6 +77,8 @@ def _federal(name: str) -> Path:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
+    yield from form_parts("schedule_6")
     for name in T1_PARTS:
         yield _federal(name)
     yield from sorted(BC_PARTS.glob("bc479*.yaml"))
@@ -146,3 +148,28 @@ def test_the_provincial_credits_line_47900_kind_is_registered_and_non_negative()
 
     assert kind.identifier == LINE_47900
     assert non_negative(kind) is True
+
+
+@pytest.mark.parametrize(
+    ("partner_net_income", "expected"),
+    [("40000", "0.00"), ("20000", "304.58"), ("10000", "400.00")],
+)
+def test_line_47900_reads_the_renters_credit_on_the_family_income(
+    tmp_path: Path, partner_net_income: str, expected: str
+) -> None:
+    kinds = british_columbia_kinds()
+    worksheets = _service(tmp_path).compute(
+        TaxCalculationRequest(
+            CODE,
+            2025,
+            (
+                Artifact(EMPLOYMENT_INCOME, D("50000")),
+                Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+                Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner_net_income)),
+                Artifact(kinds.kind("ca-bc/bc479_renters_months_line_37"), 12),
+            ),
+        )
+    )
+    (t1,) = worksheets[T1_FORM]
+
+    assert t1.get(kinds.kind(LINE_47900)).value == D(expected)

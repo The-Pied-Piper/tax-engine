@@ -91,3 +91,33 @@ def test_the_lines_leading_to_line_45(salary: str, line_1: str, line_9: str, lin
     assert _figure(bc479, LINE_1) == D(line_1)
     assert _figure(bc479, LINE_9) == D(line_9)
     assert _figure(bc479, LINE_15) == D(line_15)
+
+
+@pytest.mark.parametrize(
+    ("partner_net_income", "line_6", "line_44"),
+    [
+        ("40000", "89535.00", "0.00"),
+        ("20000", "69535.00", "304.58"),
+        ("10000", "59535.00", "400.00"),
+    ],
+)
+def test_the_partner_income_is_in_the_family_income_of_the_renters_credit(
+    partner_net_income: str, line_6: str, line_44: str
+) -> None:
+    kinds = artifact_kinds()
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            BRITISH_COLUMBIA,
+            2025,
+            (
+                Artifact(EMPLOYMENT_INCOME, D("50000")),
+                Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+                Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner_net_income)),
+                Artifact(kinds.kind("ca-bc/bc479_renters_months_line_37"), 12),
+            ),
+        )
+    )
+    (bc479,) = worksheets[BC479]
+
+    assert _figure(bc479, "ca-bc/bc479_adjusted_family_net_income_line_6") == D(line_6)
+    assert _figure(bc479, "ca-bc/bc479_renters_credit_line_44") == D(line_44)
