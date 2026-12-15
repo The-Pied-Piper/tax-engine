@@ -34,6 +34,39 @@ D = Decimal
 FIRST_HALF = MONTHS[:6]
 
 
+def _marginal_rate(year: int, salary: str, months: tuple[str, ...]) -> Decimal:
+    kinds = bundled_kinds()
+    given = (
+        Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(kinds.kind("ca-qc/schedule_k_group_plan_covered_line_50"), 1),
+        *(Artifact(kinds.kind(month_id(month)), 1) for month in months),
+    )
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(JurisdictionCode("CA-QC"), year, given)
+    )
+    (summary,) = worksheets["ca-qc/return"]
+    rate: Decimal = summary.get(kinds.kind("ca-qc/marginal_tax_rate")).value
+    return rate
+
+
+@pytest.mark.parametrize(
+    ("year", "months"),
+    [
+        (2025, MONTHS[:8]),
+        (2026, FIRST_HALF),
+    ],
+    ids=["2025 January to August", "2026 January to June"],
+)
+def test_no_premium_term_while_line_84_is_at_its_maximum(
+    year: int, months: tuple[str, ...]
+) -> None:
+    """At salary 70,000 line 84 is the printed maximum, so a further dollar of salary changes no
+    line of the premium: the rate is the one with every month checked (no premium term), however
+    close line 86 comes to line 89 (2025 January to August: 255.33 and 255.34; 2026 January to
+    June: 394.50 and 394.52)."""
+    assert _marginal_rate(year, "70000", months) == _marginal_rate(year, "70000", MONTHS)
+
+
 @pytest.mark.parametrize(
     ("months", "rate"),
     [

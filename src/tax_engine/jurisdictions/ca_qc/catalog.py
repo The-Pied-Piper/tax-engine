@@ -5095,6 +5095,42 @@ by the months not checked over 12 (line 85 takes the premium for the months chec
 so line 86 grows by this share). One exact fraction rounded once, as the take-home marginal rates
 are (`ca/take_home_average_rate_rounding`). Not printed on any form."""
 
+MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_before_maximum", non_negative=True
+)
+"""Schedule K lines 81 and 82 added, before line 83's maximum, totalled into the return summary's
+own artifact."""
+
+MARGINAL_PREMIUM_LINE_83 = AmountKind.declare(
+    CATALOG, "marginal_premium_line_83", non_negative=True
+)
+"""Schedule K line 83, totalled into the return summary's own artifact."""
+
+MARGINAL_PREMIUM_CUT_BY_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_cut_by_maximum", non_negative=True
+)
+"""What Schedule K line 83's printed maximum cuts off the sum of lines 81 and 82: 0 when the sum is
+under the maximum, more once it is at it."""
+
+MARGINAL_PREMIUM_MAXIMUM_REACHED_GATE = AmountKind.declare(
+    CATALOG, "marginal_premium_maximum_reached_gate", non_negative=True
+)
+"""1 once Schedule K line 83's printed maximum cuts the premium off (a further dollar of premium
+income raises no line), 0 while it does not."""
+
+MARGINAL_PREMIUM_RATE_ON_INCOME_AT_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_on_income_at_maximum", non_negative=True
+)
+"""The premium rate scaled by the months not checked, counted only once line 83's maximum applies:
+the part taken off below."""
+
+MARGINAL_PREMIUM_RATE_ON_INCOME_BELOW_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_on_income_below_maximum", non_negative=True
+)
+"""Schedule K premium rate on a further dollar of premium income, scaled by the months not checked
+and counted only while line 83 is below its printed maximum. An exact product, not printed on any
+form."""
+
 MARGINAL_PPIP_UNDER_THRESHOLD_COUNT = CountKind.declare(
     CATALOG, "marginal_ppip_under_threshold_count"
 )
