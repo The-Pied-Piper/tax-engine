@@ -1,0 +1,46 @@
+# Form NB428 (CRA 5004-C) line 79 and line 61590: "Reduction for an eligible dependant claimed on
+# line 30400 of your return Claim $802". The guide (5004-PC): "Claim $802 if you claimed an amount
+# for an eligible dependant on line 30400 of your return and you did not claim a reduction for your
+# spouse or common-law partner on line 78." The amount for an eligible dependant is this form's
+# line 16 (line 58160). Built as ca-ns/ns428 line 73 is, three steps.
+# 1. core/amount_by_band over line 16 (`ca-nb/nb428_eligible_dependant_amount_line_16`): the
+# `ca-nb/low_income_reduction_dependant_gate` dataset gives the printed 802 where line 16 is above
+# 0 and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0.
+# 2. core/subtract_not_below_zero: that figure less line 78, so the most line 79 may be is the whole
+# figure, or 0 where line 78 is claimed (the guide: not claimed with line 78).
+# 3. core/at_most is line 79: the step 1 figure passed on, or the return refused when it is above
+# that most (both lines claimed). Steps 1 and 2 are not lines of the form: plain-words titles, no
+# reference.
+form:
+  name: ca-nb/nb428
+capabilities:
+  - name: core/amount_by_band
+    title: "Reduction for an eligible dependant, before the line 78 check"
+    unit: ca/cad
+    params:
+      table: ca-nb/low_income_reduction_dependant_gate
+    consumes:
+      base: ca-nb/nb428_eligible_dependant_amount_line_16
+    blank:
+      base: "0"
+    produces:
+      output: ca-nb/nb428_low_income_reduction_dependant_before_check_line_79
+  - name: core/subtract_not_below_zero
+    title: "Most the reduction for an eligible dependant may be, less line 78"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb428_low_income_reduction_dependant_before_check_line_79
+      less: ca-nb/nb428_low_income_reduction_spouse_line_78
+    produces:
+      output: ca-nb/nb428_low_income_reduction_dependant_most_line_79
+  - name: core/at_most
+    title: "Reduction for an eligible dependant claimed on line 30400"
+    reference: "79"
+    unit: ca/cad
+    consumes:
+      amount: ca-nb/nb428_low_income_reduction_dependant_before_check_line_79
+      bound: ca-nb/nb428_low_income_reduction_dependant_most_line_79
+    produces:
+      output: ca-nb/nb428_low_income_reduction_dependant_line_79

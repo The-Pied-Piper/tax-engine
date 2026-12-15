@@ -95,6 +95,7 @@ NB_PART_NAMES = (
     "nb428_line_67.yaml",
     "nb428_line_70.yaml",
     "nb428_line_71.yaml",
+    "nb428_line_71_column_2_inputs.yaml",
     "nb428_line_72.yaml",
 )
 
@@ -116,6 +117,7 @@ FORM = dedent("""\
         - ca-nb/nb428_rdsp_income_repayment_line_23200
         - ca-nb/nb428_uccb_rdsp_repayments_line_71
         - ca-nb/nb428_family_income_line_72
+        - ca-nb/nb428_spouse_family_income_line_72
     capabilities: []
     """)
 
@@ -220,7 +222,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
     assert part["capabilities"] == [
         {
             "name": "core/sum",
-            "reference": "72",
+            "reference": "72 (column 1)",
             "unit": "ca/cad",
             "params": {"rounding": "ca-nb/cent_rounding"},
             "consumes": {
@@ -230,5 +232,19 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
                 ]
             },
             "produces": {"output": "ca-nb/nb428_family_income_line_72"},
-        }
+        },
+        {
+            "name": "core/sum",
+            "reference": "72 (column 2)",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-nb/cent_rounding"},
+            "consumes": {
+                "parts": [
+                    "ca-nb/nb428_spouse_net_income_line_12",
+                    "ca-nb/nb428_spouse_uccb_rdsp_repayments_line_71",
+                ]
+            },
+            "blank": {"ca-nb/nb428_spouse_net_income_line_12": "0"},
+            "produces": {"output": "ca-nb/nb428_spouse_family_income_line_72"},
+        },
     ]
