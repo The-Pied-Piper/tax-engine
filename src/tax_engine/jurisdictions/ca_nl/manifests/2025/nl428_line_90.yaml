@@ -4,6 +4,9 @@
 # the total of the two T1 repayment lines (the form's own line 89 step), so it is never blank.
 # Line 88 can be negative, so the result is signed. The form prints no title for the line, so the
 # step has none.
+# Column 2 "Your spouse or common-law partner" (same form text) adds the same two lines for the
+# partner: line 88 column 2 (the partner net income, blank when none is given, read as 0 here so a
+# repayment given without a net income still counts) and line 89 column 2 (never blank).
 form:
   name: ca-nl/nl428
 capabilities:
@@ -16,3 +19,14 @@ capabilities:
       parts: [ca-nl/nl428_net_income_line_88, ca-nl/nl428_uccb_rdsp_repayments_line_89]
     produces:
       output: ca-nl/nl428_family_income_line_90
+  - name: core/sum
+    reference: "90 (column 2)"
+    unit: ca/cad
+    params:
+      rounding: ca-nl/cent_rounding
+    consumes:
+      parts: [ca-nl/nl428_spouse_net_income_line_88, ca-nl/nl428_spouse_uccb_rdsp_repayments_line_89]
+    blank:
+      ca-nl/nl428_spouse_net_income_line_88: "0"
+    produces:
+      output: ca-nl/nl428_spouse_family_income_line_90
