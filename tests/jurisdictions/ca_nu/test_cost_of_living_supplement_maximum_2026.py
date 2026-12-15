@@ -26,8 +26,8 @@ SOURCE = YamlParameterSource(
 FAMILY = "ca-nu/cost_of_living_supplement_maximum"
 SOURCES = ("https://www.gov.nu.ca/en/taxation-and-insurance/income-tax",)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
-    " against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the Nunavut government page named in sources, not from a CRA"
+    " form; to be confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_PREFIX = "# Derivation: carried forward unchanged from the 2025 file"
 

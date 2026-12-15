@@ -1,4 +1,4 @@
-# Form NU479 (2025, CRA 5014-TC) line 11. Line 11: "Line 5 minus line 10 (if negative, enter "0")".
+# Form NU479 (2025, CRA 5014-TC) line 11. Line 11: "Line 9 minus line 10 (if negative, enter "0")".
 form:
   name: ca-nu/nu479
 capabilities:

@@ -11,7 +11,7 @@ of your return.", "Line 3: Line 1 minus line 2 (if negative, enter "0")", "Line 
 Enter the amount claimed for foreign income from line 25600 of your return that is exempt under a
 tax treaty.", "Line 5: Line 3 minus line 4 (if negative, enter "0") Adjusted net income", "Line 6:
 Amount from line 5", "Line 7: Applicable rate 2%", "Line 8: Line 6 multiplied by the percentage
-from line 7 Basic credit (maximum $1,500)", "Line 10: Base amount $60,000.00", "Line 11: Line 5
+from line 7 Basic credit (maximum $1,500)", "Line 10: Base amount $60,000.00", "Line 11: Line 9
 minus line 10 (if negative, enter "0")", "Line 12: Applicable rate 2%", "Line 13: Cost of living
 supplement (maximum $255.12)" and "Line 14: Line 8 plus line 13 Total cost of living tax credit".
 The single-parent test is the guide's (CRA 5014-PC, "Cost of living supplement for single

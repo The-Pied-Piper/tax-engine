@@ -88,7 +88,7 @@ NU479_SUPPLEMENT_BASE_AMOUNT_LINE_10 = AmountKind.declare(
 NU479_ADJUSTED_NET_INCOME_OVER_BASE_LINE_11 = AmountKind.declare(
     CATALOG, "nu479_adjusted_net_income_over_base_line_11", non_negative=True
 )
-"""Adjusted net income over the base amount, Form NU479 Line 11 "Line 5 minus line 10 (if negative,
+"""Adjusted net income over the base amount, Form NU479 Line 11 "Line 9 minus line 10 (if negative,
 enter "0")": line 5 less line 10, floored at 0."""
 
 NU479_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_parent_of_a_child", non_negative=True)
