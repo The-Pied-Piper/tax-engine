@@ -11,7 +11,8 @@ the gross salary (`ca/employment_income`). The real header is not used because i
 Line 1 is the salary itself, the input, so the form builds no step for it. Line 2 (T1 line 10400,
 other employment income) is read as 0 when not given, is never typed in here and has no pin of its
 own: line 3 equal to the salary is its only evidence. Lines 14 and 15 are copies of lines 5 and 13
-and have no step. Lines 7 to 12 and Part B are not built.
+and have no step. Lines 7 to 12 are the T1's UCCB and RDSP lines, 0 for a salary alone. Part B
+(a filer with a partner) is tested in `test_return_ontario_lift_with_partner.py`.
 
 Form text: Schedule ON428-A (CRA 5006-A, 2025), "Line 3: Line 1 plus line 2"; "Line 4: Applicable
 rate 5.05%"; "Line 6: Net income from line 23600 of your return"; "Line 5: Line 3 multiplied by
@@ -40,7 +41,9 @@ from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_on.catalog import (
     LIFT_ADJUSTED_NET_INCOME,
+    LIFT_CREDIT,
     LIFT_CREDIT_BEFORE_MAXIMUM,
+    LIFT_CREDIT_REDUCTION,
     LIFT_CREDIT_SINGLE,
     LIFT_EMPLOYMENT_INCOME,
     LIFT_INDIVIDUAL_INCOME_THRESHOLD,
@@ -67,6 +70,7 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_employment_income"),
     *form_part_names("t1_taxable_income"),
+    *form_part_names("t1_lines_copied_by_provinces", "schedule_5"),
     *(part.name for part in sorted(TAKE_HOME.rglob("on428_a*.yaml"))),
 )
 
@@ -125,21 +129,22 @@ def test_every_line_matches_the_printed_form(
     }
 
 
-def test_the_form_exports_line_20_the_figure_on428_line_85_reads(
+def test_the_form_exports_the_credit_the_figure_on428_line_85_reads(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = on428_a(take_home_service, "40000")
 
-    assert sheet.get(LIFT_CREDIT_SINGLE).value == D("518.25")
+    assert sheet.get(LIFT_CREDIT).value == D("518.25")
 
 
-def test_the_form_exports_lines_20_and_19(take_home_service: TakeHomeService) -> None:
-    # Lines 3 and 17 are read only inside the form, so the form exports line 20 and line 19 (the
-    # reduction, which the return reads for the LIFT phase-out rate).
+def test_the_form_exports_the_credit_and_the_reduction(take_home_service: TakeHomeService) -> None:
+    # Lines 3 and 17 are read only inside the form, so the form exports the credit of the part that
+    # applies (line 20 for a filer alone) and its reduction (line 19), which the return reads for
+    # the LIFT phase-out rate.
     service = take_home_service(HEADER, FORM, *PARTS)
     code = JurisdictionCode("CA-ON")
     (form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca-on/on428_a")
-    assert form.exports == (LIFT_CREDIT_SINGLE, LIFT_REDUCTION)
+    assert form.exports == (LIFT_CREDIT, LIFT_CREDIT_REDUCTION)
 
     worksheets = service.compute(
         TaxCalculationRequest(code, 2025, (Artifact(EMPLOYMENT_INCOME, D("40000")),))

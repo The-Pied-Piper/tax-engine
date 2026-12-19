@@ -1,0 +1,15 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 37: "Line 35 minus line 36 (if negative, enter "0")".
+# One core/subtract_not_below_zero step, rounded half-up to the cent through ca-on/cent_rounding.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "37"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/lift_adjusted_family_net_income_line_35
+      less: ca-on/lift_family_income_threshold_line_36
+    produces:
+      output: ca-on/lift_family_excess_over_family_threshold_line_37

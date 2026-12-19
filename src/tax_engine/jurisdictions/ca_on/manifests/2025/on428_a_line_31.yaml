@@ -1,0 +1,15 @@
+# ON428-A (2025) Part B line 31: "Individual income threshold 32,500.00". The $32,500.00 is the
+# printed figure, a dataset figure (the same one as Part A line 16), so the step claims it whole
+# through core/credit_amount and no income reaches this line. Lines 29 and 30 are copies of line 5
+# and line 13 and have no step; lines 33 and 34 are copies of line 30 and line 28.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/credit_amount
+    title: "Individual income threshold"
+    reference: "31"
+    unit: ca/cad
+    params:
+      amount: ca-on/lift_individual_income_threshold
+    produces:
+      output: ca-on/lift_family_individual_income_threshold_line_31

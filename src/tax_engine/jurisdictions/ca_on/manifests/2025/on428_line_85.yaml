@@ -1,9 +1,9 @@
 # Form ON428 (Ontario Tax, 2025, 5006-c-25e) line 85, "Line 85 and line 62140: Low-income individuals
 # and families tax (LIFT) credit (complete Schedule ON428-A)". The LIFT credit is computed on
-# Schedule ON428-A, which arrives as a record list (`ca-on/on428_a.lift_credit_single`, the export
-# `ca-on/lift_credit_single` of Part A line 20), so the one step is core/record_total over those
-# records (same as on428_line_21.yaml and on428_line_19.yaml). The output is the line 85 kind,
-# `ca-on/on428_lift_credit_line_85`, which line 86 reads.
+# Schedule ON428-A, which arrives as a record list (`ca-on/on428_a.lift_credit`, the export
+# `ca-on/lift_credit` of the part that applies, Part A line 20 or Part B line 41), so the one step
+# is core/record_total over those records (same as on428_line_21.yaml and on428_line_19.yaml). The
+# output is the line 85 kind, `ca-on/on428_lift_credit_line_85`, which line 86 reads.
 form:
   name: ca-on/on428_tax
 capabilities:
@@ -12,6 +12,6 @@ capabilities:
     reference: "85"
     unit: ca/cad
     consumes:
-      records: ca-on/on428_a.lift_credit_single
+      records: ca-on/on428_a.lift_credit
     produces:
       output: ca-on/on428_lift_credit_line_85

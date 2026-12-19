@@ -1,0 +1,19 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 35: "Line 33 plus line 34 Adjusted family net income".
+# Line 33 is "Amount from line 30 above" and line 30 a copy of line 13, so it is line 13
+# (`ca-on/lift_adjusted_net_income`); line 34 is "Amount from line 28 above", a copy of line 28.
+# One core/sum step over them, in line order.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/sum
+    title: "Adjusted family net income"
+    reference: "35"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts:
+        - ca-on/lift_adjusted_net_income
+        - ca-on/lift_spouse_adjusted_net_income_line_28
+    produces:
+      output: ca-on/lift_adjusted_family_net_income_line_35

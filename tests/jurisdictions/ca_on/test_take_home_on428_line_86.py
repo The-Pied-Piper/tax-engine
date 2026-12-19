@@ -4,8 +4,9 @@ Form text (Form ON428, CRA 5006-c-25e.txt): "Line 85 and line 62140: Low-income
 individuals and families tax (LIFT) credit (complete Schedule ON428-A)" and "Line 86: Line 84 minus
 line 85 (if negative, enter "0") =". Line 84 is a copy of line 83, so line 86 is one
 core/subtract_not_below_zero: line 83 (`ca-on/on428_tax_after_foreign_tax_credit_line_83`) less
-line 85. Line 85 is read from Schedule ON428-A Part A line 20 (`ca-on/lift_credit_single`), a
-cross-form read through the form's record list (`ca-on/on428_a.lift_credit_single`), so line 85 is
+line 85. Line 85 is read from Schedule ON428-A, the credit of the part that applies
+(`ca-on/lift_credit`: Part A line 20, or Part B line 41 with a partner), a cross-form read through
+the form's record list (`ca-on/on428_a.lift_credit`), so line 85 is
 one core/record_total over that list (`ca-on/on428_lift_credit_line_85`). Line 86 is
 `ca-on/on428_tax_after_lift_credit_line_86`. The test's own form declaration exports both.
 
@@ -40,6 +41,7 @@ PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_employment_income"),
     *form_part_names("t1_taxable_income"),
+    *form_part_names("t1_lines_copied_by_provinces", "schedule_5"),
     *(part.name for part in sorted(TAKE_HOME.rglob("on428_a*.yaml"))),
     "on428_line_85.yaml",
     "on428_line_86.yaml",

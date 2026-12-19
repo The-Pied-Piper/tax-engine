@@ -217,10 +217,10 @@ def test_on428_exports_lines_8_31_5_and_the_age_worksheet_and_on428_tax_the_rest
     }
 
 
-def test_on428_a_exports_the_line_19_reduction_and_the_line_20_credit() -> None:
+def test_on428_a_exports_the_credit_and_the_reduction_of_the_part_that_applies() -> None:
     (on428_a,) = (form for form in _manifest().forms if form.name == "ca-on/on428_a")
 
-    assert set(on428_a.exports) == {"ca-on/lift_credit_single", "ca-on/lift_reduction"}
+    assert set(on428_a.exports) == {"ca-on/lift_credit", "ca-on/lift_credit_reduction"}
 
 
 def test_on_s11_exports_the_line_5_claim_and_the_line_8_carry_forward() -> None:

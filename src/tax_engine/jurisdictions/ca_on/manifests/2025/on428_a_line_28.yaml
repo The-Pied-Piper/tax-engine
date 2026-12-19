@@ -1,0 +1,18 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 28: "Line 24 minus line 27 (if negative, enter "0")
+# Your spouse's or common-law partner's adjusted net income". One core/subtract_not_below_zero step,
+# rounded half-up to the cent through ca-on/cent_rounding. A filer with no partner has no line 21 to
+# 27 figures, so this is 0.00.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Your spouse's or common-law partner's adjusted net income"
+    reference: "28"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      amount: ca-on/lift_spouse_income_and_repayments_line_24
+      less: ca-on/lift_spouse_uccb_rdsp_income_line_27
+    produces:
+      output: ca-on/lift_spouse_adjusted_net_income_line_28
