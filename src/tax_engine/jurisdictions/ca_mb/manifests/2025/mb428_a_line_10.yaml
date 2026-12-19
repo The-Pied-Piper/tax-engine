@@ -3,10 +3,11 @@
 # (the amount for a dependent spouse or common-law partner, ca-mb/mb428_a_spouse_amount_line_2),
 # line 3 (the amount for an eligible dependant, ca-mb/mb428_a_eligible_dependant_amount_line_3),
 # line 4 (the age amount for self, ca-mb/mb428_a_age_amount_line_4, 0.00 unless the optional year of
-# birth says born in 1960 or earlier), line 7 (disability claims, ca-mb/mb428_a_disability_amount_line_7),
+# birth says born in 1960 or earlier), line 5 (the age amount for a spouse or common-law partner,
+# ca-mb/mb428_a_partner_age_amount_line_5), line 6 (their disability amount,
+# ca-mb/mb428_a_partner_disability_amount_line_6), line 7 (disability claims, ca-mb/mb428_a_disability_amount_line_7),
 # line 8 (disabled dependants, ca-mb/mb428_a_disabled_dependants_amount_line_8) and line 9 (dependent
-# children, ca-mb/mb428_a_dependent_children_amount_line_9). Lines 5 and 6 (the age and disability
-# amounts for a spouse or common-law partner) are not built.
+# children, ca-mb/mb428_a_dependent_children_amount_line_9).
 form:
   name: ca-mb/mb428_a
 capabilities:
@@ -21,6 +22,8 @@ capabilities:
         - ca-mb/mb428_a_spouse_amount_line_2
         - ca-mb/mb428_a_eligible_dependant_amount_line_3
         - ca-mb/mb428_a_age_amount_line_4
+        - ca-mb/mb428_a_partner_age_amount_line_5
+        - ca-mb/mb428_a_partner_disability_amount_line_6
         - ca-mb/mb428_a_disability_amount_line_7
         - ca-mb/mb428_a_disabled_dependants_amount_line_8
         - ca-mb/mb428_a_dependent_children_amount_line_9

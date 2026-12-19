@@ -239,8 +239,14 @@ def test_the_inputs_are_optional_cent_figures_defaulting_as_the_form_needs() -> 
     ] == INPUTS
 
 
-def test_the_schedule_is_required_and_exports_line_12() -> None:
+def test_the_schedule_is_required_and_exports_the_lines_mb428_a_reads() -> None:
     form = yaml.safe_load((PARTS / "mb428_s2.yaml").read_text(encoding="utf-8"))
 
-    assert form["form"]["exports"] == ["ca-mb/mb428_s2_amounts_transferred_line_12"]
+    assert form["form"]["exports"] == [
+        "ca-mb/mb428_s2_age_amount_line_1",
+        "ca-mb/mb428_s2_disability_amount_line_3",
+        "ca-mb/mb428_s2_tuition_amount_line_4",
+        "ca-mb/mb428_s2_adjusted_income_line_11",
+        "ca-mb/mb428_s2_amounts_transferred_line_12",
+    ]
     assert form["form"]["required"] is True

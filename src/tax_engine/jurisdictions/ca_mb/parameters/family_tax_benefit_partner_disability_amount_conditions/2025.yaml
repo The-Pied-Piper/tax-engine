@@ -1,0 +1,17 @@
+# Schedule MB428-A line 6: when it is claimed, 2025
+# Guide 5007-PC (CRA), line 6: "Claim $2,752 if you claimed a transfer of your spouse's or common-law partner's disability amount on line 3 of your Schedule MB(S2) and the amount on line 12 is more than the amount on line 4 of that schedule." Taken as printed: line 3 of Schedule MB(S2) (amount 1) is above 0 and its line 12 (amount 2) is more than its line 4 (amount 3). The guide's comparison of line 12 with line 4 is listed as a check on the ticket. The count is 1 when it applies, else 0; nothing is rounded.
+family: ca-mb/family_tax_benefit_partner_disability_amount_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Disability amount claimed on line 3 of Schedule MB(S2) and its line 12 is more than its line 4
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: amount, position: "2", relation: more_than, against: "3"}

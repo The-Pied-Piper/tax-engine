@@ -48,6 +48,7 @@ from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.mb428_a_support import MB479_COUNTS_FORM, SCHEDULE_PARTS
 from tests.jurisdictions.ca_mb.support import (
     MB428_LINES_13_AND_16_STUB,
+    MB428_S2_LINES_STUB,
     manitoba_capabilities,
     manitoba_kinds,
     manitoba_packages,
@@ -105,6 +106,7 @@ def _part_files() -> Iterator[Path]:
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield MB428_LINES_13_AND_16_STUB
+    yield MB428_S2_LINES_STUB
     for name in SCHEDULE_PARTS:
         yield MB_PARTS / name
     yield LINE_PART

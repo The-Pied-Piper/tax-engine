@@ -1,0 +1,15 @@
+# Schedule MB428-A line 5: when it is claimed, 2025
+# Guide 5007-PC (CRA), line 5: "Claim $2,065 if you claimed a transfer of your spouse's or common-law partner's age amount on line 1 of your Schedule MB(S2) and the amount on line 1 is more than the amount on line 11 of that schedule." One condition: Schedule MB(S2) line 1 (amount 1) is more than its line 11 (amount 2), which also means line 1 is above 0 (line 11 is never below 0). The count is 1 when it applies, else 0; nothing is rounded.
+family: ca-mb/family_tax_benefit_partner_age_amount_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Age amount transferred on line 1 of Schedule MB(S2) is more than line 11 of that schedule
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, against: "2"}

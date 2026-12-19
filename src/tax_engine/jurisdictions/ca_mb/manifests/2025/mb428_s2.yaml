@@ -11,5 +11,9 @@ form:
   title: "Schedule MB(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
   required: true
   exports:
+    - ca-mb/mb428_s2_age_amount_line_1
+    - ca-mb/mb428_s2_disability_amount_line_3
+    - ca-mb/mb428_s2_tuition_amount_line_4
+    - ca-mb/mb428_s2_adjusted_income_line_11
     - ca-mb/mb428_s2_amounts_transferred_line_12
 capabilities: []
