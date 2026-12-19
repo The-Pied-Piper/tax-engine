@@ -1,0 +1,81 @@
+# Schedule MB428-A (CRA 5007-A) line 6: "Line 6 and line 60710: Disability amount for spouse or
+# common-law partner Claim $2,752". Guide 5007-PC: "Claim $2,752 if you claimed a transfer of your
+# spouse's or common-law partner's disability amount on line 3 of your Schedule MB(S2) and the
+# amount on line 12 is more than the amount on line 4 of that schedule." Taken as the guide prints
+# it. Built as line 5 is, with three of the schedule's lines read across the forms from its
+# exports:
+# 1. core/record_total: Schedule MB(S2) line 3 (a copy; not a line of this form).
+# 2. core/record_total: Schedule MB(S2) line 12 (a copy; not a line of this form).
+# 3. core/record_total: Schedule MB(S2) line 4 (a copy; not a line of this form).
+# 4. ca/count_by_conditions: 1 when the copy of line 3 is above 0 and the copy of line 12 is more
+#    than the copy of line 4, else 0, from the
+#    `ca-mb/family_tax_benefit_partner_disability_amount_conditions` dataset (not a line of the
+#    form).
+# 5. core/credit_amount: the printed 2,752.00, the
+#    `ca-mb/family_tax_benefit_partner_disability_amount_line_6` dataset; not a line of the form.
+# 6. core/times_count: that claim times the count of step 4 is line 6, never blank. Line 10 adds it.
+form:
+  name: ca-mb/mb428_a
+capabilities:
+  - name: core/record_total
+    title: "Disability amount transferred from your spouse or common-law partner on line 3 of Schedule MB(S2)"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_s2.mb428_s2_disability_amount_line_3
+    blank:
+      records:
+        ca-mb/mb428_s2_disability_amount_line_3: "0"
+    produces:
+      output: ca-mb/mb428_a_partner_disability_amount_transferred_line_3
+  - name: core/record_total
+    title: "Provincial amounts transferred from your spouse or common-law partner on line 12 of Schedule MB(S2)"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_s2.mb428_s2_amounts_transferred_line_12
+    blank:
+      records:
+        ca-mb/mb428_s2_amounts_transferred_line_12: "0"
+    produces:
+      output: ca-mb/mb428_a_partner_amounts_transferred_line_12
+  - name: core/record_total
+    title: "Tuition and education amounts transferred from your spouse or common-law partner on line 4 of Schedule MB(S2)"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_s2.mb428_s2_tuition_amount_line_4
+    blank:
+      records:
+        ca-mb/mb428_s2_tuition_amount_line_4: "0"
+    produces:
+      output: ca-mb/mb428_a_partner_tuition_amount_line_4
+  - name: ca/count_by_conditions
+    title: "Can claim the disability amount for a spouse or common-law partner"
+    params:
+      conditions: ca-mb/family_tax_benefit_partner_disability_amount_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-mb/mb428_a_partner_disability_amount_transferred_line_3
+        - ca-mb/mb428_a_partner_amounts_transferred_line_12
+        - ca-mb/mb428_a_partner_tuition_amount_line_4
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-mb/mb428_a_partner_disability_amount_can_claim
+  - name: core/credit_amount
+    title: "Disability amount for spouse or common-law partner claim"
+    unit: ca/cad
+    params:
+      amount: ca-mb/family_tax_benefit_partner_disability_amount_line_6
+    produces:
+      output: ca-mb/mb428_a_partner_disability_amount_claim_line_6
+  - name: core/times_count
+    title: "Disability amount for spouse or common-law partner"
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb428_a_partner_disability_amount_claim_line_6
+      count: ca-mb/mb428_a_partner_disability_amount_can_claim
+    produces:
+      output: ca-mb/mb428_a_partner_disability_amount_line_6

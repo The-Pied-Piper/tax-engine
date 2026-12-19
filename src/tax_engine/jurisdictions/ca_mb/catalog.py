@@ -649,6 +649,82 @@ MB428_A_SPOUSE_AMOUNT_LINE_2 = AmountKind.declare(
 spouse or common-law partner claimed on line 58120 of your Form MB428 Claim $2,065": $2,065.00 when
 MB428 line 13 is above 0.00, 0.00 otherwise."""
 
+MB428_A_PARTNER_AGE_AMOUNT_TRANSFERRED_LINE_1 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_transferred_line_1", non_negative=True
+)
+"""Age amount transferred from a spouse or common-law partner, Schedule MB(S2) line 1, read for
+Schedule MB428-A line 5: a copy of that line, read from the schedule's export; 0.00 where it is
+blank."""
+
+MB428_A_PARTNER_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_adjusted_income_line_11", non_negative=True
+)
+"""Spouse's or common-law partner's adjusted taxable income, Schedule MB(S2) line 11, read for
+Schedule MB428-A line 5: a copy of that line, read from the schedule's export; 0.00 where it is
+blank."""
+
+MB428_A_PARTNER_AGE_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_can_claim", non_negative=True
+)
+"""Can claim the age amount for a spouse or common-law partner, Schedule MB428-A line 5: 1 when the
+age amount on line 1 of Schedule MB(S2) is more than its line 11, else 0."""
+
+MB428_A_PARTNER_AGE_AMOUNT_CLAIM_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_claim_line_5", non_negative=True
+)
+"""Age amount for a spouse or common-law partner claim, Schedule MB428-A line 5 "Claim $2,065": the
+printed figure, from the `ca-mb/family_tax_benefit_partner_age_amount_line_5` dataset."""
+
+MB428_A_PARTNER_AGE_AMOUNT_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_line_5", non_negative=True
+)
+"""Age amount for spouse or common-law partner, Schedule MB428-A line 5 "Age amount for spouse or
+common-law partner who was born in 1960 or earlier Claim $2,065": $2,065.00 when the transfer of
+their age amount is claimed on Schedule MB(S2) and its line 1 is more than its line 11, 0.00
+otherwise."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_TRANSFERRED_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_transferred_line_3", non_negative=True
+)
+"""Disability amount transferred from a spouse or common-law partner, Schedule MB(S2) line 3, read
+for Schedule MB428-A line 6: a copy of that line, read from the schedule's export; 0.00 where it
+is blank."""
+
+MB428_A_PARTNER_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_amounts_transferred_line_12", non_negative=True
+)
+"""Provincial amounts transferred from a spouse or common-law partner, Schedule MB(S2) line 12, read
+for Schedule MB428-A line 6: a copy of that line, read from the schedule's export; 0.00 where it
+is blank."""
+
+MB428_A_PARTNER_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_tuition_amount_line_4", non_negative=True
+)
+"""Tuition and education amounts transferred from a spouse or common-law partner, Schedule MB(S2)
+line 4, read for Schedule MB428-A line 6: a copy of that line, read from the schedule's export;
+0.00 where it is blank."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_can_claim", non_negative=True
+)
+"""Can claim the disability amount for a spouse or common-law partner, Schedule MB428-A line 6: 1
+when the disability amount on line 3 of Schedule MB(S2) is above 0 and its line 12 is more than its
+line 4, else 0."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_CLAIM_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_claim_line_6", non_negative=True
+)
+"""Disability amount for a spouse or common-law partner claim, Schedule MB428-A line 6 "Claim
+$2,752": the printed figure, from the `ca-mb/family_tax_benefit_partner_disability_amount_line_6`
+dataset."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_line_6", non_negative=True
+)
+"""Disability amount for spouse or common-law partner, Schedule MB428-A line 6 "Disability amount
+for spouse or common-law partner Claim $2,752": $2,752.00 when the transfer of their disability
+amount is claimed on Schedule MB(S2) as the guide describes, 0.00 otherwise."""
+
 MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_LINE_58160 = AmountKind.declare(
     CATALOG, "mb428_a_eligible_dependant_amount_line_58160", non_negative=True
 )
