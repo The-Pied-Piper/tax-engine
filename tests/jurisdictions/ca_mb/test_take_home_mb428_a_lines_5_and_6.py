@@ -15,6 +15,7 @@ parts read as optional inputs. The figures are hand-computed.
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -91,35 +92,102 @@ def test_line_6_is_the_printed_claim_when_line_3_is_claimed_and_line_12_exceeds_
     assert _line(tmp_path, "6", "disability", given) == expected
 
 
-# Line, the steps its part holds in order (capability, what it produces), the printed reference of
-# the last one.
-PARTS = {
-    "5": [
-        ("core/record_total", "mb428_a_partner_age_amount_transferred_line_1"),
-        ("core/record_total", "mb428_a_partner_adjusted_income_line_11"),
-        ("ca/count_by_conditions", "mb428_a_partner_age_amount_can_claim"),
-        ("core/credit_amount", "mb428_a_partner_age_amount_claim_line_5"),
-        ("core/times_count", "mb428_a_partner_age_amount_line_5"),
-    ],
-    "6": [
-        ("core/record_total", "mb428_a_partner_disability_amount_transferred_line_3"),
-        ("core/record_total", "mb428_a_partner_amounts_transferred_line_12"),
-        ("core/record_total", "mb428_a_partner_tuition_amount_line_4"),
-        ("ca/count_by_conditions", "mb428_a_partner_disability_amount_can_claim"),
-        ("core/credit_amount", "mb428_a_partner_disability_amount_claim_line_6"),
-        ("core/times_count", "mb428_a_partner_disability_amount_line_6"),
-    ],
-}
+def _record(title: str, source: str, output: str) -> dict[str, Any]:
+    return {
+        "name": "core/record_total",
+        "title": title,
+        "unit": "ca/cad",
+        "consumes": {"records": f"ca-mb/mb428_s2.mb428_s2_{source}"},
+        "blank": {"records": {f"ca-mb/mb428_s2_{source}": "0"}},
+        "produces": {"output": f"ca-mb/mb428_a_partner_{output}"},
+    }
 
 
-@pytest.mark.parametrize("line", PARTS)
+def _expected_part(line: str) -> dict[str, Any]:
+    age = line == "5"
+    name = "age" if age else "disability"
+    copies = (
+        [
+            _record(
+                "Age amount transferred from your spouse or common-law partner on line 1 of "
+                "Schedule MB(S2)",
+                "age_amount_line_1",
+                "age_amount_transferred_line_1",
+            ),
+            _record(
+                "Spouse's or common-law partner's adjusted taxable income on line 11 of "
+                "Schedule MB(S2)",
+                "adjusted_income_line_11",
+                "adjusted_income_line_11",
+            ),
+        ]
+        if age
+        else [
+            _record(
+                "Disability amount transferred from your spouse or common-law partner on line 3 "
+                "of Schedule MB(S2)",
+                "disability_amount_line_3",
+                "disability_amount_transferred_line_3",
+            ),
+            _record(
+                "Provincial amounts transferred from your spouse or common-law partner on line "
+                "12 of Schedule MB(S2)",
+                "amounts_transferred_line_12",
+                "amounts_transferred_line_12",
+            ),
+            _record(
+                "Tuition and education amounts transferred from your spouse or common-law "
+                "partner on line 4 of Schedule MB(S2)",
+                "tuition_amount_line_4",
+                "tuition_amount_line_4",
+            ),
+        ]
+    )
+    can_claim = f"ca-mb/mb428_a_partner_{name}_amount_can_claim"
+    claim = f"ca-mb/mb428_a_partner_{name}_amount_claim_line_{line}"
+    return {
+        "form": {"name": "ca-mb/mb428_a"},
+        "capabilities": [
+            *copies,
+            {
+                "name": "ca/count_by_conditions",
+                "title": f"Can claim the {name} amount for a spouse or common-law partner",
+                "params": {
+                    "conditions": f"ca-mb/family_tax_benefit_partner_{name}_amount_conditions"
+                },
+                "consumes": {
+                    "counts": [],
+                    "amounts": [f"ca-mb/{c['produces']['output'].split('/')[1]}" for c in copies],
+                },
+                "blank": {"amounts": "0"},
+                "produces": {"output": can_claim},
+            },
+            {
+                "name": "core/credit_amount",
+                "title": f"{name.capitalize()} amount for spouse or common-law partner claim",
+                "unit": "ca/cad",
+                "params": {"amount": f"ca-mb/family_tax_benefit_partner_{name}_amount_line_{line}"},
+                "produces": {"output": claim},
+            },
+            {
+                "name": "core/times_count",
+                "title": {
+                    "5": "Age amount for spouse or common-law partner who was born in 1960 or "
+                    "earlier",
+                    "6": "Disability amount for spouse or common-law partner",
+                }[line],
+                "reference": line,
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-mb/cent_rounding"},
+                "consumes": {"amount": claim, "count": can_claim},
+                "produces": {"output": f"ca-mb/mb428_a_partner_{name}_amount_line_{line}"},
+            },
+        ],
+    }
+
+
+@pytest.mark.parametrize("line", ["5", "6"])
 def test_the_part_is_the_copies_the_conditions_the_claim_and_the_product(line: str) -> None:
     part = yaml.safe_load((MB_PARTS / f"mb428_a_line_{line}.yaml").read_text(encoding="utf-8"))
 
-    assert part["form"] == {"name": "ca-mb/mb428_a"}
-    assert [(c["name"], c["produces"]["output"]) for c in part["capabilities"]] == [
-        (name, f"ca-mb/{output}") for name, output in PARTS[line]
-    ]
-    last = part["capabilities"][-1]
-    assert last["reference"] == line
-    assert last["params"] == {"rounding": "ca-mb/cent_rounding"}
+    assert part == _expected_part(line)
