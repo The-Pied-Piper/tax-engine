@@ -1,11 +1,13 @@
-# Form MB428 (CRA 5007-c) line 42: "Line 42: Add lines 36 to 41. = ^". Lines 37 to 40 are the
-# optional student loan, tuition and transfer amounts, which are left blank, so they are not built.
-# It sums the credits subtotal (line 36, `ca-mb/mb428_credits_subtotal_line_36`) and the family tax
-# benefit (line 41, `ca-mb/mb428_family_tax_benefit_line_41`). Line 36 is on the first part of the
-# form (`ca-mb/mb428_credits`, lines 1 to 40), so the first step is core/record_total over that
-# part's line 36 export, read as a record list (`ca-mb/mb428_credits_from_line_36_line_42`). Line 36 and line 41 already read
-# their blanks, so this step has no blank rule. Line 42 is the output
-# `ca-mb/mb428_credits_subtotal_line_42`.
+# Form MB428 (CRA 5007-c) line 42: "Line 42: Add lines 36 to 41. = ^". Lines 37 to 39 are the optional
+# student loan and tuition amounts, which are left blank, so they are not built. It sums the credits
+# subtotal (line 36, `ca-mb/mb428_credits_subtotal_line_36`), the amounts transferred from a spouse
+# (line 40, `ca-mb/mb428_amounts_transferred_from_spouse_line_40`) and the family tax benefit (line 41,
+# `ca-mb/mb428_family_tax_benefit_line_41`). Lines 36 and 40 are on the first part of the form
+# (`ca-mb/mb428_credits`, lines 1 to 40), so the first two steps are core/record_total over that
+# part's line 36 and line 40 exports, each read as a record list
+# (`ca-mb/mb428_credits_from_line_36_line_42`, `ca-mb/mb428_amounts_transferred_from_line_40_line_42`).
+# Lines 36, 40 and 41 already read their blanks, so those steps have no blank rule. Line 42 is the
+# output `ca-mb/mb428_credits_subtotal_line_42`.
 form:
   name: ca-mb/mb428_credits_part_2
 capabilities:
@@ -16,12 +18,22 @@ capabilities:
       records: ca-mb/mb428_credits.mb428_credits_subtotal_line_36
     produces:
       output: ca-mb/mb428_credits_from_line_36_line_42
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner from line 40"
+    unit: ca/cad
+    consumes:
+      records: ca-mb/mb428_credits.mb428_amounts_transferred_from_spouse_line_40
+    produces:
+      output: ca-mb/mb428_amounts_transferred_from_line_40_line_42
   - name: core/sum
     reference: "42"
     unit: ca/cad
     params:
       rounding: ca-mb/cent_rounding
     consumes:
-      parts: [ca-mb/mb428_credits_from_line_36_line_42, ca-mb/mb428_family_tax_benefit_line_41]
+      parts:
+        - ca-mb/mb428_credits_from_line_36_line_42
+        - ca-mb/mb428_amounts_transferred_from_line_40_line_42
+        - ca-mb/mb428_family_tax_benefit_line_41
     produces:
       output: ca-mb/mb428_credits_subtotal_line_42

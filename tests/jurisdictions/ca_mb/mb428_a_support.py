@@ -43,5 +43,24 @@ CREDITS_PART_1_FORM = dedent("""\
         - ca-mb/mb428_spouse_amount_line_13
         - ca-mb/mb428_eligible_dependant_amount_line_16
         - ca-mb/mb428_credits_subtotal_line_36
+        - ca-mb/mb428_amounts_transferred_from_spouse_line_40
     capabilities: []
+    """)
+
+# Schedule MB(S2), test-local, for a test that composes line 40 of the credits form without the
+# schedule: it takes line 12, which line 40 reads across the forms, as an input of 0.
+MB428_S2_FORM = dedent("""\
+    form:
+      name: ca-mb/mb428_s2
+      required: true
+      exports:
+        - ca-mb/mb428_s2_amounts_transferred_line_12
+    inputs:
+      - name: ca-mb/mb428_s2_amounts_transferred_line_12
+        title: "Provincial amounts transferred from your spouse or common-law partner"
+        reference: "12"
+        unit: ca/cad
+        required: false
+        default: "0"
+        basis: "Line 12: Line 5 minus line 11 (if negative, enter \\"0\\")"
     """)

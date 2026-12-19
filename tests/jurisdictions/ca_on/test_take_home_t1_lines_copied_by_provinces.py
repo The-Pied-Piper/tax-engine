@@ -27,6 +27,8 @@ def test_the_form_is_required_has_the_t1_title_and_exports_its_lines() -> None:
             "ca/minimum_tax_carryover_line_40427",
             "ca/birth_year",
             "ca/birth_month",
+            "ca/partner_birth_year",
+            "ca/partner_age_65_or_older",
             "ca/age_65_or_older",
             "ca/age_19_or_older",
             "ca/age_16_or_older",

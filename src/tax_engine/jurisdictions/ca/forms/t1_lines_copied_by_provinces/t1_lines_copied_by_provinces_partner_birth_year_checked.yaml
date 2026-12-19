@@ -1,0 +1,41 @@
+# The partner's year of birth (`ca/partner_birth_year`, this form's input) checked once to be no later
+# than the tax year (`ca/latest_birth_year`) and no earlier than the tax year less 120
+# (`ca/earliest_birth_year`), as the filer's own year is (`t1_lines_copied_by_provinces_birth_year_checked.yaml`
+# and `t1_lines_copied_by_provinces_birth_year_earliest.yaml`): a year outside them is refused naming
+# `ca/partner_birth_year`, not read as aged 65 or older or as a child. Blank passes on. The two checks
+# both read the typed year; the lesser of the two results, equal to the typed year, is
+# `ca/partner_birth_year_checked`, which the partner's age flag reads. Not a line of the form.
+form:
+  name: ca/t1_lines_copied_by_provinces
+capabilities:
+  - name: core/count_at_most_figure
+    title: Partner's year of birth, at most the latest year of birth
+    params:
+      maximum: ca/latest_birth_year
+    consumes:
+      count: ca/partner_birth_year
+    blank:
+      count: pass_on
+    produces:
+      output: ca/partner_birth_year_not_too_late
+  - name: core/count_at_least_figure
+    title: Partner's year of birth, no earlier than 120 years before the tax year
+    params:
+      minimum: ca/earliest_birth_year
+    consumes:
+      count: ca/partner_birth_year
+    blank:
+      count: pass_on
+    produces:
+      output: ca/partner_birth_year_not_too_early
+  - name: core/lesser_of_counts
+    title: Partner's year of birth, within both bounds
+    consumes:
+      counts:
+        - ca/partner_birth_year_not_too_late
+        - ca/partner_birth_year_not_too_early
+    blank:
+      ca/partner_birth_year_not_too_late: pass_on
+      ca/partner_birth_year_not_too_early: pass_on
+    produces:
+      output: ca/partner_birth_year_checked
