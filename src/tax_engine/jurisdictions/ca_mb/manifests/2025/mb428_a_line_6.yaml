@@ -1,9 +1,18 @@
-# Schedule MB428-A (CRA 5007-A) line 6: "Line 6 and line 60710: Disability amount for spouse or common-law partner Claim $2,752". Guide 5007-PC: "Claim $2,752 if you claimed a transfer of your spouse's or common-law partner's disability amount on line 3 of your Schedule MB(S2) and the amount on line 12 is more than the amount on line 4 of that schedule." Taken as the guide prints it. Built as line 5 is, with three of the schedule's lines read across the forms from its exports:
+# Schedule MB428-A (CRA 5007-A) line 6: "Line 6 and line 60710: Disability amount for spouse or
+# common-law partner Claim $2,752". Guide 5007-PC: "Claim $2,752 if you claimed a transfer of your
+# spouse's or common-law partner's disability amount on line 3 of your Schedule MB(S2) and the
+# amount on line 12 is more than the amount on line 4 of that schedule." Taken as the guide prints
+# it. Built as line 5 is, with three of the schedule's lines read across the forms from its
+# exports:
 # 1. core/record_total: Schedule MB(S2) line 3 (a copy; not a line of this form).
 # 2. core/record_total: Schedule MB(S2) line 12 (a copy; not a line of this form).
 # 3. core/record_total: Schedule MB(S2) line 4 (a copy; not a line of this form).
-# 4. ca/count_by_conditions: 1 when the copy of line 3 is above 0 and the copy of line 12 is more than the copy of line 4, else 0, from the `ca-mb/family_tax_benefit_partner_disability_amount_conditions` dataset (not a line of the form).
-# 5. core/credit_amount: the printed 2,752.00, the `ca-mb/family_tax_benefit_partner_disability_amount_line_6` dataset; not a line of the form.
+# 4. ca/count_by_conditions: 1 when the copy of line 3 is above 0 and the copy of line 12 is more
+#    than the copy of line 4, else 0, from the
+#    `ca-mb/family_tax_benefit_partner_disability_amount_conditions` dataset (not a line of the
+#    form).
+# 5. core/credit_amount: the printed 2,752.00, the
+#    `ca-mb/family_tax_benefit_partner_disability_amount_line_6` dataset; not a line of the form.
 # 6. core/times_count: that claim times the count of step 4 is line 6, never blank. Line 10 adds it.
 form:
   name: ca-mb/mb428_a

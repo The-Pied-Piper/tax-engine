@@ -1,8 +1,15 @@
-# Schedule MB428-A (CRA 5007-A) line 5: "Line 5 and line 60700: Age amount for spouse or common-law partner who was born in 1960 or earlier Claim $2,065". Guide 5007-PC: "Claim $2,065 if you claimed a transfer of your spouse's or common-law partner's age amount on line 1 of your Schedule MB(S2) and the amount on line 1 is more than the amount on line 11 of that schedule." Built as line 2 is, with the schedule's two lines read across the forms from its exports:
+# Schedule MB428-A (CRA 5007-A) line 5: "Line 5 and line 60700: Age amount for spouse or
+# common-law partner who was born in 1960 or earlier Claim $2,065". Guide 5007-PC: "Claim $2,065
+# if you claimed a transfer of your spouse's or common-law partner's age amount on line 1 of your
+# Schedule MB(S2) and the amount on line 1 is more than the amount on line 11 of that schedule."
+# Built as line 2 is, with the schedule's two lines read across the forms from its exports:
 # 1. core/record_total: Schedule MB(S2) line 1 (a copy; not a line of this form).
 # 2. core/record_total: Schedule MB(S2) line 11 (a copy; not a line of this form).
-# 3. ca/count_by_conditions: 1 when the copy of line 1 is more than the copy of line 11, else 0, from the `ca-mb/family_tax_benefit_partner_age_amount_conditions` dataset (not a line of the form).
-# 4. core/credit_amount: the printed 2,065.00, the `ca-mb/family_tax_benefit_partner_age_amount_line_5` dataset; not a line of the form.
+# 3. ca/count_by_conditions: 1 when the copy of line 1 is more than the copy of line 11, else 0,
+#    from the `ca-mb/family_tax_benefit_partner_age_amount_conditions` dataset (not a line of the
+#    form).
+# 4. core/credit_amount: the printed 2,065.00, the
+#    `ca-mb/family_tax_benefit_partner_age_amount_line_5` dataset; not a line of the form.
 # 5. core/times_count: that claim times the count of step 3 is line 5, never blank. Line 10 adds it.
 # The partner's year of birth is read where the schedule's line 1 reads it, not here.
 form:

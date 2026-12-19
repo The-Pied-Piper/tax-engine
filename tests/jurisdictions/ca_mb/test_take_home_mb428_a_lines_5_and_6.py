@@ -17,8 +17,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
-from tests.jurisdictions.ca_mb.mb428_medical_support import compute_line
+from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
 from tests.jurisdictions.ca_mb.support import MB428_S2_LINES_STUB
 
 S2 = "ca-mb/mb428_s2_"
@@ -88,3 +89,37 @@ def test_line_6_is_the_printed_claim_when_line_3_is_claimed_and_line_12_exceeds_
     tmp_path: Path, given: dict[str, str], expected: str
 ) -> None:
     assert _line(tmp_path, "6", "disability", given) == expected
+
+
+# Line, the steps its part holds in order (capability, what it produces), the printed reference of
+# the last one.
+PARTS = {
+    "5": [
+        ("core/record_total", "mb428_a_partner_age_amount_transferred_line_1"),
+        ("core/record_total", "mb428_a_partner_adjusted_income_line_11"),
+        ("ca/count_by_conditions", "mb428_a_partner_age_amount_can_claim"),
+        ("core/credit_amount", "mb428_a_partner_age_amount_claim_line_5"),
+        ("core/times_count", "mb428_a_partner_age_amount_line_5"),
+    ],
+    "6": [
+        ("core/record_total", "mb428_a_partner_disability_amount_transferred_line_3"),
+        ("core/record_total", "mb428_a_partner_amounts_transferred_line_12"),
+        ("core/record_total", "mb428_a_partner_tuition_amount_line_4"),
+        ("ca/count_by_conditions", "mb428_a_partner_disability_amount_can_claim"),
+        ("core/credit_amount", "mb428_a_partner_disability_amount_claim_line_6"),
+        ("core/times_count", "mb428_a_partner_disability_amount_line_6"),
+    ],
+}
+
+
+@pytest.mark.parametrize("line", PARTS)
+def test_the_part_is_the_copies_the_conditions_the_claim_and_the_product(line: str) -> None:
+    part = yaml.safe_load((MB_PARTS / f"mb428_a_line_{line}.yaml").read_text(encoding="utf-8"))
+
+    assert part["form"] == {"name": "ca-mb/mb428_a"}
+    assert [(c["name"], c["produces"]["output"]) for c in part["capabilities"]] == [
+        (name, f"ca-mb/{output}") for name, output in PARTS[line]
+    ]
+    last = part["capabilities"][-1]
+    assert last["reference"] == line
+    assert last["params"] == {"rounding": "ca-mb/cent_rounding"}
