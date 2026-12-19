@@ -50,6 +50,8 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca-on/lift_individual_income_threshold", CREDIT),
     ("ca-on/lift_rate", RATE),
     ("ca-on/lift_single_rate", RATE),
+    ("ca-on/lift_family_income_threshold", CREDIT),
+    ("ca-on/lift_family_rate", RATE),
     ("ca-on/tax_reduction_multiplier", FRACTION),
     ("ca/marginal_rate_gate", AMOUNT_BY_BAND),
     ("ca-on/marginal_rate_gate", AMOUNT_BY_BAND),

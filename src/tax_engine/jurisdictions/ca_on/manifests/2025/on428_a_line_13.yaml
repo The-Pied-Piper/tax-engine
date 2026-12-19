@@ -1,17 +1,15 @@
 # ON428-A (2025, CRA 5006-A-25E) lines 6 and 13. Line 6: "Net income from line 23600 of your return (or the
 # amount you would have entered if the instructions on line 23600 said "if negative, show in
-# brackets")" (5006-a-25e.txt, line 27). Line 13, "Line 9 minus line 12 (if negative, enter
-# "0") Your adjusted net income", is the form's floored sum. Line 9, "Add lines 6 to 8.", is the
-# only line of the sum the take-home filer has a figure for: line 6 (net income from T1 line 23600),
-# since lines 7, 8, 10, 11 and 12 are not built. Line 13 is therefore a core/sum_not_below_zero over
-# the one part, line 6, because a sum line is built even with one part. The floored sum is rounded
-# once, half-up to the cent, through the shared ca-on/cent_rounding dataset, so a zero prints as 0.00.
+# brackets")" (5006-a-25e.txt, line 27). Line 13: "Line 9 minus line 12 (if negative, enter
+# "0") Your adjusted net income". Line 9 (the sum of lines 6 to 8) is in on428_a_line_9.yaml and
+# line 12 (the sum of lines 10 and 11) in on428_a_line_12.yaml, so line 13 is one
+# core/subtract_not_below_zero over them, rounded once, half-up to the cent, through the shared
+# ca-on/cent_rounding dataset, so a zero prints as 0.00.
 #
 # Line 6 is a step of its own, not a read: the T1 form exports the net income before its floor
 # (`ca/net_income_signed`, line 23600 unfloored), and another form reads an export only as a record
 # list (`ca/t1_taxable_income.net_income_signed`), so the one amount is totalled by core/record_total,
-# the same way T1 line 23300 reads Schedule 8. The output of line 6 is the sum's one part, so the
-# line 6 kind, not the record list, feeds line 13.
+# the same way T1 line 23300 reads Schedule 8.
 form:
   name: ca-on/on428_a
 capabilities:
@@ -23,13 +21,14 @@ capabilities:
       records: ca/t1_taxable_income.net_income_signed
     produces:
       output: ca-on/lift_net_income
-  - name: core/sum_not_below_zero
+  - name: core/subtract_not_below_zero
     title: "Your adjusted net income"
     reference: "13"
     unit: ca/cad
     params:
       rounding: ca-on/cent_rounding
     consumes:
-      parts: [ca-on/lift_net_income]
+      amount: ca-on/lift_income_and_repayments_line_9
+      less: ca-on/lift_uccb_rdsp_income_line_12
     produces:
       output: ca-on/lift_adjusted_net_income

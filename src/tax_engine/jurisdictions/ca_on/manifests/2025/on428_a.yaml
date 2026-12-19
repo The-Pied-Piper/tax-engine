@@ -1,13 +1,15 @@
 # Schedule ON428-A (Ontario LIFT credit) 2025. This part names the form and its exports; line parts
-# carry capabilities. Export: the Part A line 20 LIFT credit for a single filer
-# (`ca-on/lift_credit_single`), the one figure another form reads: line 20 says to enter it on line
-# 62140 of Form ON428. The Part A line 19 reduction (`ca-on/lift_reduction`) is exported too: the
-# return reads it to count the credit's phase-out in the Ontario marginal rate.
+# carry capabilities. Export: the LIFT credit of the part that applies (`ca-on/lift_credit`, Part A
+# line 20 for a single filer, Part B line 41 with a spouse or common-law partner), the one figure
+# another form reads: both lines say to enter it on line 62140 of Form ON428. The reduction of the
+# part that applies (`ca-on/lift_credit_reduction`, line 19 or line 40) is exported too: the return
+# reads it to count the credit's phase-out in the Ontario marginal rate. Lines 14, 15, 29, 30, 33
+# and 34 are copies and have no step.
 form:
   name: ca-on/on428_a
   title: "Schedule ON428-A: Low-income Individuals and Families Tax (LIFT) Credit"
   required: true
   exports:
-    - ca-on/lift_credit_single
-    - ca-on/lift_reduction
+    - ca-on/lift_credit
+    - ca-on/lift_credit_reduction
 capabilities: []
