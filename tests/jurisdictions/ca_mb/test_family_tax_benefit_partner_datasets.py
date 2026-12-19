@@ -30,7 +30,10 @@ PROVISIONAL = (
     "# Provisional: taken from the 2025 form text named in sources; to be confirmed against "
     "the 2026 form text when CRA publishes it."
 )
-DERIVATION = "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published."
+DERIVATION = (
+    "# Derivation: carried forward unchanged from the 2025 file; "
+    "the 2026 form is not yet published."
+)
 SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_parsers())
 CENT = RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
