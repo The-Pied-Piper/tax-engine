@@ -12,7 +12,8 @@ is added only when the filer had a spouse on December 31 (`ca-qc/solidarity_spou
 `core/times_count` of the floored figure by that count gives the claimed figure, and the last step
 is a plain `core/sum` of line 275 and the claimed figure, with no floor on the total. The tests
 run the real net income lines on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a
-salary of 20,000 / 70,000 / 200,000 (hand-computed from the printed lines, not an officialexample)."""
+salary of 20,000 / 70,000 / 200,000 (hand-computed from the printed lines, not an official
+example)."""
 
 from __future__ import annotations
 
