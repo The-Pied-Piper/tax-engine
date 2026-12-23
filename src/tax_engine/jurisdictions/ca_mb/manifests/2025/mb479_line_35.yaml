@@ -7,10 +7,11 @@
 #    step 3, so a request that leaves the year out enters 0; not a line of the form). The spouse or
 #    common-law partner's age is not modelled: it needs an input the engine does not take yet.
 # 2. core/divide: line 33 divided by line 34, a plain-words title because it is not the line's final
-#    step. The quotient is inexact (575.00 / 12), and the form prints no rounding for it, so it
-#    rounds through the `ca-mb/renters_credit_monthly_amount_rounding` dataset, twelve decimals.
+#    step. The quotient is inexact (575.00 / 12) and the line is printed, so it rounds to the cent
+#    through the `ca-mb/cent_rounding` dataset (Umar, 2026-11-20 22:06Z: a printed line rounds to the
+#    cent).
 # 3. core/times_count: that quotient times the flag is line 35: the quotient when 65 or older, 0
-#    when both are under 65, as the form says to enter. Rounded through the same dataset.
+#    when both are under 65, as the form says to enter. Rounded through the same dataset (a no-op on a value already in cents).
 form:
   name: ca-mb/mb479
 capabilities:
@@ -27,7 +28,7 @@ capabilities:
     title: "Line 33 divided by line 34"
     unit: ca/cad
     params:
-      rounding: ca-mb/renters_credit_monthly_amount_rounding
+      rounding: ca-mb/cent_rounding
     consumes:
       dividend: ca-mb/mb479_renters_base_less_reduction_line_33
       divisor: ca-mb/mb479_renters_months_in_year_line_34
@@ -38,7 +39,7 @@ capabilities:
     reference: "35"
     unit: ca/cad
     params:
-      rounding: ca-mb/renters_credit_monthly_amount_rounding
+      rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_renters_monthly_amount_before_age_check
       count: ca-mb/mb479_renters_age_65_or_older
