@@ -5,8 +5,8 @@ Source: Revenu Quebec "Calculation of the Credit" (a web page) and Schedule D: t
 your spouse's return". Line 275 is the export of the TP-1 net income form, which another form reads
 as a record list, so the first step is `core/record_total` over
 `ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's net income is the figure Schedule 5
-line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank read as
-0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes through
+line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank
+read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes through
 `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is added only
 when the filer had a spouse on December 31 (`ca-qc/solidarity_spouse`, not line 40):
 `core/times_count` of the floored figure by that count gives the claimed figure, and the last step
