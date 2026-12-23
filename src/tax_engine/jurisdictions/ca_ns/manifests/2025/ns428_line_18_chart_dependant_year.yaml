@@ -1,9 +1,10 @@
-# Form NS428 (CRA 5003-C) chart "Details of amount for young children". The dependant's year of birth is asked
-# once, on Schedule 5 (CRA 5000-S5-25E) line 30400, block "Information about your dependant", "Year
-# of birth" (`ca/schedule_5.eligible_dependant_birth_year`), and this form never asks it again. A
-# form reads another form's export only as a record list, so core/first_record_count takes the one
-# count into a copy for the column (`ca/eligible_dependant_birth_year`) that the dependant check
-# reads. A caller who names no dependant leaves it blank, and the blank is passed on.
+# Form NS428 (CRA 5003-C) chart "Details of amount for young children". The dependant's year of
+# birth is asked once, on Schedule 5 (CRA 5000-S5-25E) line 30400, block "Information about your
+# dependant", "Year of birth" (`ca/schedule_5.eligible_dependant_birth_year`), and this form never
+# asks it again. A form reads another form's export only as a record list, so
+# core/first_record_count takes the one count into a copy for the column
+# (`ca/eligible_dependant_birth_year`) that the dependant check reads. A caller who names no
+# dependant leaves it blank, and the blank is passed on.
 form:
   name: ca-ns/young_children_chart
 capabilities:

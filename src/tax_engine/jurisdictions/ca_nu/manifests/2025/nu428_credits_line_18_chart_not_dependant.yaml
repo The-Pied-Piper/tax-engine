@@ -2,8 +2,8 @@
 # "Note You cannot claim this amount if anyone made a claim for this child as an eligible dependant
 # on line 58160." Schedule 5 (CRA 5000-S5-25E) line 30400, "Information about your dependant", asks
 # the dependant's "Year of birth" (`ca/eligible_dependant_birth_year`, blank when no dependant is
-# named). One ca/child_not_eligible_dependant step for one child's column: 0 when the child's year of
-# birth is the dependant's, else 1. The year cannot say which child is claimed. Not a line of the
+# named). One ca/child_not_eligible_dependant step for one child's column: 0 when the child's year
+# of birth is the dependant's, else 1. The year cannot say which child is claimed. Not a line of the
 # form.
 form:
   name: ca-nu/young_children_chart

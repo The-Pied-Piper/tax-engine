@@ -3,7 +3,8 @@
 # (CRA 5000-S5-25E) line 30400, "Information about your dependant", asks the dependant's "Year of
 # birth" (`ca/eligible_dependant_birth_year`, blank when no dependant is named). One
 # ca/child_not_eligible_dependant step for one child's column: 0 when the child's year of birth is
-# the dependant's, else 1. The year cannot say which child is claimed. A blank year is no dependant named, read by the capability (`blank: compute`). Not a line of the form.
+# the dependant's, else 1. The year cannot say which child is claimed. A blank year is no dependant
+# named, read by the capability (`blank: compute`). Not a line of the form.
 form:
   name: ca-ns/young_children_chart
 capabilities:
