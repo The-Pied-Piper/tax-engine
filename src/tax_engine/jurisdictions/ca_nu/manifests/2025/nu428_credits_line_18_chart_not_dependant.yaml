@@ -13,5 +13,7 @@ capabilities:
     consumes:
       year: ca/child_birth_year
       dependant_year: ca/eligible_dependant_birth_year
+    blank:
+      dependant_year: compute
     produces:
       output: ca-nu/young_child_not_eligible_dependant

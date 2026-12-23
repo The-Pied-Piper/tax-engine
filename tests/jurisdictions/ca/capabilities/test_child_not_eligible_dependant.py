@@ -15,14 +15,14 @@ count, blank allowed), one produced `output` (a count, 1 or 0, so `core/times_co
 from __future__ import annotations
 
 import pytest
-from tax_engine.jurisdictions.ca.capabilities.child_not_eligible_dependant import (
-    ChildNotEligibleDependant,
-)
 
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.blank import BLANK
 from tax_engine.domain.capability import Capability
 from tax_engine.domain.kinds import CountKind
+from tax_engine.jurisdictions.ca.capabilities.child_not_eligible_dependant import (
+    ChildNotEligibleDependant,
+)
 from tests.capabilities import bundled_capabilities
 
 YEAR = CountKind("ex/child_birth_year")
@@ -35,7 +35,7 @@ def counted(year: int, dependant_year: int | None) -> int:
         Artifact(YEAR, year),
         Artifact(DEPENDANT_YEAR, BLANK if dependant_year is None else dependant_year),
     )
-    (output,) = ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, OUTPUT).run(given).outputs
+    (output,) = ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, OUTPUT).compute(given).outputs
     assert output.kind is OUTPUT
     assert type(output.value) is int
     return output.value

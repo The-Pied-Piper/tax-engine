@@ -42,6 +42,7 @@ def test_the_dependant_check_is_one_step_of_the_column() -> None:
                 "name": "ca/child_not_eligible_dependant",
                 "title": "Child not claimed as the eligible dependant (line 58160)",
                 "consumes": {"year": "ca/child_birth_year", "dependant_year": DEPENDANT_YEAR},
+                "blank": {"dependant_year": "compute"},
                 "produces": {"output": "ca-nu/young_child_not_eligible_dependant"},
             }
         ],

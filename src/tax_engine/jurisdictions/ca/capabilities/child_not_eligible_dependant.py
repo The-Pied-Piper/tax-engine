@@ -43,14 +43,6 @@ class ChildNotEligibleDependant(Capability):
         self._dependant_year = dependant_year
         self._output = output
 
-    def run(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
-        """Compute with a blank `dependant_year` as it is, without a manifest rule: a blank year is
-        a caller who names no dependant, not a blank that blanks the output.
-        """
-        if self._input(inputs, self._dependant_year).is_blank:
-            return self.compute(inputs)
-        return super().run(inputs)
-
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
         year = self._input(inputs, self._year).value
         dependant = self._input(inputs, self._dependant_year)
