@@ -109,7 +109,6 @@ READ_PARTS = (
     "mb479_line_28.yaml",
 )
 CENT = "ca-mb/cent_rounding"
-MONTHLY_ROUNDING = "ca-mb/cent_rounding"
 FEDERAL_FORM_NAMES = (
     "schedule_8",
     "t1_employment_income",
@@ -369,7 +368,7 @@ EXPECTED_PARTS = {
             "name": "core/divide",
             "title": "Line 33 divided by line 34",
             "unit": "ca/cad",
-            "params": {"rounding": MONTHLY_ROUNDING},
+            "params": {"rounding": CENT},
             "consumes": {"dividend": LINE_33, "divisor": LINE_34},
             "produces": {"output": BEFORE_AGE},
         },
@@ -378,7 +377,7 @@ EXPECTED_PARTS = {
             "title": "Line 33 divided by line 34, entered as 0 when both are under 65",
             "reference": "35",
             "unit": "ca/cad",
-            "params": {"rounding": MONTHLY_ROUNDING},
+            "params": {"rounding": CENT},
             "consumes": {"amount": BEFORE_AGE, "count": AGE_65},
             "blank": {"count": "0"},
             "produces": {"output": LINE_35},

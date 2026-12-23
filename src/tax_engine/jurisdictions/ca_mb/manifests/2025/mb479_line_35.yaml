@@ -11,7 +11,7 @@
 #    through the `ca-mb/cent_rounding` dataset (Umar, 2026-11-20 22:06Z: a printed line rounds to the
 #    cent).
 # 3. core/times_count: that quotient times the flag is line 35: the quotient when 65 or older, 0
-#    when both are under 65, as the form says to enter. Rounded through the same dataset (a no-op on a value already in cents).
+#    when both are under 65, as the form says to enter. Rounded through the same dataset.
 form:
   name: ca-mb/mb479
 capabilities:
