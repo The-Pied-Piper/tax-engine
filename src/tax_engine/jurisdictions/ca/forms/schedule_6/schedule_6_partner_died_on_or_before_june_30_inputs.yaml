@@ -1,0 +1,14 @@
+# Schedule 6 (5000-S6, 2025) input: whether the filer's spouse or common-law partner died on or before
+# June 30, 2025. The form counts an eligible spouse who died in the year only if they died after June 30
+# ("they were your cohabiting spouse or common-law partner on December 31, 2025 (or, if they died after
+# June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death and you
+# were not the cohabiting spouse or common-law partner of another individual on December 31, 2025)"),
+# so the answer is 1 for yes and 0 for no, and a caller who gives none gets 0. Not a line of the form.
+form:
+  name: ca/schedule_6
+inputs:
+  - name: ca/cwb_partner_died_on_or_before_june_30
+    title: "Spouse or common-law partner died on or before June 30 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death".'

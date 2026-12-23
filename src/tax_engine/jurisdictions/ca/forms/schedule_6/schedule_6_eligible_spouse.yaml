@@ -7,7 +7,8 @@
 # T1's spouse or common-law partner answer
 # (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`, the optional
 # yes or no answer the T1 form takes), and a caller who gives no line 38101 answer gets that T1 answer.
-# Neither is ever blank. Not a line of the form.
+# A partner who died on or before June 30 is not an eligible spouse
+# (schedule_6_partner_died_on_or_before_june_30.yaml). None is ever blank. Not a line of the form.
 form:
   name: ca/schedule_6
 capabilities:
@@ -25,6 +26,7 @@ capabilities:
       counts:
         - ca/cwb_spouse_or_common_law_partner
         - ca/cwb_eligible_spouse_checked_line_38101
+        - ca/cwb_partner_died_on_or_before_june_30_checked
       amounts: []
     produces:
       output: ca/cwb_eligible_spouse

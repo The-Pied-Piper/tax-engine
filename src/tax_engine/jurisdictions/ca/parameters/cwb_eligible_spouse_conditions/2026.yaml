@@ -1,9 +1,10 @@
 # Provisional: carried forward from 2025 (the test does not depend on the year); to be confirmed against the 2026 form text when CRA publishes it.
 # Schedule 6 (5000-S6, 2026 tax year) line 38101, "Do you have an eligible spouse? 1 Yes or 2 No":
 # the answer is yes only for a cohabiting spouse or common-law partner who meets all of the form's
-# eligible spouse conditions, so it is never yes without a spouse or common-law partner. Two
-# conditions, either of which gives 0: no spouse or common-law partner (position 1 is 0), or the
-# line 38101 answer is no (position 2 is 0); else 1. The result is a count, so there is no rounding.
+# eligible spouse conditions, so it is never yes without a spouse or common-law partner. Three
+# conditions, any of which gives 0: no spouse or common-law partner (position 1 is 0), the
+# line 38101 answer is no (position 2 is 0), or the partner died on or before June 30 (position 3 is 1);
+# else 1. The result is a count, so there is no rounding.
 family: ca/cwb_eligible_spouse_conditions
 tax_year: 2026
 kind: conditions
@@ -20,3 +21,7 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "2", relation: equal_to, than: "0"}
+  - text: Partner died on or before June 30
+    parts:
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "1"}

@@ -1929,12 +1929,27 @@ CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
 """Eligible spouse answer, checked, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse?
 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
 
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
+)
+"""Partner died on or before June 30, Schedule 6 (5005-S6): an eligible spouse who died in the year
+counts only if they died after June 30 ("if they died after June 30, 2025, they were your cohabiting
+spouse or common-law partner on the date of death"). 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Partner died on or before June 30, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
+that it cannot be answered twice. Not a line of the form."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
 spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
 (`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
-(`ca-qc/cwb_eligible_spouse_checked_line_38101`), else 0, never blank. Lines 17, 19, 21 and 24
-choose by it; not a line of the form."""
+(`ca-qc/cwb_eligible_spouse_checked_line_38101`) and no death on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`), else 0, never blank. Lines 17, 19, 21 and
+24 choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income

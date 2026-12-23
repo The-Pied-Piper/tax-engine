@@ -8,8 +8,7 @@
 # form that asks; a blank is read as 0. A spouse or common-law partner who died during the year counts
 # as a yes, as the NS, NB and NL guides say for their spouse amounts. Schedule 6 (Canada workers
 # benefit) is narrower: an eligible spouse who died counts only if they died after June 30, and the
-# engine has no date of death, so a filer whose partner died on or before June 30 answers 0 on line
-# 38101.
+# Schedule 6 asks that separately (schedule_6_partner_died_on_or_before_june_30_inputs.yaml).
 form:
   name: ca/t1_lines_copied_by_provinces
 inputs:

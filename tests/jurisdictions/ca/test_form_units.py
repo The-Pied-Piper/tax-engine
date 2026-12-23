@@ -56,6 +56,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cwb_parent_of_a_child": None,
     "ca/cwb_eligible_spouse_line_38101": None,
     "ca/cwb_eligible_spouse_checked_line_38101": None,
+    "ca/cwb_partner_died_on_or_before_june_30": None,
+    "ca/cwb_partner_died_on_or_before_june_30_checked": None,
     "ca/schedule_5_spouse_or_common_law_partner": None,
     "ca/age_16_or_older": None,
     "ca/age_18_or_older": None,
