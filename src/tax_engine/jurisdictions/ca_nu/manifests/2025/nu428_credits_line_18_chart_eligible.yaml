@@ -1,0 +1,19 @@
+# Form NU428 (CRA 5014-C) chart "Details of amount for young children", and guide 5014-PC line
+# 58230: "The child was less than 6 years of age at any time in 2025" and "You cannot claim this
+# amount if anyone made a claim for this child as an eligible dependant on line 58160". One
+# core/times_count step for one child's column: the 1 or 0 of the child under the age
+# (nu428_credits_line_18_chart_counted.yaml) times 1, or 0 for the child claimed as the eligible
+# dependant (nu428_credits_line_18_chart_not_dependant.yaml), never rounded. It is the column's
+# export, which line 63710 adds up (nu428_credits_line_63710.yaml).
+form:
+  name: ca-nu/young_children_chart
+capabilities:
+  - name: core/times_count
+    title: "Child less than 6 years of age at any time in the year"
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      amount: ca-nu/young_child_under_age
+      count: ca-nu/young_child_not_eligible_dependant
+    produces:
+      output: ca-nu/young_child_counted

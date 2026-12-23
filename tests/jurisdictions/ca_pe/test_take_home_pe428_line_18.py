@@ -34,6 +34,20 @@ def test_line_18_is_the_months_of_the_children_times_100(
     assert value(sheet, s.LINE_18) == D(line_18)
 
 
+def test_a_dependant_year_of_birth_on_schedule_5_is_ignored(
+    take_home_service: TakeHomeService,
+) -> None:
+    """Guide 5002-PC line 58230 has no line 58160 condition, so a child born in the Schedule 5
+    dependant's year (`ca/eligible_dependant_birth_year`) still counts: 12 months, 1,200.00."""
+    given = {"ca/eligible_dependant_birth_year": "2022"}
+    sheet = compute(
+        s.service(take_home_service, s.LINE_58229), "40000", given, born=((2022, 3, 10),)
+    )
+
+    assert value(sheet, s.LINE_58229) == D("12")
+    assert value(sheet, s.LINE_18) == D("1200.00")
+
+
 def test_the_part_is_one_multiply_step() -> None:
     assert s.part("pe428_line_18.yaml") == {
         "form": {"name": "ca-pe/pe428"},

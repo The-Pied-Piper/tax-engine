@@ -265,10 +265,28 @@ NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
 line 58200: Amount for infirm dependants age 18 or older (use Worksheet NU428)": the amount as
 the filer gives it, an optional input; a blank input is read as blank."""
 
+NU428_YOUNG_CHILD_UNDER_AGE = AmountKind.declare(
+    CATALOG, "young_child_under_age", non_negative=True
+)
+"""Child under 6, the chart "Details of amount for young children" (CRA 5014-C, last page) of one
+child before the dependant check: 1 when the child was "less than 6 years of age at any time in
+2025" (guide 5014-PC, line 58230), else 0. Not a line of the form."""
+
+NU428_YOUNG_CHILD_NOT_ELIGIBLE_DEPENDANT = CountKind.declare(
+    CATALOG, "young_child_not_eligible_dependant", non_negative=True
+)
+"""Child not claimed as the eligible dependant, the chart "Details of amount for young children"
+(CRA 5014-C, last page) of one child: 0 when the child's year of birth is the "Year of birth" of the
+dependant on Schedule 5 line 30400, else 1 (guide 5014-PC, line 58230: "You cannot claim this amount
+if anyone made a claim for this child as an eligible dependant on line 58160"). Not a line of the
+form."""
+
 NU428_YOUNG_CHILD_COUNTED = AmountKind.declare(CATALOG, "young_child_counted", non_negative=True)
 """Child counted, the chart "Details of amount for young children" (CRA 5014-C, last page) of one
 child: 1 when the child was "less than 6 years of age at any time in 2025" (guide 5014-PC, line
-58230), else 0, the export of the column form `ca-nu/young_children_chart`."""
+58230), else 0, and not claimed as the eligible dependant (`ca-nu/young_child_under_age` times
+`ca-nu/young_child_not_eligible_dependant`), the export of the column form
+`ca-nu/young_children_chart`."""
 
 NU428_YOUNG_CHILDREN_NUMBER_LINE_63710 = AmountKind.declare(
     CATALOG, "nu428_young_children_number_line_63710", non_negative=True

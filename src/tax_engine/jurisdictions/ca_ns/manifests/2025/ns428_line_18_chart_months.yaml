@@ -2,7 +2,8 @@
 # and guide 5003-PC line 58230: "The child was less than 6 years of age and living with you on the
 # first day of the month". One ca/months_under_age step for one child's column: the months of the
 # tax year (`ca/latest_birth_year`, the tax year itself) that start on or after the date of birth
-# while the child is under the age (`ca/young_child_age_limit`, the printed 6).
+# while the child is under the age (`ca/young_child_age_limit`, the printed 6). The dependant check
+# (ns428_line_18_chart_not_dependant.yaml) multiplies it (ns428_line_18_chart_eligible_months.yaml).
 form:
   name: ca-ns/young_children_chart
 capabilities:
@@ -17,4 +18,4 @@ capabilities:
       month: ca/child_birth_month
       day: ca/child_birth_day
     produces:
-      output: ca-ns/young_children_eligible_months
+      output: ca-ns/young_children_months_under_age

@@ -115,7 +115,7 @@ def test_each_child_is_counted_from_the_date_of_birth_and_the_tax_year() -> None
                     "month": "ca/child_birth_month",
                     "day": "ca/child_birth_day",
                 },
-                "produces": {"output": COUNTED},
+                "produces": {"output": "ca-nu/young_child_under_age"},
             }
         ],
     }

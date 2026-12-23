@@ -152,12 +152,30 @@ NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum; blank where no
 dependant net income is given, which is no claim. A part of line 19."""
 
+NS428_YOUNG_CHILDREN_MONTHS_UNDER_AGE = AmountKind.declare(
+    CATALOG, "young_children_months_under_age", non_negative=True
+)
+"""Months under 6 of one child, the chart "Details of amount for young children" (CRA 5003-C, last
+page) "Number of eligible months" before the dependant check: the months of the tax year that start
+on or after the child's date of birth while the child is under 6 years of age (guide 5003-PC, line
+58230). Not a line of the form."""
+
+NS428_YOUNG_CHILD_NOT_ELIGIBLE_DEPENDANT = CountKind.declare(
+    CATALOG, "young_child_not_eligible_dependant", non_negative=True
+)
+"""Child not claimed as the eligible dependant, the chart "Details of amount for young children"
+(CRA 5003-C, last page) of one child: 0 when the child's year of birth is the "Year of birth" of the
+dependant on Schedule 5 line 30400, else 1 (guide 5003-PC, line 58230: "No one has claimed the
+amount for an eligible dependant on line 58160 for the child"). Not a line of the form."""
+
 NS428_YOUNG_CHILDREN_ELIGIBLE_MONTHS = AmountKind.declare(
     CATALOG, "young_children_eligible_months", non_negative=True
 )
 """Number of eligible months of one child, the chart "Details of amount for young children" (CRA
 5003-C, last page) "Number of eligible months": the months of the tax year that start on or after
-the child's date of birth while the child is under 6 years of age, the export of the column form
+the child's date of birth while the child is under 6 years of age, less the child claimed as the
+eligible dependant (`ca-ns/young_children_months_under_age` times
+`ca-ns/young_child_not_eligible_dependant`), the export of the column form
 `ca-ns/young_children_chart`."""
 
 NS428_YOUNG_CHILDREN_MONTHS_LINE_58229 = AmountKind.declare(
