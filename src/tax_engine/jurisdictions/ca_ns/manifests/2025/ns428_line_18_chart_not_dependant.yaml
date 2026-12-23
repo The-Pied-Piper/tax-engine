@@ -1,0 +1,19 @@
+# Form NS428 (CRA 5003-C) chart "Details of amount for young children", guide 5003-PC line 58230:
+# "No one has claimed the amount for an eligible dependant on line 58160 for the child". Schedule 5
+# (CRA 5000-S5-25E) line 30400, "Information about your dependant", asks the dependant's "Year of
+# birth" (`ca/eligible_dependant_birth_year`, blank when no dependant is named). One
+# ca/child_not_eligible_dependant step for one child's column: 0 when the child's year of birth is
+# the dependant's, else 1. The year cannot say which child is claimed. A blank year is no dependant
+# named, read by the capability (`blank: compute`). Not a line of the form.
+form:
+  name: ca-ns/young_children_chart
+capabilities:
+  - name: ca/child_not_eligible_dependant
+    title: "Child not claimed as the eligible dependant (line 58160)"
+    consumes:
+      year: ca/child_birth_year
+      dependant_year: ca/eligible_dependant_birth_year
+    blank:
+      dependant_year: compute
+    produces:
+      output: ca-ns/young_child_not_eligible_dependant

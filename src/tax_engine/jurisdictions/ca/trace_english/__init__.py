@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from tax_engine.jurisdictions.ca.trace_english import (
     amount_by_count,
+    child_not_eligible_dependant,
     child_under_age,
     contribution_tier,
     contribution_tier_rate,
@@ -21,6 +22,7 @@ from tax_engine.jurisdictions.ca.trace_english import (
 
 __all__ = [
     "amount_by_count",
+    "child_not_eligible_dependant",
     "child_under_age",
     "contribution_tier",
     "contribution_tier_rate",

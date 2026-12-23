@@ -443,6 +443,14 @@ line 23600 of their return": the amount as the filer gives it, an optional input
 because a dependant's net income can be a loss and the form prints no floor; a blank input is read
 as blank, which is no claim."""
 
+ELIGIBLE_DEPENDANT_BIRTH_YEAR = CountKind.declare(
+    CATALOG, "eligible_dependant_birth_year", non_negative=True
+)
+"""Year of birth of the dependant, Schedule 5 line 30400, block "Information about your dependant":
+"Year of birth": the optional answer, a whole year such as 2019. Left out, it is blank, which names
+no dependant. The Nova Scotia and Nunavut young-children charts read it to leave out the child
+claimed as the eligible dependant on line 58160."""
+
 ELIGIBLE_DEPENDANT_AMOUNT_LINE_3 = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_line_3", non_negative=True
 )

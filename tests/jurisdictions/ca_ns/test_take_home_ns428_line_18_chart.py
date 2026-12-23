@@ -89,7 +89,7 @@ def test_each_childs_months_are_counted_from_the_date_of_birth_and_the_tax_year(
                     "month": "ca/child_birth_month",
                     "day": "ca/child_birth_day",
                 },
-                "produces": {"output": s.CHART_MONTHS},
+                "produces": {"output": "ca-ns/young_children_months_under_age"},
             }
         ],
     }

@@ -34,7 +34,9 @@ HEADER = dedent("""\
 SALARY_PARTS = form_part_names("t1_employment_income")
 FEDERAL_PARTS = (
     *SALARY_PARTS,
-    *form_part_names("schedule_8", "t2204", "t1_lines_copied_by_provinces", "t1_taxable_income"),
+    *form_part_names(
+        "schedule_5", "schedule_8", "t2204", "t1_lines_copied_by_provinces", "t1_taxable_income"
+    ),
 )
 
 
