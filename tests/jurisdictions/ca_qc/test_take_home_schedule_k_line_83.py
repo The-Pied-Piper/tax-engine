@@ -5,8 +5,8 @@ wires it. Printed as "Add lines 81 and 82 (maximum $766)".
 `core/credit_amount` takes the printed maximum `ca-qc/schedule_k_line_83_maximum` (766.00) whole and
 `core/lesser_of` takes the lesser of that sum and it, so above a line 48 of $14,669 the line is
 $766. Line 48 is given straight to Part C, as line 77 receives it, on both sides of each printed
-column edge; the last tests run the real Part A chain from a salary. The expected figures are hand-computed from the
-printed lines, not an official example.
+column edge; the last tests run the real Part A chain from a salary. The expected figures are
+hand-computed from the printed lines, not an official example.
 """
 
 from __future__ import annotations
