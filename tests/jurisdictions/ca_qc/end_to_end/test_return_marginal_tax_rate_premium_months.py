@@ -81,3 +81,15 @@ def test_the_premium_rate_is_scaled_by_the_months_not_checked(
     months: tuple[str, ...], rate: str
 ) -> None:
     assert _marginal_rate(2025, "28000", months) == D(rate)
+
+
+def test_no_premium_term_where_the_sum_of_lines_81_and_82_equals_line_83_maximum() -> None:
+    """At salary 29,752.80 the sum of lines 81 and 82 is exactly the printed maximum of line 83
+    (766.00), so a further dollar raises no line (the marginal-rate edge convention reads 0 at the
+    upper edge of a band): the rate is the one just above the maximum, and below the one at salary
+    29,752.00, where the sum is 765.91 and the premium term still counts (January to August checked,
+    so line 86 is still under line 89 and only line 83's maximum shuts the term off)."""
+    at_maximum = _marginal_rate(2025, "29752.80", MONTHS[:8])
+
+    assert at_maximum == _marginal_rate(2025, "29753.50", MONTHS[:8])
+    assert at_maximum < _marginal_rate(2025, "29752.00", MONTHS[:8])
