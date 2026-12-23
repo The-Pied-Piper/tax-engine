@@ -1,11 +1,10 @@
-"""Solidarity credit, the QST spouse amount claimed (363 when the filer lived with a spouse).
+"""Solidarity credit, the QST spouse amount claimed (363 when the filer had a spouse).
 
 Source: Quebec Ministry of Finance, fiche 110201, Table C.9 (a web page, so the figures are a listed
-check): QST "montant pour conjoint" 363. Schedule D (TP-1.D.D-V, 2025-12) line 40: "On December 31,
-2025, were you living with your spouse?" The engine reads the form's own question, the optional
-input `ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0, a blank read as 0), checked by
-`ca/yes_or_no_count`, not the T1 answer. The step is `core/times_count`. The expected figures are
-hand-computed from the printed figures, not an official example."""
+check): QST "montant pour conjoint" 363. Schedule D (TP-1.D.D-V, 2025-12) Part B applies when the
+filer had a spouse on December 31, 2025, living together or not, so the count is
+`ca-qc/solidarity_spouse` (the T1 answer, not line 40). The step is `core/times_count`. The expected
+figures are hand-computed from the printed figures, not an official example."""
 
 from __future__ import annotations
 

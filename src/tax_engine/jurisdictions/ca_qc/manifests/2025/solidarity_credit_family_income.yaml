@@ -12,20 +12,14 @@
 # and a spouse who did not live with the filer completes a separate Schedule D), not only when
 # line 40 "were you living with your spouse?" is yes. The test is the T1 identification form's
 # checked spouse or common-law partner on December 31 answer
-# (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), the optional input
-# the Quebec T1 form already takes, so no new question is asked; core/times_count multiplies the
+# (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken once by
+# `solidarity_credit_maximum.yaml` as `ca-qc/solidarity_spouse`; core/times_count multiplies the
 # floored figure by that count. The claimed figure is then added to line 275, with no floor on the
 # total, rounded half-up to the cent. The credit is for the payment period July 2026 to June 2027,
 # from the 2025 return. The form prints no line for these figures, so no step has a reference or title.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
-  - name: core/first_record_count
-    title: Had a spouse on December 31
-    consumes:
-      records: ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked
-    produces:
-      output: ca-qc/solidarity_family_income_spouse
   - name: core/record_total
     unit: ca/cad
     consumes:
@@ -56,7 +50,7 @@ capabilities:
       rounding: ca-qc/cent_rounding
     consumes:
       amount: ca-qc/solidarity_spouse_net_income_line_275
-      count: ca-qc/solidarity_family_income_spouse
+      count: ca-qc/solidarity_spouse
     produces:
       output: ca-qc/solidarity_spouse_net_income_claimed
   - name: core/sum

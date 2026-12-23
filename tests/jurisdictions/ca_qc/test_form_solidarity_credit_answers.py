@@ -8,11 +8,11 @@ if everyone you lived with was under 18.)" Lines 32 and 33 for a tenant or subte
 neither tenant nor owner, one owner or tenant (owner ruling 19 Nov 2026). The two yes or no answers
 are checked by `ca/yes_or_no_count`, which refuses a count above 1.
 
-Line 40 asks "On December 31, 2025, were you living with your spouse?": its own optional answer,
-1 or 0, blank 0, checked by `ca/yes_or_no_count`; it drives the spouse amount and the couple
-housing amount. Part B (lines 44 to 52, the spouse as tenant or owner) has no lines of its own:
-only one spouse completes the schedule, so the tenant or owner answer and the number of owners or
-tenants cover either spouse, as their basis text says.
+Line 40 asks "On December 31, 2025, were you living with your spouse?": it is not asked, as the
+spouse amount, the couple housing amount and the partner's income depend on having had a spouse on
+December 31 (the T1 answer), not on living together. Part B (lines 44 to 52, the spouse as tenant
+or owner) has no lines of its own: only one spouse completes the schedule, so the tenant or owner
+answer and the number of owners or tenants cover either spouse, as their basis text says.
 
 Children: page 1 of the schedule says "In calculating the amount of your tax credit, we will take
 into account the number of children under 18 for whom you or your spouse received the Family
@@ -31,7 +31,6 @@ from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_CHILDREN,
     SOLIDARITY_LIVED_ALONE_LINE_12,
-    SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
     SOLIDARITY_OCCUPANTS_LINES_33_36,
     SOLIDARITY_SHARED_CUSTODY_CHILDREN,
     SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
@@ -42,7 +41,6 @@ from tests.jurisdictions.ca_qc.solidarity_maximum_support import (
     CHILDREN,
     OCCUPANTS,
     SHARED_CUSTODY_CHILDREN,
-    SPOUSE_ANSWER,
     TENANT,
     maximum_figure,
 )
@@ -53,7 +51,7 @@ PART = QUEBEC_PARTS / "solidarity_credit_answers.yaml"
 FORM = "ca-qc/solidarity_credit"
 
 
-def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
+def test_the_part_declares_the_five_answers_with_their_defaults() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -91,14 +89,6 @@ def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
             ),
         },
         {
-            "name": SPOUSE_ANSWER,
-            "title": "On December 31, were you living with your spouse?",
-            "reference": "40",
-            "required": False,
-            "default": "0",
-            "basis": "On December 31, 2025, were you living with your spouse?",
-        },
-        {
             "name": CHILDREN,
             "title": "How many children under 18 are not in shared custody?",
             "required": False,
@@ -125,7 +115,6 @@ def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
     "kind",
     [
         SOLIDARITY_LIVED_ALONE_LINE_12,
-        SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
         SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
         SOLIDARITY_OCCUPANTS_LINES_33_36,
         SOLIDARITY_CHILDREN,

@@ -1,11 +1,11 @@
-"""Solidarity credit, the spouse answer (Schedule D line 40, 1 when the filer lived with a spouse).
+"""Solidarity credit, had a spouse on December 31 (1 when the filer had a spouse).
 
-Source: Quebec Ministry of Finance, fiche 110201, Table C.9 (a web page, so the figures are a listed
-check): Schedule D (TP-1.D.D-V, 2025-12) line 40: "On December 31, 2025, were you living with your
-spouse?" The engine reads the form's own question, the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0, a blank read as 0), checked by
-`ca/yes_or_no_count`, not the T1 answer. Without a partner nothing changes. The expected figures are
-hand-computed from the printed figures, not an official example."""
+Source: Schedule D (TP-1.D.D-V, 2025-12) Part B: "Complete this part only if, on December 31, 2025,
+you had a spouse"; the guide's (TP-1.G-V) definition of a spouse does not require living together,
+and a spouse who did not live with the filer completes a separate Schedule D. The engine reads the
+T1 identification form's checked spouse or common-law partner on December 31 answer, taken by
+`core/first_record_count`, not line 40 "were you living with your spouse?". Without a partner
+nothing changes. The expected figures are hand-computed, not an official example."""
 
 from __future__ import annotations
 
@@ -53,9 +53,11 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
     assert part["form"] == {"name": FORM}
     (step,) = [step for step in part["capabilities"] if step["produces"] == {"output": IDENTIFIER}]
     assert step == {
-        "name": "ca/yes_or_no_count",
-        "consumes": {"count": "ca-qc/solidarity_lived_with_spouse_line_40"},
-        "blank": {"count": "0"},
+        "name": "core/first_record_count",
+        "title": "Had a spouse on December 31",
+        "consumes": {
+            "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
+        },
         "produces": {"output": IDENTIFIER},
     }
 
