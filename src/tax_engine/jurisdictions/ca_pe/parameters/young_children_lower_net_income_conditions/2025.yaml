@@ -2,10 +2,10 @@
 # "If you had a spouse or common-law partner at the end of the year, only the person with the lower net income
 # (including zero income) can claim this amount. If you and your spouse or common-law partner have equal net
 # incomes, you have to decide who will claim this amount." The count is 0 when the claim is refused and 1
-# otherwise. It is refused when the filer had a spouse or common-law partner on December 31 (count 1 is that
-# answer) and the filer's net income is above the partner's (amount 1 is the filer's, amount 2 the partner's, both
-# from line 23600 and signed). With equal net incomes the couple decides, and this return is the one that claims,
-# so equal incomes are not above. The result is a count, not a dollars-and-cents box, so there is no rounding.
+# otherwise. It is refused when the filer's net income (amount 1) is above the net income compared with it (amount 2,
+# the partner's, or the filer's own where there is no partner, so that it is not above). Both are from line 23600 and signed. With
+# equal net incomes the couple decides; the engine computes one return and does not choose between
+# the two, so this return claims and equal incomes are not above. The result is a count, not a dollars-and-cents box, so there is no rounding.
 family: ca-pe/young_children_lower_net_income_conditions
 tax_year: 2025
 kind: conditions
@@ -14,9 +14,7 @@ sources:
 rounding: none
 count_when_any_applies: "0"
 conditions:
-  - text: Had a spouse or common-law partner and a net income above the partner's
+  - text: The filer's net income is above the net income compared with it
     parts:
-      - tests:
-          - {reads: count, position: "1", relation: equal_to, than: "1"}
       - tests:
           - {reads: amount, position: "1", relation: more_than, against: "2"}

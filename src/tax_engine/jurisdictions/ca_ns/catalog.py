@@ -199,6 +199,21 @@ NS428_YOUNG_CHILDREN_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
 (`ca/spouse_or_common_law_partner_on_december_31_checked`) for the lower net income rule of NS428
 line 18: 1 or 0."""
 
+NS428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
+    CATALOG, "ns428_young_children_partner_figure_needed", non_negative=True
+)
+"""Whether the partner\'s net income is needed for the amount for young children (NS428 line 18): 1
+when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
+else 0."""
+
+NS428_YOUNG_CHILDREN_COMPARED_NET_INCOME = AmountKind.declare(
+    CATALOG, "ns428_young_children_compared_net_income", non_negative=False
+)
+"""Net income to compare with the filer's for the lower net income rule of the amount for young
+children (NS428 line 18): the spouse's or common-law partner's from line 23600 when the filer had
+one on December 31, else the filer's own, which is never above itself. Signed; not a line of the
+form."""
+
 NS428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
     CATALOG, "ns428_young_children_lower_income_claim", non_negative=True
 )

@@ -4,8 +4,8 @@ Guide 5014-PC line 58230: "If you have a spouse or common-law partner, only one 
 this amount. When both of you are eligible to make this claim, the person with the lower net income
 must make the initial claim." The filer's net income is line 23600 before its floor and the
 partner's is the figure of line 12 (Schedule 5 line 4); the filer claims unless their net income is
-above the partner's, and a partner whose net income is left out has none, read as 0. One child born
-10 March 2022 is one child on line 63710.
+above the partner's, and a partner whose net income is left out is refused
+when a child is listed. One child born 10 March 2022 is one child on line 63710.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from decimal import Decimal
 import pytest
 
 from tax_engine.application.services.tax_computation import TaxComputationService
+from tax_engine.domain.errors import BlankNotAllowedError
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
@@ -63,14 +64,38 @@ def test_the_claim_is_a_partner_check_a_net_income_then_the_conditions_of_the_lo
             },
             {
                 "name": "ca/count_by_conditions",
+                "title": "Partner's net income needed for the amount for young children",
+                "params": {"conditions": "ca-nu/young_children_partner_figure_needed_conditions"},
+                "consumes": {
+                    "counts": ["ca-nu/nu428_spouse_or_common_law_partner_on_december_31"],
+                    "amounts": ["ca-nu/nu428_young_children_number_total"],
+                },
+                "produces": {"output": "ca-nu/nu428_young_children_partner_figure_needed"},
+            },
+            {
+                "name": "core/choose_by_count",
+                "title": "Net income to compare with the filer's",
+                "unit": "ca/cad",
+                "consumes": {
+                    "count": "ca-nu/nu428_young_children_partner_figure_needed",
+                    "when_none": "ca-nu/nu428_net_income_signed",
+                    "when_any": "ca-nu/nu428_spouse_net_income_line_12",
+                },
+                "blank": {"when_any": "compute"},
+                "produces": {"output": "ca-nu/nu428_young_children_compared_net_income"},
+            },
+            {
+                "name": "ca/count_by_conditions",
                 "title": "Spouse or common-law partner with the lower net income may claim the "
                 "amount for young children",
                 "params": {"conditions": "ca-nu/young_children_lower_net_income_conditions"},
                 "consumes": {
-                    "counts": ["ca-nu/nu428_spouse_or_common_law_partner_on_december_31"],
-                    "amounts": [NET_INCOME, "ca-nu/nu428_spouse_net_income_line_12"],
+                    "counts": [],
+                    "amounts": [
+                        "ca-nu/nu428_net_income_signed",
+                        "ca-nu/nu428_young_children_compared_net_income",
+                    ],
                 },
-                "blank": {"amounts": "0"},
                 "produces": {"output": "ca-nu/nu428_young_children_lower_income_claim"},
             },
         ],
@@ -84,7 +109,6 @@ def test_the_claim_is_a_partner_check_a_net_income_then_the_conditions_of_the_lo
         ({PARTNER: "90000"}, "1", "1200.00"),  # no partner answer: the figure is not read
         ({ANSWER: "1", PARTNER: "90000"}, "1", "1200.00"),  # the filer's is the lower
         ({ANSWER: "1", PARTNER: "0"}, "0", "0.00"),  # the partner's zero is the lower
-        ({ANSWER: "1"}, "0", "0.00"),  # no partner net income given: none, read as 0
     ],
 )
 def test_only_the_lower_net_income_claims(
@@ -105,3 +129,16 @@ def test_equal_net_incomes_leave_the_claim_with_the_filer(
     sheet = compute(service, "40000", {ANSWER: "1", PARTNER: str(net_income)}, BORN)
 
     assert value(sheet, LINE_18) == D("1200.00")
+
+
+def test_a_partner_without_a_net_income_is_refused(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
+        compute(_service(take_home_service), "40000", {ANSWER: "1"}, BORN)
+
+
+def test_a_partner_without_a_net_income_is_not_needed_with_no_child(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = compute(_service(take_home_service), "40000", {ANSWER: "1"})
+
+    assert value(sheet, LINE_18) == D("0.00")

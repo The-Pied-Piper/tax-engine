@@ -158,6 +158,21 @@ PE428_YOUNG_CHILDREN_MONTHS_TOTAL = AmountKind.declare(
 months for all children =": the months of each child's column added, 0 with no child listed. Line
 58229 is this total times the claim (`ca-pe/pe428_young_children_lower_income_claim`)."""
 
+PE428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
+    CATALOG, "pe428_young_children_partner_figure_needed", non_negative=True
+)
+"""Whether the partner\'s net income is needed for the amount for young children (PE428 line 18): 1
+when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
+else 0."""
+
+PE428_YOUNG_CHILDREN_COMPARED_NET_INCOME = AmountKind.declare(
+    CATALOG, "pe428_young_children_compared_net_income", non_negative=False
+)
+"""Net income to compare with the filer's for the lower net income rule of the amount for young
+children (PE428 line 18): the spouse's or common-law partner's from line 23600 when the filer had
+one on December 31, else the filer's own, which is never above itself. Signed; not a line of the
+form."""
+
 PE428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
     CATALOG, "pe428_young_children_lower_income_claim", non_negative=True
 )
