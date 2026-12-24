@@ -1060,29 +1060,30 @@ BC479_PARTNER_NOT_RESIDENT_ON_DECEMBER_31_CHECKED = CountKind.declare(
 """The answer of `ca-bc/bc479_partner_not_resident_on_december_31` after the check that it is 0 or 1
 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
 
-BC479_PARTNER_CONFINED_TO_PRISON_OVER_SIX_MONTHS = CountKind.declare(
-    CATALOG, "bc479_partner_confined_to_prison_over_six_months", non_negative=True
+BC479_PARTNER_INCARCERATED = CountKind.declare(
+    CATALOG, "bc479_partner_incarcerated", non_negative=True
 )
-"""BC479 lines 9 and 10 (guide 5010-PC, "Sales tax credit"): "You or your spouse are not eligible
-for this credit if any of the following conditions apply to either of you: ... You were confined
-to a prison or a similar institution at the end of the year and you have been confined for more
-than six months in total for the year that you are claiming the credit": the caller's optional
-answer for the spouse or common-law partner, 1 for yes and 0 for no, a blank read as 0. It is
-not a line of the form."""
+"""BC479 line 10 (guide 5010-PC, "Sales tax credit"): "You had a spouse or common-law partner on
+December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted
+from income tax, and your adjusted family net income was $21,750 or more": the caller's optional
+answer for a partner who was incarcerated, 1 for yes and 0 for no, a blank read as 0. It bars
+line 10 only (line 9 ends at the $18,000 plus $3,750 that gives the printed $21,750). It is not a
+line of the form."""
 
-BC479_PARTNER_CONFINED_TO_PRISON_OVER_SIX_MONTHS_CHECKED = CountKind.declare(
-    CATALOG, "bc479_partner_confined_to_prison_over_six_months_checked", non_negative=True
+BC479_PARTNER_INCARCERATED_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_incarcerated_checked", non_negative=True
 )
-"""The answer of `ca-bc/bc479_partner_confined_to_prison_over_six_months` after the check that it is
+"""The answer of `ca-bc/bc479_partner_incarcerated` after the check that it is
 0 or 1 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
 
 BC479_PARTNER_EXEMPT_FROM_INCOME_TAX = CountKind.declare(
     CATALOG, "bc479_partner_exempt_from_income_tax", non_negative=True
 )
-"""BC479 lines 9 and 10 (guide 5010-PC, "Sales tax credit"): "You or your spouse are not eligible
-for this credit if any of the following conditions apply to either of you: ... You were exempt
-from income tax at the end of the year": the caller's optional answer for the spouse or
-common-law partner, 1 for yes and 0 for no, a blank read as 0. It is not a line of the form."""
+"""BC479 line 10 (guide 5010-PC, "Sales tax credit"): "You had a spouse or common-law partner on
+December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted
+from income tax, and your adjusted family net income was $21,750 or more": the caller's optional
+answer for a partner who was exempted from income tax, 1 for yes and 0 for no, a blank read as 0.
+It bars line 10 only. It is not a line of the form."""
 
 BC479_PARTNER_EXEMPT_FROM_INCOME_TAX_CHECKED = CountKind.declare(
     CATALOG, "bc479_partner_exempt_from_income_tax_checked", non_negative=True
@@ -1138,7 +1139,7 @@ BC479_SALES_TAX_CREDIT_NOT_BARRED = CountKind.declare(
 )
 """BC479 sales tax credit (lines 9 and 10) not barred: 0 when any of the guide's printed conditions
 applies (confined, a person who died, bankruptcy, not a resident on December 31, exempt from
-income tax, the partner confined or exempt, the partner claiming the credit for both), else 1,
+income tax, the partner claiming the credit for both), else 1,
 from the `ca-bc/sales_tax_credit_exclusions` dataset. Not a line of the form."""
 
 BC479_RENTERS_CREDIT_NOT_BARRED = CountKind.declare(

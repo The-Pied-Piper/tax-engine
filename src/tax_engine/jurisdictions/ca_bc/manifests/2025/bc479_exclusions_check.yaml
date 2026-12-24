@@ -61,15 +61,15 @@ capabilities:
     produces:
       output: ca-bc/bc479_partner_not_resident_on_december_31_checked
   - name: ca/yes_or_no_count
-    title: "Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
+    title: "Spouse or common-law partner incarcerated"
     consumes:
-      count: ca-bc/bc479_partner_confined_to_prison_over_six_months
+      count: ca-bc/bc479_partner_incarcerated
     blank:
       count: "0"
     produces:
-      output: ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
+      output: ca-bc/bc479_partner_incarcerated_checked
   - name: ca/yes_or_no_count
-    title: "Spouse or common-law partner exempt from income tax at the end of the year"
+    title: "Spouse or common-law partner exempted from income tax"
     consumes:
       count: ca-bc/bc479_partner_exempt_from_income_tax
     blank:
@@ -139,7 +139,7 @@ capabilities:
         - ca-bc/bc479_partner_not_resident_on_december_31_checked
         - ca-bc/bc479_partner_died_in_the_year_checked
         - ca-bc/bc479_sales_tax_credit_not_barred
-        - ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
+        - ca-bc/bc479_partner_incarcerated_checked
         - ca-bc/bc479_partner_exempt_from_income_tax_checked
       amounts: []
     produces:

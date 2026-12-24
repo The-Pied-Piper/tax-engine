@@ -1,18 +1,17 @@
-"""The `ca-bc/sales_tax_credit_exclusions` dataset (2025, and 2026 carried forward, provisional):
-the conditions that bar the sales tax credit (lines 9 and 10) of Form BC479, checked against the
-British Columbia Tax Information for 2025 (CRA 5010-PC).
+"""The `ca-bc/renters_credit_exclusions` dataset (2025): the
+conditions that bar the renter's tax credit (line 44) of Form BC479, checked against the British
+Columbia Tax Information for 2025 (CRA 5010-PC).
 
-The guide's section "Sales tax credit": "You or your spouse are not eligible for this credit if any
-of the following conditions apply to either of you: ... You were confined to a prison or a similar
-institution at the end of the year and you have been confined for more than six months in total for
-the year that you are claiming the credit / You were exempt from income tax at the end of the year";
-"Do not claim this credit on a return for a person who died in 2025"; "The British Columbia sales
-tax credit cannot be claimed on your pre-bankruptcy return or in-bankruptcy return"; "You can claim
-this credit if, on December 31, 2025, you were a resident of British Columbia". The answers, in
-order: confined, died, bankrupt, not a resident on December 31, exempt from income tax; then the
-partner claiming the credit for both ("you and your spouse or common-law partner need to decide who
-will claim the sales tax credit for the both of you"). A confined or exempt partner has its own
-cutoff in the guide and bars line 10 only (`ca-bc/spouse_credit_exclusions`).
+The guide's section "British Columbia renter's tax credit": "You are not eligible for this credit if
+any of the following conditions applies: You were confined to a prison or similar institution at the
+end of the year and you have been confined for more than six months in total for the year that you
+are claiming the credit / You were an employee of a foreign country or were a family member or
+servant of the employee of a foreign country"; "Do not claim this credit on a return for a person
+who died in 2025"; "The British Columbia renter's tax credit cannot be claimed on your pre-
+bankruptcy or in-bankruptcy return"; "You were a resident of British Columbia at the end of December
+31 of the year for which you are claiming the credit". The answers, in order: confined, died,
+bankrupt, not a resident on December 31, foreign employee, partner claiming the credit for both
+("only one credit can be claimed per couple").
 
 One condition per printed sentence, each on one yes or no answer (1 for yes) in the order above:
 the count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
@@ -45,7 +44,7 @@ D = Decimal
 SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
-FAMILY = "ca-bc/sales_tax_credit_exclusions"
+FAMILY = "ca-bc/renters_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt"
 TEXTS = (
     (
@@ -55,8 +54,8 @@ TEXTS = (
     "Return of a person who died in 2025",
     "Pre-bankruptcy return or in-bankruptcy return",
     "Not a resident of British Columbia on December 31",
-    "Exempt from income tax at the end of the year",
-    "Spouse or common-law partner is claiming the sales tax credit for both of you",
+    "Employee of a foreign country, or family member or servant of one",
+    "Spouse or common-law partner is claiming the renter's tax credit for both of you",
 )
 
 # Made up for this test and not registered: the answers and the count they give.
@@ -70,9 +69,8 @@ def _condition(position: int, text: str) -> Condition:
     )
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_count_is_0_when_any_of_the_8_answers_is_yes(year: int) -> None:
-    data = SOURCE.get(FAMILY, year, CONDITIONS)
+def test_the_count_is_0_when_any_of_the_6_answers_is_yes() -> None:
+    data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.values == ConditionList(
         0, tuple(_condition(number, text) for number, text in enumerate(TEXTS, start=1))
@@ -81,9 +79,8 @@ def test_the_count_is_0_when_any_of_the_8_answers_is_yes(year: int) -> None:
     assert data.values.amount_positions_read == frozenset()
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_dataset_cites_the_guide_and_does_not_round(year: int) -> None:
-    data = SOURCE.get(FAMILY, year, CONDITIONS)
+def test_the_dataset_cites_the_guide_and_does_not_round() -> None:
+    data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.sources == (GUIDE,)
     assert data.rounding == NO_ROUNDING

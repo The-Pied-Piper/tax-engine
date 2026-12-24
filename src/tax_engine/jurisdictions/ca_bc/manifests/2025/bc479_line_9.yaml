@@ -9,8 +9,8 @@
 # 2. core/credit_amount: the printed $75, the `ca-bc/sales_tax_credit_basic` dataset; not a line of the form.
 # 3. core/times_count: that claim times the flag: 75.00 when 19 or older, 0.00 when under 19; not a line of the form.
 # 4. core/times_count: that figure times the count of the guide's printed conditions that bar the credit (confined, a person who
-#    died, bankruptcy, not a resident on December 31, exempt from income tax, and for the spouse or common-law partner
-#    confined or exempt, or claiming the credit for both of you; `bc479_exclusions_check.yaml`: 0 when any applies,
+#    died, bankruptcy, not a resident on December 31, exempt from income tax, or the spouse or common-law partner
+#    claiming the credit for both of you; `bc479_exclusions_check.yaml`: 0 when any applies,
 #    else 1) is line 9.
 form:
   name: ca-bc/bc479

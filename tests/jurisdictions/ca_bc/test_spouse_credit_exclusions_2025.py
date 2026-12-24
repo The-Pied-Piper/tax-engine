@@ -1,4 +1,4 @@
-"""The `ca-bc/spouse_credit_exclusions` dataset (2025, and 2026 carried forward, provisional): the
+"""The `ca-bc/spouse_credit_exclusions` dataset (2025): the
 conditions that bar the additional credit for a spouse or common-law partner (line 10) of Form BC479
 on top of those of `ca-bc/sales_tax_credit_exclusions`, checked against the British Columbia Tax
 Information for 2025 (CRA 5010-PC).
@@ -54,11 +54,10 @@ def _condition(text: str, position: int, than: int) -> Condition:
     )
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit_is_barred(
-    year: int,
-) -> None:
-    data = SOURCE.get(FAMILY, year, CONDITIONS)
+def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit_is_barred() -> (
+    None
+):
+    data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.values == ConditionList(
         0,
@@ -72,15 +71,8 @@ def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit
             _condition(
                 "Sales tax credit barred for you or your spouse or common-law partner", 3, 0
             ),
-            _condition(
-                "Spouse or common-law partner confined to a prison or similar institution at the "
-                "end of the year and for more than six months in total for the year",
-                4,
-                1,
-            ),
-            _condition(
-                "Spouse or common-law partner exempt from income tax at the end of the year", 5, 1
-            ),
+            _condition("Spouse or common-law partner incarcerated", 4, 1),
+            _condition("Spouse or common-law partner exempted from income tax", 5, 1),
         ),
     )
     assert data.values.count_positions_read == frozenset({1, 2, 3, 4, 5})

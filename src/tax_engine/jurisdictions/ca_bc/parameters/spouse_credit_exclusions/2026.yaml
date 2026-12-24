@@ -29,11 +29,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "3", relation: equal_to, than: "0"}
-  - text: Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year
+  - text: Spouse or common-law partner incarcerated
     parts:
       - tests:
           - {reads: count, position: "4", relation: equal_to, than: "1"}
-  - text: Spouse or common-law partner exempt from income tax at the end of the year
+  - text: Spouse or common-law partner exempted from income tax
     parts:
       - tests:
           - {reads: count, position: "5", relation: equal_to, than: "1"}
