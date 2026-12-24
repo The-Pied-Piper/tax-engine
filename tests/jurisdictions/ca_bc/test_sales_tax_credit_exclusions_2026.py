@@ -98,7 +98,9 @@ EXPECTED: dict[str, Any] = {
             ],
         },
         {
-            "text": "Spouse or common-law partner incarcerated",
+            "text": "Spouse or common-law partner confined to a prison or similar "
+            "institution at the end of the year and for more than six months in "
+            "total for the year",
             "parts": [
                 {
                     "tests": [
@@ -108,7 +110,7 @@ EXPECTED: dict[str, Any] = {
             ],
         },
         {
-            "text": "Spouse or common-law partner exempted from income tax",
+            "text": "Spouse or common-law partner exempt from income tax at the end of the year",
             "parts": [
                 {
                     "tests": [

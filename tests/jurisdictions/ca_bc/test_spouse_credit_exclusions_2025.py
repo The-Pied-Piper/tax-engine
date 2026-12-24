@@ -8,7 +8,7 @@ or common-law partner (line 10), your spouse or common-law partner must have bee
 British Columbia on December 31, 2025"; the shared partner answer also counts a partner who died
 during the year (the form says "on December 31"). The answers, in order: partner not a resident on
 December 31, partner died, then the count of `ca-bc/sales_tax_credit_exclusions` (position 3, a
-count read as barred when it is 0). A partner who was incarcerated or exempted from income tax
+count read as barred when it is 0). A partner who was confined or exempt from income tax
 bars the sales tax credit, so it bars this count too.
 
 The count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.

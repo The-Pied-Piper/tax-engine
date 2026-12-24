@@ -4,7 +4,7 @@
 # bankruptcy return and not a resident on December 31 (each printed for both credits and answered once), exempt from income tax
 # (sales tax credit only) and employee of a foreign country or family member or servant of one (renter's tax credit only). Not
 # lines of the form. The other six are the spouse or common-law partner's: not a resident on December 31 and died in the year (line 10 only),
-# and, for lines 9 and 10, incarcerated, exempted from income tax and claiming the sales tax credit or the renter's
+# and, for lines 9 and 10, confined to a prison and exempt from income tax and claiming the sales tax credit or the renter's
 # tax credit for both of you ("only one credit can be claimed per couple").
 form:
   name: ca-bc/bc479
@@ -44,16 +44,16 @@ inputs:
     required: false
     default: null
     basis: "BC guide 5010-PC: spouse or common-law partner not a resident of British Columbia on December 31"
-  - name: ca-bc/bc479_partner_incarcerated
-    title: "Spouse or common-law partner incarcerated (1 for yes, 0 for no)"
+  - name: ca-bc/bc479_partner_confined_to_prison_over_six_months
+    title: "Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year (1 for yes, 0 for no)"
     required: false
     default: null
-    basis: "BC guide 5010-PC: spouse or common-law partner incarcerated"
+    basis: "BC guide 5010-PC: spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
   - name: ca-bc/bc479_partner_exempt_from_income_tax
-    title: "Spouse or common-law partner exempted from income tax (1 for yes, 0 for no)"
+    title: "Spouse or common-law partner exempt from income tax at the end of the year (1 for yes, 0 for no)"
     required: false
     default: null
-    basis: "BC guide 5010-PC: spouse or common-law partner exempted from income tax"
+    basis: "BC guide 5010-PC: spouse or common-law partner exempt from income tax at the end of the year"
   - name: ca-bc/bc479_partner_died_in_the_year
     title: "Spouse or common-law partner died in the year (1 for yes, 0 for no)"
     required: false

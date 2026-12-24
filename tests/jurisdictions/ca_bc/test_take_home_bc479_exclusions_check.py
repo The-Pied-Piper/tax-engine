@@ -20,7 +20,7 @@ NOT_RESIDENT = "ca-bc/bc479_not_resident_on_december_31"
 EXEMPT = "ca-bc/bc479_exempt_from_income_tax"
 FOREIGN = "ca-bc/bc479_foreign_country_employee"
 PARTNER_NOT_RESIDENT = "ca-bc/bc479_partner_not_resident_on_december_31"
-PARTNER_CONFINED = "ca-bc/bc479_partner_incarcerated"
+PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
 PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
@@ -57,8 +57,11 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
         "Exempt from income tax at the end of the year",
         "Employee of a foreign country, or family member or servant of one",
         "Spouse or common-law partner not a resident of British Columbia on December 31",
-        "Spouse or common-law partner incarcerated",
-        "Spouse or common-law partner exempted from income tax",
+        (
+            "Spouse or common-law partner confined to a prison or similar institution at the end "
+            "of the year and for more than six months in total for the year"
+        ),
+        "Spouse or common-law partner exempt from income tax at the end of the year",
         "Spouse or common-law partner died in the year",
         "Spouse or common-law partner is claiming the sales tax credit for both of you",
         "Spouse or common-law partner is claiming the renter's tax credit for both of you",

@@ -18,9 +18,10 @@ confined, died, bankruptcy and residence answers are shared by both credits; the
 bars the sales tax credit only and the foreign country answer the renter's tax credit only.
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
-December 31 or who died in the year bars line 10 only. A partner who is incarcerated or exempted
-from income tax bars lines 9 and 10 (the "either of you" list). A partner claiming the sales tax
-credit for both bars lines 9 and 10, and claiming the renter's tax credit for both bars line 44.
+December 31 or who died in the year bars line 10 only. A partner who is confined to a prison over
+six months or exempt from income tax bars lines 9 and 10 (the "either of you" list). A partner
+claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
+both bars line 44.
 
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
@@ -65,7 +66,7 @@ NOT_RESIDENT = "ca-bc/bc479_not_resident_on_december_31"
 EXEMPT = "ca-bc/bc479_exempt_from_income_tax"
 FOREIGN = "ca-bc/bc479_foreign_country_employee"
 PARTNER_NOT_RESIDENT = "ca-bc/bc479_partner_not_resident_on_december_31"
-PARTNER_CONFINED = "ca-bc/bc479_partner_incarcerated"
+PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
 PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
