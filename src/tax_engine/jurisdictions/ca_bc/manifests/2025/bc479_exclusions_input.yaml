@@ -1,9 +1,9 @@
 # Form BC479 (2025) lines 9, 10 and 44: the printed conditions that bar a credit, from the British Columbia Tax Information for 2025
-# (CRA 5010-PC), sections "Sales tax credit" and "British Columbia renter's tax credit". Twelve optional yes or no answers, 1 for yes,
-# a blank read as 0: confined to a prison or similar institution at the end of the year and for more than six months in total for the year, a return for a person who died, a
+# (CRA 5010-PC), sections "Sales tax credit" and "British Columbia renter's tax credit". Twelve optional yes or no answers in all, 1 for yes,
+# a blank read as 0. Six are the filer's own: confined to a prison or similar institution at the end of the year and for more than six months in total for the year, a return for a person who died, a
 # bankruptcy return and not a resident on December 31 (each printed for both credits and answered once), exempt from income tax
 # (sales tax credit only) and employee of a foreign country or family member or servant of one (renter's tax credit only). Not
-# lines of the form. Six more are the spouse or common-law partner's: not a resident on December 31 and died in the year (line 10 only),
+# lines of the form. The other six are the spouse or common-law partner's: not a resident on December 31 and died in the year (line 10 only),
 # and, for lines 9 and 10, incarcerated, exempted from income tax and claiming the sales tax credit or the renter's
 # tax credit for both of you ("only one credit can be claimed per couple").
 form:

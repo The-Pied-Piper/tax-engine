@@ -11,8 +11,10 @@ tax credit cannot be claimed on your pre-bankruptcy return or in-bankruptcy retu
 this credit if, on December 31, 2025, you were a resident of British Columbia". The answers, in
 order: confined, died, bankrupt, not a resident on December 31, exempt from income tax; then the
 partner claiming the credit for both ("you and your spouse or common-law partner need to decide who
-will claim the sales tax credit for the both of you"). A confined or exempt partner has its own
-cutoff in the guide and bars line 10 only (`ca-bc/spouse_credit_exclusions`).
+will claim the sales tax credit for the both of you"); then the partner incarcerated and the partner
+exempted from income tax (the words of the guide's $21,750 partner bullet, and the "either of you"
+list), which bar the sales tax credit and line 10 with it (`ca-bc/spouse_credit_exclusions` reads
+this count).
 
 One condition per printed sentence, each on one yes or no answer (1 for yes) in the order above:
 the count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
