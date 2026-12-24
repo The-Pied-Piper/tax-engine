@@ -1,9 +1,10 @@
-"""SubtractCounts: takes one count artifact off another.
+"""Subtract counts: the dependants the guide bars taken off the number of dependants claimed.
 
-The counts version of `core/subtract`, which does the same with money amounts. The difference of
-whole numbers is exact, so nothing is rounded. A `less` above the `count` is an
-`InputAboveBoundError`, not a floor at zero. A blank count takes a fallback or `pass_on`, one rule
-for each slot.
+MB479 lines 14 to 16 count claims, disabled dependants and dependent children; guide 5007-PC bars
+the personal tax credit for a dependant who received social assistance payments or was confined to
+a prison, so those are taken off the number before it is multiplied. The difference of whole numbers
+is exact, so nothing is rounded. A `less` above the `count` is an `InputAboveBoundError`, not a
+floor at zero. A blank count takes a fallback or `pass_on`, one rule for each slot.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from typing import Any, ClassVar
 from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.capability import Capability, CapabilityResult, capability
 from tax_engine.domain.errors import InputAboveBoundError
-from tax_engine.domain.trace import SubtractedCountsLine
+from tax_engine.jurisdictions.ca_mb.trace import SubtractedCountsLine
 
 
 @capability(identifier="subtract_counts")

@@ -1,9 +1,9 @@
-"""Unit tests for the SubtractCounts capability (`core/subtract_counts`), with made-up kinds.
+"""Unit tests for the SubtractCounts capability (`ca-mb/subtract_counts`), with made-up kinds.
 
-The counts version of `core/subtract`. Its slots: two consumed `int` slots, `count` and `less`, and
-one produced slot `output`, no parameters. The output is `count - less`; a `less` above the
-`count` is refused, not floored. One `SubtractedCountsLine` records it. Either consumed slot may be
-blank, as the manifest's rules decide.
+The dependants the guide bars taken off a count (MB479 lines 14 to 16). Its slots: two consumed
+`int` slots, `count` and `less`, and one produced slot `output`, no parameters. The output is
+`count - less`; a `less` above the `count` is refused, not floored. One `SubtractedCountsLine`
+records it. Either consumed slot may be blank, as the manifest's rules decide.
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 
+import tax_engine.jurisdictions.ca_mb.trace_english  # noqa: F401  (registers the renderers)
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.blank import BLANK, PASS_ON
@@ -24,8 +25,8 @@ from tax_engine.domain.errors import (
     MissingArtifactError,
 )
 from tax_engine.domain.kinds import AmountKind, CountKind
-from tax_engine.domain.trace import SubtractedCountsLine
-from tax_engine.jurisdictions.core.capabilities.subtract_counts import SubtractCounts
+from tax_engine.jurisdictions.ca_mb.capabilities.subtract_counts import SubtractCounts
+from tax_engine.jurisdictions.ca_mb.trace import SubtractedCountsLine
 from tests.capabilities import bundled_capabilities
 
 CLAIMED = CountKind("ex/claimed")
@@ -37,8 +38,8 @@ def capability() -> SubtractCounts:
     return SubtractCounts(CLAIMED, BARRED, ALLOWED)
 
 
-def test_is_registered_as_core_subtract_counts() -> None:
-    assert bundled_capabilities().get("core/subtract_counts") is SubtractCounts
+def test_is_registered_as_ca_mb_subtract_counts() -> None:
+    assert bundled_capabilities().get("ca-mb/subtract_counts") is SubtractCounts
 
 
 def test_declares_its_slots() -> None:

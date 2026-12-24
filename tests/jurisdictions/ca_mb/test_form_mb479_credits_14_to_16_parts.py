@@ -64,7 +64,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
         "form": FORM,
         "capabilities": [
             {
-                "name": "core/subtract_counts",
+                "name": "ca-mb/subtract_counts",
                 "title": f"{title} less those on social assistance",
                 "consumes": {
                     "count": f"ca-mb/mb479_{number}_line_{line}",
@@ -74,8 +74,9 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
                 "produces": {"output": after_assistance},
             },
             {
-                "name": "core/subtract_counts",
-                "title": f"{title} less those confined to a prison or a similar institution",
+                "name": "ca-mb/subtract_counts",
+                "title": title,
+                "reference": f"{line} box A",
                 "consumes": {
                     "count": after_assistance,
                     "less": f"ca-mb/mb479_{stem}_confined_line_{line}",
@@ -132,7 +133,7 @@ def test_the_input_part_declares_only_the_optional_number_defaulting_to_0(line: 
     assert part["form"] == {"name": "ca-mb/mb479"}
     (declared,) = part["inputs"]
     assert declared["name"] == f"ca-mb/mb479_{number}_line_{line}"
-    assert declared["reference"] == f"{line} box A"
+    assert "reference" not in declared  # box A is the counted figure of the line's own part
     assert declared["required"] is False
     assert declared["default"] == "0"
     assert "unit" not in declared

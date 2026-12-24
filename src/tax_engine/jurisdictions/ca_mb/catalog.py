@@ -1331,9 +1331,9 @@ of your Form MB428 Claim $195": the printed claim when MB428 line 16 is above 0,
 MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_number_line_14", non_negative=True
 )
-"""Number of disability claims, MB479 line 14 box A "Number of disability claims Line 60950": the
-number as the filer gives it, before the dependants the guide bars are taken off, an optional input;
-left out, it is 0."""
+"""Number of disability claims, MB479 line 14 "Number of disability claims Line 60950", as the filer
+gives it, before the
+dependants the guide bars are taken off, an optional input; left out, it is 0."""
 
 MB479_DISABILITY_CREDIT_AMOUNT_LINE_14 = AmountKind.declare(
     CATALOG, "disability_credit_amount_line_14", non_negative=True
@@ -1371,9 +1371,9 @@ guide bars) times $62, rounded to the cent; line 17 adds it."""
 MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
 )
-"""Number of dependent children, MB479 line 16 box A "Number of dependent children Line 60999": the
-number as the filer gives it, before the dependants the guide bars are taken off, an optional input;
-left out, it is 0."""
+"""Number of dependent children, MB479 line 16 "Number of dependent children Line 60999", as the
+filer gives it, before the
+dependants the guide bars are taken off, an optional input; left out, it is 0."""
 
 MB479_DEPENDENT_CHILDREN_CREDIT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "dependent_children_credit_amount_line_16", non_negative=True
@@ -1446,8 +1446,8 @@ dependant who is also on social assistance in the answer above only."""
 MB479_DISABILITY_CLAIMS_COUNTED_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_counted_line_14", non_negative=True
 )
-"""Number of disability claims counted, MB479 line 14: the number after social assistance less those
-confined, which box B multiplies. Not a printed line."""
+"""Number of disability claims counted, MB479 line 14 box A: the number after social assistance less
+those confined, the figure the line prints and box B multiplies."""
 
 MB479_DISABLED_DEPENDANTS_SOCIAL_ASSISTANCE_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_social_assistance_line_15", non_negative=True
@@ -1477,8 +1477,8 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DISABLED_DEPENDANTS_COUNTED_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_counted_line_15", non_negative=True
 )
-"""Number of disabled dependants counted, MB479 line 15: the number after social assistance less
-those confined, which box B multiplies. Not a printed line."""
+"""Number of disabled dependants counted, MB479 line 15 box A: the number after social assistance
+less those confined, the figure the line prints and box B multiplies."""
 
 MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_social_assistance_line_16", non_negative=True
@@ -1508,8 +1508,8 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DEPENDENT_CHILDREN_COUNTED_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_counted_line_16", non_negative=True
 )
-"""Number of dependent children counted, MB479 line 16: the number after social assistance less
-those confined, which box B multiplies. Not a printed line."""
+"""Number of dependent children counted, MB479 line 16 box A: the number after social assistance
+less those confined, the figure the line prints and box B multiplies."""
 
 MB479_TOTAL_CREDITS_LINE_17 = AmountKind.declare(
     CATALOG, "mb479_total_credits_line_17", non_negative=True

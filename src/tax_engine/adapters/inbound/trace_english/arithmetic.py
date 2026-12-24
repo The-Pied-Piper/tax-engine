@@ -46,7 +46,6 @@ from tax_engine.domain.trace.arithmetic import (
     RatioTruncatedLine,
     RoundedTotalLine,
     SignChosenDifferenceLine,
-    SubtractedCountsLine,
     SubtractedLine,
     SubtractedNotBelowZeroLine,
     SumLine,
@@ -240,21 +239,6 @@ class SubtractedNotBelowZeroRenderer:
             f"{names.figure(line.minuend, line.minuend_amount)} less "
             f"{names.figure(line.subtrahend, line.subtrahend_amount)}, not below 0, gives "
             f"{names.shown(line.label, line.result)} ({EnglishFigures.rounding(line.rounding)})"
-        )
-
-
-@english_renderer
-class SubtractedCountsRenderer:
-    """English text for SubtractedCountsLine."""
-
-    line_class = SubtractedCountsLine
-
-    def render(self, line: SubtractedCountsLine, names: EnglishNames) -> str:
-        """The English sentence for `line`."""
-        return (
-            f"{names.figure(line.minuend, line.minuend_count)} less "
-            f"{names.figure(line.subtrahend, line.subtrahend_count)} gives "
-            f"{names.shown(line.label, line.result)}"
         )
 
 
