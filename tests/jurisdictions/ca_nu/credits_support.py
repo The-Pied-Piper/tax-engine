@@ -29,13 +29,19 @@ HEADER = dedent("""\
     outputs: []
     capabilities: []
     """)
-# The real parts of NU428 line 18, in order: the column form of the chart, its input, the count of
-# one child, line 63710, the printed $1,200 and line 18.
+# The real parts of NU428 line 18, in order: the form of lines 14 to 16, whose line 16 the chart
+# reads, the column form of the chart, its input, the count of one child, line 63710, the printed
+# $1,200 and line 18.
 CHART_PARTS = (
+    "nu428_credits_eligible_dependant.yaml",
+    "nu428_credits_line_14.yaml",
+    "nu428_credits_line_15.yaml",
+    "nu428_credits_line_16.yaml",
     "nu428_credits_line_18_chart.yaml",
     "nu428_credits_line_18_chart_input.yaml",
     "nu428_credits_line_18_chart_counted.yaml",
     "nu428_credits_line_18_chart_dependant_year.yaml",
+    "nu428_credits_line_18_chart_dependant_amount.yaml",
     "nu428_credits_line_18_chart_not_dependant.yaml",
     "nu428_credits_line_18_chart_eligible.yaml",
     "nu428_credits_line_63710.yaml",
