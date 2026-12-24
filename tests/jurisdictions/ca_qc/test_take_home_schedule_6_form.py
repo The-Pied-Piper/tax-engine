@@ -32,6 +32,13 @@ CONDITIONS = (
     "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
     "ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31",
 )
+FILER_CONDITIONS = (
+    "ca-qc/cwb_filer_not_resident_throughout_year",
+    "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_filer_confined_90_days",
+    "ca-qc/cwb_filer_exempt_from_income_tax",
+    "ca-qc/cwb_filer_died_on_or_before_june_30",
+)
 SHAPE_KEYS = ("name", "reference", "params", "consumes", "produces")
 
 
@@ -124,6 +131,59 @@ def test_the_eligible_spouse_conditions_are_one_yes_or_no_check_each() -> None:
             "produces": {"output": f"{condition}_checked"},
         }
         for condition in CONDITIONS
+    ]
+
+
+def test_the_filer_conditions_are_one_yes_or_no_check_each() -> None:
+    assert _steps("schedule_6_filer_conditions.yaml") == [
+        {
+            "name": "ca/yes_or_no_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"count": condition},
+            "produces": {"output": f"{condition}_checked"},
+        }
+        for condition in FILER_CONDITIONS
+    ]
+
+
+def test_the_filer_conditions_met_counts_the_checked_answers() -> None:
+    assert _steps("schedule_6_filer_conditions_met.yaml") == [
+        {
+            "name": "ca/count_by_conditions",
+            "reference": None,
+            "params": {"conditions": "ca-qc/cwb_filer_conditions"},
+            "consumes": {
+                "counts": [f"{condition}_checked" for condition in FILER_CONDITIONS],
+                "amounts": [],
+            },
+            "produces": {"output": "ca-qc/cwb_filer_meets_conditions"},
+        },
+    ]
+
+
+def test_line_28_is_line_22_less_line_27_times_the_filer_conditions_met() -> None:
+    assert _steps("schedule_6_line_28.yaml") == [
+        {
+            "name": "core/subtract_not_below_zero",
+            "reference": None,
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/cwb_basic_benefit_line_22",
+                "less": "ca-qc/cwb_reduction_line_27",
+            },
+            "produces": {"output": "ca-qc/cwb_benefit_before_filer_conditions"},
+        },
+        {
+            "name": "core/times_count",
+            "reference": "28",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/cwb_benefit_before_filer_conditions",
+                "count": "ca-qc/cwb_filer_meets_conditions",
+            },
+            "produces": {"output": "ca-qc/cwb_benefit_line_28"},
+        },
     ]
 
 

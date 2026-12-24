@@ -1,0 +1,35 @@
+# Provisional: carried forward from 2025 (the test does not depend on the year); to be confirmed against the 2026 form text when CRA publishes it.
+# Schedule 6 (5005-S6, 2026 tax year), the filer's own conditions for claiming the Canada workers benefit:
+# "You cannot claim the CWB for 2025 if any of the following conditions apply to you" and the note on a
+# final return for a deceased person. Five conditions, any of which gives 0: not a resident throughout
+# the year (position 1 is 1), a full-time student without an eligible dependant (position 2 is 1),
+# confined for 90 days or more (position 3 is 1), exempt from income tax (position 4 is 1), or a deceased
+# filer who died on or before June 30 (position 5 is 1); else 1. The result is a count, so there is no rounding.
+family: ca-qc/cwb_filer_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Not a resident of Canada throughout the year
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: Full-time student for more than 13 weeks without an eligible dependant
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+  - text: Confined to a prison or similar institution for 90 days or more
+    parts:
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "1"}
+  - text: Exempt from income tax in Canada (diplomat or family member)
+    parts:
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
+  - text: Died on or before June 30
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}

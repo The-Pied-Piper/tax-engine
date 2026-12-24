@@ -1,0 +1,35 @@
+# Schedule 6 (5000-S6, 2025) inputs: the filer's own conditions for claiming the Canada workers benefit,
+# each a yes or no answer that is 1 when the filer fails that condition (the form's "Complete this
+# schedule if you met all of the following conditions in 2025" and "You cannot claim the CWB for 2025 if
+# any of the following conditions apply to you", and the note on a final return for a deceased person).
+# 1 for yes, 0 for no, and a caller who gives none gets 0. The age 19 or spouse, partner or child
+# condition is the shared age flag and working income is Part A, so neither is asked here. Not lines of
+# the form.
+form:
+  name: ca/schedule_6
+inputs:
+  - name: ca/cwb_filer_not_resident_throughout_year
+    title: "You were not a resident of Canada throughout the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "You were a resident of Canada throughout 2025"'
+  - name: ca/cwb_filer_full_time_student_without_eligible_dependant
+    title: "You were enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year and had no eligible dependant at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "You were enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year, unless you had an eligible dependant at the end of the year"'
+  - name: ca/cwb_filer_confined_90_days
+    title: "You were confined to a prison or similar institution for a period of at least 90 days during the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "You were confined to a prison or similar institution for a period of at least 90 days during the year"'
+  - name: ca/cwb_filer_exempt_from_income_tax
+    title: "You were exempt from income tax in Canada for a period in the year as an officer or servant of another country (such as a diplomat), or as a family member or employee of such a person (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "You were exempt from income tax in Canada for a period in the year when you were an officer or a servant of another country (such as a diplomat) residing in Canada or you were a family member who resided with such a person or an employee of such a person, at any time in the year"'
+  - name: ca/cwb_filer_died_on_or_before_june_30
+    title: "You are completing a final return for a deceased person whose date of death was on or before June 30 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "If you are completing a final return for a deceased person who met the conditions above, you can claim the CWB for that person if the date of death was after June 30, 2025."'

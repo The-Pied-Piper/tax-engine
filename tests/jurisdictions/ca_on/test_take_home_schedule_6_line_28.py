@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME, OTHER_
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
+from tests.kinds import bundled_kinds
 
 D = Decimal
 # The parts of test_take_home_schedule_6_line_27.py, with the line 1, 5, 6, 17, 18, 20, 21 and 22
@@ -49,6 +50,9 @@ PARTS = (
     "schedule_6_partner_died_on_or_before_june_30.yaml",
     "schedule_6_eligible_spouse_conditions_inputs.yaml",
     "schedule_6_eligible_spouse_conditions.yaml",
+    "schedule_6_filer_conditions_inputs.yaml",
+    "schedule_6_filer_conditions.yaml",
+    "schedule_6_filer_conditions_met.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_line_6.yaml",
     "schedule_6_line_7.yaml",
@@ -101,12 +105,15 @@ def line_28(
     salary: str,
     other: str | None = None,
     year: int | None = None,
+    failed_condition: str | None = None,
 ) -> Decimal:
     artifacts: list[Artifact[Decimal] | Artifact[int]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if other is not None:
         artifacts.append(Artifact(OTHER_EMPLOYMENT_INCOME, D(other)))
     if year is not None:
         artifacts.append(Artifact(BIRTH_YEAR, year))
+    if failed_condition is not None:
+        artifacts.append(Artifact(bundled_kinds().kind(failed_condition), 1))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
     )
@@ -163,3 +170,23 @@ def test_schedule_6_line_28_is_zero_for_a_filer_under_19_at_the_end_of_2025(
     # Born 2007 or 2008 the filer is 18 or 17 on 31 December 2025, so line 21 is $0.00, line 22 is
     # $0.00 and line 28 is $0.00 though the same salary gives $1,201.00 at 19 or older.
     assert line_28(take_home_service, "30000", year=year) == D("0.00")
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "ca/cwb_filer_not_resident_throughout_year",
+        "ca/cwb_filer_full_time_student_without_eligible_dependant",
+        "ca/cwb_filer_confined_90_days",
+        "ca/cwb_filer_exempt_from_income_tax",
+        "ca/cwb_filer_died_on_or_before_june_30",
+    ],
+)
+def test_schedule_6_line_28_is_zero_for_a_filer_who_fails_a_printed_condition(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    # The same $30,000 salary gives $1,201.00 above; a yes to any one of the filer's own conditions
+    # means the filer cannot claim the benefit, so line 28 is $0.00.
+    value = line_28(take_home_service, "30000", failed_condition=condition)
+    assert value == D("0.00")
+    assert value.as_tuple().exponent == -2

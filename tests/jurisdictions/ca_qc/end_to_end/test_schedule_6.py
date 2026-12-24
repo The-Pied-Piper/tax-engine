@@ -456,3 +456,22 @@ def test_a_partner_who_fails_a_printed_condition_decides_the_base_amount(
     sheet = schedule_6(take_home_service, "20000", spouse=1, failed_condition=condition)
 
     assert figure(sheet, "17") == D("2400.00")
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "ca-qc/cwb_filer_not_resident_throughout_year",
+        "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+        "ca-qc/cwb_filer_confined_90_days",
+        "ca-qc/cwb_filer_exempt_from_income_tax",
+        "ca-qc/cwb_filer_died_on_or_before_june_30",
+    ],
+)
+def test_a_filer_who_fails_a_printed_condition_has_no_benefit(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    # Without the answer a $20,000 salary gives a benefit (see the line 28 test above).
+    sheet = schedule_6(take_home_service, "20000", failed_condition=condition)
+
+    assert figure(sheet, "28") == D("0.00")

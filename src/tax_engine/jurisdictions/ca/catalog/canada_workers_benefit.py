@@ -419,6 +419,93 @@ CWB_REDUCTION_LINE_27 = AmountKind.declare(CATALOG, "cwb_reduction_line_27", non
 (`ca/cwb_net_income_over_base_amount`) times the 15% of line 26 (`ca/cwb_reduction_rate`), to the
 cent."""
 
+CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR = CountKind.declare(
+    CATALOG, "cwb_filer_not_resident_throughout_year", non_negative=True
+)
+"""Not a resident of Canada throughout the year, Schedule 6 (5000-S6): a condition on the filer's
+own claim ("You cannot claim the CWB if any of the following conditions apply to you"). 1 for
+yes, which means the filer cannot claim the benefit, 0 for no, read as 0 when the caller gives
+none. Not a line of the form."""
+
+CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_not_resident_throughout_year_checked", non_negative=True
+)
+"""Not a resident of Canada throughout the year, checked, Schedule 6 (5000-S6): the answer,
+refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant", non_negative=True
+)
+"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5000-S6):
+a condition on the filer's own claim ("You cannot claim the CWB if any of the following
+conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
+no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant_checked", non_negative=True
+)
+"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
+(5000-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
+form."""
+
+CWB_FILER_CONFINED_90_DAYS = CountKind.declare(
+    CATALOG, "cwb_filer_confined_90_days", non_negative=True
+)
+"""Confined to a prison or similar institution for 90 days or more, Schedule 6 (5000-S6): a
+condition on the filer's own claim ("You cannot claim the CWB if any of the following
+conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
+no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_FILER_CONFINED_90_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_confined_90_days_checked", non_negative=True
+)
+"""Confined to a prison or similar institution for 90 days or more, checked, Schedule 6
+(5000-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
+form."""
+
+CWB_FILER_EXEMPT_FROM_INCOME_TAX = CountKind.declare(
+    CATALOG, "cwb_filer_exempt_from_income_tax", non_negative=True
+)
+"""Exempt from income tax in Canada (diplomat or family member), Schedule 6 (5000-S6): a
+condition on the filer's own claim ("You cannot claim the CWB if any of the following
+conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
+no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_FILER_EXEMPT_FROM_INCOME_TAX_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_exempt_from_income_tax_checked", non_negative=True
+)
+"""Exempt from income tax in Canada (diplomat or family member), checked, Schedule 6 (5000-S6):
+the answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_FILER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_filer_died_on_or_before_june_30", non_negative=True
+)
+"""Died on or before June 30, Schedule 6 (5000-S6): a condition on the filer's own claim ("You
+cannot claim the CWB if any of the following conditions apply to you"). 1 for yes, which means
+the filer cannot claim the benefit, 0 for no, read as 0 when the caller gives none. Not a line
+of the form."""
+
+CWB_FILER_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Died on or before June 30, checked, Schedule 6 (5000-S6): the answer, refused above 1 so that
+it cannot be answered twice. Not a line of the form."""
+
+CWB_BENEFIT_BEFORE_FILER_CONDITIONS = AmountKind.declare(
+    CATALOG, "cwb_benefit_before_filer_conditions", non_negative=True
+)
+"""Schedule 6 (5000-S6) line 22 less line 27, floored at zero, before the filer's own conditions
+(`ca/cwb_filer_meets_conditions`) are applied; line 28 is this amount times that count. Not a
+line of the form."""
+
+CWB_FILER_MEETS_CONDITIONS = CountKind.declare(
+    CATALOG, "cwb_filer_meets_conditions", non_negative=True
+)
+"""Met the conditions to claim the Canada workers benefit, Schedule 6 (5000-S6): 1 when none of
+the five failed-condition answers (`ca/cwb_filer_not_resident_throughout_year_checked` and the
+four others declared above) is yes, else 0, never blank. Line 28 is the line 22 less line 27
+amount times it; not a line of the form."""
+
 CWB_BENEFIT_LINE_28 = AmountKind.declare(CATALOG, "cwb_benefit_line_28", non_negative=True)
 """Schedule 6 line 28 "Line 22 minus line 27 (if negative, enter "0")": line 22
 (`ca/cwb_basic_benefit_line_22`) less line 27 (`ca/cwb_reduction_line_27`), floored at zero. If
