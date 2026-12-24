@@ -68,7 +68,7 @@ def test_the_dependant_amount_reaches_line_19_and_the_nova_scotia_tax(
     assert dependant_form.get(
         kinds.kind("ca-ns/ns428_eligible_dependant_income_line_15")
     ).value == D(line_15)
-    assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_amount_line_16")).value == D(
+    assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_amount_copied_line_16")).value == D(
         line_16
     )
     assert ns428.get(kinds.kind("ca-ns/ns428_credits_subtotal_line_19")).value == D(line_19)
@@ -82,7 +82,7 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
     (ns428,) = sheets["ca-ns/ns428"]
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
-    assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_amount_line_16")).is_blank
+    assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_amount_copied_line_16")).is_blank
     assert ns428.get(kinds.kind("ca-ns/ns428_credits_subtotal_line_19")).value == D("11744.00")
     assert t1.get(kinds.kind("ca/total_payable")).value == D("14798.74")
 

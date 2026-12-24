@@ -21,9 +21,10 @@ import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
 from tax_engine.domain.artifact import Artifact
 from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_ns import ns428_credits_support as s
+from tests.jurisdictions.ca_ns.ns428_tax_support import part as s_part
 
 D = Decimal
-LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
+LINE_16 = "ca-ns/ns428_eligible_dependant_amount_copied_line_16"
 NEEDS = (
     "ns428_eligible_dependant.yaml",
     "ns428_line_14.yaml",
@@ -64,8 +65,27 @@ def test_line_16_is_blank_when_no_dependant_net_income_is_given(tmp_path: Path) 
     assert _line_16(tmp_path, None).is_blank
 
 
+def test_the_copy_is_one_titled_record_total_of_the_split_forms_line_16() -> None:
+    assert s_part("ns428_line_16_copy.yaml")["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Amount for an eligible dependant, line 58160",
+            "unit": "ca/cad",
+            "consumes": {
+                "records": "ca-ns/ns428_eligible_dependant.ns428_eligible_dependant_amount_line_16"
+            },
+            "blank": {"records": {"ca-ns/ns428_eligible_dependant_amount_line_16": "pass_on"}},
+            "produces": {"output": LINE_16},
+        }
+    ]
+
+
 def test_the_kinds_are_the_declared_ones() -> None:
-    assert s.kind(LINE_16) is ns_catalog.NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16
+    assert s.kind(LINE_16) is ns_catalog.NS428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16
+    assert (
+        s.kind("ca-ns/ns428_eligible_dependant_amount_line_16")
+        is ns_catalog.NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16
+    )
     assert (
         s.kind("ca-ns/ns428_eligible_dependant_amount_before_maximum_line_16")
         is ns_catalog.NS428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16

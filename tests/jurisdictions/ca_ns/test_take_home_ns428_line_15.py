@@ -47,7 +47,7 @@ def _line_15(tmp_path: Path, dependant: str | None) -> Any:
         tmp_path,
         "70000",
         NEEDS,
-        ("ca-ns/ns428_eligible_dependant_amount_line_16",),
+        ("ca-ns/ns428_eligible_dependant_amount_copied_line_16",),
         given,
         form=FORM,
     ).get(s.kind(LINE_15))

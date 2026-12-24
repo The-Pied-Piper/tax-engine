@@ -55,7 +55,7 @@ FORM = dedent("""\
       name: ca-nu/nu428_credits
       required: true
       exports:
-        - ca-nu/nu428_eligible_dependant_amount_line_16
+        - ca-nu/nu428_eligible_dependant_amount_copied_line_16
     """)
 
 

@@ -1,12 +1,13 @@
 # Form NS428 (CRA 5003-C) line 16 and line 58160 as the credits read it. Lines 14 to 16 are the form
-# `ca-ns/ns428_eligible_dependant`, split from this form so the young-children chart can read line 16 without a
-# cycle; a form reads another form's export only as a record list, so core/record_total takes the
-# one figure into a copy of the same kind. A blank line 16 (no dependant net income) is no claim and
-# is passed on. Not a line of the form: no title, no reference.
+# `ca-ns/ns428_eligible_dependant`, split from this form so the young-children chart can read line 16 without a cycle.
+# A form reads another form's export only as a record list, so core/record_total takes the one
+# figure into a copy of its own kind. A blank line 16 (no dependant net income) is no claim and is
+# passed on. Not a line of the form: a plain-words title, no reference.
 form:
   name: ca-ns/ns428
 capabilities:
   - name: core/record_total
+    title: "Amount for an eligible dependant, line 58160"
     unit: ca/cad
     consumes:
       records: ca-ns/ns428_eligible_dependant.ns428_eligible_dependant_amount_line_16
@@ -14,4 +15,4 @@ capabilities:
       records:
         ca-ns/ns428_eligible_dependant_amount_line_16: pass_on
     produces:
-      output: ca-ns/ns428_eligible_dependant_amount_line_16
+      output: ca-ns/ns428_eligible_dependant_amount_copied_line_16

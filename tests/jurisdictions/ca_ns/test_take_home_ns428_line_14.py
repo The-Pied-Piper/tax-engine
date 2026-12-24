@@ -18,7 +18,7 @@ from tests.jurisdictions.ca_ns import ns428_credits_support as s
 D = Decimal
 IDENTIFIER = "ca-ns/eligible_dependant_amount_base"
 FORM = "ca-ns/ns428_eligible_dependant"
-LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
+LINE_16 = "ca-ns/ns428_eligible_dependant_amount_copied_line_16"
 NEEDS = (
     "ns428_eligible_dependant.yaml",
     "ns428_line_14.yaml",

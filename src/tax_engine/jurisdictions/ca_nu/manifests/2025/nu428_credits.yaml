@@ -5,6 +5,9 @@
 # (`ca-nu/nu428_non_refundable_credits_line_52`), the total non-refundable credits that line 56 reads.
 # It also exports Worksheet NU428 line 4 and line 10 before the printed maximum check, which the
 # return summary reads for the age amount in the marginal rate.
+# Lines 14 to 16, the amount for an eligible dependant, are the form `ca-nu/nu428_eligible_dependant`,
+# which the young-children chart reads too; line 16 is copied back here
+# (nu428_credits_line_16_copy.yaml) for line 19.
 # The title is the printed heading: "Form NU428" and, under it, "Nunavut Tax".
 form:
   name: ca-nu/nu428_credits

@@ -66,9 +66,9 @@ def test_the_dependant_amount_reaches_line_19_and_the_nunavut_tax(
     assert dependant_form.get(
         kinds.kind("ca-nu/nu428_eligible_dependant_net_income_line_15")
     ).value == D(dependant)
-    assert credits.get(kinds.kind("ca-nu/nu428_eligible_dependant_amount_line_16")).value == D(
-        line_16
-    )
+    assert credits.get(
+        kinds.kind("ca-nu/nu428_eligible_dependant_amount_copied_line_16")
+    ).value == D(line_16)
     assert credits.get(kinds.kind("ca-nu/nu428_credits_subtotal_line_19")).value == D(line_19)
     assert nu428.get(kinds.kind("ca-nu/nu428_nunavut_tax_line_66")).value == D(line_66)
     assert t1.get(kinds.kind("ca/total_payable")).value == D(total_payable)
@@ -80,7 +80,7 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
     (credits,) = sheets["ca-nu/nu428_credits"]
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
-    assert credits.get(kinds.kind("ca-nu/nu428_eligible_dependant_amount_line_16")).is_blank
+    assert credits.get(kinds.kind("ca-nu/nu428_eligible_dependant_amount_copied_line_16")).is_blank
     assert credits.get(kinds.kind("ca-nu/nu428_credits_subtotal_line_19")).value == D("19274.00")
     assert t1.get(kinds.kind("ca/total_payable")).value == D("7643.90")
 
