@@ -44,7 +44,7 @@ FAMILY = "ca-bc/spouse_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt"
 
 # Made up for this test and not registered: the answers and the count they give.
-ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 3 + 1))
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 5 + 1))
 ALLOWED = CountKind("ex/allowed")
 
 
@@ -72,25 +72,43 @@ def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit
             _condition(
                 "Sales tax credit barred for you or your spouse or common-law partner", 3, 0
             ),
+            _condition(
+                "Spouse or common-law partner confined to a prison or similar institution at the "
+                "end of the year and for more than six months in total for the year",
+                4,
+                1,
+            ),
+            _condition(
+                "Spouse or common-law partner exempt from income tax at the end of the year", 5, 1
+            ),
         ),
     )
-    assert data.values.count_positions_read == frozenset({1, 2, 3})
+    assert data.values.count_positions_read == frozenset({1, 2, 3, 4, 5})
     assert data.values.amount_positions_read == frozenset()
     assert data.sources == (GUIDE,)
     assert data.rounding == NO_ROUNDING
 
 
 @pytest.mark.parametrize(
-    ("not_resident", "died", "sales_not_barred", "count"),
-    [(0, 0, 1, 1), (1, 0, 1, 0), (0, 1, 1, 0), (0, 0, 0, 0)],
+    ("not_resident", "died", "sales_not_barred", "confined", "exempt", "count"),
+    [
+        (0, 0, 1, 0, 0, 1),
+        (1, 0, 1, 0, 0, 0),
+        (0, 1, 1, 0, 0, 0),
+        (0, 0, 0, 0, 0, 0),
+        (0, 0, 1, 1, 0, 0),
+        (0, 0, 1, 0, 1, 0),
+    ],
 )
 def test_any_one_answer_gives_0_and_all_clear_gives_1(
-    not_resident: int, died: int, sales_not_barred: int, count: int
+    not_resident: int, died: int, sales_not_barred: int, confined: int, exempt: int, count: int
 ) -> None:
     capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (), ALLOWED)
     given = tuple(
         Artifact(kind, value)
-        for kind, value in zip(ANSWERS, (not_resident, died, sales_not_barred), strict=True)
+        for kind, value in zip(
+            ANSWERS, (not_resident, died, sales_not_barred, confined, exempt), strict=True
+        )
     )
 
     assert capability.compute(given).outputs == (Artifact(ALLOWED, count),)

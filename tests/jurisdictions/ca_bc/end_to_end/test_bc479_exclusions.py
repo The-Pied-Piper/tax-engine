@@ -18,9 +18,10 @@ confined, died, bankruptcy and residence answers are shared by both credits; the
 bars the sales tax credit only and the foreign country answer the renter's tax credit only.
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
-December 31 or who died in the year bars line 10 only; a partner confined or exempt from income tax
-bars lines 9 and 10; a partner claiming the sales tax credit for both bars lines 9 and 10, and
-claiming the renter's tax credit for both bars line 44.
+December 31, who died in the year, who is confined or who is exempt from income tax bars line 10
+only (the guide prints a $21,750 cutoff for such a partner, which line 10 being 0 gives). A partner
+claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
+both bars line 44.
 
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
@@ -123,8 +124,8 @@ def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
         (EXEMPT, "0.00", "0.00", "400.00"),
         (FOREIGN, "75.00", "75.00", "0.00"),
         (PARTNER_NOT_RESIDENT, "75.00", "0.00", "400.00"),
-        (PARTNER_CONFINED, "0.00", "0.00", "400.00"),
-        (PARTNER_EXEMPT, "0.00", "0.00", "400.00"),
+        (PARTNER_CONFINED, "75.00", "0.00", "400.00"),
+        (PARTNER_EXEMPT, "75.00", "0.00", "400.00"),
         (PARTNER_DIED, "75.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_SALES, "0.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_RENTERS, "75.00", "75.00", "0.00"),
@@ -233,8 +234,6 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
                 BANKRUPT,
                 NOT_RESIDENT,
                 EXEMPT,
-                PARTNER_CONFINED,
-                PARTNER_EXEMPT,
                 PARTNER_CLAIMING_SALES,
             ),
             SALES_ALLOWED,
@@ -245,11 +244,20 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
             (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, FOREIGN, PARTNER_CLAIMING_RENTERS),
             RENTERS_ALLOWED,
         ),
-        counted(
-            "Spouse or common-law partner credit not barred",
-            "ca-bc/spouse_credit_exclusions",
-            (PARTNER_NOT_RESIDENT, PARTNER_DIED),
-            SPOUSE_ALLOWED,
-            "ca-bc/bc479_sales_tax_credit_not_barred",
-        ),
+        {
+            "name": "ca/count_by_conditions",
+            "title": "Spouse or common-law partner credit not barred",
+            "params": {"conditions": "ca-bc/spouse_credit_exclusions"},
+            "consumes": {
+                "counts": [
+                    f"{PARTNER_NOT_RESIDENT}_checked",
+                    f"{PARTNER_DIED}_checked",
+                    "ca-bc/bc479_sales_tax_credit_not_barred",
+                    f"{PARTNER_CONFINED}_checked",
+                    f"{PARTNER_EXEMPT}_checked",
+                ],
+                "amounts": [],
+            },
+            "produces": {"output": SPOUSE_ALLOWED},
+        },
     ]

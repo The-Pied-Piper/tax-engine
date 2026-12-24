@@ -111,8 +111,6 @@ capabilities:
         - ca-bc/bc479_bankruptcy_return_checked
         - ca-bc/bc479_not_resident_on_december_31_checked
         - ca-bc/bc479_exempt_from_income_tax_checked
-        - ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
-        - ca-bc/bc479_partner_exempt_from_income_tax_checked
         - ca-bc/bc479_partner_claiming_sales_tax_credit_checked
       amounts: []
     produces:
@@ -141,6 +139,8 @@ capabilities:
         - ca-bc/bc479_partner_not_resident_on_december_31_checked
         - ca-bc/bc479_partner_died_in_the_year_checked
         - ca-bc/bc479_sales_tax_credit_not_barred
+        - ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
+        - ca-bc/bc479_partner_exempt_from_income_tax_checked
       amounts: []
     produces:
       output: ca-bc/bc479_spouse_credit_not_barred
