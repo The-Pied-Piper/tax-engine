@@ -14,6 +14,7 @@ form:
   min_instances: 0
   exports:
     - ca-nu/young_child_counted
+    - ca/child_birth_year
   fields:
     - name: ca/child_birth_year
       title: "Year of birth"

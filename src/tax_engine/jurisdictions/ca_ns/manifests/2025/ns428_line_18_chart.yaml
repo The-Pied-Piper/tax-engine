@@ -15,6 +15,7 @@ form:
   min_instances: 0
   exports:
     - ca-ns/young_children_eligible_months
+    - ca/child_birth_year
   fields:
     - name: ca/child_birth_year
       title: "Year of birth"
