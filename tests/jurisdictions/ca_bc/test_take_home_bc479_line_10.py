@@ -24,6 +24,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
@@ -41,8 +42,26 @@ from tests.kinds import non_negative
 D = Decimal
 BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / "2025"
 PARTS = (
-    *form_parts("t1_lines_copied_by_provinces"),
+    *form_parts(
+        "schedule_8",
+        "schedule_5",
+        "schedule_6",
+        "t1_taxable_income",
+        "t1_employment_income",
+        "t1_lines_copied_by_provinces",
+    ),
+    BC_PARTS / "bc479_line_1.yaml",
+    BC_PARTS / "bc479_line_2.yaml",
+    BC_PARTS / "bc479_line_3.yaml",
+    BC_PARTS / "bc479_line_4.yaml",
+    BC_PARTS / "bc479_line_5.yaml",
+    BC_PARTS / "bc479_line_1_column_2.yaml",
     BC_PARTS / "bc479_spouse_or_common_law_partner.yaml",
+    BC_PARTS / "bc479_line_2_column_2.yaml",
+    BC_PARTS / "bc479_line_3_column_2.yaml",
+    BC_PARTS / "bc479_line_4_column_2.yaml",
+    BC_PARTS / "bc479_line_5_column_2.yaml",
+    BC_PARTS / "bc479_line_6.yaml",
     BC_PARTS / "bc479_exclusions_input.yaml",
     BC_PARTS / "bc479_exclusions_check.yaml",
     BC_PARTS / "bc479_line_10.yaml",
@@ -84,7 +103,12 @@ def _line_10(tmp_path: Path, partner: int | None) -> Decimal:
         british_columbia_capabilities(),
     )
     given = (
-        () if partner is None else (Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),)
+        Artifact(EMPLOYMENT_INCOME, D("0")),
+        *(
+            ()
+            if partner is None
+            else (Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),)
+        ),
     )
     worksheets = service.compute(TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025, given))
     (sheet,) = worksheets["ca-bc/bc479"]

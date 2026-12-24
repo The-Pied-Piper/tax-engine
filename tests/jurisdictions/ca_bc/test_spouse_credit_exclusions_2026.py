@@ -26,6 +26,25 @@ DERIVATION_HEADER = (
 )
 
 
+def _income_condition(text: str, position: str) -> dict[str, Any]:
+    return {
+        "text": text,
+        "parts": [
+            {
+                "tests": [
+                    {"reads": "count", "position": position, "relation": "equal_to", "than": "1"}
+                ]
+            },
+            {
+                "tests": [
+                    {"reads": "amount", "position": "1", "relation": "more_than", "than": "21750"},
+                    {"reads": "amount", "position": "1", "relation": "equal_to", "than": "21750"},
+                ]
+            },
+        ],
+    }
+
+
 EXPECTED: dict[str, Any] = {
     "family": "ca-bc/spouse_credit_exclusions",
     "tax_year": 2026,
@@ -46,45 +65,25 @@ EXPECTED: dict[str, Any] = {
             ],
         },
         {
-            "text": "Spouse or common-law partner died in the year",
-            "parts": [
-                {
-                    "tests": [
-                        {"reads": "count", "position": "2", "relation": "equal_to", "than": "1"}
-                    ]
-                }
-            ],
-        },
-        {
             "text": "Sales tax credit barred for you or your spouse or common-law partner",
             "parts": [
                 {
                     "tests": [
-                        {"reads": "count", "position": "3", "relation": "equal_to", "than": "0"}
+                        {"reads": "count", "position": "2", "relation": "equal_to", "than": "0"}
                     ]
                 }
             ],
         },
-        {
-            "text": "Spouse or common-law partner incarcerated",
-            "parts": [
-                {
-                    "tests": [
-                        {"reads": "count", "position": "4", "relation": "equal_to", "than": "1"}
-                    ]
-                }
-            ],
-        },
-        {
-            "text": "Spouse or common-law partner exempted from income tax",
-            "parts": [
-                {
-                    "tests": [
-                        {"reads": "count", "position": "5", "relation": "equal_to", "than": "1"}
-                    ]
-                }
-            ],
-        },
+        _income_condition(
+            "Spouse or common-law partner incarcerated and adjusted family net income $21,750 "
+            "or more",
+            "3",
+        ),
+        _income_condition(
+            "Spouse or common-law partner exempted from income tax and adjusted family net "
+            "income $21,750 or more",
+            "4",
+        ),
     ],
 }
 

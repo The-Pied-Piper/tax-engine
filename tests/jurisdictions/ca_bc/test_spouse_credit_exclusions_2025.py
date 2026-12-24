@@ -5,12 +5,13 @@ Information for 2025 (CRA 5010-PC).
 
 The guide's section "Sales tax credit": "If you are claiming the additional credit for your spouse
 or common-law partner (line 10), your spouse or common-law partner must have been a resident of
-British Columbia on December 31, 2025"; the shared partner answer also counts a partner who died
-during the year (the form says "on December 31"). The answers, in order: partner not a resident on
-December 31, partner died, then the count of `ca-bc/sales_tax_credit_exclusions` (position 3, a
-count read as barred when it is 0), then the partner incarcerated and the partner exempted from
-income tax (the words of the guide's $21,750 partner bullet, which bar line 10 only). A partner who
-was confined or exempt at the end of the year bars the sales tax credit, so it bars this count too.
+British Columbia on December 31, 2025"; the guide prints no sentence barring a partner who died in
+the year. The answers, in order: partner not a resident on December 31, then the count of
+`ca-bc/sales_tax_credit_exclusions` (position 2, a count read as barred when it is 0), then the
+partner incarcerated and the partner exempted from income tax, each with the adjusted family net
+income (BC479 line 6) at $21,750 or more (the guide's partner bullet, which bars line 10 only). A
+partner who was confined or exempt at the end of the year bars the sales tax credit, so it bars
+this count too.
 
 The count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
 """
@@ -23,7 +24,7 @@ import pytest
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.kinds import CountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.parameters.conditions import (
     CONDITIONS,
     Condition,
@@ -45,8 +46,9 @@ SOURCE = YamlParameterSource(
 FAMILY = "ca-bc/spouse_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt"
 
-# Made up for this test and not registered: the answers and the count they give.
-ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 5 + 1))
+# Made up for this test and not registered: the answers, the income and the count they give.
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 4 + 1))
+INCOME = AmountKind("ex/income")
 ALLOWED = CountKind("ex/allowed")
 
 
@@ -56,9 +58,20 @@ def _condition(text: str, position: int, than: int) -> Condition:
     )
 
 
-def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit_is_barred() -> (
-    None
-):
+def _income_test(text: str, position: int) -> Condition:
+    at_or_above = ConditionPart(
+        (
+            ConditionTest("amount", 1, "more_than", D(21750), None),
+            ConditionTest("amount", 1, "equal_to", D(21750), None),
+        )
+    )
+    return Condition(
+        text,
+        (ConditionPart((ConditionTest("count", position, "equal_to", D(1), None),)), at_or_above),
+    )
+
+
+def test_the_count_is_0_when_the_partner_is_not_a_resident_or_the_credit_is_barred() -> None:
     data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.values == ConditionList(
@@ -69,45 +82,60 @@ def test_the_count_is_0_when_the_partner_is_not_a_resident_or_died_or_the_credit
                 1,
                 1,
             ),
-            _condition("Spouse or common-law partner died in the year", 2, 1),
             _condition(
-                "Sales tax credit barred for you or your spouse or common-law partner", 3, 0
+                "Sales tax credit barred for you or your spouse or common-law partner", 2, 0
             ),
-            _condition("Spouse or common-law partner incarcerated", 4, 1),
-            _condition("Spouse or common-law partner exempted from income tax", 5, 1),
+            _income_test(
+                "Spouse or common-law partner incarcerated and adjusted family net income "
+                "$21,750 or more",
+                3,
+            ),
+            _income_test(
+                "Spouse or common-law partner exempted from income tax and adjusted family net "
+                "income $21,750 or more",
+                4,
+            ),
         ),
     )
-    assert data.values.count_positions_read == frozenset({1, 2, 3, 4, 5})
-    assert data.values.amount_positions_read == frozenset()
+    assert data.values.count_positions_read == frozenset({1, 2, 3, 4})
+    assert data.values.amount_positions_read == frozenset({1})
     assert data.sources == (GUIDE,)
     assert data.rounding == NO_ROUNDING
 
 
 @pytest.mark.parametrize(
-    ("not_resident", "died", "sales_not_barred", "incarcerated", "exempted", "count"),
+    ("not_resident", "sales_not_barred", "incarcerated", "exempted", "income", "count"),
     [
-        (0, 0, 1, 0, 0, 1),
-        (1, 0, 1, 0, 0, 0),
-        (0, 1, 1, 0, 0, 0),
-        (0, 0, 0, 0, 0, 0),
-        (0, 0, 1, 1, 0, 0),
-        (0, 0, 1, 0, 1, 0),
+        (0, 1, 0, 0, "50000", 1),
+        (1, 1, 0, 0, "0", 0),
+        (0, 0, 0, 0, "0", 0),
+        (0, 1, 1, 0, "20000", 1),
+        (0, 1, 1, 0, "21749.99", 1),
+        (0, 1, 1, 0, "21750", 0),
+        (0, 1, 1, 0, "30000", 0),
+        (0, 1, 0, 1, "20000", 1),
+        (0, 1, 0, 1, "21750", 0),
     ],
 )
-def test_any_one_answer_gives_0_and_all_clear_gives_1(
+def test_each_answer_bars_as_printed_and_all_clear_gives_1(
     not_resident: int,
-    died: int,
     sales_not_barred: int,
     incarcerated: int,
     exempted: int,
+    income: str,
     count: int,
 ) -> None:
-    capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (), ALLOWED)
-    given = tuple(
-        Artifact(kind, value)
-        for kind, value in zip(
-            ANSWERS, (not_resident, died, sales_not_barred, incarcerated, exempted), strict=True
-        )
+    capability = CountByConditions(
+        SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (INCOME,), ALLOWED
+    )
+    given = (
+        *(
+            Artifact(kind, value)
+            for kind, value in zip(
+                ANSWERS, (not_resident, sales_not_barred, incarcerated, exempted), strict=True
+            )
+        ),
+        Artifact(INCOME, D(income)),
     )
 
     assert capability.compute(given).outputs == (Artifact(ALLOWED, count),)

@@ -18,7 +18,7 @@ confined, died, bankruptcy and residence answers are shared by both credits; the
 bars the sales tax credit only and the foreign country answer the renter's tax credit only.
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
-December 31 or who died in the year bars line 10 only. A partner who is confined to a prison over
+December 31 bars line 10 only. A partner who is confined to a prison over
 six months or exempt from income tax at the end of the year bars lines 9 and 10 (the "either of you"
 list); one who is incarcerated or exempted from income tax (the $21,750 bullet's words) bars line 10
 only. A partner
@@ -72,7 +72,6 @@ PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
 PARTNER_INCARCERATED = "ca-bc/bc479_partner_incarcerated"
 PARTNER_EXEMPTED = "ca-bc/bc479_partner_exempted_from_income_tax"
-PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
 PARTNER_CLAIMING_RENTERS = "ca-bc/bc479_partner_claiming_renters_credit"
 ANSWERS = (
@@ -87,7 +86,6 @@ ANSWERS = (
     PARTNER_EXEMPT,
     PARTNER_INCARCERATED,
     PARTNER_EXEMPTED,
-    PARTNER_DIED,
     PARTNER_CLAIMING_SALES,
     PARTNER_CLAIMING_RENTERS,
 )
@@ -102,9 +100,9 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
+def _bc479(year: int, *answers: tuple[str, int], income: str = "10000") -> Worksheet:
     given: tuple[Artifact[Any], ...] = (
-        Artifact(EMPLOYMENT_INCOME, D("10000")),
+        Artifact(EMPLOYMENT_INCOME, D(income)),
         Artifact(BIRTH_YEAR, 1980),
         Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
         Artifact(BC479_RENTERS_MONTHS_LINE_37, 12),
@@ -130,9 +128,8 @@ def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
         (PARTNER_NOT_RESIDENT, "75.00", "0.00", "400.00"),
         (PARTNER_CONFINED, "0.00", "0.00", "400.00"),
         (PARTNER_EXEMPT, "0.00", "0.00", "400.00"),
-        (PARTNER_INCARCERATED, "75.00", "0.00", "400.00"),
-        (PARTNER_EXEMPTED, "75.00", "0.00", "400.00"),
-        (PARTNER_DIED, "75.00", "0.00", "400.00"),
+        (PARTNER_INCARCERATED, "75.00", "75.00", "400.00"),
+        (PARTNER_EXEMPTED, "75.00", "75.00", "400.00"),
         (PARTNER_CLAIMING_SALES, "0.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_RENTERS, "75.00", "75.00", "0.00"),
     ],
@@ -145,6 +142,17 @@ def test_a_yes_answer_bars_the_credits_it_is_printed_for(
     assert str(_figure(sheet, LINE_9)) == line_9
     assert str(_figure(sheet, LINE_10)) == line_10
     assert str(_figure(sheet, LINE_44)) == line_44
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("answer", [PARTNER_INCARCERATED, PARTNER_EXEMPTED])
+@pytest.mark.parametrize(("income", "line_10"), [("20000", "75.00"), ("25000", "0.00")])
+def test_a_partner_incarcerated_or_exempted_bars_line_10_at_afni_21750_or_more(
+    year: int, answer: str, income: str, line_10: str
+) -> None:
+    sheet = _bc479(year, (answer, 1), income=income)
+
+    assert str(_figure(sheet, LINE_10)) == line_10
 
 
 @pytest.mark.parametrize("answer", ANSWERS)
