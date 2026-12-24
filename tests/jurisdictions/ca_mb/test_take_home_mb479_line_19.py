@@ -133,6 +133,7 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_25.yaml"
     yield MB_PARTS / "mb479_line_26.yaml"
     yield MB_PARTS / "mb479_line_28.yaml"
+    yield MB_PARTS / "mb479_line_7_inputs.yaml"
     yield MB_PARTS / "mb479_line_7.yaml"
     yield MB_PARTS / "mb479_line_8.yaml"
     yield MB_PARTS / "mb479_line_13.yaml"

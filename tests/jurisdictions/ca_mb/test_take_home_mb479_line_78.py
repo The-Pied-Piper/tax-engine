@@ -74,6 +74,7 @@ MB479_PARTS = (
     "mb479_line_5.yaml",
     "mb479_line_5_column_2_input.yaml",
     "mb479_line_6.yaml",
+    "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
     "mb479_line_13.yaml",
     "mb479_line_8.yaml",
