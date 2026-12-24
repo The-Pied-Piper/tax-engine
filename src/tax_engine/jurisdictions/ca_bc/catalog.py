@@ -1098,8 +1098,8 @@ BC479_PARTNER_INCARCERATED = CountKind.declare(
 December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted
 from income tax, and your adjusted family net income was $21,750 or more": the caller's optional
 answer for a partner who was incarcerated, in the bullet's own words, 1 for yes and 0 for no, a
-blank read as 0. It bars line 10 only (line 9 ends at $18,000 plus $3,750, the printed $21,750). It
-is not a line of the form."""
+blank read as 0. It bars line 10 only when line 6 is $21,750 or more. It is not a line of the
+form."""
 
 BC479_PARTNER_INCARCERATED_CHECKED = CountKind.declare(
     CATALOG, "bc479_partner_incarcerated_checked", non_negative=True
@@ -1114,26 +1114,13 @@ BC479_PARTNER_EXEMPTED_FROM_INCOME_TAX = CountKind.declare(
 December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted
 from income tax, and your adjusted family net income was $21,750 or more": the caller's optional
 answer for a partner who was exempted from income tax, in the bullet's own words, 1 for yes and 0
-for no, a blank read as 0. It bars line 10 only. It is not a line of the form."""
+for no, a blank read as 0. It bars line 10 only when line 6 is $21,750 or more. It is not a
+line of the form."""
 
 BC479_PARTNER_EXEMPTED_FROM_INCOME_TAX_CHECKED = CountKind.declare(
     CATALOG, "bc479_partner_exempted_from_income_tax_checked", non_negative=True
 )
 """The answer of `ca-bc/bc479_partner_exempted_from_income_tax` after the check that it is 0 or 1
-(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
-
-BC479_PARTNER_DIED_IN_THE_YEAR = CountKind.declare(
-    CATALOG, "bc479_partner_died_in_the_year", non_negative=True
-)
-"""BC479 line 10 (guide 5010-PC, "Sales tax credit"): the partner must have been a resident "on
-December 31, 2025", which a partner who died during the year was not: the caller's optional
-answer, 1 for yes and 0 for no, a blank read as 0. It bars line 10 only. It is not a line of the
-form."""
-
-BC479_PARTNER_DIED_IN_THE_YEAR_CHECKED = CountKind.declare(
-    CATALOG, "bc479_partner_died_in_the_year_checked", non_negative=True
-)
-"""The answer of `ca-bc/bc479_partner_died_in_the_year` after the check that it is 0 or 1
 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
 
 BC479_PARTNER_CLAIMING_SALES_TAX_CREDIT = CountKind.declare(
@@ -1186,8 +1173,8 @@ BC479_SPOUSE_CREDIT_NOT_BARRED = CountKind.declare(
 )
 """BC479 line 10 not barred: 0 when the credit is barred for line 9
 (`ca-bc/bc479_sales_tax_credit_not_barred` is 0) or the spouse or common-law partner was not a
-resident of British Columbia on December 31, died in the year, was incarcerated or was exempted
-from income tax (the $21,750 partner bullet), else 1, from the `ca-bc/spouse_credit_exclusions`
+resident of British Columbia on December 31, or was incarcerated or exempted from income tax with
+line 6 at $21,750 or more (the partner bullet), else 1, from the `ca-bc/spouse_credit_exclusions`
 dataset. Not a line of the form."""
 
 BC479_BASIC_SALES_TAX_CREDIT_BEFORE_EXCLUSIONS_LINE_9 = AmountKind.declare(

@@ -1,6 +1,6 @@
 # Form BC479 (2025) lines 9, 10 and 44: the printed conditions that bar a credit (CRA 5010-PC). Each yes or no answer is checked
 # once (ca/yes_or_no_count, a blank read as 0, above 1 refused), then each credit counts its own answers through
-# ca/count_by_conditions: 0 when any applies, else 1. Line 10 also counts the partner's residence and death (ca-bc/spouse_credit_exclusions, which reads the sales tax credit count too). Lines 9, 10 and 44 multiply by their count. Not lines of the form.
+# ca/count_by_conditions: 0 when any applies, else 1. Line 10 also counts the partner's residence and the partner bullet's income test (ca-bc/spouse_credit_exclusions, which reads the sales tax credit count and line 6 too). Lines 9, 10 and 44 multiply by their count. Not lines of the form.
 form:
   name: ca-bc/bc479
 capabilities:
@@ -93,14 +93,6 @@ capabilities:
     produces:
       output: ca-bc/bc479_partner_exempted_from_income_tax_checked
   - name: ca/yes_or_no_count
-    title: "Spouse or common-law partner died in the year"
-    consumes:
-      count: ca-bc/bc479_partner_died_in_the_year
-    blank:
-      count: "0"
-    produces:
-      output: ca-bc/bc479_partner_died_in_the_year_checked
-  - name: ca/yes_or_no_count
     title: "Spouse or common-law partner is claiming the sales tax credit for both of you"
     consumes:
       count: ca-bc/bc479_partner_claiming_sales_tax_credit
@@ -155,10 +147,10 @@ capabilities:
     consumes:
       counts:
         - ca-bc/bc479_partner_not_resident_on_december_31_checked
-        - ca-bc/bc479_partner_died_in_the_year_checked
         - ca-bc/bc479_sales_tax_credit_not_barred
         - ca-bc/bc479_partner_incarcerated_checked
         - ca-bc/bc479_partner_exempted_from_income_tax_checked
-      amounts: []
+      amounts:
+        - ca-bc/bc479_adjusted_family_net_income_line_6
     produces:
       output: ca-bc/bc479_spouse_credit_not_barred

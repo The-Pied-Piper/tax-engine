@@ -24,7 +24,6 @@ PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
 PARTNER_INCARCERATED = "ca-bc/bc479_partner_incarcerated"
 PARTNER_EXEMPTED = "ca-bc/bc479_partner_exempted_from_income_tax"
-PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
 PARTNER_CLAIMING_RENTERS = "ca-bc/bc479_partner_claiming_renters_credit"
 ANSWERS = (
@@ -39,7 +38,6 @@ ANSWERS = (
     PARTNER_EXEMPT,
     PARTNER_INCARCERATED,
     PARTNER_EXEMPTED,
-    PARTNER_DIED,
     PARTNER_CLAIMING_SALES,
     PARTNER_CLAIMING_RENTERS,
 )
@@ -68,7 +66,6 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
         "Spouse or common-law partner exempt from income tax at the end of the year",
         "Spouse or common-law partner incarcerated",
         "Spouse or common-law partner exempted from income tax",
-        "Spouse or common-law partner died in the year",
         "Spouse or common-law partner is claiming the sales tax credit for both of you",
         "Spouse or common-law partner is claiming the renter's tax credit for both of you",
     )
@@ -128,12 +125,11 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
             "consumes": {
                 "counts": [
                     f"{PARTNER_NOT_RESIDENT}_checked",
-                    f"{PARTNER_DIED}_checked",
                     "ca-bc/bc479_sales_tax_credit_not_barred",
                     f"{PARTNER_INCARCERATED}_checked",
                     f"{PARTNER_EXEMPTED}_checked",
                 ],
-                "amounts": [],
+                "amounts": ["ca-bc/bc479_adjusted_family_net_income_line_6"],
             },
             "produces": {"output": SPOUSE_ALLOWED},
         },
