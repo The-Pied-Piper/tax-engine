@@ -1,0 +1,21 @@
+# The months before the check of Schedule K (2025) box 76, "Add boxes 74 and 75." (Revenu Quebec
+# TP-1.D.K-V (2025-12), Part B, section 2): the greater of boxes 74 and 75 added
+# (`tp1_schedule_k_box_76_months_checked.yaml`) and the 12 months that a checked line 73 enters
+# (`tp1_schedule_k_line_73_months.yaml`; guide TP-1.G-V (2025-12): "Enter '12' on line 62 or 76 of
+# Schedule K, as applicable"), through core/greater_of. Both are whole months, so nothing is
+# rounded. The months are read by the check that the situations and months agree
+# (`tp1_schedule_k_spouse_months_and_situations_agree.yaml`); box 76 itself is
+# `tp1_schedule_k_box_76.yaml`. Mirrors `tp1_schedule_k_box_62_months_entered.yaml`. Not a line of
+# the form, so it has no reference.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/greater_of
+    title: "Spouse's months checked or entered"
+    unit: core/months
+    consumes:
+      amounts:
+        - ca-qc/schedule_k_spouse_months_checked_boxes_74_75
+        - ca-qc/schedule_k_spouse_other_situations_months_line_73
+    produces:
+      output: ca-qc/schedule_k_spouse_months_before_check_box_76

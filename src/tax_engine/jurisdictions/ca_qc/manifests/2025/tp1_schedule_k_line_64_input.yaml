@@ -4,7 +4,9 @@
 # father or your spouse's mother was a member, and this plan covered the cost of medications"
 # (Revenu Quebec TP-1.D.K-V (2025-12)). Section 2 is for a filer who wishes to pay the spouse's
 # premium. The answer is a count, 1 for yes and 0 for no. A caller who gives no answer gets the
-# default 0, not covered, as for line 50 (owner ruling 19 Nov 2026).
+# default 0, not covered, as for line 50 (owner ruling 19 Nov 2026). The answer is the Yes box only:
+# the months the plan covered are the spouse month inputs (`tp1_schedule_k_spouse_months_input.yaml`),
+# not the whole year.
 form:
   name: ca-qc/tp1_schedule_k
 inputs:
