@@ -23,6 +23,15 @@ from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS
 FORM = "ca-qc/schedule_6"
 CHECKED = "ca-qc/cwb_eligible_dependant_checked_line_38100"
 SPOUSE = "ca-qc/cwb_eligible_spouse"
+CONDITIONS = (
+    "ca-qc/cwb_partner_separate_and_apart_90_days",
+    "ca-qc/cwb_partner_not_resident_throughout_year",
+    "ca-qc/cwb_partner_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_partner_confined_90_days",
+    "ca-qc/cwb_partner_exempt_from_income_tax",
+    "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
+    "ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31",
+)
 SHAPE_KEYS = ("name", "reference", "params", "consumes", "produces")
 
 
@@ -125,6 +134,7 @@ def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None
                     "ca-qc/cwb_spouse_or_common_law_partner",
                     "ca-qc/cwb_eligible_spouse_checked_line_38101",
                     "ca-qc/cwb_partner_died_on_or_before_june_30_checked",
+                    *(f"{condition}_checked" for condition in CONDITIONS),
                 ],
                 "amounts": [],
             },

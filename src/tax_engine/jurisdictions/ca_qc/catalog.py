@@ -2341,12 +2341,117 @@ CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
 """Partner died on or before June 30, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
 that it cannot be answered twice. Not a line of the form."""
 
+CWB_PARTNER_SEPARATE_AND_APART_90_DAYS = CountKind.declare(
+    CATALOG, "cwb_partner_separate_and_apart_90_days", non_negative=True
+)
+"""Separate and apart for 90 days or more including December 31, Schedule 6 (5005-S6): a condition
+of an eligible spouse ("An eligible spouse is a person who meets all of the following
+conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
+0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_SEPARATE_AND_APART_90_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_separate_and_apart_90_days_checked", non_negative=True
+)
+"""Separate and apart for 90 days or more including December 31, checked, Schedule 6 (5005-S6): the
+answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_PARTNER_NOT_RESIDENT_THROUGHOUT_YEAR = CountKind.declare(
+    CATALOG, "cwb_partner_not_resident_throughout_year", non_negative=True
+)
+"""Not a resident of Canada throughout the year, Schedule 6 (5005-S6): a condition of an eligible
+spouse ("An eligible spouse is a person who meets all of the following conditions"). 1 for yes,
+which means the spouse or common-law partner is not an eligible spouse, 0 for no, read as 0 when
+the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_not_resident_throughout_year_checked", non_negative=True
+)
+"""Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant", non_negative=True
+)
+"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6): a
+condition of an eligible spouse ("An eligible spouse is a person who meets all of the following
+conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
+0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant_checked", non_negative=True
+)
+"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
+(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
+form."""
+
+CWB_PARTNER_CONFINED_90_DAYS = CountKind.declare(
+    CATALOG, "cwb_partner_confined_90_days", non_negative=True
+)
+"""Confined to a prison or similar institution for 90 days or more, Schedule 6 (5005-S6): a
+condition of an eligible spouse ("An eligible spouse is a person who meets all of the following
+conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
+0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_CONFINED_90_DAYS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_confined_90_days_checked", non_negative=True
+)
+"""Confined to a prison or similar institution for 90 days or more, checked, Schedule 6 (5005-S6):
+the answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_PARTNER_EXEMPT_FROM_INCOME_TAX = CountKind.declare(
+    CATALOG, "cwb_partner_exempt_from_income_tax", non_negative=True
+)
+"""Exempt from income tax in Canada (diplomat or family member), Schedule 6 (5005-S6): a condition
+of an eligible spouse ("An eligible spouse is a person who meets all of the following
+conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
+0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_EXEMPT_FROM_INCOME_TAX_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_exempt_from_income_tax_checked", non_negative=True
+)
+"""Exempt from income tax in Canada (diplomat or family member), checked, Schedule 6 (5005-S6): the
+answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_PARTNER_DIED_AFTER_JUNE_30_NOT_COHABITING_ON_DATE_OF_DEATH = CountKind.declare(
+    CATALOG, "cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death", non_negative=True
+)
+"""Died after June 30 and not cohabiting on the date of death, Schedule 6 (5005-S6): a condition of
+an eligible spouse ("An eligible spouse is a person who meets all of the following conditions").
+1 for yes, which means the spouse or common-law partner is not an eligible spouse, 0 for no, read
+as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_DIED_AFTER_JUNE_30_NOT_COHABITING_ON_DATE_OF_DEATH_CHECKED = CountKind.declare(
+    CATALOG,
+    "cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked",
+    non_negative=True,
+)
+"""Died after June 30 and not cohabiting on the date of death, checked, Schedule 6 (5005-S6): the
+answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_PARTNER_DIED_AFTER_JUNE_30_OTHER_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_partner_died_after_june_30_other_partner_on_december_31", non_negative=True
+)
+"""Died after June 30 and you had another partner on December 31, Schedule 6 (5005-S6): a condition
+of an eligible spouse ("An eligible spouse is a person who meets all of the following
+conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
+0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_PARTNER_DIED_AFTER_JUNE_30_OTHER_PARTNER_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG,
+    "cwb_partner_died_after_june_30_other_partner_on_december_31_checked",
+    non_negative=True,
+)
+"""Died after June 30 and you had another partner on December 31, checked, Schedule 6 (5005-S6): the
+answer, refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
 spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
 (`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
 (`ca-qc/cwb_eligible_spouse_checked_line_38101`) and no death on or before June 30
-(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`), else 0, never blank. Lines 17, 19, 21 and
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`) and no failed condition among the remaining
+printed ones (`ca-qc/cwb_partner_separate_and_apart_90_days_checked` and the six
+others declared above), else 0, never blank. Lines 17, 19, 21 and
 24 choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
