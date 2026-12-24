@@ -19,6 +19,7 @@ The count is 0 when any applies and 1 when none does. It is a count, so nothing 
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -125,7 +126,7 @@ def test_each_answer_bars_as_printed_and_all_clear_gives_1(
     capability = CountByConditions(
         SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (INCOME,), ALLOWED
     )
-    given = (
+    given: tuple[Artifact[Any], ...] = (
         *(
             Artifact(kind, value)
             for kind, value in zip(

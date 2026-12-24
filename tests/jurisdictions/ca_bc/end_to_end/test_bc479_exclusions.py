@@ -146,7 +146,7 @@ def test_a_yes_answer_bars_the_credits_it_is_printed_for(
 
 @pytest.mark.parametrize("year", [2025, 2026])
 @pytest.mark.parametrize("answer", [PARTNER_INCARCERATED, PARTNER_EXEMPTED])
-@pytest.mark.parametrize(("income", "line_10"), [("20000", "75.00"), ("25000", "0.00")])
+@pytest.mark.parametrize(("income", "line_10"), [("21934.33", "75.00"), ("21934.34", "0.00")])
 def test_a_partner_incarcerated_or_exempted_bars_line_10_at_afni_21750_or_more(
     year: int, answer: str, income: str, line_10: str
 ) -> None:
