@@ -57,6 +57,8 @@ LINE_PARTS = [
     BC_PARTS / "bc479_line_40.yaml",
     BC_PARTS / "bc479_line_41.yaml",
     BC_PARTS / "bc479_line_43.yaml",
+    BC_PARTS / "bc479_exclusions_input.yaml",
+    BC_PARTS / "bc479_exclusions_check.yaml",
     BC_PARTS / "bc479_line_44.yaml",
 ]
 T1_PARTS = form_part_names("t1_taxable_income", "t1_employment_income")
@@ -73,6 +75,7 @@ FORM_TEXT = dedent(f"""\
       name: {FORM}
       required: true
       exports:
+        - ca-bc/bc479_spouse_credit_not_barred
         - {LINE_44}
         - {LINE_6}
     capabilities: []

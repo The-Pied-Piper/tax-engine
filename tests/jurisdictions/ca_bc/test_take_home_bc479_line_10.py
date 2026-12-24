@@ -43,6 +43,8 @@ BC_PARTS = Path(tax_engine.jurisdictions.ca_bc.__file__).parent / "manifests" / 
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
     BC_PARTS / "bc479_spouse_or_common_law_partner.yaml",
+    BC_PARTS / "bc479_exclusions_input.yaml",
+    BC_PARTS / "bc479_exclusions_check.yaml",
     BC_PARTS / "bc479_line_10.yaml",
 )
 HEADER = dedent("""\
@@ -57,6 +59,7 @@ FORM = dedent("""\
       name: ca-bc/bc479
       required: true
       exports:
+        - ca-bc/bc479_renters_credit_not_barred
         - ca-bc/bc479_spouse_credit_line_10
     """)
 
@@ -99,6 +102,7 @@ def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> Non
     part = yaml.safe_load((BC_PARTS / "bc479_line_10.yaml").read_text(encoding="utf-8"))
     claim = "ca-bc/bc479_spouse_credit_claim_line_10"
     count = "ca-bc/bc479_spouse_or_common_law_partner"
+    before = "ca-bc/bc479_spouse_credit_before_exclusions_line_10"
     assert part["capabilities"] == [
         {
             "name": "core/credit_amount",
@@ -109,14 +113,23 @@ def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> Non
         },
         {
             "name": "core/times_count",
-            "title": "Additional credit for your spouse or common-law partner",
-            "reference": "10",
+            "title": "Additional credit for a spouse or common-law partner before the conditions "
+            "that bar it",
             "unit": "ca/cad",
             "params": {"rounding": "ca-bc/cent_rounding"},
             "consumes": {
                 "amount": claim,
                 "count": count,
             },
+            "produces": {"output": before},
+        },
+        {
+            "name": "core/times_count",
+            "title": "Additional credit for your spouse or common-law partner",
+            "reference": "10",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-bc/cent_rounding"},
+            "consumes": {"amount": before, "count": "ca-bc/bc479_spouse_credit_not_barred"},
             "produces": {"output": "ca-bc/bc479_spouse_credit_line_10"},
         },
     ]
