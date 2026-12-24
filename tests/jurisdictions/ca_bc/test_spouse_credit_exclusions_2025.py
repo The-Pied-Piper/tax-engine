@@ -58,17 +58,20 @@ def _condition(text: str, position: int, than: int) -> Condition:
     )
 
 
-def _income_test(text: str, position: int) -> Condition:
+def _partner_bullet(text: str) -> Condition:
+    answered = ConditionPart(
+        (
+            ConditionTest("count", 3, "equal_to", D(1), None),
+            ConditionTest("count", 4, "equal_to", D(1), None),
+        )
+    )
     at_or_above = ConditionPart(
         (
             ConditionTest("amount", 1, "more_than", D(21750), None),
             ConditionTest("amount", 1, "equal_to", D(21750), None),
         )
     )
-    return Condition(
-        text,
-        (ConditionPart((ConditionTest("count", position, "equal_to", D(1), None),)), at_or_above),
-    )
+    return Condition(text, (answered, at_or_above))
 
 
 def test_the_count_is_0_when_the_partner_is_not_a_resident_or_the_credit_is_barred() -> None:
@@ -85,15 +88,9 @@ def test_the_count_is_0_when_the_partner_is_not_a_resident_or_the_credit_is_barr
             _condition(
                 "Sales tax credit barred for you or your spouse or common-law partner", 2, 0
             ),
-            _income_test(
-                "Spouse or common-law partner incarcerated and adjusted family net income "
-                "$21,750 or more",
-                3,
-            ),
-            _income_test(
-                "Spouse or common-law partner exempted from income tax and adjusted family net "
-                "income $21,750 or more",
-                4,
+            _partner_bullet(
+                "Spouse or common-law partner incarcerated or exempted from income tax and "
+                "adjusted family net income $21,750 or more"
             ),
         ),
     )

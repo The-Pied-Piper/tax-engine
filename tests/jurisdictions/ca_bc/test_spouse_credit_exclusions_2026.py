@@ -26,13 +26,14 @@ DERIVATION_HEADER = (
 )
 
 
-def _income_condition(text: str, position: str) -> dict[str, Any]:
+def _partner_bullet(text: str) -> dict[str, Any]:
     return {
         "text": text,
         "parts": [
             {
                 "tests": [
-                    {"reads": "count", "position": position, "relation": "equal_to", "than": "1"}
+                    {"reads": "count", "position": "3", "relation": "equal_to", "than": "1"},
+                    {"reads": "count", "position": "4", "relation": "equal_to", "than": "1"},
                 ]
             },
             {
@@ -74,15 +75,9 @@ EXPECTED: dict[str, Any] = {
                 }
             ],
         },
-        _income_condition(
-            "Spouse or common-law partner incarcerated and adjusted family net income $21,750 "
-            "or more",
-            "3",
-        ),
-        _income_condition(
-            "Spouse or common-law partner exempted from income tax and adjusted family net "
-            "income $21,750 or more",
-            "4",
+        _partner_bullet(
+            "Spouse or common-law partner incarcerated or exempted from income tax and "
+            "adjusted family net income $21,750 or more"
         ),
     ],
 }

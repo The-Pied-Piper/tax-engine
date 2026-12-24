@@ -3,11 +3,11 @@
 # spouse or common-law partner (line 10), your spouse or common-law partner must have been a resident of British Columbia on
 # December 31, 2025". The second condition reads the count of `ca-bc/sales_tax_credit_exclusions` (1 when none of its conditions
 # applies), so what bars line 9 bars line 10; a partner who was confined or exempt at the end of the year bars the sales tax credit
-# (and so this count), see `ca-bc/sales_tax_credit_exclusions`. The third and fourth are the partner bullet of the guide ("a spouse or
+# (and so this count), see `ca-bc/sales_tax_credit_exclusions`. The third is the partner bullet of the guide ("a spouse or
 # common-law partner on December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted from income
-# tax, and your adjusted family net income was $21,750 or more"): the partner answer AND the adjusted family net income (BC479 line 6,
+# tax, and your adjusted family net income was $21,750 or more"): either partner answer (incarcerated, exempted) AND the adjusted family net income (BC479 line 6,
 # amount 1) at the printed $21,750 or more (more than it, or equal to it), so below it they do not bar the credit. The guide prints no
-# sentence barring a partner who died in the year for line 10, so there is no such condition. One condition each; the count is 0 when
+# sentence barring a partner who died in the year for line 10, so there is no such condition. One condition for the bullet (either answer, and the income test); the count is 0 when
 # any applies and 1 when none does. It is a count, so nothing is rounded.
 family: ca-bc/spouse_credit_exclusions
 tax_year: 2025
@@ -25,16 +25,10 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "2", relation: equal_to, than: "0"}
-  - text: Spouse or common-law partner incarcerated and adjusted family net income $21,750 or more
+  - text: Spouse or common-law partner incarcerated or exempted from income tax and adjusted family net income $21,750 or more
     parts:
       - tests:
           - {reads: count, position: "3", relation: equal_to, than: "1"}
-      - tests:
-          - {reads: amount, position: "1", relation: more_than, than: "21750"}
-          - {reads: amount, position: "1", relation: equal_to, than: "21750"}
-  - text: Spouse or common-law partner exempted from income tax and adjusted family net income $21,750 or more
-    parts:
-      - tests:
           - {reads: count, position: "4", relation: equal_to, than: "1"}
       - tests:
           - {reads: amount, position: "1", relation: more_than, than: "21750"}
