@@ -1,0 +1,17 @@
+# Schedule K (2025) Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "check YES for each applicable situation and check the month(s) for which the situation(s) applied to you (for at least one day)". The count of whether
+# the situations and months agree (`tp1_schedule_k_months_and_situations_agree.yaml`) may not fall
+# under the minimum of 1 (`ca-qc/schedule_k_months_and_situations_minimum`): a 0, a situation with no
+# month or a month with no situation, is refused with an error before box 62
+# (`tp1_schedule_k_box_62.yaml`), which counts the months only when this check passes. Not a line of
+# the form.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/count_at_least_figure
+    title: "Situations and months checked agree, checked"
+    params:
+      minimum: ca-qc/schedule_k_months_and_situations_minimum
+    consumes:
+      count: ca-qc/schedule_k_months_and_situations_agree
+    produces:
+      output: ca-qc/schedule_k_months_and_situations_agree_checked

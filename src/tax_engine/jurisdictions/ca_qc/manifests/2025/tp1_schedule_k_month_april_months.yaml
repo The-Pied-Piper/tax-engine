@@ -1,0 +1,18 @@
+# Schedule K (2025) Part B, section 1, Month(s): April (Revenu Quebec TP-1.D.K-V (2025-12)):
+# "check the month(s) for which the situation(s) applied to you (for at least one day). Do not check
+# the same month more than once." The form prints no table: the month checked counts as one month
+# in boxes 60 and 61. ca/amount_by_count turns the checked count (1 or 0) into a figure of months
+# from the `ca-qc/schedule_k_month_months` dataset (0 gives 0, 1 gives 1), so the boxes add figures
+# in months, not counts.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/amount_by_count
+    title: April
+    unit: core/months
+    params:
+      table: ca-qc/schedule_k_month_months
+    consumes:
+      count: ca-qc/schedule_k_month_april_checked
+    produces:
+      output: ca-qc/schedule_k_month_april_months
