@@ -53,6 +53,8 @@ LINE_PART = BC_PARTS / "bc479_line_11.yaml"
 PARTS = (
     *form_parts("t1_lines_copied_by_provinces"),
     BC_PARTS / "bc479_spouse_or_common_law_partner.yaml",
+    BC_PARTS / "bc479_exclusions_input.yaml",
+    BC_PARTS / "bc479_exclusions_check.yaml",
     BC_PARTS / "bc479_line_9.yaml",
     BC_PARTS / "bc479_line_10.yaml",
     LINE_PART,
@@ -70,6 +72,7 @@ FORM = dedent("""\
       name: ca-bc/bc479
       required: true
       exports:
+        - ca-bc/bc479_renters_credit_not_barred
         - ca-bc/bc479_credit_before_reduction_line_11
     """)
 
