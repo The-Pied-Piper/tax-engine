@@ -25,7 +25,11 @@ from pathlib import Path
 import pytest
 import yaml
 
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_nu.catalog import (
     NU479_COST_OF_LIVING_SUPPLEMENT_LINE_13,
     NU479_SINGLE_PARENT,
@@ -145,6 +149,14 @@ def test_the_single_parent_count_is_a_registered_non_negative_count_kind() -> No
 
 
 def test_a_t1_parent_answer_alone_is_no_single_parent(tmp_path: Path) -> None:
-    result = s.sheet(tmp_path, "80000", custody=None, partner=0, exports=s.ALL_LINES)
+    kinds = nunavut_kinds()
+    given = [
+        Artifact(EMPLOYMENT_INCOME, D("80000")),
+        Artifact(kinds.kind("ca/parent_of_a_child"), 1),
+        Artifact(kinds.kind(s.T1_PARTNER), 0),
+    ]
+    (result,) = s.service(tmp_path).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given))
+    )[s.FORM_NAME]
 
     assert s.figure(result, s.LINE_13) == D("0.00")

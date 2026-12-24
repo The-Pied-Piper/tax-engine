@@ -9,6 +9,7 @@ form:
 inputs:
   - name: ca-nu/nu479_custody_of_a_child
     title: "Custody of a child at least 50% of the time who is under 18, or 18 or older and dependent on you due to an impairment (1 for yes, 0 for no)"
+    reference: "13"
     required: false
     default: null
     basis: 'Guide 5014-PC, Cost of living supplement for single parents: "You have custody of a child, for at least 50% of the time, who is under 18 years of age, or who is 18 years of age or older and is dependent on you due to a mental or physical impairment"'

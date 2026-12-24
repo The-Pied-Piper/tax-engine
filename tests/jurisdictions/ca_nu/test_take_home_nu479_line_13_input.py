@@ -28,6 +28,16 @@ from tests.jurisdictions.ca_nu.support import (
 from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
+TITLE = (
+    "Custody of a child at least 50% of the time who is under 18, or 18 or older and dependent on "
+    "you due to an impairment (1 for yes, 0 for no)"
+)
+BASIS = (
+    "Guide 5014-PC, Cost of living supplement for single parents: "
+    '"You have custody of a child, for at least 50% of the time, who is under 18 years of age, or '
+    "who is 18 years of age or older and is dependent on you due to a mental or physical "
+    'impairment"'
+)
 PART = s.NU_PARTS / "nu479_line_13_input.yaml"
 FORM = """\
 form:
@@ -55,8 +65,9 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     assert list(inputs_of(manifest)) == [s.CUSTODY_INPUT]
     declaration = input_named(manifest, s.CUSTODY_INPUT)
     assert not declaration.required
-    assert declaration.basis is not None
-    assert "custody of a child, for at least 50% of the time" in declaration.basis
+    assert declaration.reference == "13"
+    assert declaration.title == TITLE
+    assert declaration.basis == BASIS
 
 
 def test_a_request_that_leaves_the_answer_out_is_read_as_blank(tmp_path: Path) -> None:
