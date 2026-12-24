@@ -19,6 +19,18 @@ from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
 
 FILE = "mb479_line_12.yaml"
+# Line 9 reads line 7's one claim per couple answer, which line 7 and the lines it reads also use.
+LINE_7_PARTS = (
+    "mb479_lines_20_21_24_inputs.yaml",
+    "mb479_line_22.yaml",
+    "mb479_line_23.yaml",
+    "mb479_line_24.yaml",
+    "mb479_line_25.yaml",
+    "mb479_line_26.yaml",
+    "mb479_line_28.yaml",
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
+)
 OUTPUT = "ca-mb/mb479_spouse_credits_line_12"
 LINE_9 = "ca-mb/mb479_basic_credit_spouse_line_9"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
@@ -34,8 +46,14 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
         OUTPUT,
         extra_parts=(
             *form_parts("t1_lines_copied_by_provinces"),
+            *(MB_PARTS / name for name in LINE_7_PARTS),
+            MB_PARTS / "mb479_line_9_inputs.yaml",
             MB_PARTS / "mb479_line_9.yaml",
             MB_PARTS / "mb479_line_12_inputs.yaml",
+        ),
+        outputs=(
+            "ca-mb/mb479_basic_credit_line_7",
+            "ca-mb/mb479_homeowners_affordability_credit_line_28",
         ),
         part_inputs=given,
         form_name="ca-mb/mb479",

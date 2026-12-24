@@ -22,18 +22,22 @@ from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.registrations import artifact_kinds
 
 D = Decimal
 MANITOBA = JurisdictionCode("CA-MB")
 
 
-def _mb479(salary: str, spouse: int | None = None, **given: str) -> Worksheet:
+def _mb479(
+    salary: str, spouse: int | None = None, answers: dict[str, int] | None = None, **given: str
+) -> Worksheet:
+    """The MB479 sheet; `answers` gives the optional yes or no answers by identifier."""
     inputs = {
         "line_10": mb.MB479_AGE_CREDIT_SPOUSE_LINE_10,
         "line_11": mb.MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
@@ -42,6 +46,10 @@ def _mb479(salary: str, spouse: int | None = None, **given: str) -> Worksheet:
     artifacts += [Artifact(inputs[name], D(value)) for name, value in given.items()]
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+    for identifier, answer in (answers or {}).items():
+        kind = artifact_kinds().kind(identifier)
+        assert isinstance(kind, CountKind)
+        artifacts.append(Artifact(kind, answer))
     (sheet,) = build_tax_computation().compute(
         TaxCalculationRequest(MANITOBA, 2025, tuple(artifacts))
     )["ca-mb/mb479"]
@@ -89,3 +97,20 @@ def test_a_spouse_answer_adds_the_195_of_line_9_to_the_manitoba_credits_of_line_
     # 195.00 less 99.35 = 95.65 alone, and 390.00 less 99.35 = 290.65 with the spouse answer.
     assert _value(_mb479("10000"), mb.MB479_MANITOBA_CREDITS_LINE_81) == D("95.65")
     assert _value(_mb479("10000", spouse=1), mb.MB479_MANITOBA_CREDITS_LINE_81) == D("290.65")
+
+
+def test_a_yes_to_the_spouse_confined_answer_takes_line_9_away() -> None:
+    sheet = _mb479(
+        "70000", spouse=1, answers={"ca-mb/mb479_spouse_confined_to_institution_line_9": 1}
+    )
+
+    assert _value(sheet, mb.MB479_BASIC_CREDIT_SPOUSE_LINE_9) == D("0.00")
+    # Line 7 is not affected: the guide bars the credit for the spouse only.
+    assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("195.00")
+
+
+def test_a_yes_to_the_partner_claiming_for_both_answer_takes_lines_7_and_9_away() -> None:
+    sheet = _mb479("70000", spouse=1, answers={"ca-mb/mb479_spouse_claiming_credit_line_7": 1})
+
+    assert _value(sheet, mb.MB479_BASIC_CREDIT_SPOUSE_LINE_9) == D("0.00")
+    assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("0.00")

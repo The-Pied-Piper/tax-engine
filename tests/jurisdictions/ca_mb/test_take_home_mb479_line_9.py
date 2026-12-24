@@ -30,7 +30,7 @@ def _load(name: str) -> dict[str, Any]:
     return part
 
 
-def test_line_9_is_the_answer_the_claim_and_the_product() -> None:
+def test_line_9_is_the_answer_the_checks_the_exclusions_the_claim_and_the_product() -> None:
     part = _load("mb479_line_9.yaml")
 
     assert part["form"] == {"name": "ca-mb/mb479"}
@@ -43,6 +43,35 @@ def test_line_9_is_the_answer_the_claim_and_the_product() -> None:
                 "spouse_or_common_law_partner_on_december_31_checked"
             },
             "produces": {"output": "ca-mb/mb479_spouse_or_common_law_partner"},
+        },
+        {
+            "name": "ca/yes_or_no_count",
+            "title": "Spouse or common-law partner confined to a prison or a similar institution",
+            "consumes": {"count": "ca-mb/mb479_spouse_confined_to_institution_line_9"},
+            "blank": {"count": "0"},
+            "produces": {"output": "ca-mb/mb479_spouse_confined_to_institution_line_9_checked"},
+        },
+        {
+            "name": "ca/yes_or_no_count",
+            "title": "Spouse or common-law partner claiming this credit for both of you",
+            "consumes": {"count": "ca-mb/mb479_spouse_claiming_credit_line_7"},
+            "blank": {"count": "0"},
+            "produces": {"output": "ca-mb/mb479_spouse_claiming_credit_line_9_checked"},
+        },
+        {
+            "name": "ca/count_by_conditions",
+            "title": "Multiplier that is 0 when the spouse or common-law partner credit cannot be "
+            "claimed",
+            "params": {"conditions": "ca-mb/basic_credit_spouse_exclusions"},
+            "consumes": {
+                "counts": [
+                    "ca-mb/mb479_spouse_confined_to_institution_line_9_checked",
+                    "ca-mb/mb479_spouse_claiming_credit_line_9_checked",
+                    "ca-mb/mb479_spouse_or_common_law_partner",
+                ],
+                "amounts": [],
+            },
+            "produces": {"output": "ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9"},
         },
         {
             "name": "core/credit_amount",
@@ -59,7 +88,7 @@ def test_line_9_is_the_answer_the_claim_and_the_product() -> None:
             "params": {"rounding": "ca-mb/cent_rounding"},
             "consumes": {
                 "amount": "ca-mb/mb479_basic_credit_spouse_claim_line_9",
-                "count": "ca-mb/mb479_spouse_or_common_law_partner",
+                "count": "ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9",
             },
             "produces": {"output": "ca-mb/mb479_basic_credit_spouse_line_9"},
         },

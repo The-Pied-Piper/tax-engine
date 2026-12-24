@@ -2,12 +2,20 @@
 # Claim $195". Guide 5007-PC: "Claim $195 if you had a spouse or common-law partner at the end of
 # the year." The T1's yes or no answer to "spouse or common-law partner at the end of the year"
 # (`ca/spouse_or_common_law_partner_on_december_31`, one answer for every form that asks) says
-# whether they did. Built as line 13 is, three steps:
+# whether they did. The guide also prints "You cannot claim the personal tax credit for a spouse or common-law
+# partner who was confined to a prison or a similar institution at the end of the year and was there for six months
+# or more during the year" (an optional answer, mb479_line_9_inputs.yaml), and "You and your spouse or common-law
+# partner need to decide who will claim this credit for both of you. Only one of you must claim this amount" (line
+# 7's answer, which bars both lines). Built as line 7 is, five steps:
 # 1. core/first_record_count: the T1's checked answer, 1 or 0 (a blank answer is read as 0 there, so
 #    it is never blank; not a line of this form).
-# 2. core/credit_amount: the printed 195.00, the `ca-mb/basic_credit_spouse_line_9` dataset; not a
+# 2. ca/yes_or_no_count, once for each of the two answers: a blank read as 0, a count above 1 refused (not lines of
+#    the form).
+# 3. ca/count_by_conditions: 0 when the partner was confined, the partner is claiming the credit for both of you,
+#    or step 1 gave 0, else 1; the `ca-mb/basic_credit_spouse_exclusions` dataset (not a line of the form).
+# 4. core/credit_amount: the printed 195.00, the `ca-mb/basic_credit_spouse_line_9` dataset; not a
 #    line of the form.
-# 3. core/times_count: that claim times the count of step 1 is line 9, never blank. Line 12 adds it.
+# 5. core/times_count: that claim times the count of step 3 is line 9, never blank. Line 12 adds it.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -17,6 +25,34 @@ capabilities:
       records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
     produces:
       output: ca-mb/mb479_spouse_or_common_law_partner
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner confined to a prison or a similar institution"
+    consumes:
+      count: ca-mb/mb479_spouse_confined_to_institution_line_9
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_spouse_confined_to_institution_line_9_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner claiming this credit for both of you"
+    consumes:
+      count: ca-mb/mb479_spouse_claiming_credit_line_7
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_spouse_claiming_credit_line_9_checked
+  - name: ca/count_by_conditions
+    title: "Multiplier that is 0 when the spouse or common-law partner credit cannot be claimed"
+    params:
+      conditions: ca-mb/basic_credit_spouse_exclusions
+    consumes:
+      counts:
+        - ca-mb/mb479_spouse_confined_to_institution_line_9_checked
+        - ca-mb/mb479_spouse_claiming_credit_line_9_checked
+        - ca-mb/mb479_spouse_or_common_law_partner
+      amounts: []
+    produces:
+      output: ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9
   - name: core/credit_amount
     title: "Basic credit for spouse or common-law partner claim"
     unit: ca/cad
@@ -32,6 +68,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_basic_credit_spouse_claim_line_9
-      count: ca-mb/mb479_spouse_or_common_law_partner
+      count: ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9
     produces:
       output: ca-mb/mb479_basic_credit_spouse_line_9
