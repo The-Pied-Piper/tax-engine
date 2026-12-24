@@ -110,9 +110,23 @@ NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
 """Had a spouse or common-law partner on December 31: the T1's checked answer, 1 or 0, a blank read
 as 0. Not a printed line."""
 
+NU479_SINGLE_AT_ANY_TIME = CountKind.declare(CATALOG, "nu479_single_at_any_time", non_negative=True)
+"""Was single at any time in 2025, Form NU479 Line 13 and guide 5014-PC "Cost of living supplement
+for single parents" ("at any time in 2025, you met all of the following conditions: You are not
+married or living in a common-law partnership, or ... living apart due to a breakdown"): the answer,
+1 for yes and 0 for no, a blank read as 0 so that the partner answer alone decides. Not a printed
+line."""
+
+NU479_SINGLE_AT_ANY_TIME_CHECKED = CountKind.declare(
+    CATALOG, "nu479_single_at_any_time_checked", non_negative=True
+)
+"""Was single at any time in 2025, checked: `ca-nu/nu479_single_at_any_time` after the check that it
+is 0 or 1, a blank read as 0. Not a printed line."""
+
 NU479_SINGLE_PARENT = CountKind.declare(CATALOG, "nu479_single_parent", non_negative=True)
-"""Was a single parent, as guide 5014-PC puts it: 1 when the custody answer is yes and the T1's
-partner answer is not yes, else 0. Line 13 multiplies by it. Not a printed line."""
+"""Was a single parent, as guide 5014-PC puts it: 1 when the custody answer is yes and either the
+T1's partner answer is not yes or the single at any time answer is yes, else 0. Line 13 multiplies
+by it. Not a printed line."""
 
 NU479_SUPPLEMENT_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "nu479_supplement_before_maximum", non_negative=True

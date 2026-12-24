@@ -41,6 +41,7 @@ def test_a_blank_line_25600_prints_a_left_blank_row_and_given_lines_print_none(
             t1_25000="735",
             t1_25600="500",
             custody=0,
+            single=0,
         ).trace
     )
 

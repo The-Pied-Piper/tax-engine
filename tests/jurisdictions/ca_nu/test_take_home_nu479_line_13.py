@@ -27,6 +27,7 @@ import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
@@ -76,6 +77,25 @@ def test_line_13_is_claimed_only_with_a_custody_answer_of_yes_and_a_partner_answ
     assert str(value) == ("255.12" if single else "0.00")
 
 
+@pytest.mark.parametrize(
+    ("partner", "single", "claimed"),
+    [(1, 1, True), (1, 0, False), (1, None, False), (0, 1, True), (0, 0, True), (None, 1, True)],
+)
+def test_line_13_is_claimed_for_a_filer_with_a_partner_on_december_31_who_was_single_earlier(
+    tmp_path: Path, partner: int | None, single: int | None, claimed: bool
+) -> None:
+    result = s.sheet(
+        tmp_path, "80000", custody=1, partner=partner, single=single, exports=s.ALL_LINES
+    )
+
+    assert s.figure(result, s.LINE_13) == (D("255.12") if claimed else D("0.00"))
+
+
+def test_a_single_at_any_time_answer_above_1_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        s.sheet(tmp_path, "80000", custody=1, partner=1, single=2, exports=s.ALL_LINES)
+
+
 def test_the_part_is_the_two_answers_the_count_the_rate_the_cap_and_the_product() -> None:
     part = yaml.safe_load((s.NU_PARTS / "nu479_line_13.yaml").read_text(encoding="utf-8"))
 
@@ -98,10 +118,20 @@ def test_the_part_is_the_two_answers_the_count_the_rate_the_cap_and_the_product(
             "produces": {"output": s.PARTNER},
         },
         {
+            "name": "ca/yes_or_no_count",
+            "title": "Was single at any time in 2025",
+            "consumes": {"count": s.SINGLE_AT_ANY_TIME},
+            "blank": {"count": "0"},
+            "produces": {"output": s.SINGLE_AT_ANY_TIME_CHECKED},
+        },
+        {
             "name": "ca/count_by_conditions",
             "title": "Was a single parent",
             "params": {"conditions": s.SINGLE_PARENT_CONDITIONS},
-            "consumes": {"counts": [s.CUSTODY, s.PARTNER], "amounts": []},
+            "consumes": {
+                "counts": [s.CUSTODY, s.PARTNER, s.SINGLE_AT_ANY_TIME_CHECKED],
+                "amounts": [],
+            },
             "produces": {"output": s.SINGLE_PARENT},
         },
         {
