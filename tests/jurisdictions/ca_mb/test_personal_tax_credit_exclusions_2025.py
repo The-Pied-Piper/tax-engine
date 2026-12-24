@@ -8,11 +8,11 @@ during the year / Your spouse or common-law partner is claiming a transfer of pa
 age amount or your disability amount on their Schedule MB(S2) / Another person is claiming a
 transfer of part or all of your disability amount on line 58480 of their Form MB428".
 
-The dataset holds six conditions, each on a count: the four answers in the guide's order (counts 1
-to 4, equal to 1 for yes), the residency answer (count 5, equal to 1 for not a resident) and the
-count of whether the filer can claim at all under the age and homeowners conditions (count 6, equal
-to 0 for no). The count is 0 when any applies and 1 when none
-does. It is a count, so nothing is rounded.
+The dataset holds seven conditions, each on a count: the four answers in the guide's order (counts 1
+to 4, equal to 1 for yes), the residency answer (count 5, equal to 1 for not a resident), the one
+claim per couple answer (count 6, equal to 1 for yes) and the count of whether the filer can claim
+at all under the age and homeowners conditions (count 7, equal to 0 for no). The count is 0 when
+any applies and 1 when none does. It is a count, so nothing is rounded.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ CAN_CLAIM = CountKind("ex/can_claim")
 RESULT = CountKind("ex/not_excluded")
 
 
-def test_2025_conditions_are_the_five_answers_and_no_claim_and_give_0_when_any_applies() -> None:
+def test_2025_conditions_are_the_six_answers_and_no_claim_and_give_0_when_any_applies() -> None:
     data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.values == ConditionList(

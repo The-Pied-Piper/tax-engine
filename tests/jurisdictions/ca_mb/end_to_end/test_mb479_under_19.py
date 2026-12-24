@@ -10,7 +10,7 @@ your 2025 return". A filer under 19 with no spouse and no child has no basic cre
 homeowners condition holds: a filer aged 16 to 18 with school tax paid on a principal residence
 (MB479 line 20 and days at the address on line 24, so line 26 above 0) has the basic credit of
 195.00 on line 7; under 16 does not (the guide's homeowners credit needs "You were 16 years of age
-or older at the end of the year"), and a yes to any of the five
+or older at the end of the year"), and a yes to any of the six
 non-qualifying conditions of the guide (the optional answers of line 7) takes it away.
 A filer 19 or
 older (born 1980) is unchanged,

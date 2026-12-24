@@ -192,13 +192,13 @@ def test_line_7_is_zero_for_a_filer_under_19_who_answers_no_to_both(tmp_path: Pa
 
 
 @pytest.mark.parametrize("answer", ANSWERS)
-def test_line_7_is_zero_when_one_of_the_five_conditions_is_answered_yes(
+def test_line_7_is_zero_when_one_of_the_six_conditions_is_answered_yes(
     tmp_path: Path, answer: str
 ) -> None:
     assert _line_7(tmp_path, "10000", 1980, answers={answer: 1}) == D("0.00")
 
 
-def test_line_7_is_the_printed_claim_when_all_five_answers_are_no(tmp_path: Path) -> None:
+def test_line_7_is_the_printed_claim_when_all_six_answers_are_no(tmp_path: Path) -> None:
     assert _line_7(tmp_path, "10000", 1980, answers=dict.fromkeys(ANSWERS, 0)) == D("195.00")
 
 

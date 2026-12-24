@@ -214,8 +214,8 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
 
     # Three inputs of line 17, line 16 of MB428 read as 0.00 by line 13, and three more of the
     # lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22 sum, line 21
-    # in the line 28 subtraction), and the five answers of line 7's non-qualifying conditions.
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 12
+    # in the line 28 subtraction), and the six answers of line 7's non-qualifying conditions.
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 13
 
 
 @pytest.mark.parametrize(
@@ -246,7 +246,7 @@ def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> No
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 11
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 12
 
 
 def _part() -> dict[str, Any]:
