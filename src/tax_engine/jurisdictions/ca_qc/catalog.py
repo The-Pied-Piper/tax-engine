@@ -1418,12 +1418,20 @@ SCHEDULE_K_SPOUSE_MONTHS_CHECKED_BOXES_74_75 = AmountKind.declare(
 """Months checked in boxes 74 and 75, Schedule K section 2: boxes 74 and 75 added, in months
 (`tp1_schedule_k_box_76_months_checked.yaml`)."""
 
+SCHEDULE_K_SPOUSE_OTHER_SITUATIONS_WITHOUT_MONTHS_LINE_73 = CountKind.declare(
+    CATALOG, "schedule_k_spouse_other_situations_without_months_line_73", non_negative=True
+)
+"""Line 73 checked with no month checked, Schedule K section 2: 1 when line 73 is checked and
+boxes 74 and 75 are 0, 0 otherwise
+(`ca-qc/schedule_k_spouse_other_situations_without_months_conditions`); only then does line 73
+enter the 12 months. Not a line of the form."""
+
 SCHEDULE_K_SPOUSE_OTHER_SITUATIONS_MONTHS_LINE_73 = AmountKind.declare(
     CATALOG, "schedule_k_spouse_other_situations_months_line_73", non_negative=True
 )
 """Months entered for line 73, Schedule K section 2: the 12 months of the year when line 73 is
-checked, 0 when not (guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)":
-"Enter '12' on line 62 or 76 of Schedule K, as applicable")."""
+checked and no month is, 0 otherwise (guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73
+of Schedule K)": "Enter '12' on line 62 or 76 of Schedule K, as applicable")."""
 
 SCHEDULE_K_SPOUSE_MONTHS_BEFORE_CHECK_BOX_76 = AmountKind.declare(
     CATALOG, "schedule_k_spouse_months_before_check_box_76", non_negative=True

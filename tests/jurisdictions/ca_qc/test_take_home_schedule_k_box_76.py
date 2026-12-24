@@ -3,10 +3,12 @@
 Form text (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 2): "check YES for each
 applicable situation and check the month(s) for which the situation(s) applied to your spouse (for
 at least one day)" and "Add boxes 74 and 75. = 76". The months before the check are the greater of
-boxes 74 and 75 added (`core/sum`) and the 12 months a checked line 73 enters (guide TP-1.G-V
-(2025-12), "Other situations (lines 59 and 73 of Schedule K)": "Enter '12' on line 62 or 76 of
-Schedule K, as applicable"); box 76 is those months once the spouse's situations and months are
-found to agree. The months are hand-counted, not printed.
+boxes 74 and 75 added (`core/sum`) and the 12 months a checked line 73 enters when no month is
+checked (guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)": "Enter '12'
+on line 62 or 76 of Schedule K, as applicable"; "Your spouse died in 2025": "Check box 73 in
+section 2 of Part B of Schedule K and the month(s) following the month of death"); box 76 is
+those months once the spouse's situations and months are found to agree. The months are
+hand-counted, not printed.
 
 The real parts of lines 64 to 73, the twelve spouse month checks and boxes 74 to 76 are composed
 under a test-local header and form declaration over the Quebec package list of `support.py`.
@@ -81,13 +83,14 @@ def _box_76(take_home_service: TakeHomeService, answers: dict[str, int]) -> Deci
         ({LINE_64: 1, "month:march": 1, "month:july": 1, "month:december": 1}, "3.00"),
         ({LINE_64: 1, **{f"month:{m}": 1 for m in MONTHS}}, "12.00"),
         ({LINE_73: 1}, "12.00"),
-        ({LINE_73: 1, "month:march": 1}, "12.00"),
+        ({LINE_73: 1, "month:october": 1, "month:november": 1, "month:december": 1}, "3.00"),
         ({LINE_64: 1, LINE_68: 1, "month:may": 1}, "1.00"),
         ({LINE_73: 0}, "0.00"),
     ],
     ids=[
         "nothing answered", "months of both halves", "all twelve", "line 73 yes alone",
-        "line 73 yes with a month", "two situations sharing one month", "line 73 no",
+        "line 73 yes with the months after a death", "two situations sharing one month",
+        "line 73 no",
     ],
 )  # fmt: skip
 def test_box_76_is_the_greater_of_the_months_checked_and_the_12_of_line_73(

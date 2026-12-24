@@ -240,6 +240,32 @@ def test_the_lines_of_returns_e_and_f_in_which_the_spouse_premium_is_paid(
     assert figures(sheet, *expected) == {line: D(value) for line, value in expected.items()}
 
 
+def test_the_lines_of_return_b_with_the_spouse_covered_from_july_to_december() -> None:
+    """Return B with the choice to pay and the spouse's group plan checked for July to December:
+    box 75 is 6.00, box 76 is 6.00 (box 74 0.00), line 92 = 42.25 x 6 / 12 = 21.125 = 21.13,
+    line 93 = 42.25 - 21.13 = 21.12, line 95 = 6 x 63.83 = 382.98, line 96 = 755.00 - 382.98 =
+    372.02, line 97 = the lesser of 21.12 and 372.02 = 21.12, line 98 = 42.25 + 21.12 = 63.37."""
+    kinds = artifact_kinds()
+    given = (
+        *_given("30000", 1, "5000", None, pays=1),
+        Artifact(kinds.kind(LINE_64), 1),
+        *(Artifact(kinds.kind(f"ca-qc/schedule_k_spouse_month_{m}"), 1) for m in MONTHS[6:]),
+    )
+    (sheet,) = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, 2025, given))[
+        "ca-qc/tp1_schedule_k"
+    ]
+
+    assert figures(sheet, "76", "92", "93", "95", "96", "97", "98") == {
+        "76": D("6.00"),
+        "92": D("21.13"),
+        "93": D("21.12"),
+        "95": D("382.98"),
+        "96": D("372.02"),
+        "97": D("21.12"),
+        "98": D("63.37"),
+    }
+
+
 def test_the_spouse_premium_reaches_tp1_line_447_the_take_home_and_both_rates() -> None:
     request = TaxCalculationRequest(QUEBEC, 2025, _given("30000", 1, "5000", None, pays=1))
     (totals,) = build_tax_computation().compute(request)["ca-qc/tp1_totals"]

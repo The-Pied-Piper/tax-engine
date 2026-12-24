@@ -1,0 +1,23 @@
+# Schedule K (2025) line 73, Part B, section 2 (Revenu Quebec TP-1.D.K-V (2025-12); guide TP-1.G-V
+# (2025-12), "Other situations (lines 59 and 73 of Schedule K)": "Enter '12' on line 62 or 76 of
+# Schedule K, as applicable", and "Your spouse died in 2025": "Check box 73 in section 2 of Part B of
+# Schedule K and the month(s) following the month of death"). A checked line 73 enters the 12 months
+# only when no month is checked; when months are checked (the months following a death) they are the
+# months counted. The count is 1 when line 73 is checked (the count is equal to 1) and the months
+# checked in boxes 74 and 75 are 0 (the amount is equal to 0); both parts of the one condition must
+# hold. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca-qc/schedule_k_spouse_other_situations_without_months_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 2
+  - Revenu Quebec TP-1.G-V (2025-12), Other situations (lines 59 and 73 of Schedule K)
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Line 73 checked and no month checked
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: amount, position: "1", relation: equal_to, than: "0"}
