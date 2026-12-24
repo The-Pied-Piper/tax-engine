@@ -1,0 +1,20 @@
+# Form NS428 (CRA 5003-C) chart "Details of amount for young children", guide 5003-PC line
+# 58230: a child cannot count if anyone made a claim for the child as an eligible dependant on
+# line 58160, the amount for an eligible dependant on this form's own line 16 (the form `ca-
+# ns/ns428_eligible_dependant`, lines 14 to 16, never asks it again here). A form reads another
+# form's export only as a record list, so core/record_total takes line 16 into a copy for the
+# column that the dependant check reads. A blank line 16 (no dependant net income) is no claim
+# and is passed on. Not a line of the form.
+form:
+  name: ca-ns/young_children_chart
+capabilities:
+  - name: core/record_total
+    title: "Amount for an eligible dependant claimed on line 58160"
+    unit: ca/cad
+    consumes:
+      records: ca-ns/ns428_eligible_dependant.ns428_eligible_dependant_amount_line_16
+    blank:
+      records:
+        ca-ns/ns428_eligible_dependant_amount_line_16: pass_on
+    produces:
+      output: ca-ns/young_children_dependant_amount_claimed

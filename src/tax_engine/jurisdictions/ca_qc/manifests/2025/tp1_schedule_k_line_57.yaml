@@ -1,0 +1,15 @@
+# Schedule K (2025) line 57, Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "You were in a
+# residential and long-term care centre (CHSLD)." The answer is checked through ca/yes_or_no_count,
+# which refuses a count above 1, so the situation cannot be checked twice. Mirrors line 50
+# (`tp1_schedule_k_line_50.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "CHSLD resident, checked"
+    consumes:
+      count: ca-qc/schedule_k_chsld_resident_line_57
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_chsld_resident_checked_line_57

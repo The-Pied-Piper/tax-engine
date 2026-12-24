@@ -45,8 +45,12 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _pe428(*born: tuple[int, int, int]) -> Worksheet:
+def _pe428(*born: tuple[int, int, int], partner_net_income: str | None = None) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    if partner_net_income is not None:
+        kinds = artifact_kinds()
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
+        given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner_net_income)))
     if born:
         kinds = artifact_kinds()
         list_kind: Any = kinds.kind("ca/children")
@@ -80,3 +84,19 @@ def test_two_children_claim_17_months_which_flow_to_line_19_and_the_tax() -> Non
     assert _figure(pe428, LINE_25) == D("19019.23") + D("1700.00") == D("20719.23")
     assert credit == D("161.500")
     assert _figure(pe428, LINE_97) == D("6355.92") - D("161.50") == D("6194.42")
+
+
+def test_only_the_partner_with_the_lower_net_income_claims_the_young_children_amount() -> None:
+    born = (2025, 6, 15)
+    # A partner with no net income is the lower: the filer's line 18 is 0.00. A partner at 90,000
+    # is the higher: the filer claims 6 months, 600.00, which takes 600.00 x 9.5% = 57.00 off the
+    # tax.
+    lower = _pe428(born, partner_net_income="0")
+    higher = _pe428(born, partner_net_income="90000")
+    no_child = _pe428(partner_net_income="90000")
+
+    assert _figure(lower, LINE_58229) == D("0")
+    assert _figure(lower, LINE_18) == D("0.00")
+    assert _figure(higher, LINE_58229) == D("6")
+    assert _figure(higher, LINE_18) == D("600.00")
+    assert _figure(no_child, LINE_97) - _figure(higher, LINE_97) == D("57.00")

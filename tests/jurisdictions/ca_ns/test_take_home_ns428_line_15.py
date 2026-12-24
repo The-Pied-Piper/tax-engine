@@ -25,7 +25,14 @@ from tests.jurisdictions.ca_ns import ns428_credits_support as s
 
 D = Decimal
 LINE_15 = "ca-ns/ns428_eligible_dependant_income_line_15"
-NEEDS = ("ns428_line_15.yaml",)
+FORM = "ca-ns/ns428_eligible_dependant"
+NEEDS = (
+    "ns428_eligible_dependant.yaml",
+    "ns428_line_14.yaml",
+    "ns428_line_15.yaml",
+    "ns428_line_16.yaml",
+    "ns428_line_16_copy.yaml",
+)
 
 
 def _line_15(tmp_path: Path, dependant: str | None) -> Any:
@@ -36,7 +43,14 @@ def _line_15(tmp_path: Path, dependant: str | None) -> Any:
                 artifact_kinds().kind("ca/eligible_dependant_net_income_line_4"), D(dependant)
             ),
         )
-    return s.sheet(tmp_path, "70000", NEEDS, (LINE_15,), given).get(s.kind(LINE_15))
+    return s.sheet(
+        tmp_path,
+        "70000",
+        NEEDS,
+        ("ca-ns/ns428_eligible_dependant_amount_copied_line_16",),
+        given,
+        form=FORM,
+    ).get(s.kind(LINE_15))
 
 
 @pytest.mark.parametrize(

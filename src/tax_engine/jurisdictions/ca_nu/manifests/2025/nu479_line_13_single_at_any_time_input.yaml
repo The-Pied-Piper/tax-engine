@@ -1,0 +1,16 @@
+# NU479 (2025) line 13's input, the single at any time answer. Form NU479 prints "You can claim the
+# supplement if you were a single parent at any time in 2025"; guide 5014-PC tests "at any time in
+# 2025, you met all of the following conditions: You are not married or living in a common-law
+# partnership, or ... living apart due to a breakdown in the marriage or partnership". The T1's
+# partner answer is as of December 31, so a filer who had a partner on December 31 but was single,
+# or living apart because of a breakdown, earlier in the year answers yes here. A count, 1 for yes
+# and 0 for no; a request that leaves it out is read as 0 and the T1's partner answer alone decides.
+form:
+  name: ca-nu/nu479
+inputs:
+  - name: ca-nu/nu479_single_at_any_time
+    reference: "13"
+    title: "Were you single, or living apart because of a breakdown, at any time in the tax year? (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Form NU479: "You can claim the supplement if you were a single parent at any time in 2025"; guide 5014-PC: "You are considered a single parent if, at any time in 2025, you met all of the following conditions: You are not married or living in a common-law partnership, or you are married or in a common-law partnership but you are living apart due to a breakdown in the marriage or partnership".'

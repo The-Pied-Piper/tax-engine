@@ -30,6 +30,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     children,
@@ -57,6 +58,7 @@ def counts(take_home_service: TakeHomeService, *born: tuple[int, int, int]) -> l
         HEADER,
         form(LINE_63710, "ca-nu/nu428_young_children_amount_line_18"),
         *FEDERAL_PARTS,
+        *DEPENDANT_PARTS,
         *CHART_PARTS,
     )
     request = TaxCalculationRequest(

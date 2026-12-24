@@ -25,6 +25,11 @@ class ChildNotEligibleDependantRenderer:
         """The English sentence for `line`."""
         if isinstance(line.dependant_year, Blank):
             verdict = "no dependant is named, so the child counts"
+        elif line.counted == 1 and line.dependant_year == line.year:
+            verdict = (
+                f"the dependant's year of birth {line.dependant_year}, but no amount is claimed "
+                "on line 58160, so the child counts"
+            )
         elif line.counted == 1:
             verdict = (
                 f"not the dependant's year of birth {line.dependant_year}, so the child counts"

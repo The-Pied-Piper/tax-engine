@@ -17,15 +17,16 @@ from decimal import Decimal
 from textwrap import dedent
 
 import pytest
+import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca_nu.catalog import NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16
+from tax_engine.jurisdictions.ca_nu.catalog import NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16
 from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import form_part_names
-from tests.jurisdictions.ca_nu.conftest import TakeHomeService
+from tests.jurisdictions.ca_nu.conftest import NUNAVUT_PARTS, TakeHomeService
 
 D = Decimal
 PARTS = (
@@ -38,9 +39,11 @@ PARTS = (
         "t1_lines_copied_by_provinces",
         "schedule_9",
     ),
+    "nu428_credits_eligible_dependant.yaml",
     "nu428_credits_line_14.yaml",
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
+    "nu428_credits_line_16_copy.yaml",
 )
 
 HEADER = dedent("""\
@@ -55,7 +58,7 @@ FORM = dedent("""\
       name: ca-nu/nu428_credits
       required: true
       exports:
-        - ca-nu/nu428_eligible_dependant_amount_line_16
+        - ca-nu/nu428_eligible_dependant_amount_copied_line_16
     """)
 
 
@@ -69,7 +72,7 @@ def line_16(take_home_service: TakeHomeService, dependant: str | None) -> Decima
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca-nu/nu428_credits"]
-    artifact = sheet.get(NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16)
+    artifact = sheet.get(NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16)
     return None if artifact.is_blank else artifact.value
 
 
@@ -93,3 +96,22 @@ def test_line_16_is_blank_when_no_dependant_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_16(take_home_service, None) is None
+
+
+def test_the_copy_is_one_titled_record_total_of_the_split_forms_line_16() -> None:
+    part = yaml.safe_load(
+        (NUNAVUT_PARTS / "nu428_credits_line_16_copy.yaml").read_text(encoding="utf-8")
+    )
+
+    assert part["capabilities"] == [
+        {
+            "name": "core/record_total",
+            "title": "Amount for an eligible dependant, line 58160",
+            "unit": "ca/cad",
+            "consumes": {
+                "records": "ca-nu/nu428_eligible_dependant.nu428_eligible_dependant_amount_line_16"
+            },
+            "blank": {"records": {"ca-nu/nu428_eligible_dependant_amount_line_16": "pass_on"}},
+            "produces": {"output": "ca-nu/nu428_eligible_dependant_amount_copied_line_16"},
+        }
+    ]

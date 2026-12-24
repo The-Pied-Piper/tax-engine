@@ -136,12 +136,13 @@ def test_line_19_adds_the_amount_for_young_children_line_18_gives(
 
 def test_line_19_adds_every_line_together(take_home_service: TakeHomeService) -> None:
     given = {OPTIONAL_LINES[0]: "4000.40", PARTNER: "11687", SPOUSE: "1"}
-    born = ((2025, 3, 15),)  # 9 months, 900.00
+    born = ((2025, 3, 15),)  # 9 months, 900.00, refused: the partner's net income is the lower
 
-    # 14,650.00 + line 13 (13,687.00 less 11,687.00 is 2,000.00) + 4,000.40 + 900.00
+    # 14,650.00 + line 13 (13,687.00 less 11,687.00 is 2,000.00) + 4,000.40; the filer's net income
+    # is above the partner's 11,687, so line 18 is 0.00 (the lower net income claims it)
     sheet = _sheet(take_home_service, "20000", given, born)
 
-    assert value(sheet, IDENTIFIER) == D("21550.40")
+    assert value(sheet, IDENTIFIER) == D("20650.40")
 
 
 def test_line_19_adds_line_10_for_a_filer_born_in_1960_or_earlier(

@@ -159,7 +159,8 @@ def _part_names() -> list[Path]:
     def number(path: Path) -> int:
         return int(path.name.split("_")[2].split(".")[0])
 
-    return sorted(NS_PARTS.glob("ns428_line_*.yaml"), key=lambda path: (number(path), path.name))
+    lines = sorted(NS_PARTS.glob("ns428_line_*.yaml"), key=lambda path: (number(path), path.name))
+    return [NS_PARTS / "ns428_eligible_dependant.yaml", *lines]
 
 
 def _form(exports: tuple[str, ...]) -> str:

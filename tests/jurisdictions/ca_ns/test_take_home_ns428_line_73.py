@@ -25,7 +25,7 @@ from tests.kinds import non_negative
 
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
-LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
+LINE_16 = "ca-ns/ns428_eligible_dependant_amount_copied_line_16"
 BEFORE_CHECK = "ca-ns/ns428_low_income_reduction_dependant_before_check_line_73"
 MOST = "ca-ns/ns428_low_income_reduction_dependant_most_line_73"
 

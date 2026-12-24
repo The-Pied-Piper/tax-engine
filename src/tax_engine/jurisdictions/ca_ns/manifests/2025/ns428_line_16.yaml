@@ -7,7 +7,7 @@
 # reference is on the final step only. The amount is not claimed together with line 13 (the spouse
 # amount): Schedule 5 refuses a return that claims both, so this form adds no second check.
 form:
-  name: ca-ns/ns428
+  name: ca-ns/ns428_eligible_dependant
 capabilities:
   - name: core/credit_amount
     unit: ca/cad

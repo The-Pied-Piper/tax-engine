@@ -5,7 +5,9 @@
 # the return summary's marginal rate: the bracket rate, and the two amounts that tell whether the
 # low-income tax reduction is being phased out. So are the age amount worksheet's line 4 and the age
 # amount claimed (line 10 before the printed maximum check), which tell whether the age amount is
-# falling. No other form reads this form's lines.
+# falling. No other form reads this form's lines. Lines 14 to 16, the amount for an eligible dependant,
+# are the form `ca-ns/ns428_eligible_dependant`, which the young-children chart reads too; line 16 is
+# copied back here (ns428_line_16_copy.yaml) for lines 19 and 73.
 form:
   name: ca-ns/ns428
   title: "Form NS428: Nova Scotia Tax"
