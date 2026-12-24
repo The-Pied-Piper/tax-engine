@@ -109,10 +109,10 @@ def test_the_child_born_in_the_dependants_year_gives_no_months_and_no_amount(
     assert s.line(tmp_path, "40000", s.LINE_18, given=given, born=born) == D(line_18)
 
 
-@pytest.mark.parametrize("given", [{DEPENDANT_YEAR: "2022", NET_INCOME: "0"}])
 def test_two_children_born_in_the_dependants_year_with_line_58160_claimed_are_refused(
-    tmp_path: Path, given: dict[str, str]
+    tmp_path: Path,
 ) -> None:
+    given = {DEPENDANT_YEAR: "2022", NET_INCOME: "0"}
     with pytest.raises(
         ValidationError,
         match="ca/eligible_dependant_birth_year 2022 is the year of birth of more than one child",

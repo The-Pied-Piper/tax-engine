@@ -30,6 +30,7 @@ from tax_engine.jurisdictions.ca.capabilities.child_not_eligible_dependant impor
     ChildNotEligibleDependant,
 )
 from tests.capabilities import bundled_capabilities
+from tests.kinds import OddKind
 
 YEAR = CountKind("ex/child_birth_year")
 DEPENDANT_YEAR = CountKind("ex/eligible_dependant_birth_year")
@@ -116,15 +117,37 @@ def test_no_refusal_unless_a_claimed_dependant_year_is_shared(
     counted(year, dependant_year, claimed, earlier)
 
 
-@pytest.mark.parametrize(
-    "bad",
-    [
-        CountKind("ex/not_a_list"),
-        RecordListKind("ex/amounts", fields=(CLAIMED,)),
-        RecordListKind("ex/two", fields=(YEAR, DEPENDANT_YEAR)),
-        RecordListKind("ex/none", fields=()),
-    ],
-)
-def test_the_earlier_years_must_be_a_record_list_of_one_count_field(bad: object) -> None:
-    with pytest.raises(InvalidCapabilityError):
-        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, bad, OUTPUT)  # type: ignore[arg-type]
+MATCH = "ChildNotEligibleDependant.*'earlier_years'"
+
+
+def test_rejects_a_count_kind_for_its_earlier_years() -> None:
+    with pytest.raises(InvalidCapabilityError, match=MATCH):
+        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, YEAR, OUTPUT)  # type: ignore[arg-type]
+
+
+def test_rejects_a_plain_kind_of_record_lists_as_earlier_years() -> None:
+    plain = OddKind("ex/plain_list", RecordList)
+
+    with pytest.raises(InvalidCapabilityError, match=MATCH):
+        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, plain, OUTPUT)  # type: ignore[arg-type]
+
+
+def test_rejects_a_list_kind_of_an_amount_field() -> None:
+    amounts = RecordListKind("ex/amounts", fields=(CLAIMED,))
+
+    with pytest.raises(InvalidCapabilityError, match=MATCH):
+        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, amounts, OUTPUT)
+
+
+def test_rejects_a_list_kind_of_more_than_one_field() -> None:
+    two = RecordListKind("ex/two", fields=(YEAR, DEPENDANT_YEAR))
+
+    with pytest.raises(InvalidCapabilityError, match=MATCH):
+        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, two, OUTPUT)
+
+
+def test_rejects_a_list_kind_of_no_field() -> None:
+    none = RecordListKind("ex/none", fields=())
+
+    with pytest.raises(InvalidCapabilityError, match=MATCH):
+        ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, none, OUTPUT)
