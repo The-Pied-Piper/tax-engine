@@ -59,8 +59,8 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_B_LINE_33,
-    SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50,
 )
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import group_plan_all_year
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -185,7 +185,7 @@ def _summary(
     if spouse_line_33 is not None:
         given = (*given, Artifact(SCHEDULE_B_LINE_33, D(spouse_line_33)))
     if group_plan:
-        given = (*given, Artifact(SCHEDULE_K_GROUP_PLAN_COVERED_LINE_50, 1))
+        given = (*given, *group_plan_all_year())
     worksheets = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, year, given))
     (summary,) = worksheets["ca-qc/return"]
     return summary
