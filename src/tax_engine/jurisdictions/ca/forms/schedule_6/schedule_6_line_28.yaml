@@ -11,7 +11,7 @@
 # The schedule's own conditions for claiming the benefit (resident throughout the year, not a
 # full-time student without an eligible dependant, not confined, not exempt from income tax, and a
 # deceased filer who died after June 30) are the count `ca/cwb_filer_meets_conditions`
-# (schedule_6_filer_conditions_met.yaml). Step 1 is the printed subtraction; step 2 times it by that
+# (schedule_6_filer_conditions_met.yaml). Step 1 is the printed subtraction, not rounded because it is not the printed line (round only where the form says); step 2 times it by that
 # count, so a filer who fails a condition has 0.00 and the figure T1 line 45300 reads. The form's own line
 # 28 is the result of step 2.
 form:
@@ -21,7 +21,7 @@ capabilities:
     title: "Line 22 minus line 27, before the filer's own conditions"
     unit: ca/cad
     params:
-      rounding: ca/cent_rounding
+      rounding: ca/exact_rounding
     consumes:
       amount: ca/cwb_basic_benefit_line_22
       less: ca/cwb_reduction_line_27

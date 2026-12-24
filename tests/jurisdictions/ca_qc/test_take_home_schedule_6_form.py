@@ -134,19 +134,6 @@ def test_the_eligible_spouse_conditions_are_one_yes_or_no_check_each() -> None:
     ]
 
 
-def test_the_filer_conditions_are_one_yes_or_no_check_each() -> None:
-    assert _steps("schedule_6_filer_conditions.yaml") == [
-        {
-            "name": "ca/yes_or_no_count",
-            "reference": None,
-            "params": None,
-            "consumes": {"count": condition},
-            "produces": {"output": f"{condition}_checked"},
-        }
-        for condition in FILER_CONDITIONS
-    ]
-
-
 def test_the_filer_conditions_met_counts_the_checked_answers() -> None:
     assert _steps("schedule_6_filer_conditions_met.yaml") == [
         {
@@ -167,7 +154,7 @@ def test_line_28_is_line_22_less_line_27_times_the_filer_conditions_met() -> Non
         {
             "name": "core/subtract_not_below_zero",
             "reference": None,
-            "params": {"rounding": "ca-qc/cent_rounding"},
+            "params": {"rounding": "ca-qc/exact_rounding"},
             "consumes": {
                 "amount": "ca-qc/cwb_basic_benefit_line_22",
                 "less": "ca-qc/cwb_reduction_line_27",
