@@ -175,6 +175,7 @@ def test_a_filer_under_19_who_answers_no_to_both_has_no_credits(year: int) -> No
         "ca-mb/mb479_spouse_transfer_line_7",
         "ca-mb/mb479_disability_transfer_line_7",
         "ca-mb/mb479_not_resident_line_7",
+        "ca-mb/mb479_spouse_claiming_credit_line_7",
     ],
 )
 def test_a_yes_to_a_non_qualifying_condition_takes_the_basic_credit_away(

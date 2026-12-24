@@ -931,11 +931,26 @@ MB479_NOT_RESIDENT_LINE_7_CHECKED = CountKind.declare(
 """Not a resident of Manitoba, checked, MB479 line 7: the answer with a blank read as 0, refused
 above 1."""
 
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, MB479 line 7, guide 5007-PC:
+"You and your spouse or common-law partner need to decide who will claim this credit for both of
+you. Only one of you must claim this amount": the filer's answer, 1 for yes (the partner is
+claiming it) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, checked, MB479 line 7: the
+answer with a blank read as 0, refused above 1."""
+
 MB479_BASIC_CREDIT_EXCLUSIONS_COUNT_LINE_7 = CountKind.declare(
     CATALOG, "mb479_basic_credit_exclusions_count_line_7", non_negative=True
 )
 """Line 7 multiplier, MB479 line 7: 0 when any of the four printed non-qualifying conditions
-applies, the filer was not a resident of Manitoba at the end of the year, or the filer cannot
+applies, the filer was not a resident of Manitoba at the end of the year, the spouse or common-law
+partner is claiming the credit for both of you, or the filer cannot
 claim under the age and homeowners conditions, else 1, from the
 `ca-mb/personal_tax_credit_exclusions` dataset. Not a printed line."""
 

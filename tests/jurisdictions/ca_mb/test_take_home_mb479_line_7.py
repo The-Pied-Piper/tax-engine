@@ -89,6 +89,7 @@ CHECK_TITLES = (
     "Spouse or common-law partner claiming a transfer of the age or disability amount",
     "Another person claiming a transfer of the disability amount",
     "Not a resident of Manitoba at the end of the year",
+    "Spouse or common-law partner claiming this credit for both of you",
 )
 LINE_28 = (
     "ca-mb/mb479_homeowners_affordability_credit_line_28"  # an output, so the form must list it
@@ -96,14 +97,16 @@ LINE_28 = (
 SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
 ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 DAYS = "ca-mb/mb479_days_at_address_line_24"
-# The five optional answers (the four of "Individuals who do not qualify", then residency), the
-# checked count of each (a blank read as 0, above 1 refused) and the exclusions dataset count.
+# The six optional answers (the four of "Individuals who do not qualify", then residency and one
+# claim per couple), the checked count of each (a blank read as 0, above 1 refused) and the
+# exclusions dataset count.
 ANSWERS = (
     "ca-mb/mb479_claimed_as_dependant_line_7",
     "ca-mb/mb479_confined_to_institution_line_7",
     "ca-mb/mb479_spouse_transfer_line_7",
     "ca-mb/mb479_disability_transfer_line_7",
     "ca-mb/mb479_not_resident_line_7",
+    "ca-mb/mb479_spouse_claiming_credit_line_7",
 )
 CHECKED = tuple(f"{answer}_checked" for answer in ANSWERS)
 NOT_EXCLUDED = "ca-mb/mb479_basic_credit_exclusions_count_line_7"

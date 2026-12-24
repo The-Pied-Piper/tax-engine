@@ -1,16 +1,18 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not yet published.
 # Manitoba personal tax credit: who cannot claim it (MB479 line 7)
-# Manitoba guide 5007-PC (Form MB479, Personal tax credit), "Individuals who do not qualify": "You cannot
-# claim this credit if any of the following applies: You were claimed as a dependant by anyone on their Form
-# MB428 / You were confined to a prison or a similar institution at the end of the year and you were there
-# for six months or more during the year / Your spouse or common-law partner is claiming a transfer of part
-# or all of your age amount or your disability amount on their Schedule MB(S2) / Another person is claiming
-# a transfer of part or all of your disability amount on line 58480 of their Form MB428"; and "You must have been a
-# resident of Manitoba at the end of the year to claim this credit". The five answers are counts 1 to 5 (1 for yes; the
-# fifth is yes when the filer was not a resident); count 6 is whether the filer can claim at all under the age and homeowners
-# conditions (`ca-mb/personal_tax_credit_conditions`; 0 for no). The count is 0 when any applies, else 1;
-# nothing is rounded.
+# Manitoba guide 5007-PC (Form MB479, Personal tax credit), "Individuals who do not qualify": "You cannot claim
+# this credit if any of the following applies: You were claimed as a dependant by anyone on their Form MB428 /
+# You were confined to a prison or a similar institution at the end of the year and you were there for six
+# months or more during the year / Your spouse or common-law partner is claiming a transfer of part or all of
+# your age amount or your disability amount on their Schedule MB(S2) / Another person is claiming a transfer of
+# part or all of your disability amount on line 58480 of their Form MB428"; and "You must have been a resident
+# of Manitoba at the end of the year to claim this credit"; and "You and your spouse or common-law partner need
+# to decide who will claim this credit for both of you. Only one of you must claim this amount". The six answers
+# are counts 1 to 6 (1 for yes; the fifth is yes when the filer was not a resident; the sixth is yes when the
+# spouse or common-law partner is claiming it for both of you); count 7 is whether the filer can claim at all
+# under the age and homeowners conditions (`ca-mb/personal_tax_credit_conditions`; 0 for no). The count is 0
+# when any applies, else 1; nothing is rounded.
 family: ca-mb/personal_tax_credit_exclusions
 tax_year: 2026
 kind: conditions
@@ -39,7 +41,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "5", relation: equal_to, than: "1"}
+  - text: Your spouse or common-law partner is claiming this credit for both of you
+    parts:
+      - tests:
+          - {reads: count, position: "6", relation: equal_to, than: "1"}
   - text: You cannot claim the credit under the age and homeowners conditions
     parts:
       - tests:
-          - {reads: count, position: "6", relation: equal_to, than: "0"}
+          - {reads: count, position: "7", relation: equal_to, than: "0"}

@@ -1,6 +1,7 @@
-# MB479 (2025) line 7's five optional answers: the four of "Individuals who do not qualify" and the
+# MB479 (2025) line 7's six optional answers: the four of "Individuals who do not qualify" and the
 # residency condition (Manitoba guide 5007-PC, Form MB479, Personal tax credit: "You must have been a
-# resident of Manitoba at the end of the year to claim this credit", answered yes when the filer was not). Each is the filer's answer, a count: 1 for yes, 0 or blank for
+# resident of Manitoba at the end of the year to claim this credit", answered yes when the filer was not) and one claim per
+# couple ("You and your spouse or common-law partner need to decide who will claim this credit for both of you"). Each is the filer's answer, a count: 1 for yes, 0 or blank for
 # no. A request that leaves one out is read as blank; the line 7 steps read that blank as 0 and refuse a
 # count above 1.
 form:
@@ -36,3 +37,9 @@ inputs:
     required: false
     default: null
     basis: 'You must have been a resident of Manitoba at the end of the year to claim this credit'
+  - name: ca-mb/mb479_spouse_claiming_credit_line_7
+    title: "Your spouse or common-law partner is claiming this credit for both of you (1 for yes, 0 for no)"
+    reference: "7"
+    required: false
+    default: null
+    basis: 'You and your spouse or common-law partner need to decide who will claim this credit for both of you. Only one of you must claim this amount'

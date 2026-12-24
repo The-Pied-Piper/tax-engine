@@ -91,6 +91,14 @@ capabilities:
       count: "0"
     produces:
       output: ca-mb/mb479_not_resident_line_7_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner claiming this credit for both of you"
+    consumes:
+      count: ca-mb/mb479_spouse_claiming_credit_line_7
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_spouse_claiming_credit_line_7_checked
   - name: ca/count_by_conditions
     title: "Multiplier that is 0 when a non-qualifying condition applies"
     params:
@@ -102,6 +110,7 @@ capabilities:
         - ca-mb/mb479_spouse_transfer_line_7_checked
         - ca-mb/mb479_disability_transfer_line_7_checked
         - ca-mb/mb479_not_resident_line_7_checked
+        - ca-mb/mb479_spouse_claiming_credit_line_7_checked
         - ca-mb/mb479_basic_credit_can_claim
       amounts: []
     blank:

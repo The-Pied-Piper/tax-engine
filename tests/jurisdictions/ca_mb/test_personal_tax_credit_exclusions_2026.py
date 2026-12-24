@@ -70,7 +70,10 @@ EXPECTED: dict[str, Any] = {
             "1",
         ),
         _condition("You were not a resident of Manitoba at the end of the year", "5", "1"),
-        _condition("You cannot claim the credit under the age and homeowners conditions", "6", "0"),
+        _condition(
+            "Your spouse or common-law partner is claiming this credit for both of you", "6", "1"
+        ),
+        _condition("You cannot claim the credit under the age and homeowners conditions", "7", "0"),
     ],
 }
 
