@@ -7,7 +7,7 @@
 # shown as Schedule 5's. Signed, as the form prints no floor. A request that gives no dependant net
 # income leaves it blank, which is no claim: the blank is passed on, so line 16 is blank.
 form:
-  name: ca-nu/nu428_credits
+  name: ca-nu/nu428_eligible_dependant
 capabilities:
   - name: core/record_total
     unit: ca/cad

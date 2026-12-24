@@ -59,12 +59,13 @@ def test_the_dependant_amount_reaches_line_19_and_the_nunavut_tax(
     kinds = artifact_kinds()
     sheets = _sheets(salary, dependant)
     (credits,) = sheets["ca-nu/nu428_credits"]
+    (dependant_form,) = sheets["ca-nu/nu428_eligible_dependant"]
     (nu428,) = sheets["ca-nu/nu428"]
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
-    assert credits.get(kinds.kind("ca-nu/nu428_eligible_dependant_net_income_line_15")).value == D(
-        dependant
-    )
+    assert dependant_form.get(
+        kinds.kind("ca-nu/nu428_eligible_dependant_net_income_line_15")
+    ).value == D(dependant)
     assert credits.get(kinds.kind("ca-nu/nu428_eligible_dependant_amount_line_16")).value == D(
         line_16
     )

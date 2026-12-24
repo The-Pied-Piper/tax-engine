@@ -10,7 +10,7 @@
 # dependant net income leaves the copy blank, which is no claim: the blank is passed on, so line 15
 # and line 16 are blank.
 form:
-  name: ca-ns/ns428
+  name: ca-ns/ns428_eligible_dependant
 capabilities:
   - name: core/record_total
     unit: ca/cad

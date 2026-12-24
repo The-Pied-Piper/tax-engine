@@ -17,12 +17,20 @@ from tests.jurisdictions.ca_ns import ns428_credits_support as s
 
 D = Decimal
 IDENTIFIER = "ca-ns/eligible_dependant_amount_base"
-NEEDS = ("ns428_line_14.yaml",)
+FORM = "ca-ns/ns428_eligible_dependant"
+LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
+NEEDS = (
+    "ns428_eligible_dependant.yaml",
+    "ns428_line_14.yaml",
+    "ns428_line_15.yaml",
+    "ns428_line_16.yaml",
+    "ns428_line_16_copy.yaml",
+)
 
 
 @pytest.mark.parametrize("salary", ["20000", "70000"])
 def test_line_14_is_the_printed_base_at_every_salary(tmp_path: Path, salary: str) -> None:
-    sheet = s.sheet(tmp_path, salary, NEEDS, (IDENTIFIER,))
+    sheet = s.sheet(tmp_path, salary, NEEDS, (LINE_16,), form=FORM)
 
     assert s.value(sheet, IDENTIFIER) == D("12618.00")
     assert s.kind(IDENTIFIER) is ns_catalog.ELIGIBLE_DEPENDANT_AMOUNT_BASE

@@ -62,11 +62,12 @@ def test_the_dependant_amount_reaches_line_19_and_the_nova_scotia_tax(
     kinds = artifact_kinds()
     sheets = _sheets(salary, dependant)
     (ns428,) = sheets["ca-ns/ns428"]
+    (dependant_form,) = sheets["ca-ns/ns428_eligible_dependant"]
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
-    assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_income_line_15")).value == D(
-        line_15
-    )
+    assert dependant_form.get(
+        kinds.kind("ca-ns/ns428_eligible_dependant_income_line_15")
+    ).value == D(line_15)
     assert ns428.get(kinds.kind("ca-ns/ns428_eligible_dependant_amount_line_16")).value == D(
         line_16
     )

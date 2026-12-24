@@ -38,9 +38,11 @@ PARTS = (
         "t1_lines_copied_by_provinces",
         "schedule_9",
     ),
+    "nu428_credits_eligible_dependant.yaml",
     "nu428_credits_line_14.yaml",
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
+    "nu428_credits_line_16_copy.yaml",
 )
 
 HEADER = dedent("""\

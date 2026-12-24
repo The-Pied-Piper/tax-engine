@@ -24,7 +24,13 @@ from tests.jurisdictions.ca_ns import ns428_credits_support as s
 
 D = Decimal
 LINE_16 = "ca-ns/ns428_eligible_dependant_amount_line_16"
-NEEDS = ("ns428_line_14.yaml", "ns428_line_15.yaml", "ns428_line_16.yaml")
+NEEDS = (
+    "ns428_eligible_dependant.yaml",
+    "ns428_line_14.yaml",
+    "ns428_line_15.yaml",
+    "ns428_line_16.yaml",
+    "ns428_line_16_copy.yaml",
+)
 
 
 def _line_16(tmp_path: Path, dependant: str | None) -> Any:

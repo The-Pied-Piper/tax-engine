@@ -36,7 +36,11 @@ PARTS = (
         "t1_lines_copied_by_provinces",
         "schedule_9",
     ),
+    "nu428_credits_eligible_dependant.yaml",
+    "nu428_credits_line_14.yaml",
     "nu428_credits_line_15.yaml",
+    "nu428_credits_line_16.yaml",
+    "nu428_credits_line_16_copy.yaml",
 )
 
 HEADER = dedent("""\
@@ -51,7 +55,7 @@ FORM = dedent("""\
       name: ca-nu/nu428_credits
       required: true
       exports:
-        - ca-nu/nu428_eligible_dependant_net_income_line_15
+        - ca-nu/nu428_eligible_dependant_amount_line_16
     """)
 
 
@@ -64,7 +68,7 @@ def line_15(take_home_service: TakeHomeService, dependant: str | None) -> Decima
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given))
     )
-    (sheet,) = worksheets["ca-nu/nu428_credits"]
+    (sheet,) = worksheets["ca-nu/nu428_eligible_dependant"]
     artifact = sheet.get(NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15)
     return None if artifact.is_blank else artifact.value
 

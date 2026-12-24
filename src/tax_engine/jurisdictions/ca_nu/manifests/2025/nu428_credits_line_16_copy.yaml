@@ -1,0 +1,17 @@
+# Form NU428 (CRA 5014-C) line 16 and line 58160 as the credits read it. Lines 14 to 16 are the form
+# `ca-nu/nu428_eligible_dependant`, split from this form so the young-children chart can read line 16 without a
+# cycle; a form reads another form's export only as a record list, so core/record_total takes the
+# one figure into a copy of the same kind. A blank line 16 (no dependant net income) is no claim and
+# is passed on. Not a line of the form: no title, no reference.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-nu/nu428_eligible_dependant.nu428_eligible_dependant_amount_line_16
+    blank:
+      records:
+        ca-nu/nu428_eligible_dependant_amount_line_16: pass_on
+    produces:
+      output: ca-nu/nu428_eligible_dependant_amount_line_16
