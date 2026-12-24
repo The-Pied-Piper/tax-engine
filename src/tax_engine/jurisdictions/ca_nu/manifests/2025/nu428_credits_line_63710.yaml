@@ -1,14 +1,26 @@
 # Form NU428 (CRA 5014-C) line 18: "Line 63710: Number of children multiplied by $1,200 =", and guide
-# 5014-PC: "Enter the number of children you are claiming this amount for on line 63710". One
-# core/record_total over the 1 or 0 of each child's column of the chart
-# (nu428_credits_line_18_chart_counted.yaml). A caller who lists no child has 0.
+# 5014-PC: "Enter the number of children you are claiming this amount for on line 63710". Two steps.
+# core/record_total adds the 1 or 0 of each child's column of the chart
+# (nu428_credits_line_18_chart_counted.yaml); a caller who lists no child has 0. That total is not a
+# line of the form. core/times_count then multiplies it by 1, or by 0 where the spouse or common-law
+# partner has the lower net income and so makes the initial claim
+# (nu428_credits_line_18_lower_income_claim.yaml), never rounded; the product is line 63710.
 form:
   name: ca-nu/nu428_credits
 capabilities:
   - name: core/record_total
-    title: "Number of children"
-    reference: "63710"
+    title: "Children before the lower net income rule"
     consumes:
       records: ca-nu/young_children_chart.young_child_counted
+    produces:
+      output: ca-nu/nu428_young_children_number_total
+  - name: core/times_count
+    title: "Number of children"
+    reference: "63710"
+    params:
+      rounding: ca-nu/exact_rounding
+    consumes:
+      amount: ca-nu/nu428_young_children_number_total
+      count: ca-nu/nu428_young_children_lower_income_claim
     produces:
       output: ca-nu/nu428_young_children_number_line_63710

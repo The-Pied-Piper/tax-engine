@@ -183,7 +183,28 @@ NS428_YOUNG_CHILDREN_MONTHS_LINE_58229 = AmountKind.declare(
 )
 """Total number of eligible months, NS428 line 18 "Line 58229: Number of months" and the chart's
 "Total number of eligible months for all children =": the months of each child's column added, 0
-with no child listed."""
+with no child listed, times 1 or 0 for the lower net income rule."""
+
+NS428_YOUNG_CHILDREN_MONTHS_TOTAL = AmountKind.declare(
+    CATALOG, "ns428_young_children_months_total", non_negative=True
+)
+"""Months of all children before the lower net income rule, the chart's "Total number of eligible
+months for all children =": the months of each child's column added, 0 with no child listed. Line
+58229 is this total times the claim (`ca-ns/ns428_young_children_lower_income_claim`)."""
+
+NS428_YOUNG_CHILDREN_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "ns428_young_children_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the lower net income rule of NS428
+line 18: 1 or 0."""
+
+NS428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
+    CATALOG, "ns428_young_children_lower_income_claim", non_negative=True
+)
+"""Whether the filer may claim the amount for young children, guide 5003-PC line 58230 "only the
+person with the lower net income (including zero income) can claim this amount": 0 when the filer
+had a spouse or common-law partner on December 31 and a net income above the partner's, else 1."""
 
 NS428_YOUNG_CHILDREN_AMOUNT_PER_MONTH_LINE_18 = AmountKind.declare(
     CATALOG, "young_children_amount_per_month_line_18", non_negative=True

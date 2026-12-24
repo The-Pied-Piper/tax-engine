@@ -292,7 +292,34 @@ NU428_YOUNG_CHILDREN_NUMBER_LINE_63710 = AmountKind.declare(
     CATALOG, "nu428_young_children_number_line_63710", non_negative=True
 )
 """Number of children, NU428 line 18 "Line 63710: Number of children multiplied by $1,200 =": the 1
-or 0 of each child's column added, 0 with no child listed."""
+or 0 of each child's column added, 0 with no child listed, times 1 or 0 for the lower net income
+rule."""
+
+NU428_NET_INCOME_SIGNED = AmountKind.declare(CATALOG, "nu428_net_income_signed", non_negative=False)
+"""Net income from line 23600 of the return before its floor, a record total of the T1's export
+(`ca/net_income_signed`), so it can be negative. Read by the lower net income rule for the amount
+for young children (NU428 line 18); not a line of the form."""
+
+NU428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "nu428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the lower net income rule of NU428
+line 18: 1 or 0."""
+
+NU428_YOUNG_CHILDREN_NUMBER_TOTAL = AmountKind.declare(
+    CATALOG, "nu428_young_children_number_total", non_negative=True
+)
+"""Children before the lower net income rule: the 1 or 0 of each child's column added, 0 with no
+child listed. Line 63710 is this total times the claim
+(`ca-nu/nu428_young_children_lower_income_claim`)."""
+
+NU428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
+    CATALOG, "nu428_young_children_lower_income_claim", non_negative=True
+)
+"""Whether the filer makes the claim for young children, guide 5014-PC line 58230 "the person with
+the lower net income must make the initial claim": 0 when the filer had a spouse or common-law
+partner on December 31 and a net income above the partner's, else 1."""
 
 NU428_YOUNG_CHILDREN_AMOUNT_PER_CHILD_LINE_18 = AmountKind.declare(
     CATALOG, "young_children_amount_per_child_line_18", non_negative=True

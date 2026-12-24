@@ -1,0 +1,22 @@
+# Amount for young children claim by the lower net income, Form NU428 line 18, 2025 tax year (guide 5014-PC line 58230):
+# "If you have a spouse or common-law partner, only one of you can claim this amount. When both of you are
+# eligible to make this claim, the person with the lower net income must make the initial claim." The count is 0
+# when the claim is refused and 1 otherwise. It is refused when the filer had a spouse or common-law partner on
+# December 31 (count 1 is that answer) and the filer's net income is above the partner's (amount 1 is the
+# filer's, amount 2 the partner's, both from line 23600 and signed). With equal net incomes neither is the lower,
+# and this return is the one that claims, so equal incomes are not above. The partner's unused amount (Schedule
+# NU(S2)) is not modelled here. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca-nu/young_children_lower_net_income_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Had a spouse or common-law partner and a net income above the partner's
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, against: "2"}
