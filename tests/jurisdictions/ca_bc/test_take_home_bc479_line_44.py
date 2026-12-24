@@ -46,6 +46,8 @@ LINE_44 = "ca-bc/bc479_renters_credit_line_44"
 LINE_BEFORE = "ca-bc/bc479_renters_credit_before_months_check"
 CLAIM = "ca-bc/bc479_renters_credit_claim_line_44"
 AGE_19 = "ca-bc/bc479_renters_age_19_or_older"
+BEFORE_EXCLUSIONS = "ca-bc/bc479_renters_credit_before_exclusions_line_44"
+NOT_BARRED = "ca-bc/bc479_renters_credit_not_barred"
 ENOUGH = "ca-bc/bc479_renters_months_enough"
 LINE_41 = "ca-bc/bc479_renters_income_over_threshold_line_41"
 LINE_43 = "ca-bc/bc479_renters_reduction_line_43"
@@ -63,6 +65,8 @@ LINE_PARTS = [
     BC_PARTS / "bc479_line_40.yaml",
     BC_PARTS / "bc479_line_41.yaml",
     BC_PARTS / "bc479_line_43.yaml",
+    BC_PARTS / "bc479_exclusions_input.yaml",
+    BC_PARTS / "bc479_exclusions_check.yaml",
     BC_PARTS / "bc479_line_44.yaml",
 ]
 T1_PARTS = form_part_names("t1_taxable_income", "t1_employment_income")
@@ -79,6 +83,7 @@ FORM_TEXT = dedent(f"""\
       name: {FORM}
       required: true
       exports:
+        - ca-bc/bc479_spouse_credit_not_barred
         - {LINE_44}
         - {LINE_6}
     capabilities: []
@@ -285,12 +290,20 @@ def test_line_44_part_has_the_subtraction_the_months_count_then_the_gate_with_th
     }
     assert _step("bc479_line_44.yaml", 5) == {
         "name": "core/times_count",
-        "title": "British Columbia renter's tax credit",
-        "reference": "44",
+        "title": "British Columbia renter's tax credit before the conditions that bar it",
         "unit": "ca/cad",
         "params": {"rounding": "ca-bc/cent_rounding"},
         "consumes": {"amount": CLAIM, "count": AGE_19},
         "blank": {"count": "1"},
+        "produces": {"output": BEFORE_EXCLUSIONS},
+    }
+    assert _step("bc479_line_44.yaml", 6) == {
+        "name": "core/times_count",
+        "title": "British Columbia renter's tax credit",
+        "reference": "44",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-bc/cent_rounding"},
+        "consumes": {"amount": BEFORE_EXCLUSIONS, "count": NOT_BARRED},
         "produces": {"output": LINE_44},
     }
 

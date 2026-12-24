@@ -1,0 +1,15 @@
+# Schedule K (2025) line 52, Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "You received
+# last-resort financial assistance or payments under the Aim for Employment Program or the Basic
+# Income Program." The answer is checked through ca/yes_or_no_count, which refuses a count above 1,
+# so the situation cannot be checked twice. Mirrors line 50 (`tp1_schedule_k_line_50.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Last-resort assistance, checked"
+    consumes:
+      count: ca-qc/schedule_k_last_resort_assistance_line_52
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_last_resort_assistance_checked_line_52

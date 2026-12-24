@@ -863,6 +863,97 @@ homeowners affordability tax credit (16 or older, with school tax paid on a prin
 MB479 line 26 above 0), else 0. A blank year of birth reads as 1. Line 7 multiplies the claim by
 it."""
 
+MB479_CLAIMED_AS_DEPENDANT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_claimed_as_dependant_line_7", non_negative=True
+)
+"""Claimed as a dependant, MB479 line 7, guide 5007-PC "Individuals who do not qualify" "You were
+claimed as a dependant by anyone on their Form MB428": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_CLAIMED_AS_DEPENDANT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_claimed_as_dependant_line_7_checked", non_negative=True
+)
+"""Claimed as a dependant, checked, MB479 line 7: the answer with a blank read as 0, refused above
+1."""
+
+MB479_CONFINED_TO_INSTITUTION_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_confined_to_institution_line_7", non_negative=True
+)
+"""Confined to a prison or a similar institution, MB479 line 7, guide 5007-PC "Individuals who do
+not qualify" "You were confined to a prison or a similar institution at the end of the year and
+you were there for six months or more during the year": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_CONFINED_TO_INSTITUTION_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_confined_to_institution_line_7_checked", non_negative=True
+)
+"""Confined to a prison or a similar institution, checked, MB479 line 7: the answer with a blank
+read as 0, refused above 1."""
+
+MB479_SPOUSE_TRANSFER_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_spouse_transfer_line_7", non_negative=True
+)
+"""Spouse or common-law partner claiming a transfer, MB479 line 7, guide 5007-PC "Individuals who
+do not qualify" "Your spouse or common-law partner is claiming a transfer of part or all of your
+age amount or your disability amount on their Schedule MB(S2)": the filer's answer, 1 for yes
+and 0 for no, an optional input; read as blank when left out."""
+
+MB479_SPOUSE_TRANSFER_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_transfer_line_7_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming a transfer, checked, MB479 line 7: the answer with a blank
+read as 0, refused above 1."""
+
+MB479_DISABILITY_TRANSFER_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_disability_transfer_line_7", non_negative=True
+)
+"""Another person claiming a transfer of the disability amount, MB479 line 7, guide 5007-PC
+"Individuals who do not qualify" "Another person is claiming a transfer of part or all of your
+disability amount on line 58480 of their Form MB428": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_DISABILITY_TRANSFER_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_disability_transfer_line_7_checked", non_negative=True
+)
+"""Another person claiming a transfer of the disability amount, checked, MB479 line 7: the answer
+with a blank read as 0, refused above 1."""
+
+MB479_NOT_RESIDENT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7", non_negative=True
+)
+"""Not a resident of Manitoba, MB479 line 7, guide 5007-PC "You must have been a resident of
+Manitoba at the end of the year to claim this credit": the filer's answer, 1 for yes (not a
+resident) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_NOT_RESIDENT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7_checked", non_negative=True
+)
+"""Not a resident of Manitoba, checked, MB479 line 7: the answer with a blank read as 0, refused
+above 1."""
+
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, MB479 line 7, guide 5007-PC:
+"You and your spouse or common-law partner need to decide who will claim this credit for both of
+you. Only one of you must claim this amount": the filer's answer, 1 for yes (the partner is
+claiming it) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, checked, MB479 line 7: the
+answer with a blank read as 0, refused above 1."""
+
+MB479_BASIC_CREDIT_EXCLUSIONS_COUNT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_basic_credit_exclusions_count_line_7", non_negative=True
+)
+"""Line 7 multiplier, MB479 line 7: 0 when any of the four printed non-qualifying conditions
+applies, the filer was not a resident of Manitoba at the end of the year, the spouse or common-law
+partner is claiming the credit for both of you, or the filer cannot
+claim under the age and homeowners conditions, else 1, from the
+`ca-mb/personal_tax_credit_exclusions` dataset. Not a printed line."""
+
 MB479_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Form MB479 line 7 reads it: the T1's
 `ca/age_19_or_older` (worked out once there from the year of birth), taken from the export of
