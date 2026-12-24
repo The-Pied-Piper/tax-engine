@@ -267,6 +267,13 @@ NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
 which is no claim. A part of line 19."""
 
+NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16 = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_amount_copied_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NU428 line 16 (line 58160) as the credits of
+`ca-nu/nu428_credits` read it: the figure of the form `ca-nu/nu428_eligible_dependant`, copied as a
+record list; blank where no dependant net income is given, which is no claim. A part of line 19."""
+
 NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "nu428_infirm_dependants_amount_line_17", non_negative=True
 )

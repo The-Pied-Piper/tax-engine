@@ -65,9 +65,11 @@ NS_PART_NAMES = (
     "ns428_line_11.yaml",
     "ns428_line_12.yaml",
     "ns428_line_13.yaml",
+    "ns428_eligible_dependant.yaml",
     "ns428_line_14.yaml",
     "ns428_line_15.yaml",
     "ns428_line_16.yaml",
+    "ns428_line_16_copy.yaml",
     *CHART_PARTS,
     "ns428_line_19.yaml",
 )
@@ -208,13 +210,13 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
                 "ca-ns/basic_personal_amount",
                 "ca-ns/ns428_age_amount_line_10",
                 "ca-ns/ns428_spouse_amount_line_13",
-                "ca-ns/ns428_eligible_dependant_amount_line_16",
+                "ca-ns/ns428_eligible_dependant_amount_copied_line_16",
                 "ca-ns/ns428_young_children_amount_line_18",
             ]
         },
         "blank": {
             "ca-ns/ns428_spouse_amount_line_13": "0",
-            "ca-ns/ns428_eligible_dependant_amount_line_16": "0",
+            "ca-ns/ns428_eligible_dependant_amount_copied_line_16": "0",
         },
         "produces": {"output": IDENTIFIER},
     }

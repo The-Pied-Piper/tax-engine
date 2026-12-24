@@ -1,0 +1,14 @@
+# Form NU428 (CRA 5014-C) lines 14 to 16, "Amount for an eligible dependant" (line 16 and line 58160). This part
+# names the form and its export; line parts carry capabilities. The lines are split from
+# `ca-nu/nu428_credits`, which reads the chart "Details of amount for young children": the chart
+# leaves out a child claimed on line 58160 (guide line 58230), so it reads line 16, and a form that
+# read an export of the form that reads it would make a cycle. ca-nu/nu428_credits copies line 16
+# back as a record list for the credits that read it. The form carries the same printed title as the
+# form it is split from, so the front end can reintegrate them. Its one export is line 16.
+form:
+  name: ca-nu/nu428_eligible_dependant
+  title: "Form NU428: Nunavut Tax"
+  required: true
+  exports:
+    - ca-nu/nu428_eligible_dependant_amount_line_16
+capabilities: []
