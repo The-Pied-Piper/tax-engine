@@ -20,8 +20,17 @@ days). Line 26, not line 28, is read, so a filer whose advance (line 21) already
 1,500 still counts as a homeowner. The conditions are the `ca-mb/personal_tax_credit_conditions`
 dataset, counted by `ca/count_by_conditions` (the dataset's own tests pin its figures). A filer
 under 19 also claims when the T1's optional answers say they had a spouse or common-law partner or
-were a parent: the answers feed the same flag. The other printed non-qualifying conditions are not
-modelled.
+were a parent: the answers feed the same flag.
+
+The guide's "Individuals who do not qualify" ("You cannot claim this credit if any of the following
+applies") gives four more conditions, each an optional yes or no answer of the T1 form `ca-mb/mb479`
+(1 for yes, a blank read as 0, above 1 refused): claimed as a dependant on another person's Form
+MB428; confined to a prison or a similar institution at the end of the year and there six months or
+more during the year; the spouse or common-law partner claiming a transfer of the age or disability
+amount on their Schedule MB(S2); another person claiming a transfer of the disability amount on
+line 58480 of their Form MB428. The `ca-mb/personal_tax_credit_exclusions` dataset (its own tests
+pin its figures) counts 0 when any answer is 1 or the can-claim count above is 0, else 1, and line 7
+is the printed claim times that count: 195.00, or 0.00 when it does not qualify.
 
 The test composes the real line 7 part and the T1 forms it reads over a test-local form declaration
 (`age_support`), and types in only the salary and, in some tests, the year of birth.
@@ -37,6 +46,7 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.kinds import CountKind
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
@@ -62,6 +72,7 @@ LINES = (
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
+    "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
 )
 LINE_7 = "ca-mb/mb479_basic_credit_line_7"
@@ -70,12 +81,28 @@ AGE_16 = "ca-mb/mb479_age_16_or_older"
 LINE_26 = "ca-mb/mb479_homeowners_credit_before_advance_line_26"
 CLAIM = "ca-mb/mb479_basic_credit_claim_line_7"
 CAN_CLAIM = "ca-mb/mb479_basic_credit_can_claim"
+CHECK_TITLES = (
+    "Claimed as a dependant on another person's Form MB428",
+    "Confined to a prison or a similar institution",
+    "Spouse or common-law partner claiming a transfer of the age or disability amount",
+    "Another person claiming a transfer of the disability amount",
+)
 LINE_28 = (
     "ca-mb/mb479_homeowners_affordability_credit_line_28"  # an output, so the form must list it
 )
 SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
 ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 DAYS = "ca-mb/mb479_days_at_address_line_24"
+# The four optional answers of "Individuals who do not qualify", in the guide's order, the checked
+# count of each (a blank read as 0, above 1 refused) and the count of the exclusions dataset.
+ANSWERS = (
+    "ca-mb/mb479_claimed_as_dependant_line_7",
+    "ca-mb/mb479_confined_to_institution_line_7",
+    "ca-mb/mb479_spouse_transfer_line_7",
+    "ca-mb/mb479_disability_transfer_line_7",
+)
+CHECKED = tuple(f"{answer}_checked" for answer in ANSWERS)
+NOT_EXCLUDED = "ca-mb/mb479_basic_credit_exclusions_count_line_7"
 
 
 def _line_7(
@@ -85,9 +112,10 @@ def _line_7(
     homeowner: dict[str, str] | None = None,
     spouse: int | None = None,
     parent: int | None = None,
+    answers: dict[str, int] | None = None,
 ) -> Decimal:
     """Line 7; `homeowner` gives lines 20, 21 and 24 by the keys school, advance, days; `spouse` and
-    `parent` are the T1's optional yes or no answers."""
+    `parent` are the T1's optional yes or no answers; `answers` gives the form's by identifier."""
     identifiers = {"school": SCHOOL_TAXES, "advance": ADVANCE, "days": DAYS}
     given: list[Artifact[Any]] = [] if year is None else [Artifact(BIRTH_YEAR, year)]
     for key, amount in (homeowner or {}).items():
@@ -96,6 +124,8 @@ def _line_7(
         given.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
     if parent is not None:
         given.append(Artifact(PARENT_OF_A_CHILD, parent))
+    for identifier, answer in (answers or {}).items():
+        given.append(Artifact(manitoba_kinds().kind(identifier), answer))
     return s.value(
         s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_7, LINE_28), tuple(given)), LINE_7
     )
@@ -154,6 +184,30 @@ def test_line_7_is_zero_for_a_filer_under_19_who_answers_no_to_both(tmp_path: Pa
     assert _line_7(tmp_path, "10000", 2009, None, 0, 0) == D("0.00")
 
 
+@pytest.mark.parametrize("answer", ANSWERS)
+def test_line_7_is_zero_when_one_of_the_four_conditions_is_answered_yes(
+    tmp_path: Path, answer: str
+) -> None:
+    assert _line_7(tmp_path, "10000", 1980, answers={answer: 1}) == D("0.00")
+
+
+def test_line_7_is_the_printed_claim_when_all_four_answers_are_no(tmp_path: Path) -> None:
+    assert _line_7(tmp_path, "10000", 1980, answers=dict.fromkeys(ANSWERS, 0)) == D("195.00")
+
+
+def test_line_7_is_zero_for_a_homeowner_under_19_who_answers_yes_to_one(tmp_path: Path) -> None:
+    homeowner = {"school": "1800", "days": "200"}
+
+    assert _line_7(tmp_path, "10000", 2008, homeowner) == D("195.00")
+    assert _line_7(tmp_path / "yes", "10000", 2008, homeowner, answers={ANSWERS[2]: 1}) == D("0.00")
+
+
+@pytest.mark.parametrize("answer", ANSWERS)
+def test_an_answer_above_1_is_refused(tmp_path: Path, answer: str) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _line_7(tmp_path, "10000", 1980, answers={answer: 2})
+
+
 def test_the_part_is_the_flag_the_conditions_the_claim_and_the_product() -> None:
     part = yaml.safe_load((s.MB_PARTS / "mb479_line_7.yaml").read_text(encoding="utf-8"))
 
@@ -174,6 +228,24 @@ def test_the_part_is_the_flag_the_conditions_the_claim_and_the_product() -> None
             "blank": {"counts": "1"},
             "produces": {"output": CAN_CLAIM},
         },
+        *(
+            {
+                "name": "ca/yes_or_no_count",
+                "title": title,
+                "consumes": {"count": answer},
+                "blank": {"count": "0"},
+                "produces": {"output": checked},
+            }
+            for title, answer, checked in zip(CHECK_TITLES, ANSWERS, CHECKED, strict=True)
+        ),
+        {
+            "name": "ca/count_by_conditions",
+            "title": "Multiplier that is 0 when a non-qualifying condition applies",
+            "params": {"conditions": "ca-mb/personal_tax_credit_exclusions"},
+            "consumes": {"counts": [*CHECKED, CAN_CLAIM], "amounts": []},
+            "blank": {"counts": "1"},
+            "produces": {"output": NOT_EXCLUDED},
+        },
         {
             "name": "core/credit_amount",
             "title": "Basic credit claim",
@@ -187,7 +259,7 @@ def test_the_part_is_the_flag_the_conditions_the_claim_and_the_product() -> None
             "reference": "7",
             "unit": "ca/cad",
             "params": {"rounding": "ca-mb/cent_rounding"},
-            "consumes": {"amount": CLAIM, "count": CAN_CLAIM},
+            "consumes": {"amount": CLAIM, "count": NOT_EXCLUDED},
             "produces": {"output": LINE_7},
         },
     ]

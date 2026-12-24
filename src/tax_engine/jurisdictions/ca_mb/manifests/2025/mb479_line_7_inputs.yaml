@@ -1,0 +1,31 @@
+# MB479 (2025) line 7's four optional answers of "Individuals who do not qualify" (Manitoba guide
+# 5007-PC, Form MB479, Personal tax credit). Each is the filer's answer, a count: 1 for yes, 0 or blank for
+# no. A request that leaves one out is read as blank; the line 7 steps read that blank as 0 and refuse a
+# count above 1.
+form:
+  name: ca-mb/mb479
+inputs:
+  - name: ca-mb/mb479_claimed_as_dependant_line_7
+    title: "You were claimed as a dependant by anyone on their Form MB428 (1 for yes, 0 for no)"
+    reference: "7"
+    required: false
+    default: null
+    basis: 'You cannot claim this credit if any of the following applies: You were claimed as a dependant by anyone on their Form MB428'
+  - name: ca-mb/mb479_confined_to_institution_line_7
+    title: "You were confined to a prison or a similar institution at the end of the year and you were there for six months or more during the year (1 for yes, 0 for no)"
+    reference: "7"
+    required: false
+    default: null
+    basis: 'You cannot claim this credit if any of the following applies: You were confined to a prison or a similar institution at the end of the year and you were there for six months or more during the year'
+  - name: ca-mb/mb479_spouse_transfer_line_7
+    title: "Your spouse or common-law partner is claiming a transfer of part or all of your age amount or your disability amount on their Schedule MB(S2) (1 for yes, 0 for no)"
+    reference: "7"
+    required: false
+    default: null
+    basis: 'You cannot claim this credit if any of the following applies: Your spouse or common-law partner is claiming a transfer of part or all of your age amount or your disability amount on their Schedule MB(S2)'
+  - name: ca-mb/mb479_disability_transfer_line_7
+    title: "Another person is claiming a transfer of part or all of your disability amount on line 58480 of their Form MB428 (1 for yes, 0 for no)"
+    reference: "7"
+    required: false
+    default: null
+    basis: 'You cannot claim this credit if any of the following applies: Another person is claiming a transfer of part or all of your disability amount on line 58480 of their Form MB428'
