@@ -1,7 +1,9 @@
 # Schedule 6 (5005-S6, 2025) inputs: the remaining printed conditions of an eligible spouse, each a
 # yes or no answer that is 1 when the spouse or common-law partner fails that condition (the form's
 # "An eligible spouse is a person who meets all of the following conditions"). 1 for yes, 0 for no, and
-# a caller who gives none gets 0. Not lines of the form.
+# a caller who gives none gets 0. The answers are about the partner claimed as the eligible spouse: a
+# filer whose partner died and who has a new partner on December 31 answers about the new partner, and
+# answers 0 here. Not lines of the form.
 form:
   name: ca-qc/schedule_6
 inputs:
@@ -36,7 +38,7 @@ inputs:
     default: null
     basis: 'Schedule 6 (5005-S6): "if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death"'
   - name: ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31
-    title: "Your spouse or common-law partner died after June 30 and you were the cohabiting spouse or common-law partner of another individual on December 31 (1 for yes, 0 for no)"
+    title: "The spouse or common-law partner you are claiming died after June 30 and you were the cohabiting spouse or common-law partner of another individual on December 31 (1 for yes, 0 for no)"
     required: false
     default: null
     basis: 'Schedule 6 (5005-S6): "you were not the cohabiting spouse or common-law partner of another individual on December 31, 2025"'
