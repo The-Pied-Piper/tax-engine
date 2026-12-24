@@ -19,8 +19,8 @@ bars the sales tax credit only and the foreign country answer the renter's tax c
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
 December 31 or who died in the year bars line 10 only. A partner who is incarcerated or exempted
-from income tax bars lines 9 and 10 (the "either of you" list). A partner claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
-both bars line 44.
+from income tax bars lines 9 and 10 (the "either of you" list). A partner claiming the sales tax
+credit for both bars lines 9 and 10, and claiming the renter's tax credit for both bars line 44.
 
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
