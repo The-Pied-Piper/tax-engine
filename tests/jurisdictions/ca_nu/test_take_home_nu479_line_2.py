@@ -43,9 +43,16 @@ def test_each_blank_line_prints_its_own_left_blank_row_and_given_lines_print_non
     tmp_path: Path,
 ) -> None:
     blank = EnglishTraceRenderer().render_all(s.sheet(tmp_path, "30000").trace)
-    # Every T1 input of the form is given here, so no row of the sheet reads a blank.
+    # Every input of the form is given here, so no row of the sheet reads a blank.
     given = EnglishTraceRenderer().render_all(
-        s.sheet(tmp_path / "given", "30000", t1_24400="1000", t1_25000="735", t1_25600="500").trace
+        s.sheet(
+            tmp_path / "given",
+            "30000",
+            t1_24400="1000",
+            t1_25000="735",
+            t1_25600="500",
+            custody=0,
+        ).trace
     )
 
     assert len([row for row in blank if BLANK_ROW in row.lower()]) >= 2

@@ -4,9 +4,9 @@
 # Form NU479 (CRA 5014-TC): "You can claim the supplement if you were a single parent at any time in
 # 2025". Guide 5014-PC, "Cost of living supplement for single parents": "You are considered a single
 # parent if, at any time in 2025, you met all of the following conditions: You are not married or
-# living in a common-law partnership ... You have custody of a child". Mapped to the T1 answers: the
-# parent answer is yes (count 1, equal to 1) and the partner answer is not yes (count 2, equal to 0);
-# a blank answer is read as 0. The parent answer is wider than the guide's (any child). The count is
+# living in a common-law partnership ... You have custody of a child". Mapped to the answers: the
+# custody answer is yes (count 1, equal to 1) and the partner answer is not yes (count 2, equal to 0);
+# a blank answer is read as 0. The count is
 # 1 when it applies, else 0; nothing is rounded.
 family: ca-nu/single_parent_conditions
 tax_year: 2026
