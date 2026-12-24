@@ -149,7 +149,43 @@ PE428_YOUNG_CHILDREN_MONTHS_LINE_58229 = AmountKind.declare(
 )
 """Total number of eligible months, PE428 line 18 "Line 58229: Number of months" and the chart's
 "Total number of eligible months for all children =": the months of each child's column added, 0
-with no child listed."""
+with no child listed, times 1 or 0 for the lower net income rule."""
+
+PE428_YOUNG_CHILDREN_MONTHS_TOTAL = AmountKind.declare(
+    CATALOG, "pe428_young_children_months_total", non_negative=True
+)
+"""Months of all children before the lower net income rule, the chart's "Total number of eligible
+months for all children =": the months of each child's column added, 0 with no child listed. Line
+58229 is this total times the claim (`ca-pe/pe428_young_children_lower_income_claim`)."""
+
+PE428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
+    CATALOG, "pe428_young_children_partner_figure_needed", non_negative=True
+)
+"""Whether the partner's net income is needed for the amount for young children (PE428 line 18): 1
+when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
+else 0."""
+
+PE428_YOUNG_CHILDREN_COMPARED_NET_INCOME = AmountKind.declare(
+    CATALOG, "pe428_young_children_compared_net_income", non_negative=False
+)
+"""Net income to compare with the filer's for the lower net income rule of the amount for young
+children (PE428 line 18): the spouse's or common-law partner's from line 23600 when the filer had
+one on December 31, else the filer's own, which is never above itself. Signed; not a line of the
+form."""
+
+PE428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
+    CATALOG, "pe428_young_children_lower_income_claim", non_negative=True
+)
+"""Whether the filer may claim the amount for young children, guide 5002-PC line 58230 "only the
+person with the lower net income (including zero income) can claim this amount": 0 when the filer
+had a spouse or common-law partner on December 31 and a net income above the partner's, else 1."""
+
+PE428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "pe428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the lower net income rule of PE428
+line 18: 1 or 0."""
 
 PE428_YOUNG_CHILDREN_AMOUNT_PER_MONTH_LINE_18 = AmountKind.declare(
     CATALOG, "young_children_amount_per_month_line_18", non_negative=True

@@ -52,6 +52,7 @@ def test_each_blank_line_prints_its_own_left_blank_row_and_given_lines_print_non
             t1_25000="735",
             t1_25600="500",
             custody=0,
+            single=0,
         ).trace
     )
 

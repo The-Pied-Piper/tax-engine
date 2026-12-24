@@ -3,8 +3,8 @@
 Form text (Form NS428, CRA 5003-C): chart "Total number of eligible months for all children =";
 "Enter the total number of months on line 58229 of page 1."; "Line 18 and line 58230: Amount for
 young children (complete the chart on the last page of this form) Line 58229: Number of months
-multiplied by $100 =". One `core/record_total` over the months of each child's column; with no
-child listed it is 0.
+multiplied by $100 =". One `core/record_total` over the months of each child's column times the
+lower net income claim (`core/times_count`); with no child listed it is 0.
 """
 
 from __future__ import annotations
@@ -23,18 +23,29 @@ from tests.kinds import non_negative
 D = Decimal
 
 
-def test_the_part_is_one_record_total_of_the_months() -> None:
+def test_the_part_is_the_months_total_times_the_lower_income_claim() -> None:
     assert s.part("ns428_line_18_months.yaml") == {
         "form": {"name": "ca-ns/ns428"},
         "capabilities": [
             {
                 "name": "core/record_total",
+                "title": "Months of all children before the lower net income rule",
+                "unit": "core/months",
+                "consumes": {"records": f"{s.CHART}.young_children_eligible_months"},
+                "produces": {"output": "ca-ns/ns428_young_children_months_total"},
+            },
+            {
+                "name": "core/times_count",
                 "title": "Total number of eligible months for all children",
                 "reference": "58229",
                 "unit": "core/months",
-                "consumes": {"records": f"{s.CHART}.young_children_eligible_months"},
+                "params": {"rounding": "ca-ns/exact_rounding"},
+                "consumes": {
+                    "amount": "ca-ns/ns428_young_children_months_total",
+                    "count": "ca-ns/ns428_young_children_lower_income_claim",
+                },
                 "produces": {"output": s.LINE_58229},
-            }
+            },
         ],
     }
 
