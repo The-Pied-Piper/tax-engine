@@ -19,6 +19,7 @@ from tax_engine.domain.errors import BlankNotAllowedError
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     compute,
@@ -38,7 +39,11 @@ NET_INCOME = "ca-nu/nu428_net_income_signed"
 
 def _service(take_home_service: TakeHomeService) -> TaxComputationService:
     return take_home_service(
-        HEADER, form(LINE_63710, LINE_18, NET_INCOME), *FEDERAL_PARTS, *CHART_PARTS
+        HEADER,
+        form(LINE_63710, LINE_18, NET_INCOME),
+        *FEDERAL_PARTS,
+        *DEPENDANT_PARTS,
+        *CHART_PARTS,
     )
 
 

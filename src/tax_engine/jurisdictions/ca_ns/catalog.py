@@ -167,13 +167,22 @@ page) "Number of eligible months" before the dependant check: the months of the 
 on or after the child's date of birth while the child is under 6 years of age (guide 5003-PC, line
 58230). Not a line of the form."""
 
+NS428_YOUNG_CHILDREN_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "young_children_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed on line 58160 (NS428 line 16), copied into one child's
+column of the chart "Details of amount for young children" (last page): the figure of the form
+`ca-ns/ns428_eligible_dependant`; blank where no dependant net income is given, which is no
+claim. Not a line of the form."""
+
 NS428_YOUNG_CHILD_NOT_ELIGIBLE_DEPENDANT = CountKind.declare(
     CATALOG, "young_child_not_eligible_dependant", non_negative=True
 )
 """Child not claimed as the eligible dependant, the chart "Details of amount for young children"
 (CRA 5003-C, last page) of one child: 0 when the child's year of birth is the "Year of birth" of the
-dependant on Schedule 5 line 30400, else 1 (guide 5003-PC, line 58230: "No one has claimed the
-amount for an eligible dependant on line 58160 for the child"). Not a line of the form."""
+dependant on Schedule 5 line 30400, and the amount claimed on line 58160 is above 0, else 1 (guide
+5003-PC, line 58230: "No one has claimed the amount for an eligible dependant on line 58160 for the
+child"). Not a line of the form."""
 
 NS428_YOUNG_CHILDREN_ELIGIBLE_MONTHS = AmountKind.declare(
     CATALOG, "young_children_eligible_months", non_negative=True
