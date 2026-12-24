@@ -8,7 +8,8 @@
 # (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`, the optional
 # yes or no answer the T1 form takes), and a caller who gives no line 38101 answer gets that T1 answer.
 # A partner who died on or before June 30 is not an eligible spouse
-# (schedule_6_partner_died_on_or_before_june_30.yaml). None is ever blank. Not a line of the form.
+# (schedule_6_partner_died_on_or_before_june_30.yaml), and so is a partner who fails one of the
+# remaining printed conditions (schedule_6_eligible_spouse_conditions.yaml). None is ever blank. Not a line of the form.
 form:
   name: ca/schedule_6
 capabilities:
@@ -27,6 +28,13 @@ capabilities:
         - ca/cwb_spouse_or_common_law_partner
         - ca/cwb_eligible_spouse_checked_line_38101
         - ca/cwb_partner_died_on_or_before_june_30_checked
+        - ca/cwb_partner_separate_and_apart_90_days_checked
+        - ca/cwb_partner_not_resident_throughout_year_checked
+        - ca/cwb_partner_full_time_student_without_eligible_dependant_checked
+        - ca/cwb_partner_confined_90_days_checked
+        - ca/cwb_partner_exempt_from_income_tax_checked
+        - ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked
+        - ca/cwb_partner_died_after_june_30_other_partner_on_december_31_checked
       amounts: []
     produces:
       output: ca/cwb_eligible_spouse

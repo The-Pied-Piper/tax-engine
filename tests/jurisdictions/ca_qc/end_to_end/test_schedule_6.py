@@ -104,6 +104,7 @@ def schedule_6(
     partner: str | None = None,
     line_38101: int | None = None,
     partner_died: int | None = None,
+    failed_condition: str | None = None,
 ) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
@@ -115,6 +116,8 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind(ELIGIBLE_SPOUSE), line_38101))
     if partner_died is not None:
         given.append(Artifact(quebec_kinds().kind(PARTNER_DIED), partner_died))
+    if failed_condition is not None:
+        given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
     worksheets = take_home_service(
@@ -440,3 +443,16 @@ def test_a_partner_who_died_on_or_before_june_30_decides_the_base_amount(
     sheet = schedule_6(take_home_service, "20000", spouse=1, partner_died=partner_died)
 
     assert figure(sheet, "17") == D(expected)
+
+
+@pytest.mark.parametrize(
+    "condition",
+    ["ca-qc/cwb_partner_confined_90_days", "ca-qc/cwb_partner_separate_and_apart_90_days"],
+)
+def test_a_partner_who_fails_a_printed_condition_decides_the_base_amount(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    # Line 17: $2,400 without an eligible spouse.
+    sheet = schedule_6(take_home_service, "20000", spouse=1, failed_condition=condition)
+
+    assert figure(sheet, "17") == D("2400.00")

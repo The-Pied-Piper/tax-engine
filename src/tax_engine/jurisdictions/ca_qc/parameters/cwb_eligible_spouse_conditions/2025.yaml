@@ -1,9 +1,9 @@
 # Schedule 6 (5005-S6, 2025 tax year) line 38101, "Do you have an eligible spouse? 1 Yes or 2 No":
 # the answer is yes only for a cohabiting spouse or common-law partner who meets all of the form's
-# eligible spouse conditions, so it is never yes without a spouse or common-law partner. Three
+# eligible spouse conditions, so it is never yes without a spouse or common-law partner. Ten
 # conditions, any of which gives 0: no spouse or common-law partner (position 1 is 0), the
-# line 38101 answer is no (position 2 is 0), or the partner died on or before June 30 (position 3 is 1);
-# else 1. The result is a count, so there is no rounding.
+# line 38101 answer is no (position 2 is 0), the partner died on or before June 30 (position 3 is 1), or the partner fails one of the
+# remaining printed conditions (positions 4 to 10 are 1, each answered yes or no); else 1. The result is a count, so there is no rounding.
 family: ca-qc/cwb_eligible_spouse_conditions
 tax_year: 2025
 kind: conditions
@@ -24,3 +24,31 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "3", relation: equal_to, than: "1"}
+  - text: Separate and apart for 90 days or more including December 31
+    parts:
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
+  - text: Not a resident of Canada throughout the year
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}
+  - text: Full-time student for more than 13 weeks without an eligible dependant
+    parts:
+      - tests:
+          - {reads: count, position: "6", relation: equal_to, than: "1"}
+  - text: Confined to a prison or similar institution for 90 days or more
+    parts:
+      - tests:
+          - {reads: count, position: "7", relation: equal_to, than: "1"}
+  - text: Exempt from income tax in Canada (diplomat or family member)
+    parts:
+      - tests:
+          - {reads: count, position: "8", relation: equal_to, than: "1"}
+  - text: Died after June 30 and not cohabiting on the date of death
+    parts:
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
+  - text: Died after June 30 and you had another partner on December 31
+    parts:
+      - tests:
+          - {reads: count, position: "10", relation: equal_to, than: "1"}
