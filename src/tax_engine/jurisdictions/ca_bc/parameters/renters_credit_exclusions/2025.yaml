@@ -1,6 +1,12 @@
 # BC renter's tax credit (BC479 line 44): the conditions that bar the credit
-# British Columbia Tax Information for 2025 (CRA 5010-PC). One condition per printed sentence, each on one yes or no answer
-# (1 for yes); the count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
+# British Columbia Tax Information for 2025 (CRA 5010-PC), "British Columbia renter's tax credit": "You were a resident of British Columbia at the
+# end of December 31 of the year for which you are claiming the credit"; "You are not eligible for this credit if any of the following conditions
+# applies: You were confined to a prison or similar institution at the end of the year and you have been confined for more than six months in
+# total for the year that you are claiming the credit / You were an employee of a foreign country or were a family member or servant of the
+# employee of a foreign country"; "Do not claim this credit on a return for a person who died in 2025"; "The British Columbia renter's tax credit
+# cannot be claimed on your pre-bankruptcy or in-bankruptcy return". One condition per printed sentence, each on one yes or no answer (1 for yes;
+# the residency answer is yes when the filer was not a resident); the count is 0 when any applies and 1 when none does. It is a count, so nothing
+# is rounded.
 family: ca-bc/renters_credit_exclusions
 tax_year: 2025
 kind: conditions
