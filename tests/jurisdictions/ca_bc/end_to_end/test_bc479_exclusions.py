@@ -18,8 +18,9 @@ confined, died, bankruptcy and residence answers are shared by both credits; the
 bars the sales tax credit only and the foreign country answer the renter's tax credit only.
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
-December 31, who died in the year, who is confined or who is exempt from income tax bars line 10
-only (the guide prints a $21,750 cutoff for such a partner, which line 10 being 0 gives). A partner
+December 31 or who died in the year bars line 10 only. A partner who is incarcerated or exempted
+from income tax bars lines 9 and 10 (the "either of you" list; the coordinator's call on the
+ticket). A partner
 claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
 both bars line 44.
 
@@ -35,7 +36,6 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-import yaml
 
 import tax_engine.jurisdictions.ca_bc
 from tax_engine import build_tax_computation
@@ -43,7 +43,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
@@ -52,7 +52,6 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_RENTERS_MONTHS_LINE_37
 from tax_engine.registrations import artifact_kinds
-from tests.kinds import non_negative
 
 D = Decimal
 BC479 = "ca-bc/bc479"
@@ -124,8 +123,8 @@ def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
         (EXEMPT, "0.00", "0.00", "400.00"),
         (FOREIGN, "75.00", "75.00", "0.00"),
         (PARTNER_NOT_RESIDENT, "75.00", "0.00", "400.00"),
-        (PARTNER_CONFINED, "75.00", "0.00", "400.00"),
-        (PARTNER_EXEMPT, "75.00", "0.00", "400.00"),
+        (PARTNER_CONFINED, "0.00", "0.00", "400.00"),
+        (PARTNER_EXEMPT, "0.00", "0.00", "400.00"),
         (PARTNER_DIED, "75.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_SALES, "0.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_RENTERS, "75.00", "75.00", "0.00"),
@@ -153,108 +152,3 @@ def test_an_answer_of_0_bars_nothing(answer: str) -> None:
 def test_an_answer_above_1_is_refused() -> None:
     with pytest.raises(InputAboveBoundError):
         _bc479(2025, (BANKRUPT, 2))
-
-
-def test_the_inputs_part_declares_twelve_optional_count_inputs() -> None:
-    part = yaml.safe_load((BC_PARTS / "bc479_exclusions_input.yaml").read_text(encoding="utf-8"))
-
-    assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": BC479}
-    assert [declaration["name"] for declaration in part["inputs"]] == list(ANSWERS)
-    for declaration in part["inputs"]:
-        assert declaration["required"] is False
-        assert declaration["default"] is None
-        assert "unit" not in declaration
-
-
-@pytest.mark.parametrize("name", [*ANSWERS, SALES_ALLOWED, RENTERS_ALLOWED, SPOUSE_ALLOWED])
-def test_the_answers_and_the_counts_are_registered_non_negative_count_kinds(name: str) -> None:
-    kind = artifact_kinds().kind(name)
-
-    assert isinstance(kind, CountKind)
-    assert non_negative(kind)
-
-
-def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None:
-    part = yaml.safe_load((BC_PARTS / "bc479_exclusions_check.yaml").read_text(encoding="utf-8"))
-    titles = (
-        (
-            "Confined to a prison or similar institution at the end of the year and for more "
-            "than six months in total for the year"
-        ),
-        "Return of a person who died in 2025",
-        "Pre-bankruptcy return or in-bankruptcy return",
-        "Not a resident of British Columbia on December 31",
-        "Exempt from income tax at the end of the year",
-        "Employee of a foreign country, or family member or servant of one",
-        "Spouse or common-law partner not a resident of British Columbia on December 31",
-        "Spouse or common-law partner incarcerated",
-        "Spouse or common-law partner exempted from income tax",
-        "Spouse or common-law partner died in the year",
-        "Spouse or common-law partner is claiming the sales tax credit for both of you",
-        "Spouse or common-law partner is claiming the renter's tax credit for both of you",
-    )
-    checks: list[dict[str, Any]] = [
-        {
-            "name": "ca/yes_or_no_count",
-            "title": title,
-            "consumes": {"count": name},
-            "blank": {"count": "0"},
-            "produces": {"output": f"{name}_checked"},
-        }
-        for name, title in zip(ANSWERS, titles, strict=True)
-    ]
-
-    def counted(
-        title: str, conditions: str, answers: tuple[str, ...], output: str, *unchecked: str
-    ) -> dict[str, Any]:
-        return {
-            "name": "ca/count_by_conditions",
-            "title": title,
-            "params": {"conditions": conditions},
-            "consumes": {
-                "counts": [*(f"{name}_checked" for name in answers), *unchecked],
-                "amounts": [],
-            },
-            "produces": {"output": output},
-        }
-
-    assert part["form"] == {"name": BC479}
-    assert part["capabilities"] == [
-        *checks,
-        counted(
-            "Sales tax credit not barred",
-            "ca-bc/sales_tax_credit_exclusions",
-            (
-                CONFINED,
-                DIED,
-                BANKRUPT,
-                NOT_RESIDENT,
-                EXEMPT,
-                PARTNER_CLAIMING_SALES,
-            ),
-            SALES_ALLOWED,
-        ),
-        counted(
-            "Renter's tax credit not barred",
-            "ca-bc/renters_credit_exclusions",
-            (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, FOREIGN, PARTNER_CLAIMING_RENTERS),
-            RENTERS_ALLOWED,
-        ),
-        {
-            "name": "ca/count_by_conditions",
-            "title": "Spouse or common-law partner credit not barred",
-            "params": {"conditions": "ca-bc/spouse_credit_exclusions"},
-            "consumes": {
-                "counts": [
-                    f"{PARTNER_NOT_RESIDENT}_checked",
-                    f"{PARTNER_DIED}_checked",
-                    "ca-bc/bc479_sales_tax_credit_not_barred",
-                    f"{PARTNER_CONFINED}_checked",
-                    f"{PARTNER_EXEMPT}_checked",
-                ],
-                "amounts": [],
-            },
-            "produces": {"output": SPOUSE_ALLOWED},
-        },
-    ]

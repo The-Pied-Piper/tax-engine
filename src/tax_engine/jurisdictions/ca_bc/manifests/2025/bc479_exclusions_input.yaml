@@ -4,7 +4,7 @@
 # bankruptcy return and not a resident on December 31 (each printed for both credits and answered once), exempt from income tax
 # (sales tax credit only) and employee of a foreign country or family member or servant of one (renter's tax credit only). Not
 # lines of the form. Six more are the spouse or common-law partner's: not a resident on December 31 and died in the year (line 10 only),
-# incarcerated and exempted from income tax (the $21,750 bullet: line 10 only), and claiming the sales tax credit or the renter's
+# and, for lines 9 and 10, incarcerated, exempted from income tax and claiming the sales tax credit or the renter's
 # tax credit for both of you ("only one credit can be claimed per couple").
 form:
   name: ca-bc/bc479

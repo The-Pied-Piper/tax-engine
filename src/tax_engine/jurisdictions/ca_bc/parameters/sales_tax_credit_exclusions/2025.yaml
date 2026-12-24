@@ -5,8 +5,9 @@
 # for the year that you are claiming the credit / You were exempt from income tax at the end of the year"; "Do not claim this credit on a return
 # for a person who died in 2025"; "The British Columbia sales tax credit cannot be claimed on your pre-bankruptcy return or in-bankruptcy return".
 # "If you had an eligible spouse or common-law partner on December 31, 2025, you and your spouse or common-law partner need to decide who will claim the
-# sales tax credit for the both of you", so a partner who claims it for both bars it here. A partner who is confined or exempt is not here: for that
-# partner the guide prints its own cutoff, which the form's arithmetic gives once line 10 is 0 (`ca-bc/spouse_credit_exclusions`).
+# sales tax credit for the both of you", so a partner who claims it for both bars it here. The "either of you" list covers the spouse or common-law
+# partner too, so a partner who was incarcerated or exempted from income tax (the words of the guide's $21,750 partner bullet) bars it here, and line 10
+# with it (`ca-bc/spouse_credit_exclusions` reads this count).
 # One condition per printed sentence, each on one yes or no answer (1 for yes; the residency answer is yes when the filer was not a resident); the
 # count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
 family: ca-bc/sales_tax_credit_exclusions
@@ -41,3 +42,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "6", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner incarcerated
+    parts:
+      - tests:
+          - {reads: count, position: "7", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner exempted from income tax
+    parts:
+      - tests:
+          - {reads: count, position: "8", relation: equal_to, than: "1"}
