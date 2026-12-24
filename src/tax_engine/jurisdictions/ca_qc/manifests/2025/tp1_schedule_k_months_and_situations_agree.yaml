@@ -1,0 +1,31 @@
+# Schedule K (2025) Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12)): "check YES for each applicable situation and check the month(s) for which the situation(s) applied to you (for at least one day)". A situation needs
+# a month and a month needs a situation, so this ca/count_by_conditions
+# (`ca-qc/schedule_k_months_and_situations_conditions`) reads the ten checked answers of lines 50 to 59
+# and the months before the check (`tp1_schedule_k_box_62_months_entered.yaml`) and is 1 when there is
+# no month and no yes, or a month and at least one yes, and 0 otherwise. Line 59 enters 12 months by
+# itself (guide TP-1.G-V (2025-12): "Enter '12' on line 62 or 76 of Schedule K, as applicable"), so it
+# needs no month checked. `tp1_schedule_k_months_and_situations_check.yaml` refuses a 0. Not a line of
+# the form.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/count_by_conditions
+    title: "Situations and months checked agree"
+    params:
+      conditions: ca-qc/schedule_k_months_and_situations_conditions
+    consumes:
+      counts:
+        - ca-qc/schedule_k_group_plan_covered_checked_line_50
+        - ca-qc/schedule_k_mess_claim_slip_checked_line_51
+        - ca-qc/schedule_k_last_resort_assistance_checked_line_52
+        - ca-qc/schedule_k_under_18_not_married_checked_line_53
+        - ca-qc/schedule_k_full_time_student_checked_line_54
+        - ca-qc/schedule_k_registered_indian_or_inuk_checked_line_55
+        - ca-qc/schedule_k_james_bay_beneficiary_checked_line_56
+        - ca-qc/schedule_k_chsld_resident_checked_line_57
+        - ca-qc/schedule_k_functional_impairment_checked_line_58
+        - ca-qc/schedule_k_other_situations_checked_line_59
+      amounts:
+        - ca-qc/schedule_k_months_before_check_box_62
+    produces:
+      output: ca-qc/schedule_k_months_and_situations_agree

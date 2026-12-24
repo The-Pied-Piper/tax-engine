@@ -4,17 +4,21 @@
 # rate, held in the `ca-nu/cost_of_living_supplement_rate` dataset. Guide 5014-PC ("Cost of living
 # supplement for single parents") tests a single parent as not married or in a common-law
 # partnership (or living apart because the relationship broke down) and having custody of a child.
-# Built as MB479 line 13 is, with one input of its own for the guide's custody test
-# (nu479_line_13_input.yaml):
+# Built as MB479 line 13 is, with two inputs of its own: the guide's custody test
+# (nu479_line_13_input.yaml) and its "at any time in 2025" timing
+# (nu479_line_13_single_at_any_time_input.yaml):
 # 1. ca/yes_or_no_count checks the custody answer (1 or 0, a blank read as 0); not a line of the form.
 # 2. core/first_record_count takes the T1's checked "spouse or common-law partner on December 31"
 #    answer (1 or 0, a blank read as 0); not a line of the form.
-# 3. ca/count_by_conditions: 1 when the custody answer is yes and the partner answer is not yes, else
-#    0, from the `ca-nu/single_parent_conditions` dataset (not a line of the form).
-# 4-5. core/apply_rate gives 2% of line 11, unrounded, and core/capped_amount takes the lesser of
+# 3. ca/yes_or_no_count checks the optional "single at any time in 2025" answer, a blank read as 0;
+#    not a line of the form.
+# 4. ca/count_by_conditions: 1 when the custody answer is yes and either the partner answer is not
+#    yes or the single at any time answer is yes, else 0, from the `ca-nu/single_parent_conditions`
+#    dataset (not a line of the form).
+# 5-6. core/apply_rate gives 2% of line 11, unrounded, and core/capped_amount takes the lesser of
 #    that and the `ca-nu/cost_of_living_supplement_maximum` dataset, a ceiling and not a refusal,
 #    rounded half-up to the cent once (as line 8); neither is a line of the form.
-# 6. core/times_count: that claim times the single-parent count is line 13, never blank.
+# 7. core/times_count: that claim times the single-parent count is line 13, never blank.
 form:
   name: ca-nu/nu479
 capabilities:
@@ -32,12 +36,23 @@ capabilities:
       records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
     produces:
       output: ca-nu/nu479_spouse_or_common_law_partner
+  - name: ca/yes_or_no_count
+    title: "Was single at any time in 2025"
+    consumes:
+      count: ca-nu/nu479_single_at_any_time
+    blank:
+      count: "0"
+    produces:
+      output: ca-nu/nu479_single_at_any_time_checked
   - name: ca/count_by_conditions
     title: "Was a single parent"
     params:
       conditions: ca-nu/single_parent_conditions
     consumes:
-      counts: [ca-nu/nu479_custody_of_a_child_checked, ca-nu/nu479_spouse_or_common_law_partner]
+      counts:
+        - ca-nu/nu479_custody_of_a_child_checked
+        - ca-nu/nu479_spouse_or_common_law_partner
+        - ca-nu/nu479_single_at_any_time_checked
       amounts: []
     produces:
       output: ca-nu/nu479_single_parent

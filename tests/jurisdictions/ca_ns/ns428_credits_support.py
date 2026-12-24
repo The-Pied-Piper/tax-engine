@@ -48,14 +48,18 @@ FEDERAL_FORM_NAMES = (
     "schedule_9",
 )
 # The real parts of NS428 line 18, in order: the column form of the chart, its input, the months of
-# one child, line 58229, the printed $100 and line 18.
+# one child, the lower net income claim (with line 65, which it reads), line 58229, the printed $100
+# and line 18.
 CHART_PARTS = (
+    "ns428_line_65.yaml",
     "ns428_line_18_chart.yaml",
     "ns428_line_18_chart_input.yaml",
     "ns428_line_18_chart_months.yaml",
     "ns428_line_18_chart_dependant_year.yaml",
+    "ns428_line_18_chart_dependant_amount.yaml",
     "ns428_line_18_chart_not_dependant.yaml",
     "ns428_line_18_chart_eligible_months.yaml",
+    "ns428_line_18_lower_income_claim.yaml",
     "ns428_line_18_months.yaml",
     "ns428_line_18_amount.yaml",
     "ns428_line_18.yaml",

@@ -15,7 +15,8 @@ from line 7 Basic credit (maximum $1,500)", "Line 10: Base amount $60,000.00", "
 minus line 10 (if negative, enter "0")", "Line 12: Applicable rate 2%", "Line 13: Cost of living
 supplement (maximum $255.12)" and "Line 14: Line 8 plus line 13 Total cost of living tax credit".
 The single-parent test is the guide's (CRA 5014-PC, "Cost of living supplement for single
-parents"), mapped to the Nunavut custody answer yes and the T1's partner answer not yes.
+parents"), mapped to the Nunavut custody answer yes and either the T1's partner answer not yes or
+the single at any time answer yes.
 """
 
 from __future__ import annotations
@@ -75,6 +76,8 @@ LINE_13 = "ca-nu/nu479_cost_of_living_supplement_line_13"
 LINE_14 = "ca-nu/nu479_total_cost_of_living_credit_line_14"
 ALL_LINES = (LINE_1, LINE_2, LINE_3, LINE_4, LINE_5, LINE_8, LINE_10, LINE_11, LINE_13, LINE_14)
 CUSTODY_INPUT = "ca-nu/nu479_custody_of_a_child"
+SINGLE_AT_ANY_TIME = "ca-nu/nu479_single_at_any_time"
+SINGLE_AT_ANY_TIME_CHECKED = "ca-nu/nu479_single_at_any_time_checked"
 T1_PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
 T1_LINE_24400 = "ca/t1_line_24400"
 T1_LINE_25000 = "ca/t1_line_25000"
@@ -201,6 +204,7 @@ def worksheets(
     t1_25600: str | None = None,
     custody: int | None = None,
     partner: int | None = None,
+    single: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
     real_form: bool = False,
     federal: tuple[str, ...] = (),
@@ -218,6 +222,8 @@ def worksheets(
     for identifier, answer in ((CUSTODY_INPUT, custody), (T1_PARTNER, partner)):
         if answer is not None:
             given.append(Artifact(kinds.kind(identifier), answer))
+    if single is not None:
+        given.append(Artifact(kinds.kind(SINGLE_AT_ANY_TIME), single))
     return service(
         tmp_path, exports, real_form=real_form, federal=federal, declarations=declarations
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025, tuple(given)))
@@ -232,6 +238,7 @@ def sheet(
     t1_25600: str | None = None,
     custody: int | None = None,
     partner: int | None = None,
+    single: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
 ) -> Worksheet:
     (result,) = worksheets(
@@ -242,6 +249,7 @@ def sheet(
         t1_25600=t1_25600,
         custody=custody,
         partner=partner,
+        single=single,
         exports=exports,
     )[FORM_NAME]
     return result

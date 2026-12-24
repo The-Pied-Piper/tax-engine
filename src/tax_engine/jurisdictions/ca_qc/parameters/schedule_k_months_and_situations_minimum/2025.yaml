@@ -1,0 +1,9 @@
+# Schedule K (2025) Part B, section 1 (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 1): "check YES for each applicable situation and check the month(s) for which the situation(s) applied to you (for at least one day)". The count that the situations and months must reach, 1, is the whole figure that the check step requires of the count of whether they agree (`ca-qc/schedule_k_months_and_situations_conditions`): 0 means a situation with no month or a month with no situation, and is refused. The form prints no such figure; it is the 1 that the rule above needs. A count, so there is no rounding.
+family: ca-qc/schedule_k_months_and_situations_minimum
+tax_year: 2025
+kind: amount
+title: "minimum count"
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 1
+rounding: none
+amount: "1"

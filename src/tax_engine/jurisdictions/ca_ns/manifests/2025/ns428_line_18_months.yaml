@@ -1,15 +1,27 @@
 # Form NS428 (CRA 5003-C) line 58229 and the chart's "Total number of eligible months for all
-# children =": "Enter the total number of months on line 58229 of page 1." One core/record_total over
-# the eligible months of each child's column (ns428_line_18_chart_months.yaml). A caller who lists no
-# child has 0.
+# children =": "Enter the total number of months on line 58229 of page 1." Two steps. core/record_total
+# adds the eligible months of each child's column (ns428_line_18_chart_eligible_months.yaml); a caller
+# who lists no child has 0. That total is not a line of the form. core/times_count then multiplies it by
+# 1, or by 0 where the spouse or common-law partner has the lower net income and so alone may claim
+# (ns428_line_18_lower_income_claim.yaml), never rounded; the product is line 58229.
 form:
   name: ca-ns/ns428
 capabilities:
   - name: core/record_total
-    title: "Total number of eligible months for all children"
-    reference: "58229"
+    title: "Months of all children before the lower net income rule"
     unit: core/months
     consumes:
       records: ca-ns/young_children_chart.young_children_eligible_months
+    produces:
+      output: ca-ns/ns428_young_children_months_total
+  - name: core/times_count
+    title: "Total number of eligible months for all children"
+    reference: "58229"
+    unit: core/months
+    params:
+      rounding: ca-ns/exact_rounding
+    consumes:
+      amount: ca-ns/ns428_young_children_months_total
+      count: ca-ns/ns428_young_children_lower_income_claim
     produces:
       output: ca-ns/ns428_young_children_months_line_58229

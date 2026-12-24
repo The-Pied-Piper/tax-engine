@@ -1,0 +1,81 @@
+# Form BC479 (2025) lines 9, 10 and 44: the printed conditions that bar a credit, from the British Columbia Tax Information for 2025
+# (CRA 5010-PC), sections "Sales tax credit" and "British Columbia renter's tax credit". Fourteen optional yes or no answers in all, 1 for yes,
+# a blank read as 0. Six are the filer's own: confined to a prison or similar institution at the end of the year and for more than six months in total for the year, a return for a person who died, a
+# bankruptcy return and not a resident on December 31 (each printed for both credits and answered once), exempt from income tax
+# (sales tax credit only) and employee of a foreign country or family member or servant of one (renter's tax credit only). Not
+# lines of the form. The other eight are the spouse or common-law partner's: not a resident on December 31 and died in the year (line 10 only), incarcerated
+# and exempted from income tax (the $21,750 bullet's words, line 10 only) and, for lines 9 and 10, confined to a prison and exempt from income tax and claiming the sales tax credit or the renter's
+# tax credit for both of you ("only one credit can be claimed per couple").
+form:
+  name: ca-bc/bc479
+inputs:
+  - name: ca-bc/bc479_confined_to_prison_over_six_months
+    title: "Confined to a prison or similar institution at the end of the year and for more than six months in total for the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
+  - name: ca-bc/bc479_return_of_a_person_who_died
+    title: "Return of a person who died during the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: return of a person who died in 2025"
+  - name: ca-bc/bc479_bankruptcy_return
+    title: "Pre-bankruptcy return or in-bankruptcy return (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: pre-bankruptcy return or in-bankruptcy return"
+  - name: ca-bc/bc479_not_resident_on_december_31
+    title: "Not a resident of British Columbia on December 31 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: not a resident of British Columbia on December 31"
+  - name: ca-bc/bc479_exempt_from_income_tax
+    title: "Exempt from income tax at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: exempt from income tax at the end of the year"
+  - name: ca-bc/bc479_foreign_country_employee
+    title: "Employee of a foreign country, or family member or servant of one (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: employee of a foreign country, or family member or servant of one"
+  - name: ca-bc/bc479_partner_not_resident_on_december_31
+    title: "Spouse or common-law partner not a resident of British Columbia on December 31 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner not a resident of British Columbia on December 31"
+  - name: ca-bc/bc479_partner_confined_to_prison_over_six_months
+    title: "Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
+  - name: ca-bc/bc479_partner_exempt_from_income_tax
+    title: "Spouse or common-law partner exempt from income tax at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner exempt from income tax at the end of the year"
+  - name: ca-bc/bc479_partner_incarcerated
+    title: "Spouse or common-law partner incarcerated (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner incarcerated"
+  - name: ca-bc/bc479_partner_exempted_from_income_tax
+    title: "Spouse or common-law partner exempted from income tax (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner exempted from income tax"
+  - name: ca-bc/bc479_partner_died_in_the_year
+    title: "Spouse or common-law partner died in the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner died in the year"
+  - name: ca-bc/bc479_partner_claiming_sales_tax_credit
+    title: "Spouse or common-law partner is claiming the sales tax credit for both of you (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner is claiming the sales tax credit for both of you"
+  - name: ca-bc/bc479_partner_claiming_renters_credit
+    title: "Spouse or common-law partner is claiming the renter's tax credit for both of you (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: "BC guide 5010-PC: spouse or common-law partner is claiming the renter's tax credit for both of you"
