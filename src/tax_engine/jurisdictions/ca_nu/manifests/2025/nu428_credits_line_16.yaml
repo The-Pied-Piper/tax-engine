@@ -5,7 +5,7 @@
 # amount is not claimed together with line 13 (the spouse amount): Schedule 5 refuses a return that
 # claims both, so this form adds no second check.
 form:
-  name: ca-nu/nu428_credits
+  name: ca-nu/nu428_eligible_dependant
 capabilities:
   - name: core/subtract_not_below_zero
     title: "Amount for an eligible dependant"

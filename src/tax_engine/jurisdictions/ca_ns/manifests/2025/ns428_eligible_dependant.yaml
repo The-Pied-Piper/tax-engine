@@ -1,0 +1,14 @@
+# Form NS428 (CRA 5003-C) lines 14 to 16, "Amount for an eligible dependant" (line 16 and line 58160). This part
+# names the form and its export; line parts carry capabilities. The lines are split from
+# `ca-ns/ns428`, which reads the chart "Details of amount for young children": the chart
+# leaves out a child claimed on line 58160 (guide line 58230), so it reads line 16, and a form that
+# read an export of the form that reads it would make a cycle. ca-ns/ns428 copies line 16
+# back as a record list for the credits that read it. The form carries the same printed title as the
+# form it is split from, so the front end can reintegrate them. Its one export is line 16.
+form:
+  name: ca-ns/ns428_eligible_dependant
+  title: "Form NS428: Nova Scotia Tax"
+  required: true
+  exports:
+    - ca-ns/ns428_eligible_dependant_amount_line_16
+capabilities: []

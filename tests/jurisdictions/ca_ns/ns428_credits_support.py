@@ -69,9 +69,11 @@ CHAIN = (
     "ns428_line_11.yaml",
     "ns428_line_12.yaml",
     "ns428_line_13.yaml",
+    "ns428_eligible_dependant.yaml",
     "ns428_line_14.yaml",
     "ns428_line_15.yaml",
     "ns428_line_16.yaml",
+    "ns428_line_16_copy.yaml",
     *CHART_PARTS,
     "ns428_line_19.yaml",
     "ns428_line_21.yaml",
@@ -180,6 +182,7 @@ def sheet(
     exports: tuple[str, ...],
     given: tuple[Artifact[Any], ...] = (),
     year: int = 2025,
+    form: str = FORM_NAME,
 ) -> Worksheet:
     worksheets = service(tmp_path, lines, exports).compute(
         TaxCalculationRequest(
@@ -188,7 +191,7 @@ def sheet(
             (Artifact(EMPLOYMENT_INCOME, D(salary)), *given),
         )
     )
-    (result,) = worksheets[FORM_NAME]
+    (result,) = worksheets[form]
     return result
 
 
