@@ -11,20 +11,20 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import yaml
-
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
+from tests.jurisdictions.ca_qc.conftest import TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_support import FORM_NAME, form_part
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_net_income_support import HEADER
 
-# Boxes 60 to 62 and what box 62 reads besides boxes 60 and 61: the answers of lines 51 to 59 (the
-# input part declares all nine, so each is checked) and the 12 months of line 85 (the printed 12),
-# whose months line 59 enters.
+# Boxes 60 to 62 and what box 62 reads besides boxes 60 and 61: the ten answers of lines 50 to 59
+# (each is checked, and the check that situations and months agree reads all ten) and the 12 months
+# of line 85 (the printed 12), whose months line 59 enters.
 BOX_PARTS = (
+    "tp1_schedule_k_line_50_input.yaml",
+    "tp1_schedule_k_line_50.yaml",
     "tp1_schedule_k_lines_51_to_59_input.yaml",
     *(f"tp1_schedule_k_line_{line}.yaml" for line in range(51, 60)),
     "tp1_schedule_k_line_85_months_in_year.yaml",
@@ -32,6 +32,9 @@ BOX_PARTS = (
     "tp1_schedule_k_box_60.yaml",
     "tp1_schedule_k_box_61.yaml",
     "tp1_schedule_k_box_62_months_checked.yaml",
+    "tp1_schedule_k_box_62_months_entered.yaml",
+    "tp1_schedule_k_months_and_situations_agree.yaml",
+    "tp1_schedule_k_months_and_situations_check.yaml",
     "tp1_schedule_k_box_62.yaml",
 )
 
@@ -73,28 +76,37 @@ def box_value(
 ) -> Decimal:
     """The value of `box` (an identifier) from the real month input part, the check and months
     parts of each of `months`, the real `box_parts`, with `checked` the months answered (month to
-    count) and `line_59` the answer to line 59 (left out when None)."""
-    # Lines 51 to 58 are checked but read by nothing here, so the form exports them.
-    other_checks = tuple(
-        yaml.safe_load((QUEBEC_PARTS / f"tp1_schedule_k_line_{line}.yaml").read_text("utf-8"))[
-            "capabilities"
-        ][0]["produces"]["output"]
-        for line in range(51, 59)
-    )
-    exports = (
-        *other_checks,
-        "ca-qc/schedule_k_months_january_to_june_box_60",
-        "ca-qc/schedule_k_months_july_to_december_box_61",
-        "ca-qc/schedule_k_months_total_box_62",
-    )
+    count) and `line_59` the answer to line 59 (left out when None). Line 50 is answered yes when a
+    month is checked and line 59 is not, so the answers and months agree."""
     given = [Artifact(quebec_kinds().kind(month_id(m)), n) for m, n in checked.items()]
+    if any(checked.values()) and line_59 != 1:
+        # Months need a situation to go with them: the check refuses months with no yes answer.
+        given.append(
+            Artifact(quebec_kinds().kind("ca-qc/schedule_k_group_plan_covered_line_50"), 1)
+        )
     if line_59 is not None:
         given.append(
             Artifact(quebec_kinds().kind("ca-qc/schedule_k_other_situations_line_59"), line_59)
         )
+    return box_value_given(take_home_service, months, box_parts, box, tuple(given))
+
+
+def box_value_given(
+    take_home_service: TakeHomeService,
+    months: tuple[str, ...],
+    box_parts: tuple[str, ...],
+    box: str,
+    given: tuple[Artifact[int], ...],
+) -> Decimal:
+    """The value of `box` from the same parts as `box_value`, with exactly the answers `given`."""
+    exports = (
+        "ca-qc/schedule_k_months_january_to_june_box_60",
+        "ca-qc/schedule_k_months_july_to_december_box_61",
+        "ca-qc/schedule_k_months_total_box_62",
+    )
     worksheets = take_home_service(
         HEADER, form_part(exports), *month_parts(months), *box_parts
-    ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
+    ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, given))
     (sheet,) = worksheets[FORM_NAME]
     value: Decimal = sheet.get(quebec_kinds().kind(box)).value
     return value

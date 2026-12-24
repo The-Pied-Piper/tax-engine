@@ -981,11 +981,37 @@ SCHEDULE_K_OTHER_SITUATIONS_MONTHS_LINE_59 = AmountKind.declare(
 0 when not (guide TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)": "Enter
 '12' on line 62 or 76 of Schedule K, as applicable")."""
 
+SCHEDULE_K_MONTHS_BEFORE_CHECK_BOX_62 = AmountKind.declare(
+    CATALOG, "schedule_k_months_before_check_box_62", non_negative=True
+)
+"""Months before the check, Schedule K box 62 "Add boxes 60 and 61": the greater of boxes 60 and 61
+added and the 12 months a checked line 59 enters, in months, before the situations and months are
+found to agree (`tp1_schedule_k_box_62_months_entered.yaml`); not a line of the form.
+
+Not triggered as box 62 until the check passes: the figure is read by the check and by box 62
+only."""
+
+SCHEDULE_K_MONTHS_AND_SITUATIONS_AGREE = CountKind.declare(
+    CATALOG, "schedule_k_months_and_situations_agree", non_negative=True
+)
+"""Situations and months agree, Schedule K Part B, section 1 "check YES for each applicable
+situation and check the month(s) for which the situation(s) applied to you (for at least one day)":
+1 when there is no month and no yes answer on lines 50 to 59, or a month and at least one yes, 0
+otherwise (`ca-qc/schedule_k_months_and_situations_conditions`). One ca/count_by_conditions
+(`tp1_schedule_k_months_and_situations_agree.yaml`); not a line of the form."""
+
+SCHEDULE_K_MONTHS_AND_SITUATIONS_AGREE_CHECKED = CountKind.declare(
+    CATALOG, "schedule_k_months_and_situations_agree_checked", non_negative=True
+)
+"""Situations and months agree, checked, Schedule K Part B, section 1: the count of whether they
+agree, refused below 1 so that a situation with no month, or a month with no situation, is not read
+(`tp1_schedule_k_months_and_situations_check.yaml`); box 62 counts its months by it."""
+
 SCHEDULE_K_MONTHS_TOTAL_BOX_62 = AmountKind.declare(
     CATALOG, "schedule_k_months_total_box_62", non_negative=True
 )
-"""Months checked, Schedule K box 62: the greater of boxes 60 and 61 added and the 12 months a
-checked line 59 enters, in months."""
+"""Months checked, Schedule K box 62 "Add boxes 60 and 61": the greater of boxes 60 and 61 added and
+the 12 months a checked line 59 enters, in months, once the situations and months agree."""
 
 SCHEDULE_K_SPOUSE_GROUP_PLAN_COVERED_LINE_64 = CountKind.declare(
     CATALOG, "schedule_k_spouse_group_plan_covered_line_64", non_negative=True
@@ -2301,12 +2327,27 @@ CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
 """Eligible spouse answer, checked, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse?
 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
 
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
+)
+"""Partner died on or before June 30, Schedule 6 (5005-S6): an eligible spouse who died in the year
+counts only if they died after June 30 ("if they died after June 30, 2025, they were your cohabiting
+spouse or common-law partner on the date of death"). 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Partner died on or before June 30, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
+that it cannot be answered twice. Not a line of the form."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
 spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
 (`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
-(`ca-qc/cwb_eligible_spouse_checked_line_38101`), else 0, never blank. Lines 17, 19, 21 and 24
-choose by it; not a line of the form."""
+(`ca-qc/cwb_eligible_spouse_checked_line_38101`) and no death on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`), else 0, never blank. Lines 17, 19, 21 and
+24 choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income

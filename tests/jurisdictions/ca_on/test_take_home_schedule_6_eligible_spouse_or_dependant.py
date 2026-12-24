@@ -33,6 +33,8 @@ PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     "schedule_6_line_38101_inputs.yaml",
     "schedule_6_line_38101.yaml",
+    "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
+    "schedule_6_partner_died_on_or_before_june_30.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
 )

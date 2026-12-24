@@ -1,8 +1,9 @@
 """The federal Canada trace lines: facts in the vocabulary of Canada's own forms.
 
-Amount by count, child under an age, contribution tier, given amount, months from the month of
-birth, months under an age and tapered amount; each line's English text is in
-`tax_engine.jurisdictions.ca.trace_english`. The generic lines are in `tax_engine.domain.trace`.
+Amount by count, child not the eligible dependant, child under an age, contribution tier, given
+amount, months from the month of birth, months under an age and tapered amount; each line's
+English text is in `tax_engine.jurisdictions.ca.trace_english`. The generic lines are in
+`tax_engine.domain.trace`.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 # edit here; a new feature module adds its name to each of the three lists below.
 from tax_engine.jurisdictions.ca.trace import (
     amount_by_count,
+    child_not_eligible_dependant,
     child_under_age,
     contribution_tier,
     contribution_tier_rate,
@@ -21,6 +23,7 @@ from tax_engine.jurisdictions.ca.trace import (
     tapered_amount_rate,
 )
 from tax_engine.jurisdictions.ca.trace.amount_by_count import *  # noqa: F403
+from tax_engine.jurisdictions.ca.trace.child_not_eligible_dependant import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.child_under_age import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.contribution_tier import *  # noqa: F403
 from tax_engine.jurisdictions.ca.trace.contribution_tier_rate import *  # noqa: F403
@@ -32,6 +35,7 @@ from tax_engine.jurisdictions.ca.trace.tapered_amount_rate import *  # noqa: F40
 
 __all__ = (
     amount_by_count.__all__
+    + child_not_eligible_dependant.__all__
     + child_under_age.__all__
     + contribution_tier.__all__
     + contribution_tier_rate.__all__

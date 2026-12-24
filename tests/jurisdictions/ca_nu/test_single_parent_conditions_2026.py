@@ -3,8 +3,9 @@
 Guide 5014-PC, "Cost of living supplement for single parents": "You are considered a single parent
 if, at any time in 2025, you met all of the following conditions: You are not married or living in
 a common-law partnership ... You have custody of a child". Mapped to the T1 answers: one condition
-whose two parts both hold (count 1, the parent answer, equal to 1; count 2, the partner answer,
-equal to 0). The count is 1 when it applies, else 0; a count, so nothing is rounded. Provisional:
+whose two parts both hold (count 1, the parent answer, equal to 1; and either count 2, the partner
+answer, equal to 0, or count 3, the single at any time answer, equal to 1). The count is 1 when
+it applies, else 0; a count, so nothing is rounded. Provisional:
 carried forward unchanged from 2025 until the 2026 form is published."""
 
 from __future__ import annotations
@@ -37,37 +38,44 @@ SOURCES = (
 )
 PARENT = CountKind("ex/parent")
 PARTNER = CountKind("ex/partner")
+SINGLE = CountKind("ex/single_at_any_time")
 RESULT = CountKind("ex/single_parent")
 
 
-def test_2026_single_parent_is_a_parent_answer_of_1_and_a_partner_answer_of_0() -> None:
+def test_2026_single_parent_is_a_parent_answer_of_1_and_no_partner_or_single_at_some_time() -> None:
     data = SOURCE.get(FAMILY, 2026, CONDITIONS)
 
     assert data.values.count_when_any_applies == 1
     assert data.values.count_when_none_applies == 0
     (condition,) = data.values.conditions
     tests = [
-        (part.tests[0].position, part.tests[0].relation, part.tests[0].than)
+        [(each.position, each.relation, each.than) for each in part.tests]
         for part in condition.parts
     ]
-    assert tests == [(1, "equal_to", D("1")), (2, "equal_to", D("0"))]
+    assert tests == [
+        [(1, "equal_to", D("1"))],
+        [(2, "equal_to", D("0")), (3, "equal_to", D("1"))],
+    ]
     assert data.values.amount_positions_read == frozenset()
-    assert data.values.count_positions_read == frozenset({1, 2})
+    assert data.values.count_positions_read == frozenset({1, 2, 3})
     assert data.rounding == NO_ROUNDING
     assert data.sources == SOURCES
 
 
 @pytest.mark.parametrize(
-    ("parent", "partner", "count"), [(1, 0, 1), (1, 1, 0), (0, 0, 0), (0, 1, 0)]
+    ("parent", "partner", "single", "count"),
+    [(1, 0, 0, 1), (1, 1, 0, 0), (1, 1, 1, 1), (0, 0, 0, 0), (0, 1, 1, 0)],
 )
-def test_2026_the_count_is_1_only_for_a_parent_with_no_partner(
-    parent: int, partner: int, count: int
+def test_2026_the_count_is_1_only_for_a_parent_with_no_partner_or_single_at_some_time(
+    parent: int, partner: int, single: int, count: int
 ) -> None:
     capability = CountByConditions(
-        SOURCE.get(FAMILY, 2026, CONDITIONS), (PARENT, PARTNER), (), RESULT
+        SOURCE.get(FAMILY, 2026, CONDITIONS), (PARENT, PARTNER, SINGLE), (), RESULT
     )
 
-    (output,) = capability.compute((Artifact(PARENT, parent), Artifact(PARTNER, partner))).outputs
+    (output,) = capability.compute(
+        (Artifact(PARENT, parent), Artifact(PARTNER, partner), Artifact(SINGLE, single))
+    ).outputs
 
     assert output.value == count
 

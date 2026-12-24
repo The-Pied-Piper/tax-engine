@@ -1,15 +1,14 @@
 """ON428-A (Ontario LIFT credit, 2025) lines 6 and 13, from the salary alone, real engine.
 
 Line 13 is "Line 9 minus line 12 (if negative, enter "0") Your adjusted net income" (ON428-A, CRA
-5006-A-25E). Line 9 adds lines 6 to 8, and the
-take-home filer has only line 6: T1 line 23600, net income. The T1 form exports the net income
-before its floor as `ca/net_income_signed`, which reaches this form only as the record list
+5006-A-25E). Line 9 adds lines 6 to 8 and line 12 adds lines 10 and 11, which are the
+T1's UCCB and RDSP lines (on428_a_line_9.yaml, on428_a_line_12.yaml). The T1 form exports the net
+income before its floor as `ca/net_income_signed`, which reaches this form only as the record list
 `ca/t1_taxable_income.net_income_signed`.
 Line 6, "Net income from line 23600 of your return (or the amount you would have entered if the
 instructions on line 23600 said "if negative, show in brackets")", is therefore a
-`core/record_total` over that list. Line 13 is a `core/sum_not_below_zero` over the one part,
-line 6, because a sum line is built even with one part. Lines 7, 8, 10, 11 and 12 are not built:
-the take-home filer has none of them.
+`core/record_total` over that list. Line 13 is a `core/subtract_not_below_zero` over line 9 and
+line 12.
 
 The T1 side is the real `ca/t1_taxable_income` form: its header part and the real lines 15000,
 23300 (deductions, read from the real Schedule 8), 23400, 23600, 23600 signed, 26000 and the
@@ -57,6 +56,8 @@ LINE_13 = "ca-on/lift_adjusted_net_income"
 PARTS = (
     *form_part_names("schedule_8"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
+    "on428_a_line_9.yaml",
+    "on428_a_line_12.yaml",
     "on428_a_line_13.yaml",
     "on428_a_line_16.yaml",
     "on428_a_line_17.yaml",
@@ -130,7 +131,8 @@ def test_a_negative_net_income_is_line_6_in_brackets_and_line_13_is_zero(
     assert line_13.as_tuple().exponent == -2
     assert not line_13.is_signed()
     assert (
-        "Line 6 (-CA$5665.00), not below 0, gives CA$0.00 (rounded to the nearest cent)."
+        "Line 9 (-CA$5665.00) less line 12 (CA$0.00), not below 0, gives CA$0.00 "
+        "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 
 
@@ -159,5 +161,6 @@ def test_line_13_prints_cents_and_names_its_rounding_in_the_trace(
     assert str(value) == "69335.00"
     assert value.as_tuple().exponent == -2
     assert (
-        "Line 6 (CA$69335.00), not below 0, gives CA$69335.00 (rounded to the nearest cent)."
+        "Line 9 (CA$69335.00) less line 12 (CA$0.00), not below 0, gives CA$69335.00 "
+        "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)

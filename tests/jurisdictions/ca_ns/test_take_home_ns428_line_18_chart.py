@@ -49,7 +49,7 @@ def test_the_column_form_runs_once_for_each_child_and_exports_the_months() -> No
             "required": True,
             "instances": "ca/children",
             "min_instances": 0,
-            "exports": [s.CHART_MONTHS],
+            "exports": [s.CHART_MONTHS, "ca/child_birth_year"],
             "fields": [
                 {"name": "ca/child_birth_year", "title": "Year of birth", "required": True},
                 {"name": "ca/child_birth_month", "title": "Month of birth", "required": True},
@@ -89,7 +89,7 @@ def test_each_childs_months_are_counted_from_the_date_of_birth_and_the_tax_year(
                     "month": "ca/child_birth_month",
                     "day": "ca/child_birth_day",
                 },
-                "produces": {"output": s.CHART_MONTHS},
+                "produces": {"output": "ca-ns/young_children_months_under_age"},
             }
         ],
     }

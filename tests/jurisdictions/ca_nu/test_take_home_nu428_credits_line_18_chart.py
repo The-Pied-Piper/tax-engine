@@ -30,6 +30,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     children,
@@ -57,6 +58,7 @@ def counts(take_home_service: TakeHomeService, *born: tuple[int, int, int]) -> l
         HEADER,
         form(LINE_63710, "ca-nu/nu428_young_children_amount_line_18"),
         *FEDERAL_PARTS,
+        *DEPENDANT_PARTS,
         *CHART_PARTS,
     )
     request = TaxCalculationRequest(
@@ -76,7 +78,7 @@ def test_the_column_form_runs_once_for_each_child_and_exports_the_count() -> Non
             "required": True,
             "instances": "ca/children",
             "min_instances": 0,
-            "exports": [COUNTED],
+            "exports": [COUNTED, "ca/child_birth_year"],
             "fields": [
                 {"name": "ca/child_birth_year", "title": "Year of birth", "required": True},
                 {"name": "ca/child_birth_month", "title": "Month of birth", "required": True},
@@ -115,7 +117,7 @@ def test_each_child_is_counted_from_the_date_of_birth_and_the_tax_year() -> None
                     "month": "ca/child_birth_month",
                     "day": "ca/child_birth_day",
                 },
-                "produces": {"output": COUNTED},
+                "produces": {"output": "ca-nu/young_child_under_age"},
             }
         ],
     }

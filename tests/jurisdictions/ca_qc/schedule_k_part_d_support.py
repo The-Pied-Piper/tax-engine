@@ -53,6 +53,9 @@ PART_B = (
     "tp1_schedule_k_box_61.yaml",
     "tp1_schedule_k_line_59_months.yaml",
     "tp1_schedule_k_box_62_months_checked.yaml",
+    "tp1_schedule_k_box_62_months_entered.yaml",
+    "tp1_schedule_k_months_and_situations_agree.yaml",
+    "tp1_schedule_k_months_and_situations_check.yaml",
     "tp1_schedule_k_box_62.yaml",
 )
 # Part B, section 2, the spouse's months: line 64 (the spouse's group plan answer) and boxes 74 to

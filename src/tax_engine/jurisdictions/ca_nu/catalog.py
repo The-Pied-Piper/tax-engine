@@ -91,9 +91,18 @@ NU479_ADJUSTED_NET_INCOME_OVER_BASE_LINE_11 = AmountKind.declare(
 """Adjusted net income over the base amount, Form NU479 Line 11 "Line 9 minus line 10 (if negative,
 enter "0")": line 5 less line 10, floored at 0."""
 
-NU479_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_parent_of_a_child", non_negative=True)
-"""Was a parent of a child: the T1's checked answer, 1 or 0, a blank read as 0. Not a printed
-line."""
+NU479_CUSTODY_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_custody_of_a_child", non_negative=True)
+"""Custody of a child, guide 5014-PC (Form NU479 line 13, "Cost of living supplement for single
+parents") "You have custody of a child, for at least 50% of the time, who is under 18 years of age,
+or who is 18 years of age or older and is dependent on you due to a mental or physical impairment":
+the caller's count, 1 for yes and 0 for no; an optional input, and a blank is read as 0."""
+
+NU479_CUSTODY_OF_A_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "nu479_custody_of_a_child_checked", non_negative=True
+)
+"""Custody of a child: the answer of `ca-nu/nu479_custody_of_a_child` after the check that it is 0
+or 1 (`ca/yes_or_no_count`), a blank read as 0. A count of 2 or more is refused, not capped. Not a
+printed line."""
 
 NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
     CATALOG, "nu479_spouse_or_common_law_partner", non_negative=True
@@ -101,9 +110,23 @@ NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
 """Had a spouse or common-law partner on December 31: the T1's checked answer, 1 or 0, a blank read
 as 0. Not a printed line."""
 
+NU479_SINGLE_AT_ANY_TIME = CountKind.declare(CATALOG, "nu479_single_at_any_time", non_negative=True)
+"""Was single at any time in 2025, Form NU479 Line 13 and guide 5014-PC "Cost of living supplement
+for single parents" ("at any time in 2025, you met all of the following conditions: You are not
+married or living in a common-law partnership, or ... living apart due to a breakdown"): the answer,
+1 for yes and 0 for no, a blank read as 0 so that the partner answer alone decides. Not a printed
+line."""
+
+NU479_SINGLE_AT_ANY_TIME_CHECKED = CountKind.declare(
+    CATALOG, "nu479_single_at_any_time_checked", non_negative=True
+)
+"""Was single at any time in 2025, checked: `ca-nu/nu479_single_at_any_time` after the check that it
+is 0 or 1, a blank read as 0. Not a printed line."""
+
 NU479_SINGLE_PARENT = CountKind.declare(CATALOG, "nu479_single_parent", non_negative=True)
-"""Was a single parent, as guide 5014-PC puts it, mapped to the T1 answers: 1 when the parent answer
-is yes and the partner answer is not yes, else 0. Line 13 multiplies by it. Not a printed line."""
+"""Was a single parent, as guide 5014-PC puts it: 1 when the custody answer is yes and either the
+T1's partner answer is not yes or the single at any time answer is yes, else 0. Line 13 multiplies
+by it. Not a printed line."""
 
 NU479_SUPPLEMENT_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "nu479_supplement_before_maximum", non_negative=True
@@ -258,6 +281,13 @@ NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
 which is no claim. A part of line 19."""
 
+NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16 = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_amount_copied_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NU428 line 16 (line 58160) as the credits of
+`ca-nu/nu428_credits` read it: the figure of the form `ca-nu/nu428_eligible_dependant`, copied as a
+record list; blank where no dependant net income is given, which is no claim. A part of line 19."""
+
 NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "nu428_infirm_dependants_amount_line_17", non_negative=True
 )
@@ -265,16 +295,84 @@ NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
 line 58200: Amount for infirm dependants age 18 or older (use Worksheet NU428)": the amount as
 the filer gives it, an optional input; a blank input is read as blank."""
 
+NU428_YOUNG_CHILD_UNDER_AGE = AmountKind.declare(
+    CATALOG, "young_child_under_age", non_negative=True
+)
+"""Child under 6, the chart "Details of amount for young children" (CRA 5014-C, last page) of one
+child before the dependant check: 1 when the child was "less than 6 years of age at any time in
+2025" (guide 5014-PC, line 58230), else 0. Not a line of the form."""
+
+NU428_YOUNG_CHILDREN_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "young_children_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed on line 58160 (NU428 line 16), copied into one child's
+column of the chart "Details of amount for young children" (last page): the figure of the form
+`ca-nu/nu428_eligible_dependant`; blank where no dependant net income is given, which is no
+claim. Not a line of the form."""
+
+NU428_YOUNG_CHILD_NOT_ELIGIBLE_DEPENDANT = CountKind.declare(
+    CATALOG, "young_child_not_eligible_dependant", non_negative=True
+)
+"""Child not claimed as the eligible dependant, the chart "Details of amount for young children"
+(CRA 5014-C, last page) of one child: 0 when the child's year of birth is the "Year of birth" of the
+dependant on Schedule 5 line 30400 and the amount claimed on line 58160 is above 0, else 1 (guide
+5014-PC, line 58230: "You cannot claim this amount if anyone made a claim for this child as an
+eligible dependant on line 58160"). Not a line of the form."""
+
 NU428_YOUNG_CHILD_COUNTED = AmountKind.declare(CATALOG, "young_child_counted", non_negative=True)
 """Child counted, the chart "Details of amount for young children" (CRA 5014-C, last page) of one
 child: 1 when the child was "less than 6 years of age at any time in 2025" (guide 5014-PC, line
-58230), else 0, the export of the column form `ca-nu/young_children_chart`."""
+58230), else 0, and not claimed as the eligible dependant (`ca-nu/young_child_under_age` times
+`ca-nu/young_child_not_eligible_dependant`), the export of the column form
+`ca-nu/young_children_chart`."""
 
 NU428_YOUNG_CHILDREN_NUMBER_LINE_63710 = AmountKind.declare(
     CATALOG, "nu428_young_children_number_line_63710", non_negative=True
 )
 """Number of children, NU428 line 18 "Line 63710: Number of children multiplied by $1,200 =": the 1
-or 0 of each child's column added, 0 with no child listed."""
+or 0 of each child's column added, 0 with no child listed, times 1 or 0 for the lower net income
+rule."""
+
+NU428_NET_INCOME_SIGNED = AmountKind.declare(CATALOG, "nu428_net_income_signed", non_negative=False)
+"""Net income from line 23600 of the return before its floor, a record total of the T1's export
+(`ca/net_income_signed`), so it can be negative. Read by the lower net income rule for the amount
+for young children (NU428 line 18); not a line of the form."""
+
+NU428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "nu428_spouse_or_common_law_partner_on_december_31", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the lower net income rule of NU428
+line 18: 1 or 0."""
+
+NU428_YOUNG_CHILDREN_NUMBER_TOTAL = AmountKind.declare(
+    CATALOG, "nu428_young_children_number_total", non_negative=True
+)
+"""Children before the lower net income rule: the 1 or 0 of each child's column added, 0 with no
+child listed. Line 63710 is this total times the claim
+(`ca-nu/nu428_young_children_lower_income_claim`)."""
+
+NU428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
+    CATALOG, "nu428_young_children_partner_figure_needed", non_negative=True
+)
+"""Whether the partner's net income is needed for the amount for young children (NU428 line 18): 1
+when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
+else 0."""
+
+NU428_YOUNG_CHILDREN_COMPARED_NET_INCOME = AmountKind.declare(
+    CATALOG, "nu428_young_children_compared_net_income", non_negative=False
+)
+"""Net income to compare with the filer's for the lower net income rule of the amount for young
+children (NU428 line 18): the spouse's or common-law partner's from line 23600 when the filer had
+one on December 31, else the filer's own, which is never above itself. Signed; not a line of the
+form."""
+
+NU428_YOUNG_CHILDREN_LOWER_INCOME_CLAIM = CountKind.declare(
+    CATALOG, "nu428_young_children_lower_income_claim", non_negative=True
+)
+"""Whether the filer makes the claim for young children, guide 5014-PC line 58230 "the person with
+the lower net income must make the initial claim": 0 when the filer had a spouse or common-law
+partner on December 31 and a net income above the partner's, else 1."""
 
 NU428_YOUNG_CHILDREN_AMOUNT_PER_CHILD_LINE_18 = AmountKind.declare(
     CATALOG, "young_children_amount_per_child_line_18", non_negative=True

@@ -174,6 +174,38 @@ BIRTH_YEAR_CHECKED = CountKind.declare(CATALOG, "birth_year_checked", non_negati
 earliest year of birth): the lesser of the two checked years, which are the same year. Every age
 line reads it. Blank when the year is blank. Not a line of the form."""
 
+PARTNER_BIRTH_YEAR = CountKind.declare(CATALOG, "partner_birth_year", non_negative=True)
+"""Year of birth of the spouse or common-law partner, the optional answer from which a form's "if
+your spouse or common-law partner was born in 19xx or earlier" is worked out (Umar, 15 Dec 2026: add
+an optional partner's year of birth). A whole year such as 1958; left out, it is blank."""
+
+PARTNER_BIRTH_YEAR_NOT_TOO_LATE = CountKind.declare(
+    CATALOG, "partner_birth_year_not_too_late", non_negative=True
+)
+"""The typed `ca/partner_birth_year`, unchanged, once checked to be at most the latest year of birth
+(`ca/latest_birth_year`, the tax year): a year after the tax year is refused. Blank when the year is
+blank. Not a line of the form."""
+
+PARTNER_BIRTH_YEAR_NOT_TOO_EARLY = CountKind.declare(
+    CATALOG, "partner_birth_year_not_too_early", non_negative=True
+)
+"""The typed `ca/partner_birth_year`, unchanged, once checked to be no earlier than
+`ca/earliest_birth_year` (the tax year less 120): an earlier year is refused. Blank when the year is
+blank. Not a line of the form."""
+
+PARTNER_BIRTH_YEAR_CHECKED = CountKind.declare(
+    CATALOG, "partner_birth_year_checked", non_negative=True
+)
+"""The typed `ca/partner_birth_year`, unchanged, once checked against both bounds: the lesser of the
+two checked years, which are the same year. The partner's age flag reads it. Blank when the year is
+blank. Not a line of the form."""
+
+PARTNER_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "partner_age_65_or_older", non_negative=True)
+"""The spouse or common-law partner was aged 65 or older at the end of the tax year: 1 or 0, worked
+out once by the T1 form of the lines the provinces copy from their year of birth
+(`ca/partner_birth_year`) and read by every line that prints "if your spouse or common-law partner
+was born in 1960 or earlier" (the year moves with the tax year). Blank when the year is blank."""
+
 BIRTH_MONTH = CountKind.declare(CATALOG, "birth_month", non_negative=True)
 """Month of birth, 1 to 12, the optional answer beside the year of birth (`ca/birth_year`) for the
 conditions that count months from the month of birth (Schedule 8 Part 2 line A conditions a) and
@@ -410,6 +442,14 @@ ELIGIBLE_DEPENDANT_NET_INCOME_LINE_4 = AmountKind.declare(
 line 23600 of their return": the amount as the filer gives it, an optional input. It is signed
 because a dependant's net income can be a loss and the form prints no floor; a blank input is read
 as blank, which is no claim."""
+
+ELIGIBLE_DEPENDANT_BIRTH_YEAR = CountKind.declare(
+    CATALOG, "eligible_dependant_birth_year", non_negative=True
+)
+"""Year of birth of the dependant, Schedule 5 line 30400, block "Information about your dependant":
+"Year of birth": the optional answer, a whole year such as 2019. Left out, it is blank, which names
+no dependant. The Nova Scotia and Nunavut young-children charts read it to leave out the child
+claimed as the eligible dependant on line 58160."""
 
 ELIGIBLE_DEPENDANT_AMOUNT_LINE_3 = AmountKind.declare(
     CATALOG, "eligible_dependant_amount_line_3", non_negative=True

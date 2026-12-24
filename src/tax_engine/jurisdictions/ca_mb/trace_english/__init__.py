@@ -6,4 +6,9 @@ this package imports them all.
 
 from __future__ import annotations
 
-__all__: list[str] = []
+from tax_engine.jurisdictions.ca_mb.trace_english import (
+    amount_needing_a_figure,
+    figure_needed_for_amount,
+)
+
+__all__ = ["amount_needing_a_figure", "figure_needed_for_amount"]

@@ -1,0 +1,15 @@
+# Schedule 5 (CRA 5000-S5-25E) line 30400, block "Information about your dependant": "First and last
+# name; Line 55295: Social insurance number (SIN); Address; Year of birth; Relationship to you; Does
+# this dependant have a mental or physical infirmity?". Only the year of birth is an input here: it
+# is the one figure of the block that the provincial forms copy (the young-children charts leave out
+# the child claimed as the eligible dependant). It is optional and blank when no dependant is named.
+# This form owns the input; every other form that asks for it imports it from here.
+form:
+  name: ca/schedule_5
+inputs:
+  - name: ca/eligible_dependant_birth_year
+    title: "Year of birth"
+    reference: "30400"
+    required: false
+    default: null
+    basis: "Line 30400, Information about your dependant: Year of birth"

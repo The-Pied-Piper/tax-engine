@@ -38,7 +38,12 @@ def _marginal_rate(year: int, salary: str, months: tuple[str, ...]) -> Decimal:
     kinds = bundled_kinds()
     given = (
         Artifact(EMPLOYMENT_INCOME, D(salary)),
-        Artifact(kinds.kind("ca-qc/schedule_k_group_plan_covered_line_50"), 1),
+        # The months are checked with the group plan situation (line 50); no months, no situation.
+        *(
+            (Artifact(kinds.kind("ca-qc/schedule_k_group_plan_covered_line_50"), 1),)
+            if months
+            else ()
+        ),
         *(Artifact(kinds.kind(month_id(month)), 1) for month in months),
     )
     worksheets = build_tax_computation().compute(

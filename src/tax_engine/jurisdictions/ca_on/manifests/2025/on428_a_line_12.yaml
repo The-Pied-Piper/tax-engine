@@ -1,0 +1,35 @@
+# ON428-A (2025, CRA 5006-A-25E) lines 10 to 12. Line 10: "Amount from line 11700 of your return";
+# line 11: "Amount of RDSP income included on line 12500 of your return"; line 12: "Line 10 plus line
+# 11". Both are T1 lines, so this form does not ask for them: the T1 taxable income form owns the
+# inputs and exports lines 11700 and 12500 (`ca/t1_taxable_income`). Another form reads an export
+# only as a record list, so each is core/record_total over those records (as NB428 line 73 reads
+# them), 0 when not given. Line 12 is their sum in line order.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 11700 of your return"
+    reference: "10"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.uccb_income_line_11700
+    produces:
+      output: ca-on/lift_uccb_income_line_10
+  - name: core/record_total
+    title: "Amount of RDSP income included on line 12500 of your return"
+    reference: "11"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.rdsp_income_line_12500
+    produces:
+      output: ca-on/lift_rdsp_income_line_11
+  - name: core/sum
+    title: "Line 10 plus line 11"
+    reference: "12"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts: [ca-on/lift_uccb_income_line_10, ca-on/lift_rdsp_income_line_11]
+    produces:
+      output: ca-on/lift_uccb_rdsp_income_line_12

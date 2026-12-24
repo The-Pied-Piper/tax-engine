@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import tax_engine.jurisdictions.ca_on.catalog as on
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
@@ -25,7 +26,6 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog import DONATIONS_AND_GIFTS_LINE_12
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca_on import catalog as on
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")

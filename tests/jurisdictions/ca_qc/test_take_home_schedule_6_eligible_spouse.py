@@ -27,6 +27,7 @@ FORM = "ca-qc/schedule_6"
 ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
 LINE_ANSWER = "ca-qc/cwb_eligible_spouse_line_38101"
 ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse"
+DIED_ANSWER = "ca-qc/cwb_partner_died_on_or_before_june_30"
 HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
@@ -45,18 +46,25 @@ FORM_PART = dedent(f"""\
 
 
 def _eligible_spouse(
-    take_home_service: TakeHomeService, answer: int | None = None, line_answer: int | None = None
+    take_home_service: TakeHomeService,
+    answer: int | None = None,
+    line_answer: int | None = None,
+    died_answer: int | None = None,
 ) -> int:
     given: list[Artifact[Any]] = []
     if answer is not None:
         given.append(Artifact(quebec_kinds().kind(ANSWER), answer))
     if line_answer is not None:
         given.append(Artifact(quebec_kinds().kind(LINE_ANSWER), line_answer))
+    if died_answer is not None:
+        given.append(Artifact(quebec_kinds().kind(DIED_ANSWER), died_answer))
     worksheets = take_home_service(
         HEADER,
         FORM_PART,
         "schedule_6_line_38101_inputs.yaml",
         "schedule_6_line_38101.yaml",
+        "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
+        "schedule_6_partner_died_on_or_before_june_30.yaml",
         "schedule_6_eligible_spouse.yaml",
         *T1_BIRTH_YEAR_PARTS,
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -81,3 +89,10 @@ def test_line_38101_narrows_the_t1_answer_and_never_widens_it(
     take_home_service: TakeHomeService, answer: int | None, line_answer: int, expected: int
 ) -> None:
     assert _eligible_spouse(take_home_service, answer, line_answer) == expected
+
+
+@pytest.mark.parametrize(("died_answer", "expected"), [(None, 1), (0, 1), (1, 0)])
+def test_a_partner_who_died_on_or_before_june_30_is_not_an_eligible_spouse(
+    take_home_service: TakeHomeService, died_answer: int | None, expected: int
+) -> None:
+    assert _eligible_spouse(take_home_service, 1, None, died_answer) == expected

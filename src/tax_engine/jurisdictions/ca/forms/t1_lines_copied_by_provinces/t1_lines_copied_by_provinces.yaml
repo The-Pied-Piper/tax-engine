@@ -26,6 +26,11 @@
 #     list of one count, blank when left out.
 #   - The year of birth, checked once to be no earlier than the tax year less 120 (`ca/birth_year_checked`,
 #     blank when the year is blank): an earlier year is refused, not read as aged 70 or older.
+#   - The spouse's or common-law partner's year of birth (`ca/partner_birth_year`), optional beside it,
+#     checked once to be within both bounds (`ca/partner_birth_year_checked`) and worked out as aged 65 or
+#     older at the end of the tax year (`ca/partner_age_65_or_older`, 1 or 0, blank when the year is blank)
+#     for the lines that print "if your spouse or common-law partner was born in 1960 or earlier"
+#     (Schedule MB(S2) line 1).
 #   - Aged 65 or older at the end of the tax year (`ca/age_65_or_older`, 1 or 0, blank when the year
 #     is blank), worked out from the checked year once for every age line.
 #   - Aged 19 or older at the end of the tax year (`ca/age_19_or_older`, 1 or 0, blank when the year
@@ -52,6 +57,8 @@ form:
     - ca/minimum_tax_carryover_line_40427
     - ca/birth_year
     - ca/birth_month
+    - ca/partner_birth_year
+    - ca/partner_age_65_or_older
     - ca/age_65_or_older
     - ca/age_19_or_older
     - ca/age_16_or_older

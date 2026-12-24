@@ -1,0 +1,20 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 27: "Line 25 plus line 26". One core/sum step over the
+# partner's two inputs (line 25, the UCCB income of line 11700, and line 26, the RDSP income of line
+# 12500), each blank read as 0.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/sum
+    title: "Line 25 plus line 26"
+    reference: "27"
+    unit: ca/cad
+    params:
+      rounding: ca-on/cent_rounding
+    consumes:
+      parts:
+        - ca-on/lift_spouse_uccb_income_line_25
+        - ca-on/lift_spouse_rdsp_income_line_26
+    blank:
+      parts: "0"
+    produces:
+      output: ca-on/lift_spouse_uccb_rdsp_income_line_27

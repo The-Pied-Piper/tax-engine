@@ -1089,6 +1089,153 @@ LIFT_INDIVIDUAL_INCOME_THRESHOLD = AmountKind.declare(
 32,500.00" and Part B line 31 "Individual income threshold 32,500.00": a printed amount, taken
 whole."""
 
+LIFT_UCCB_REPAYMENT_LINE_7 = AmountKind.declare(
+    CATALOG, "lift_uccb_repayment_line_7", non_negative=True
+)
+"""Schedule ON428-A line 7 "Amount from line 21300 of your return": the UCCB repayment, read as the
+T1 form's export."""
+
+LIFT_RDSP_REPAYMENT_LINE_8 = AmountKind.declare(
+    CATALOG, "lift_rdsp_repayment_line_8", non_negative=True
+)
+"""Schedule ON428-A line 8 "Amount of registered disability savings plan (RDSP) income repayment
+included on line 23200 of your return", read as the T1 form's export."""
+
+LIFT_INCOME_AND_REPAYMENTS_LINE_9 = AmountKind.declare(
+    CATALOG, "lift_income_and_repayments_line_9", non_negative=False
+)
+"""Schedule ON428-A line 9 "Add lines 6 to 8.": the net income (line 6, which may be negative) plus
+the UCCB repayment and the RDSP income repayment, so the kind is signed."""
+
+LIFT_UCCB_INCOME_LINE_10 = AmountKind.declare(
+    CATALOG, "lift_uccb_income_line_10", non_negative=True
+)
+"""Schedule ON428-A line 10 "Amount from line 11700 of your return": the UCCB income, read as the
+T1 form's export."""
+
+LIFT_RDSP_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "lift_rdsp_income_line_11", non_negative=True
+)
+"""Schedule ON428-A line 11 "Amount of RDSP income included on line 12500 of your return", read as
+the T1 form's export."""
+
+LIFT_UCCB_RDSP_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "lift_uccb_rdsp_income_line_12", non_negative=True
+)
+"""Schedule ON428-A line 12 "Line 10 plus line 11"."""
+
+LIFT_SPOUSE_NET_INCOME_LINE_21 = AmountKind.declare(
+    CATALOG, "lift_spouse_net_income_line_21", non_negative=False
+)
+"""Schedule ON428-A Part B line 21 "Net income from line 23600 of your spouse's or common-law
+partner's return (or the amount they would have entered if the instructions on line 23600 said "if
+negative, show in brackets")": a total of Schedule 5's partner net income, the one input for the
+figure. Signed, as the form prints no floor; blank where no partner net income is given, which line
+24 reads as 0."""
+
+LIFT_SPOUSE_UCCB_REPAYMENT_LINE_22 = AmountKind.declare(
+    CATALOG, "lift_spouse_uccb_repayment_line_22", non_negative=True
+)
+"""Schedule ON428-A Part B line 22 "Amount from line 21300 of your spouse's or common-law partner's
+return": an optional input, as the partner's return is not ours. Blank when left out, which line 24
+reads as 0."""
+
+LIFT_SPOUSE_RDSP_REPAYMENT_LINE_23 = AmountKind.declare(
+    CATALOG, "lift_spouse_rdsp_repayment_line_23", non_negative=True
+)
+"""Schedule ON428-A Part B line 23 "Amount of RDSP income repayment included on line 23200 of your
+spouse's or common-law partner's return": an optional input. Blank when left out, which line 24
+reads as 0."""
+
+LIFT_SPOUSE_INCOME_AND_REPAYMENTS_LINE_24 = AmountKind.declare(
+    CATALOG, "lift_spouse_income_and_repayments_line_24", non_negative=False
+)
+"""Schedule ON428-A Part B line 24 "Add lines 21 to 23.": signed, as line 21 can be negative."""
+
+LIFT_SPOUSE_UCCB_INCOME_LINE_25 = AmountKind.declare(
+    CATALOG, "lift_spouse_uccb_income_line_25", non_negative=True
+)
+"""Schedule ON428-A Part B line 25 "Amount from line 11700 of your spouse's or common-law partner's
+return": an optional input. Blank when left out, which line 27 reads as 0."""
+
+LIFT_SPOUSE_RDSP_INCOME_LINE_26 = AmountKind.declare(
+    CATALOG, "lift_spouse_rdsp_income_line_26", non_negative=True
+)
+"""Schedule ON428-A Part B line 26 "Amount of RDSP income included on line 12500 of your spouse's
+or common-law partner's return": an optional input. Blank when left out, which line 27 reads as
+0."""
+
+LIFT_SPOUSE_UCCB_RDSP_INCOME_LINE_27 = AmountKind.declare(
+    CATALOG, "lift_spouse_uccb_rdsp_income_line_27", non_negative=True
+)
+"""Schedule ON428-A Part B line 27 "Line 25 plus line 26"."""
+
+LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28 = AmountKind.declare(
+    CATALOG, "lift_spouse_adjusted_net_income_line_28", non_negative=True
+)
+"""Schedule ON428-A Part B line 28 "Line 24 minus line 27 (if negative, enter "0") Your spouse's or
+common-law partner's adjusted net income"."""
+
+LIFT_FAMILY_INDIVIDUAL_INCOME_THRESHOLD_LINE_31 = AmountKind.declare(
+    CATALOG, "lift_family_individual_income_threshold_line_31", non_negative=True
+)
+"""Schedule ON428-A Part B line 31 "Individual income threshold 32,500.00": a printed amount, taken
+whole."""
+
+LIFT_FAMILY_EXCESS_OVER_INDIVIDUAL_THRESHOLD_LINE_32 = AmountKind.declare(
+    CATALOG, "lift_family_excess_over_individual_threshold_line_32", non_negative=True
+)
+"""Schedule ON428-A Part B line 32 "Line 30 minus line 31 (if negative, enter "0")", line 30 being
+"Amount from line 13 of the previous page"."""
+
+LIFT_ADJUSTED_FAMILY_NET_INCOME_LINE_35 = AmountKind.declare(
+    CATALOG, "lift_adjusted_family_net_income_line_35", non_negative=True
+)
+"""Schedule ON428-A Part B line 35 "Line 33 plus line 34 Adjusted family net income": line 33 being
+"Amount from line 30 above" and line 34 "Amount from line 28 above"."""
+
+LIFT_FAMILY_INCOME_THRESHOLD_LINE_36 = AmountKind.declare(
+    CATALOG, "lift_family_income_threshold_line_36", non_negative=True
+)
+"""Schedule ON428-A Part B line 36 "Family income threshold" (printed 65,0000.00, a misprint for
+65,000.00): a printed amount, taken whole."""
+
+LIFT_FAMILY_EXCESS_OVER_FAMILY_THRESHOLD_LINE_37 = AmountKind.declare(
+    CATALOG, "lift_family_excess_over_family_threshold_line_37", non_negative=True
+)
+"""Schedule ON428-A Part B line 37 "Line 35 minus line 36 (if negative, enter "0")"."""
+
+LIFT_FAMILY_LARGER_EXCESS_LINE_38 = AmountKind.declare(
+    CATALOG, "lift_family_larger_excess_line_38", non_negative=True
+)
+"""Schedule ON428-A Part B line 38 "Enter whichever is more: amount from line 32 or line 37."."""
+
+LIFT_FAMILY_REDUCTION_LINE_40 = AmountKind.declare(
+    CATALOG, "lift_family_reduction_line_40", non_negative=True
+)
+"""Schedule ON428-A Part B line 40 "Line 38 multiplied by the percentage from line 39": line 39
+"Applicable rate 5%"."""
+
+LIFT_CREDIT_FAMILY = AmountKind.declare(CATALOG, "lift_credit_family", non_negative=True)
+"""LIFT credit for an individual with a spouse or common-law partner, Schedule ON428-A Part B line
+41 "Line 29 minus line 40 (if negative, enter "0") Enter this amount on line 62140 of your Form
+ON428.": line 29 being "Amount from line 5 of the previous page (maximum $875)"."""
+
+LIFT_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "lift_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner at the end of the year, from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`): 1 or 0. Chooses between Part A and
+Part B of Schedule ON428-A. Not a line of the form."""
+
+LIFT_CREDIT = AmountKind.declare(CATALOG, "lift_credit", non_negative=True)
+"""LIFT credit of the part that applies: Part A line 20 for a filer with no spouse or common-law
+partner, Part B line 41 for one with. The figure ON428 line 85 reads. Not a line of the form."""
+
+LIFT_CREDIT_REDUCTION = AmountKind.declare(CATALOG, "lift_credit_reduction", non_negative=True)
+"""LIFT credit reduction of the part that applies: Part A line 19 or Part B line 40. The figure the
+return reads for the Ontario marginal rate. Not a line of the form."""
+
 ONTARIO_SURTAX_BASE = AmountKind.declare(CATALOG, "ontario_surtax_base", non_negative=True)
 """Ontario surtax base, ON428 line 65 "Line 65: Line 63 minus line 64 (if negative, enter "0") =":
 the figure on the return summary, the one amount of ON428's export of line 65 totalled into the
@@ -1290,6 +1437,23 @@ credit is falling with income. A plain figure, not printed on the form."""
 LIFT_SINGLE_RATE_FIGURE = AmountKind.declare(CATALOG, "lift_single_rate_figure", non_negative=True)
 """LIFT reduction rate, Schedule ON428-A line 18 "Applicable rate 5%": the `ca-on/lift_single_rate`
 dataset as it is, a rate, not printed as a figure of its own."""
+
+LIFT_FAMILY_RATE_FIGURE = AmountKind.declare(CATALOG, "lift_family_rate_figure", non_negative=True)
+"""LIFT reduction rate, Schedule ON428-A Part B line 39 "Applicable rate 5%": the
+`ca-on/lift_family_rate` dataset as it is, a rate, not printed as a figure of its own."""
+
+LIFT_SPOUSE_OR_COMMON_LAW_PARTNER_RETURN = CountKind.declare(
+    CATALOG, "lift_spouse_or_common_law_partner_return", non_negative=True
+)
+"""Had a spouse or common-law partner at the end of the year, from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`), 1 or 0: the part of Schedule ON428-A
+whose rate the marginal rate reads. Not a line of the form."""
+
+LIFT_REDUCTION_RATE_FIGURE = AmountKind.declare(
+    CATALOG, "lift_reduction_rate_figure", non_negative=True
+)
+"""LIFT reduction rate of the part that applies: line 18 (Part A) or line 39 (Part B). Not a line of
+the form."""
 
 MARGINAL_ONTARIO_CREDIT_RATE = AmountKind.declare(
     CATALOG, "marginal_ontario_credit_rate", non_negative=True

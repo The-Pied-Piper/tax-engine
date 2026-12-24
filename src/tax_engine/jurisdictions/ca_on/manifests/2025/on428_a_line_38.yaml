@@ -1,0 +1,14 @@
+# ON428-A (2025, CRA 5006-A-25E) Part B line 38: "Enter whichever is more: amount from line 32 or
+# line 37.". One core/greater_of step over the two.
+form:
+  name: ca-on/on428_a
+capabilities:
+  - name: core/greater_of
+    reference: "38"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-on/lift_family_excess_over_individual_threshold_line_32
+        - ca-on/lift_family_excess_over_family_threshold_line_37
+    produces:
+      output: ca-on/lift_family_larger_excess_line_38

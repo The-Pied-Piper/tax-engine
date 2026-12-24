@@ -30,7 +30,8 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-nu/nu428_credits
+      name: ca-nu/nu428_eligible_dependant
+      title: "Form NU428: Nunavut Tax"
       required: true
       exports:
         - ca-nu/eligible_dependant_amount_base
@@ -43,6 +44,6 @@ def test_line_11_is_the_printed_base(
     worksheets = take_home_service(HEADER, FORM, PART).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NU"), 2025)
     )
-    (sheet,) = worksheets["ca-nu/nu428_credits"]
+    (sheet,) = worksheets["ca-nu/nu428_eligible_dependant"]
 
     assert sheet.get(ELIGIBLE_DEPENDANT_AMOUNT_BASE).value == D("19274.00")

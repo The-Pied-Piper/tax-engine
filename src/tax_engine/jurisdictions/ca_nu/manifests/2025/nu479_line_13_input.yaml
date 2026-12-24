@@ -1,0 +1,15 @@
+# NU479 (2025) line 13 input a salary-only caller does not give. Guide 5014-PC, "Cost of living
+# supplement for single parents": "You have custody of a child, for at least 50% of the time, who
+# is under 18 years of age, or who is 18 years of age or older and is dependent on you due to a
+# mental or physical impairment". One yes or no, 1 or 0, as the guide states the test; the T1's
+# parent answer is any child and is not used here. A request that leaves it out is read as no.
+# Line 13 reads it (nu479_line_13.yaml).
+form:
+  name: ca-nu/nu479
+inputs:
+  - name: ca-nu/nu479_custody_of_a_child
+    title: "Custody of a child at least 50% of the time who is under 18, or 18 or older and dependent on you due to an impairment (1 for yes, 0 for no)"
+    reference: "13"
+    required: false
+    default: null
+    basis: 'Guide 5014-PC, Cost of living supplement for single parents: "You have custody of a child, for at least 50% of the time, who is under 18 years of age, or who is 18 years of age or older and is dependent on you due to a mental or physical impairment"'

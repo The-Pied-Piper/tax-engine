@@ -649,6 +649,82 @@ MB428_A_SPOUSE_AMOUNT_LINE_2 = AmountKind.declare(
 spouse or common-law partner claimed on line 58120 of your Form MB428 Claim $2,065": $2,065.00 when
 MB428 line 13 is above 0.00, 0.00 otherwise."""
 
+MB428_A_PARTNER_AGE_AMOUNT_TRANSFERRED_LINE_1 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_transferred_line_1", non_negative=True
+)
+"""Age amount transferred from a spouse or common-law partner, Schedule MB(S2) line 1, read for
+Schedule MB428-A line 5: a copy of that line, read from the schedule's export; 0.00 where it is
+blank."""
+
+MB428_A_PARTNER_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_adjusted_income_line_11", non_negative=True
+)
+"""Spouse's or common-law partner's adjusted taxable income, Schedule MB(S2) line 11, read for
+Schedule MB428-A line 5: a copy of that line, read from the schedule's export; 0.00 where it is
+blank."""
+
+MB428_A_PARTNER_AGE_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_can_claim", non_negative=True
+)
+"""Can claim the age amount for a spouse or common-law partner, Schedule MB428-A line 5: 1 when the
+age amount on line 1 of Schedule MB(S2) is more than its line 11, else 0."""
+
+MB428_A_PARTNER_AGE_AMOUNT_CLAIM_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_claim_line_5", non_negative=True
+)
+"""Age amount for a spouse or common-law partner claim, Schedule MB428-A line 5 "Claim $2,065": the
+printed figure, from the `ca-mb/family_tax_benefit_partner_age_amount_line_5` dataset."""
+
+MB428_A_PARTNER_AGE_AMOUNT_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_age_amount_line_5", non_negative=True
+)
+"""Age amount for spouse or common-law partner, Schedule MB428-A line 5 "Age amount for spouse or
+common-law partner who was born in 1960 or earlier Claim $2,065": $2,065.00 when the transfer of
+their age amount is claimed on Schedule MB(S2) and its line 1 is more than its line 11, 0.00
+otherwise."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_TRANSFERRED_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_transferred_line_3", non_negative=True
+)
+"""Disability amount transferred from a spouse or common-law partner, Schedule MB(S2) line 3, read
+for Schedule MB428-A line 6: a copy of that line, read from the schedule's export; 0.00 where it
+is blank."""
+
+MB428_A_PARTNER_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_amounts_transferred_line_12", non_negative=True
+)
+"""Provincial amounts transferred from a spouse or common-law partner, Schedule MB(S2) line 12, read
+for Schedule MB428-A line 6: a copy of that line, read from the schedule's export; 0.00 where it
+is blank."""
+
+MB428_A_PARTNER_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_tuition_amount_line_4", non_negative=True
+)
+"""Tuition and education amounts transferred from a spouse or common-law partner, Schedule MB(S2)
+line 4, read for Schedule MB428-A line 6: a copy of that line, read from the schedule's export;
+0.00 where it is blank."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_CAN_CLAIM = CountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_can_claim", non_negative=True
+)
+"""Can claim the disability amount for a spouse or common-law partner, Schedule MB428-A line 6: 1
+when the disability amount on line 3 of Schedule MB(S2) is above 0 and its line 12 is more than its
+line 4, else 0."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_CLAIM_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_claim_line_6", non_negative=True
+)
+"""Disability amount for a spouse or common-law partner claim, Schedule MB428-A line 6 "Claim
+$2,752": the printed figure, from the `ca-mb/family_tax_benefit_partner_disability_amount_line_6`
+dataset."""
+
+MB428_A_PARTNER_DISABILITY_AMOUNT_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_a_partner_disability_amount_line_6", non_negative=True
+)
+"""Disability amount for spouse or common-law partner, Schedule MB428-A line 6 "Disability amount
+for spouse or common-law partner Claim $2,752": $2,752.00 when the transfer of their disability
+amount is claimed on Schedule MB(S2) as the guide describes, 0.00 otherwise."""
+
 MB428_A_ELIGIBLE_DEPENDANT_AMOUNT_LINE_58160 = AmountKind.declare(
     CATALOG, "mb428_a_eligible_dependant_amount_line_58160", non_negative=True
 )
@@ -787,6 +863,97 @@ homeowners affordability tax credit (16 or older, with school tax paid on a prin
 MB479 line 26 above 0), else 0. A blank year of birth reads as 1. Line 7 multiplies the claim by
 it."""
 
+MB479_CLAIMED_AS_DEPENDANT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_claimed_as_dependant_line_7", non_negative=True
+)
+"""Claimed as a dependant, MB479 line 7, guide 5007-PC "Individuals who do not qualify" "You were
+claimed as a dependant by anyone on their Form MB428": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_CLAIMED_AS_DEPENDANT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_claimed_as_dependant_line_7_checked", non_negative=True
+)
+"""Claimed as a dependant, checked, MB479 line 7: the answer with a blank read as 0, refused above
+1."""
+
+MB479_CONFINED_TO_INSTITUTION_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_confined_to_institution_line_7", non_negative=True
+)
+"""Confined to a prison or a similar institution, MB479 line 7, guide 5007-PC "Individuals who do
+not qualify" "You were confined to a prison or a similar institution at the end of the year and
+you were there for six months or more during the year": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_CONFINED_TO_INSTITUTION_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_confined_to_institution_line_7_checked", non_negative=True
+)
+"""Confined to a prison or a similar institution, checked, MB479 line 7: the answer with a blank
+read as 0, refused above 1."""
+
+MB479_SPOUSE_TRANSFER_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_spouse_transfer_line_7", non_negative=True
+)
+"""Spouse or common-law partner claiming a transfer, MB479 line 7, guide 5007-PC "Individuals who
+do not qualify" "Your spouse or common-law partner is claiming a transfer of part or all of your
+age amount or your disability amount on their Schedule MB(S2)": the filer's answer, 1 for yes
+and 0 for no, an optional input; read as blank when left out."""
+
+MB479_SPOUSE_TRANSFER_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_transfer_line_7_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming a transfer, checked, MB479 line 7: the answer with a blank
+read as 0, refused above 1."""
+
+MB479_DISABILITY_TRANSFER_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_disability_transfer_line_7", non_negative=True
+)
+"""Another person claiming a transfer of the disability amount, MB479 line 7, guide 5007-PC
+"Individuals who do not qualify" "Another person is claiming a transfer of part or all of your
+disability amount on line 58480 of their Form MB428": the filer's answer, 1 for yes and 0 for
+no, an optional input; read as blank when left out."""
+
+MB479_DISABILITY_TRANSFER_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_disability_transfer_line_7_checked", non_negative=True
+)
+"""Another person claiming a transfer of the disability amount, checked, MB479 line 7: the answer
+with a blank read as 0, refused above 1."""
+
+MB479_NOT_RESIDENT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7", non_negative=True
+)
+"""Not a resident of Manitoba, MB479 line 7, guide 5007-PC "You must have been a resident of
+Manitoba at the end of the year to claim this credit": the filer's answer, 1 for yes (not a
+resident) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_NOT_RESIDENT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7_checked", non_negative=True
+)
+"""Not a resident of Manitoba, checked, MB479 line 7: the answer with a blank read as 0, refused
+above 1."""
+
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, MB479 line 7, guide 5007-PC:
+"You and your spouse or common-law partner need to decide who will claim this credit for both of
+you. Only one of you must claim this amount": the filer's answer, 1 for yes (the partner is
+claiming it) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_SPOUSE_CLAIMING_CREDIT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_claiming_credit_line_7_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming the credit for both of you, checked, MB479 line 7: the
+answer with a blank read as 0, refused above 1."""
+
+MB479_BASIC_CREDIT_EXCLUSIONS_COUNT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_basic_credit_exclusions_count_line_7", non_negative=True
+)
+"""Line 7 multiplier, MB479 line 7: 0 when any of the four printed non-qualifying conditions
+applies, the filer was not a resident of Manitoba at the end of the year, the spouse or common-law
+partner is claiming the credit for both of you, or the filer cannot
+claim under the age and homeowners conditions, else 1, from the
+`ca-mb/personal_tax_credit_exclusions` dataset. Not a printed line."""
+
 MB479_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Form MB479 line 7 reads it: the T1's
 `ca/age_19_or_older` (worked out once there from the year of birth), taken from the export of
@@ -836,6 +1003,148 @@ MB428_CPP_EI_AND_OTHER_LINE_28 = AmountKind.declare(
 """CPP, EI and other credit amounts subtotal, MB428 line 28 "Line 28: Add lines 19 to 27. = ^": the
 sum of lines 19 and 21. Lines 20 and 22 to 27 are not built: a salary-only filer has none."""
 
+MB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_40 = AmountKind.declare(
+    CATALOG, "mb428_amounts_transferred_from_spouse_line_40", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, MB428 line 40 and line 58640 "Line 40
+and line 58640: Amounts transferred from your spouse or common-law partner (attach Schedule
+MB(S2))": a record total of Schedule MB(S2) line 12, 0 when no spouse figures are given."""
+
+MB428_AMOUNTS_TRANSFERRED_FROM_LINE_40_LINE_42 = AmountKind.declare(
+    CATALOG, "mb428_amounts_transferred_from_line_40_line_42", non_negative=True
+)
+"""Amounts transferred from a spouse copied to MB428 line 42 "Line 42: Add lines 36 to 41. = ^" (the
+form's second part reads line 40 of its first part)."""
+
+MB428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "mb428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule MB(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+MB428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule MB(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form MB428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+MB428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "mb428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule MB(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form MB428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form MB428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 "(maximum $1,000)": the printed maximum, from the
+`ca-mb/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+MB428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "mb428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule MB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form MB428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+MB428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "mb428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule MB(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form MB428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+MB428_S2_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "mb428_s2_tuition_amount_line_4", non_negative=True
+)
+"""Schedule MB(S2) line 4 and line 59090 "Enter the provincial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition and education amounts, an input read as 0 when left
+out."""
+
+MB428_S2_TRANSFERABLE_AMOUNTS_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_s2_transferable_amounts_line_5", non_negative=True
+)
+"""Schedule MB(S2) line 5 "Add lines 1 to 4.": the spouse's age amount, pension income amount (after
+its maximum check), disability amount and tuition and education amounts."""
+
+MB428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_5 = AmountKind.declare(
+    CATALOG, "mb428_s2_transferable_amounts_checked_line_5", non_negative=True
+)
+"""Schedule MB(S2) line 5, passed on unchanged once their line 26000 or their Form MB428 line 8 is
+given: line 5 above 0 with both left out is refused. Not a line of the form."""
+
+MB428_S2_SPOUSE_TAXABLE_INCOME_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_taxable_income_line_6_input", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$47,000 or less": their taxable income, an input read as blank when left out."""
+
+MB428_S2_SPOUSE_TAX_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_tax_line_6_input", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Amount from line 8 of their Form MB428 divided by 10.8%": their line 8,
+an input read as blank when left out."""
+
+MB428_S2_SPOUSE_INCOME_LINE_6 = AmountKind.declare(
+    CATALOG, "mb428_s2_spouse_income_line_6", non_negative=True
+)
+"""Schedule MB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$47,000 or less. If it is more than $47,000, enter the result of the following calculation: Amount
+from line 8 of their Form MB428 divided by 10.8%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+MB428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_7_input", non_negative=True)
+"""Schedule MB(S2) line 7 "Amount from line 58040 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_8_input", non_negative=True)
+"""Schedule MB(S2) line 8 "Amount from line 28 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "mb428_s2_line_9_input", non_negative=True)
+"""Schedule MB(S2) line 9 "Amount from line 58560 of their Form MB428": an input read as blank when
+left out."""
+
+MB428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_7_checked", non_negative=True)
+"""Schedule MB(S2) line 7, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_8_checked", non_negative=True)
+"""Schedule MB(S2) line 8, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "mb428_s2_line_9_checked", non_negative=True)
+"""Schedule MB(S2) line 9, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+MB428_S2_DEDUCTIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "mb428_s2_deductions_line_10", non_negative=True
+)
+"""Schedule MB(S2) line 10 "Add lines 7 to 9.": the sum of lines 7, 8 and 9."""
+
+MB428_S2_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "mb428_s2_adjusted_income_line_11", non_negative=True
+)
+"""Schedule MB(S2) line 11 and line 59120 "Line 6 minus line 10 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+MB428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "mb428_s2_amounts_transferred_line_12", non_negative=True
+)
+"""Schedule MB(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
+58640 of your Form MB428": the amounts transferred from the spouse, not below zero; the form's
+export, read by MB428 line 40."""
+
 MB428_FAMILY_TAX_BENEFIT_LINE_41 = AmountKind.declare(
     CATALOG, "mb428_family_tax_benefit_line_41", non_negative=True
 )
@@ -871,9 +1180,9 @@ part reads line 36 of its first part)."""
 MB428_CREDITS_SUBTOTAL_LINE_42 = AmountKind.declare(
     CATALOG, "mb428_credits_subtotal_line_42", non_negative=True
 )
-"""Credits subtotal, MB428 line 42 "Line 42: Add lines 36 to 41. = ^": the sum of line 36 and the
-line 41 family tax benefit; lines 37 to 40, the optional student loan, tuition and transfer amounts,
-are left blank and not built."""
+"""Credits subtotal, MB428 line 42 "Line 42: Add lines 36 to 41. = ^": the sum of line 36, the
+line 40 amounts transferred from a spouse and the line 41 family tax benefit; lines 37 to 39, the
+optional student loan and tuition amounts, are left blank and not built."""
 
 MB428_CREDITS_TOTAL_LINE_51 = AmountKind.declare(
     CATALOG, "mb428_credits_total_line_51", non_negative=True
@@ -1325,8 +1634,7 @@ MB479_RENTERS_MONTHLY_AMOUNT_BEFORE_AGE_CHECK = AmountKind.declare(
     CATALOG, "mb479_renters_monthly_amount_before_age_check", non_negative=True
 )
 """Line 33 divided by line 34, MB479 line 35 "Line 35: Line 33 divided by line 34 =", before the
-age check: rounded through the `ca-mb/renters_credit_monthly_amount_rounding` dataset, twelve
-decimals."""
+age check: rounded to the cent through the `ca-mb/cent_rounding` dataset."""
 
 MB479_RENTERS_MONTHLY_AMOUNT_LINE_35 = AmountKind.declare(
     CATALOG, "mb479_renters_monthly_amount_line_35", non_negative=True

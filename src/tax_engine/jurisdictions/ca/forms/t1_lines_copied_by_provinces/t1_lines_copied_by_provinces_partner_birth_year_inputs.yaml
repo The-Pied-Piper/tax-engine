@@ -1,0 +1,15 @@
+# The spouse's or common-law partner's year of birth, the optional input of every line that prints
+# "if your spouse or common-law partner was born in 1960 or earlier" (Schedule MB(S2) line 1, CRA
+# 5007-s2-25e: "Age amount (if your spouse or common-law partner was born in 1960 or earlier)"). The
+# engine computes one return, so their year is typed in, as the filer's own is (`ca/birth_year`);
+# left out it is blank. This form owns it and exports it (`ca/partner_birth_year`, one count, blank
+# when left out): a year after the tax year or more than 120 years before it is refused before the
+# partner's age flag reads it (`t1_lines_copied_by_provinces_partner_birth_year_checked.yaml`).
+form:
+  name: ca/t1_lines_copied_by_provinces
+inputs:
+  - name: ca/partner_birth_year
+    title: "Spouse's or common-law partner's year of birth"
+    required: false
+    default: null
+    basis: 'Age amount (if your spouse or common-law partner was born in 1960 or earlier)'
