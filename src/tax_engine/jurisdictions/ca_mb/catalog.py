@@ -1332,7 +1332,8 @@ MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_number_line_14", non_negative=True
 )
 """Number of disability claims, MB479 line 14 box A "Number of disability claims Line 60950": the
-number as the filer gives it, an optional input; left out, it is 0."""
+number as the filer gives it, before the dependants the guide bars are taken off, an optional input;
+left out, it is 0."""
 
 MB479_DISABILITY_CREDIT_AMOUNT_LINE_14 = AmountKind.declare(
     CATALOG, "disability_credit_amount_line_14", non_negative=True
@@ -1344,13 +1345,15 @@ MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_line_14", non_negative=True
 )
 """Disability credit, MB479 line 14 box B "Number of disability claims Line 60950 multiplied by $113
-=": the number in box A times $113, rounded to the cent; line 17 adds it."""
+=": the number counted (box A less the dependants the
+guide bars) times $113, rounded to the cent; line 17 adds it."""
 
 MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_number_line_15", non_negative=True
 )
 """Number of disabled dependants, MB479 line 15 box A "Number of disabled dependants Line 60970":
-the number as the filer gives it, an optional input; left out, it is 0."""
+the number as the filer gives it, before the dependants the guide bars are taken off, an optional
+input; left out, it is 0."""
 
 MB479_DISABLED_DEPENDANTS_CREDIT_AMOUNT_LINE_15 = AmountKind.declare(
     CATALOG, "disabled_dependants_credit_amount_line_15", non_negative=True
@@ -1362,13 +1365,15 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
     CATALOG, "mb479_disabled_dependants_credit_line_15", non_negative=True
 )
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
-multiplied by $62 =": the number in box A times $62, rounded to the cent; line 17 adds it."""
+multiplied by $62 =": the number counted (box A less the dependants the
+guide bars) times $62, rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
 )
 """Number of dependent children, MB479 line 16 box A "Number of dependent children Line 60999": the
-number as the filer gives it, an optional input; left out, it is 0."""
+number as the filer gives it, before the dependants the guide bars are taken off, an optional input;
+left out, it is 0."""
 
 MB479_DEPENDENT_CHILDREN_CREDIT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "dependent_children_credit_amount_line_16", non_negative=True
@@ -1380,7 +1385,8 @@ MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
     CATALOG, "mb479_dependent_children_credit_line_16", non_negative=True
 )
 """Dependent children credit, MB479 line 16 box B "Number of dependent children Line 60999
-multiplied by $26 =": the number in box A times $26, rounded to the cent; line 17 adds it."""
+multiplied by $26 =": the number counted (box A less the dependants the
+guide bars) times $26, rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13 = CountKind.declare(
     CATALOG, "mb479_dependant_social_assistance_line_13", non_negative=True
@@ -1710,14 +1716,14 @@ MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
     CATALOG, "mb479_homeowners_credit_before_age_check", non_negative=True
 )
 """Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
-(if negative, enter "0")": line 26 less the advance of line 21, to the cent."""
+(if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
 
 MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
 )
 """Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
-read as 0), rounded to the cent, and 0 when under 16 at the end of the year."""
+read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
 
 MB479_RENT_PAID_LINE_30 = AmountKind.declare(CATALOG, "mb479_rent_paid_line_30", non_negative=True)
 """Rent paid, MB479 line 30 "Line 30 and line 61165: Rent paid (total of column B above)": the
@@ -1840,13 +1846,13 @@ MB479_SCHOOL_TAXES_OVER_CREDIT_BEFORE_MAXIMUM_LINE_44 = AmountKind.declare(
 )
 """School taxes over the homeowners credit before its maximum, MB479 line 44 "Line 42 minus line 43
 (if negative, enter "0") (maximum $235) =" before the maximum: line 42 (a copy of line 22) less
-line 43 (a copy of line 26), to the cent."""
+line 43 (a copy of line 26), not below 0, to the cent."""
 
 MB479_SCHOOL_TAXES_OVER_CREDIT_LINE_44 = AmountKind.declare(
     CATALOG, "mb479_school_taxes_over_credit_line_44", non_negative=True
 )
 """School taxes over the homeowners credit, MB479 line 44 "Line 44: Line 42 minus line 43 (if
-negative, enter "0") (maximum $235) =": line 42 minus line 43, then at most the printed
+negative, enter "0") (maximum $235) =": line 42 minus line 43, not below 0, then at most the printed
 maximum of $235, claimed at the maximum and not refused above it."""
 
 MB479_SENIORS_REBATE_BASE_AMOUNT_LINE_46 = AmountKind.declare(
@@ -1859,7 +1865,7 @@ MB479_SENIORS_REBATE_INCOME_OVER_BASE_LINE_47 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_over_base_line_47", non_negative=True
 )
 """Family income over the base amount, MB479 line 47 "Line 47: Line 45 minus line 46 (if negative,
-enter "0") =": line 45 (a copy of line 6) minus line 46, rounded to the cent."""
+enter "0") =": line 45 (a copy of line 6) minus line 46, not below 0, rounded to the cent."""
 
 MB479_SENIORS_REBATE_INCOME_REDUCTION_LINE_49 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_reduction_line_49", non_negative=True
@@ -1871,7 +1877,7 @@ MB479_SENIORS_REBATE_BEFORE_DAYS_LINE_50 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_before_days_line_50", non_negative=True
 )
 """Seniors school tax rebate before the days at address, MB479 line 50 "Line 50: Line 44 minus line
-49 (if negative, enter "0") =": line 44 minus line 49, rounded to the cent."""
+49 (if negative, enter "0") =": line 44 minus line 49, not below 0, rounded to the cent."""
 
 MB479_SENIORS_REBATE_INCOME_LIMIT = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_limit", non_negative=True
@@ -1884,7 +1890,7 @@ MB479_SENIORS_REBATE_INCOME_UNDER_LIMIT = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_under_limit", non_negative=True
 )
 """Family income limit less family income, MB479 page 4 "Your family income (line 6) is less than
-$63,500": the limit minus line 6, rounded to the cent; 0.00 when family income is not
+$63,500": the limit minus line 6, not below 0, rounded to the cent; 0.00 when family income is not
 less than the limit."""
 
 MB479_SENIORS_REBATE_INCOME_GATE = AmountKind.declare(
