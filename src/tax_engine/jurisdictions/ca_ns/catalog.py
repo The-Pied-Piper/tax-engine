@@ -152,6 +152,13 @@ NS428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 enter "0") (maximum $11,744)": the lesser of that difference and the printed maximum; blank where no
 dependant net income is given, which is no claim. A part of line 19."""
 
+NS428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16 = AmountKind.declare(
+    CATALOG, "ns428_eligible_dependant_amount_copied_line_16", non_negative=True
+)
+"""Amount for an eligible dependant, NS428 line 16 (line 58160) as the credits of `ca-ns/ns428`
+read it: the figure of the form `ca-ns/ns428_eligible_dependant`, copied as a record list; blank
+where no dependant net income is given, which is no claim. A part of line 19 and of line 73."""
+
 NS428_YOUNG_CHILDREN_MONTHS_UNDER_AGE = AmountKind.declare(
     CATALOG, "young_children_months_under_age", non_negative=True
 )

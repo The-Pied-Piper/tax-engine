@@ -3,7 +3,7 @@
 # claimed whole through core/credit_amount, so it is the same at every salary (same as ca-on/on428
 # line 14).
 form:
-  name: ca-ns/ns428
+  name: ca-ns/ns428_eligible_dependant
 capabilities:
   - name: core/credit_amount
     title: "Base amount"
