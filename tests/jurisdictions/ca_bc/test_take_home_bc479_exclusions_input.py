@@ -25,6 +25,8 @@ FOREIGN = "ca-bc/bc479_foreign_country_employee"
 PARTNER_NOT_RESIDENT = "ca-bc/bc479_partner_not_resident_on_december_31"
 PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
+PARTNER_INCARCERATED = "ca-bc/bc479_partner_incarcerated"
+PARTNER_EXEMPTED = "ca-bc/bc479_partner_exempted_from_income_tax"
 PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
 PARTNER_CLAIMING_RENTERS = "ca-bc/bc479_partner_claiming_renters_credit"
@@ -38,6 +40,8 @@ ANSWERS = (
     PARTNER_NOT_RESIDENT,
     PARTNER_CONFINED,
     PARTNER_EXEMPT,
+    PARTNER_INCARCERATED,
+    PARTNER_EXEMPTED,
     PARTNER_DIED,
     PARTNER_CLAIMING_SALES,
     PARTNER_CLAIMING_RENTERS,
@@ -47,7 +51,7 @@ RENTERS_ALLOWED = "ca-bc/bc479_renters_credit_not_barred"
 SPOUSE_ALLOWED = "ca-bc/bc479_spouse_credit_not_barred"
 
 
-def test_the_inputs_part_declares_twelve_optional_count_inputs() -> None:
+def test_the_inputs_part_declares_fourteen_optional_count_inputs() -> None:
     part = yaml.safe_load((BC_PARTS / "bc479_exclusions_input.yaml").read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]

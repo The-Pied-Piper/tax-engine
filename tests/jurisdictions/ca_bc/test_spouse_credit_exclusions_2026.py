@@ -65,6 +65,26 @@ EXPECTED: dict[str, Any] = {
                 }
             ],
         },
+        {
+            "text": "Spouse or common-law partner incarcerated",
+            "parts": [
+                {
+                    "tests": [
+                        {"reads": "count", "position": "4", "relation": "equal_to", "than": "1"}
+                    ]
+                }
+            ],
+        },
+        {
+            "text": "Spouse or common-law partner exempted from income tax",
+            "parts": [
+                {
+                    "tests": [
+                        {"reads": "count", "position": "5", "relation": "equal_to", "than": "1"}
+                    ]
+                }
+            ],
+        },
     ],
 }
 

@@ -1,11 +1,16 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not yet published.
 # BC additional credit for a spouse or common-law partner (BC479 line 10): the conditions that bar it, on top of those that bar the sales tax credit
-# British Columbia Tax Information for 2025 (CRA 5010-PC), "Sales tax credit": "If you are claiming the additional credit for your spouse or
-# common-law partner (line 10), your spouse or common-law partner must have been a resident of British Columbia on December 31, 2025". The form
-# says "on December 31", so a partner who died during the year (its own answer) is barred as well. The third condition reads the count of
-# `ca-bc/sales_tax_credit_exclusions` (1 when none of its conditions applies), so what bars line 9 bars line 10. A partner who was confined or exempt from income tax bars the sales tax credit (and so this count), see `ca-bc/sales_tax_credit_exclusions`. One condition each, on one yes or no answer (1 for
-# yes); the count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
+# British Columbia Tax Information for 2025 (CRA 5010-PC), "Sales tax credit": "If you are claiming the additional credit for your
+# spouse or common-law partner (line 10), your spouse or common-law partner must have been a resident of British Columbia on
+# December 31, 2025". The form says "on December 31", so a partner who died during the year (its own answer) is barred as well. The
+# third condition reads the count of `ca-bc/sales_tax_credit_exclusions` (1 when none of its conditions applies), so what bars line
+# 9 bars line 10. A partner who was confined or exempt at the end of the year bars the sales tax credit (and so this count), see
+# `ca-bc/sales_tax_credit_exclusions`. The fourth and fifth are the partner bullet of the guide ("a spouse or common-law partner on
+# December 31, 2025, who was not a resident of British Columbia, was incarcerated, or was exempted from income tax, and your
+# adjusted family net income was $21,750 or more"), in its own words: the partner's own cutoff, which follows from line 10 being 0
+# (line 9 ends at $18,000 + $3,750), so they bar line 10 only. One condition each, on one yes or no answer (1 for yes); the count is
+# 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
 family: ca-bc/spouse_credit_exclusions
 tax_year: 2026
 kind: conditions
@@ -26,3 +31,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "3", relation: equal_to, than: "0"}
+  - text: Spouse or common-law partner incarcerated
+    parts:
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner exempted from income tax
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}

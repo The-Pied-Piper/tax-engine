@@ -19,7 +19,9 @@ bars the sales tax credit only and the foreign country answer the renter's tax c
 
 Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
 December 31 or who died in the year bars line 10 only. A partner who is confined to a prison over
-six months or exempt from income tax bars lines 9 and 10 (the "either of you" list). A partner
+six months or exempt from income tax at the end of the year bars lines 9 and 10 (the "either of you"
+list); one who is incarcerated or exempted from income tax (the $21,750 bullet's words) bars line 10
+only. A partner
 claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
 both bars line 44.
 
@@ -68,6 +70,8 @@ FOREIGN = "ca-bc/bc479_foreign_country_employee"
 PARTNER_NOT_RESIDENT = "ca-bc/bc479_partner_not_resident_on_december_31"
 PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
 PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
+PARTNER_INCARCERATED = "ca-bc/bc479_partner_incarcerated"
+PARTNER_EXEMPTED = "ca-bc/bc479_partner_exempted_from_income_tax"
 PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
 PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
 PARTNER_CLAIMING_RENTERS = "ca-bc/bc479_partner_claiming_renters_credit"
@@ -81,6 +85,8 @@ ANSWERS = (
     PARTNER_NOT_RESIDENT,
     PARTNER_CONFINED,
     PARTNER_EXEMPT,
+    PARTNER_INCARCERATED,
+    PARTNER_EXEMPTED,
     PARTNER_DIED,
     PARTNER_CLAIMING_SALES,
     PARTNER_CLAIMING_RENTERS,
@@ -124,6 +130,8 @@ def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
         (PARTNER_NOT_RESIDENT, "75.00", "0.00", "400.00"),
         (PARTNER_CONFINED, "0.00", "0.00", "400.00"),
         (PARTNER_EXEMPT, "0.00", "0.00", "400.00"),
+        (PARTNER_INCARCERATED, "75.00", "0.00", "400.00"),
+        (PARTNER_EXEMPTED, "75.00", "0.00", "400.00"),
         (PARTNER_DIED, "75.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_SALES, "0.00", "0.00", "400.00"),
         (PARTNER_CLAIMING_RENTERS, "75.00", "75.00", "0.00"),
