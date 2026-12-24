@@ -21,6 +21,7 @@ import pytest
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     compute,
@@ -95,7 +96,9 @@ def sheet_of(
     given: dict[str, str],
     born: tuple[tuple[int, int, int], ...],
 ) -> object:
-    service = take_home_service(HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *CHART_PARTS)
+    service = take_home_service(
+        HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *DEPENDANT_PARTS, *CHART_PARTS
+    )
     return compute(service, "40000", given, born)
 
 

@@ -29,14 +29,10 @@ HEADER = dedent("""\
     outputs: []
     capabilities: []
     """)
-# The real parts of NU428 line 18, in order: the form of lines 14 to 16, whose line 16 the chart
-# reads, the column form of the chart, its input, the count of one child, line 63710, the printed
-# $1,200 and line 18.
+# The real parts of NU428 line 18, in order: the column form of the chart, its input, the count of
+# one child, line 63710, the printed $1,200 and line 18. The chart reads line 16, so a test that
+# composes these parts alone adds DEPENDANT_PARTS first.
 CHART_PARTS = (
-    "nu428_credits_eligible_dependant.yaml",
-    "nu428_credits_line_14.yaml",
-    "nu428_credits_line_15.yaml",
-    "nu428_credits_line_16.yaml",
     "nu428_credits_line_18_chart.yaml",
     "nu428_credits_line_18_chart_input.yaml",
     "nu428_credits_line_18_chart_counted.yaml",
@@ -47,6 +43,13 @@ CHART_PARTS = (
     "nu428_credits_line_63710.yaml",
     "nu428_credits_line_18_amount.yaml",
     "nu428_credits_line_18.yaml",
+)
+# The real parts of NU428 lines 14 to 16, the form whose line 16 the chart reads.
+DEPENDANT_PARTS = (
+    "nu428_credits_eligible_dependant.yaml",
+    "nu428_credits_line_14.yaml",
+    "nu428_credits_line_15.yaml",
+    "nu428_credits_line_16.yaml",
 )
 # The T1 employment income form owns the salary input; Schedule 8, T2204 and the T1 lines copied by
 # provinces give the CPP and EI amounts and the self-employed amounts the credits copy.
