@@ -1,18 +1,22 @@
 # Schedule K (2025) box 62, "Add boxes 60 and 61." (Revenu Quebec TP-1.D.K-V (2025-12), Part B,
-# section 1): the months checked in the year, the greater of boxes 60 and 61 added
-# (`tp1_schedule_k_box_62_months_checked.yaml`) and the 12 months that a checked line 59 enters
-# (`tp1_schedule_k_line_59_months.yaml`; guide TP-1.G-V (2025-12): "Enter '12' on line 62 or 76 of
-# Schedule K, as applicable"), through core/greater_of. Both are whole months, so nothing is
-# rounded. The form prints no name for the box, so it has no title.
+# section 1): the months checked in the year, the greater of boxes 60 and 61 added and the 12 months
+# that a checked line 59 enters (`tp1_schedule_k_box_62_months_entered.yaml`; guide TP-1.G-V
+# (2025-12): "Enter '12' on line 62 or 76 of Schedule K, as applicable"), counted through
+# core/times_count once the situations and months are found to agree
+# (`tp1_schedule_k_months_and_situations_check.yaml`: "check YES for each applicable situation and
+# check the month(s) for which the situation(s) applied to you (for at least one day)"). Whole
+# months, so rounding to the cent changes none. The form prints no name for the box, so it has no
+# title.
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
-  - name: core/greater_of
+  - name: core/times_count
     reference: "62"
     unit: core/months
+    params:
+      rounding: ca-qc/cent_rounding
     consumes:
-      amounts:
-        - ca-qc/schedule_k_months_checked_boxes_60_61
-        - ca-qc/schedule_k_other_situations_months_line_59
+      amount: ca-qc/schedule_k_months_before_check_box_62
+      count: ca-qc/schedule_k_months_and_situations_agree_checked
     produces:
       output: ca-qc/schedule_k_months_total_box_62

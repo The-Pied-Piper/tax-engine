@@ -46,6 +46,8 @@ CARRIED_FORWARD_FAMILIES = [
     "schedule_k_line_44_more_than_one_child_amount",
     "schedule_k_line_44_one_child_amount",
     "schedule_k_month_months",
+    "schedule_k_months_and_situations_conditions",
+    "schedule_k_months_and_situations_minimum",
     "schedule_k_months_box_74",
     "schedule_k_months_box_75",
     "schedule_k_months_in_year_line_85",

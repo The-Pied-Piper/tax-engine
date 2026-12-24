@@ -104,7 +104,8 @@ def figure(sheet: Worksheet, box: str) -> Decimal:
 def test_the_premium_follows_the_months_checked_under_a_group_plan(
     salary: str, months: tuple[str, ...], boxes: tuple[str, str, str], premium: str
 ) -> None:
-    sheet = schedule_k(salary, (LINE_50,), months)
+    # With no month checked nothing is answered: a yes with no month is refused.
+    sheet = schedule_k(salary, (LINE_50,) if months else (), months)
 
     assert tuple(figure(sheet, box) for box in ("60", "61", "62")) == tuple(D(b) for b in boxes)
     assert figure(sheet, "98") == D(premium)
@@ -122,10 +123,3 @@ def test_two_situations_sharing_the_same_months_count_each_month_once() -> None:
 
     assert figure(sheet, "62") == D("6")
     assert figure(sheet, "98") == D("383.00")
-
-
-def test_line_50_yes_with_no_month_checked_counts_no_month() -> None:
-    sheet = schedule_k("70000", (LINE_50,), ())
-
-    assert figure(sheet, "62") == D("0")
-    assert figure(sheet, "98") == D("755.00")

@@ -1,11 +1,14 @@
 """Schedule K (2025) box 62, the months checked in the year, as the real parts wire it.
 
 Form text (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 1): "Add boxes 60 and
-61. = 62". Box 62 is the greater of boxes 60 and 61 added (`core/sum`, each box the count of the
-months checked in its half) and the 12 months a checked line 59 enters. Guide TP-1.G-V (2025-12),
+61. = 62". The months before the check are the greater of boxes 60 and 61 added (`core/sum`, each
+box the count of the months checked in its half) and the 12 months a checked line 59 enters; box 62
+is those months once the situations and months are found to agree (see
+`test_schedule_k_months_and_situations_check.py`). Guide TP-1.G-V (2025-12),
 "Other situations (lines 59 and 73 of Schedule K)": "Enter '12' on line 62 or 76 of Schedule K, as
 applicable" (the 12 is the printed 12 of line 85). The months are hand-counted, not printed, and do
-not depend on the salary. The real form declaration is checked on its own: it exports box 62.
+not depend on the salary. The real form declaration is checked on its own: it exports box 62
+and not the ten answers of lines 50 to 59.
 
 The real month input part, line 59 and the parts of boxes 60, 61 and 62 are composed under a
 test-local header and form declaration over the Quebec package list of `support.py`.
@@ -31,6 +34,7 @@ D = Decimal
 LINE_PART = QUEBEC_PARTS / "tp1_schedule_k_box_62.yaml"
 FORM_DECLARATION = QUEBEC_PARTS / "tp1_schedule_k.yaml"
 BOX_62 = "ca-qc/schedule_k_months_total_box_62"
+MONTHS_BEFORE_CHECK = "ca-qc/schedule_k_months_before_check_box_62"
 
 
 def _box_62(
@@ -65,14 +69,15 @@ def test_a_month_answer_of_2_is_refused_before_box_62(take_home_service: TakeHom
         _box_62(take_home_service, {"august": 2})
 
 
-def test_the_parts_are_the_sum_of_boxes_60_and_61_the_line_59_months_and_their_greater() -> None:
+def test_the_parts_are_the_sum_the_line_59_months_the_greater_the_check_and_the_box() -> None:
+    names = (
+        "tp1_schedule_k_box_62_months_checked.yaml",
+        "tp1_schedule_k_line_59_months.yaml",
+        "tp1_schedule_k_box_62_months_entered.yaml",
+        "tp1_schedule_k_box_62.yaml",
+    )
     steps = {
-        name: yaml.safe_load((QUEBEC_PARTS / name).read_text(encoding="utf-8"))
-        for name in (
-            "tp1_schedule_k_box_62_months_checked.yaml",
-            "tp1_schedule_k_line_59_months.yaml",
-            "tp1_schedule_k_box_62.yaml",
-        )
+        name: yaml.safe_load((QUEBEC_PARTS / name).read_text(encoding="utf-8")) for name in names
     }
 
     for part in steps.values():
@@ -110,7 +115,7 @@ def test_the_parts_are_the_sum_of_boxes_60_and_61_the_line_59_months_and_their_g
         [
             {
                 "name": "core/greater_of",
-                "reference": "62",
+                "title": "Months checked or entered",
                 "unit": "core/months",
                 "consumes": {
                     "amounts": [
@@ -118,24 +123,41 @@ def test_the_parts_are_the_sum_of_boxes_60_and_61_the_line_59_months_and_their_g
                         "ca-qc/schedule_k_other_situations_months_line_59",
                     ]
                 },
+                "produces": {"output": MONTHS_BEFORE_CHECK},
+            }
+        ],
+        [
+            {
+                "name": "core/times_count",
+                "reference": "62",
+                "unit": "core/months",
+                "params": {"rounding": "ca-qc/cent_rounding"},
+                "consumes": {
+                    "amount": MONTHS_BEFORE_CHECK,
+                    "count": "ca-qc/schedule_k_months_and_situations_agree_checked",
+                },
                 "produces": {"output": BOX_62},
             }
         ],
     ]
 
 
-def test_the_form_declaration_exports_box_62() -> None:
+def test_the_form_declaration_exports_box_62_and_not_the_ten_answers() -> None:
     declaration = yaml.safe_load(FORM_DECLARATION.read_text(encoding="utf-8"))
+    exports = declaration["form"]["exports"]
 
     assert declaration["form"]["name"] == FORM_NAME
     assert declaration["form"]["required"] is True
-    assert BOX_62 in declaration["form"]["exports"]
+    assert BOX_62 in exports
+    # The ten checked answers are read inside the form by the months check, not exported.
+    assert [name for name in exports if "_checked_line_" in name] == []
 
 
 @pytest.mark.parametrize(
     "identifier",
     [
         BOX_62,
+        MONTHS_BEFORE_CHECK,
         "ca-qc/schedule_k_months_checked_boxes_60_61",
         "ca-qc/schedule_k_other_situations_months_line_59",
     ],
