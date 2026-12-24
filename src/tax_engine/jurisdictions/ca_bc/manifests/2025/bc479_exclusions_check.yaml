@@ -5,7 +5,7 @@ form:
   name: ca-bc/bc479
 capabilities:
   - name: ca/yes_or_no_count
-    title: "Confined to a prison or similar institution for more than six months"
+    title: "Confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
     consumes:
       count: ca-bc/bc479_confined_to_prison_over_six_months
     blank:

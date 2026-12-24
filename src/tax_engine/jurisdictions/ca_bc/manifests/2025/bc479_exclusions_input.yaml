@@ -1,6 +1,6 @@
 # Form BC479 (2025) lines 9, 10 and 44: the printed conditions that bar a credit, from the British Columbia Tax Information for 2025
 # (CRA 5010-PC), sections "Sales tax credit" and "British Columbia renter's tax credit". Six optional yes or no answers, 1 for yes,
-# a blank read as 0: confined to a prison or similar institution for more than six months, a return for a person who died, a
+# a blank read as 0: confined to a prison or similar institution at the end of the year and for more than six months in total for the year, a return for a person who died, a
 # bankruptcy return and not a resident on December 31 (each printed for both credits and answered once), exempt from income tax
 # (sales tax credit only) and employee of a foreign country or family member or servant of one (renter's tax credit only). Not
 # lines of the form.
@@ -8,10 +8,10 @@ form:
   name: ca-bc/bc479
 inputs:
   - name: ca-bc/bc479_confined_to_prison_over_six_months
-    title: "Confined to a prison or similar institution for more than six months (1 for yes, 0 for no)"
+    title: "Confined to a prison or similar institution at the end of the year and for more than six months in total for the year (1 for yes, 0 for no)"
     required: false
     default: null
-    basis: "BC guide 5010-PC: confined to a prison or similar institution for more than six months"
+    basis: "BC guide 5010-PC: confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
   - name: ca-bc/bc479_return_of_a_person_who_died
     title: "Return of a person who died in 2025 (1 for yes, 0 for no)"
     required: false

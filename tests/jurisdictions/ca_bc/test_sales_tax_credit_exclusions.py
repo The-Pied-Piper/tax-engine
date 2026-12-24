@@ -45,7 +45,10 @@ SOURCE = YamlParameterSource(
 FAMILY = "ca-bc/sales_tax_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt"
 TEXTS = (
-    "Confined to a prison or similar institution for more than six months",
+    (
+        "Confined to a prison or similar institution at the end of the year and for more than six "
+        "months in total for the year"
+    ),
     "Return of a person who died in 2025",
     "Pre-bankruptcy return or in-bankruptcy return",
     "Not a resident of British Columbia on December 31",

@@ -146,7 +146,10 @@ def test_the_answers_and_the_counts_are_registered_non_negative_count_kinds(name
 def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None:
     part = yaml.safe_load((BC_PARTS / "bc479_exclusions_check.yaml").read_text(encoding="utf-8"))
     titles = (
-        "Confined to a prison or similar institution for more than six months",
+        (
+            "Confined to a prison or similar institution at the end of the year and for more "
+            "than six months in total for the year"
+        ),
         "Return of a person who died in 2025",
         "Pre-bankruptcy return or in-bankruptcy return",
         "Not a resident of British Columbia on December 31",
