@@ -46,13 +46,43 @@ def _load(name: str) -> dict[str, Any]:
     return part
 
 
+PLAIN_TITLES = {
+    "14": ("Number of disability claims", "disability_claims"),
+    "15": ("Number of disabled dependants", "disabled_dependants"),
+    "16": ("Number of dependent children", "dependent_children"),
+}
+
+
 @pytest.mark.parametrize("line", LINES)
-def test_the_product_is_one_times_count_step_on_the_form(line: str) -> None:
+def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -> None:
     number, amount, out = LINES[line]
+    title, stem = PLAIN_TITLES[line]
+    after_assistance = f"ca-mb/mb479_{stem}_after_social_assistance_line_{line}"
+    counted = f"ca-mb/mb479_{stem}_counted_line_{line}"
 
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
         "capabilities": [
+            {
+                "name": "core/subtract_counts_not_below_zero",
+                "title": f"{title} less those on social assistance",
+                "consumes": {
+                    "count": f"ca-mb/mb479_{number}_line_{line}",
+                    "less": f"ca-mb/mb479_{stem}_social_assistance_line_{line}",
+                },
+                "blank": {"less": "0"},
+                "produces": {"output": after_assistance},
+            },
+            {
+                "name": "core/subtract_counts_not_below_zero",
+                "title": f"{title} less those confined to a prison or a similar institution",
+                "consumes": {
+                    "count": after_assistance,
+                    "less": f"ca-mb/mb479_{stem}_confined_line_{line}",
+                },
+                "blank": {"less": "0"},
+                "produces": {"output": counted},
+            },
             {
                 "name": "core/times_count",
                 "reference": f"{line} box B",
@@ -60,10 +90,10 @@ def test_the_product_is_one_times_count_step_on_the_form(line: str) -> None:
                 "params": {"rounding": "ca-mb/cent_rounding"},
                 "consumes": {
                     "amount": f"ca-mb/{amount}",
-                    "count": f"ca-mb/mb479_{number}_line_{line}",
+                    "count": counted,
                 },
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
-            }
+            },
         ],
     }
 

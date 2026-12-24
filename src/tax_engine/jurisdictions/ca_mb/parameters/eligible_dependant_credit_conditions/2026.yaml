@@ -6,8 +6,11 @@
 # for an eligible dependant on line 58160 of your Form MB428." The condition is that the amount
 # on MB428 line 16 (line 58160) is above 0 (amount 1) and, as the guide adds ("You cannot claim this
 # credit if you are claiming the basic credit for a spouse or common-law partner on line 9"), that
-# line 9 is 0 (amount 2). The count is 1 when it applies, else 0;
-# nothing is rounded.
+# line 9 is 0 (amount 2). Guide 5007-PC ("You had dependants in 2025") adds: "You cannot claim the personal tax
+# credit for a dependant who: received social assistance payments in 2025 (other than your spouse or common-law
+# partner) / was confined to a prison or a similar institution at the end of the year for six months or more
+# during the year"; each answer is a count (1 for yes) that must be 0 (counts 1 and 2). The count is 1 when
+# it applies, else 0; nothing is rounded.
 family: ca-mb/eligible_dependant_credit_conditions
 tax_year: 2026
 kind: conditions
@@ -23,3 +26,7 @@ conditions:
           - {reads: amount, position: "1", relation: more_than, than: "0"}
       - tests:
           - {reads: amount, position: "2", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}

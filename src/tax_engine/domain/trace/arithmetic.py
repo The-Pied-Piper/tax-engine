@@ -31,6 +31,7 @@ __all__ = [
     "SignChosenDifferenceLine",
     "SubtractedLine",
     "SubtractedNotBelowZeroLine",
+    "SubtractedCountsNotBelowZeroLine",
     "CreditAmountLine",
     "CappedAmountLine",
     "LesserOfLine",
@@ -300,6 +301,33 @@ class SubtractedNotBelowZeroLine(TraceLine):
     def amount(self) -> Decimal:
         """The floored result."""
         return self.result
+
+    @property
+    def label(self) -> str | None:
+        """The label of the figure this line is about."""
+        return self.output.label
+
+
+@dataclass(frozen=True)
+class SubtractedCountsNotBelowZeroLine(TraceLine):
+    """`output` = `minuend` less `subtrahend` (each a count kind with its count), not below zero:
+    `result` is the difference, or 0 when it is not above zero.
+
+    The counts version of `SubtractedNotBelowZeroLine`; whole numbers are exact, so nothing is
+    rounded.
+    """
+
+    output: ArtifactKind[int]
+    minuend: ArtifactKind[int]
+    minuend_count: int
+    subtrahend: ArtifactKind[int]
+    subtrahend_count: int
+    result: int
+
+    @property
+    def amount(self) -> Decimal:
+        """The floored result."""
+        return Decimal(self.result)
 
     @property
     def label(self) -> str | None:

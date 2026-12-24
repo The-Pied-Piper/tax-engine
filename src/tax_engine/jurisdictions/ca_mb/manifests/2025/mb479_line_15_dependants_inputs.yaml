@@ -1,0 +1,21 @@
+# MB479 (2025) line 15's two optional answers for the disabled dependants (box A).
+# Manitoba guide 5007-PC (Form MB479, Personal tax credit, "You had dependants in 2025"): "You cannot claim the
+# personal tax credit for a dependant who: received social assistance payments in 2025 (other than your spouse
+# or common-law partner) / was confined to a prison or a similar institution at the end of the year for six
+# months or more during the year". One input for each bullet, in the guide's order, each the count of the box A
+# figure that are such dependants: 0 or blank for none. A dependant who is both is counted in the
+# social assistance answer only. A request that leaves one out is read as blank, and the line 15 steps read
+# that blank as 0.
+form:
+  name: ca-mb/mb479
+inputs:
+  - name: ca-mb/mb479_disabled_dependants_social_assistance_line_15
+    title: "How many of those disabled dependants received social assistance payments in 2025 (other than your spouse or common-law partner) (0 if none)"
+    required: false
+    default: null
+    basis: 'You cannot claim the personal tax credit for a dependant who: received social assistance payments in 2025 (other than your spouse or common-law partner)'
+  - name: ca-mb/mb479_disabled_dependants_confined_line_15
+    title: "How many of those disabled dependants was confined to a prison or a similar institution at the end of the year for six months or more during the year (0 if none; do not count again one counted in the answer above)"
+    required: false
+    default: null
+    basis: 'You cannot claim the personal tax credit for a dependant who: was confined to a prison or a similar institution at the end of the year for six months or more during the year'

@@ -1382,6 +1382,129 @@ MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
 """Dependent children credit, MB479 line 16 box B "Number of dependent children Line 60999
 multiplied by $26 =": the number in box A times $26, rounded to the cent; line 17 adds it."""
 
+MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13 = CountKind.declare(
+    CATALOG, "mb479_dependant_social_assistance_line_13", non_negative=True
+)
+"""Dependant on social assistance, MB479 line 13, guide 5007-PC "Individuals who qualify" "You had
+dependants in 2025" "You cannot claim the personal tax credit for a dependant who": "received
+social assistance payments in 2025 (other than your spouse or common-law partner)": the filer's
+answer for the dependant claimed on line 58160, 1 for yes and 0 for no, an optional input; read
+as blank when left out."""
+
+MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13_CHECKED = CountKind.declare(
+    CATALOG, "mb479_dependant_social_assistance_line_13_checked", non_negative=True
+)
+"""Dependant on social assistance, checked, MB479 line 13: the answer with a blank read as 0,
+refused above 1."""
+
+MB479_DEPENDANT_CONFINED_LINE_13 = CountKind.declare(
+    CATALOG, "mb479_dependant_confined_line_13", non_negative=True
+)
+"""Dependant confined to a prison or a similar institution, MB479 line 13, guide 5007-PC
+"Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax credit
+for a dependant who": "was confined to a prison or a similar institution at the end of the year
+for six months or more during the year": the filer's answer for the dependant claimed on line
+58160, 1 for yes and 0 for no, an optional input; read as blank when left out."""
+
+MB479_DEPENDANT_CONFINED_LINE_13_CHECKED = CountKind.declare(
+    CATALOG, "mb479_dependant_confined_line_13_checked", non_negative=True
+)
+"""Dependant confined to a prison or a similar institution, checked, MB479 line 13: the answer with
+a blank read as 0, refused above 1."""
+
+MB479_DISABILITY_CLAIMS_SOCIAL_ASSISTANCE_LINE_14 = CountKind.declare(
+    CATALOG, "mb479_disability_claims_social_assistance_line_14", non_negative=True
+)
+"""Number of disability claims on social assistance, MB479 line 14, guide 5007-PC "Individuals who
+qualify" "You had dependants in 2025" "You cannot claim the personal tax credit for a dependant
+who": "received social assistance payments in 2025 (other than your spouse or common-law
+partner)": the number of the disability claims in box A for a dependant who did, as the filer
+gives it, an optional input; read as blank when left out."""
+
+MB479_DISABILITY_CLAIMS_AFTER_SOCIAL_ASSISTANCE_LINE_14 = CountKind.declare(
+    CATALOG, "mb479_disability_claims_after_social_assistance_line_14", non_negative=True
+)
+"""Number of disability claims, MB479 line 14, after taking off those on social assistance: box A
+less that answer, not below 0. Not a printed line."""
+
+MB479_DISABILITY_CLAIMS_CONFINED_LINE_14 = CountKind.declare(
+    CATALOG, "mb479_disability_claims_confined_line_14", non_negative=True
+)
+"""Number of disability claims confined to a prison or a similar institution, MB479 line 14, guide
+5007-PC "Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax
+credit for a dependant who": "was confined to a prison or a similar institution at the end of the
+year for six months or more during the year": the number of the disability claims in box A for a
+dependant who was, as the filer gives it, an optional input; read as blank when left out. Count a
+dependant who is also on social assistance in the answer above only."""
+
+MB479_DISABILITY_CLAIMS_COUNTED_LINE_14 = CountKind.declare(
+    CATALOG, "mb479_disability_claims_counted_line_14", non_negative=True
+)
+"""Number of disability claims counted, MB479 line 14: the number after social assistance less those
+confined, not below 0, which box B multiplies. Not a printed line."""
+
+MB479_DISABLED_DEPENDANTS_SOCIAL_ASSISTANCE_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_social_assistance_line_15", non_negative=True
+)
+"""Number of disabled dependants on social assistance, MB479 line 15, guide 5007-PC "Individuals who
+qualify" "You had dependants in 2025" "You cannot claim the personal tax credit for a dependant
+who": "received social assistance payments in 2025 (other than your spouse or common-law
+partner)": the number of the disabled dependants in box A of dependants who did, as the filer
+gives it, an optional input; read as blank when left out."""
+
+MB479_DISABLED_DEPENDANTS_AFTER_SOCIAL_ASSISTANCE_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_after_social_assistance_line_15", non_negative=True
+)
+"""Number of disabled dependants, MB479 line 15, after taking off those on social assistance: box A
+less that answer, not below 0. Not a printed line."""
+
+MB479_DISABLED_DEPENDANTS_CONFINED_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_confined_line_15", non_negative=True
+)
+"""Number of disabled dependants confined to a prison or a similar institution, MB479 line 15, guide
+5007-PC "Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax
+credit for a dependant who": "was confined to a prison or a similar institution at the end of the
+year for six months or more during the year": the number of the disabled dependants in box A of
+dependants who was, as the filer gives it, an optional input; read as blank when left out. Count
+a dependant who is also on social assistance in the answer above only."""
+
+MB479_DISABLED_DEPENDANTS_COUNTED_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_counted_line_15", non_negative=True
+)
+"""Number of disabled dependants counted, MB479 line 15: the number after social assistance less
+those confined, not below 0, which box B multiplies. Not a printed line."""
+
+MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_social_assistance_line_16", non_negative=True
+)
+"""Number of dependent children on social assistance, MB479 line 16, guide 5007-PC "Individuals who
+qualify" "You had dependants in 2025" "You cannot claim the personal tax credit for a dependant
+who": "received social assistance payments in 2025 (other than your spouse or common-law
+partner)": the number of the dependent children in box A of dependants who did, as the filer
+gives it, an optional input; read as blank when left out."""
+
+MB479_DEPENDENT_CHILDREN_AFTER_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_after_social_assistance_line_16", non_negative=True
+)
+"""Number of dependent children, MB479 line 16, after taking off those on social assistance: box A
+less that answer, not below 0. Not a printed line."""
+
+MB479_DEPENDENT_CHILDREN_CONFINED_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_confined_line_16", non_negative=True
+)
+"""Number of dependent children confined to a prison or a similar institution, MB479 line 16, guide
+5007-PC "Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax
+credit for a dependant who": "was confined to a prison or a similar institution at the end of the
+year for six months or more during the year": the number of the dependent children in box A of
+dependants who was, as the filer gives it, an optional input; read as blank when left out. Count
+a dependant who is also on social assistance in the answer above only."""
+
+MB479_DEPENDENT_CHILDREN_COUNTED_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_counted_line_16", non_negative=True
+)
+"""Number of dependent children counted, MB479 line 16: the number after social assistance less
+those confined, not below 0, which box B multiplies. Not a printed line."""
+
 MB479_TOTAL_CREDITS_LINE_17 = AmountKind.declare(
     CATALOG, "mb479_total_credits_line_17", non_negative=True
 )

@@ -5,9 +5,34 @@
 # half-up to the cent through the jurisdiction's cent_rounding. The step is box B, the line's
 # output, which line 17 adds. The form names the boxes nothing; "box A" and "box B" are the
 # owner's naming.
+#
+# Guide 5007-PC (Form MB479, "You had dependants in 2025"): "You cannot claim the personal tax credit for a
+# dependant who: received social assistance payments in 2025 (other than your spouse or common-law partner) /
+# was confined to a prison or a similar institution at the end of the year for six months or more during the
+# year". Two optional counts (mb479_line_16_dependants_inputs.yaml, blank read as 0) say how many of box A are such
+# dependants; core/subtract_counts_not_below_zero takes each off box A in turn, and the product reads what is
+# left (not lines of the form).
 form:
   name: ca-mb/mb479
 capabilities:
+  - name: core/subtract_counts_not_below_zero
+    title: "Number of dependent children less those on social assistance"
+    consumes:
+      count: ca-mb/mb479_dependent_children_number_line_16
+      less: ca-mb/mb479_dependent_children_social_assistance_line_16
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_dependent_children_after_social_assistance_line_16
+  - name: core/subtract_counts_not_below_zero
+    title: "Number of dependent children less those confined to a prison or a similar institution"
+    consumes:
+      count: ca-mb/mb479_dependent_children_after_social_assistance_line_16
+      less: ca-mb/mb479_dependent_children_confined_line_16
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_dependent_children_counted_line_16
   - name: core/times_count
     reference: "16 box B"
     unit: ca/cad
@@ -15,6 +40,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/dependent_children_credit_amount_line_16
-      count: ca-mb/mb479_dependent_children_number_line_16
+      count: ca-mb/mb479_dependent_children_counted_line_16
     produces:
       output: ca-mb/mb479_dependent_children_credit_line_16

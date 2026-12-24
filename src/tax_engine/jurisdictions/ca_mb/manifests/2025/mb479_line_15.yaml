@@ -5,9 +5,34 @@
 # rounded half-up to the cent through ca-mb/cent_rounding. The step is box B, the line's output,
 # which line 17 adds. The form names the boxes nothing; "box A" and "box B" are the owner's
 # naming.
+#
+# Guide 5007-PC (Form MB479, "You had dependants in 2025"): "You cannot claim the personal tax credit for a
+# dependant who: received social assistance payments in 2025 (other than your spouse or common-law partner) /
+# was confined to a prison or a similar institution at the end of the year for six months or more during the
+# year". Two optional counts (mb479_line_15_dependants_inputs.yaml, blank read as 0) say how many of box A are such
+# dependants; core/subtract_counts_not_below_zero takes each off box A in turn, and the product reads what is
+# left (not lines of the form).
 form:
   name: ca-mb/mb479
 capabilities:
+  - name: core/subtract_counts_not_below_zero
+    title: "Number of disabled dependants less those on social assistance"
+    consumes:
+      count: ca-mb/mb479_disabled_dependants_number_line_15
+      less: ca-mb/mb479_disabled_dependants_social_assistance_line_15
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_disabled_dependants_after_social_assistance_line_15
+  - name: core/subtract_counts_not_below_zero
+    title: "Number of disabled dependants less those confined to a prison or a similar institution"
+    consumes:
+      count: ca-mb/mb479_disabled_dependants_after_social_assistance_line_15
+      less: ca-mb/mb479_disabled_dependants_confined_line_15
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_disabled_dependants_counted_line_15
   - name: core/times_count
     reference: "15 box B"
     unit: ca/cad
@@ -15,6 +40,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/disabled_dependants_credit_amount_line_15
-      count: ca-mb/mb479_disabled_dependants_number_line_15
+      count: ca-mb/mb479_disabled_dependants_counted_line_15
     produces:
       output: ca-mb/mb479_disabled_dependants_credit_line_15

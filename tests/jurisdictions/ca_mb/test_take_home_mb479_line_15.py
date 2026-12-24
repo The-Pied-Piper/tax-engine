@@ -34,7 +34,10 @@ def test_line_15(tmp_path: Path, count: str, expected: str) -> None:
         "mb479_line_15.yaml",
         {INPUT: count},
         OUTPUT,
-        extra_parts=(MB_PARTS / "mb479_line_15_amount.yaml",),
+        extra_parts=(
+            MB_PARTS / "mb479_line_15_amount.yaml",
+            MB_PARTS / "mb479_line_15_dependants_inputs.yaml",
+        ),
         form_name="ca-mb/mb479",
     )
 
