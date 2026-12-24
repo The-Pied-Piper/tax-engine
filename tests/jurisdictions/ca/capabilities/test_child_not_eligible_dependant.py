@@ -117,37 +117,34 @@ def test_no_refusal_unless_a_claimed_dependant_year_is_shared(
     counted(year, dependant_year, claimed, earlier)
 
 
-MATCH = "ChildNotEligibleDependant.*'earlier_years'"
-
-
 def test_rejects_a_count_kind_for_its_earlier_years() -> None:
-    with pytest.raises(InvalidCapabilityError, match=MATCH):
+    with pytest.raises(InvalidCapabilityError, match="ChildNotEligibleDependant.*'earlier_years'"):
         ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, YEAR, OUTPUT)  # type: ignore[arg-type]
 
 
 def test_rejects_a_plain_kind_of_record_lists_as_earlier_years() -> None:
     plain = OddKind("ex/plain_list", RecordList)
 
-    with pytest.raises(InvalidCapabilityError, match=MATCH):
+    with pytest.raises(InvalidCapabilityError, match="ChildNotEligibleDependant.*'earlier_years'"):
         ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, plain, OUTPUT)  # type: ignore[arg-type]
 
 
 def test_rejects_a_list_kind_of_an_amount_field() -> None:
     amounts = RecordListKind("ex/amounts", fields=(CLAIMED,))
 
-    with pytest.raises(InvalidCapabilityError, match=MATCH):
+    with pytest.raises(InvalidCapabilityError, match="ChildNotEligibleDependant.*'earlier_years'"):
         ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, amounts, OUTPUT)
 
 
 def test_rejects_a_list_kind_of_more_than_one_field() -> None:
     two = RecordListKind("ex/two", fields=(YEAR, DEPENDANT_YEAR))
 
-    with pytest.raises(InvalidCapabilityError, match=MATCH):
+    with pytest.raises(InvalidCapabilityError, match="ChildNotEligibleDependant.*'earlier_years'"):
         ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, two, OUTPUT)
 
 
 def test_rejects_a_list_kind_of_no_field() -> None:
     none = RecordListKind("ex/none", fields=())
 
-    with pytest.raises(InvalidCapabilityError, match=MATCH):
+    with pytest.raises(InvalidCapabilityError, match="ChildNotEligibleDependant.*'earlier_years'"):
         ChildNotEligibleDependant(YEAR, DEPENDANT_YEAR, CLAIMED, none, OUTPUT)
