@@ -9,8 +9,8 @@ British Columbia on December 31, 2025"; the shared partner answer also counts a 
 during the year (the form says "on December 31"). The answers, in order: partner not a resident on
 December 31, partner died, then the count of `ca-bc/sales_tax_credit_exclusions` (position 3, a
 count read as barred when it is 0), then the partner incarcerated and the partner exempted from
-income tax (the words of the guide's $21,750 partner bullet, which bar line 10 only). A partner who was confined or exempt at the end of the year
-bars the sales tax credit, so it bars this count too.
+income tax (the words of the guide's $21,750 partner bullet, which bar line 10 only). A partner who
+was confined or exempt at the end of the year bars the sales tax credit, so it bars this count too.
 
 The count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
 """
