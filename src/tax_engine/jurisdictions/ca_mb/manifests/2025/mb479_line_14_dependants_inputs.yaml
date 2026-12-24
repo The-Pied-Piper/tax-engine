@@ -3,7 +3,8 @@
 # personal tax credit for a dependant who: received social assistance payments in 2025 (other than your spouse
 # or common-law partner) / was confined to a prison or a similar institution at the end of the year for six
 # months or more during the year". One input for each bullet, in the guide's order, each the count of the box A
-# figure that are such dependants (the disability claims made for such a dependant): 0 or blank for none. A dependant who is both is counted in the
+# figure that are such dependants (the disability claims made for such a dependant): 0 or blank for
+# none. A dependant who is both is counted in the
 # social assistance answer only. A request that leaves one out is read as blank, and the line 14 steps read
 # that blank as 0.
 form:

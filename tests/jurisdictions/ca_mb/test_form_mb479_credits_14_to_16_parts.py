@@ -64,7 +64,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
         "form": FORM,
         "capabilities": [
             {
-                "name": "core/subtract_counts_not_below_zero",
+                "name": "core/subtract_counts",
                 "title": f"{title} less those on social assistance",
                 "consumes": {
                     "count": f"ca-mb/mb479_{number}_line_{line}",
@@ -74,7 +74,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
                 "produces": {"output": after_assistance},
             },
             {
-                "name": "core/subtract_counts_not_below_zero",
+                "name": "core/subtract_counts",
                 "title": f"{title} less those confined to a prison or a similar institution",
                 "consumes": {
                     "count": after_assistance,

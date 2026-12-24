@@ -1425,7 +1425,7 @@ MB479_DISABILITY_CLAIMS_AFTER_SOCIAL_ASSISTANCE_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_after_social_assistance_line_14", non_negative=True
 )
 """Number of disability claims, MB479 line 14, after taking off those on social assistance: box A
-less that answer, not below 0. Not a printed line."""
+less that answer. Not a printed line."""
 
 MB479_DISABILITY_CLAIMS_CONFINED_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_confined_line_14", non_negative=True
@@ -1441,7 +1441,7 @@ MB479_DISABILITY_CLAIMS_COUNTED_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_counted_line_14", non_negative=True
 )
 """Number of disability claims counted, MB479 line 14: the number after social assistance less those
-confined, not below 0, which box B multiplies. Not a printed line."""
+confined, which box B multiplies. Not a printed line."""
 
 MB479_DISABLED_DEPENDANTS_SOCIAL_ASSISTANCE_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_social_assistance_line_15", non_negative=True
@@ -1456,7 +1456,7 @@ MB479_DISABLED_DEPENDANTS_AFTER_SOCIAL_ASSISTANCE_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_after_social_assistance_line_15", non_negative=True
 )
 """Number of disabled dependants, MB479 line 15, after taking off those on social assistance: box A
-less that answer, not below 0. Not a printed line."""
+less that answer. Not a printed line."""
 
 MB479_DISABLED_DEPENDANTS_CONFINED_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_confined_line_15", non_negative=True
@@ -1465,14 +1465,14 @@ MB479_DISABLED_DEPENDANTS_CONFINED_LINE_15 = CountKind.declare(
 5007-PC "Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax
 credit for a dependant who": "was confined to a prison or a similar institution at the end of the
 year for six months or more during the year": the number of the disabled dependants in box A of
-dependants who was, as the filer gives it, an optional input; read as blank when left out. Count
+dependants who were, as the filer gives it, an optional input; read as blank when left out. Count
 a dependant who is also on social assistance in the answer above only."""
 
 MB479_DISABLED_DEPENDANTS_COUNTED_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_counted_line_15", non_negative=True
 )
 """Number of disabled dependants counted, MB479 line 15: the number after social assistance less
-those confined, not below 0, which box B multiplies. Not a printed line."""
+those confined, which box B multiplies. Not a printed line."""
 
 MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_social_assistance_line_16", non_negative=True
@@ -1487,7 +1487,7 @@ MB479_DEPENDENT_CHILDREN_AFTER_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_after_social_assistance_line_16", non_negative=True
 )
 """Number of dependent children, MB479 line 16, after taking off those on social assistance: box A
-less that answer, not below 0. Not a printed line."""
+less that answer. Not a printed line."""
 
 MB479_DEPENDENT_CHILDREN_CONFINED_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_confined_line_16", non_negative=True
@@ -1496,14 +1496,14 @@ MB479_DEPENDENT_CHILDREN_CONFINED_LINE_16 = CountKind.declare(
 5007-PC "Individuals who qualify" "You had dependants in 2025" "You cannot claim the personal tax
 credit for a dependant who": "was confined to a prison or a similar institution at the end of the
 year for six months or more during the year": the number of the dependent children in box A of
-dependants who was, as the filer gives it, an optional input; read as blank when left out. Count
+dependants who were, as the filer gives it, an optional input; read as blank when left out. Count
 a dependant who is also on social assistance in the answer above only."""
 
 MB479_DEPENDENT_CHILDREN_COUNTED_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_counted_line_16", non_negative=True
 )
 """Number of dependent children counted, MB479 line 16: the number after social assistance less
-those confined, not below 0, which box B multiplies. Not a printed line."""
+those confined, which box B multiplies. Not a printed line."""
 
 MB479_TOTAL_CREDITS_LINE_17 = AmountKind.declare(
     CATALOG, "mb479_total_credits_line_17", non_negative=True
@@ -1710,14 +1710,14 @@ MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
     CATALOG, "mb479_homeowners_credit_before_age_check", non_negative=True
 )
 """Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
-(if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
+(if negative, enter "0")": line 26 less the advance of line 21, to the cent."""
 
 MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
 )
 """Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
-read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
+read as 0), rounded to the cent, and 0 when under 16 at the end of the year."""
 
 MB479_RENT_PAID_LINE_30 = AmountKind.declare(CATALOG, "mb479_rent_paid_line_30", non_negative=True)
 """Rent paid, MB479 line 30 "Line 30 and line 61165: Rent paid (total of column B above)": the
@@ -1840,13 +1840,13 @@ MB479_SCHOOL_TAXES_OVER_CREDIT_BEFORE_MAXIMUM_LINE_44 = AmountKind.declare(
 )
 """School taxes over the homeowners credit before its maximum, MB479 line 44 "Line 42 minus line 43
 (if negative, enter "0") (maximum $235) =" before the maximum: line 42 (a copy of line 22) less
-line 43 (a copy of line 26), not below 0, to the cent."""
+line 43 (a copy of line 26), to the cent."""
 
 MB479_SCHOOL_TAXES_OVER_CREDIT_LINE_44 = AmountKind.declare(
     CATALOG, "mb479_school_taxes_over_credit_line_44", non_negative=True
 )
 """School taxes over the homeowners credit, MB479 line 44 "Line 44: Line 42 minus line 43 (if
-negative, enter "0") (maximum $235) =": line 42 minus line 43, not below 0, then at most the printed
+negative, enter "0") (maximum $235) =": line 42 minus line 43, then at most the printed
 maximum of $235, claimed at the maximum and not refused above it."""
 
 MB479_SENIORS_REBATE_BASE_AMOUNT_LINE_46 = AmountKind.declare(
@@ -1859,7 +1859,7 @@ MB479_SENIORS_REBATE_INCOME_OVER_BASE_LINE_47 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_over_base_line_47", non_negative=True
 )
 """Family income over the base amount, MB479 line 47 "Line 47: Line 45 minus line 46 (if negative,
-enter "0") =": line 45 (a copy of line 6) minus line 46, not below 0, rounded to the cent."""
+enter "0") =": line 45 (a copy of line 6) minus line 46, rounded to the cent."""
 
 MB479_SENIORS_REBATE_INCOME_REDUCTION_LINE_49 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_reduction_line_49", non_negative=True
@@ -1871,7 +1871,7 @@ MB479_SENIORS_REBATE_BEFORE_DAYS_LINE_50 = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_before_days_line_50", non_negative=True
 )
 """Seniors school tax rebate before the days at address, MB479 line 50 "Line 50: Line 44 minus line
-49 (if negative, enter "0") =": line 44 minus line 49, not below 0, rounded to the cent."""
+49 (if negative, enter "0") =": line 44 minus line 49, rounded to the cent."""
 
 MB479_SENIORS_REBATE_INCOME_LIMIT = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_limit", non_negative=True
@@ -1884,7 +1884,7 @@ MB479_SENIORS_REBATE_INCOME_UNDER_LIMIT = AmountKind.declare(
     CATALOG, "mb479_seniors_rebate_income_under_limit", non_negative=True
 )
 """Family income limit less family income, MB479 page 4 "Your family income (line 6) is less than
-$63,500": the limit minus line 6, not below 0, rounded to the cent; 0.00 when family income is not
+$63,500": the limit minus line 6, rounded to the cent; 0.00 when family income is not
 less than the limit."""
 
 MB479_SENIORS_REBATE_INCOME_GATE = AmountKind.declare(

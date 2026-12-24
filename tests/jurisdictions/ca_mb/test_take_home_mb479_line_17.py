@@ -202,7 +202,7 @@ def test_line_17_adds_each_input_alone_to_the_basic_credit(
         (BOX_14, "3", "disability_claims_social_assistance_line_14", "1", "421.00"),
         (BOX_14, "3", "disability_claims_confined_line_14", "3", "195.00"),
         (BOX_15, "2", "disabled_dependants_social_assistance_line_15", "1", "257.00"),
-        (BOX_15, "2", "disabled_dependants_confined_line_15", "5", "195.00"),
+        (BOX_15, "2", "disabled_dependants_confined_line_15", "2", "195.00"),
         (BOX_16, "4", "dependent_children_social_assistance_line_16", "1", "273.00"),
         (BOX_16, "4", "dependent_children_confined_line_16", "2", "247.00"),
     ],

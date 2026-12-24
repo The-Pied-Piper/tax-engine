@@ -31,7 +31,7 @@ __all__ = [
     "SignChosenDifferenceLine",
     "SubtractedLine",
     "SubtractedNotBelowZeroLine",
-    "SubtractedCountsNotBelowZeroLine",
+    "SubtractedCountsLine",
     "CreditAmountLine",
     "CappedAmountLine",
     "LesserOfLine",
@@ -309,12 +309,11 @@ class SubtractedNotBelowZeroLine(TraceLine):
 
 
 @dataclass(frozen=True)
-class SubtractedCountsNotBelowZeroLine(TraceLine):
-    """`output` = `minuend` less `subtrahend` (each a count kind with its count), not below zero:
-    `result` is the difference, or 0 when it is not above zero.
+class SubtractedCountsLine(TraceLine):
+    """`output` = `minuend` less `subtrahend` (each a count kind with its count): `result` is the
+    difference.
 
-    The counts version of `SubtractedNotBelowZeroLine`; whole numbers are exact, so nothing is
-    rounded.
+    The counts version of `SubtractedLine`; whole numbers are exact, so nothing is rounded.
     """
 
     output: ArtifactKind[int]
@@ -326,7 +325,7 @@ class SubtractedCountsNotBelowZeroLine(TraceLine):
 
     @property
     def amount(self) -> Decimal:
-        """The floored result."""
+        """The difference."""
         return Decimal(self.result)
 
     @property
