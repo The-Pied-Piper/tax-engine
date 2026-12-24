@@ -20,6 +20,7 @@ from pathlib import Path
 
 import pytest
 
+from tax_engine.domain.errors import ValidationError
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 
 D = Decimal
@@ -55,6 +56,7 @@ def test_the_dependant_check_is_one_step_of_the_column() -> None:
                     "year": "ca/child_birth_year",
                     "dependant_year": DEPENDANT_YEAR,
                     "claimed": CLAIMED,
+                    "earlier_years": "ca-ns/young_children_chart.child_birth_year",
                 },
                 "blank": {"dependant_year": "compute", "claimed": "compute"},
                 "produces": {"output": "ca-ns/young_child_not_eligible_dependant"},
@@ -105,3 +107,23 @@ def test_the_child_born_in_the_dependants_year_gives_no_months_and_no_amount(
 ) -> None:
     assert s.line(tmp_path, "40000", s.LINE_58229, given=given, born=born) == D(line_58229)
     assert s.line(tmp_path, "40000", s.LINE_18, given=given, born=born) == D(line_18)
+
+
+def test_two_children_born_in_the_dependants_year_with_line_58160_claimed_are_refused(
+    tmp_path: Path,
+) -> None:
+    given = {DEPENDANT_YEAR: "2022", NET_INCOME: "0"}
+    with pytest.raises(
+        ValidationError,
+        match="ca/eligible_dependant_birth_year 2022 is the year of birth of more than one child",
+    ):
+        s.line(tmp_path, "40000", s.LINE_58229, given=given, born=(MARCH_2022, (2022, 8, 1)))
+
+
+def test_two_children_born_in_the_named_year_are_not_refused_without_a_claim(
+    tmp_path: Path,
+) -> None:
+    given = {DEPENDANT_YEAR: "2022"}
+    born = (MARCH_2022, (2022, 8, 1))
+
+    assert s.line(tmp_path, "40000", s.LINE_58229, given=given, born=born) == D("24")
