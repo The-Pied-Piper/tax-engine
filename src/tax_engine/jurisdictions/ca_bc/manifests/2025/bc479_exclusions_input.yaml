@@ -15,7 +15,7 @@ inputs:
     default: null
     basis: "BC guide 5010-PC: confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
   - name: ca-bc/bc479_return_of_a_person_who_died
-    title: "Return of a person who died in 2025 (1 for yes, 0 for no)"
+    title: "Return of a person who died during the year (1 for yes, 0 for no)"
     required: false
     default: null
     basis: "BC guide 5010-PC: return of a person who died in 2025"
