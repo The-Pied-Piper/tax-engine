@@ -5,16 +5,20 @@
 # (`ca-qc/schedule_k_premium_income_line_48`), the income used to calculate the premium, which
 # Part C reads; line 83 (`ca-qc/schedule_k_column_premium_line_83`), the premium from Part C
 # capped at the printed maximum, which the lines after it read (line 84 is a pure copy of it, so
-# it has no step); and line 98 (`ca-qc/schedule_k_premium_payable_line_98`), the premium payable,
+# it has no step, and it is not exported); and line 98 (`ca-qc/schedule_k_premium_payable_line_98`), the premium payable,
 # which TP-1 line 447 carries. The months of the year (`ca-qc/schedule_k_months_in_year_line_85`, the printed 12
 # of line 85) are exported with box 62 for the return summary's marginal rate, which scales the premium
 # rate by the months not checked, and the sum of lines 81 and 82 (`ca-qc/schedule_k_column_premium_before_maximum`),
-# which the summary compares with line 83 to see whether the printed maximum applies. Lines 93 and 96 (`ca-qc/schedule_k_spouse_premium_after_months_line_93`,
+# and line 83's printed maximum (`ca-qc/schedule_k_maximum_premium_line_83`), which the summary
+# compares with that sum to see whether a further dollar still raises line 83. Lines 93 and 96 (`ca-qc/schedule_k_spouse_premium_after_months_line_93`,
 # `ca-qc/schedule_k_spouse_premium_remaining_line_96`) and the count of whether line 97 applies
 # (`ca-qc/schedule_k_pays_spouse_premium_line_97`) are exported for the return summary's marginal
 # rate, as lines 80, 86 and 89 are for the filer's own premium. The ten checked answers of lines 50
 # to 59 are not exported: the "Situations and months checked agree" step reads them inside the form
-# (`tp1_schedule_k_months_and_situations_agree.yaml`).
+# (`tp1_schedule_k_months_and_situations_agree.yaml`), as the spouse's step reads lines 64 to 73
+# (`tp1_schedule_k_spouse_months_and_situations_agree.yaml`). The spouse's months (box 76) are exported
+# for the return summary's marginal rate, which scales the spouse's premium rate by the months not
+# checked.
 form:
   name: ca-qc/tp1_schedule_k
   title: "Schedule K: Premium Payable Under the Québec Prescription Drug Insurance Plan"
@@ -27,7 +31,8 @@ form:
     - ca-qc/schedule_k_column_rate_line_80
     - ca-qc/schedule_k_premium_after_months_line_86
     - ca-qc/schedule_k_premium_remaining_line_89
-    - ca-qc/schedule_k_column_premium_line_83
+    - ca-qc/schedule_k_spouse_months_total_box_76
+    - ca-qc/schedule_k_maximum_premium_line_83
     - ca-qc/schedule_k_spouse_premium_after_months_line_93
     - ca-qc/schedule_k_spouse_premium_remaining_line_96
     - ca-qc/schedule_k_pays_spouse_premium_line_97

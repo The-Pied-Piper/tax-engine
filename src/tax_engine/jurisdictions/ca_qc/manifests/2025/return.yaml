@@ -44,12 +44,14 @@
 # The filer's own premium (Schedule K line 90) adds a term of the column rate (line 80) while line 48
 # is above 0, line 86 is under line 89 and above 0, scaled by the months not checked on box 62 over
 # 12 (line 85 takes the premium for the months checked off line 84) and counted only while line 83
-# is under its printed maximum (the sum of lines 81 and 82 is cut by it once line 83 is at it, and a
-# further dollar of income then changes no line).
+# is under its printed maximum (the sum of lines 81 and 82 is under it; from the sum equal to it a
+# further dollar of income changes no line).
 #
 # The spouse's premium (Schedule K line 97) adds its own term to the marginal rate when the filer
 # chose to pay it and had a spouse (`ca-qc/marginal_pays_spouse_premium_count`): the same column rate
-# and income gate as the filer's own premium, counted only while line 93 is under line 96 (the
+# and income gate as the filer's own premium, scaled by the spouse's months not checked on box 76
+# over 12 (line 92 takes the premium for the months checked off line 91), counted only while line 83
+# is under its printed maximum (as for the filer's own premium), while line 93 is under line 96 (the
 # maximum of line 94 not yet reached) and while line 93 is above 0.
 #
 # The average tax rate (`ca-qc/average_tax_rate`, no form prints it, so its steps have no title or
@@ -646,42 +648,33 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-qc/tp1_schedule_k.schedule_k_column_premium_line_83
+      records: ca-qc/tp1_schedule_k.schedule_k_maximum_premium_line_83
     produces:
-      output: ca-qc/marginal_premium_line_83
+      output: ca-qc/marginal_premium_line_83_maximum
   - name: core/subtract_not_below_zero
     unit: ca/cad
     params:
       rounding: ca-qc/exact_rounding
     consumes:
-      amount: ca-qc/marginal_premium_before_maximum
-      less: ca-qc/marginal_premium_line_83
+      amount: ca-qc/marginal_premium_line_83_maximum
+      less: ca-qc/marginal_premium_before_maximum
     produces:
-      output: ca-qc/marginal_premium_cut_by_maximum
+      output: ca-qc/marginal_premium_room_under_maximum
   - name: core/amount_by_band_rate
     unit: core/percent
     params:
       table: ca/marginal_rate_gate
     consumes:
-      base: ca-qc/marginal_premium_cut_by_maximum
+      base: ca-qc/marginal_premium_room_under_maximum
     produces:
-      output: ca-qc/marginal_premium_maximum_reached_gate
+      output: ca-qc/marginal_premium_under_maximum_gate
   - name: core/multiply_by_rate
     unit: core/percent
     params:
       rounding: ca-qc/exact_rounding
     consumes:
       base: ca-qc/marginal_premium_rate_on_income_for_months
-      rate: ca-qc/marginal_premium_maximum_reached_gate
-    produces:
-      output: ca-qc/marginal_premium_rate_on_income_at_maximum
-  - name: core/subtract
-    unit: core/percent
-    params:
-      rounding: ca-qc/exact_rounding
-    consumes:
-      amount: ca-qc/marginal_premium_rate_on_income_for_months
-      less: ca-qc/marginal_premium_rate_on_income_at_maximum
+      rate: ca-qc/marginal_premium_under_maximum_gate
     produces:
       output: ca-qc/marginal_premium_rate_on_income_below_maximum
   - name: core/multiply_by_rate
@@ -748,12 +741,46 @@ capabilities:
       base: ca-qc/marginal_spouse_premium_headroom
     produces:
       output: ca-qc/marginal_spouse_premium_maximum_gate
+  - name: core/record_total
+    unit: core/months
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_months_total_box_76
+    produces:
+      output: ca-qc/marginal_spouse_premium_months_checked
+  - name: core/subtract
+    unit: core/months
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_premium_months_in_year
+      less: ca-qc/marginal_spouse_premium_months_checked
+    produces:
+      output: ca-qc/marginal_spouse_premium_months_not_checked
+  - name: core/apply_ratio
+    unit: core/percent
+    params:
+      rounding: ca/take_home_average_rate_rounding
+    consumes:
+      amount: ca-qc/marginal_premium_rate_on_income_before_maximum
+      numerator: ca-qc/marginal_spouse_premium_months_not_checked
+      denominator: ca-qc/marginal_premium_months_in_year
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate_on_income_for_months
   - name: core/multiply_by_rate
     unit: core/percent
     params:
       rounding: ca-qc/exact_rounding
     consumes:
-      base: ca-qc/marginal_premium_rate_on_income_before_maximum
+      base: ca-qc/marginal_spouse_premium_rate_on_income_for_months
+      rate: ca-qc/marginal_premium_under_maximum_gate
+    produces:
+      output: ca-qc/marginal_spouse_premium_rate_on_income_below_maximum
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_spouse_premium_rate_on_income_below_maximum
       rate: ca-qc/marginal_spouse_premium_maximum_gate
     produces:
       output: ca-qc/marginal_spouse_premium_rate_on_income_before_payable_gate

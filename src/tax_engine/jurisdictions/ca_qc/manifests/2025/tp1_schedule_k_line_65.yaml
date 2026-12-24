@@ -1,0 +1,14 @@
+# Schedule K (2025) line 65, Part B, section 2 (Revenu Quebec TP-1.D.K-V (2025-12)): "Your spouse held a valid claim slip issued by the MESS." The answer
+# is checked through ca/yes_or_no_count, which refuses a count above 1, so the situation cannot be
+# checked twice. Mirrors line 64 (`tp1_schedule_k_line_64.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Spouse, mess claim slip, checked"
+    consumes:
+      count: ca-qc/schedule_k_spouse_mess_claim_slip_line_65
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_mess_claim_slip_checked_line_65

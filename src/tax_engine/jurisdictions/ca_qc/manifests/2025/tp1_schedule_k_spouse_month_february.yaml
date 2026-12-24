@@ -1,0 +1,16 @@
+# Schedule K (2025) Part B, section 2, Month(s): February (Revenu Quebec TP-1.D.K-V (2025-12)): "check
+# the month(s) for which the situation(s) applied to your spouse (for at least one day). Do not check
+# the same month more than once." The month is checked through ca/yes_or_no_count, which refuses a
+# count above 1, so a month cannot be checked twice. Mirrors the filer's month
+# (`tp1_schedule_k_month_february.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "February, spouse, checked"
+    consumes:
+      count: ca-qc/schedule_k_spouse_month_february
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_month_february_checked

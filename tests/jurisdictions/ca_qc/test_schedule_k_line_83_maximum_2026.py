@@ -30,9 +30,7 @@ DERIVATION_HEADER = (
 EXPECTED: dict[str, Any] = {
     "family": "ca-qc/schedule_k_line_83_maximum",
     "tax_year": 2026,
-    "kind": "amount",
-    "title": "maximum premium",
-    "unit": "ca/cad",
+    "kind": "credit",
     "sources": [
         "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C",
         "Regie de l'assurance maladie du Quebec, release of 30 June 2026 "

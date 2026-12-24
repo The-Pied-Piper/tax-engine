@@ -1,0 +1,14 @@
+# Schedule K (2025) line 69, Part B, section 2 (Revenu Quebec TP-1.D.K-V (2025-12)): "Your spouse was an Indian registered with ISC or was recognized as an Inuk by that department." The answer
+# is checked through ca/yes_or_no_count, which refuses a count above 1, so the situation cannot be
+# checked twice. Mirrors line 64 (`tp1_schedule_k_line_64.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Spouse, registered indian or inuk, checked"
+    consumes:
+      count: ca-qc/schedule_k_spouse_registered_indian_or_inuk_line_69
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_registered_indian_or_inuk_checked_line_69
