@@ -91,6 +91,11 @@ def test_2025_conditions_are_the_two_answers_and_no_spouse_and_give_0_when_any_a
         ),
     )
     assert data.values.count_when_none_applies == 1
+
+
+def test_2025_conditions_cite_the_guide_and_do_not_round() -> None:
+    data = SOURCE.get(FAMILY, 2025, CONDITIONS)
+
     assert data.sources == (GUIDE,)
     assert data.rounding == NO_ROUNDING
 
