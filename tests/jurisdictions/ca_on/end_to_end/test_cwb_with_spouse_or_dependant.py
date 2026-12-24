@@ -40,6 +40,7 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
+from tests.kinds import bundled_kinds
 
 D = Decimal
 
@@ -64,6 +65,7 @@ def _sheet(
     partner: str | None = None,
     line_38101: int | None = None,
     died_on_or_before_june_30: int | None = None,
+    failed_condition: str | None = None,
 ) -> Any:
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
@@ -77,6 +79,8 @@ def _sheet(
         artifacts.append(Artifact(CWB_ELIGIBLE_SPOUSE_LINE_38101, line_38101))
     if died_on_or_before_june_30 is not None:
         artifacts.append(Artifact(CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30, died_on_or_before_june_30))
+    if failed_condition is not None:
+        artifacts.append(Artifact(bundled_kinds().kind(failed_condition), 1))
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode(code), year, tuple(artifacts))
     )
@@ -181,3 +185,17 @@ def test_a_couple_at_20000_and_15000_gets_the_family_maximum() -> None:
     assert sheet.get(CWB_SECONDARY_EARNER_EXEMPTION).value == D("15000.00")
     assert sheet.get(CWB_REDUCTION_LINE_27).value == D("0.00")
     assert sheet.get(CWB_BENEFIT_LINE_28).value == D("2813.00")
+
+
+@pytest.mark.parametrize(
+    "condition", ["ca/cwb_partner_confined_90_days", "ca/cwb_partner_separate_and_apart_90_days"]
+)
+def test_a_partner_who_fails_a_printed_condition_takes_the_no_spouse_figures(
+    condition: str,
+) -> None:
+    sheet = _sheet("CA-ON", 2025, "20000", 1, None, None, None, None, condition)
+    line_21, line_24, line_26 = FIGURES[("CA-ON", 2025)][0]
+
+    assert sheet.get(CWB_MAXIMUM).value == line_21
+    assert sheet.get(CWB_REDUCTION_THRESHOLD).value == line_24
+    assert sheet.get(CWB_REDUCTION_RATE_LINE_26).value == line_26

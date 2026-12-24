@@ -83,6 +83,8 @@ def line_22(take_home_service: TakeHomeService, salary: str) -> Decimal:
         SPOUSE_ANSWER_PART,
         "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
         "schedule_6_partner_died_on_or_before_june_30.yaml",
+        "schedule_6_eligible_spouse_conditions_inputs.yaml",
+        "schedule_6_eligible_spouse_conditions.yaml",
         SPOUSE_PART,
         LINE_6_PART,
         LINE_17_PART,
