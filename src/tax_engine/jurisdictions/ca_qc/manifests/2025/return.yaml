@@ -629,16 +629,15 @@ capabilities:
       less: ca-qc/marginal_premium_months_checked
     produces:
       output: ca-qc/marginal_premium_months_not_checked
-  - name: core/apply_ratio
+  - name: core/multiply
     unit: core/percent
     params:
-      rounding: ca/take_home_average_rate_rounding
+      rounding: ca-qc/exact_rounding
     consumes:
-      amount: ca-qc/marginal_premium_rate_on_income_before_maximum
-      numerator: ca-qc/marginal_premium_months_not_checked
-      denominator: ca-qc/marginal_premium_months_in_year
+      multiplicand: ca-qc/marginal_premium_rate_on_income_before_maximum
+      multiplier: ca-qc/marginal_premium_months_not_checked
     produces:
-      output: ca-qc/marginal_premium_rate_on_income_for_months
+      output: ca-qc/marginal_premium_rate_on_income_times_months_not_checked
   - name: core/record_total
     unit: ca/cad
     consumes:
@@ -673,7 +672,7 @@ capabilities:
     params:
       rounding: ca-qc/exact_rounding
     consumes:
-      base: ca-qc/marginal_premium_rate_on_income_for_months
+      base: ca-qc/marginal_premium_rate_on_income_times_months_not_checked
       rate: ca-qc/marginal_premium_under_maximum_gate
     produces:
       output: ca-qc/marginal_premium_rate_on_income_below_maximum
@@ -711,7 +710,7 @@ capabilities:
       base: ca-qc/marginal_premium_rate_on_income
       rate: ca-qc/marginal_taxable_income_rate
     produces:
-      output: ca-qc/marginal_premium_rate
+      output: ca-qc/marginal_premium_rate_times_months_not_checked
   - name: core/record_total
     unit: ca/cad
     consumes:
@@ -756,22 +755,21 @@ capabilities:
       less: ca-qc/marginal_spouse_premium_months_checked
     produces:
       output: ca-qc/marginal_spouse_premium_months_not_checked
-  - name: core/apply_ratio
+  - name: core/multiply
     unit: core/percent
     params:
-      rounding: ca/take_home_average_rate_rounding
+      rounding: ca-qc/exact_rounding
     consumes:
-      amount: ca-qc/marginal_premium_rate_on_income_before_maximum
-      numerator: ca-qc/marginal_spouse_premium_months_not_checked
-      denominator: ca-qc/marginal_premium_months_in_year
+      multiplicand: ca-qc/marginal_premium_rate_on_income_before_maximum
+      multiplier: ca-qc/marginal_spouse_premium_months_not_checked
     produces:
-      output: ca-qc/marginal_spouse_premium_rate_on_income_for_months
+      output: ca-qc/marginal_spouse_premium_rate_on_income_times_months_not_checked
   - name: core/multiply_by_rate
     unit: core/percent
     params:
       rounding: ca-qc/exact_rounding
     consumes:
-      base: ca-qc/marginal_spouse_premium_rate_on_income_for_months
+      base: ca-qc/marginal_spouse_premium_rate_on_income_times_months_not_checked
       rate: ca-qc/marginal_premium_under_maximum_gate
     produces:
       output: ca-qc/marginal_spouse_premium_rate_on_income_below_maximum
@@ -823,7 +821,7 @@ capabilities:
       base: ca-qc/marginal_spouse_premium_rate_on_income
       rate: ca-qc/marginal_taxable_income_rate
     produces:
-      output: ca-qc/marginal_spouse_premium_rate
+      output: ca-qc/marginal_spouse_premium_rate_times_months_not_checked
   - name: core/sum
     unit: core/percent
     params:
@@ -837,13 +835,40 @@ capabilities:
   - name: core/sum
     unit: core/percent
     params:
-      rounding: ca/take_home_average_rate_rounding
+      rounding: ca-qc/exact_rounding
     consumes:
       parts:
         - ca-qc/marginal_federal_rate
         - ca-qc/marginal_tp1_income_tax_rate
-        - ca-qc/marginal_premium_rate
-        - ca-qc/marginal_spouse_premium_rate
         - ca-qc/marginal_contribution_rate
+    produces:
+      output: ca-qc/marginal_rate_before_premium_terms
+  - name: core/multiply
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      multiplicand: ca-qc/marginal_rate_before_premium_terms
+      multiplier: ca-qc/marginal_premium_months_in_year
+    produces:
+      output: ca-qc/marginal_rate_before_premium_terms_times_months_in_year
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      parts:
+        - ca-qc/marginal_rate_before_premium_terms_times_months_in_year
+        - ca-qc/marginal_premium_rate_times_months_not_checked
+        - ca-qc/marginal_spouse_premium_rate_times_months_not_checked
+    produces:
+      output: ca-qc/marginal_tax_rate_times_months_in_year
+  - name: core/divide
+    unit: core/percent
+    params:
+      rounding: ca/take_home_average_rate_rounding
+    consumes:
+      dividend: ca-qc/marginal_tax_rate_times_months_in_year
+      divisor: ca-qc/marginal_premium_months_in_year
     produces:
       output: ca-qc/marginal_tax_rate

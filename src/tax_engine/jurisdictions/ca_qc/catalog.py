@@ -5447,10 +5447,13 @@ MARGINAL_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
 only above a line 48 of 0, below the maximum premium and while a premium is payable (line 86 above
 0). An exact product, not printed on any form."""
 
-MARGINAL_PREMIUM_RATE = AmountKind.declare(CATALOG, "marginal_premium_rate", non_negative=True)
-"""Prescription drug insurance premium (TP-1 line 447) on a further dollar of salary: the premium
-rate on the premium income times the part of a salary dollar left in the net income. An exact
-product, not printed on any form."""
+MARGINAL_PREMIUM_RATE_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_times_months_not_checked", non_negative=True
+)
+"""Prescription drug insurance premium (TP-1 line 447) on a further dollar of salary, times the
+months not checked: the premium rate on the premium income times the part of a salary dollar left
+in the net income, times the months not checked. An exact product, twelve times the premium's share
+of the marginal rate when none is checked; not printed on any form."""
 
 MARGINAL_SPOUSE_PREMIUM_MONTHS_CHECKED = AmountKind.declare(
     CATALOG, "marginal_spouse_premium_months_checked", non_negative=True
@@ -5464,13 +5467,13 @@ MARGINAL_SPOUSE_PREMIUM_MONTHS_NOT_CHECKED = AmountKind.declare(
 """The months of the year not checked on Schedule K box 76: the months in which the spouse's premium
 is payable, so the months a further dollar of premium income is charged for."""
 
-MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_FOR_MONTHS = AmountKind.declare(
-    CATALOG, "marginal_spouse_premium_rate_on_income_for_months", non_negative=True
+MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate_on_income_times_months_not_checked", non_negative=True
 )
-"""Schedule K premium rate on a further dollar of premium income before the maximum premium, scaled
-by the spouse's months not checked over 12 (line 92 takes the premium for the months checked off
-line 91, so line 93 grows by this share). One exact fraction rounded once, as the take-home marginal
-rates are (`ca/take_home_average_rate_rounding`). Not printed on any form."""
+"""Schedule K premium rate on a further dollar of premium income before the maximum premium, times
+the spouse's months not checked (line 92 takes the premium for the months checked off line 91, so
+line 93 grows by this share once divided by the 12 months of the year). An exact product; the
+division by 12 is made once, in the marginal rate. Not printed on any form."""
 
 MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_BELOW_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_spouse_premium_rate_on_income_below_maximum", non_negative=True
@@ -5536,12 +5539,13 @@ MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
 counted only above a line 48 of 0, below the spouse's maximum premium, while a spouse's premium is
 payable (line 93 above 0) and when the filer pays it. An exact product, not printed on any form."""
 
-MARGINAL_SPOUSE_PREMIUM_RATE = AmountKind.declare(
-    CATALOG, "marginal_spouse_premium_rate", non_negative=True
+MARGINAL_SPOUSE_PREMIUM_RATE_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_spouse_premium_rate_times_months_not_checked", non_negative=True
 )
 """Spouse's prescription drug insurance premium (Schedule K line 97, carried to TP-1 line 447 by
-line 98) on a further dollar of salary: the spouse's premium rate on the premium income times the
-part of a salary dollar left in the net income. An exact product, not printed on any form."""
+line 98) on a further dollar of salary, times the spouse's months not checked: the spouse's premium
+rate on the premium income times the part of a salary dollar left in the net income, times the
+months not checked. An exact product, not printed on any form."""
 
 MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
     CATALOG, "marginal_contribution_rate", non_negative=True
@@ -5553,8 +5557,8 @@ MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negativ
 """Marginal tax rate on the take-home basis: the change in the 5005-R line 43500 income tax, the
 TP-1 line 450 income tax and contributions, the QPP (Schedule 8 lines 25, 12 and 22), the EI (T2204
 line 16) and the QPIP premium (line 91) per further dollar of salary, the sum of the federal,
-Quebec, drug insurance premium and contribution rates, on the return summary. Calculated from the
-forms' rates, not printed on any form."""
+Quebec, drug insurance premium and contribution rates, on the return summary, rounded once.
+Calculated from the forms' rates, not printed on any form."""
 
 MARGINAL_PREMIUM_RATE_ON_INCOME_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_rate_on_income_before_maximum", non_negative=True
@@ -5580,13 +5584,31 @@ MARGINAL_PREMIUM_MONTHS_NOT_CHECKED = AmountKind.declare(
 """The months of the year not checked on Schedule K box 62: the months in which a premium is
 payable, so the months a further dollar of premium income is charged for."""
 
-MARGINAL_PREMIUM_RATE_ON_INCOME_FOR_MONTHS = AmountKind.declare(
-    CATALOG, "marginal_premium_rate_on_income_for_months", non_negative=True
+MARGINAL_PREMIUM_RATE_ON_INCOME_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_premium_rate_on_income_times_months_not_checked", non_negative=True
 )
-"""Schedule K premium rate on a further dollar of premium income before the maximum premium, scaled
-by the months not checked over 12 (line 85 takes the premium for the months checked off line 84,
-so line 86 grows by this share). One exact fraction rounded once, as the take-home marginal rates
-are (`ca/take_home_average_rate_rounding`). Not printed on any form."""
+"""Schedule K premium rate on a further dollar of premium income before the maximum premium, times
+the months not checked (line 85 takes the premium for the months checked off line 84, so line 86
+grows by this share once divided by the 12 months of the year). An exact product; the division by
+12 is made once, in the marginal rate. Not printed on any form."""
+
+MARGINAL_RATE_BEFORE_PREMIUM_TERMS = AmountKind.declare(
+    CATALOG, "marginal_rate_before_premium_terms", non_negative=True
+)
+"""The federal, Quebec income tax and contribution rates on a further dollar of salary, before the
+drug insurance premium terms. An exact sum, not printed on any form."""
+
+MARGINAL_RATE_BEFORE_PREMIUM_TERMS_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
+    CATALOG, "marginal_rate_before_premium_terms_times_months_in_year", non_negative=True
+)
+"""The rates before the premium terms times the 12 months of the year, so they add to the premium
+terms, which are times the months not checked. An exact product, not printed on any form."""
+
+MARGINAL_TAX_RATE_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
+    CATALOG, "marginal_tax_rate_times_months_in_year", non_negative=True
+)
+"""The marginal tax rate times the 12 months of the year, before the one division by 12 that rounds
+it. An exact sum, not printed on any form."""
 
 MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_before_maximum", non_negative=True

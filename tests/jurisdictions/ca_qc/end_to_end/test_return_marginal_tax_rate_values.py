@@ -168,7 +168,7 @@ BEFORE_GATE = "ca-qc/marginal_tp1_rate_before_gate"
 QUEBEC_RATE = "ca-qc/marginal_tp1_income_tax_rate"
 PREMIUM_LINE_86 = "ca-qc/marginal_premium_line_86"
 PREMIUM_PAYABLE_GATE = "ca-qc/marginal_premium_payable_gate"
-PREMIUM_RATE = "ca-qc/marginal_premium_rate"
+PREMIUM_RATE = "ca-qc/marginal_premium_rate_times_months_not_checked"
 MARGINAL_RATE = "ca-qc/marginal_tax_rate"
 
 

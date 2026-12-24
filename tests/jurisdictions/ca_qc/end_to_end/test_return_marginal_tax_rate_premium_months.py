@@ -3,8 +3,8 @@
 Schedule K line 85 takes the premium for the months checked (box 62) off line 84, so a further
 dollar of premium income is charged for the months not checked only: the premium slope (Schedule K
 line 80, 11.76%, times the part of a salary dollar left in the taxable income, 0.99) is scaled by
-(12 - box 62) / 12 (`ca-qc/marginal_premium_rate_on_income_for_months`, rounded once by
-`ca/take_home_average_rate_rounding`).
+(12 - box 62) / 12 (`ca-qc/marginal_premium_rate_on_income_times_months_not_checked`, divided by 12
+once, in the marginal rate, which `ca/take_home_average_rate_rounding` rounds once).
 
 2025, salary 28,000 (premium income 6,445.00, in the 11.76% column, under the premium maximum), a
 group plan (line 50 yes) and the months checked:
@@ -14,6 +14,12 @@ group plan (line 50 yes) and the months checked:
   (0.4482 - 0.3318 = 0.1164 rounded); the rate is 0.3318 + 0.1164 x (12 - m) / 12 for m months.
 - January to June (m = 6): 0.3318 + 0.0582 = 0.3900.
 - March and September (m = 2): 0.3318 + 0.1164 x 10 / 12 = 0.3318 + 0.0970 = 0.4288.
+
+Salary 25,000 puts premium income in the 7.84% column (slope 0.0784 x 0.99 = 0.077616) and the
+rate with all twelve checked is 0.331782, so the exact rate is 0.331782 + 0.077616 x (12 - m) / 12:
+- January to April (m = 4): 0.383526, so 0.3835, where scaling the rate already rounded to four
+  places gave 0.3836.
+- January to July (m = 7): 0.364122, so 0.3641, where that gave 0.3642.
 """
 
 from __future__ import annotations
@@ -98,3 +104,12 @@ def test_no_premium_term_where_the_sum_of_lines_81_and_82_equals_line_83_maximum
 
     assert at_maximum == _marginal_rate(2025, "29753.50", MONTHS[:8])
     assert at_maximum < _marginal_rate(2025, "29752.00", MONTHS[:8])
+
+
+@pytest.mark.parametrize(
+    ("months", "rate"),
+    [(MONTHS[:4], "0.3835"), (MONTHS[:7], "0.3641")],
+    ids=["January to April", "January to July"],
+)
+def test_the_premium_rate_is_divided_by_12_once(months: tuple[str, ...], rate: str) -> None:
+    assert _marginal_rate(2025, "25000", months) == D(rate)
