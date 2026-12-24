@@ -83,11 +83,15 @@ def value(sheet: Any, identifier: str) -> Decimal:
 
 
 # The real parts of PE428 line 18, in order: the column form of the chart, its input, the months of
-# one child, line 58229, the printed $100 and line 18.
+# one child, the lower net income claim (with lines 12 and 68 it reads), line 58229, the printed
+# $100 and line 18.
 CHART_PARTS = (
+    "pe428_line_12.yaml",
+    "pe428_line_68.yaml",
     "pe428_line_18_chart.yaml",
     "pe428_line_18_chart_input.yaml",
     "pe428_line_18_chart_months.yaml",
+    "pe428_line_18_lower_income_claim.yaml",
     "pe428_line_18_months.yaml",
     "pe428_line_18_amount.yaml",
     "pe428_line_18.yaml",
