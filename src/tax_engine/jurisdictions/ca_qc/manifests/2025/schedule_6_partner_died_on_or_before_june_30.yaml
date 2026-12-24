@@ -1,0 +1,15 @@
+# Schedule 6 (5005-S6, 2025): the answer to whether the partner died on or before June 30
+# (schedule_6_partner_died_on_or_before_june_30_inputs.yaml, a blank is read as 0) is checked by
+# ca/yes_or_no_count, which refuses a count above 1. schedule_6_eligible_spouse.yaml reads the checked
+# answer. Not a line of the form.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Partner died on or before June 30 answer"
+    consumes:
+      count: ca-qc/cwb_partner_died_on_or_before_june_30
+    blank:
+      count: "0"
+    produces:
+      output: ca-qc/cwb_partner_died_on_or_before_june_30_checked

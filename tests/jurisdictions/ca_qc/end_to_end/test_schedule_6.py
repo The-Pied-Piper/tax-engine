@@ -80,6 +80,7 @@ FORM = "ca-qc/schedule_6"
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse_line_38101"
+PARTNER_DIED = "ca-qc/cwb_partner_died_on_or_before_june_30"
 # The Quebec kind of each printed line (every `ca/cwb_*` kind of the shared form, as `ca-qc/cwb_*`).
 LINES = {
     "17": "ca-qc/cwb_base_amount_line_17",
@@ -102,6 +103,7 @@ def schedule_6(
     spouse: int | None = None,
     partner: str | None = None,
     line_38101: int | None = None,
+    partner_died: int | None = None,
 ) -> Worksheet:
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
@@ -111,6 +113,8 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
     if line_38101 is not None:
         given.append(Artifact(quebec_kinds().kind(ELIGIBLE_SPOUSE), line_38101))
+    if partner_died is not None:
+        given.append(Artifact(quebec_kinds().kind(PARTNER_DIED), partner_died))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
     worksheets = take_home_service(
@@ -416,5 +420,23 @@ def test_line_38101_decides_the_base_amount_of_a_filer_with_a_spouse(
     take_home_service: TakeHomeService, line_38101: int | None, expected: str
 ) -> None:
     sheet = schedule_6(take_home_service, "20000", spouse=1, line_38101=line_38101)
+
+    assert figure(sheet, "17") == D(expected)
+
+
+@pytest.mark.parametrize(
+    ("partner_died", "expected"),
+    [
+        # Line 17: $3,600 with an eligible spouse, $2,400 without. A partner who died on or before
+        # June 30 is not an eligible spouse.
+        (1, "2400.00"),
+        (0, "3600.00"),
+        (None, "3600.00"),
+    ],
+)
+def test_a_partner_who_died_on_or_before_june_30_decides_the_base_amount(
+    take_home_service: TakeHomeService, partner_died: int | None, expected: str
+) -> None:
+    sheet = schedule_6(take_home_service, "20000", spouse=1, partner_died=partner_died)
 
     assert figure(sheet, "17") == D(expected)

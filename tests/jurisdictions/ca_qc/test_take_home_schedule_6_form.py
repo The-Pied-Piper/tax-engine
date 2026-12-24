@@ -93,6 +93,18 @@ def test_line_38101_is_one_yes_or_no_check() -> None:
     ]
 
 
+def test_the_partner_died_answer_is_one_yes_or_no_check() -> None:
+    assert _steps("schedule_6_partner_died_on_or_before_june_30.yaml") == [
+        {
+            "name": "ca/yes_or_no_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"count": "ca-qc/cwb_partner_died_on_or_before_june_30"},
+            "produces": {"output": "ca-qc/cwb_partner_died_on_or_before_june_30_checked"},
+        },
+    ]
+
+
 def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None:
     assert _steps("schedule_6_eligible_spouse.yaml") == [
         {
@@ -112,6 +124,7 @@ def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None
                 "counts": [
                     "ca-qc/cwb_spouse_or_common_law_partner",
                     "ca-qc/cwb_eligible_spouse_checked_line_38101",
+                    "ca-qc/cwb_partner_died_on_or_before_june_30_checked",
                 ],
                 "amounts": [],
             },

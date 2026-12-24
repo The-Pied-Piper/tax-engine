@@ -27,6 +27,7 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_BENEFIT_LINE_28,
     CWB_ELIGIBLE_SPOUSE_LINE_38101,
     CWB_MAXIMUM,
+    CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30,
     CWB_REDUCTION_LINE_27,
     CWB_REDUCTION_RATE_LINE_26,
     CWB_REDUCTION_THRESHOLD,
@@ -62,6 +63,7 @@ def _sheet(
     parent: int | None,
     partner: str | None = None,
     line_38101: int | None = None,
+    died_on_or_before_june_30: int | None = None,
 ) -> Any:
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
@@ -73,6 +75,8 @@ def _sheet(
         artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
     if line_38101 is not None:
         artifacts.append(Artifact(CWB_ELIGIBLE_SPOUSE_LINE_38101, line_38101))
+    if died_on_or_before_june_30 is not None:
+        artifacts.append(Artifact(CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30, died_on_or_before_june_30))
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode(code), year, tuple(artifacts))
     )
@@ -106,6 +110,23 @@ def test_a_spouse_answered_no_on_line_38101_takes_the_no_spouse_figures(
     # A spouse or common-law partner of yes, who is not an eligible spouse (line 38101 answered no),
     # gives the "If not" figures of lines 21, 24 and 26 unless the filer is also a parent.
     sheet = _sheet("CA-ON", 2025, "20000", 1, parent, None, line_38101)
+    line_21, line_24, line_26 = FIGURES[("CA-ON", 2025)][1 if family else 0]
+
+    assert sheet.get(CWB_MAXIMUM).value == line_21
+    assert sheet.get(CWB_REDUCTION_THRESHOLD).value == line_24
+    assert sheet.get(CWB_REDUCTION_RATE_LINE_26).value == line_26
+
+
+@pytest.mark.parametrize(
+    ("died_on_or_before_june_30", "parent", "family"),
+    [(1, None, False), (1, 1, True), (0, None, True), (None, None, True)],
+)
+def test_a_partner_who_died_on_or_before_june_30_takes_the_no_spouse_figures(
+    died_on_or_before_june_30: int | None, parent: int | None, family: bool
+) -> None:
+    # A spouse or common-law partner of yes who died on or before June 30 is not an eligible spouse,
+    # which gives the "If not" figures of lines 21, 24 and 26 unless the filer is also a parent.
+    sheet = _sheet("CA-ON", 2025, "20000", 1, parent, None, None, died_on_or_before_june_30)
     line_21, line_24, line_26 = FIGURES[("CA-ON", 2025)][1 if family else 0]
 
     assert sheet.get(CWB_MAXIMUM).value == line_21

@@ -29,6 +29,8 @@ PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     "schedule_6_line_38101_inputs.yaml",
     "schedule_6_line_38101.yaml",
+    "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
+    "schedule_6_partner_died_on_or_before_june_30.yaml",
     "schedule_6_eligible_spouse.yaml",
 )
 HEADER = dedent("""\
@@ -48,7 +50,10 @@ FORM = dedent("""\
 
 
 def eligible_spouse(
-    take_home_service: TakeHomeService, spouse: int | None, line_38101: int | None
+    take_home_service: TakeHomeService,
+    spouse: int | None,
+    line_38101: int | None,
+    died_on_or_before_june_30: int | None = None,
 ) -> int:
     kinds = bundled_kinds()
     given = [
@@ -56,6 +61,7 @@ def eligible_spouse(
         for name, value in (
             ("ca/spouse_or_common_law_partner_on_december_31", spouse),
             ("ca/cwb_eligible_spouse_line_38101", line_38101),
+            ("ca/cwb_partner_died_on_or_before_june_30", died_on_or_before_june_30),
         )
         if value is not None
     ]
@@ -86,6 +92,13 @@ def test_the_eligible_spouse_needs_a_spouse_and_a_yes_on_line_38101(
     assert eligible_spouse(take_home_service, spouse, line_38101) == expected
 
 
+@pytest.mark.parametrize(("died_on_or_before_june_30", "expected"), [(None, 1), (0, 1), (1, 0)])
+def test_a_partner_who_died_on_or_before_june_30_is_not_an_eligible_spouse(
+    take_home_service: TakeHomeService, died_on_or_before_june_30: int | None, expected: int
+) -> None:
+    assert eligible_spouse(take_home_service, 1, None, died_on_or_before_june_30) == expected
+
+
 def _part(name: str) -> dict[str, Any]:
     part = yaml.safe_load((FEDERAL_FORMS / "schedule_6" / name).read_text(encoding="utf-8"))
     assert isinstance(part, dict)
@@ -104,6 +117,7 @@ def test_the_part_narrows_the_t1_answer_by_the_checked_line_38101_answer() -> No
         "counts": [
             "ca/cwb_spouse_or_common_law_partner",
             "ca/cwb_eligible_spouse_checked_line_38101",
+            "ca/cwb_partner_died_on_or_before_june_30_checked",
         ],
         "amounts": [],
     }

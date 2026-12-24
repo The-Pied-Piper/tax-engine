@@ -78,7 +78,7 @@ def test_the_column_form_runs_once_for_each_child_and_exports_the_count() -> Non
             "required": True,
             "instances": "ca/children",
             "min_instances": 0,
-            "exports": [COUNTED],
+            "exports": [COUNTED, "ca/child_birth_year"],
             "fields": [
                 {"name": "ca/child_birth_year", "title": "Year of birth", "required": True},
                 {"name": "ca/child_birth_month", "title": "Month of birth", "required": True},

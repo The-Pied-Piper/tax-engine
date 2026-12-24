@@ -39,6 +39,8 @@ PARTS = (
     "schedule_6_line_5_column_2.yaml",
     "schedule_6_line_38101_inputs.yaml",
     "schedule_6_line_38101.yaml",
+    "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
+    "schedule_6_partner_died_on_or_before_june_30.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_line_7.yaml",
     "schedule_6_line_9.yaml",

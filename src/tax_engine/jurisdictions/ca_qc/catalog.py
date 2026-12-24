@@ -2745,12 +2745,27 @@ CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
 """Eligible spouse answer, checked, Schedule 6 (5005-S6) line 38101 "Do you have an eligible spouse?
 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
 
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
+)
+"""Partner died on or before June 30, Schedule 6 (5005-S6): an eligible spouse who died in the year
+counts only if they died after June 30 ("if they died after June 30, 2025, they were your cohabiting
+spouse or common-law partner on the date of death"). 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Partner died on or before June 30, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
+that it cannot be answered twice. Not a line of the form."""
+
 CWB_ELIGIBLE_SPOUSE = CountKind.declare(CATALOG, "cwb_eligible_spouse", non_negative=True)
 """Had an eligible spouse as Schedule 6 (5005-S6) reads it ("Line 38101: Do you have an eligible
 spouse? 1 Yes or 2 No"): 1 only with a spouse or common-law partner
 (`ca-qc/cwb_spouse_or_common_law_partner`) and a yes on line 38101
-(`ca-qc/cwb_eligible_spouse_checked_line_38101`), else 0, never blank. Lines 17, 19, 21 and 24
-choose by it; not a line of the form."""
+(`ca-qc/cwb_eligible_spouse_checked_line_38101`) and no death on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`), else 0, never blank. Lines 17, 19, 21 and
+24 choose by it; not a line of the form."""
 
 CWB_EMPLOYMENT_INCOME = AmountKind.declare(CATALOG, "cwb_employment_income", non_negative=True)
 """Employment income, Schedule 6 (5005-S6) line 1 "Employment income and other employment income
@@ -4271,8 +4286,15 @@ SCHEDULE_K_COLUMN_PREMIUM_LINE_83 = AmountKind.declare(
     CATALOG, "schedule_k_column_premium_line_83", non_negative=True
 )
 """Schedule K line 83, "Add lines 81 and 82 (maximum $766)": the lesser of the two lines added and
-the printed maximum `ca-qc/schedule_k_line_83_maximum` (766.00). One core/capped_amount, the last
-step of `tp1_schedule_k_line_83.yaml`."""
+the printed maximum of line 83. One core/lesser_of, the last step of
+`tp1_schedule_k_line_83.yaml`."""
+
+SCHEDULE_K_MAXIMUM_PREMIUM_LINE_83 = AmountKind.declare(
+    CATALOG, "schedule_k_maximum_premium_line_83", non_negative=True
+)
+"""The printed maximum of Schedule K line 83 (766.00), taken as printed from
+`ca-qc/schedule_k_line_83_maximum` and never recomputed. One core/credit_amount, the second step of
+`tp1_schedule_k_line_83.yaml`; engine-internal, not a line of the form."""
 
 SCHEDULE_K_MONTHS_IN_YEAR_LINE_85 = AmountKind.declare(
     CATALOG, "schedule_k_months_in_year_line_85", non_negative=True
@@ -5450,12 +5472,6 @@ by the spouse's months not checked over 12 (line 92 takes the premium for the mo
 line 91, so line 93 grows by this share). One exact fraction rounded once, as the take-home marginal
 rates are (`ca/take_home_average_rate_rounding`). Not printed on any form."""
 
-MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_AT_MAXIMUM = AmountKind.declare(
-    CATALOG, "marginal_spouse_premium_rate_on_income_at_maximum", non_negative=True
-)
-"""The spouse's premium rate scaled by the months not checked, counted only once line 83's maximum
-applies: the part taken off below."""
-
 MARGINAL_SPOUSE_PREMIUM_RATE_ON_INCOME_BELOW_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_spouse_premium_rate_on_income_below_maximum", non_negative=True
 )
@@ -5578,28 +5594,23 @@ MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
 """Schedule K lines 81 and 82 added, before line 83's maximum, totalled into the return summary's
 own artifact."""
 
-MARGINAL_PREMIUM_LINE_83 = AmountKind.declare(
-    CATALOG, "marginal_premium_line_83", non_negative=True
+MARGINAL_PREMIUM_LINE_83_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_line_83_maximum", non_negative=True
 )
-"""Schedule K line 83, totalled into the return summary's own artifact."""
+"""Schedule K line 83's printed maximum premium, taken whole into the return summary's own
+artifact."""
 
-MARGINAL_PREMIUM_CUT_BY_MAXIMUM = AmountKind.declare(
-    CATALOG, "marginal_premium_cut_by_maximum", non_negative=True
+MARGINAL_PREMIUM_ROOM_UNDER_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_room_under_maximum", non_negative=True
 )
-"""What Schedule K line 83's printed maximum cuts off the sum of lines 81 and 82: 0 when the sum is
-under the maximum, more once it is at it."""
+"""What is left of line 83's printed maximum above the sum of lines 81 and 82: 0 once the sum is at
+the maximum."""
 
-MARGINAL_PREMIUM_MAXIMUM_REACHED_GATE = AmountKind.declare(
-    CATALOG, "marginal_premium_maximum_reached_gate", non_negative=True
+MARGINAL_PREMIUM_UNDER_MAXIMUM_GATE = AmountKind.declare(
+    CATALOG, "marginal_premium_under_maximum_gate", non_negative=True
 )
-"""1 once Schedule K line 83's printed maximum cuts the premium off (a further dollar of premium
-income raises no line), 0 while it does not."""
-
-MARGINAL_PREMIUM_RATE_ON_INCOME_AT_MAXIMUM = AmountKind.declare(
-    CATALOG, "marginal_premium_rate_on_income_at_maximum", non_negative=True
-)
-"""The premium rate scaled by the months not checked, counted only once line 83's maximum applies:
-the part taken off below."""
+"""1 while the sum of lines 81 and 82 is under line 83's printed maximum (a further dollar of
+premium income still raises line 83), 0 at the maximum and above."""
 
 MARGINAL_PREMIUM_RATE_ON_INCOME_BELOW_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_rate_on_income_below_maximum", non_negative=True
