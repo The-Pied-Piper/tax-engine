@@ -7,9 +7,10 @@ confined to a prison or a similar institution at the end of the year and was the
 or more during the year"; and "You and your spouse or common-law partner need to decide who will
 claim this credit for both of you. Only one of you must claim this amount".
 
-Three conditions, each on a count: the confined answer (count 1, equal to 1 for yes), the one claim
-per couple answer (count 2, equal to 1 for yes) and whether the filer had a spouse or common-law
-partner (count 3, equal to 0 for no). The count is 0 when any applies, else 1; nothing is rounded.
+Eight conditions, each on a count: the confined answer (count 1, equal to 1 for yes), line 7's six
+answers in its order (counts 2 to 7, equal to 1 for yes: the guide's four non-qualifying
+conditions, not a resident, one claim per couple) and whether the filer had a spouse or common-law
+partner (count 8, equal to 0 for no). The count is 0 when any applies, else 1; nothing is rounded.
 """
 
 from __future__ import annotations
@@ -37,10 +38,9 @@ SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_par
 FAMILY = "ca-mb/basic_credit_spouse_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt"
 
-# Made up for this test and not registered: the confined answer, the one claim per couple answer,
-# the had-a-spouse count and the result.
-CONFINED = CountKind("ex/confined")
-CLAIMING = CountKind("ex/claiming")
+# Made up for this test and not registered: the confined answer, line 7's six answers, the
+# had-a-spouse count and the result.
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(7))
 SPOUSE = CountKind("ex/spouse")
 RESULT = CountKind("ex/not_excluded")
 
@@ -58,12 +58,35 @@ def test_2025_conditions_are_the_two_answers_and_no_spouse_and_give_0_when_any_a
                 (ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),),
             ),
             Condition(
-                "Your spouse or common-law partner is claiming this credit for both of you",
+                "You were claimed as a dependant by anyone on their Form MB428",
                 (ConditionPart((ConditionTest("count", 2, "equal_to", D(1), None),)),),
             ),
             Condition(
+                "You were confined to a prison or a similar institution at the end of the year "
+                "and you were there for six months or more during the year",
+                (ConditionPart((ConditionTest("count", 3, "equal_to", D(1), None),)),),
+            ),
+            Condition(
+                "Your spouse or common-law partner is claiming a transfer of part or all of your "
+                "age amount or your disability amount on their Schedule MB(S2)",
+                (ConditionPart((ConditionTest("count", 4, "equal_to", D(1), None),)),),
+            ),
+            Condition(
+                "Another person is claiming a transfer of part or all of your disability amount "
+                "on line 58480 of their Form MB428",
+                (ConditionPart((ConditionTest("count", 5, "equal_to", D(1), None),)),),
+            ),
+            Condition(
+                "You were not a resident of Manitoba at the end of the year",
+                (ConditionPart((ConditionTest("count", 6, "equal_to", D(1), None),)),),
+            ),
+            Condition(
+                "Your spouse or common-law partner is claiming this credit for both of you",
+                (ConditionPart((ConditionTest("count", 7, "equal_to", D(1), None),)),),
+            ),
+            Condition(
                 "You did not have a spouse or common-law partner at the end of the year",
-                (ConditionPart((ConditionTest("count", 3, "equal_to", D(0), None),)),),
+                (ConditionPart((ConditionTest("count", 8, "equal_to", D(0), None),)),),
             ),
         ),
     )
@@ -73,18 +96,25 @@ def test_2025_conditions_are_the_two_answers_and_no_spouse_and_give_0_when_any_a
 
 
 @pytest.mark.parametrize(
-    ("confined", "claiming", "spouse", "count"),
-    [(0, 0, 1, 1), (1, 0, 1, 0), (0, 1, 1, 0), (0, 0, 0, 0)],
+    ("answers", "spouse", "count"),
+    [
+        ((0, 0, 0, 0, 0, 0, 0), 1, 1),
+        *[(tuple(int(i == yes) for i in range(7)), 1, 0) for yes in range(7)],
+        ((0, 0, 0, 0, 0, 0, 0), 0, 0),
+    ],
 )
-def test_the_count_is_0_when_the_partner_was_confined_or_claims_or_there_is_no_partner(
-    confined: int, claiming: int, spouse: int, count: int
+def test_the_count_is_0_when_any_answer_is_yes_or_there_is_no_partner(
+    answers: tuple[int, ...], spouse: int, count: int
 ) -> None:
     capability = CountByConditions(
-        SOURCE.get(FAMILY, 2025, CONDITIONS), (CONFINED, CLAIMING, SPOUSE), (), RESULT
+        SOURCE.get(FAMILY, 2025, CONDITIONS), (*ANSWERS, SPOUSE), (), RESULT
     )
 
     result = capability.compute(
-        (Artifact(CONFINED, confined), Artifact(CLAIMING, claiming), Artifact(SPOUSE, spouse))
+        (
+            *(Artifact(kind, value) for kind, value in zip(ANSWERS, answers, strict=True)),
+            Artifact(SPOUSE, spouse),
+        )
     ).outputs
 
     assert result == (Artifact(RESULT, count),)

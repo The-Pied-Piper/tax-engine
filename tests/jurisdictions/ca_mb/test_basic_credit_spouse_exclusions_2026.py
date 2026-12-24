@@ -56,11 +56,31 @@ EXPECTED: dict[str, Any] = {
             "1",
             "1",
         ),
+        _condition("You were claimed as a dependant by anyone on their Form MB428", "2", "1"),
         _condition(
-            "Your spouse or common-law partner is claiming this credit for both of you", "2", "1"
+            "You were confined to a prison or a similar institution at the end of the year and "
+            "you were there for six months or more during the year",
+            "3",
+            "1",
         ),
         _condition(
-            "You did not have a spouse or common-law partner at the end of the year", "3", "0"
+            "Your spouse or common-law partner is claiming a transfer of part or all of your age "
+            "amount or your disability amount on their Schedule MB(S2)",
+            "4",
+            "1",
+        ),
+        _condition(
+            "Another person is claiming a transfer of part or all of your disability amount on "
+            "line 58480 of their Form MB428",
+            "5",
+            "1",
+        ),
+        _condition("You were not a resident of Manitoba at the end of the year", "6", "1"),
+        _condition(
+            "Your spouse or common-law partner is claiming this credit for both of you", "7", "1"
+        ),
+        _condition(
+            "You did not have a spouse or common-law partner at the end of the year", "8", "0"
         ),
     ],
 }

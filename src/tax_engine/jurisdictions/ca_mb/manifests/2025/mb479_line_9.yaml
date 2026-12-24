@@ -4,15 +4,14 @@
 # (`ca/spouse_or_common_law_partner_on_december_31`, one answer for every form that asks) says
 # whether they did. The guide also prints "You cannot claim the personal tax credit for a spouse or common-law
 # partner who was confined to a prison or a similar institution at the end of the year and was there for six months
-# or more during the year" (an optional answer, mb479_line_9_inputs.yaml), and "You and your spouse or common-law
-# partner need to decide who will claim this credit for both of you. Only one of you must claim this amount" (line
-# 7's answer, which bars both lines). Built as line 7 is, five steps:
+# or more during the year" (an optional answer, mb479_line_9_inputs.yaml). The spouse credit is part of the personal
+# tax credit, so the guide's "Individuals who do not qualify", the residency requirement and "need to decide who will
+# claim this credit for both of you" bar it as they bar line 7: line 9 reads line 7's six checked answers. Five steps:
 # 1. core/first_record_count: the T1's checked answer, 1 or 0 (a blank answer is read as 0 there, so
 #    it is never blank; not a line of this form).
-# 2. ca/yes_or_no_count, once for each of the two answers: a blank read as 0, a count above 1 refused (not lines of
-#    the form).
-# 3. ca/count_by_conditions: 0 when the partner was confined, the partner is claiming the credit for both of you,
-#    or step 1 gave 0, else 1; the `ca-mb/basic_credit_spouse_exclusions` dataset (not a line of the form).
+# 2. ca/yes_or_no_count: the confined answer, a blank read as 0, a count above 1 refused (not a line of the form).
+# 3. ca/count_by_conditions: 0 when the partner was confined, any of line 7's six answers is 1, or step 1 gave 0,
+#    else 1; the `ca-mb/basic_credit_spouse_exclusions` dataset (not a line of the form).
 # 4. core/credit_amount: the printed 195.00, the `ca-mb/basic_credit_spouse_line_9` dataset; not a
 #    line of the form.
 # 5. core/times_count: that claim times the count of step 3 is line 9, never blank. Line 12 adds it.
@@ -33,14 +32,6 @@ capabilities:
       count: "0"
     produces:
       output: ca-mb/mb479_spouse_confined_to_institution_line_9_checked
-  - name: ca/yes_or_no_count
-    title: "Spouse or common-law partner claiming this credit for both of you"
-    consumes:
-      count: ca-mb/mb479_spouse_claiming_credit_line_7
-    blank:
-      count: "0"
-    produces:
-      output: ca-mb/mb479_spouse_claiming_credit_line_9_checked
   - name: ca/count_by_conditions
     title: "Multiplier that is 0 when the spouse or common-law partner credit cannot be claimed"
     params:
@@ -48,7 +39,12 @@ capabilities:
     consumes:
       counts:
         - ca-mb/mb479_spouse_confined_to_institution_line_9_checked
-        - ca-mb/mb479_spouse_claiming_credit_line_9_checked
+        - ca-mb/mb479_claimed_as_dependant_line_7_checked
+        - ca-mb/mb479_confined_to_institution_line_7_checked
+        - ca-mb/mb479_spouse_transfer_line_7_checked
+        - ca-mb/mb479_disability_transfer_line_7_checked
+        - ca-mb/mb479_not_resident_line_7_checked
+        - ca-mb/mb479_spouse_claiming_credit_line_7_checked
         - ca-mb/mb479_spouse_or_common_law_partner
       amounts: []
     produces:

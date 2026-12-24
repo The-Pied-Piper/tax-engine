@@ -937,8 +937,8 @@ MB479_SPOUSE_CLAIMING_CREDIT_LINE_7 = CountKind.declare(
 """Spouse or common-law partner claiming the credit for both of you, MB479 line 7, guide 5007-PC:
 "You and your spouse or common-law partner need to decide who will claim this credit for both of
 you. Only one of you must claim this amount": the filer's answer, 1 for yes (the partner is
-claiming it) and 0 for no, an optional input; read as blank when left out. Line 9 reads it too, the
-claim being for both of you."""
+claiming it) and 0 for no, an optional input; read as blank when left out. Line 9 reads the checked
+answer too, the claim being for both of you."""
 
 MB479_SPOUSE_CLAIMING_CREDIT_LINE_7_CHECKED = CountKind.declare(
     CATALOG, "mb479_spouse_claiming_credit_line_7_checked", non_negative=True
@@ -1275,19 +1275,13 @@ MB479_SPOUSE_CONFINED_TO_INSTITUTION_LINE_9_CHECKED = CountKind.declare(
 """Spouse or common-law partner confined to a prison or a similar institution, checked, MB479 line
 9: the answer with a blank read as 0, refused above 1."""
 
-MB479_SPOUSE_CLAIMING_CREDIT_LINE_9_CHECKED = CountKind.declare(
-    CATALOG, "mb479_spouse_claiming_credit_line_9_checked", non_negative=True
-)
-"""Spouse or common-law partner claiming the credit for both of you, checked, MB479 line 9: line 7's
-answer with a blank read as 0, refused above 1."""
-
 MB479_BASIC_CREDIT_SPOUSE_EXCLUSIONS_COUNT_LINE_9 = CountKind.declare(
     CATALOG, "mb479_basic_credit_spouse_exclusions_count_line_9", non_negative=True
 )
-"""Line 9 multiplier, MB479 line 9: 0 when the spouse or common-law partner was confined, the
-partner is claiming the credit for both of you (the answer of line 7), or the filer had no spouse
-or common-law partner, else 1, from the `ca-mb/basic_credit_spouse_exclusions` dataset. Not a
-printed line."""
+"""Line 9 multiplier, MB479 line 9: 0 when the spouse or common-law partner was confined, any of
+line 7's six answers (the guide's non-qualifying conditions, residency, one claim per couple) is
+yes, or the filer had no spouse or common-law partner, else 1, from the
+`ca-mb/basic_credit_spouse_exclusions` dataset. Not a printed line."""
 
 MB479_AGE_CREDIT_SPOUSE_LINE_10 = AmountKind.declare(
     CATALOG, "mb479_age_credit_spouse_line_10", non_negative=True

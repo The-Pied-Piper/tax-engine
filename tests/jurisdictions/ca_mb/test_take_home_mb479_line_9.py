@@ -30,7 +30,7 @@ def _load(name: str) -> dict[str, Any]:
     return part
 
 
-def test_line_9_is_the_answer_the_checks_the_exclusions_the_claim_and_the_product() -> None:
+def test_line_9_is_the_answer_the_check_the_exclusions_the_claim_and_the_product() -> None:
     part = _load("mb479_line_9.yaml")
 
     assert part["form"] == {"name": "ca-mb/mb479"}
@@ -52,13 +52,6 @@ def test_line_9_is_the_answer_the_checks_the_exclusions_the_claim_and_the_produc
             "produces": {"output": "ca-mb/mb479_spouse_confined_to_institution_line_9_checked"},
         },
         {
-            "name": "ca/yes_or_no_count",
-            "title": "Spouse or common-law partner claiming this credit for both of you",
-            "consumes": {"count": "ca-mb/mb479_spouse_claiming_credit_line_7"},
-            "blank": {"count": "0"},
-            "produces": {"output": "ca-mb/mb479_spouse_claiming_credit_line_9_checked"},
-        },
-        {
             "name": "ca/count_by_conditions",
             "title": "Multiplier that is 0 when the spouse or common-law partner credit cannot be "
             "claimed",
@@ -66,7 +59,12 @@ def test_line_9_is_the_answer_the_checks_the_exclusions_the_claim_and_the_produc
             "consumes": {
                 "counts": [
                     "ca-mb/mb479_spouse_confined_to_institution_line_9_checked",
-                    "ca-mb/mb479_spouse_claiming_credit_line_9_checked",
+                    "ca-mb/mb479_claimed_as_dependant_line_7_checked",
+                    "ca-mb/mb479_confined_to_institution_line_7_checked",
+                    "ca-mb/mb479_spouse_transfer_line_7_checked",
+                    "ca-mb/mb479_disability_transfer_line_7_checked",
+                    "ca-mb/mb479_not_resident_line_7_checked",
+                    "ca-mb/mb479_spouse_claiming_credit_line_7_checked",
                     "ca-mb/mb479_spouse_or_common_law_partner",
                 ],
                 "amounts": [],

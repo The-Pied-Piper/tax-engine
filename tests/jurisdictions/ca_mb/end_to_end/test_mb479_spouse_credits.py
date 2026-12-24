@@ -6,7 +6,9 @@ or earlier) Claim $113", line 11 "Disability credit for spouse or common-law par
 line 12 "Add lines 9 to 11.", then line 17 "Add lines 7, 8, and 12 to 16. Total credits". Line 9
 is 195.00 when the T1's spouse or common-law partner answer is yes (guide 5007-PC: "Claim $195 if
 you had a spouse or common-law partner at the end of the year"), else 0.00. Lines 10 and 11 are the
-caller's optional inputs (blank when left out); line 12 and the total are computed.
+caller's optional inputs (blank when left out); line 12 and the total are computed. Line 9 is 0.00
+when the spouse was confined to a prison or a similar institution (an optional answer), and, as
+the credit is part of the personal tax credit, when any of line 7's six conditions is answered yes.
 
 The hand figures are asserted (not a CRA example): line 7 is 195.00, so a spouse answer of yes and
 line 11 claimed give 195 + 113 = 308.00 on line 12 and 195 + 308 = 503.00 on line 17.
@@ -16,6 +18,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 from typing import Any
+
+import pytest
 
 import tax_engine.jurisdictions.ca_mb.catalog as mb
 from tax_engine import build_tax_computation
@@ -35,7 +39,11 @@ MANITOBA = JurisdictionCode("CA-MB")
 
 
 def _mb479(
-    salary: str, spouse: int | None = None, answers: dict[str, int] | None = None, **given: str
+    salary: str,
+    spouse: int | None = None,
+    answers: dict[str, int] | None = None,
+    year: int = 2025,
+    **given: str,
 ) -> Worksheet:
     """The MB479 sheet; `answers` gives the optional yes or no answers by identifier."""
     inputs = {
@@ -51,7 +59,7 @@ def _mb479(
         assert isinstance(kind, CountKind)
         artifacts.append(Artifact(kind, answer))
     (sheet,) = build_tax_computation().compute(
-        TaxCalculationRequest(MANITOBA, 2025, tuple(artifacts))
+        TaxCalculationRequest(MANITOBA, year, tuple(artifacts))
     )["ca-mb/mb479"]
     return sheet
 
@@ -99,9 +107,13 @@ def test_a_spouse_answer_adds_the_195_of_line_9_to_the_manitoba_credits_of_line_
     assert _value(_mb479("10000", spouse=1), mb.MB479_MANITOBA_CREDITS_LINE_81) == D("290.65")
 
 
-def test_a_yes_to_the_spouse_confined_answer_takes_line_9_away() -> None:
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_a_yes_to_the_spouse_confined_answer_takes_line_9_away(year: int) -> None:
     sheet = _mb479(
-        "70000", spouse=1, answers={"ca-mb/mb479_spouse_confined_to_institution_line_9": 1}
+        "70000",
+        spouse=1,
+        answers={"ca-mb/mb479_spouse_confined_to_institution_line_9": 1},
+        year=year,
     )
 
     assert _value(sheet, mb.MB479_BASIC_CREDIT_SPOUSE_LINE_9) == D("0.00")
@@ -109,8 +121,20 @@ def test_a_yes_to_the_spouse_confined_answer_takes_line_9_away() -> None:
     assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("195.00")
 
 
-def test_a_yes_to_the_partner_claiming_for_both_answer_takes_lines_7_and_9_away() -> None:
-    sheet = _mb479("70000", spouse=1, answers={"ca-mb/mb479_spouse_claiming_credit_line_7": 1})
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "ca-mb/mb479_claimed_as_dependant_line_7",
+        "ca-mb/mb479_confined_to_institution_line_7",
+        "ca-mb/mb479_spouse_transfer_line_7",
+        "ca-mb/mb479_disability_transfer_line_7",
+        "ca-mb/mb479_not_resident_line_7",
+        "ca-mb/mb479_spouse_claiming_credit_line_7",
+    ],
+)
+def test_a_yes_to_a_line_7_condition_takes_lines_7_and_9_away(year: int, answer: str) -> None:
+    sheet = _mb479("70000", spouse=1, answers={answer: 1}, year=year)
 
     assert _value(sheet, mb.MB479_BASIC_CREDIT_SPOUSE_LINE_9) == D("0.00")
     assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("0.00")
