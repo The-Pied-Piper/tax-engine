@@ -9,9 +9,11 @@ rounded.
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
+import tax_engine.jurisdictions.ca_pe
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.artifact import Artifact
@@ -72,3 +74,15 @@ def test_2026_the_partners_figure_is_needed_only_with_a_partner_and_a_child(
     result = capability.compute((Artifact(PARTNER, partner), Artifact(TOTAL, D(total))))
 
     assert result.outputs == (Artifact(NEEDED, needed),)
+
+
+def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
+    root = Path(tax_engine.jurisdictions.ca_pe.__file__).parent / "parameters"
+    lines = (
+        (root / "young_children_partner_figure_needed_conditions" / "2026.yaml")
+        .read_text()
+        .splitlines()
+    )
+
+    assert lines[0].startswith("# Provisional:")
+    assert lines[1].startswith("# Derivation: carried forward unchanged from the 2025 file")

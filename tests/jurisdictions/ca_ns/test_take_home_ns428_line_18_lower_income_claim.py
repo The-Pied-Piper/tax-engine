@@ -94,11 +94,19 @@ def test_only_the_lower_net_income_claims(
     assert s.line(tmp_path, "40000", s.LINE_18, given, BORN) == D(line_18)
 
 
-def test_equal_net_incomes_leave_the_claim_with_the_filer(tmp_path: Path) -> None:
-    net_income = s.line(tmp_path, "40000", s.LINE_65)
-    given = {ANSWER: "1", PARTNER: str(net_income)}
+# Salary 40,000 less the enhanced CPP deduction of 365.00 is a net income of 39,635.00.
+@pytest.mark.parametrize(
+    ("partner", "line_18"),
+    [("39634.99", "0.00"), ("39635.00", "1200.00"), ("39635.01", "1200.00")],
+)
+def test_a_tie_claims_and_one_cent_decides_otherwise(
+    tmp_path: Path, partner: str, line_18: str
+) -> None:
+    assert s.line(tmp_path, "40000", s.LINE_65) == D("39635.00")
 
-    assert s.line(tmp_path, "40000", s.LINE_18, given, BORN) == D("1200.00")
+    given = {ANSWER: "1", PARTNER: partner}
+
+    assert s.line(tmp_path, "40000", s.LINE_18, given, BORN) == D(line_18)
 
 
 def test_a_partner_without_a_net_income_is_refused(tmp_path: Path) -> None:

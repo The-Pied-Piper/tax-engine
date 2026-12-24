@@ -98,15 +98,20 @@ def test_only_the_lower_net_income_claims(
     assert value(sheet, s.LINE_18) == D(line_18)
 
 
-def test_equal_net_incomes_leave_the_claim_with_the_filer(
-    take_home_service: TakeHomeService,
+# Salary 40,000 less the enhanced CPP deduction of 365.00 is a net income of 39,635.00.
+@pytest.mark.parametrize(
+    ("partner", "line_18"),
+    [("39634.99", "0.00"), ("39635.00", "1200.00"), ("39635.01", "1200.00")],
+)
+def test_a_tie_claims_and_one_cent_decides_otherwise(
+    take_home_service: TakeHomeService, partner: str, line_18: str
 ) -> None:
     service = s.service(take_home_service, LINE_68)
-    net_income = value(compute(service, "40000"), LINE_68)
+    assert value(compute(service, "40000"), LINE_68) == D("39635.00")
 
-    sheet = compute(service, "40000", {ANSWER: "1", PARTNER: str(net_income)}, BORN)
+    sheet = compute(service, "40000", {ANSWER: "1", PARTNER: partner}, BORN)
 
-    assert value(sheet, s.LINE_18) == D("1200.00")
+    assert value(sheet, s.LINE_18) == D(line_18)
 
 
 def test_a_partner_without_a_net_income_is_refused(take_home_service: TakeHomeService) -> None:

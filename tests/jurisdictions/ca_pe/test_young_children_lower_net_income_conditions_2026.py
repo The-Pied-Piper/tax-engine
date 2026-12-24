@@ -10,9 +10,11 @@ nothing is rounded.
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
+import tax_engine.jurisdictions.ca_pe
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.artifact import Artifact
@@ -71,3 +73,13 @@ def test_2026_the_count_is_0_only_when_the_filers_net_income_is_above(
     result = capability.compute((Artifact(FILER, D(filer)), Artifact(COMPARED, D(compared))))
 
     assert result.outputs == (Artifact(CLAIM, count),)
+
+
+def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
+    root = Path(tax_engine.jurisdictions.ca_pe.__file__).parent / "parameters"
+    lines = (
+        (root / "young_children_lower_net_income_conditions" / "2026.yaml").read_text().splitlines()
+    )
+
+    assert lines[0].startswith("# Provisional:")
+    assert lines[1].startswith("# Derivation: carried forward unchanged from the 2025 file")
