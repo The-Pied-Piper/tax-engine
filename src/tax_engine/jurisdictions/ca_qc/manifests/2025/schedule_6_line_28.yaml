@@ -6,17 +6,35 @@
 # `ca-qc/cwb_reduction_line_27` (from schedule_6_line_27.yaml). The result is not below zero. The form
 # prints no rounding rule, so the cent rounding (`ca-qc/cent_rounding`) is the project's choice, as on
 # lines 18 and 25. Step 3 is not completed (no disability tax credit), so line 28 goes straight to
-# T1 line 45300.
+# T1 line 45300 once the filer's own conditions are met.
+#
+# The schedule's own conditions for claiming the benefit (resident throughout the year, not a
+# full-time student without an eligible dependant, not confined, not exempt from income tax, and a
+# deceased filer who died after June 30) are the count `ca-qc/cwb_filer_meets_conditions`
+# (schedule_6_filer_conditions_met.yaml). Step 1 is the printed subtraction, not rounded because it is not the printed line (round only where the form says); step 2 times it by that
+# count, so a filer who fails a condition has 0.00 and the figure T1 line 45300 reads. The form's own line
+# 28 is the result of step 2.
 form:
   name: ca-qc/schedule_6
 capabilities:
   - name: core/subtract_not_below_zero
+    title: "Line 22 minus line 27, before the filer's own conditions"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/cwb_basic_benefit_line_22
+      less: ca-qc/cwb_reduction_line_27
+    produces:
+      output: ca-qc/cwb_benefit_before_filer_conditions
+  - name: core/times_count
+    title: "Canada workers benefit"
     reference: "28"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      amount: ca-qc/cwb_basic_benefit_line_22
-      less: ca-qc/cwb_reduction_line_27
+      amount: ca-qc/cwb_benefit_before_filer_conditions
+      count: ca-qc/cwb_filer_meets_conditions
     produces:
       output: ca-qc/cwb_benefit_line_28
