@@ -11,7 +11,7 @@ is the figure the return gave before NU479 was built (20,000 and 70,000 are work
 Form text (Form NU479, CRA 5014-TC): "Line 8: Line 6 multiplied by the percentage from line 7
 Basic credit (maximum $1,500)", "Line 7: Applicable rate 2%" and line 21 "Enter this amount on
 line 47900 of your return". The built form ends at line 14 ("Line 14: Line 8 plus line 13 Total
-cost of living tax credit"), which it exports and supplies for line 47900; with no single-parent
+cost of living tax credit"), which it exports and supplies for line 47900; with no custody
 answers line 13 is 0.00 and line 14 is line 8. T1 line 166 adds line 47900 to the Canada workers
 benefit (T1 line 45300, 1,621.00 at salary 20,000 and 0.00 above) and line 167 is line 148 minus
 line 166, so it falls by the credit.
@@ -60,7 +60,7 @@ LINE_166 = "ca/total_credits"
 LINE_45300 = "ca/cwb_line_45300"
 LINE_167 = "ca/refund_or_balance_owing"
 
-# Salary, NU479 line 14 (line 8 with no single-parent answers), T1 line 148 (line 43500), line
+# Salary, NU479 line 14 (line 8 with no custody answers), T1 line 148 (line 43500), line
 # 166, line 167, CPP (base plus enhanced), CPP2, EI and the take-home (salary less line 148, CPP,
 # CPP2 and EI).
 CASES = [
@@ -166,11 +166,11 @@ def test_t1_lines_24400_25000_and_25600_reach_the_credit() -> None:
 
 def test_a_single_parent_adds_the_supplement_to_the_credit_on_t1_line_47900() -> None:
     # Salary 80,000: line 5 78,974.00, line 8 1,500.00 (2% is 1,579.48, capped), line 11 18,974.00,
-    # 2% is 379.48 so line 13 is 255.12 and line 14 is 1,755.12. Parent answer yes, partner no.
+    # 2% is 379.48 so line 13 is 255.12 and line 14 is 1,755.12. Custody answer yes, partner no.
     kinds = artifact_kinds()
     given: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D("80000")),
-        Artifact(kinds.kind("ca/parent_of_a_child"), 1),
+        Artifact(kinds.kind("ca-nu/nu479_custody_of_a_child"), 1),
         Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 0),
     ]
     worksheets = build_tax_computation().compute(TaxCalculationRequest(NUNAVUT, 2025, tuple(given)))
