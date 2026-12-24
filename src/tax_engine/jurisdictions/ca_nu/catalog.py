@@ -91,9 +91,18 @@ NU479_ADJUSTED_NET_INCOME_OVER_BASE_LINE_11 = AmountKind.declare(
 """Adjusted net income over the base amount, Form NU479 Line 11 "Line 9 minus line 10 (if negative,
 enter "0")": line 5 less line 10, floored at 0."""
 
-NU479_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_parent_of_a_child", non_negative=True)
-"""Was a parent of a child: the T1's checked answer, 1 or 0, a blank read as 0. Not a printed
-line."""
+NU479_CUSTODY_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_custody_of_a_child", non_negative=True)
+"""Custody of a child, guide 5014-PC (Form NU479 line 13, "Cost of living supplement for single
+parents") "You have custody of a child, for at least 50% of the time, who is under 18 years of age,
+or who is 18 years of age or older and is dependent on you due to a mental or physical impairment":
+the caller's count, 1 for yes and 0 for no; an optional input, and a blank is read as 0."""
+
+NU479_CUSTODY_OF_A_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "nu479_custody_of_a_child_checked", non_negative=True
+)
+"""Custody of a child: the answer of `ca-nu/nu479_custody_of_a_child` after the check that it is 0
+or 1 (`ca/yes_or_no_count`), a blank read as 0. A count of 2 or more is refused, not capped. Not a
+printed line."""
 
 NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
     CATALOG, "nu479_spouse_or_common_law_partner", non_negative=True
@@ -102,8 +111,8 @@ NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
 as 0. Not a printed line."""
 
 NU479_SINGLE_PARENT = CountKind.declare(CATALOG, "nu479_single_parent", non_negative=True)
-"""Was a single parent, as guide 5014-PC puts it, mapped to the T1 answers: 1 when the parent answer
-is yes and the partner answer is not yes, else 0. Line 13 multiplies by it. Not a printed line."""
+"""Was a single parent, as guide 5014-PC puts it: 1 when the custody answer is yes and the T1's
+partner answer is not yes, else 0. Line 13 multiplies by it. Not a printed line."""
 
 NU479_SUPPLEMENT_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "nu479_supplement_before_maximum", non_negative=True

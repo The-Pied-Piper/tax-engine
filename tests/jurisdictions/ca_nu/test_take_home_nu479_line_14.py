@@ -5,7 +5,7 @@ credit". One core/sum step over lines 8 and 13, rounded to the cent.
 
 By hand (line 5 at a salary-only filer): 70,000 has line 8 of 1,386.70 (2% of 69,335.00) and, for a
 single parent, line 13 of 186.70, so 1,573.40; 80,000 has line 8 of 1,500.00 (2% of 78,974.00 is
-1,579.48, capped) and line 13 of 255.12, so 1,755.12; without the single-parent answers line 13 is
+1,579.48, capped) and line 13 of 255.12, so 1,755.12; without the custody answer line 13 is
 0.00 and line 14 is line 8.
 """
 
@@ -22,7 +22,7 @@ D = Decimal
 
 
 @pytest.mark.parametrize(
-    ("salary", "parent", "line_8", "line_13", "expected"),
+    ("salary", "custody", "line_8", "line_13", "expected"),
     [
         ("70000", 1, "1386.70", "186.70", "1573.40"),
         ("80000", 1, "1500.00", "255.12", "1755.12"),
@@ -30,9 +30,9 @@ D = Decimal
     ],
 )
 def test_line_14_is_line_8_plus_line_13(
-    tmp_path: Path, salary: str, parent: int | None, line_8: str, line_13: str, expected: str
+    tmp_path: Path, salary: str, custody: int | None, line_8: str, line_13: str, expected: str
 ) -> None:
-    result = s.sheet(tmp_path, salary, parent=parent, partner=0, exports=s.ALL_LINES)
+    result = s.sheet(tmp_path, salary, custody=custody, partner=0, exports=s.ALL_LINES)
 
     assert s.figure(result, s.LINE_8) == D(line_8)
     assert s.figure(result, s.LINE_13) == D(line_13)
