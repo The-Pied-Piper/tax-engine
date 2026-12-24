@@ -1332,8 +1332,8 @@ MB479_DISABILITY_CLAIMS_NUMBER_LINE_14 = CountKind.declare(
     CATALOG, "mb479_disability_claims_number_line_14", non_negative=True
 )
 """Number of disability claims, MB479 line 14 "Number of disability claims Line 60950", as the filer
-gives it, before the
-dependants the guide bars are taken off, an optional input; left out, it is 0."""
+gives it, before the dependants the guide bars are taken off, an optional input; left out, it
+is 0."""
 
 MB479_DISABILITY_CREDIT_AMOUNT_LINE_14 = AmountKind.declare(
     CATALOG, "disability_credit_amount_line_14", non_negative=True
@@ -1345,14 +1345,14 @@ MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_line_14", non_negative=True
 )
 """Disability credit, MB479 line 14 box B "Number of disability claims Line 60950 multiplied by $113
-=": the number counted (box A less the dependants the
-guide bars) times $113, rounded to the cent; line 17 adds it."""
+=": the number counted (the line's box A, the filer's count
+less the dependants the guide bars) times $113, rounded to the cent; line 17 adds it."""
 
 MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_number_line_15", non_negative=True
 )
-"""Number of disabled dependants, MB479 line 15 box A "Number of disabled dependants Line 60970":
-the number as the filer gives it, before the dependants the guide bars are taken off, an optional
+"""Number of disabled dependants, MB479 line 15 "Number of disabled dependants Line 60970", as
+the filer gives it, before the dependants the guide bars are taken off, an optional
 input; left out, it is 0."""
 
 MB479_DISABLED_DEPENDANTS_CREDIT_AMOUNT_LINE_15 = AmountKind.declare(
@@ -1365,15 +1365,15 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
     CATALOG, "mb479_disabled_dependants_credit_line_15", non_negative=True
 )
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
-multiplied by $62 =": the number counted (box A less the dependants the
-guide bars) times $62, rounded to the cent; line 17 adds it."""
+multiplied by $62 =": the number counted (the line's box A, the filer's count
+less the dependants the guide bars) times $62, rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
 )
 """Number of dependent children, MB479 line 16 "Number of dependent children Line 60999", as the
-filer gives it, before the
-dependants the guide bars are taken off, an optional input; left out, it is 0."""
+filer gives it, before the dependants the guide bars are taken off, an optional input; left out,
+it is 0."""
 
 MB479_DEPENDENT_CHILDREN_CREDIT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "dependent_children_credit_amount_line_16", non_negative=True
@@ -1385,8 +1385,8 @@ MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
     CATALOG, "mb479_dependent_children_credit_line_16", non_negative=True
 )
 """Dependent children credit, MB479 line 16 box B "Number of dependent children Line 60999
-multiplied by $26 =": the number counted (box A less the dependants the
-guide bars) times $26, rounded to the cent; line 17 adds it."""
+multiplied by $26 =": the number counted (the line's box A, the filer's count
+less the dependants the guide bars) times $26, rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13 = CountKind.declare(
     CATALOG, "mb479_dependant_social_assistance_line_13", non_negative=True
