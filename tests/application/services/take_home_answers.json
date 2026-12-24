@@ -2759,7 +2759,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 136
+    "lines": 143
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2778,7 +2778,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "aecd8145124f15ab137c236957c5c54cdf4c0da03228938355eb6f6fd314e9f9"
+  "trace_sha256": "7a679ef586961354bcf3fc5aa984d16853cfd58525ccfaf426ae68d112013d69"
  },
  {
   "jurisdiction": "CA-NS",
@@ -2969,7 +2969,7 @@
    },
    {
     "form": "ca-ns/ns428",
-    "lines": 136
+    "lines": 143
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -2988,7 +2988,7 @@
     "lines": 34
    }
   ],
-  "trace_sha256": "257447e8eec4fcce4da7b808d41661a2024e386b7431bca22eab0495878d4c32"
+  "trace_sha256": "55b0f982a9fa499b3dc536a1fd1708e997911843a23302d53c541c5c87d68a42"
  },
  {
   "jurisdiction": "CA-NS",
@@ -3611,7 +3611,7 @@
    },
    {
     "form": "ca-nu/nu428_credits",
-    "lines": 59
+    "lines": 67
    },
    {
     "form": "ca/t2222",
@@ -3658,7 +3658,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "97597631c0941203d5b80a6d11c083f834295cac733632f8ca8881d43ba5f496"
+  "trace_sha256": "f4a9494c5380838d26601d5b7d55ad2a80a35193d75b8dc0f4ac3554c733f66c"
  },
  {
   "jurisdiction": "CA-NU",
@@ -3837,7 +3837,7 @@
    },
    {
     "form": "ca-nu/nu428_credits",
-    "lines": 59
+    "lines": 67
    },
    {
     "form": "ca/t2222",
@@ -3884,7 +3884,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "12a8185c3cda44244c767724775ce76556c0b07212cff155b4372508157d9ec8"
+  "trace_sha256": "6af94cda944f9d4d71d20be1fa7622e940ac4bb57850df115f99219046ef881f"
  },
  {
   "jurisdiction": "CA-NU",
@@ -4067,7 +4067,7 @@
    },
    {
     "form": "ca-pe/pe428",
-    "lines": 120
+    "lines": 127
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -4090,7 +4090,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "319e1446b9248f0fd1d122d46dec2359258fa31ef3322d16a089254ee6534a92"
+  "trace_sha256": "022522d58d9945dce8fbba9cb869d2172765f50ebc2e726f37ab76b30afe87e7"
  },
  {
   "jurisdiction": "CA-PE",
@@ -4273,7 +4273,7 @@
    },
    {
     "form": "ca-pe/pe428",
-    "lines": 120
+    "lines": 127
    },
    {
     "form": "ca/t1_tax_and_credits",
@@ -4296,7 +4296,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "e6c997776683e3706e9ccdb4d5a34409681c199c82a05474e40be7fa27d767b6"
+  "trace_sha256": "7a10e98d81189199bc9932024eabfd8f397346f4a9d0999be5371019dcfdca19"
  },
  {
   "jurisdiction": "CA-PE",

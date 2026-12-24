@@ -33,9 +33,14 @@ D = Decimal
 NUNAVUT = JurisdictionCode("CA-NU")
 
 
-def _sheets(*born: tuple[int, int, int]) -> dict[str, Worksheet]:
+def _sheets(
+    *born: tuple[int, int, int], partner_net_income: str | None = None
+) -> dict[str, Worksheet]:
     kinds = artifact_kinds()
     given: list[Artifact] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]  # type: ignore[type-arg]
+    if partner_net_income is not None:
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
+        given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner_net_income)))
     if born:
         list_kind = kinds.kind("ca/children")
         fields = [kinds.kind(f"ca/child_birth_{part}") for part in ("year", "month", "day")]
@@ -45,9 +50,11 @@ def _sheets(*born: tuple[int, int, int]) -> dict[str, Worksheet]:
     return {name: sheets[0] for name, sheets in worksheets.items() if sheets}
 
 
-def _figures(*born: tuple[int, int, int]) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal]:
+def _figures(
+    *born: tuple[int, int, int], partner_net_income: str | None = None
+) -> tuple[Decimal, Decimal, Decimal, Decimal, Decimal]:
     kinds = artifact_kinds()
-    sheets = _sheets(*born)
+    sheets = _sheets(*born, partner_net_income=partner_net_income)
 
     def get(form: str, name: str) -> Decimal:
         return Decimal(sheets[form].get(kinds.kind(name)).value)
@@ -70,3 +77,17 @@ def test_two_children_who_count_claim_2400_which_flows_to_line_19_and_the_tax() 
 
     assert figures == (D("2"), D("2400.00"), D("21674.00"), D("1608.41"), D("7547.90"))
     assert D("2400.00") * D("0.04") == D("96.0000")
+
+
+def test_only_the_partner_with_the_lower_net_income_claims_the_young_children_amount() -> None:
+    born = (2025, 6, 15)
+    # A partner with no net income is the lower: no child counts and line 18 is 0.00. A partner at
+    # 90,000 is the higher: the filer claims the child, 1,200.00, which takes 1,200.00 x 4% = 48.00
+    # off the Nunavut tax.
+    lower = _figures(born, partner_net_income="0")
+    higher = _figures(born, partner_net_income="90000")
+    no_child = _figures(partner_net_income="90000")
+
+    assert lower[:2] == (D("0"), D("0.00"))
+    assert higher[:2] == (D("1"), D("1200.00"))
+    assert no_child[3] - higher[3] == D("48.00")
