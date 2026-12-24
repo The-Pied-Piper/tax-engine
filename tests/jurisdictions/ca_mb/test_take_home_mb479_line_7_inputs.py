@@ -47,6 +47,11 @@ outputs: []
 capabilities: []
 """
 LEAD_IN = "You cannot claim this credit if any of the following applies: "
+RESIDENCY = "ca-mb/mb479_not_resident_line_7"
+# The residency answer is yes when the filer was not a resident; its basis is the guide sentence.
+RESIDENCY_BASIS = (
+    "You must have been a resident of Manitoba at the end of the year to claim this credit"
+)
 # (identifier, the printed bullet), in the guide's order.
 BULLETS = [
     (
@@ -67,6 +72,10 @@ BULLETS = [
         "ca-mb/mb479_disability_transfer_line_7",
         "Another person is claiming a transfer of part or all of your disability amount on line "
         "58480 of their Form MB428",
+    ),
+    (
+        "ca-mb/mb479_not_resident_line_7",
+        "You were not a resident of Manitoba at the end of the year",
     ),
 ]
 
@@ -89,7 +98,7 @@ def _manifest(tmp_path: Path) -> Manifest:
     return source.load(folder)
 
 
-def test_the_part_declares_only_the_four_optional_answers_as_printed() -> None:
+def test_the_part_declares_only_the_five_optional_answers_as_printed() -> None:
     part: dict[str, Any] = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -101,7 +110,7 @@ def test_the_part_declares_only_the_four_optional_answers_as_printed() -> None:
             "reference": "7",
             "required": False,
             "default": None,
-            "basis": LEAD_IN + bullet,
+            "basis": RESIDENCY_BASIS if identifier == RESIDENCY else LEAD_IN + bullet,
         }
         for identifier, bullet in BULLETS
     ]

@@ -8,9 +8,10 @@ during the year / Your spouse or common-law partner is claiming a transfer of pa
 age amount or your disability amount on their Schedule MB(S2) / Another person is claiming a
 transfer of part or all of your disability amount on line 58480 of their Form MB428".
 
-The dataset holds five conditions, each on a count: the four answers in the guide's order (counts 1
-to 4, equal to 1 for yes) and the count of whether the filer can claim at all under the age and
-homeowners conditions (count 5, equal to 0 for no). The count is 0 when any applies and 1 when none
+The dataset holds six conditions, each on a count: the four answers in the guide's order (counts 1
+to 4, equal to 1 for yes), the residency answer (count 5, equal to 1 for not a resident) and the
+count of whether the filer can claim at all under the age and homeowners conditions (count 6, equal
+to 0 for no). The count is 0 when any applies and 1 when none
 does. It is a count, so nothing is rounded.
 """
 
@@ -40,7 +41,7 @@ FAMILY = "ca-mb/personal_tax_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt"
 
 # Made up for this test and not registered: the four answers, the can-claim count and the result.
-ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 5))
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 6))
 CAN_CLAIM = CountKind("ex/can_claim")
 RESULT = CountKind("ex/not_excluded")
 
@@ -71,8 +72,12 @@ def test_2025_conditions_are_the_four_bullets_and_no_claim_and_give_0_when_any_a
                 (ConditionPart((ConditionTest("count", 4, "equal_to", D(1), None),)),),
             ),
             Condition(
+                "You were not a resident of Manitoba at the end of the year",
+                (ConditionPart((ConditionTest("count", 5, "equal_to", D(1), None),)),),
+            ),
+            Condition(
                 "You cannot claim the credit under the age and homeowners conditions",
-                (ConditionPart((ConditionTest("count", 5, "equal_to", D(0), None),)),),
+                (ConditionPart((ConditionTest("count", 6, "equal_to", D(0), None),)),),
             ),
         ),
     )
@@ -89,16 +94,17 @@ def test_2025_conditions_cite_the_guide_and_do_not_round() -> None:
 @pytest.mark.parametrize(
     ("answers", "can_claim", "count"),
     [
-        ((0, 0, 0, 0), 1, 1),
-        ((1, 0, 0, 0), 1, 0),
-        ((0, 1, 0, 0), 1, 0),
-        ((0, 0, 1, 0), 1, 0),
-        ((0, 0, 0, 1), 1, 0),
-        ((0, 0, 0, 0), 0, 0),
+        ((0, 0, 0, 0, 0), 1, 1),
+        ((1, 0, 0, 0, 0), 1, 0),
+        ((0, 1, 0, 0, 0), 1, 0),
+        ((0, 0, 1, 0, 0), 1, 0),
+        ((0, 0, 0, 1, 0), 1, 0),
+        ((0, 0, 0, 0, 1), 1, 0),
+        ((0, 0, 0, 0, 0), 0, 0),
     ],
 )
 def test_the_count_is_0_when_any_answer_is_yes_or_the_filer_cannot_claim(
-    answers: tuple[int, int, int, int], can_claim: int, count: int
+    answers: tuple[int, int, int, int, int], can_claim: int, count: int
 ) -> None:
     capability = CountByConditions(
         SOURCE.get(FAMILY, 2025, CONDITIONS), (*ANSWERS, CAN_CLAIM), (), RESULT

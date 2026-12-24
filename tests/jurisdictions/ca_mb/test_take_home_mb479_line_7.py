@@ -23,12 +23,14 @@ under 19 also claims when the T1's optional answers say they had a spouse or com
 were a parent: the answers feed the same flag.
 
 The guide's "Individuals who do not qualify" ("You cannot claim this credit if any of the following
-applies") gives four more conditions, each an optional yes or no answer of the T1 form `ca-mb/mb479`
+applies") gives four more conditions, and it prints that the filer must have been a resident of
+Manitoba at the end of the year; each is an optional yes or no answer of the T1 form `ca-mb/mb479`
 (1 for yes, a blank read as 0, above 1 refused): claimed as a dependant on another person's Form
 MB428; confined to a prison or a similar institution at the end of the year and there six months or
 more during the year; the spouse or common-law partner claiming a transfer of the age or disability
 amount on their Schedule MB(S2); another person claiming a transfer of the disability amount on
-line 58480 of their Form MB428. The `ca-mb/personal_tax_credit_exclusions` dataset (its own tests
+line 58480 of their Form MB428; not a resident of Manitoba at the end of the year. The
+`ca-mb/personal_tax_credit_exclusions` dataset (its own tests
 pin its figures) counts 0 when any answer is 1 or the can-claim count above is 0, else 1, and line 7
 is the printed claim times that count: 195.00, or 0.00 when it does not qualify.
 
@@ -86,6 +88,7 @@ CHECK_TITLES = (
     "Confined to a prison or a similar institution",
     "Spouse or common-law partner claiming a transfer of the age or disability amount",
     "Another person claiming a transfer of the disability amount",
+    "Not a resident of Manitoba at the end of the year",
 )
 LINE_28 = (
     "ca-mb/mb479_homeowners_affordability_credit_line_28"  # an output, so the form must list it
@@ -93,13 +96,14 @@ LINE_28 = (
 SCHOOL_TAXES = "ca-mb/mb479_school_taxes_line_20"
 ADVANCE = "ca-mb/mb479_homeowners_advance_line_21"
 DAYS = "ca-mb/mb479_days_at_address_line_24"
-# The four optional answers of "Individuals who do not qualify", in the guide's order, the checked
+# The five optional answers of "Individuals who do not qualify", in the guide's order, the checked
 # count of each (a blank read as 0, above 1 refused) and the count of the exclusions dataset.
 ANSWERS = (
     "ca-mb/mb479_claimed_as_dependant_line_7",
     "ca-mb/mb479_confined_to_institution_line_7",
     "ca-mb/mb479_spouse_transfer_line_7",
     "ca-mb/mb479_disability_transfer_line_7",
+    "ca-mb/mb479_not_resident_line_7",
 )
 CHECKED = tuple(f"{answer}_checked" for answer in ANSWERS)
 NOT_EXCLUDED = "ca-mb/mb479_basic_credit_exclusions_count_line_7"

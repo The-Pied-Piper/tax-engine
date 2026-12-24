@@ -918,12 +918,26 @@ MB479_DISABILITY_TRANSFER_LINE_7_CHECKED = CountKind.declare(
 """Another person claiming a transfer of the disability amount, checked, MB479 line 7: the answer
 with a blank read as 0, refused above 1."""
 
+MB479_NOT_RESIDENT_LINE_7 = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7", non_negative=True
+)
+"""Not a resident of Manitoba, MB479 line 7, guide 5007-PC "You must have been a resident of
+Manitoba at the end of the year to claim this credit": the filer's answer, 1 for yes (not a
+resident) and 0 for no, an optional input; read as blank when left out."""
+
+MB479_NOT_RESIDENT_LINE_7_CHECKED = CountKind.declare(
+    CATALOG, "mb479_not_resident_line_7_checked", non_negative=True
+)
+"""Not a resident of Manitoba, checked, MB479 line 7: the answer with a blank read as 0, refused
+above 1."""
+
 MB479_BASIC_CREDIT_EXCLUSIONS_COUNT_LINE_7 = CountKind.declare(
     CATALOG, "mb479_basic_credit_exclusions_count_line_7", non_negative=True
 )
 """Line 7 multiplier, MB479 line 7: 0 when any of the four printed non-qualifying conditions
-applies or the filer cannot claim under the age and homeowners conditions, else 1, from the `ca-
-mb/personal_tax_credit_exclusions` dataset. Not a printed line."""
+applies, the filer was not a resident of Manitoba at the end of the year, or the filer cannot
+claim under the age and homeowners conditions, else 1, from the
+`ca-mb/personal_tax_credit_exclusions` dataset. Not a printed line."""
 
 MB479_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "mb479_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Form MB479 line 7 reads it: the T1's

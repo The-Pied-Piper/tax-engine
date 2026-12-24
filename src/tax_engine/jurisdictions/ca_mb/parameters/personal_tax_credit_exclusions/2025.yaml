@@ -4,8 +4,9 @@
 # MB428 / You were confined to a prison or a similar institution at the end of the year and you were there
 # for six months or more during the year / Your spouse or common-law partner is claiming a transfer of part
 # or all of your age amount or your disability amount on their Schedule MB(S2) / Another person is claiming
-# a transfer of part or all of your disability amount on line 58480 of their Form MB428". The four answers
-# are counts 1 to 4 (1 for yes); count 5 is whether the filer can claim at all under the age and homeowners
+# a transfer of part or all of your disability amount on line 58480 of their Form MB428"; and "You must have been a
+# resident of Manitoba at the end of the year to claim this credit". The five answers are counts 1 to 5 (1 for yes; the
+# fifth is yes when the filer was not a resident); count 6 is whether the filer can claim at all under the age and homeowners
 # conditions (`ca-mb/personal_tax_credit_conditions`; 0 for no). The count is 0 when any applies, else 1;
 # nothing is rounded.
 family: ca-mb/personal_tax_credit_exclusions
@@ -32,7 +33,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "4", relation: equal_to, than: "1"}
+  - text: You were not a resident of Manitoba at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}
   - text: You cannot claim the credit under the age and homeowners conditions
     parts:
       - tests:
-          - {reads: count, position: "5", relation: equal_to, than: "0"}
+          - {reads: count, position: "6", relation: equal_to, than: "0"}
