@@ -40,13 +40,13 @@ SOURCE = YamlParameterSource(manitoba_packages().roots(), manitoba_parameter_par
 FAMILY = "ca-mb/personal_tax_credit_exclusions"
 GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt"
 
-# Made up for this test and not registered: the four answers, the can-claim count and the result.
+# Made up for this test and not registered: the five answers, the can-claim count and the result.
 ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 6))
 CAN_CLAIM = CountKind("ex/can_claim")
 RESULT = CountKind("ex/not_excluded")
 
 
-def test_2025_conditions_are_the_four_bullets_and_no_claim_and_give_0_when_any_applies() -> None:
+def test_2025_conditions_are_the_five_answers_and_no_claim_and_give_0_when_any_applies() -> None:
     data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
     assert data.values == ConditionList(

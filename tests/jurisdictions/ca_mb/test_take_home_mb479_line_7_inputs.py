@@ -1,4 +1,4 @@
-"""MB479 (2025) line 7's four optional yes or no inputs, as the Manitoba take-home manifest part
+"""MB479 (2025) line 7's five optional yes or no inputs, as the Manitoba take-home manifest part
 declares them.
 
 Manitoba guide 5007-PC (Form MB479, Personal tax credit, "Individuals who do not qualify"): "You

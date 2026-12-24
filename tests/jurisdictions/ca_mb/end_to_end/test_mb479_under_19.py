@@ -10,7 +10,8 @@ your 2025 return". A filer under 19 with no spouse and no child has no basic cre
 homeowners condition holds: a filer aged 16 to 18 with school tax paid on a principal residence
 (MB479 line 20 and days at the address on line 24, so line 26 above 0) has the basic credit of
 195.00 on line 7; under 16 does not (the guide's homeowners credit needs "You were 16 years of age
-or older at the end of the year").
+or older at the end of the year"), and a yes to any of the five
+non-qualifying conditions of the guide (the optional answers of line 7) takes it away.
 A filer 19 or
 older (born 1980) is unchanged,
 and one born in 1955 still has the basic line: the basic credit of 195.00 less 1% of the family
@@ -28,7 +29,7 @@ from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
@@ -163,3 +164,35 @@ def test_a_filer_under_19_who_answers_no_to_both_has_no_credits(year: int) -> No
 
     assert _figure(sheet, LINE_7) == D("0.00")
     assert _figure(sheet, LINE_81) == D("0.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "ca-mb/mb479_claimed_as_dependant_line_7",
+        "ca-mb/mb479_confined_to_institution_line_7",
+        "ca-mb/mb479_spouse_transfer_line_7",
+        "ca-mb/mb479_disability_transfer_line_7",
+        "ca-mb/mb479_not_resident_line_7",
+    ],
+)
+def test_a_yes_to_a_non_qualifying_condition_takes_the_basic_credit_away(
+    year: int, answer: str
+) -> None:
+    kind = artifact_kinds().kind(answer)
+    assert isinstance(kind, CountKind)
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(
+            JurisdictionCode("CA-MB"),
+            year,
+            (
+                Artifact(EMPLOYMENT_INCOME, D("10000")),
+                Artifact(BIRTH_YEAR, 1980),
+                Artifact(kind, 1),
+            ),
+        )
+    )
+    (sheet,) = worksheets["ca-mb/mb479"]
+
+    assert _figure(sheet, LINE_7) == D("0.00")
