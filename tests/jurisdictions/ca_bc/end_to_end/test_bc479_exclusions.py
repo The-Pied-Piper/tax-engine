@@ -17,6 +17,11 @@ Columbia at the end of December 31 of the year for which you are claiming the cr
 confined, died, bankruptcy and residence answers are shared by both credits; the exempt answer
 bars the sales tax credit only and the foreign country answer the renter's tax credit only.
 
+Partner answers (guide 5010-PC, lines 523-549 and 872-912): a partner who is not a resident on
+December 31 or who died in the year bars line 10 only; a partner confined or exempt from income tax
+bars lines 9 and 10; a partner claiming the sales tax credit for both bars lines 9 and 10, and
+claiming the renter's tax credit for both bars line 44.
+
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
 400.00. A barred credit is 0.00.
@@ -61,9 +66,29 @@ BANKRUPT = "ca-bc/bc479_bankruptcy_return"
 NOT_RESIDENT = "ca-bc/bc479_not_resident_on_december_31"
 EXEMPT = "ca-bc/bc479_exempt_from_income_tax"
 FOREIGN = "ca-bc/bc479_foreign_country_employee"
-ANSWERS = (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, EXEMPT, FOREIGN)
+PARTNER_NOT_RESIDENT = "ca-bc/bc479_partner_not_resident_on_december_31"
+PARTNER_CONFINED = "ca-bc/bc479_partner_confined_to_prison_over_six_months"
+PARTNER_EXEMPT = "ca-bc/bc479_partner_exempt_from_income_tax"
+PARTNER_DIED = "ca-bc/bc479_partner_died_in_the_year"
+PARTNER_CLAIMING_SALES = "ca-bc/bc479_partner_claiming_sales_tax_credit"
+PARTNER_CLAIMING_RENTERS = "ca-bc/bc479_partner_claiming_renters_credit"
+ANSWERS = (
+    CONFINED,
+    DIED,
+    BANKRUPT,
+    NOT_RESIDENT,
+    EXEMPT,
+    FOREIGN,
+    PARTNER_NOT_RESIDENT,
+    PARTNER_CONFINED,
+    PARTNER_EXEMPT,
+    PARTNER_DIED,
+    PARTNER_CLAIMING_SALES,
+    PARTNER_CLAIMING_RENTERS,
+)
 SALES_ALLOWED = "ca-bc/bc479_sales_tax_credit_not_barred"
 RENTERS_ALLOWED = "ca-bc/bc479_renters_credit_not_barred"
+SPOUSE_ALLOWED = "ca-bc/bc479_spouse_credit_not_barred"
 
 
 def _figure(sheet: Worksheet, name: str) -> Decimal:
@@ -97,6 +122,12 @@ def _bc479(year: int, *answers: tuple[str, int]) -> Worksheet:
         (NOT_RESIDENT, "0.00", "0.00", "0.00"),
         (EXEMPT, "0.00", "0.00", "400.00"),
         (FOREIGN, "75.00", "75.00", "0.00"),
+        (PARTNER_NOT_RESIDENT, "75.00", "0.00", "400.00"),
+        (PARTNER_CONFINED, "0.00", "0.00", "400.00"),
+        (PARTNER_EXEMPT, "0.00", "0.00", "400.00"),
+        (PARTNER_DIED, "75.00", "0.00", "400.00"),
+        (PARTNER_CLAIMING_SALES, "0.00", "0.00", "400.00"),
+        (PARTNER_CLAIMING_RENTERS, "75.00", "75.00", "0.00"),
     ],
 )
 def test_a_yes_answer_bars_the_credits_it_is_printed_for(
@@ -123,7 +154,7 @@ def test_an_answer_above_1_is_refused() -> None:
         _bc479(2025, (BANKRUPT, 2))
 
 
-def test_the_inputs_part_declares_six_optional_count_inputs() -> None:
+def test_the_inputs_part_declares_twelve_optional_count_inputs() -> None:
     part = yaml.safe_load((BC_PARTS / "bc479_exclusions_input.yaml").read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -135,7 +166,7 @@ def test_the_inputs_part_declares_six_optional_count_inputs() -> None:
         assert "unit" not in declaration
 
 
-@pytest.mark.parametrize("name", [*ANSWERS, SALES_ALLOWED, RENTERS_ALLOWED])
+@pytest.mark.parametrize("name", [*ANSWERS, SALES_ALLOWED, RENTERS_ALLOWED, SPOUSE_ALLOWED])
 def test_the_answers_and_the_counts_are_registered_non_negative_count_kinds(name: str) -> None:
     kind = artifact_kinds().kind(name)
 
@@ -155,6 +186,15 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
         "Not a resident of British Columbia on December 31",
         "Exempt from income tax at the end of the year",
         "Employee of a foreign country, or family member or servant of one",
+        "Spouse or common-law partner not a resident of British Columbia on December 31",
+        (
+            "Spouse or common-law partner confined to a prison or similar institution at the end "
+            "of the year and for more than six months in total for the year"
+        ),
+        "Spouse or common-law partner exempt from income tax at the end of the year",
+        "Spouse or common-law partner died in the year",
+        "Spouse or common-law partner is claiming the sales tax credit for both of you",
+        "Spouse or common-law partner is claiming the renter's tax credit for both of you",
     )
     checks: list[dict[str, Any]] = [
         {
@@ -168,13 +208,16 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
     ]
 
     def counted(
-        title: str, conditions: str, answers: tuple[str, ...], output: str
+        title: str, conditions: str, answers: tuple[str, ...], output: str, *unchecked: str
     ) -> dict[str, Any]:
         return {
             "name": "ca/count_by_conditions",
             "title": title,
             "params": {"conditions": conditions},
-            "consumes": {"counts": [f"{name}_checked" for name in answers], "amounts": []},
+            "consumes": {
+                "counts": [*(f"{name}_checked" for name in answers), *unchecked],
+                "amounts": [],
+            },
             "produces": {"output": output},
         }
 
@@ -184,13 +227,29 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
         counted(
             "Sales tax credit not barred",
             "ca-bc/sales_tax_credit_exclusions",
-            (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, EXEMPT),
+            (
+                CONFINED,
+                DIED,
+                BANKRUPT,
+                NOT_RESIDENT,
+                EXEMPT,
+                PARTNER_CONFINED,
+                PARTNER_EXEMPT,
+                PARTNER_CLAIMING_SALES,
+            ),
             SALES_ALLOWED,
         ),
         counted(
             "Renter's tax credit not barred",
             "ca-bc/renters_credit_exclusions",
-            (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, FOREIGN),
+            (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, FOREIGN, PARTNER_CLAIMING_RENTERS),
             RENTERS_ALLOWED,
+        ),
+        counted(
+            "Spouse or common-law partner credit not barred",
+            "ca-bc/spouse_credit_exclusions",
+            (PARTNER_NOT_RESIDENT, PARTNER_DIED),
+            SPOUSE_ALLOWED,
+            "ca-bc/bc479_sales_tax_credit_not_barred",
         ),
     ]

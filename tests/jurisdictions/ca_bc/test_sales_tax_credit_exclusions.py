@@ -9,7 +9,10 @@ the year that you are claiming the credit / You were exempt from income tax at t
 "Do not claim this credit on a return for a person who died in 2025"; "The British Columbia sales
 tax credit cannot be claimed on your pre-bankruptcy return or in-bankruptcy return"; "You can claim
 this credit if, on December 31, 2025, you were a resident of British Columbia". The answers, in
-order: confined, died, bankrupt, not a resident on December 31, exempt from income tax.
+order: confined, died, bankrupt, not a resident on December 31, exempt from income tax; then the
+partner's, from the same sentences ("either of you") and "you and your spouse or common-law partner
+need to decide who will claim the sales tax credit for the both of you": partner confined, partner
+exempt from income tax, partner claiming the credit for both.
 
 One condition per printed sentence, each on one yes or no answer (1 for yes) in the order above:
 the count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
@@ -53,10 +56,16 @@ TEXTS = (
     "Pre-bankruptcy return or in-bankruptcy return",
     "Not a resident of British Columbia on December 31",
     "Exempt from income tax at the end of the year",
+    (
+        "Spouse or common-law partner confined to a prison or similar institution at the end of "
+        "the year and for more than six months in total for the year"
+    ),
+    "Spouse or common-law partner exempt from income tax at the end of the year",
+    "Spouse or common-law partner is claiming the sales tax credit for both of you",
 )
 
 # Made up for this test and not registered: the answers and the count they give.
-ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 5 + 1))
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 8 + 1))
 ALLOWED = CountKind("ex/allowed")
 
 
@@ -67,13 +76,13 @@ def _condition(position: int, text: str) -> Condition:
 
 
 @pytest.mark.parametrize("year", [2025, 2026])
-def test_the_count_is_0_when_any_of_the_5_answers_is_yes(year: int) -> None:
+def test_the_count_is_0_when_any_of_the_8_answers_is_yes(year: int) -> None:
     data = SOURCE.get(FAMILY, year, CONDITIONS)
 
     assert data.values == ConditionList(
         0, tuple(_condition(number, text) for number, text in enumerate(TEXTS, start=1))
     )
-    assert data.values.count_positions_read == frozenset(range(1, 5 + 1))
+    assert data.values.count_positions_read == frozenset(range(1, 8 + 1))
     assert data.values.amount_positions_read == frozenset()
 
 
@@ -86,7 +95,7 @@ def test_the_dataset_cites_the_guide_and_does_not_round(year: int) -> None:
 
 
 @pytest.mark.parametrize(
-    ("yes", "count"), [(None, 1), *[(position, 0) for position in range(1, 5 + 1)]]
+    ("yes", "count"), [(None, 1), *[(position, 0) for position in range(1, 8 + 1)]]
 )
 def test_one_yes_answer_gives_0_and_all_no_gives_1(yes: int | None, count: int) -> None:
     capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (), ALLOWED)

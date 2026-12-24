@@ -783,7 +783,8 @@ BC479_SPOUSE_CREDIT_LINE_10 = AmountKind.declare(
     CATALOG, "bc479_spouse_credit_line_10", non_negative=True
 )
 """Additional credit for your spouse or common-law partner, BC479 line 10 (line 60350): the claim
-with a spouse or common-law partner on December 31, else 0.00."""
+with a spouse or common-law partner on December 31, else 0.00; also 0.00 when a condition printed
+in the guide bars it (`BC479_SPOUSE_CREDIT_NOT_BARRED`)."""
 
 BC479_INCOME_FOR_SALES_TAX_CREDIT_LINE_8 = AmountKind.declare(
     CATALOG, "bc479_income_for_sales_tax_credit_line_8", non_negative=True
@@ -803,7 +804,8 @@ BC479_BASIC_SALES_TAX_CREDIT_LINE_9 = AmountKind.declare(
 )
 """Basic sales tax credit, BC479 line 9 (line 60330) "Basic sales tax credit Claim $75": the amount
 claimed, the same at every income, or 0.00 for a filer under 19 at the end of the year (from the
-year of birth, `ca/birth_year`; see `BC479_AGE_19_OR_OLDER`)."""
+year of birth, `ca/birth_year`; see `BC479_AGE_19_OR_OLDER`) or when a condition printed in the
+guide bars the credit (`BC479_SALES_TAX_CREDIT_NOT_BARRED`)."""
 
 BC479_BASIC_SALES_TAX_CREDIT_CLAIM_LINE_9 = AmountKind.declare(
     CATALOG, "bc479_basic_sales_tax_credit_claim_line_9", non_negative=True
@@ -961,10 +963,13 @@ BC479_RENTERS_CREDIT_CLAIM_LINE_44 = AmountKind.declare(
 BC479_CONFINED_TO_PRISON_OVER_SIX_MONTHS = CountKind.declare(
     CATALOG, "bc479_confined_to_prison_over_six_months", non_negative=True
 )
-"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "You were confined to a prison or
-a similar institution at the end of the year and you have been confined for more than six months
-in total for the year that you are claiming the credit": the caller's optional answer, 1 for yes
-and 0 for no, a blank read as 0. It is not a line of the form."""
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC), "Sales tax credit": "You were
+confined to a prison or a similar institution at the end of the year and you have been confined for
+more than six months in total for the year that you are claiming the credit"; "British Columbia
+renter's tax credit": "You were confined to a prison or similar institution at the end of the year
+and you have been confined for more than six months in total for the year that you are claiming the
+credit": the caller's optional answer, 1 for yes and 0 for no, a blank read as 0. It is not a line
+of the form."""
 
 BC479_CONFINED_TO_PRISON_OVER_SIX_MONTHS_CHECKED = CountKind.declare(
     CATALOG, "bc479_confined_to_prison_over_six_months_checked", non_negative=True
@@ -975,9 +980,10 @@ BC479_CONFINED_TO_PRISON_OVER_SIX_MONTHS_CHECKED = CountKind.declare(
 BC479_RETURN_OF_A_PERSON_WHO_DIED = CountKind.declare(
     CATALOG, "bc479_return_of_a_person_who_died", non_negative=True
 )
-"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "Do not claim this credit on a
-return for a person who died in 2025": the caller's optional answer, 1 for yes and 0 for no, a
-blank read as 0. It is not a line of the form."""
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC), "Sales tax credit" and "British
+Columbia renter's tax credit", each: "Do not claim this credit on a return for a person who died in
+2025": the caller's optional answer, 1 for yes and 0 for no, a blank read as 0. It is not a line
+of the form."""
 
 BC479_RETURN_OF_A_PERSON_WHO_DIED_CHECKED = CountKind.declare(
     CATALOG, "bc479_return_of_a_person_who_died_checked", non_negative=True
@@ -986,9 +992,11 @@ BC479_RETURN_OF_A_PERSON_WHO_DIED_CHECKED = CountKind.declare(
 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
 
 BC479_BANKRUPTCY_RETURN = CountKind.declare(CATALOG, "bc479_bankruptcy_return", non_negative=True)
-"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "cannot be claimed on your pre-
-bankruptcy return or in-bankruptcy return": the caller's optional answer, 1 for yes and 0 for no,
-a blank read as 0. It is not a line of the form."""
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC), "Sales tax credit": "The British
+Columbia sales tax credit cannot be claimed on your pre-bankruptcy return or in-bankruptcy
+return"; "British Columbia renter's tax credit": "The British Columbia renter's tax credit cannot
+be claimed on your pre-bankruptcy or in-bankruptcy return": the caller's optional answer, 1 for
+yes and 0 for no, a blank read as 0. It is not a line of the form."""
 
 BC479_BANKRUPTCY_RETURN_CHECKED = CountKind.declare(
     CATALOG, "bc479_bankruptcy_return_checked", non_negative=True
@@ -999,9 +1007,11 @@ BC479_BANKRUPTCY_RETURN_CHECKED = CountKind.declare(
 BC479_NOT_RESIDENT_ON_DECEMBER_31 = CountKind.declare(
     CATALOG, "bc479_not_resident_on_december_31", non_negative=True
 )
-"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): the credit needs residence in
-British Columbia on December 31, 2025: the caller's optional answer, 1 for yes and 0 for no, a
-blank read as 0. It is not a line of the form."""
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC), "Sales tax credit": "You can
+claim this credit if, on December 31, 2025, you were a resident of British Columbia"; "British
+Columbia renter's tax credit": "You were a resident of British Columbia at the end of December
+31 of the year for which you are claiming the credit": the caller's optional answer, 1 for yes
+(not a resident) and 0 for no, a blank read as 0. It is not a line of the form."""
 
 BC479_NOT_RESIDENT_ON_DECEMBER_31_CHECKED = CountKind.declare(
     CATALOG, "bc479_not_resident_on_december_31_checked", non_negative=True
@@ -1035,21 +1045,117 @@ BC479_FOREIGN_COUNTRY_EMPLOYEE_CHECKED = CountKind.declare(
 """The answer of `ca-bc/bc479_foreign_country_employee` after the check that it is 0 or 1
 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
 
+BC479_PARTNER_NOT_RESIDENT_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "bc479_partner_not_resident_on_december_31", non_negative=True
+)
+"""BC479 line 10 (guide 5010-PC, "Sales tax credit"): "If you are claiming the additional credit for
+your spouse or common-law partner (line 10), your spouse or common-law partner must have been a
+resident of British Columbia on December 31, 2025": the caller's optional answer, 1 for yes (the
+partner was not a resident) and 0 for no, a blank read as 0. It bars line 10 only. It is not a line
+of the form."""
+
+BC479_PARTNER_NOT_RESIDENT_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_not_resident_on_december_31_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_not_resident_on_december_31` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_PARTNER_CONFINED_TO_PRISON_OVER_SIX_MONTHS = CountKind.declare(
+    CATALOG, "bc479_partner_confined_to_prison_over_six_months", non_negative=True
+)
+"""BC479 lines 9 and 10 (guide 5010-PC, "Sales tax credit"): "You or your spouse are not eligible
+for this credit if any of the following conditions apply to either of you: ... You were confined
+to a prison or a similar institution at the end of the year and you have been confined for more
+than six months in total for the year that you are claiming the credit": the caller's optional
+answer for the spouse or common-law partner, 1 for yes and 0 for no, a blank read as 0. It is
+not a line of the form."""
+
+BC479_PARTNER_CONFINED_TO_PRISON_OVER_SIX_MONTHS_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_confined_to_prison_over_six_months_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_confined_to_prison_over_six_months` after the check that it is
+0 or 1 (`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_PARTNER_EXEMPT_FROM_INCOME_TAX = CountKind.declare(
+    CATALOG, "bc479_partner_exempt_from_income_tax", non_negative=True
+)
+"""BC479 lines 9 and 10 (guide 5010-PC, "Sales tax credit"): "You or your spouse are not eligible
+for this credit if any of the following conditions apply to either of you: ... You were exempt
+from income tax at the end of the year": the caller's optional answer for the spouse or
+common-law partner, 1 for yes and 0 for no, a blank read as 0. It is not a line of the form."""
+
+BC479_PARTNER_EXEMPT_FROM_INCOME_TAX_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_exempt_from_income_tax_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_exempt_from_income_tax` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_PARTNER_DIED_IN_THE_YEAR = CountKind.declare(
+    CATALOG, "bc479_partner_died_in_the_year", non_negative=True
+)
+"""BC479 line 10 (guide 5010-PC, "Sales tax credit"): the partner must have been a resident "on
+December 31, 2025", which a partner who died during the year was not: the caller's optional
+answer, 1 for yes and 0 for no, a blank read as 0. It bars line 10 only. It is not a line of the
+form."""
+
+BC479_PARTNER_DIED_IN_THE_YEAR_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_died_in_the_year_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_died_in_the_year` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_PARTNER_CLAIMING_SALES_TAX_CREDIT = CountKind.declare(
+    CATALOG, "bc479_partner_claiming_sales_tax_credit", non_negative=True
+)
+"""BC479 lines 9 and 10 (guide 5010-PC, "Sales tax credit"): "If you had an eligible spouse or
+common-law partner on December 31, 2025, you and your spouse or common-law partner need to decide
+who will claim the sales tax credit for the both of you": the caller's optional answer "your
+spouse or common-law partner is claiming the credit for both of you", 1 for yes and 0 for no, a
+blank read as 0. It is not a line of the form."""
+
+BC479_PARTNER_CLAIMING_SALES_TAX_CREDIT_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_claiming_sales_tax_credit_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_claiming_sales_tax_credit` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_PARTNER_CLAIMING_RENTERS_CREDIT = CountKind.declare(
+    CATALOG, "bc479_partner_claiming_renters_credit", non_negative=True
+)
+"""BC479 line 44 (guide 5010-PC, "British Columbia renter's tax credit"): "If you have a spouse or
+common-law partner, only one credit can be claimed per couple even if both rent their own homes":
+the caller's optional answer "your spouse or common-law partner is claiming the credit for both of
+you", 1 for yes and 0 for no, a blank read as 0. It is not a line of the form."""
+
+BC479_PARTNER_CLAIMING_RENTERS_CREDIT_CHECKED = CountKind.declare(
+    CATALOG, "bc479_partner_claiming_renters_credit_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_partner_claiming_renters_credit` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
 BC479_SALES_TAX_CREDIT_NOT_BARRED = CountKind.declare(
     CATALOG, "bc479_sales_tax_credit_not_barred", non_negative=True
 )
 """BC479 sales tax credit (lines 9 and 10) not barred: 0 when any of the guide's printed conditions
 applies (confined, a person who died, bankruptcy, not a resident on December 31, exempt from
-income tax), else 1, from the `ca-bc/sales_tax_credit_exclusions` dataset. Not a line of the
-form."""
+income tax, the partner confined or exempt, the partner claiming the credit for both), else 1,
+from the `ca-bc/sales_tax_credit_exclusions` dataset. Not a line of the form."""
 
 BC479_RENTERS_CREDIT_NOT_BARRED = CountKind.declare(
     CATALOG, "bc479_renters_credit_not_barred", non_negative=True
 )
 """BC479 renter's tax credit (line 44) not barred: 0 when any of the guide's printed conditions
 applies (confined, a person who died, bankruptcy, not a resident on December 31, employee of a
-foreign country), else 1, from the `ca-bc/renters_credit_exclusions` dataset. Not a line of the
-form."""
+foreign country, the partner claiming the credit for both), else 1, from the
+`ca-bc/renters_credit_exclusions` dataset. Not a line of the form."""
+
+BC479_SPOUSE_CREDIT_NOT_BARRED = CountKind.declare(
+    CATALOG, "bc479_spouse_credit_not_barred", non_negative=True
+)
+"""BC479 line 10 not barred: 0 when the credit is barred for line 9
+(`ca-bc/bc479_sales_tax_credit_not_barred` is 0) or the spouse or common-law partner was not a
+resident of British Columbia on December 31 or died in the year, else 1, from the
+`ca-bc/spouse_credit_exclusions` dataset. Not a line of the form."""
 
 BC479_BASIC_SALES_TAX_CREDIT_BEFORE_EXCLUSIONS_LINE_9 = AmountKind.declare(
     CATALOG, "bc479_basic_sales_tax_credit_before_exclusions_line_9", non_negative=True
@@ -1081,8 +1187,9 @@ BC479_RENTERS_CREDIT_LINE_44 = AmountKind.declare(
     CATALOG, "bc479_renters_credit_line_44", non_negative=True
 )
 """British Columbia renter's tax credit, BC479 line 44 (line 60576): "0" when line 37 is under six
-months (blank read as 0) or the filer was under 19 at the end of the year, else "Line 38 minus line
-43 (if negative, enter "0")"."""
+months (blank read as 0), the filer was under 19 at the end of the year or a condition printed in
+the guide bars the credit (`BC479_RENTERS_CREDIT_NOT_BARRED`), else "Line 38 minus line 43 (if
+negative, enter "0")"."""
 
 BC479_CREDIT_BEFORE_REDUCTION_LINE_11 = AmountKind.declare(
     CATALOG, "bc479_credit_before_reduction_line_11", non_negative=True

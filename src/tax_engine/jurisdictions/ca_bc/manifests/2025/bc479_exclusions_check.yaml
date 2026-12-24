@@ -1,6 +1,6 @@
 # Form BC479 (2025) lines 9, 10 and 44: the printed conditions that bar a credit (CRA 5010-PC). Each yes or no answer is checked
 # once (ca/yes_or_no_count, a blank read as 0, above 1 refused), then each credit counts its own answers through
-# ca/count_by_conditions: 0 when any applies, else 1. Lines 9, 10 and 44 multiply by their count. Not lines of the form.
+# ca/count_by_conditions: 0 when any applies, else 1. Line 10 also counts the partner's residence and death (ca-bc/spouse_credit_exclusions, which reads the sales tax credit count too). Lines 9, 10 and 44 multiply by their count. Not lines of the form.
 form:
   name: ca-bc/bc479
 capabilities:
@@ -52,6 +52,54 @@ capabilities:
       count: "0"
     produces:
       output: ca-bc/bc479_foreign_country_employee_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner not a resident of British Columbia on December 31"
+    consumes:
+      count: ca-bc/bc479_partner_not_resident_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_not_resident_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year"
+    consumes:
+      count: ca-bc/bc479_partner_confined_to_prison_over_six_months
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner exempt from income tax at the end of the year"
+    consumes:
+      count: ca-bc/bc479_partner_exempt_from_income_tax
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_exempt_from_income_tax_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner died in the year"
+    consumes:
+      count: ca-bc/bc479_partner_died_in_the_year
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_died_in_the_year_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner is claiming the sales tax credit for both of you"
+    consumes:
+      count: ca-bc/bc479_partner_claiming_sales_tax_credit
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_claiming_sales_tax_credit_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner is claiming the renter's tax credit for both of you"
+    consumes:
+      count: ca-bc/bc479_partner_claiming_renters_credit
+    blank:
+      count: "0"
+    produces:
+      output: ca-bc/bc479_partner_claiming_renters_credit_checked
   - name: ca/count_by_conditions
     title: "Sales tax credit not barred"
     params:
@@ -63,6 +111,9 @@ capabilities:
         - ca-bc/bc479_bankruptcy_return_checked
         - ca-bc/bc479_not_resident_on_december_31_checked
         - ca-bc/bc479_exempt_from_income_tax_checked
+        - ca-bc/bc479_partner_confined_to_prison_over_six_months_checked
+        - ca-bc/bc479_partner_exempt_from_income_tax_checked
+        - ca-bc/bc479_partner_claiming_sales_tax_credit_checked
       amounts: []
     produces:
       output: ca-bc/bc479_sales_tax_credit_not_barred
@@ -77,6 +128,19 @@ capabilities:
         - ca-bc/bc479_bankruptcy_return_checked
         - ca-bc/bc479_not_resident_on_december_31_checked
         - ca-bc/bc479_foreign_country_employee_checked
+        - ca-bc/bc479_partner_claiming_renters_credit_checked
       amounts: []
     produces:
       output: ca-bc/bc479_renters_credit_not_barred
+  - name: ca/count_by_conditions
+    title: "Spouse or common-law partner credit not barred"
+    params:
+      conditions: ca-bc/spouse_credit_exclusions
+    consumes:
+      counts:
+        - ca-bc/bc479_partner_not_resident_on_december_31_checked
+        - ca-bc/bc479_partner_died_in_the_year_checked
+        - ca-bc/bc479_sales_tax_credit_not_barred
+      amounts: []
+    produces:
+      output: ca-bc/bc479_spouse_credit_not_barred

@@ -18,8 +18,9 @@
 # Step 3 is the form's own gate (its result is the claim; step 5 gives line 44): a filer under six months does not qualify,
 # so line 44 is the printed "0" (the `ca-bc/renters_credit_zero` dataset, through core/credit_amount) and the amount of step 1
 # is not claimed. core/choose_by_count chooses by the count of step 2. The count and the "0" have plain-words titles, as the
-# sentence of line 44 names them. The guide's other eligibility rules (residence at the end of December, one claim for a
-# couple, no months paid to a non-arm's length party) are answered by the filer in the months entered on line 37. A
+# sentence of line 44 names them. The guide's rule that no months are paid to a non-arm's length party is answered by the
+# filer in the months entered on line 37; residence at the end of December and one claim for a couple are their own answers
+# (`bc479_exclusions_input.yaml`), counted by step 6. A
 # salary-only caller gives no months, so line 44 is 0.00 at every salary.
 # Steps 4 and 5 count the guide's age rule, the same one line 9 reads: "You are 19 years of age or older, or married or in a
 # common-law partnership, or a parent of a child" (CRA 5010-PC). A filer under 19 gets 0.00 unless the T1's
@@ -28,7 +29,7 @@
 # is read as 1 by step 5, so a request that leaves the year out is unchanged; not a line of the form). Step 5 is
 # core/times_count: the result of step 3 times the flag, not a line of the form. Step 6 is core/times_count: that figure times the
 # count of the guide's printed conditions that bar the credit (confined, a person who died, bankruptcy, not a resident on
-# December 31, employee of a foreign country; `bc479_exclusions_check.yaml`: 0 when any applies, else 1) is line 44.
+# December 31, employee of a foreign country, the partner claiming the credit for both; `bc479_exclusions_check.yaml`: 0 when any applies, else 1) is line 44.
 form:
   name: ca-bc/bc479
 capabilities:

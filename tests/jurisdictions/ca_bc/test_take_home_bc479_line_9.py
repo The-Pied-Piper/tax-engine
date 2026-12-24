@@ -61,6 +61,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-bc/bc479_renters_credit_not_barred
+        - ca-bc/bc479_spouse_credit_not_barred
         - ca-bc/bc479_basic_sales_tax_credit_line_9
     """)
 

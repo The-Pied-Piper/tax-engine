@@ -75,7 +75,7 @@ FORM_TEXT = dedent(f"""\
       name: {FORM}
       required: true
       exports:
-        - ca-bc/bc479_sales_tax_credit_not_barred
+        - ca-bc/bc479_spouse_credit_not_barred
         - {LINE_44}
         - {LINE_6}
     capabilities: []

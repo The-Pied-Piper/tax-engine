@@ -129,7 +129,7 @@ def test_the_part_is_the_printed_amount_and_its_product_with_the_answer() -> Non
             "reference": "10",
             "unit": "ca/cad",
             "params": {"rounding": "ca-bc/cent_rounding"},
-            "consumes": {"amount": before, "count": "ca-bc/bc479_sales_tax_credit_not_barred"},
+            "consumes": {"amount": before, "count": "ca-bc/bc479_spouse_credit_not_barred"},
             "produces": {"output": "ca-bc/bc479_spouse_credit_line_10"},
         },
     ]
