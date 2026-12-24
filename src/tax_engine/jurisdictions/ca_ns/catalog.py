@@ -202,7 +202,7 @@ line 18: 1 or 0."""
 NS428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
     CATALOG, "ns428_young_children_partner_figure_needed", non_negative=True
 )
-"""Whether the partner\'s net income is needed for the amount for young children (NS428 line 18): 1
+"""Whether the partner's net income is needed for the amount for young children (NS428 line 18): 1
 when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
 else 0."""
 
