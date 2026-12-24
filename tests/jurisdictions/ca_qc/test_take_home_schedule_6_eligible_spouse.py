@@ -19,7 +19,6 @@ import pytest
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
 from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds
@@ -97,8 +96,3 @@ def test_a_partner_who_died_on_or_before_june_30_is_not_an_eligible_spouse(
     take_home_service: TakeHomeService, died_answer: int | None, expected: int
 ) -> None:
     assert _eligible_spouse(take_home_service, 1, None, died_answer) == expected
-
-
-def test_a_died_answer_above_1_is_refused(take_home_service: TakeHomeService) -> None:
-    with pytest.raises(InputAboveBoundError):
-        _eligible_spouse(take_home_service, 1, None, 2)

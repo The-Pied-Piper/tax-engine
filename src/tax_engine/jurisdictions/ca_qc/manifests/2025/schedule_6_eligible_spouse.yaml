@@ -7,8 +7,8 @@
 # identification form's checked yes or no answer to the spouse or common-law partner on December 31
 # question (`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), and a caller who
 # gives no line 38101 answer gets that T1 answer. A partner who died on or before June 30 is not
-# an eligible spouse (schedule_6_partner_died_on_or_before_june_30.yaml). None is ever blank. Column 2 (the spouse's figures)
-# counts only when this is 1. Not a line of the form.
+# an eligible spouse (schedule_6_partner_died_on_or_before_june_30.yaml). None is ever blank.
+# Column 2 (the spouse's figures) counts only when this is 1. Not a line of the form.
 form:
   name: ca-qc/schedule_6
 capabilities:

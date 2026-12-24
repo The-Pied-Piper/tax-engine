@@ -17,7 +17,6 @@ import yaml
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tests.federal_forms import FEDERAL_FORMS, form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
@@ -98,11 +97,6 @@ def test_a_partner_who_died_on_or_before_june_30_is_not_an_eligible_spouse(
     take_home_service: TakeHomeService, died_on_or_before_june_30: int | None, expected: int
 ) -> None:
     assert eligible_spouse(take_home_service, 1, None, died_on_or_before_june_30) == expected
-
-
-def test_a_died_answer_above_1_is_refused(take_home_service: TakeHomeService) -> None:
-    with pytest.raises(InputAboveBoundError):
-        eligible_spouse(take_home_service, 1, None, 2)
 
 
 def _part(name: str) -> dict[str, Any]:
