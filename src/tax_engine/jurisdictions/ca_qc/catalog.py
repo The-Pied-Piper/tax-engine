@@ -3868,8 +3868,15 @@ SCHEDULE_K_COLUMN_PREMIUM_LINE_83 = AmountKind.declare(
     CATALOG, "schedule_k_column_premium_line_83", non_negative=True
 )
 """Schedule K line 83, "Add lines 81 and 82 (maximum $766)": the lesser of the two lines added and
-the printed maximum `ca-qc/schedule_k_line_83_maximum` (766.00). One core/capped_amount, the last
-step of `tp1_schedule_k_line_83.yaml`."""
+the printed maximum of line 83. One core/lesser_of, the last step of
+`tp1_schedule_k_line_83.yaml`."""
+
+SCHEDULE_K_MAXIMUM_PREMIUM_LINE_83 = AmountKind.declare(
+    CATALOG, "schedule_k_maximum_premium_line_83", non_negative=True
+)
+"""The printed maximum of Schedule K line 83 (766.00), taken as printed from
+`ca-qc/schedule_k_line_83_maximum` and never recomputed. One core/credit_amount, the second step of
+`tp1_schedule_k_line_83.yaml`; engine-internal, not a line of the form."""
 
 SCHEDULE_K_MONTHS_IN_YEAR_LINE_85 = AmountKind.declare(
     CATALOG, "schedule_k_months_in_year_line_85", non_negative=True
@@ -5142,28 +5149,23 @@ MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
 """Schedule K lines 81 and 82 added, before line 83's maximum, totalled into the return summary's
 own artifact."""
 
-MARGINAL_PREMIUM_LINE_83 = AmountKind.declare(
-    CATALOG, "marginal_premium_line_83", non_negative=True
+MARGINAL_PREMIUM_LINE_83_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_line_83_maximum", non_negative=True
 )
-"""Schedule K line 83, totalled into the return summary's own artifact."""
+"""Schedule K line 83's printed maximum premium, taken whole into the return summary's own
+artifact."""
 
-MARGINAL_PREMIUM_CUT_BY_MAXIMUM = AmountKind.declare(
-    CATALOG, "marginal_premium_cut_by_maximum", non_negative=True
+MARGINAL_PREMIUM_ROOM_UNDER_MAXIMUM = AmountKind.declare(
+    CATALOG, "marginal_premium_room_under_maximum", non_negative=True
 )
-"""What Schedule K line 83's printed maximum cuts off the sum of lines 81 and 82: 0 when the sum is
-under the maximum, more once it is at it."""
+"""What is left of line 83's printed maximum above the sum of lines 81 and 82: 0 once the sum is at
+the maximum."""
 
-MARGINAL_PREMIUM_MAXIMUM_REACHED_GATE = AmountKind.declare(
-    CATALOG, "marginal_premium_maximum_reached_gate", non_negative=True
+MARGINAL_PREMIUM_UNDER_MAXIMUM_GATE = AmountKind.declare(
+    CATALOG, "marginal_premium_under_maximum_gate", non_negative=True
 )
-"""1 once Schedule K line 83's printed maximum cuts the premium off (a further dollar of premium
-income raises no line), 0 while it does not."""
-
-MARGINAL_PREMIUM_RATE_ON_INCOME_AT_MAXIMUM = AmountKind.declare(
-    CATALOG, "marginal_premium_rate_on_income_at_maximum", non_negative=True
-)
-"""The premium rate scaled by the months not checked, counted only once line 83's maximum applies:
-the part taken off below."""
+"""1 while the sum of lines 81 and 82 is under line 83's printed maximum (a further dollar of
+premium income still raises line 83), 0 at the maximum and above."""
 
 MARGINAL_PREMIUM_RATE_ON_INCOME_BELOW_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_rate_on_income_below_maximum", non_negative=True

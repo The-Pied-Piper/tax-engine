@@ -2,11 +2,11 @@
 wires it. Printed as "Add lines 81 and 82 (maximum $766)".
 
 `core/sum` adds lines 81 and 82, rounded half-up to the cent by `ca-qc/cent_rounding`, and
-`core/capped_amount` takes the lesser of that sum and the printed maximum `ca-
-qc/schedule_k_line_83_maximum` (766.00), so above a line 48 of $14,669 the line is $766. Line 48 is
-given straight to Part C, as line 77 receives it, on both sides of each printed column edge; the
-last tests run the real Part A chain from a salary. The expected figures are hand-computed from the
-printed lines, not an official example.
+`core/credit_amount` takes the printed maximum `ca-qc/schedule_k_line_83_maximum` (766.00) whole and
+`core/lesser_of` takes the lesser of that sum and it, so above a line 48 of $14,669 the line is
+$766. Line 48 is given straight to Part C, as line 77 receives it, on both sides of each printed
+column edge; the last tests run the real Part A chain from a salary. The expected figures are
+hand-computed from the printed lines, not an official example.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import yaml
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_K_COLUMN_PREMIUM_BEFORE_MAXIMUM,
     SCHEDULE_K_COLUMN_PREMIUM_LINE_83,
+    SCHEDULE_K_MAXIMUM_PREMIUM_LINE_83,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_c_support import (
@@ -56,12 +57,12 @@ def test_line_83_at_each_salary(take_home_service: TakeHomeService, salary: str)
     )
 
 
-def test_the_part_is_the_sum_then_the_cap_and_only_the_cap_prints_the_line() -> None:
+def test_the_part_is_the_sum_the_maximum_then_the_lesser_and_only_the_lesser_prints() -> None:
     part = yaml.safe_load((QUEBEC_PARTS / FILE).read_text("utf-8"))
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM_NAME}
-    total, cap = part["capabilities"]
+    total, maximum, lesser = part["capabilities"]
     assert total == {
         "name": "core/sum",
         "title": "Lines 81 and 82 added up",
@@ -75,12 +76,23 @@ def test_the_part_is_the_sum_then_the_cap_and_only_the_cap_prints_the_line() -> 
         },
         "produces": {"output": "ca-qc/schedule_k_column_premium_before_maximum"},
     }
-    assert cap == {
-        "name": "core/capped_amount",
+    assert maximum == {
+        "name": "core/credit_amount",
+        "title": "Maximum premium of line 83",
+        "unit": "ca/cad",
+        "params": {"amount": "ca-qc/schedule_k_line_83_maximum"},
+        "produces": {"output": "ca-qc/schedule_k_maximum_premium_line_83"},
+    }
+    assert lesser == {
+        "name": "core/lesser_of",
         "reference": "83",
         "unit": "ca/cad",
-        "params": {"cap": "ca-qc/schedule_k_line_83_maximum"},
-        "consumes": {"base": "ca-qc/schedule_k_column_premium_before_maximum"},
+        "consumes": {
+            "amounts": [
+                "ca-qc/schedule_k_column_premium_before_maximum",
+                "ca-qc/schedule_k_maximum_premium_line_83",
+            ]
+        },
         "produces": {"output": LINE},
     }
 
@@ -93,6 +105,10 @@ def test_the_part_is_the_sum_then_the_cap_and_only_the_cap_prints_the_line() -> 
             SCHEDULE_K_COLUMN_PREMIUM_BEFORE_MAXIMUM,
         ),
         (LINE, SCHEDULE_K_COLUMN_PREMIUM_LINE_83),
+        (
+            "ca-qc/schedule_k_maximum_premium_line_83",
+            SCHEDULE_K_MAXIMUM_PREMIUM_LINE_83,
+        ),
     ],
 )
 def test_the_kinds_are_registered_non_negative_decimal_amounts(name: str, expected: object) -> None:
@@ -102,7 +118,7 @@ def test_the_kinds_are_registered_non_negative_decimal_amounts(name: str, expect
     assert non_negative(kind)
 
 
-def test_the_form_declaration_exports_line_83() -> None:
+def test_the_form_declaration_exports_the_maximum_of_line_83() -> None:
     declaration = yaml.safe_load((QUEBEC_PARTS / "tp1_schedule_k.yaml").read_text("utf-8"))
 
-    assert LINE in declaration["form"]["exports"]
+    assert "ca-qc/schedule_k_maximum_premium_line_83" in declaration["form"]["exports"]
