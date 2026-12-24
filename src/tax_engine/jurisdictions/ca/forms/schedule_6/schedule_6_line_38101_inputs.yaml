@@ -6,6 +6,8 @@
 # filer who answered the T1 question and nothing more is unchanged. The T1 answer is also yes for a
 # partner who died during the year, but an eligible spouse who died counts only if they died after
 # June 30 (5000-S6), which schedule_6_partner_died_on_or_before_june_30_inputs.yaml asks.
+# The form's other eligible spouse conditions are asked in
+# schedule_6_eligible_spouse_conditions_inputs.yaml.
 form:
   name: ca/schedule_6
 inputs:

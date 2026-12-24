@@ -1,0 +1,44 @@
+# Schedule 6 (5000-S6, 2025) inputs: the remaining printed conditions of an eligible spouse, each a
+# yes or no answer that is 1 when the spouse or common-law partner fails that condition (the form's
+# "An eligible spouse is a person who meets all of the following conditions"). 1 for yes, 0 for no, and
+# a caller who gives none gets 0. The answers are about the partner claimed as the eligible spouse: a
+# filer whose partner died and who has a new partner on December 31 answers about the new partner, and
+# answers 0 here. Not lines of the form.
+form:
+  name: ca/schedule_6
+inputs:
+  - name: ca/cwb_partner_separate_and_apart_90_days
+    title: "Your spouse or common-law partner lived separate and apart from you because of a breakdown in your relationship for 90 days or more that include December 31 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "You are considered to have had a cohabiting spouse or common-law partner, on December 31, 2025, if you had not been living separate and apart because of a breakdown in your marriage or common-law partnership for a period of at least 90 days, that includes December 31, 2025."'
+  - name: ca/cwb_partner_not_resident_throughout_year
+    title: "Your spouse or common-law partner was not a resident of Canada throughout the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were a resident of Canada throughout 2025"'
+  - name: ca/cwb_partner_full_time_student_without_eligible_dependant
+    title: "Your spouse or common-law partner was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year and had no eligible dependant at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were not enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year unless they had an eligible dependant at the end of the year"'
+  - name: ca/cwb_partner_confined_90_days
+    title: "Your spouse or common-law partner was confined to a prison or similar institution for a period of at least 90 days during the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were not confined to a prison or similar institution for a period of at least 90 days during the year"'
+  - name: ca/cwb_partner_exempt_from_income_tax
+    title: "Your spouse or common-law partner was exempt from income tax in Canada for a period in the year as an officer or servant of another country (such as a diplomat), or as a family member or employee of such a person (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were not exempt from income tax in Canada for a period in the year when they were an officer or a servant of another country (such as a diplomat) residing in Canada or they were a family member who resided with such a person or an employee of such a person, at any time in the year"'
+  - name: ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death
+    title: "Your spouse or common-law partner died after June 30 and you were not their cohabiting spouse or common-law partner on the date of death (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death"'
+  - name: ca/cwb_partner_died_after_june_30_other_partner_on_december_31
+    title: "The spouse or common-law partner you are claiming died after June 30 and you were the cohabiting spouse or common-law partner of another individual on December 31 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "you were not the cohabiting spouse or common-law partner of another individual on December 31, 2025"'

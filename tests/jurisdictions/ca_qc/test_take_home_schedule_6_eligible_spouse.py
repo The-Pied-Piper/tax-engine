@@ -27,6 +27,15 @@ FORM = "ca-qc/schedule_6"
 ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
 LINE_ANSWER = "ca-qc/cwb_eligible_spouse_line_38101"
 ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse"
+CONDITIONS = (
+    "ca-qc/cwb_partner_separate_and_apart_90_days",
+    "ca-qc/cwb_partner_not_resident_throughout_year",
+    "ca-qc/cwb_partner_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_partner_confined_90_days",
+    "ca-qc/cwb_partner_exempt_from_income_tax",
+    "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
+    "ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31",
+)
 DIED_ANSWER = "ca-qc/cwb_partner_died_on_or_before_june_30"
 HEADER = dedent("""\
     jurisdiction: CA-QC
@@ -50,6 +59,7 @@ def _eligible_spouse(
     answer: int | None = None,
     line_answer: int | None = None,
     died_answer: int | None = None,
+    failed_condition: str | None = None,
 ) -> int:
     given: list[Artifact[Any]] = []
     if answer is not None:
@@ -58,6 +68,8 @@ def _eligible_spouse(
         given.append(Artifact(quebec_kinds().kind(LINE_ANSWER), line_answer))
     if died_answer is not None:
         given.append(Artifact(quebec_kinds().kind(DIED_ANSWER), died_answer))
+    if failed_condition is not None:
+        given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     worksheets = take_home_service(
         HEADER,
         FORM_PART,
@@ -65,6 +77,8 @@ def _eligible_spouse(
         "schedule_6_line_38101.yaml",
         "schedule_6_partner_died_on_or_before_june_30_inputs.yaml",
         "schedule_6_partner_died_on_or_before_june_30.yaml",
+        "schedule_6_eligible_spouse_conditions_inputs.yaml",
+        "schedule_6_eligible_spouse_conditions.yaml",
         "schedule_6_eligible_spouse.yaml",
         *T1_BIRTH_YEAR_PARTS,
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -96,3 +110,10 @@ def test_a_partner_who_died_on_or_before_june_30_is_not_an_eligible_spouse(
     take_home_service: TakeHomeService, died_answer: int | None, expected: int
 ) -> None:
     assert _eligible_spouse(take_home_service, 1, None, died_answer) == expected
+
+
+@pytest.mark.parametrize("condition", CONDITIONS)
+def test_a_spouse_who_fails_a_printed_condition_is_not_an_eligible_spouse(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    assert _eligible_spouse(take_home_service, 1, None, None, condition) == 0
