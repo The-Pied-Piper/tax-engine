@@ -5,7 +5,9 @@
 # blank read as 0), read once for the form by `bc479_spouse_or_common_law_partner.yaml`; it is not a
 # line of the form. Step 1 is core/credit_amount: the printed $75, the `ca-bc/sales_tax_credit_spouse`
 # dataset; not a line of the form, so it has a plain-words title and no reference. Step 2 is
-# core/times_count: that claim times the answer, so line 10 is 75.00 with a partner and 0.00 without.
+# core/times_count: that claim times the answer, so 75.00 with a partner and 0.00 without; not a line of the form. Step 3 is
+# core/times_count: that figure times the count of the guide's printed conditions that bar the credit ("you or your spouse are not
+# eligible for this credit"; `bc479_exclusions_check.yaml`: 0 when any applies, else 1), so line 10 is 0.00 when barred.
 form:
   name: ca-bc/bc479
 capabilities:
@@ -17,13 +19,23 @@ capabilities:
     produces:
       output: ca-bc/bc479_spouse_credit_claim_line_10
   - name: core/times_count
-    title: "Additional credit for your spouse or common-law partner"
-    reference: "10"
+    title: "Additional credit for a spouse or common-law partner before the conditions that bar it"
     unit: ca/cad
     params:
       rounding: ca-bc/cent_rounding
     consumes:
       amount: ca-bc/bc479_spouse_credit_claim_line_10
       count: ca-bc/bc479_spouse_or_common_law_partner
+    produces:
+      output: ca-bc/bc479_spouse_credit_before_exclusions_line_10
+  - name: core/times_count
+    title: "Additional credit for your spouse or common-law partner"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      amount: ca-bc/bc479_spouse_credit_before_exclusions_line_10
+      count: ca-bc/bc479_sales_tax_credit_not_barred
     produces:
       output: ca-bc/bc479_spouse_credit_line_10

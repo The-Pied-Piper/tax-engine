@@ -958,6 +958,117 @@ BC479_RENTERS_CREDIT_CLAIM_LINE_44 = AmountKind.declare(
 """BC479 line 44 before the age test: "0" when line 37 is under six months (blank read as 0), else
 "Line 38 minus line 43 (if negative, enter "0")"."""
 
+BC479_CONFINED_TO_PRISON_OVER_SIX_MONTHS = CountKind.declare(
+    CATALOG, "bc479_confined_to_prison_over_six_months", non_negative=True
+)
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "You were confined to a prison or
+a similar institution at the end of the year and you have been confined for more than six months
+in total for the year that you are claiming the credit": the caller's optional answer, 1 for yes
+and 0 for no, a blank read as 0. It is not a line of the form."""
+
+BC479_CONFINED_TO_PRISON_OVER_SIX_MONTHS_CHECKED = CountKind.declare(
+    CATALOG, "bc479_confined_to_prison_over_six_months_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_confined_to_prison_over_six_months` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_RETURN_OF_A_PERSON_WHO_DIED = CountKind.declare(
+    CATALOG, "bc479_return_of_a_person_who_died", non_negative=True
+)
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "Do not claim this credit on a
+return for a person who died in 2025": the caller's optional answer, 1 for yes and 0 for no, a
+blank read as 0. It is not a line of the form."""
+
+BC479_RETURN_OF_A_PERSON_WHO_DIED_CHECKED = CountKind.declare(
+    CATALOG, "bc479_return_of_a_person_who_died_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_return_of_a_person_who_died` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_BANKRUPTCY_RETURN = CountKind.declare(CATALOG, "bc479_bankruptcy_return", non_negative=True)
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): "cannot be claimed on your pre-
+bankruptcy return or in-bankruptcy return": the caller's optional answer, 1 for yes and 0 for no,
+a blank read as 0. It is not a line of the form."""
+
+BC479_BANKRUPTCY_RETURN_CHECKED = CountKind.declare(
+    CATALOG, "bc479_bankruptcy_return_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_bankruptcy_return` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_NOT_RESIDENT_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "bc479_not_resident_on_december_31", non_negative=True
+)
+"""BC479 sales tax credit and renter's tax credit (guide 5010-PC): the credit needs residence in
+British Columbia on December 31, 2025: the caller's optional answer, 1 for yes and 0 for no, a
+blank read as 0. It is not a line of the form."""
+
+BC479_NOT_RESIDENT_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "bc479_not_resident_on_december_31_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_not_resident_on_december_31` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_EXEMPT_FROM_INCOME_TAX = CountKind.declare(
+    CATALOG, "bc479_exempt_from_income_tax", non_negative=True
+)
+"""BC479 sales tax credit (guide 5010-PC): "You were exempt from income tax at the end of the year":
+the caller's optional answer, 1 for yes and 0 for no, a blank read as 0. It is not a line of the
+form."""
+
+BC479_EXEMPT_FROM_INCOME_TAX_CHECKED = CountKind.declare(
+    CATALOG, "bc479_exempt_from_income_tax_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_exempt_from_income_tax` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_FOREIGN_COUNTRY_EMPLOYEE = CountKind.declare(
+    CATALOG, "bc479_foreign_country_employee", non_negative=True
+)
+"""BC479 renter's tax credit (guide 5010-PC): "You were an employee of a foreign country or were a
+family member or servant of the employee of a foreign country": the caller's optional answer, 1
+for yes and 0 for no, a blank read as 0. It is not a line of the form."""
+
+BC479_FOREIGN_COUNTRY_EMPLOYEE_CHECKED = CountKind.declare(
+    CATALOG, "bc479_foreign_country_employee_checked", non_negative=True
+)
+"""The answer of `ca-bc/bc479_foreign_country_employee` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 0; 2 or more is refused, not capped."""
+
+BC479_SALES_TAX_CREDIT_NOT_BARRED = CountKind.declare(
+    CATALOG, "bc479_sales_tax_credit_not_barred", non_negative=True
+)
+"""BC479 sales tax credit (lines 9 and 10) not barred: 0 when any of the guide's printed conditions
+applies (confined, a person who died, bankruptcy, not a resident on December 31, exempt from
+income tax), else 1, from the `ca-bc/sales_tax_credit_exclusions` dataset. Not a line of the
+form."""
+
+BC479_RENTERS_CREDIT_NOT_BARRED = CountKind.declare(
+    CATALOG, "bc479_renters_credit_not_barred", non_negative=True
+)
+"""BC479 renter's tax credit (line 44) not barred: 0 when any of the guide's printed conditions
+applies (confined, a person who died, bankruptcy, not a resident on December 31, employee of a
+foreign country), else 1, from the `ca-bc/renters_credit_exclusions` dataset. Not a line of the
+form."""
+
+BC479_BASIC_SALES_TAX_CREDIT_BEFORE_EXCLUSIONS_LINE_9 = AmountKind.declare(
+    CATALOG, "bc479_basic_sales_tax_credit_before_exclusions_line_9", non_negative=True
+)
+"""BC479 line 9 before the printed conditions that bar the credit: the claim times the aged 19 or
+older flag."""
+
+BC479_SPOUSE_CREDIT_BEFORE_EXCLUSIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "bc479_spouse_credit_before_exclusions_line_10", non_negative=True
+)
+"""BC479 line 10 before the printed conditions that bar the credit: the claim times the partner
+answer."""
+
+BC479_RENTERS_CREDIT_BEFORE_EXCLUSIONS_LINE_44 = AmountKind.declare(
+    CATALOG, "bc479_renters_credit_before_exclusions_line_44", non_negative=True
+)
+"""BC479 line 44 before the printed conditions that bar the credit: the claim times the aged 19 or
+older flag."""
+
 BC479_RENTERS_AGE_19_OR_OLDER = CountKind.declare(
     CATALOG, "bc479_renters_age_19_or_older", non_negative=True
 )

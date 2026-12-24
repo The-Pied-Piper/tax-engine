@@ -42,7 +42,12 @@ from tests.kinds import non_negative
 
 D = Decimal
 FORM_NAME = "ca-bc/bc479"
-PARTS = (*form_part_names("t1_lines_copied_by_provinces"), "bc479_line_9.yaml")
+PARTS = (
+    *form_part_names("t1_lines_copied_by_provinces"),
+    "bc479_exclusions_input.yaml",
+    "bc479_exclusions_check.yaml",
+    "bc479_line_9.yaml",
+)
 HEADER = dedent("""\
     jurisdiction: CA-BC
     version: 1
@@ -55,6 +60,7 @@ FORM = dedent("""\
       name: ca-bc/bc479
       required: true
       exports:
+        - ca-bc/bc479_renters_credit_not_barred
         - ca-bc/bc479_basic_sales_tax_credit_line_9
     """)
 
@@ -138,17 +144,25 @@ def test_the_part_reads_the_flag_claims_the_dataset_figure_and_multiplies_them()
     part = yaml.safe_load((BC_PARTS / "bc479_line_9.yaml").read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": FORM_NAME}
-    flag, claim, line = part["capabilities"]
+    flag, claim, before, line = part["capabilities"]
     assert flag["name"] == "core/first_record_count"
     assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
     assert flag["produces"] == {"output": "ca-bc/bc479_age_19_or_older"}
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca-bc/sales_tax_credit_basic"}
     assert claim["produces"] == {"output": "ca-bc/bc479_basic_sales_tax_credit_claim_line_9"}
+    assert before["name"] == "core/times_count"
+    assert before["blank"] == {"count": "1"}
+    assert before["produces"] == {
+        "output": "ca-bc/bc479_basic_sales_tax_credit_before_exclusions_line_9"
+    }
     assert line["name"] == "core/times_count"
     assert line["title"] == "Basic sales tax credit"
     assert line["reference"] == "9"
-    assert line["blank"] == {"count": "1"}
+    assert line["consumes"] == {
+        "amount": "ca-bc/bc479_basic_sales_tax_credit_before_exclusions_line_9",
+        "count": "ca-bc/bc479_sales_tax_credit_not_barred",
+    }
     assert line["produces"] == {"output": "ca-bc/bc479_basic_sales_tax_credit_line_9"}
 
 
