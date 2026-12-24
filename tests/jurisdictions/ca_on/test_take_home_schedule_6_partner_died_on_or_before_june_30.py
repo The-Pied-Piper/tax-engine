@@ -2,8 +2,9 @@
 real manifest parts wire it.
 
 The form counts an eligible spouse who died in the year only if they died after June 30. The
-optional answer is a count, 1 for yes and 0 for no, checked by `ca/yes_or_no_count`, which refuses a count
-above 1; a request that gives none is read as 0 (see `test_take_home_schedule_6_eligible_spouse.py`
+optional answer is a count, 1 for yes and 0 for no, checked by `ca/yes_or_no_count`, which
+refuses a count above 1;
+a request that gives none is read as 0 (see `test_take_home_schedule_6_eligible_spouse.py`
 for the narrowed count). The manifest parts are loaded from the package; the header and the form's
 export are made up here.
 """
