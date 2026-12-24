@@ -44,9 +44,10 @@ def compute_line(
     outputs: tuple[str, ...] = (),
     form_name: str = FORM_NAME,
 ) -> Decimal:
-    """The value of `output` from the real part `part`, given `inputs` (kind identifier to
-    amount) as the header's own inputs, after any `extra_parts` composed beside it. `part_inputs`
-    are given too but declared by those parts, not by the header."""
+    """The value of `output` from the real part `part` (the form also exports `outputs`), given
+    `inputs` (kind identifier to amount) as the header's own inputs, after any `extra_parts`
+    composed beside it. `part_inputs` are given too but declared by those parts, not by the
+    header."""
     kinds = manitoba_kinds()
     header = (
         "jurisdiction: CA-MB\nversion: 1\nvalid_from_tax_year: 2025\n"
@@ -61,8 +62,9 @@ def compute_line(
           required: true
           exports:
             - {output}
-        capabilities: []
         """)
+        + "".join(f"    - {name}\n" for name in outputs)
+        + "capabilities: []\n"
         + ("inputs:\n" if inputs else "")
         + "".join(f"  - name: {name}\n    required: true\n" for name in inputs)
     )
