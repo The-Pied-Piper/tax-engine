@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 import yaml
@@ -29,6 +30,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
@@ -43,7 +45,26 @@ from tests.kinds import non_negative
 D = Decimal
 FORM_NAME = "ca-bc/bc479"
 PARTS = (
-    *form_part_names("t1_lines_copied_by_provinces"),
+    *form_part_names(
+        "schedule_8",
+        "schedule_5",
+        "schedule_6",
+        "t1_taxable_income",
+        "t1_employment_income",
+        "t1_lines_copied_by_provinces",
+    ),
+    "bc479_line_1.yaml",
+    "bc479_line_2.yaml",
+    "bc479_line_3.yaml",
+    "bc479_line_4.yaml",
+    "bc479_line_5.yaml",
+    "bc479_line_1_column_2.yaml",
+    "bc479_spouse_or_common_law_partner.yaml",
+    "bc479_line_2_column_2.yaml",
+    "bc479_line_3_column_2.yaml",
+    "bc479_line_4_column_2.yaml",
+    "bc479_line_5_column_2.yaml",
+    "bc479_line_6.yaml",
     "bc479_exclusions_input.yaml",
     "bc479_exclusions_check.yaml",
     "bc479_line_9.yaml",
@@ -73,7 +94,9 @@ def _line_9(
     spouse: int | None = None,
     parent: int | None = None,
 ) -> Decimal:
-    given = () if birth_year is None else (Artifact(BIRTH_YEAR, birth_year),)
+    given: tuple[Artifact[Any], ...] = (Artifact(EMPLOYMENT_INCOME, D(0)),)
+    if birth_year is not None:
+        given = (*given, Artifact(BIRTH_YEAR, birth_year))
     if spouse is not None:
         given = (*given, Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
     if parent is not None:
