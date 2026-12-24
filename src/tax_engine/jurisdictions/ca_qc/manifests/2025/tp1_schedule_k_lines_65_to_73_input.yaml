@@ -1,0 +1,69 @@
+# Schedule K (2025) Part B, section 2, lines 65 to 73 inputs (Revenu Quebec TP-1.D.K-V (2025-12)):
+# "In 2025, did any of following apply to your spouse on December 31? If so, check YES for each
+# applicable situation and check the month(s) for which the situation(s) applied to your spouse (for
+# at least one day). Do not check the same month more than once." Section 2 is for a filer who wishes
+# to pay the spouse's premium. Each Yes box is a count, 1 for yes and 0 for no; a caller who gives no
+# answer gets the default 0, not checked, as for lines 51 to 59
+# (`tp1_schedule_k_lines_51_to_59_input.yaml`). Which months the situations applied are answered
+# through the spouse month checks (`tp1_schedule_k_spouse_months_input.yaml`). Line 73 is the
+# exception: the guide (TP-1.G-V (2025-12), "Other situations (lines 59 and 73 of Schedule K)") says to
+# "Enter '12' on line 76", so a checked line 73 counts 12 months
+# (`tp1_schedule_k_line_73_months.yaml`). The caller answers which months each situation covered: the
+# form's own arithmetic does not settle them, so the engine takes the months as given.
+form:
+  name: ca-qc/tp1_schedule_k
+inputs:
+  - name: ca-qc/schedule_k_spouse_mess_claim_slip_line_65
+    title: "Your spouse held a valid claim slip issued by the MESS"
+    reference: "65"
+    required: false
+    default: "0"
+    basis: "Your spouse held a valid claim slip issued by the MESS"
+  - name: ca-qc/schedule_k_spouse_last_resort_assistance_line_66
+    title: "Your spouse received last-resort financial assistance or payments under the Aim for Employment Program or the Basic Income Program"
+    reference: "66"
+    required: false
+    default: "0"
+    basis: "Your spouse received last-resort financial assistance or payments under the Aim for Employment Program or the Basic Income Program"
+  - name: ca-qc/schedule_k_spouse_under_18_not_married_line_67
+    title: "Your spouse was under 18 and not married at the time"
+    reference: "67"
+    required: false
+    default: "0"
+    basis: "Your spouse was under 18 and not married at the time"
+  - name: ca-qc/schedule_k_spouse_full_time_student_line_68
+    title: "Your spouse was at least 18 but under 26, attended an educational institution on a full-time basis and, at the time, did not have a spouse (see line 447 in the guide)"
+    reference: "68"
+    required: false
+    default: "0"
+    basis: "Your spouse was at least 18 but under 26, attended an educational institution on a full-time basis and, at the time, did not have a spouse (see line 447 in the guide)"
+  - name: ca-qc/schedule_k_spouse_registered_indian_or_inuk_line_69
+    title: "Your spouse was an Indian registered with ISC or was recognized as an Inuk by that department"
+    reference: "69"
+    required: false
+    default: "0"
+    basis: "Your spouse was an Indian registered with ISC or was recognized as an Inuk by that department"
+  - name: ca-qc/schedule_k_spouse_james_bay_beneficiary_line_70
+    title: "Your spouse was a beneficiary under the James Bay and Northern Québec Agreement or the Northeastern Québec Agreement"
+    reference: "70"
+    required: false
+    default: "0"
+    basis: "Your spouse was a beneficiary under the James Bay and Northern Québec Agreement or the Northeastern Québec Agreement"
+  - name: ca-qc/schedule_k_spouse_chsld_resident_line_71
+    title: "Your spouse was in a CHSLD"
+    reference: "71"
+    required: false
+    default: "0"
+    basis: "Your spouse was in a CHSLD"
+  - name: ca-qc/schedule_k_spouse_functional_impairment_line_72
+    title: "Your spouse had a functional impairment that occurred before they turned 18 (see line 447 in the guide)"
+    reference: "72"
+    required: false
+    default: "0"
+    basis: "Your spouse had a functional impairment that occurred before they turned 18 (see line 447 in the guide)"
+  - name: ca-qc/schedule_k_spouse_other_situations_line_73
+    title: "One of the situations described under “Other situations” at line 447 in the guide applied to your spouse"
+    reference: "73"
+    required: false
+    default: "0"
+    basis: "One of the situations described under “Other situations” at line 447 in the guide applied to your spouse"

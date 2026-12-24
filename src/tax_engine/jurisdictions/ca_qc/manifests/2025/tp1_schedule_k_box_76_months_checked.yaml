@@ -1,0 +1,20 @@
+# Schedule K (2025) box 76, the first part: "Add boxes 74 and 75." (Revenu Quebec TP-1.D.K-V
+# (2025-12), Part B, section 2): boxes 74 and 75 added through core/sum. The sum is exact (whole
+# months) and its rounding is the Quebec cent rounding, which changes nothing. Box 76 itself
+# (`tp1_schedule_k_box_76.yaml`) is the greater of this sum and the 12 months that line 73 enters, so
+# the sum is a step of its own. Mirrors `tp1_schedule_k_box_62_months_checked.yaml`. It is not a line
+# of the form, so it has no reference.
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: core/sum
+    title: "Months checked in boxes 74 and 75"
+    unit: core/months
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/schedule_k_spouse_months_january_to_june_box_74
+        - ca-qc/schedule_k_spouse_months_july_to_december_box_75
+    produces:
+      output: ca-qc/schedule_k_spouse_months_checked_boxes_74_75

@@ -63,8 +63,18 @@ PART_B = (
 PART_B2 = (
     "tp1_schedule_k_line_64_input.yaml",
     "tp1_schedule_k_line_64.yaml",
+    "tp1_schedule_k_lines_65_to_73_input.yaml",
+    *(f"tp1_schedule_k_line_{line}.yaml" for line in range(65, 74)),
+    "tp1_schedule_k_spouse_months_input.yaml",
+    *(f"tp1_schedule_k_spouse_month_{month}.yaml" for month in MONTHS),
+    *(f"tp1_schedule_k_spouse_month_{month}_months.yaml" for month in MONTHS),
     "tp1_schedule_k_box_74.yaml",
     "tp1_schedule_k_box_75.yaml",
+    "tp1_schedule_k_line_73_months.yaml",
+    "tp1_schedule_k_box_76_months_checked.yaml",
+    "tp1_schedule_k_box_76_months_entered.yaml",
+    "tp1_schedule_k_spouse_months_and_situations_agree.yaml",
+    "tp1_schedule_k_spouse_months_and_situations_check.yaml",
     "tp1_schedule_k_box_76.yaml",
 )
 # The Part C lines 85 to 98 in form order; a test takes the first parts up to the line it checks.

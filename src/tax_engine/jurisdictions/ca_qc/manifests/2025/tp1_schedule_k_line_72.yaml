@@ -1,0 +1,14 @@
+# Schedule K (2025) line 72, Part B, section 2 (Revenu Quebec TP-1.D.K-V (2025-12)): "Your spouse had a functional impairment that occurred before they turned 18 (see line 447 in the guide)." The answer
+# is checked through ca/yes_or_no_count, which refuses a count above 1, so the situation cannot be
+# checked twice. Mirrors line 64 (`tp1_schedule_k_line_64.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Spouse, functional impairment, checked"
+    consumes:
+      count: ca-qc/schedule_k_spouse_functional_impairment_line_72
+    blank:
+      count: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_functional_impairment_checked_line_72

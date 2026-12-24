@@ -33,10 +33,6 @@ from tax_engine.domain.parameters.conditions import (
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.rounding import NO_ROUNDING, RoundingMode, RoundTo
 from tax_engine.jurisdictions.ca.capabilities.count_by_conditions import CountByConditions
-from tax_engine.jurisdictions.ca.parameter_shapes.amount_by_count import (
-    AMOUNT_BY_COUNT,
-    AmountByCount,
-)
 from tests.jurisdictions.ca_qc.support import (
     quebec_packages,
     quebec_parameter_parsers,
@@ -66,15 +62,6 @@ def test_the_credit_figures(family: str, printed: str) -> None:
     assert data.values == Credit(amount=D(printed))
     assert data.rounding == CENT
     assert data.sources == (PART_C,)
-
-
-@pytest.mark.parametrize("family", ["schedule_k_months_box_74", "schedule_k_months_box_75"])
-def test_the_months_are_6_for_a_yes_and_0_for_a_no(family: str) -> None:
-    data = SOURCE.get(f"ca-qc/{family}", 2025, AMOUNT_BY_COUNT)
-
-    assert data.values == AmountByCount(((0, D("0")), (1, D("6"))))
-    assert data.rounding == CENT
-    assert FORM in data.sources
 
 
 def test_the_pays_spouse_premium_condition_is_a_choice_of_1_and_a_spouse_answer_of_1() -> None:

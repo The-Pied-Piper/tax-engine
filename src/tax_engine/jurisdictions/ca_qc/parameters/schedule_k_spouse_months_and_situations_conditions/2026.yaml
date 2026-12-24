@@ -1,0 +1,50 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when Revenu Quebec publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Schedule K (2025) Part B, section 2, Situation(s) and Month(s) (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 2): "check YES for each applicable situation and check the month(s) for which the situation(s) applied to your spouse (for at least one day)". A situation needs a month and a month needs a situation, so the ten checked answers of lines 64 to 73 (the counts, in line order) and the months before the check (the one amount: the greater of boxes 74 and 75 added and the 12 months a checked line 73 enters) must agree. The count is 1 when one condition applies: no month and no yes (the months and every count equal to 0; each is its own part, and all parts must hold), or months (more than 0) and at least one yes (the second part has ten tests, any of which holds). Otherwise the count is 0 and the check step refuses the answers. The result is a count, not a dollars-and-cents box, so there is no rounding.
+family: ca-qc/schedule_k_spouse_months_and_situations_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part B, section 2
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: check YES for each applicable situation and check the month(s) for which the situation(s) applied to your spouse (for at least one day)
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "6", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "7", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "8", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "10", relation: equal_to, than: "0"}
+  - text: check YES for each applicable situation and check the month(s) for which the situation(s) applied to your spouse (for at least one day)
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+          - {reads: count, position: "3", relation: equal_to, than: "1"}
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
+          - {reads: count, position: "5", relation: equal_to, than: "1"}
+          - {reads: count, position: "6", relation: equal_to, than: "1"}
+          - {reads: count, position: "7", relation: equal_to, than: "1"}
+          - {reads: count, position: "8", relation: equal_to, than: "1"}
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
+          - {reads: count, position: "10", relation: equal_to, than: "1"}

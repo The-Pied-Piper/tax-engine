@@ -46,8 +46,9 @@ less line 95, line 97 is the lesser of lines 93 and 96, line 98 is line 90 plus 
 - Return E, return B (line 83 42.25, line 90 42.25) and the choice to pay, no group plan for the
   spouse (box 76 0.00): line 92 = 42.25 x 0 / 12 = 0.00, line 93 42.25, line 95 0.00, line 96
   755.00, line 97 = the lesser of 42.25 and 755.00 = 42.25, line 98 = 42.25 + 42.25 = 84.50.
-- Return F, return B, the choice to pay and the spouse's group plan checked (line 64 yes: boxes 74
-  and 75 are 6.00 each, box 76 12.00): line 92 = 42.25 x 12 / 12 = 42.25, line 93 0.00, line 95 =
+- Return F, return B, the choice to pay and the spouse's group plan checked (line 64 yes and every
+  month checked: boxes 74 and 75 are 6.00 each, box 76 12.00): line 92 = 42.25 x 12 / 12 = 42.25,
+  line 93 0.00, line 95 =
   6 x 62.00 + 6 x 63.83 = 372.00 + 382.98 = 754.98, line 96 = 755.00 - 754.98 = 0.02, line 97 = the
   lesser of 0.00 and 0.02 = 0.00, line 98 = 42.25 + 0.00 = 42.25.
 - Not choosing to pay (the answer left out) leaves returns A to D as above: line 98 is line 90.
@@ -92,6 +93,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     TP1_DRUG_INSURANCE_PREMIUM_LINE_447,
 )
 from tax_engine.registrations import artifact_kinds
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import MONTHS
 
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
@@ -144,6 +146,10 @@ def _given(
         given.append(Artifact(kinds.kind(PAYS), pays))
     if line_64 is not None:
         given.append(Artifact(kinds.kind(LINE_64), line_64))
+        # Covered, and every month checked: the months, not line 64, decide the months counted.
+        given.extend(
+            Artifact(kinds.kind(f"ca-qc/schedule_k_spouse_month_{m}"), line_64) for m in MONTHS
+        )
     return tuple(given)
 
 
@@ -232,6 +238,32 @@ def test_the_lines_of_returns_e_and_f_in_which_the_spouse_premium_is_paid(
     sheet = schedule_k("30000", 1, "5000", None, pays=1, line_64=line_64)
 
     assert figures(sheet, *expected) == {line: D(value) for line, value in expected.items()}
+
+
+def test_the_lines_of_return_b_with_the_spouse_covered_from_july_to_december() -> None:
+    """Return B with the choice to pay and the spouse's group plan checked for July to December:
+    box 75 is 6.00, box 76 is 6.00 (box 74 0.00), line 92 = 42.25 x 6 / 12 = 21.125 = 21.13,
+    line 93 = 42.25 - 21.13 = 21.12, line 95 = 6 x 63.83 = 382.98, line 96 = 755.00 - 382.98 =
+    372.02, line 97 = the lesser of 21.12 and 372.02 = 21.12, line 98 = 42.25 + 21.12 = 63.37."""
+    kinds = artifact_kinds()
+    given = (
+        *_given("30000", 1, "5000", None, pays=1),
+        Artifact(kinds.kind(LINE_64), 1),
+        *(Artifact(kinds.kind(f"ca-qc/schedule_k_spouse_month_{m}"), 1) for m in MONTHS[6:]),
+    )
+    (sheet,) = build_tax_computation().compute(TaxCalculationRequest(QUEBEC, 2025, given))[
+        "ca-qc/tp1_schedule_k"
+    ]
+
+    assert figures(sheet, "76", "92", "93", "95", "96", "97", "98") == {
+        "76": D("6.00"),
+        "92": D("21.13"),
+        "93": D("21.12"),
+        "95": D("382.98"),
+        "96": D("372.02"),
+        "97": D("21.12"),
+        "98": D("63.37"),
+    }
 
 
 def test_the_spouse_premium_reaches_tp1_line_447_the_take_home_and_both_rates() -> None:

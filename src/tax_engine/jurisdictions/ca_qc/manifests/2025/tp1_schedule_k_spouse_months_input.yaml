@@ -1,0 +1,69 @@
+# Schedule K (2025) Part B, section 2, the Month(s) column (Revenu Quebec TP-1.D.K-V (2025-12)):
+# "check the month(s) for which the situation(s) applied to your spouse (for at least one day). Do not
+# check the same month more than once." The form prints one column of twelve month boxes, January to
+# December, shared by all the situations of lines 64 to 73, so a month is checked once however many
+# situations applied in it. Each month is a count, 1 for checked and 0 for not; a caller who gives
+# no answer gets the default 0. Mirrors the filer's column (`tp1_schedule_k_months_input.yaml`).
+form:
+  name: ca-qc/tp1_schedule_k
+inputs:
+  - name: ca-qc/schedule_k_spouse_month_january
+    title: "January"
+    required: false
+    default: "0"
+    basis: "Month(s): January"
+  - name: ca-qc/schedule_k_spouse_month_february
+    title: "February"
+    required: false
+    default: "0"
+    basis: "Month(s): February"
+  - name: ca-qc/schedule_k_spouse_month_march
+    title: "March"
+    required: false
+    default: "0"
+    basis: "Month(s): March"
+  - name: ca-qc/schedule_k_spouse_month_april
+    title: "April"
+    required: false
+    default: "0"
+    basis: "Month(s): April"
+  - name: ca-qc/schedule_k_spouse_month_may
+    title: "May"
+    required: false
+    default: "0"
+    basis: "Month(s): May"
+  - name: ca-qc/schedule_k_spouse_month_june
+    title: "June"
+    required: false
+    default: "0"
+    basis: "Month(s): June"
+  - name: ca-qc/schedule_k_spouse_month_july
+    title: "July"
+    required: false
+    default: "0"
+    basis: "Month(s): July"
+  - name: ca-qc/schedule_k_spouse_month_august
+    title: "August"
+    required: false
+    default: "0"
+    basis: "Month(s): August"
+  - name: ca-qc/schedule_k_spouse_month_september
+    title: "September"
+    required: false
+    default: "0"
+    basis: "Month(s): September"
+  - name: ca-qc/schedule_k_spouse_month_october
+    title: "October"
+    required: false
+    default: "0"
+    basis: "Month(s): October"
+  - name: ca-qc/schedule_k_spouse_month_november
+    title: "November"
+    required: false
+    default: "0"
+    basis: "Month(s): November"
+  - name: ca-qc/schedule_k_spouse_month_december
+    title: "December"
+    required: false
+    default: "0"
+    basis: "Month(s): December"
