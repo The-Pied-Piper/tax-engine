@@ -1543,8 +1543,7 @@ MB479_RENTERS_MONTHLY_AMOUNT_BEFORE_AGE_CHECK = AmountKind.declare(
     CATALOG, "mb479_renters_monthly_amount_before_age_check", non_negative=True
 )
 """Line 33 divided by line 34, MB479 line 35 "Line 35: Line 33 divided by line 34 =", before the
-age check: rounded through the `ca-mb/renters_credit_monthly_amount_rounding` dataset, twelve
-decimals."""
+age check: rounded to the cent through the `ca-mb/cent_rounding` dataset."""
 
 MB479_RENTERS_MONTHLY_AMOUNT_LINE_35 = AmountKind.declare(
     CATALOG, "mb479_renters_monthly_amount_line_35", non_negative=True

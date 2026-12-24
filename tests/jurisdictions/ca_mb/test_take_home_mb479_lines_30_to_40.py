@@ -13,7 +13,7 @@ Renters tax credit"; "Line 40: Line 29 plus line 39 =".
 
 Lines 30 and 37 are inputs (0 when not given). Line 31, 34 and the 47.91 are core/credit_amount
 datasets; line 32 is core/apply_rate, the printed maximum and core/lesser_of; line 33 core/subtract;
-line 35 is three steps (the 65 flag, core/divide to twelve decimals, core/times_count by the flag);
+line 35 is three steps (the 65 flag, core/divide to the cent, core/times_count by the flag);
 line 36 core/greater_of; line 38 core/multiply; line 39 is three steps (the 16 flag, core/lesser_of,
 core/times_count by the flag: 0.00 for a filer under 16); line 40 core/sum of line 28
 (line 29 copies it) and line 39. The figures are hand-computed from the printed form, not a CRA
@@ -109,7 +109,6 @@ READ_PARTS = (
     "mb479_line_28.yaml",
 )
 CENT = "ca-mb/cent_rounding"
-MONTHLY_ROUNDING = "ca-mb/renters_credit_monthly_amount_rounding"
 FEDERAL_FORM_NAMES = (
     "schedule_8",
     "t1_employment_income",
@@ -183,7 +182,7 @@ def _figure(sheet: Worksheet, identifier: str) -> str:
 
 
 def _value(sheet: Worksheet, identifier: str) -> Decimal:
-    """The figure as a number: a twelve-decimal line prints its zero as 0E-12, equal to 0.00."""
+    """The figure as a number, so a zero compares equal whatever its scale."""
     value = sheet.get(manitoba_kinds().kind(identifier)).value
     assert isinstance(value, Decimal)
     return value
@@ -236,17 +235,18 @@ def test_born_1950_with_no_family_income_uses_lines_31_to_35(tmp_path: Path) -> 
     assert _figure(sheet, LINE_31) == "903.57"
     assert _figure(sheet, LINE_32) == "0.00"
     assert _figure(sheet, LINE_33) == "903.57"
-    assert _value(sheet, LINE_35) == D("75.2975")
-    assert _value(sheet, LINE_36) == D("75.2975")
-    assert _figure(sheet, LINE_38) == "903.57"
-    assert _value(sheet, LINE_39) == D("903.57")
-    assert _figure(sheet, LINE_40) == "903.57"
+    assert _value(sheet, LINE_35) == D("75.30")
+    assert _value(sheet, LINE_36) == D("75.30")
+    # Line 35 is 903.57 / 12 = 75.2975, 75.30 to the cent; line 38 is 75.30 x 12.
+    assert _figure(sheet, LINE_38) == "903.60"
+    assert _value(sheet, LINE_39) == D("903.60")
+    assert _figure(sheet, LINE_40) == "903.60"
 
 
 def test_born_1950_with_family_income_100000_stops_line_32_at_its_maximum(tmp_path: Path) -> None:
     # 100,000 x 0.8214% = 821.40, above the printed maximum 328.57. Line 33 is 575.00; line 35 is
-    # 575.00 / 12 = 47.916666666667 (twelve decimals), more than 47.91, so line 36 is that; line 38
-    # is 47.916666666667 x 12 = 575.000000000004, 575.00 to the cent.
+    # 575.00 / 12 = 47.9166..., 47.92 to the cent, more than 47.91, so line 36 is that; line 38 is
+    # 47.92 x 12 = 575.04.
     sheet = _sheet(tmp_path, birth_year=1950, rent="20000", months="12", partner="100000")
 
     assert _figure(sheet, LINE_6) == "100000.00"
@@ -254,11 +254,11 @@ def test_born_1950_with_family_income_100000_stops_line_32_at_its_maximum(tmp_pa
     assert _figure(sheet, MAXIMUM) == "328.57"
     assert _figure(sheet, LINE_32) == "328.57"
     assert _figure(sheet, LINE_33) == "575.00"
-    assert _value(sheet, BEFORE_AGE) == D("47.916666666667")
-    assert _value(sheet, LINE_35) == D("47.916666666667")
-    assert _value(sheet, LINE_36) == D("47.916666666667")
-    assert _figure(sheet, LINE_38) == "575.00"
-    assert _value(sheet, LINE_39) == D("575.00")
+    assert _value(sheet, BEFORE_AGE) == D("47.92")
+    assert _value(sheet, LINE_35) == D("47.92")
+    assert _value(sheet, LINE_36) == D("47.92")
+    assert _figure(sheet, LINE_38) == "575.04"
+    assert _value(sheet, LINE_39) == D("575.04")
 
 
 def test_line_32_below_its_maximum_is_the_product(tmp_path: Path) -> None:
@@ -267,7 +267,7 @@ def test_line_32_below_its_maximum_is_the_product(tmp_path: Path) -> None:
 
     assert _figure(sheet, LINE_32) == "164.28"
     assert _figure(sheet, LINE_33) == "739.29"
-    assert _value(sheet, LINE_35) == D("61.6075")
+    assert _value(sheet, LINE_35) == D("61.61")
 
 
 def test_the_monthly_minimum_wins_when_line_35_is_below_it(tmp_path: Path) -> None:
@@ -368,7 +368,7 @@ EXPECTED_PARTS = {
             "name": "core/divide",
             "title": "Line 33 divided by line 34",
             "unit": "ca/cad",
-            "params": {"rounding": MONTHLY_ROUNDING},
+            "params": {"rounding": CENT},
             "consumes": {"dividend": LINE_33, "divisor": LINE_34},
             "produces": {"output": BEFORE_AGE},
         },
@@ -377,7 +377,7 @@ EXPECTED_PARTS = {
             "title": "Line 33 divided by line 34, entered as 0 when both are under 65",
             "reference": "35",
             "unit": "ca/cad",
-            "params": {"rounding": MONTHLY_ROUNDING},
+            "params": {"rounding": CENT},
             "consumes": {"amount": BEFORE_AGE, "count": AGE_65},
             "blank": {"count": "0"},
             "produces": {"output": LINE_35},
