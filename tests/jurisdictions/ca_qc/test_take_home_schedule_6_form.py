@@ -114,6 +114,19 @@ def test_the_partner_died_answer_is_one_yes_or_no_check() -> None:
     ]
 
 
+def test_the_eligible_spouse_conditions_are_one_yes_or_no_check_each() -> None:
+    assert _steps("schedule_6_eligible_spouse_conditions.yaml") == [
+        {
+            "name": "ca/yes_or_no_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"count": condition},
+            "produces": {"output": f"{condition}_checked"},
+        }
+        for condition in CONDITIONS
+    ]
+
+
 def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None:
     assert _steps("schedule_6_eligible_spouse.yaml") == [
         {
