@@ -1,4 +1,4 @@
-"""Trace line for whether a chart child is the dependant of Schedule 5 line 30400: NS428 and NU428
+"""Trace line for whether a chart child is the dependant of line 58160: NS428 and NU428
 line 18."""
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ __all__ = ["ChildNotEligibleDependantLine"]
 @dataclass(frozen=True)
 class ChildNotEligibleDependantLine(TraceLine):
     """The `counted` figure produced as `output`: 0 when the child's `year` of birth is the
-    `dependant_year` of birth of the dependant on Schedule 5, else 1; a blank `dependant_year` (no
-    dependant named) gives 1.
+    `dependant_year` of birth of the dependant on Schedule 5 and the `claimed` amount on line 58160
+    is above 0, else 1; a blank `dependant_year` (no dependant named) gives 1.
     """
 
     output: ArtifactKind[int]
@@ -25,6 +25,8 @@ class ChildNotEligibleDependantLine(TraceLine):
     year: int
     dependant_year_kind: ArtifactKind[int]
     dependant_year: int | Blank
+    claimed_kind: ArtifactKind[Decimal]
+    claimed: Decimal | Blank
     counted: int
 
     @property

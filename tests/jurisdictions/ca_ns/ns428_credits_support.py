@@ -56,6 +56,7 @@ CHART_PARTS = (
     "ns428_line_18_chart_input.yaml",
     "ns428_line_18_chart_months.yaml",
     "ns428_line_18_chart_dependant_year.yaml",
+    "ns428_line_18_chart_dependant_amount.yaml",
     "ns428_line_18_chart_not_dependant.yaml",
     "ns428_line_18_chart_eligible_months.yaml",
     "ns428_line_18_lower_income_claim.yaml",

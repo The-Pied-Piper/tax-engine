@@ -17,6 +17,7 @@ import yaml
 from tests.jurisdictions.ca_nu.conftest import NUNAVUT_PARTS, TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     compute,
@@ -49,7 +50,9 @@ def test_line_18_is_the_number_of_children_who_count_times_1200(
     born: tuple[tuple[int, int, int], ...],
     line_18: str,
 ) -> None:
-    service = take_home_service(HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *CHART_PARTS)
+    service = take_home_service(
+        HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *DEPENDANT_PARTS, *CHART_PARTS
+    )
     sheet = compute(service, "20000", born=born)
 
     assert value(sheet, LINE_18) == D(line_18)

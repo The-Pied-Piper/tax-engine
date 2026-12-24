@@ -302,14 +302,22 @@ NU428_YOUNG_CHILD_UNDER_AGE = AmountKind.declare(
 child before the dependant check: 1 when the child was "less than 6 years of age at any time in
 2025" (guide 5014-PC, line 58230), else 0. Not a line of the form."""
 
+NU428_YOUNG_CHILDREN_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "young_children_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed on line 58160 (NU428 line 16), copied into one child's
+column of the chart "Details of amount for young children" (last page): the figure of the form
+`ca-nu/nu428_eligible_dependant`; blank where no dependant net income is given, which is no
+claim. Not a line of the form."""
+
 NU428_YOUNG_CHILD_NOT_ELIGIBLE_DEPENDANT = CountKind.declare(
     CATALOG, "young_child_not_eligible_dependant", non_negative=True
 )
 """Child not claimed as the eligible dependant, the chart "Details of amount for young children"
 (CRA 5014-C, last page) of one child: 0 when the child's year of birth is the "Year of birth" of the
-dependant on Schedule 5 line 30400, else 1 (guide 5014-PC, line 58230: "You cannot claim this amount
-if anyone made a claim for this child as an eligible dependant on line 58160"). Not a line of the
-form."""
+dependant on Schedule 5 line 30400 and the amount claimed on line 58160 is above 0, else 1 (guide
+5014-PC, line 58230: "You cannot claim this amount if anyone made a claim for this child as an
+eligible dependant on line 58160"). Not a line of the form."""
 
 NU428_YOUNG_CHILD_COUNTED = AmountKind.declare(CATALOG, "young_child_counted", non_negative=True)
 """Child counted, the chart "Details of amount for young children" (CRA 5014-C, last page) of one

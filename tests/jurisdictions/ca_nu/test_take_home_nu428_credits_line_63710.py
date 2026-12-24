@@ -15,6 +15,7 @@ import yaml
 from tests.jurisdictions.ca_nu.conftest import NUNAVUT_PARTS, TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
+    DEPENDANT_PARTS,
     FEDERAL_PARTS,
     HEADER,
     compute,
@@ -47,7 +48,9 @@ def test_line_63710_counts_the_children_under_6(
     born: tuple[tuple[int, int, int], ...],
     count: str,
 ) -> None:
-    service = take_home_service(HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *CHART_PARTS)
+    service = take_home_service(
+        HEADER, form(LINE_63710, LINE_18), *FEDERAL_PARTS, *DEPENDANT_PARTS, *CHART_PARTS
+    )
     sheet = compute(service, "20000", born=born)
 
     assert value(sheet, LINE_63710) == D(count)
