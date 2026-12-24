@@ -1,19 +1,22 @@
 # Schedule K (2025) box 76, "Add boxes 74 and 75." (Revenu Quebec TP-1.D.K-V (2025-12), Part B,
-# section 2): the spouse's months checked in the year, boxes 74 and 75 added through core/sum. The
-# sum is exact (whole months) and its rounding is the Quebec cent rounding, which changes nothing.
-# The form prints no name for the box, so it has no title. Mirrors box 62
-# (`tp1_schedule_k_box_62.yaml`).
+# section 2): the spouse's months checked in the year, the greater of boxes 74 and 75 added and the
+# 12 months that a checked line 73 enters (`tp1_schedule_k_box_76_months_entered.yaml`; guide
+# TP-1.G-V (2025-12): "Enter '12' on line 62 or 76 of Schedule K, as applicable"), counted through
+# core/times_count once the spouse's situations and months are found to agree
+# (`tp1_schedule_k_spouse_months_and_situations_check.yaml`: "check YES for each applicable situation
+# and check the month(s) for which the situation(s) applied to your spouse (for at least one day)").
+# Whole months, so rounding to the cent changes none. The form prints no name for the box, so it has
+# no title. Mirrors box 62 (`tp1_schedule_k_box_62.yaml`).
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
-  - name: core/sum
+  - name: core/times_count
     reference: "76"
     unit: core/months
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      parts:
-        - ca-qc/schedule_k_spouse_months_january_to_june_box_74
-        - ca-qc/schedule_k_spouse_months_july_to_december_box_75
+      amount: ca-qc/schedule_k_spouse_months_before_check_box_76
+      count: ca-qc/schedule_k_spouse_months_and_situations_agree_checked
     produces:
       output: ca-qc/schedule_k_spouse_months_total_box_76

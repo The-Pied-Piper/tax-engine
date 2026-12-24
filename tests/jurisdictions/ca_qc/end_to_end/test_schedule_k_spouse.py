@@ -46,8 +46,9 @@ less line 95, line 97 is the lesser of lines 93 and 96, line 98 is line 90 plus 
 - Return E, return B (line 83 42.25, line 90 42.25) and the choice to pay, no group plan for the
   spouse (box 76 0.00): line 92 = 42.25 x 0 / 12 = 0.00, line 93 42.25, line 95 0.00, line 96
   755.00, line 97 = the lesser of 42.25 and 755.00 = 42.25, line 98 = 42.25 + 42.25 = 84.50.
-- Return F, return B, the choice to pay and the spouse's group plan checked (line 64 yes: boxes 74
-  and 75 are 6.00 each, box 76 12.00): line 92 = 42.25 x 12 / 12 = 42.25, line 93 0.00, line 95 =
+- Return F, return B, the choice to pay and the spouse's group plan checked (line 64 yes and every
+  month checked: boxes 74 and 75 are 6.00 each, box 76 12.00): line 92 = 42.25 x 12 / 12 = 42.25,
+  line 93 0.00, line 95 =
   6 x 62.00 + 6 x 63.83 = 372.00 + 382.98 = 754.98, line 96 = 755.00 - 754.98 = 0.02, line 97 = the
   lesser of 0.00 and 0.02 = 0.00, line 98 = 42.25 + 0.00 = 42.25.
 - Not choosing to pay (the answer left out) leaves returns A to D as above: line 98 is line 90.
@@ -92,6 +93,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     TP1_DRUG_INSURANCE_PREMIUM_LINE_447,
 )
 from tax_engine.registrations import artifact_kinds
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import MONTHS
 
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
@@ -144,6 +146,10 @@ def _given(
         given.append(Artifact(kinds.kind(PAYS), pays))
     if line_64 is not None:
         given.append(Artifact(kinds.kind(LINE_64), line_64))
+        # Covered, and every month checked: the months, not line 64, decide the months counted.
+        given.extend(
+            Artifact(kinds.kind(f"ca-qc/schedule_k_spouse_month_{m}"), line_64) for m in MONTHS
+        )
     return tuple(given)
 
 
