@@ -535,7 +535,7 @@
   "trace_forms": [
    {
     "form": "ca-ab/schedule_ab_s2",
-    "lines": 20
+    "lines": 18
    },
    {
     "form": "ca/schedule_9",
@@ -614,7 +614,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "08f5891af690622a6826c683c9168cc7b47810af9e973a034b02853924238842"
+  "trace_sha256": "084c50e1616c16f6c989b0e37498d64c6bb9f8c8d9593671531e3625208a49e0"
  },
  {
   "jurisdiction": "CA-AB",
@@ -753,7 +753,7 @@
   "trace_forms": [
    {
     "form": "ca-ab/schedule_ab_s2",
-    "lines": 20
+    "lines": 18
    },
    {
     "form": "ca/schedule_9",
@@ -832,7 +832,7 @@
     "lines": 28
    }
   ],
-  "trace_sha256": "c93e09d3067f6f639f5bfff9f149fc4837cc5858b49be87475f943a616e332c9"
+  "trace_sha256": "8c8767a021a0707d7a76f6abfdabb2d892260c0a7066e83bec755f09bcbefdaf"
  },
  {
   "jurisdiction": "CA-AB",
