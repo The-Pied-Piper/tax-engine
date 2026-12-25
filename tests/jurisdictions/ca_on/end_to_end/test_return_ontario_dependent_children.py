@@ -17,6 +17,7 @@ line 78 1,676.00 and line 80 1,676.00 less 1,513.48, 162.52, so income tax falls
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -24,6 +25,7 @@ from tax_engine import build_take_home, build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import BlankNotAllowedError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
@@ -78,3 +80,66 @@ def test_the_marginal_rate_with_children_is_what_a_hundred_dollar_raise_takes_of
     assert abs(1 - (high.take_home - low.take_home) / 100 - low.marginal_tax_rate.value) <= D(
         "0.0002"
     )
+
+
+def _line_75(partner: str | None, children: int = 2, salary: str = "46000") -> Decimal:
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D(salary)),
+        Artifact(kinds.kind(CHILDREN), children),
+    ]
+    if partner is not None:
+        given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
+    (on428,) = build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))[
+        "ca-on/on428_tax"
+    ]
+    return D(on428.get(kinds.kind("ca-on/on428_dependent_children_reduction_line_75")).value)
+
+
+def _net_income(salary: str) -> Decimal:
+    kinds = artifact_kinds()
+    given = (Artifact(EMPLOYMENT_INCOME, D(salary)),)
+    (on428,) = build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, given))[
+        "ca-on/on428_tax"
+    ]
+    return D(on428.get(kinds.kind("ca-on/on428_net_income_line_37")).value)
+
+
+@pytest.mark.parametrize(
+    ("partner", "line_75"),
+    [
+        (None, "1088.00"),  # no partner
+        ("0", "1088.00"),  # the filer's is the higher
+        ("200000", "0.00"),  # the partner's is the higher: only they claim
+    ],
+)
+def test_only_the_partner_with_the_higher_net_income_claims_line_75(
+    partner: str | None, line_75: str
+) -> None:
+    assert _line_75(partner) == D(line_75)
+
+
+@pytest.mark.parametrize(
+    ("offset", "line_75"), [("-0.01", "1088.00"), ("0", "1088.00"), ("0.01", "0.00")]
+)
+def test_equal_net_incomes_claim_and_one_cent_above_does_not(offset: str, line_75: str) -> None:
+    partner = _net_income("46000") + D(offset)
+
+    assert _line_75(str(partner)) == D(line_75)
+
+
+def test_a_partner_without_a_net_income_is_refused_only_when_children_are_given() -> None:
+    kinds = artifact_kinds()
+
+    def compute(children: int) -> object:
+        given = (
+            Artifact(EMPLOYMENT_INCOME, D("46000")),
+            Artifact(kinds.kind(CHILDREN), children),
+            Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        )
+        return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, given))
+
+    compute(0)
+    with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
+        compute(1)

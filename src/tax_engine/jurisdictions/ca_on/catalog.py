@@ -785,6 +785,55 @@ ON428_DEPENDENT_CHILDREN_NUMBER_LINE_75 = CountKind.declare(
 or later: Line 75 and line 60969: Number of dependent children": the number as the filer gives it,
 an optional input; left out, it is 0."""
 
+ON428_LINE_75_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "on428_line_75_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the higher net income rule of ON428
+line 75: 1 or 0. Not a line of the form."""
+
+ON428_LINE_75_PARTNER_FIGURE_NEEDED = CountKind.declare(
+    CATALOG, "on428_line_75_partner_figure_needed", non_negative=True
+)
+"""Whether the partner's net income is needed for the reduction for dependent children (ON428 line
+75): 1 when the filer had a spouse or common-law partner on December 31 and gives a number of
+dependent children above 0, else 0. Not a line of the form."""
+
+ON428_LINE_75_SPOUSE_NET_INCOME = AmountKind.declare(
+    CATALOG, "on428_line_75_spouse_net_income", non_negative=False
+)
+"""Spouse's or common-law partner's net income from line 23600 of their return, the figure of
+Schedule 5 line 4 read for the higher net income rule of ON428 line 75. Signed, as the figure is;
+blank where no figure is given. Not a line of the form."""
+
+ON428_LINE_75_NET_INCOME = AmountKind.declare(
+    CATALOG, "on428_line_75_net_income", non_negative=False
+)
+"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
+income rule of ON428 line 75. Signed, as the partner's is. Not a line of the form."""
+
+ON428_LINE_75_COMPARED_NET_INCOME = AmountKind.declare(
+    CATALOG, "on428_line_75_compared_net_income", non_negative=False
+)
+"""Net income to compare with the filer's for the higher net income rule of ON428 line 75: the
+spouse's or common-law partner's from line 23600 when the filer had one on December 31 and gives
+children, else the filer's own, which is never above itself. Signed; not a line of the form."""
+
+ON428_LINE_75_HIGHER_INCOME_CLAIM = CountKind.declare(
+    CATALOG, "on428_line_75_higher_income_claim", non_negative=True
+)
+"""Whether the filer may claim the reduction for dependent children, Form ON428 (CRA 5006-C) above
+line 75: "If you had a spouse or common-law partner on December 31, 2025, only the individual with
+the higher net income can claim the amounts on lines 75 and 76": 0 when the partner's net income is above the filer's,
+else 1."""
+
+ON428_DEPENDENT_CHILDREN_COUNTED_LINE_75 = CountKind.declare(
+    CATALOG, "on428_dependent_children_counted_line_75", non_negative=True
+)
+"""Number of dependent children, ON428 line 75 box A as claimed: the filer's number
+(`ca-on/on428_dependent_children_number_line_75`) times 1, or times 0 where the partner has the
+higher net income and so alone may claim."""
+
 ON428_DEPENDENT_CHILDREN_AMOUNT_LINE_75 = AmountKind.declare(
     CATALOG, "dependent_children_amount_line_75", non_negative=True
 )

@@ -29,7 +29,6 @@ def test_the_part_declares_only_the_line_75_input() -> None:
         {
             "name": LINE_75_INPUT,
             "title": "Number of dependent children",
-            "reference": "75 box A",
             "required": False,
             "default": "0",
             "basis": (
