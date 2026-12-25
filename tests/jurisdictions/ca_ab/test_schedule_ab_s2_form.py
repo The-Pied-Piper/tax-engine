@@ -62,4 +62,9 @@ def test_the_inputs_are_the_spouses_figures_optional_and_read_as_0_when_left_out
 
     assert part["form"] == {"name": "ca-ab/schedule_ab_s2"}
     assert [each["name"] for each in part["inputs"]] == INPUTS
-    assert all(each["required"] is False and each["default"] == "0" for each in part["inputs"])
+    # Line 5's two figures stay blank: the step refuses the one the form needs and is missing.
+    blank = {INPUTS[3], INPUTS[4]}
+    assert all(
+        each["required"] is False and each["default"] == (None if each["name"] in blank else "0")
+        for each in part["inputs"]
+    )
