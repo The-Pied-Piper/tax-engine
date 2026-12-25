@@ -2,7 +2,7 @@
 # use the amounts that they entered on their Form AB428." Every figure is the spouse's or
 # common-law partner's own (an input of this form, as the repo rule has it for figures from another
 # person's return). A request that leaves one out is read as 0: a caller without a spouse transfer
-# has none.
+# has none (line 5's two figures stay blank: see schedule_ab_s2_line_5.yaml).
 form:
   name: ca-ab/schedule_ab_s2
 inputs:
@@ -32,14 +32,14 @@ inputs:
     reference: "5"
     unit: ca/cad
     required: false
-    default: "0"
+    default: null
     basis: 'Enter the amount from line 26000 of their return on line 5 if it is $60,000 or less.'
   - name: ca-ab/schedule_ab_s2_ab428_tax_line_5_input
     title: "Amount from line 8 or line 15 of their Form AB428"
     reference: "5"
     unit: ca/cad
     required: false
-    default: "0"
+    default: null
     basis: 'Line 5: Amount from line 8 or line 15 (whichever applies) of their Form AB428'
   - name: ca-ab/schedule_ab_s2_amount_line_6_input
     title: "Amount from line 58040 of their Form AB428"

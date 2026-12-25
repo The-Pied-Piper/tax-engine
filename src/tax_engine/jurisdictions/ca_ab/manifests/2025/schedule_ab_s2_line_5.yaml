@@ -3,7 +3,8 @@
 # following calculation: Line 5: Amount from line 8 or line 15 (whichever applies) of their Form
 # AB428 ^ divided by 8% = ^". One ca/amount_or_divided_by_rate step: the taxable income at or below
 # the $60,000 threshold, otherwise the AB428 tax divided by 8% (the
-# `ca-ab/schedule_ab_s2_taxable_income_limit` dataset).
+# `ca-ab/schedule_ab_s2_taxable_income_limit` dataset). Both figures are read blank when left out;
+# the step refuses the one the form needs and is missing.
 form:
   name: ca-ab/schedule_ab_s2
 capabilities:
@@ -16,5 +17,8 @@ capabilities:
     consumes:
       amount: ca-ab/schedule_ab_s2_taxable_income_line_5_input
       dividend: ca-ab/schedule_ab_s2_ab428_tax_line_5_input
+    blank:
+      amount: compute
+      dividend: compute
     produces:
       output: ca-ab/schedule_ab_s2_taxable_income_line_5

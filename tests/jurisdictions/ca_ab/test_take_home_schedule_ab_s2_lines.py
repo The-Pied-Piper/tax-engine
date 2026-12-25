@@ -34,7 +34,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError
+from tax_engine.domain.errors import BlankNotAllowedError, InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
@@ -121,6 +121,7 @@ STEPS = {
             "amount": S2 + "taxable_income_line_5_input",
             "dividend": S2 + "ab428_tax_line_5_input",
         },
+        "blank": {"amount": "compute", "dividend": "compute"},
         "produces": {"output": S2 + "taxable_income_line_5"},
     },
     "schedule_ab_s2_line_6.yaml": _sum("6", [S2 + "amount_line_6_input"], "amount_line_6"),
@@ -226,3 +227,19 @@ def test_a_pension_income_amount_over_the_printed_maximum_is_refused_not_capped(
 
 def test_a_request_with_no_figures_has_line_11_of_0(tmp_path: Path) -> None:
     assert _figure(_sheet(tmp_path), "amounts_transferred_line_11") == D("0")
+
+
+@pytest.mark.parametrize(
+    ("figures", "left_out"),
+    [
+        # Over 60,000 with their AB428 line 8 or 15 left out: the transfer must not be overstated.
+        ({"taxable_income_line_5": "80000"}, "ab428_tax_line_5_input"),
+        # Their line 26000 left out with the AB428 figure given: which branch is unknown.
+        ({"ab428_tax_line_5": "7300"}, "taxable_income_line_5_input"),
+    ],
+)
+def test_line_5_refuses_the_missing_figure_the_form_needs(
+    tmp_path: Path, figures: dict[str, str], left_out: str
+) -> None:
+    with pytest.raises(BlankNotAllowedError, match=left_out):
+        _sheet(tmp_path, **figures)
