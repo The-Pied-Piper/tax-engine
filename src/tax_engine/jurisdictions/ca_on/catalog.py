@@ -824,8 +824,8 @@ ON428_LINE_75_HIGHER_INCOME_CLAIM = CountKind.declare(
 )
 """Whether the filer may claim the reduction for dependent children, Form ON428 (CRA 5006-C) above
 line 75: "If you had a spouse or common-law partner on December 31, 2025, only the individual with
-the higher net income can claim the amounts on lines 75 and 76": 0 when the partner's net income is above the filer's,
-else 1."""
+the higher net income can claim the amounts on lines 75 and 76": 0 when the partner's net income is
+above the filer's, else 1."""
 
 ON428_DEPENDENT_CHILDREN_COUNTED_LINE_75 = CountKind.declare(
     CATALOG, "on428_dependent_children_counted_line_75", non_negative=True
