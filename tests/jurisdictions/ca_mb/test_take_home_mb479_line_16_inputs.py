@@ -79,8 +79,7 @@ def test_the_part_declares_only_the_line_16_input() -> None:
     assert part["inputs"] == [
         {
             "name": IDENTIFIER,
-            "title": "Number of dependent children",
-            "reference": "16 box A",
+            "title": "Number of dependent children (before those barred below)",
             "required": False,
             "default": "0",
             "basis": PRINTED_BASIS,
@@ -89,7 +88,6 @@ def test_the_part_declares_only_the_line_16_input() -> None:
     assert list(part["inputs"][0]) == [
         "name",
         "title",
-        "reference",
         "required",
         "default",
         "basis",

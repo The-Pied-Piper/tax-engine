@@ -40,4 +40,9 @@ def test_2025_eligible_dependant_credit_applies_when_the_mb428_amount_is_above_0
         (part.tests[0].position, part.tests[0].relation, part.tests[0].than)
         for part in condition.parts
     ]
-    assert tests == [(1, "more_than", D("0")), (2, "equal_to", D("0"))]
+    assert tests == [
+        (1, "more_than", D("0")),
+        (2, "equal_to", D("0")),
+        (1, "equal_to", D("0")),
+        (2, "equal_to", D("0")),
+    ]

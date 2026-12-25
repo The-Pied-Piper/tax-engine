@@ -4,9 +4,36 @@
 # optional input, 0 when left out by its own default; a fraction of a claim is refused), rounded
 # half-up to the cent through ca-mb/cent_rounding. The step is box B, the line's output, which
 # line 17 adds. The form names the boxes nothing; "box A" and "box B" are the owner's naming.
+#
+# Guide 5007-PC (Form MB479, "You had dependants in 2025"): "You cannot claim the personal tax credit for a
+# dependant who: received social assistance payments in 2025 (other than your spouse or common-law partner) /
+# was confined to a prison or a similar institution at the end of the year for six months or more during the
+# year". The guide's "Enter on line ... the number ... you are claiming" is the number left once such dependants
+# are out, so box A, the number printed on the line and multiplied, is the last of two ca-mb/subtract_counts
+# steps: the filer's count (the input of mb479_line_14_inputs.yaml, no reference of its own) less each optional
+# answer of mb479_line_14_dependants_inputs.yaml (blank read as 0). The product of box B reads box A.
 form:
   name: ca-mb/mb479
 capabilities:
+  - name: ca-mb/subtract_counts
+    title: "Number of disability claims less those on social assistance"
+    consumes:
+      count: ca-mb/mb479_disability_claims_number_line_14
+      less: ca-mb/mb479_disability_claims_social_assistance_line_14
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_disability_claims_after_social_assistance_line_14
+  - name: ca-mb/subtract_counts
+    title: "Number of disability claims"
+    reference: "14 box A"
+    consumes:
+      count: ca-mb/mb479_disability_claims_after_social_assistance_line_14
+      less: ca-mb/mb479_disability_claims_confined_line_14
+    blank:
+      less: "0"
+    produces:
+      output: ca-mb/mb479_disability_claims_counted_line_14
   - name: core/times_count
     reference: "14 box B"
     unit: ca/cad
@@ -14,6 +41,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/disability_credit_amount_line_14
-      count: ca-mb/mb479_disability_claims_number_line_14
+      count: ca-mb/mb479_disability_claims_counted_line_14
     produces:
       output: ca-mb/mb479_disability_credit_line_14

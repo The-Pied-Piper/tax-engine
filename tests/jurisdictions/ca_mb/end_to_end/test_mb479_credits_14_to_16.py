@@ -15,10 +15,13 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+import pytest
+
 import tax_engine.jurisdictions.ca_mb.catalog as mb
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact, ArtifactKind
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
@@ -33,6 +36,12 @@ def _mb479(salary: str, **given: str) -> Worksheet:
         "line_14": mb.MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
         "line_15": mb.MB479_DISABLED_DEPENDANTS_NUMBER_LINE_15,
         "line_16": mb.MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
+        "assistance_14": mb.MB479_DISABILITY_CLAIMS_SOCIAL_ASSISTANCE_LINE_14,
+        "confined_14": mb.MB479_DISABILITY_CLAIMS_CONFINED_LINE_14,
+        "assistance_15": mb.MB479_DISABLED_DEPENDANTS_SOCIAL_ASSISTANCE_LINE_15,
+        "confined_15": mb.MB479_DISABLED_DEPENDANTS_CONFINED_LINE_15,
+        "assistance_16": mb.MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16,
+        "confined_16": mb.MB479_DEPENDENT_CHILDREN_CONFINED_LINE_16,
     }
     artifacts = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     artifacts += [
@@ -73,3 +82,27 @@ def test_one_of_each_gives_396() -> None:
     sheet = _mb479("70000", line_14="1", line_15="1", line_16="1")
 
     assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("396.00")
+
+
+def test_dependants_the_guide_bars_are_taken_off_each_number() -> None:
+    sheet = _mb479(
+        "70000",
+        line_14="3",
+        assistance_14="1",
+        line_15="3",
+        confined_15="1",
+        line_16="4",
+        assistance_16="1",
+        confined_16="1",
+    )
+
+    assert _value(sheet, mb.MB479_DISABILITY_CREDIT_LINE_14) == D("226.00")
+    assert _value(sheet, mb.MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15) == D("124.00")
+    assert _value(sheet, mb.MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16) == D("52.00")
+    # Line 17: 195.00 + 226.00 + 124.00 + 52.00.
+    assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("597.00")
+
+
+def test_an_answer_above_the_number_it_comes_off_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError, match="above"):
+        _mb479("70000", line_16="1", assistance_16="2")

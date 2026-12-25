@@ -24,6 +24,8 @@ from tests.kinds import non_negative
 
 LINE_16 = "ca-mb/mb428_eligible_dependant_amount_line_16"
 LINE_9 = "ca-mb/mb479_basic_credit_spouse_line_9"
+SOCIAL_ASSISTANCE = "ca-mb/mb479_dependant_social_assistance_line_13"
+CONFINED = "ca-mb/mb479_dependant_confined_line_13"
 COPY = "ca-mb/mb479_eligible_dependant_amount_line_58160"
 CAN_CLAIM = "ca-mb/mb479_eligible_dependant_credit_can_claim"
 CLAIM = "ca-mb/mb479_eligible_dependant_credit_claim_line_13"
@@ -44,10 +46,29 @@ def test_the_part_is_the_copy_the_conditions_the_claim_and_the_product() -> None
             "produces": {"output": COPY},
         },
         {
+            "name": "ca/yes_or_no_count",
+            "title": "Dependant claimed on line 58160 received social assistance payments in 2025",
+            "consumes": {"count": SOCIAL_ASSISTANCE},
+            "blank": {"count": "0"},
+            "produces": {"output": f"{SOCIAL_ASSISTANCE}_checked"},
+        },
+        {
+            "name": "ca/yes_or_no_count",
+            "title": (
+                "Dependant claimed on line 58160 was confined to a prison or a similar institution"
+            ),
+            "consumes": {"count": CONFINED},
+            "blank": {"count": "0"},
+            "produces": {"output": f"{CONFINED}_checked"},
+        },
+        {
             "name": "ca/count_by_conditions",
             "title": "Can claim the credit for an eligible dependant",
             "params": {"conditions": "ca-mb/eligible_dependant_credit_conditions"},
-            "consumes": {"counts": [], "amounts": [COPY, LINE_9]},
+            "consumes": {
+                "counts": [f"{SOCIAL_ASSISTANCE}_checked", f"{CONFINED}_checked"],
+                "amounts": [COPY, LINE_9],
+            },
             "blank": {"amounts": "0"},
             "produces": {"output": CAN_CLAIM},
         },

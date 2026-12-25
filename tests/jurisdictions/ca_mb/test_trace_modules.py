@@ -24,6 +24,7 @@ RENDERERS = "tax_engine.jurisdictions.ca_mb.trace_english"
 HOMES: dict[str, tuple[str, ...]] = {
     "amount_needing_a_figure": ("AmountNeedingAFigureLine",),
     "figure_needed_for_amount": ("FigureNeededForAmountLine",),
+    "subtract_counts": ("SubtractedCountsLine",),
 }
 
 PLACED = [(module, name) for module, names in HOMES.items() for name in names]

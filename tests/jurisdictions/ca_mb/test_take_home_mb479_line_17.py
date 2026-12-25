@@ -73,6 +73,10 @@ PARTS = (
     MB_PARTS / "mb479_line_7_inputs.yaml",
     MB_PARTS / "mb479_line_7.yaml",
     MB_PARTS / "mb479_line_8.yaml",
+    MB_PARTS / "mb479_line_13_dependants_inputs.yaml",
+    MB_PARTS / "mb479_line_14_dependants_inputs.yaml",
+    MB_PARTS / "mb479_line_15_dependants_inputs.yaml",
+    MB_PARTS / "mb479_line_16_dependants_inputs.yaml",
     MB_PARTS / "mb479_line_13.yaml",
     MB428_LINE_16_STUB,
     MB_PARTS / "mb479_line_9_inputs.yaml",
@@ -99,6 +103,9 @@ SPOUSE_CREDITS = "ca-mb/mb479_spouse_credits_line_12"
 AGE_CREDIT = "ca-mb/mb479_age_credit_line_8"
 DEPENDANT_CREDIT = "ca-mb/mb479_eligible_dependant_credit_line_13"
 LINE_16 = "ca-mb/mb428_eligible_dependant_amount_line_16"
+BOX_14 = "ca-mb/mb479_disability_claims_number_line_14"
+BOX_15 = "ca-mb/mb479_disabled_dependants_number_line_15"
+BOX_16 = "ca-mb/mb479_dependent_children_number_line_16"
 PRODUCT_NAMES = [
     "ca-mb/mb479_disability_credit_line_14",
     "ca-mb/mb479_disabled_dependants_credit_line_15",
@@ -185,6 +192,36 @@ def test_line_17_adds_each_input_alone_to_the_basic_credit(
     assert _total(sheet) == D(expected)
 
 
+# Each answer about dependants who received social assistance or were confined, with the box A
+# figure it comes off, and the credit left: 195.00 (line 7) plus the line's claim after the answer.
+@pytest.mark.parametrize(
+    ("box", "box_value", "answer", "answer_value", "expected"),
+    [
+        (LINE_16, "9134", "dependant_social_assistance_line_13", "1", "195.00"),
+        (LINE_16, "9134", "dependant_confined_line_13", "1", "195.00"),
+        (BOX_14, "3", "disability_claims_social_assistance_line_14", "1", "421.00"),
+        (BOX_14, "3", "disability_claims_confined_line_14", "3", "195.00"),
+        (BOX_15, "2", "disabled_dependants_social_assistance_line_15", "1", "257.00"),
+        (BOX_15, "2", "disabled_dependants_confined_line_15", "2", "195.00"),
+        (BOX_16, "4", "dependent_children_social_assistance_line_16", "1", "273.00"),
+        (BOX_16, "4", "dependent_children_confined_line_16", "2", "247.00"),
+    ],
+)
+def test_line_17_leaves_out_the_dependants_the_guide_bars(
+    tmp_path: Path, box: str, box_value: str, answer: str, answer_value: str, expected: str
+) -> None:
+    kinds = manitoba_kinds()
+    box_kind = kinds.kind(box)
+    answer_kind = kinds.kind(f"ca-mb/mb479_{answer}")
+    sheet = _sheet(
+        tmp_path,
+        Artifact(box_kind, box_kind.value_type(box_value)),
+        Artifact(answer_kind, answer_kind.value_type(answer_value)),
+    )
+
+    assert _total(sheet) == D(expected)
+
+
 def test_line_17_adds_all_four_inputs_and_the_basic_credit(tmp_path: Path) -> None:
     values = [kind.value_type(value) for kind, (value, _) in zip(INPUTS, ALONE, strict=True)]
     sheet = _sheet(
@@ -216,8 +253,9 @@ def test_blank_inputs_print_one_left_blank_row_each(tmp_path: Path) -> None:
     # Three inputs of line 17, line 16 of MB428 read as 0.00 by line 13, and three more of the
     # lines 22 and 28 parts that line 7 now needs (line 20 and line 21 in the line 22 sum, line 21
     # in the line 28 subtraction), the six answers of line 7's non-qualifying conditions, and the
-    # spouse confined answer of line 9.
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 14
+    # spouse confined answer of line 9, and the eight answers of lines 13 to 16 about dependants on
+    # social assistance or confined.
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 22
 
 
 @pytest.mark.parametrize(
@@ -248,7 +286,7 @@ def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> No
 
     rows = EnglishTraceRenderer().render_all(sheet.trace)
 
-    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 13
+    assert sum("left blank, taken as 0" in row.lower() for row in rows) == 21
 
 
 def _part() -> dict[str, Any]:
