@@ -41,12 +41,18 @@ MANITOBA = JurisdictionCode("CA-MB")
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 
 
-def _sheets(salary: str, dependant: str | None) -> TaxCalculationResult:
+def _sheets(
+    salary: str, dependant: str | None, year: int = 2025, **answers: int
+) -> TaxCalculationResult:
+    """`answers` are optional counts by catalog name (without the namespace prefix)."""
     kinds = artifact_kinds()
     given = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if dependant is not None:
         given.append(Artifact(kinds.kind(DEPENDANT), D(dependant)))
-    return build_tax_computation().compute(TaxCalculationRequest(MANITOBA, 2025, tuple(given)))
+    for name, value in answers.items():
+        kind = kinds.kind(f"ca-mb/{name}")
+        given.append(Artifact(kind, kind.value_type(value)))
+    return build_tax_computation().compute(TaxCalculationRequest(MANITOBA, year, tuple(given)))
 
 
 @pytest.mark.parametrize(
@@ -142,3 +148,24 @@ def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes
 
     raise_in_deductions = (high.salary - high.take_home) - (low.salary - low.take_home)
     assert abs(raise_in_deductions / 100 - low.marginal_tax_rate.value) <= D("0.0001")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(
+    ("answers", "line_13"),
+    [
+        ({}, "195.00"),
+        ({"mb479_dependant_social_assistance_line_13": 0}, "195.00"),
+        ({"mb479_dependant_social_assistance_line_13": 1}, "0.00"),
+        ({"mb479_dependant_confined_line_13": 1}, "0.00"),
+    ],
+)
+def test_a_dependant_on_social_assistance_or_confined_does_not_claim_the_line_13_credit(
+    year: int, answers: dict[str, int], line_13: str
+) -> None:
+    kinds = artifact_kinds()
+    (mb479,) = _sheets("70000", "0", year, **answers)["ca-mb/mb479"]
+
+    assert mb479.get(kinds.kind("ca-mb/mb479_eligible_dependant_credit_line_13")).value == D(
+        line_13
+    )

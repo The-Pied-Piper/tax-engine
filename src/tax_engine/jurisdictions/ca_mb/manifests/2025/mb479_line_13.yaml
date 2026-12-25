@@ -4,8 +4,13 @@
 # `ca-mb/mb428_credits` (lines 1 to 40). Built as line 7 is, four steps:
 # 1. core/record_total: that form's line 16 export, read as a record list (a copy; not a line of
 #    this form). Line 16 is blank when no dependant net income is given, and is read as 0.00.
-# 2. ca/count_by_conditions: 1 when that amount is above 0 and line 9 is 0 ("You cannot claim this
-#    credit if you are claiming the basic credit for a spouse or common-law partner on line 9"),
+# 2. ca/yes_or_no_count, once for each of the two answers of mb479_line_13_dependants_inputs.yaml (guide 5007-PC, "You had
+#    dependants in 2025": the dependant "received social assistance payments in 2025 (other than your spouse
+#    or common-law partner)" or "was confined to a prison or a similar institution at the end of the year for
+#    six months or more during the year"): a blank read as 0, a count above 1 refused (not lines of the form).
+#    ca/count_by_conditions: 1 when that amount is above 0, line 9 is 0 ("You cannot claim this
+#    credit if you are claiming the basic credit for a spouse or common-law partner on line 9") and neither
+#    answer is 1,
 #    else 0, from the `ca-mb/eligible_dependant_credit_conditions` dataset (not a line of the
 #    form). Line 9 is built (mb479_line_9.yaml) and never blank.
 # 3. core/credit_amount: the printed 195.00, the `ca-mb/eligible_dependant_credit_amount_line_13`
@@ -24,12 +29,30 @@ capabilities:
         ca-mb/mb428_eligible_dependant_amount_line_16: "0"
     produces:
       output: ca-mb/mb479_eligible_dependant_amount_line_58160
+  - name: ca/yes_or_no_count
+    title: "Dependant claimed on line 58160 received social assistance payments in 2025"
+    consumes:
+      count: ca-mb/mb479_dependant_social_assistance_line_13
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_dependant_social_assistance_line_13_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant claimed on line 58160 was confined to a prison or a similar institution"
+    consumes:
+      count: ca-mb/mb479_dependant_confined_line_13
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_dependant_confined_line_13_checked
   - name: ca/count_by_conditions
     title: "Can claim the credit for an eligible dependant"
     params:
       conditions: ca-mb/eligible_dependant_credit_conditions
     consumes:
-      counts: []
+      counts:
+        - ca-mb/mb479_dependant_social_assistance_line_13_checked
+        - ca-mb/mb479_dependant_confined_line_13_checked
       amounts:
         - ca-mb/mb479_eligible_dependant_amount_line_58160
         - ca-mb/mb479_basic_credit_spouse_line_9
