@@ -1,10 +1,10 @@
 # Form ON428 (CRA 5006-C) line 75: "Reduction for dependent children born in 2007 or later: Line 75
 # and line 60969: Number of dependent children multiplied by $544 =". One core/times_count: the
 # printed $544 (on428_line_75_amount.yaml) times the number in box A
-# (`ca-on/on428_dependent_children_number_line_75`, optional input, 0 when left out by its own
-# default), rounded half-up to the cent through ca-on/cent_rounding. The step is box B, the line's
-# output, which line 77 adds. The form names the boxes nothing; "box A" and "box B" are the
-# owner's naming.
+# (`ca-on/on428_dependent_children_counted_line_75`: the filer's number, an optional input read 0
+# when left out, times 1 or 0 for the higher net income rule, on428_line_75_claim.yaml), rounded
+# half-up to the cent through ca-on/cent_rounding. The step is box B, the line's output, which line
+# 77 adds. The form names the boxes nothing; "box A" and "box B" are the owner's naming.
 form:
   name: ca-on/on428_tax
 capabilities:
@@ -15,6 +15,6 @@ capabilities:
       rounding: ca-on/cent_rounding
     consumes:
       amount: ca-on/dependent_children_amount_line_75
-      count: ca-on/on428_dependent_children_number_line_75
+      count: ca-on/on428_dependent_children_counted_line_75
     produces:
       output: ca-on/on428_dependent_children_reduction_line_75

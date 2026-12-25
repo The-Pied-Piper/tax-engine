@@ -1,0 +1,84 @@
+# Form ON428 (CRA 5006-C) line 75, printed above it: "If you had a spouse or common-law partner on
+# December 31, 2025, only the individual with the higher net income can claim the amounts on lines 75
+# and 76." Steps, none of them a line of the form (each reads another form's export as a record list):
+# core/record_total copies the filer's net income before its floor (`ca/t1_taxable_income.net_income_signed`,
+# as ON428-A line 6 does) and the partner's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`, as line 12
+# does). core/first_record_count reads the T1's checked "spouse or common-law partner on December 31" answer
+# (1 or 0, a blank read as 0). ca/count_by_conditions
+# (`ca-on/on428_line_75_partner_figure_needed_conditions`) gives 1 when that answer is 1 and the filer gives
+# children, else 0: only then is the partner's net income needed. core/choose_by_count gives the net income to
+# compare with the filer's: the partner's when it is needed, refused with a clear message when it was left
+# blank, and the filer's own otherwise, which is never above itself. ca/count_by_conditions
+# (`ca-on/on428_line_75_higher_net_income_conditions`) gives 0 when that figure is above the filer's, else 1.
+# Equal net incomes claim: neither individual has the higher net income, the form does not say who
+# claims, and the engine computes one return. Box A,
+# the number printed on the line, is the last step: core/multiply_counts of the filer's number and that
+# claim, so the person who cannot claim has none. Line 75 box B multiplies it (on428_line_75.yaml).
+form:
+  name: ca-on/on428_tax
+capabilities:
+  - name: core/record_total
+    title: "Net income from line 23600 of your return before its floor"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income_signed
+    produces:
+      output: ca-on/on428_line_75_net_income
+  - name: core/record_total
+    title: "Spouse or common-law partner's net income from line 23600 of their return"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
+    blank:
+      records:
+        ca/spouse_net_income_line_4_if_spouse: pass_on
+    produces:
+      output: ca-on/on428_line_75_spouse_net_income
+  - name: core/first_record_count
+    title: "Spouse or common-law partner on December 31"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca-on/on428_line_75_spouse_or_common_law_partner
+  - name: ca/count_by_conditions
+    title: "Partner's net income needed for the reduction for dependent children"
+    params:
+      conditions: ca-on/on428_line_75_partner_figure_needed_conditions
+    consumes:
+      counts:
+        - ca-on/on428_line_75_spouse_or_common_law_partner
+        - ca-on/on428_dependent_children_number_line_75
+      amounts: []
+    produces:
+      output: ca-on/on428_line_75_partner_figure_needed
+  - name: core/choose_by_count
+    title: "Net income to compare with the filer's"
+    unit: ca/cad
+    consumes:
+      count: ca-on/on428_line_75_partner_figure_needed
+      when_none: ca-on/on428_line_75_net_income
+      when_any: ca-on/on428_line_75_spouse_net_income
+    blank:
+      when_any: compute
+    produces:
+      output: ca-on/on428_line_75_compared_net_income
+  - name: ca/count_by_conditions
+    title: "Individual with the higher net income may claim the reduction for dependent children"
+    params:
+      conditions: ca-on/on428_line_75_higher_net_income_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-on/on428_line_75_compared_net_income
+        - ca-on/on428_line_75_net_income
+    produces:
+      output: ca-on/on428_line_75_higher_income_claim
+  - name: core/multiply_counts
+    title: "Number of dependent children"
+    reference: "75 box A"
+    consumes:
+      counts:
+        - ca-on/on428_dependent_children_number_line_75
+        - ca-on/on428_line_75_higher_income_claim
+    produces:
+      output: ca-on/on428_dependent_children_counted_line_75

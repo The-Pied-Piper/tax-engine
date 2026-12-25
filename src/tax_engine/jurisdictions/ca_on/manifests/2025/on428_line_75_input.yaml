@@ -1,16 +1,16 @@
 # ON428 (2025) line 75's input, the number of dependent children. Form ON428 (CRA 5006-C):
 # "Reduction for dependent children born in 2007 or later: Line 75 and line 60969: Number of
-# dependent children multiplied by $544 =". The line has two boxes: the number (box A, the input
-# here) and the multiplied result (box B, the step in on428_line_75.yaml). The form does not name
-# them; "box A" and "box B" are the owner's naming. A salary-only caller has none, so a request that
-# leaves the line out is read as 0 (the input's own default), and the step multiplies it. The count
-# is the filer's, whole children only.
+# dependent children multiplied by $544 =". The line has two boxes: the number (box A) and the
+# multiplied result (box B, the step in on428_line_75.yaml). The form does not name them; "box A"
+# and "box B" are the owner's naming. Box A as printed is the number claimed, which
+# on428_line_75_claim.yaml works out from this input, so this input has no reference of its own. A
+# salary-only caller has none, so a request that leaves the line out is read as 0 (the input's own
+# default), and the claim steps read it. The count is the filer's, whole children only.
 form:
   name: ca-on/on428_tax
 inputs:
   - name: ca-on/on428_dependent_children_number_line_75
     title: "Number of dependent children"
-    reference: "75 box A"
     required: false
     default: "0"
     basis: 'Reduction for dependent children born in 2007 or later: Line 75 and line 60969: Number of dependent children'
