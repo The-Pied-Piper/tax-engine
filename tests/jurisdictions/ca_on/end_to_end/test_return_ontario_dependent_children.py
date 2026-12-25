@@ -143,3 +143,8 @@ def test_a_partner_without_a_net_income_is_refused_only_when_children_are_given(
     compute(0)
     with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
         compute(1)
+
+
+def test_no_children_is_0_whatever_the_partner_earns() -> None:
+    assert _line_75("200000", children=0) == D("0.00")
+    assert _line_75(None, children=0) == D("0.00")

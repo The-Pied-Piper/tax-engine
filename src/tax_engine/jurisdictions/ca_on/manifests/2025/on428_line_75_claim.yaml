@@ -10,7 +10,8 @@
 # compare with the filer's: the partner's when it is needed, refused with a clear message when it was left
 # blank, and the filer's own otherwise, which is never above itself. ca/count_by_conditions
 # (`ca-on/on428_line_75_higher_net_income_conditions`) gives 0 when that figure is above the filer's, else 1.
-# Equal net incomes claim: the form does not say who claims, and the engine computes one return. Box A,
+# Equal net incomes claim: neither individual has the higher net income, the form does not say who
+# claims, and the engine computes one return. Box A,
 # the number printed on the line, is the last step: core/multiply_counts of the filer's number and that
 # claim, so the person who cannot claim has none. Line 75 box B multiplies it (on428_line_75.yaml).
 form:

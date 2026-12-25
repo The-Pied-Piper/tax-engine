@@ -1,10 +1,12 @@
-# Reduction for dependent children claim by the higher net income, Form ON428 (CRA 5006-C) line 75, 2025 tax year: "If you had a spouse or common-law partner on December 31, 2025, only the individual with the
-# higher net income can claim the amounts on lines 75 and 76." The count is 0 when the claim is refused and 1
-# otherwise. It is refused when the net income compared with the filer's (amount 1, the partner's, or the
-# filer's own where there is no partner, so that it is not above) is above the filer's (amount 2). Both are
-# from line 23600 and signed. With equal net incomes the form does not say who claims; the engine computes one
-# return and does not choose between the couple's two returns, so this return claims. The result is a count,
-# not a dollars-and-cents box, so there is no rounding.
+# Reduction for dependent children claim by the higher net income, Form ON428 (CRA 5006-C) line 75,
+# 2025 tax year: "If you had a spouse or common-law partner on December 31, 2025, only the
+# individual with the higher net income can claim the amounts on lines 75 and 76." The count is 0
+# when the claim is refused and 1 otherwise. It is refused when the net income compared with the
+# filer's (amount 1, the partner's, or the filer's own where there is no partner, so that it is not
+# above) is above the filer's (amount 2). Both are from line 23600 and signed. With equal net
+# incomes neither individual has the higher net income and the form does not say who claims; the
+# engine computes one return and does not choose between the couple's two returns, so this return
+# claims. The result is a count, not a dollars-and-cents box, so there is no rounding.
 family: ca-on/on428_line_75_higher_net_income_conditions
 tax_year: 2025
 kind: conditions

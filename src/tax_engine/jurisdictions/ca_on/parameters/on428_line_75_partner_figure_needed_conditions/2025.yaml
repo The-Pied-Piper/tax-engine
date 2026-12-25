@@ -1,7 +1,8 @@
-# Partner's net income needed for the reduction for dependent children, Form ON428 (CRA 5006-C) line 75, 2025 tax year: the higher net income claims, so the partner's net income is read only where there is a claim to
-# test. The count is 1 when the filer had a spouse or common-law partner on December 31 (count 1 is 1) and
-# gives a number of dependent children above 0 (count 2), else 0. The result is a count, not a
-# dollars-and-cents box, so there is no rounding.
+# Partner's net income needed for the reduction for dependent children, Form ON428 (CRA 5006-C) line
+# 75, 2025 tax year: the higher net income claims, so the partner's net income is read only where
+# there is a claim to test. The count is 1 when the filer had a spouse or common-law partner on
+# December 31 (count 1 is 1) and gives a number of dependent children above 0 (count 2), else 0. The
+# result is a count, not a dollars-and-cents box, so there is no rounding.
 family: ca-on/on428_line_75_partner_figure_needed_conditions
 tax_year: 2025
 kind: conditions
