@@ -2,7 +2,7 @@
 # $802". The $802 is the `ca-nb/low_income_reduction_basic` dataset, claimed whole through
 # core/credit_amount, so it is the same at every salary.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/credit_amount
     title: "Basic reduction"

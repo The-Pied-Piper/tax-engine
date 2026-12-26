@@ -3,7 +3,7 @@
 # core/apply_rate step applies it to line 83 (`ca-nb/nb428_line_83`), rounded half-up to the cent
 # by the dataset's rule (the form states no rounding rule). The form prints no title for the line.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/apply_rate
     reference: "85"

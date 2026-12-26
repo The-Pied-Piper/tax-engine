@@ -15,6 +15,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.registry import Namespace
 from tests.federal_forms import FEDERAL_FORMS
+from tests.jurisdictions.ca_pe.credits_support import PE428_S2_FORM
 from tests.jurisdictions.ca_pe.support import (
     prince_edward_island_capabilities,
     prince_edward_island_kinds,
@@ -64,6 +65,8 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
         (folder / "01_form.yaml").write_text(form, encoding="utf-8")
+        if "pe428_line_38.yaml" in parts:
+            (folder / "01_s2_form.yaml").write_text(PE428_S2_FORM, encoding="utf-8")
         for number, part in enumerate(dict.fromkeys(parts), start=2):
             found = next(TAKE_HOME.rglob(part))
             (folder / f"{number:02d}_{part}").write_text(

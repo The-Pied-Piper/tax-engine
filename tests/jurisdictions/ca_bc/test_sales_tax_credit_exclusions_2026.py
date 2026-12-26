@@ -94,7 +94,12 @@ EXPECTED: dict[str, Any] = {
                     "tests": [
                         {"reads": "count", "position": "6", "relation": "equal_to", "than": "1"}
                     ]
-                }
+                },
+                {
+                    "tests": [
+                        {"reads": "count", "position": "9", "relation": "equal_to", "than": "1"}
+                    ]
+                },
             ],
         },
         {
@@ -106,7 +111,12 @@ EXPECTED: dict[str, Any] = {
                     "tests": [
                         {"reads": "count", "position": "7", "relation": "equal_to", "than": "1"}
                     ]
-                }
+                },
+                {
+                    "tests": [
+                        {"reads": "count", "position": "9", "relation": "equal_to", "than": "1"}
+                    ]
+                },
             ],
         },
         {
@@ -116,7 +126,12 @@ EXPECTED: dict[str, Any] = {
                     "tests": [
                         {"reads": "count", "position": "8", "relation": "equal_to", "than": "1"}
                     ]
-                }
+                },
+                {
+                    "tests": [
+                        {"reads": "count", "position": "9", "relation": "equal_to", "than": "1"}
+                    ]
+                },
             ],
         },
     ],
