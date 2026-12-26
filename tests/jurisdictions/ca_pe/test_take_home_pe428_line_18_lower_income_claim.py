@@ -51,31 +51,13 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_lower_net_incom
                 "produces": {"output": "ca-pe/pe428_young_children_partner_figure_needed"},
             },
             {
-                "name": "core/sum_not_below_zero",
-                "unit": "ca/cad",
-                "params": {"rounding": "ca-pe/cent_rounding"},
-                "consumes": {"parts": ["ca-pe/pe428_net_income_line_68"]},
-                "blank": {"ca-pe/pe428_net_income_line_68": "pass_on"},
-                "produces": {"output": "ca-pe/pe428_young_children_net_income_not_below_zero"},
-            },
-            {
-                "name": "core/sum_not_below_zero",
-                "unit": "ca/cad",
-                "params": {"rounding": "ca-pe/cent_rounding"},
-                "consumes": {"parts": ["ca-pe/pe428_spouse_net_income_line_12"]},
-                "blank": {"ca-pe/pe428_spouse_net_income_line_12": "pass_on"},
-                "produces": {
-                    "output": "ca-pe/pe428_young_children_spouse_net_income_not_below_zero"
-                },
-            },
-            {
                 "name": "core/choose_by_count",
                 "title": "Net income to compare with the filer's",
                 "unit": "ca/cad",
                 "consumes": {
                     "count": "ca-pe/pe428_young_children_partner_figure_needed",
-                    "when_none": "ca-pe/pe428_young_children_net_income_not_below_zero",
-                    "when_any": "ca-pe/pe428_young_children_spouse_net_income_not_below_zero",
+                    "when_none": "ca-pe/pe428_net_income_line_68",
+                    "when_any": "ca-pe/pe428_spouse_net_income_line_12",
                 },
                 "blank": {"when_any": "compute"},
                 "produces": {"output": "ca-pe/pe428_young_children_compared_net_income"},
@@ -88,7 +70,7 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_lower_net_incom
                 "consumes": {
                     "counts": [],
                     "amounts": [
-                        "ca-pe/pe428_young_children_net_income_not_below_zero",
+                        "ca-pe/pe428_net_income_line_68",
                         "ca-pe/pe428_young_children_compared_net_income",
                     ],
                 },
@@ -137,13 +119,3 @@ def test_a_partner_without_a_net_income_is_refused(take_home_service: TakeHomeSe
 
     with pytest.raises(BlankNotAllowedError, match="'spouse_net_income_line_4' was left blank"):
         compute(sheet_of, "40000", {ANSWER: "1"}, BORN)
-
-
-def test_a_partner_loss_is_a_net_income_of_zero_so_it_ties_with_a_filer_of_zero(
-    take_home_service: TakeHomeService,
-) -> None:
-    sheet = compute(
-        s.service(take_home_service, s.LINE_18), "0", {ANSWER: "1", PARTNER: "-500"}, BORN
-    )
-
-    assert value(sheet, s.LINE_18) == D("1200.00")

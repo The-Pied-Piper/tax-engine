@@ -179,23 +179,8 @@ PE428_YOUNG_CHILDREN_PARTNER_FIGURE_NEEDED = CountKind.declare(
 when the filer had a spouse or common-law partner on December 31 and the chart counts a child,
 else 0."""
 
-PE428_YOUNG_CHILDREN_SPOUSE_NET_INCOME_NOT_BELOW_ZERO = AmountKind.declare(
-    CATALOG, "pe428_young_children_spouse_net_income_not_below_zero", non_negative=True
-)
-"""Spouse's or common-law partner's net income as line 23600 of their return prints it ("if
-negative, enter 0"), read for the lower net income rule of the amount for young children
-(PE428 line 18): `pe428_spouse_net_income_line_12` with a negative figure taken as 0; blank
-where no figure is given. Not a line of the form."""
-
-PE428_YOUNG_CHILDREN_NET_INCOME_NOT_BELOW_ZERO = AmountKind.declare(
-    CATALOG, "pe428_young_children_net_income_not_below_zero", non_negative=True
-)
-"""The filer's net income as line 23600 of their return prints it ("if negative, enter 0"), read for
-the lower net income rule of the amount for young children (PE428 line 18):
-`pe428_net_income_line_68` with a negative figure taken as 0. Not a line of the form."""
-
 PE428_YOUNG_CHILDREN_COMPARED_NET_INCOME = AmountKind.declare(
-    CATALOG, "pe428_young_children_compared_net_income", non_negative=True
+    CATALOG, "pe428_young_children_compared_net_income", non_negative=False
 )
 """Net income to compare with the filer's for the lower net income rule of the amount for young
 children (PE428 line 18): the spouse's or common-law partner's from line 23600 when the filer had

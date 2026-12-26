@@ -6,19 +6,13 @@
 # 0, a blank read as 0), as ca-ns/ns428 line 72 does. ca/count_by_conditions
 # (`ca-nu/young_children_partner_figure_needed_conditions`) gives 1 when that answer is 1 and the
 # chart counts a child, else 0: only then is the partner's net income needed. core/choose_by_count
-# then gives the net income to compare with the filer's: the partner's (`ca-nu/nu428_spouse_net_income_line_12`) when it
+# then gives the net income to compare with the filer's: the partner's (`ca-nu/nu428_spouse_net_income_line_12`, signed) when it
 # is needed, refused with a clear message when it was left blank, and the filer's own otherwise,
 # which is never above itself. ca/count_by_conditions
 # (`ca-nu/young_children_lower_net_income_conditions`) gives 0 when the filer's net income
-# (`ca-nu/nu428_net_income_signed`) is above that figure, else 1. Equal net incomes claim: the engine computes one
+# (`ca-nu/nu428_net_income_signed`, signed) is above that figure, else 1. Equal net incomes claim: the engine computes one
 # return and does not choose between the couple's two returns. None of these steps is a line of the
 # form.
-# The printed sentence says only "net income" (the guide adds neither "line 23600" nor "including zero
-# income" for Nunavut), with no bracket wording, where the worksheet lines that want
-# a negative figure print "(or the amount you would have entered if the instructions on line 23600
-# said "if negative, show in brackets")". So the plain net income is line 23600 as T1 prints it, never
-# below zero ("if negative, enter 0"): each figure goes through core/sum_not_below_zero (blank passed
-# on) before the comparison, and the signed figures stay for the worksheet lines.
 form:
   name: ca-nu/nu428_credits
 capabilities:
@@ -46,33 +40,13 @@ capabilities:
         - ca-nu/nu428_young_children_number_total
     produces:
       output: ca-nu/nu428_young_children_partner_figure_needed
-  - name: core/sum_not_below_zero
-    unit: ca/cad
-    params:
-      rounding: ca-nu/cent_rounding
-    consumes:
-      parts: [ca-nu/nu428_net_income_signed]
-    blank:
-      ca-nu/nu428_net_income_signed: pass_on
-    produces:
-      output: ca-nu/nu428_young_children_net_income_not_below_zero
-  - name: core/sum_not_below_zero
-    unit: ca/cad
-    params:
-      rounding: ca-nu/cent_rounding
-    consumes:
-      parts: [ca-nu/nu428_spouse_net_income_line_12]
-    blank:
-      ca-nu/nu428_spouse_net_income_line_12: pass_on
-    produces:
-      output: ca-nu/nu428_young_children_spouse_net_income_not_below_zero
   - name: core/choose_by_count
     title: "Net income to compare with the filer's"
     unit: ca/cad
     consumes:
       count: ca-nu/nu428_young_children_partner_figure_needed
-      when_none: ca-nu/nu428_young_children_net_income_not_below_zero
-      when_any: ca-nu/nu428_young_children_spouse_net_income_not_below_zero
+      when_none: ca-nu/nu428_net_income_signed
+      when_any: ca-nu/nu428_spouse_net_income_line_12
     blank:
       when_any: compute
     produces:
@@ -84,7 +58,7 @@ capabilities:
     consumes:
       counts: []
       amounts:
-        - ca-nu/nu428_young_children_net_income_not_below_zero
+        - ca-nu/nu428_net_income_signed
         - ca-nu/nu428_young_children_compared_net_income
     produces:
       output: ca-nu/nu428_young_children_lower_income_claim
