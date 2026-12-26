@@ -1,10 +1,10 @@
-"""NS428 (2025) line 78, the amount from line 76 for a filer who can claim the reduction.
+"""NS428 (2025) low-income tax reduction (lines 65 to 85): who can claim it.
 
 Nova Scotia guide (CRA 5003-PC), "Nova Scotia low-income tax reduction": "You can claim the Nova
 Scotia low-income tax reduction if you were a resident of Nova Scotia on December 31, 2025, and any
 of the following conditions applied to you: You were 19 years of age or older / You had a spouse or
-common-law partner / You were a parent". A filer under 19 with neither has no reduction, so line 78
-is 0.00 and line 84 is 0.00; a blank year of birth claims in full.
+common-law partner / You were a parent". A filer under 19 with neither has no reduction, so the
+amount line 84 reads is 0.00 and line 84 is 0.00; a blank year of birth claims in full.
 """
 
 from __future__ import annotations
@@ -39,6 +39,6 @@ def test_line_84_for_a_filer_under_19(tmp_path: Path, given: dict[str, str], lin
     assert str(s.line(tmp_path, "18000", s.LINE_84, given)) == line_84
 
 
-def test_line_78_is_line_76_or_0_00(tmp_path: Path) -> None:
-    assert s.line(tmp_path, "18000", s.LINE_78, {}) == s.line(tmp_path, "18000", s.LINE_76, {})
-    assert str(s.line(tmp_path, "18000", s.LINE_78, {"ca/birth_year": "2008"})) == "0.00"
+def test_the_claimable_amount_is_line_76_or_0_00(tmp_path: Path) -> None:
+    assert s.line(tmp_path, "18000", s.CLAIMABLE, {}) == s.line(tmp_path, "18000", s.LINE_76, {})
+    assert str(s.line(tmp_path, "18000", s.CLAIMABLE, {"ca/birth_year": "2008"})) == "0.00"

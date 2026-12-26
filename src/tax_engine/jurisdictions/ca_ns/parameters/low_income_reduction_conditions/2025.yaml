@@ -1,0 +1,18 @@
+# Nova Scotia low-income tax reduction: who can claim it (NS428 lines 65 to 85)
+# Nova Scotia guide 5003-PC (Nova Scotia low-income tax reduction): "You can claim the Nova Scotia low-income tax
+# reduction if you were a resident of Nova Scotia on December 31, 2025, and any of the following conditions applied to
+# you: You were 19 years of age or older / You had a spouse or common-law partner / You were a parent". The T1's
+# age-19 flag (`ca/age_19_or_older`) already counts the optional spouse and parent answers, so the one condition is that
+# flag (count 1). The count is 1 when it applies, else 0; nothing is rounded.
+family: ca-ns/low_income_reduction_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You were 19 or older, had a spouse or partner, or were a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}

@@ -1,0 +1,44 @@
+# Who can claim the Nova Scotia low-income tax reduction (NS428 lines 65 to 85). Not a line of the form: the
+# guide (5003-PC) says "You can claim the Nova Scotia low-income tax reduction if you were a resident of Nova Scotia on
+# December 31, 2025, and any of the following conditions applied to you: You were 19 years of age or older / You had a
+# spouse or common-law partner / You were a parent". A filer under 19 with neither gets no reduction. Line 78 stays
+# the plain copy of line 76 (no step); this part gives the amount line 84 reads. Built as MB479 line 7 is, four steps:
+# 1. core/first_record_count: the T1's age-19 flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`, worked out once
+#    from the year of birth, counting the optional spouse and parent answers; blank passes on).
+# 2. ca/count_by_conditions: 1 when it applies, else 0; the `ca-ns/low_income_reduction_conditions` dataset. A blank
+#    year reads as 1, so a request that leaves the year out claims in full.
+# 3. core/times_count: line 76 times that count, the amount line 84 reads (no printed reference).
+form:
+  name: ca-ns/ns428
+capabilities:
+  - name: core/first_record_count
+    title: "Aged 19 or older, or with a spouse or common-law partner, or a parent"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.age_19_or_older
+    blank:
+      records:
+        ca/age_19_or_older: pass_on
+    produces:
+      output: ca-ns/ns428_age_19_or_older
+  - name: ca/count_by_conditions
+    title: "Can claim the low-income tax reduction"
+    params:
+      conditions: ca-ns/low_income_reduction_conditions
+    consumes:
+      counts:
+        - ca-ns/ns428_age_19_or_older
+      amounts: []
+    blank:
+      counts: "1"
+    produces:
+      output: ca-ns/ns428_low_income_reduction_can_claim
+  - name: core/times_count
+    title: "Low-income tax reduction for a filer who can claim it"
+    unit: ca/cad
+    params:
+      rounding: ca-ns/cent_rounding
+    consumes:
+      amount: ca-ns/ns428_low_income_reduction_line_76
+      count: ca-ns/ns428_low_income_reduction_can_claim
+    produces:
+      output: ca-ns/ns428_low_income_reduction_claimable
