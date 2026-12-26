@@ -1,0 +1,10 @@
+# Income base threshold and rate for the New Brunswick tuition and education amounts, 2025 tax year (CRA 5004-s11-25e): "Enter the amount from line 26000 of your return on line 4 if it is $51,306 or less. If it is more than $51,306, enter the result of the following calculation: Amount from line 8 of your Form NB428 divided by 9.4% =". At or below the threshold line 4 is the taxable income; above it, the New Brunswick tax divided by the rate.
+# Line 4 is a dollars-and-cents box, so the result rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nb/unused_tuition_income_limit
+tax_year: 2025
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s11/5004-s11-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+threshold: "51306"
+rate: "0.094"

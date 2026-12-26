@@ -1,0 +1,15 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 8: "Line 8: Line 6 minus line 7 =". Line 7 is at most line 6, so
+# the difference is never negative.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/subtract
+    reference: "8"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb_s11_income_base_less_credits_line_6
+      less: ca-nb/nb_s11_unused_amounts_claimed_line_7
+    produces:
+      output: ca-nb/nb_s11_remainder_line_8
