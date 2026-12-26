@@ -4,7 +4,7 @@
 # spouse or common-law partner / You were a parent". A filer under 19 with neither gets no reduction. Line 78 stays
 # the plain copy of line 76 (no step); this part gives the amount line 84 reads. The guide also says "You cannot claim the
 # tax reduction if, on December 31, 2025, you were confined to a prison or a similar institution for a total of more than
-# six months during 2025", an optional answer (ns428_low_income_reduction_inputs.yaml). Built as MB479 line 7 is, five steps:
+# six months during 2025", an optional answer (ns428_line_78_inputs.yaml). Built as MB479 line 7 is, five steps:
 # 1. core/first_record_count: the T1's age-19 flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`, worked out once
 #    from the year of birth, counting the optional spouse and parent answers, as MB479 line 7 reads it, not line 75's
 #    count of children; blank passes on).

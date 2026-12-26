@@ -46,8 +46,8 @@ def test_2025_conditions_are_the_prison_answer_and_no_claim_and_give_0_when_any_
         0,
         (
             Condition(
-                "You were confined to a prison or a similar institution for a total of more than "
-                "six months during 2025",
+                "On December 31, 2025, you were confined to a prison or a similar institution "
+                "for a total of more than six months during 2025",
                 (ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),),
             ),
             Condition(

@@ -1,79 +1,74 @@
-"""The 2026 `ca-ns/low_income_reduction_exclusions` dataset: who cannot claim the Nova Scotia
-low-income tax reduction (NS428 lines 65 to 85), checked against the Nova Scotia guide 5003-PC.
+"""The 2026 `ca-ns/low_income_reduction_exclusions` dataset, provisional.
 
-The guide: "You cannot claim the tax reduction if, on December 31, 2025, you were confined to a
-prison or a similar institution for a total of more than six months during 2025." The dataset holds
-two conditions on counts: the prison answer (count 1, equal to 1 for yes) and whether the filer can
-claim under the age, spouse and parent conditions (count 2, equal to 0 for no). The count is 0 when
-either applies and 1 when neither does; nothing is rounded.
+Pins the file as shipped: its conditions, rounding, sources and tax year, and the two header
+comment lines (the provisional line and the derivation line) that every 2026 file opens with.
 """
 
 from __future__ import annotations
 
-from decimal import Decimal
+from pathlib import Path
+from typing import Any
 
-import pytest
+import yaml
 
-from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
-from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.kinds import CountKind
-from tax_engine.domain.parameters.conditions import (
-    CONDITIONS,
-    Condition,
-    ConditionList,
-    ConditionPart,
-    ConditionTest,
-)
-from tax_engine.domain.parameters.rounding import NO_ROUNDING
-from tax_engine.jurisdictions.ca.capabilities.count_by_conditions import CountByConditions
-from tests.jurisdictions.ca_ns.support import nova_scotia_packages, nova_scotia_parameter_parsers
+import tax_engine.jurisdictions.ca_ns as ca_ns_package
 
-D = Decimal
-SOURCE = YamlParameterSource(nova_scotia_packages().roots(), nova_scotia_parameter_parsers())
 FAMILY = "ca-ns/low_income_reduction_exclusions"
-GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt"
-
-# Made up for this test and not registered: the answer, the can-claim count and the result.
-PRISON = CountKind("ex/prison")
-CAN_CLAIM = CountKind("ex/can_claim")
-RESULT = CountKind("ex/not_excluded")
-
-
-def test_2026_conditions_are_the_prison_answer_and_no_claim_and_give_0_when_any_applies() -> None:
-    data = SOURCE.get(FAMILY, 2026, CONDITIONS)
-
-    assert data.values == ConditionList(
-        0,
-        (
-            Condition(
-                "You were confined to a prison or a similar institution for a total of more than "
-                "six months during 2025",
-                (ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),),
-            ),
-            Condition(
-                "You cannot claim the reduction under the age, spouse and parent conditions",
-                (ConditionPart((ConditionTest("count", 2, "equal_to", D(0), None),)),),
-            ),
-        ),
-    )
-    assert data.values.count_when_none_applies == 1
-
-
-def test_2026_conditions_cite_the_guide_and_do_not_round() -> None:
-    data = SOURCE.get(FAMILY, 2026, CONDITIONS)
-
-    assert data.sources == (GUIDE,)
-    assert data.rounding == NO_ROUNDING
-
-
-@pytest.mark.parametrize(
-    ("prison", "can_claim", "count"), [(0, 1, 1), (1, 1, 0), (0, 0, 0), (1, 0, 0)]
+PATH = (
+    Path(ca_ns_package.__file__).parent
+    / "parameters"
+    / "low_income_reduction_exclusions"
+    / "2026.yaml"
 )
-def test_the_count_is_0_when_either_applies(prison: int, can_claim: int, count: int) -> None:
-    capability = CountByConditions(
-        SOURCE.get(FAMILY, 2026, CONDITIONS), (PRISON, CAN_CLAIM), (), RESULT
-    )
+PROVISIONAL_HEADER = (
+    "# Provisional: taken from the 2025 form text named in sources; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: carried forward unchanged from the 2025 file; "
+    "the 2026 guide is not yet published."
+)
+EXPECTED: dict[str, Any] = {
+    "family": FAMILY,
+    "tax_year": 2026,
+    "kind": "conditions",
+    "sources": ["https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt"],
+    "rounding": "none",
+    "count_when_any_applies": "0",
+    "conditions": [
+        {
+            "text": (
+                "On December 31, 2025, you were confined to a prison or a similar institution "
+                "for a total of more than six months during 2025"
+            ),
+            "parts": [
+                {
+                    "tests": [
+                        {"reads": "count", "position": "1", "relation": "equal_to", "than": "1"}
+                    ]
+                }
+            ],
+        },
+        {
+            "text": "You cannot claim the reduction under the age, spouse and parent conditions",
+            "parts": [
+                {
+                    "tests": [
+                        {"reads": "count", "position": "2", "relation": "equal_to", "than": "0"}
+                    ]
+                }
+            ],
+        },
+    ],
+}
 
-    result = capability.compute((Artifact(PRISON, prison), Artifact(CAN_CLAIM, can_claim))).outputs
 
-    assert result == (Artifact(RESULT, count),)
+def test_the_2026_file_holds_the_pinned_figures() -> None:
+    assert yaml.safe_load(PATH.read_text()) == EXPECTED
+
+
+def test_the_2026_file_opens_with_the_provisional_and_derivation_lines() -> None:
+    lines = PATH.read_text().splitlines()
+
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER

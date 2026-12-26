@@ -7,7 +7,7 @@ form:
   name: ca-ns/ns428
 inputs:
   - name: ca-ns/ns428_confined_to_institution_line_78
-    title: "You were confined to a prison or a similar institution for a total of more than six months during 2025 (1 for yes, 0 for no)"
+    title: "On December 31, 2025, you were confined to a prison or a similar institution for a total of more than six months during 2025 (1 for yes, 0 for no)"
     reference: "78"
     required: false
     default: null

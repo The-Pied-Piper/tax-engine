@@ -164,7 +164,6 @@ def _part_names() -> list[Path]:
     lines = sorted(NS_PARTS.glob("ns428_line_*.yaml"), key=lambda path: (number(path), path.name))
     return [
         NS_PARTS / "ns428_eligible_dependant.yaml",
-        NS_PARTS / "ns428_low_income_reduction_inputs.yaml",
         *lines,
     ]
 
