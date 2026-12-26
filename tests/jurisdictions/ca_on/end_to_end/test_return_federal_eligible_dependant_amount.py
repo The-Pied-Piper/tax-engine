@@ -4,7 +4,10 @@ Ontario, 2025, the real manifest. Schedule 5 (5000-S5) line 30400: line 1 is the
 amount (T1 line 30000), line 3 is line 1 (line 2, the caregiver supplement, is left blank), line 4
 is the dependant's net income and line 5 is line 3 less line 4, not below 0. T1 line 80 is line 5
 and line 84 adds it to lines 77 and 78. A blank line 4 is no claim. The form allows the amount only
-"If you did not claim an amount on line 30300": an amount claimed on both lines is refused.
+"If you did not claim an amount on line 30300": an amount claimed on both lines is refused. It also
+requires that "You did not have a spouse or common-law partner or, if you did, you were not living
+with them, supporting them, or being supported by them": a partner answer of 1 with an amount
+claimed on line 30400 is refused.
 
 Hand-computed, as the spouse amount: the basic personal amount is 16,129.00 at a $70,000 salary, so
 a dependant net income of 0 gives line 5 of 16,129.00, line 84 of 32,258.00 and a total payable of
@@ -93,9 +96,14 @@ def test_an_amount_claimed_on_line_30300_and_line_30400_is_refused() -> None:
         _sheets("70000", {PARTNER: "0", SPOUSE: "1", DEPENDANT: "0"})
 
 
-def test_a_partner_amount_of_nothing_leaves_line_30400_allowed() -> None:
+def test_a_partner_on_december_31_refuses_line_30400_even_when_their_amount_is_nothing() -> None:
+    with pytest.raises(InputBelowBoundError, match="ca/eligible_dependant_claim_allowed"):
+        _sheets("70000", {PARTNER: "30000", SPOUSE: "1", DEPENDANT: "0"})
+
+
+def test_no_partner_on_december_31_leaves_line_30400_allowed() -> None:
     kinds = artifact_kinds()
-    sheets = _sheets("70000", {PARTNER: "30000", SPOUSE: "1", DEPENDANT: "0"})
+    sheets = _sheets("70000", {SPOUSE: "0", DEPENDANT: "0"})
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
     assert t1.get(kinds.kind("ca/spouse_amount_line_79")).value == D("0.00")

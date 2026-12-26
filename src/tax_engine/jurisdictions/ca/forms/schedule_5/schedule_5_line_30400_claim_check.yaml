@@ -1,7 +1,10 @@
 # Schedule 5 (CRA 5000-S5-25E) line 30400: "If you did not claim an amount on line 30300 of your
 # return, you may be able to claim the amount for one eligible dependant". Step 1 counts whether the
 # claim is allowed: 0 when an amount is claimed on line 30300 and on line 30400 (each read as 0 where
-# it is blank), else 1 (`ca/schedule_5_line_30400_conditions`). Step 2 refuses a count below the
+# it is blank), or when the filer had a spouse or common-law partner on December 31 and an amount is
+# claimed on line 30400 (the form's "you did not have a spouse or common-law partner or, if you did,
+# you were not living with them, supporting them, or being supported by them"; a filer separated for
+# 90 days or more answers the partner question no), else 1 (`ca/schedule_5_line_30400_conditions`). Step 2 refuses a count below the
 # printed one (`ca/schedule_5_line_30400_claim_allowed_minimum`), so the two amounts are never
 # credited together, not capped. Step 3 multiplies the amount claimed by that count of 1, which the
 # forms that use the amount read. None of these steps is a line of the form.
@@ -13,7 +16,8 @@ capabilities:
     params:
       conditions: ca/schedule_5_line_30400_conditions
     consumes:
-      counts: []
+      counts:
+        - ca/schedule_5_spouse_or_common_law_partner
       amounts:
         - ca/spouse_amount_claimed
         - ca/eligible_dependant_amount_claimed

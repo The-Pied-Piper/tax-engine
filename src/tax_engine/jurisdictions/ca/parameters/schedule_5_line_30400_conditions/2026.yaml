@@ -2,9 +2,13 @@
 # Derivation: the printed rule carries over unchanged; the 2026 form is not yet published.
 # Condition of Schedule 5 line 30400, 2026 tax year (form 5000-S5): "If you did not claim an amount on
 # line 30300 of your return, you may be able to claim the amount for one eligible dependant". The
-# count is 0 when an amount is claimed on line 30300 (position 1) and an amount is claimed on line
-# 30400 (position 2), the case the form rules out, else 1. Both are the amounts claimed, read as 0
-# where blank. The result is a count, not a dollars-and-cents box, so there is no rounding.
+# count is 0 when an amount is claimed on line 30300 (amount 1) and an amount is claimed on line
+# 30400 (amount 2), or when the filer had a spouse or common-law partner on December 31 (count 1 is
+# 1) and an amount is claimed on line 30400 (amount 1): the form's first condition for line 30400 is
+# "You did not have a spouse or common-law partner or, if you did, you were not living with them,
+# supporting them, or being supported by them". The answer is the T1's checked partner answer, which
+# a filer separated for 90 days or more gives as 0. Both amounts are the amounts claimed, read as 0
+# where blank, else 1. The result is a count, not a dollars-and-cents box, so there is no rounding.
 family: ca/schedule_5_line_30400_conditions
 tax_year: 2026
 kind: conditions
@@ -17,5 +21,11 @@ conditions:
     parts:
       - tests:
           - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: amount, position: "2", relation: more_than, than: "0"}
+  - text: had a spouse or common-law partner on December 31 and an amount is claimed on line 30400
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
       - tests:
           - {reads: amount, position: "2", relation: more_than, than: "0"}

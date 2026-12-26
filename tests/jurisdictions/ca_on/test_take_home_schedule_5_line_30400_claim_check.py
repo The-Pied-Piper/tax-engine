@@ -21,7 +21,7 @@ def test_the_part_declares_the_form_line() -> None:
             "title": "Whether line 30400 may be claimed beside line 30300",
             "params": {"conditions": "ca/schedule_5_line_30400_conditions"},
             "consumes": {
-                "counts": [],
+                "counts": ["ca/schedule_5_spouse_or_common_law_partner"],
                 "amounts": ["ca/spouse_amount_claimed", "ca/eligible_dependant_amount_claimed"],
             },
             "produces": {"output": "ca/eligible_dependant_claim_allowed"},
