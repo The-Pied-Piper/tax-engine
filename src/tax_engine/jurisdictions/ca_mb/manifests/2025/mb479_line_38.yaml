@@ -10,6 +10,7 @@ form:
 capabilities:
   - name: core/at_most
     title: "Months rented, at most the months in the year"
+    unit: core/months
     consumes:
       amount: ca-mb/mb479_months_rented_line_37
       bound: ca-mb/mb479_renters_months_in_year_line_34

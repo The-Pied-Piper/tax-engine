@@ -14,7 +14,8 @@ Renters tax credit"; "Line 40: Line 29 plus line 39 =".
 Lines 30 and 37 are inputs (0 when not given). Line 31, 34 and the 47.91 are core/credit_amount
 datasets; line 32 is core/apply_rate, the printed maximum and core/lesser_of; line 33 core/subtract;
 line 35 is three steps (the 65 flag, core/divide to the cent, core/times_count by the flag);
-line 36 core/greater_of; line 38 core/multiply; line 39 is three steps (the 16 flag, core/lesser_of,
+line 36 core/greater_of; line 38 is two steps (core/at_most, a refusal of months above the 12 of
+line 34, then core/multiply); line 39 is three steps (the 16 flag, core/lesser_of,
 core/times_count by the flag: 0.00 for a filer under 16); line 40 core/sum of line 28
 (line 29 copies it) and line 39. The figures are hand-computed from the printed form, not a CRA
 example. The spouse or common-law partner's age is not modelled. Line 53 is not wired here.
@@ -410,6 +411,7 @@ EXPECTED_PARTS = {
         {
             "name": "core/at_most",
             "title": "Months rented, at most the months in the year",
+            "unit": "core/months",
             "consumes": {"amount": MONTHS, "bound": LINE_34},
             "produces": {"output": MONTHS_CHECKED},
         },
