@@ -1,7 +1,7 @@
 # Schedule 6 (5005-S6, 2025): each of the filer's own condition answers
 # (schedule_6_filer_conditions_inputs.yaml, a blank is read as 0) is checked by ca/yes_or_no_count,
-# which refuses a count above 1. schedule_6_filer_conditions_met.yaml reads the checked answers. Not
-# lines of the form.
+# which refuses a count above 1. schedule_6_filer_conditions_met.yaml reads the checked answers (with
+# the eligible dependant count for the student answer). Not lines of the form.
 form:
   name: ca-qc/schedule_6
 capabilities:
@@ -14,13 +14,13 @@ capabilities:
     produces:
       output: ca-qc/cwb_filer_not_resident_throughout_year_checked
   - name: ca/yes_or_no_count
-    title: "Full-time student for more than 13 weeks without an eligible dependant answer"
+    title: "Full-time student for more than 13 weeks answer"
     consumes:
-      count: ca-qc/cwb_filer_full_time_student_without_eligible_dependant
+      count: ca-qc/cwb_filer_full_time_student_more_than_13_weeks
     blank:
       count: "0"
     produces:
-      output: ca-qc/cwb_filer_full_time_student_without_eligible_dependant_checked
+      output: ca-qc/cwb_filer_full_time_student_more_than_13_weeks_checked
   - name: ca/yes_or_no_count
     title: "Confined to a prison or similar institution for 90 days or more answer"
     consumes:
