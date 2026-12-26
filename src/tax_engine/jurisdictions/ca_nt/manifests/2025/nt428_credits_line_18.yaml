@@ -17,12 +17,12 @@ capabilities:
         - ca-nt/basic_personal_amount
         - ca-nt/nt428_age_amount_line_10
         - ca-nt/nt428_spouse_or_common_law_partner_amount_line_13
-        - ca-nt/nt428_eligible_dependant_amount_line_16
+        - ca-nt/nt428_eligible_dependant_amount_allowed
         - ca-nt/nt428_infirm_dependants_amount_line_17
     blank:
       ca-nt/nt428_age_amount_line_10: "0"
       ca-nt/nt428_spouse_or_common_law_partner_amount_line_13: "0"
-      ca-nt/nt428_eligible_dependant_amount_line_16: "0"
+      ca-nt/nt428_eligible_dependant_amount_allowed: "0"
       ca-nt/nt428_infirm_dependants_amount_line_17: "0"
     produces:
       output: ca-nt/nt428_credits_subtotal_line_18
