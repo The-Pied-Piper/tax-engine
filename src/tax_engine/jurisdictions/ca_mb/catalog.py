@@ -1718,12 +1718,20 @@ MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
 """Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
 (if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
 
+MB479_HOMEOWNERS_CREDIT_CONDITIONS_COUNT_LINE_28 = CountKind.declare(
+    CATALOG, "mb479_homeowners_credit_conditions_count_line_28", non_negative=True
+)
+"""Line 28 multiplier, MB479 line 28: 0 when the filer was under 16 at the end of the year or was
+not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else 1,
+from the `ca-mb/homeowners_and_renters_credits_conditions` dataset. Not a printed line."""
+
 MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
 )
 """Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
-read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
+read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year or not a
+resident of Manitoba at its end."""
 
 MB479_RENT_PAID_LINE_30 = AmountKind.declare(CATALOG, "mb479_rent_paid_line_30", non_negative=True)
 """Rent paid, MB479 line 30 "Line 30 and line 61165: Rent paid (total of column B above)": the
@@ -1828,12 +1836,19 @@ MB479_RENTERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
 """Renters tax credit before the age check, MB479 line 39 "Enter whichever is less: amount from
 line 30 or line 38": the lesser of the rent paid and line 38."""
 
+MB479_RENTERS_CREDIT_CONDITIONS_COUNT_LINE_39 = CountKind.declare(
+    CATALOG, "mb479_renters_credit_conditions_count_line_39", non_negative=True
+)
+"""Line 39 multiplier, MB479 line 39: 0 when the filer was under 16 at the end of the year or was
+not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else 1,
+from the `ca-mb/homeowners_and_renters_credits_conditions` dataset. Not a printed line."""
+
 MB479_RENTERS_CREDIT_LINE_39 = AmountKind.declare(
     CATALOG, "mb479_renters_credit_line_39", non_negative=True
 )
 """Renters tax credit, MB479 line 39 "Line 39: Enter whichever is less: amount from line 30 or line
 38. Renters tax credit": the lesser of the rent paid and line 38 when the filer was 16 or older at
-the end of the year, 0 when under 16."""
+the end of the year, 0 when under 16 or not a resident of Manitoba at the end of the year."""
 
 MB479_HOMEOWNERS_AND_RENTERS_CREDITS_LINE_40 = AmountKind.declare(
     CATALOG, "mb479_homeowners_and_renters_credits_line_40", non_negative=True
@@ -1914,13 +1929,20 @@ MB479_SENIORS_REBATE_AFTER_INCOME_CONDITION = AmountKind.declare(
 52 if all of the following conditions are met: ... Your family income (line 6) is less than
 $63,500": the figure before the conditions times the income gate, rounded to the cent."""
 
+MB479_SENIORS_SCHOOL_TAX_REBATE_CONDITIONS_COUNT_LINE_52 = CountKind.declare(
+    CATALOG, "mb479_seniors_school_tax_rebate_conditions_count_line_52", non_negative=True
+)
+"""Line 52 multiplier, MB479 line 52: 0 when the filer was not 65 or older at the end of the year or
+was not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else
+1, from the `ca-mb/seniors_school_tax_rebate_conditions` dataset. Not a printed line."""
+
 MB479_SENIORS_SCHOOL_TAX_REBATE_LINE_52 = AmountKind.declare(
     CATALOG, "mb479_seniors_school_tax_rebate_line_52", non_negative=True
 )
 """Seniors school tax rebate, MB479 line 52 "Line 52: Line 50 multiplied by line 51 Seniors school
 tax rebate =": calculated, line 50 multiplied by line 51 (a copy of line 24), 0 unless family income
-is under $63,500 and the filer is 65 or older at the end of the year (blank read as 0), rounded to
-the cent."""
+is under $63,500 and the filer is 65 or older and was a resident of Manitoba at the end of the year
+(blank age read as 0), rounded to the cent."""
 
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,

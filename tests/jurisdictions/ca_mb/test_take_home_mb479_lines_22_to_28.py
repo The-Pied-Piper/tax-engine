@@ -9,10 +9,11 @@ line 27 (if negative, enter "0") Homeowners affordability tax credit =".
 Line 22 core/sum (blank 20 and 21 read 0); line 23 core/credit_amount (the 1,500 dataset); line
 24 is three steps: the 365 dataset (core/credit_amount), the days checked against it
 (core/at_most, a refusal above 365), and core/divide, rounded to the cent; line 25
-core/multiply, line 23 times line 24 to the cent; line 26 core/lesser_of; line 28 is three steps:
+core/multiply, line 23 times line 24 to the cent; line 26 core/lesser_of; line 28 is four steps:
 the age-16 flag (core/first_record_count, Guide 5007-PC page 11: 16 or older at the end of the
 year, a blank birth year claims), line 26 minus line 21 (core/subtract_not_below_zero, blank line
-21 read 0), and core/times_count by the flag. Line 27 has no step: it copies line 21.
+21 read 0), ca/count_by_conditions of the flag and line 7's not-resident answer, and
+core/times_count by that count. Line 27 has no step: it copies line 21.
 
 The input part and the six line parts are loaded under a test-local header and form declaration,
 over the Manitoba package list of `support.py`. The figures are hand-computed from the printed
@@ -76,6 +77,8 @@ LINE_PARTS = (
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
 )
+# Line 28 reads line 7's checked "not a resident" answer, so line 7 and its answers are real too.
+LINE_7_PARTS = ("mb479_line_7_inputs.yaml", "mb479_line_7.yaml")
 CENT = "ca-mb/cent_rounding"
 FEDERAL_FORM_NAMES = (
     "schedule_8",
@@ -84,6 +87,7 @@ FEDERAL_FORM_NAMES = (
     "t1_lines_copied_by_provinces",
 )
 AGE_16 = "ca-mb/mb479_age_16_or_older"
+CONDITIONS_28 = "ca-mb/mb479_homeowners_credit_conditions_count_line_28"
 BEFORE_AGE = "ca-mb/mb479_homeowners_credit_before_age_check"
 
 HEADER = dedent("""\
@@ -104,6 +108,7 @@ FORM = dedent(f"""\
         - {LINE_25}
         - {LINE_26}
         - {LINE_28}
+        - ca-mb/mb479_basic_credit_line_7
     capabilities: []
     """)
 
@@ -115,7 +120,10 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
-    parts = [*form_parts(*FEDERAL_FORM_NAMES), *(MB_PARTS / name for name in (INPUTS, *LINE_PARTS))]
+    parts = [
+        *form_parts(*FEDERAL_FORM_NAMES),
+        *(MB_PARTS / name for name in (INPUTS, *LINE_PARTS, *LINE_7_PARTS)),
+    ]
     for number, part in enumerate(parts, start=2):
         text = part.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{part.name}").write_text(text, encoding="utf-8")
@@ -264,13 +272,23 @@ EXPECTED_PARTS = {
             "produces": {"output": BEFORE_AGE},
         },
         {
+            "name": "ca/count_by_conditions",
+            "title": "Can claim the homeowners affordability tax credit",
+            "params": {"conditions": "ca-mb/homeowners_and_renters_credits_conditions"},
+            "consumes": {
+                "counts": [AGE_16, "ca-mb/mb479_not_resident_line_7_checked"],
+                "amounts": [],
+            },
+            "blank": {"counts": "1"},
+            "produces": {"output": CONDITIONS_28},
+        },
+        {
             "name": "core/times_count",
             "title": "Homeowners affordability tax credit",
             "reference": "28",
             "unit": "ca/cad",
             "params": {"rounding": CENT},
-            "consumes": {"amount": BEFORE_AGE, "count": AGE_16},
-            "blank": {"count": "1"},
+            "consumes": {"amount": BEFORE_AGE, "count": CONDITIONS_28},
             "produces": {"output": LINE_28},
         },
     ],

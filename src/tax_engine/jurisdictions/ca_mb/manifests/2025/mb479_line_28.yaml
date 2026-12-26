@@ -2,15 +2,18 @@
 # minus line 27 (if negative, enter "0") Homeowners affordability tax credit =". Line 27 is a pure
 # copy of line 21, so it is not a step and line 21 is read directly. The form prints no age
 # condition; the Manitoba guide 5007-PC does: "You were 16 years of age or older at the end of the
-# year". Built as line 7 is, three steps:
+# year". Built as line 7 is, four steps:
 # 1. core/first_record_count: the T1's "aged 16 or older" flag (`ca/t1_lines_copied_by_provinces.
 #    age_16_or_older`, worked out once from the year of birth; blank passes on and is read as 1 by
 #    step 3, so a request that leaves the year out claims the credit; not a line of the form).
 # 2. core/subtract_not_below_zero: line 26 minus line 21, a blank line 21 read as 0, not below 0,
 #    rounded half-up to the cent; the printed subtraction, with a plain-words title because it is not
 #    the line's final step.
-# 3. core/times_count: that credit times the flag is line 28: the credit when 16 or older, 0.00
-#    when under 16.
+# 3. ca/count_by_conditions: 0 when under 16 or when line 7's answer says the filer was not a resident of Manitoba
+#    at the end of the year (guide 5007-PC "Individuals who qualify": resident and 16 or older), else 1; the
+#    `ca-mb/homeowners_and_renters_credits_conditions` dataset (not a line of the form). A blank flag is read as 1.
+# 4. core/times_count: that credit times the count of step 3 is line 28: the credit, or 0.00 when it cannot be
+#    claimed.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -35,6 +38,19 @@ capabilities:
       less: "0"
     produces:
       output: ca-mb/mb479_homeowners_credit_before_age_check
+  - name: ca/count_by_conditions
+    title: "Can claim the homeowners affordability tax credit"
+    params:
+      conditions: ca-mb/homeowners_and_renters_credits_conditions
+    consumes:
+      counts:
+        - ca-mb/mb479_age_16_or_older
+        - ca-mb/mb479_not_resident_line_7_checked
+      amounts: []
+    blank:
+      counts: "1"
+    produces:
+      output: ca-mb/mb479_homeowners_credit_conditions_count_line_28
   - name: core/times_count
     title: "Homeowners affordability tax credit"
     reference: "28"
@@ -43,8 +59,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_homeowners_credit_before_age_check
-      count: ca-mb/mb479_age_16_or_older
-    blank:
-      count: "1"
+      count: ca-mb/mb479_homeowners_credit_conditions_count_line_28
     produces:
       output: ca-mb/mb479_homeowners_affordability_credit_line_28
