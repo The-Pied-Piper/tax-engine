@@ -1,0 +1,18 @@
+# Provisional: carried forward from 2025 with the cutoff year moved on by one; to be confirmed against the 2026 form text when CRA publishes it.
+# Schedule 6 (5000-S6, 2026 tax year) opening condition: "You were, at the end of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your child". One condition, in the form's wording turned round: the birth year is more than 2007 (under 19 on 31 December 2026), the filer did not reside with a spouse or common-law partner (position 2 is 0) and is not a parent (position 3 is 0), in which case the count is 0, else 1. The result is a count, so there is no rounding.
+family: ca/cwb_age_19_or_older_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Born after 2007, did not reside with a spouse or common-law partner and not a parent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: more_than, than: "2007"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}

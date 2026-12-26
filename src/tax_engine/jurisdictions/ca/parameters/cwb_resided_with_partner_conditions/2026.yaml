@@ -1,0 +1,22 @@
+# Provisional: carried forward from 2025 with the cutoff year moved on by one; to be confirmed against the 2026 form text when CRA publishes it.
+# Schedule 6 (5000-S6, 2026 tax year) opening condition "you resided with your spouse or common-law partner": a partner you lived separate and apart from because of a breakdown in the relationship for 90 days or more that include December 31, or who died on or before June 30, is not someone you resided with ("You are considered to have had a cohabiting spouse or common-law partner, on December 31, 2026, if you had not been living separate and apart because of a breakdown in your marriage or common-law partnership for a period of at least 90 days, that includes December 31, 2026"; "if they died after June 30, 2026, they were your cohabiting spouse or common-law partner on the date of death"). Three conditions, any of which gives 0: no spouse or common-law partner (position 1 is 0), the partner died on or before June 30 (position 2 is 1), or the partner was separate and apart for 90 days or more including December 31 (position 3 is 1); else 1. The result is a count, so there is no rounding.
+family: ca/cwb_resided_with_partner_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s6/5000-s6-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: No spouse or common-law partner
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+  - text: Partner died on or before June 30
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+  - text: Separate and apart for 90 days or more including December 31
+    parts:
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "1"}

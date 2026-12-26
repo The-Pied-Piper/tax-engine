@@ -519,11 +519,24 @@ dataset figure (`ca/cwb_maximum`); not a line of the form."""
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 reads it ("You were, at the end of the
 year, 19 years of age or older, or you resided with your spouse or common-law partner or your
-child"): the T1's `ca/age_19_or_older` (worked out once there from the year of birth), taken from
-the export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, blank when
-the year is blank. The flag also passes a filer under 19 who answers that they have a spouse or
-common-law partner or are a parent (a little wider than "resided with"); the Quebec T1 form takes
-the same two answers. Not a line of the form."""
+child"): worked out in Schedule 6 from the checked year of birth (`ca/cwb_birth_year`), residing
+with the partner (`ca/cwb_resided_with_partner`) and the parent answer: 1 or 0, blank when the year
+is blank. A filer under 19 passes only by residing with a partner or a parent answer of yes (a
+little wider than "resided with your child"). Not a line of the form."""
+
+CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
+"""The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
+by the Schedule 6 age test. Not a line of the form."""
+
+CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
+"""Resided with your spouse or common-law partner, as Schedule 6 reads it in its opening conditions
+("you resided with your spouse or common-law partner"): 1 only with a spouse or common-law partner
+(`ca/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
+(`ca/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
+apart for 90 days or more including December 31
+(`ca/cwb_partner_separate_and_apart_90_days_checked`), else 0, never blank. Not a line of the
+form."""
 
 CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 """Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter $2,813. If not,

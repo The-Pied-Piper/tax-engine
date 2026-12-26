@@ -96,16 +96,32 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     assert value.as_tuple().exponent == -2
 
 
-def test_the_part_reads_the_flag_claims_both_figures_chooses_one_and_multiplies_by_the_flag() -> (
+def test_the_part_reads_the_year_works_out_the_age_test_claims_both_figures_and_chooses_one() -> (
     None
 ):
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    flag, claim, family_claim, choice, line = part["capabilities"]
-    assert flag["name"] == "core/first_record_count"
-    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
+    year, resided, flag, claim, family_claim, choice, line = part["capabilities"]
+    assert year["name"] == "core/first_record_count"
+    assert year["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.birth_year_checked"}
+    assert year["produces"] == {"output": "ca/cwb_birth_year"}
+    assert resided["name"] == "ca/count_by_conditions"
+    assert resided["params"] == {"conditions": "ca/cwb_resided_with_partner_conditions"}
+    assert resided["consumes"]["counts"] == [
+        "ca/cwb_spouse_or_common_law_partner",
+        "ca/cwb_partner_died_on_or_before_june_30_checked",
+        "ca/cwb_partner_separate_and_apart_90_days_checked",
+    ]
+    assert resided["produces"] == {"output": "ca/cwb_resided_with_partner"}
+    assert flag["name"] == "ca/count_by_conditions"
+    assert flag["params"] == {"conditions": "ca/cwb_age_19_or_older_conditions"}
+    assert flag["consumes"]["counts"] == [
+        "ca/cwb_birth_year",
+        "ca/cwb_resided_with_partner",
+        "ca/cwb_parent_of_a_child",
+    ]
     assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca/cwb_maximum"}
