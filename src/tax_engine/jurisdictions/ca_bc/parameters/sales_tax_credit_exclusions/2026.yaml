@@ -10,6 +10,8 @@
 # sales tax credit for the both of you", so a partner who claims it for both bars it here. The "either of you" list covers the spouse or common-law
 # partner too, so a partner who was confined or exempt from income tax at the end of the year bars it here, and line 10
 # with it (`ca-bc/spouse_credit_exclusions` reads this count).
+# The three partner conditions apply only with a spouse or common-law partner on December 31 (the guide prints them for "your spouse"); each is
+# read with a second part on the partner count (position 9).
 # One condition per printed sentence, each on one yes or no answer (1 for yes; the residency answer is yes when the filer was not a resident); the
 # count is 0 when any applies and 1 when none does. It is a count, so nothing is rounded.
 family: ca-bc/sales_tax_credit_exclusions
@@ -44,11 +46,17 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "6", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
   - text: Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year
     parts:
       - tests:
           - {reads: count, position: "7", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
   - text: Spouse or common-law partner exempt from income tax at the end of the year
     parts:
       - tests:
           - {reads: count, position: "8", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
