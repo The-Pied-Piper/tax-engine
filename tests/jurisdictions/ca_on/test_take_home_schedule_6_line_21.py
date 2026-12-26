@@ -50,6 +50,8 @@ PARTS = (
     "schedule_6_eligible_spouse_conditions.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_resided_with_partner.yaml",
+    "schedule_6_age_19_or_older.yaml",
     "schedule_6_line_21.yaml",
 )
 
@@ -96,14 +98,15 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     assert value.as_tuple().exponent == -2
 
 
-def test_the_part_reads_the_year_works_out_the_age_test_claims_both_figures_and_chooses_one() -> (
-    None
-):
-    path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
-    part = yaml.safe_load(path.read_text(encoding="utf-8"))
+def test_the_age_parts_read_the_year_and_work_out_the_age_test() -> None:
+    resided_path = FEDERAL_FORMS / "schedule_6" / "schedule_6_resided_with_partner.yaml"
+    age_path = FEDERAL_FORMS / "schedule_6" / "schedule_6_age_19_or_older.yaml"
+    resided_part = yaml.safe_load(resided_path.read_text(encoding="utf-8"))
+    age_part = yaml.safe_load(age_path.read_text(encoding="utf-8"))
 
-    assert part["form"] == {"name": "ca/schedule_6"}
-    year, resided, flag, claim, family_claim, choice, line = part["capabilities"]
+    assert resided_part["form"] == age_part["form"] == {"name": "ca/schedule_6"}
+    (resided,) = resided_part["capabilities"]
+    year, flag = age_part["capabilities"]
     assert year["name"] == "core/first_record_count"
     assert year["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.birth_year_checked"}
     assert year["produces"] == {"output": "ca/cwb_birth_year"}
@@ -124,6 +127,14 @@ def test_the_part_reads_the_year_works_out_the_age_test_claims_both_figures_and_
         "ca/cwb_parent_of_a_child",
     ]
     assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
+
+
+def test_the_part_claims_both_figures_chooses_one_and_multiplies_by_the_age_test() -> None:
+    path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
+    part = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    assert part["form"] == {"name": "ca/schedule_6"}
+    claim, family_claim, choice, line = part["capabilities"]
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca/cwb_maximum"}
     assert claim["produces"] == {"output": "ca/cwb_maximum_claim"}
