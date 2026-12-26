@@ -1,24 +1,47 @@
 # Form PE428 (CRA 5002-C) line 79 and line 63410: "Reduction for an eligible dependant claimed on line
 # 58160 Claim $350". The guide (5002-PC): "Claim $350 if you claimed an amount for an eligible
-# dependant on line 58160 of your Form PE428 and you did not claim an amount on line 77." One
-# core/amount_by_band over line 16 (`ca-pe/pe428_eligible_dependant_amount_line_16`, line 58160): the
-# `ca-pe/reduction_for_eligible_dependant_gate` dataset gives the printed 350 where line 16 is above 0
-# and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0. The
-# guide's "did not claim an amount on line 77" needs no step here: Schedule 5 refuses a return that
-# claims an eligible dependant together with a spouse or common-law partner, so line 77 is 0 whenever
-# line 16 is above 0.
+# dependant on line 58160 of your Form PE428 and you did not claim an amount on line 77." Three steps,
+# as lines 77 and 78 are built:
+# 1. ca/count_by_conditions (`ca-pe/reduction_for_eligible_dependant_claim_conditions`) gives 1 when line
+# 16 (`ca-pe/pe428_eligible_dependant_amount_line_16`, line 58160, a blank read as 0) is above 0 and the
+# T1's "spouse or common-law partner on December 31" answer (the one line 77 multiplies, a blank read as
+# 0) is 0, else 0; not a line of the form.
+# 2. core/credit_amount: the printed claim $350 (`ca-pe/reduction_for_eligible_dependant`), not a line of
+# the form either.
+# 3. core/times_count: the claim times the count, so line 79 is $350.00 when the dependant is claimed and
+# line 77 is not, and 0.00 otherwise.
 form:
   name: ca-pe/pe428
 capabilities:
-  - name: core/amount_by_band
+  - name: ca/count_by_conditions
+    title: "Amount claimed for an eligible dependant and none claimed on line 77"
+    params:
+      conditions: ca-pe/reduction_for_eligible_dependant_claim_conditions
+    consumes:
+      counts:
+        - ca-pe/pe428_spouse_or_common_law_partner_on_december_31
+      amounts:
+        - ca-pe/pe428_eligible_dependant_amount_line_16
+    blank:
+      counts: "0"
+      amounts: "0"
+    produces:
+      output: ca-pe/pe428_reduction_for_eligible_dependant_claimed
+  - name: core/credit_amount
+    title: Reduction for an eligible dependant claim
+    unit: ca/cad
+    params:
+      amount: ca-pe/reduction_for_eligible_dependant
+    produces:
+      output: ca-pe/pe428_reduction_for_eligible_dependant_claim
+  - name: core/times_count
     title: "Reduction for an eligible dependant claimed on line 58160"
     reference: "79"
     unit: ca/cad
     params:
-      table: ca-pe/reduction_for_eligible_dependant_gate
+      rounding: ca-pe/cent_rounding
     consumes:
-      base: ca-pe/pe428_eligible_dependant_amount_line_16
-    blank:
-      base: "0"
+      amount: ca-pe/pe428_reduction_for_eligible_dependant_claim
+      count: ca-pe/pe428_reduction_for_eligible_dependant_claimed
     produces:
       output: ca-pe/pe428_reduction_for_eligible_dependant_line_79

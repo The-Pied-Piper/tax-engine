@@ -6,9 +6,9 @@ claimed an amount for an eligible dependant on line 58160 of your Form PE428 and
 claim an amount on line 77."
 
 Hand-computed: a dependant net income of 5,000 leaves line 16 at 8,687.00, so line 79 is 350.00;
-13,687 or more leaves line 16 at 0.00, so line 79 is 0.00; no dependant net
-income is no claim, 0.00. A partner beside a dependant claim is refused by Schedule 5 before line 79
-is reached.
+13,687 or more leaves line 16 at 0.00, so line 79 is 0.00; no dependant net income is no claim,
+0.00. A partner on December 31 claims line 77, so line 79 is 0.00 whatever the dependant claim, even
+with a high partner income (which Schedule 5 does not refuse).
 """
 
 from __future__ import annotations
@@ -62,6 +62,9 @@ def _capabilities(part: str) -> list[dict[str, Any]]:
 
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 LINE = "ca-pe/pe428_reduction_for_eligible_dependant_line_79"
+COUNT = "ca-pe/pe428_reduction_for_eligible_dependant_claimed"
+CLAIM = "ca-pe/pe428_reduction_for_eligible_dependant_claim"
+HIGH_INCOME_PARTNER = {**PARTNER, "ca/spouse_net_income_line_4": "50000"}
 
 
 @pytest.mark.parametrize(
@@ -72,24 +75,42 @@ LINE = "ca-pe/pe428_reduction_for_eligible_dependant_line_79"
         ({DEPENDANT: "-100"}, "350.00"),
         ({DEPENDANT: "13687"}, "0.00"),
         ({}, "0.00"),
+        ({**HIGH_INCOME_PARTNER, DEPENDANT: "5000"}, "0.00"),
     ],
 )
 def test_line_79(take_home_service: TakeHomeService, given: dict[str, str], amount: str) -> None:
     assert _line(take_home_service, LINE, given) == D(amount)
 
 
-def test_the_part_is_one_amount_by_band_over_line_16() -> None:
+def test_the_part_is_the_claim_conditions_the_printed_claim_and_their_product() -> None:
     assert _capabilities("pe428_line_79.yaml") == [
         {
-            "name": "core/amount_by_band",
+            "name": "ca/count_by_conditions",
+            "title": "Amount claimed for an eligible dependant and none claimed on line 77",
+            "params": {"conditions": "ca-pe/reduction_for_eligible_dependant_claim_conditions"},
+            "consumes": {
+                "counts": ["ca-pe/pe428_spouse_or_common_law_partner_on_december_31"],
+                "amounts": ["ca-pe/pe428_eligible_dependant_amount_line_16"],
+            },
+            "blank": {"counts": "0", "amounts": "0"},
+            "produces": {"output": COUNT},
+        },
+        {
+            "name": "core/credit_amount",
+            "title": "Reduction for an eligible dependant claim",
+            "unit": "ca/cad",
+            "params": {"amount": "ca-pe/reduction_for_eligible_dependant"},
+            "produces": {"output": CLAIM},
+        },
+        {
+            "name": "core/times_count",
             "title": "Reduction for an eligible dependant claimed on line 58160",
             "reference": "79",
             "unit": "ca/cad",
-            "params": {"table": "ca-pe/reduction_for_eligible_dependant_gate"},
-            "consumes": {"base": "ca-pe/pe428_eligible_dependant_amount_line_16"},
-            "blank": {"base": "0"},
+            "params": {"rounding": "ca-pe/cent_rounding"},
+            "consumes": {"amount": CLAIM, "count": COUNT},
             "produces": {"output": LINE},
-        }
+        },
     ]
 
 

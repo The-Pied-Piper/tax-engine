@@ -1,0 +1,20 @@
+# Reduction for an eligible dependant claimed on line 58160, Form PE428 line 79, 2025 tax year (guide 5002-PC
+# line 79): "Claim $350 if you claimed an amount for an eligible dependant on line 58160 of your Form PE428
+# and you did not claim an amount on line 77." The count is 1 when an amount is claimed on line 58160
+# (amount 1, line 16, is above 0) and line 77 is not claimed (count 1, the spouse or common-law partner
+# on December 31 answer, is 0), else 0. The result is a count, not a dollars-and-cents box, so there is
+# no rounding.
+family: ca-pe/reduction_for_eligible_dependant_claim_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: An amount is claimed for an eligible dependant on line 58160 and none on line 77
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
