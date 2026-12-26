@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from pathlib import Path
+from textwrap import dedent
 from typing import Any
 
+import pytest
 import yaml
 
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import SubCentAmountError
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.registrations import artifact_kinds
 from tests.federal_forms import FEDERAL_FORMS
+from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
 T1 = FEDERAL_FORMS / "t1_lines_copied_by_provinces"
 
@@ -42,3 +51,31 @@ def test_the_t1_line_has_an_optional_input_left_blank_by_a_salary_only_caller() 
         "whole_cents": True,
         "basis": BASIC,
     }
+
+
+HEADER = dedent("""\
+    jurisdiction: CA-ON
+    version: 1
+    valid_from_tax_year: 2025
+    outputs: []
+    capabilities: []
+    """)
+FORM = dedent("""\
+    form:
+      name: ca/t1_lines_copied_by_provinces
+      required: true
+      exports:
+        - ca/other_dependants_medical_expenses
+    """)
+
+
+@pytest.mark.parametrize("figure", ["1000.005", "5000.004"])
+def test_a_figure_with_a_fraction_of_a_cent_is_refused(
+    take_home_service: TakeHomeService, figure: str
+) -> None:
+    given = Artifact(artifact_kinds().kind(NAME), Decimal(figure))
+
+    with pytest.raises(SubCentAmountError, match=f"{NAME} must be in whole cents"):
+        take_home_service(
+            HEADER, FORM, f"t1_lines_copied_by_provinces_line_{LINE}_inputs.yaml"
+        ).compute(TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, (given,)))

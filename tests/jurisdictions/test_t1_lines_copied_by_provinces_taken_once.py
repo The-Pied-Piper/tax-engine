@@ -39,7 +39,6 @@ from tax_engine import build_tax_computation
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import SubCentAmountError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
@@ -254,22 +253,6 @@ def test_sk428_line_49_is_the_amount_given_on_t1_line_33199() -> None:
     assert _figure(worksheets, "ca-sk/sk428_credits", SK_LINE_49) == D("250.56")
     assert _figure(worksheets, "ca-sk/sk428_credits", SK_LINE_50) == D("250.56")
     assert _figure(_compute("CA-SK", {}), "ca-sk/sk428_credits", SK_LINE_49) == D("0.00")
-
-
-@pytest.mark.parametrize(
-    ("code", "name"),
-    [
-        ("CA-SK", OTHER_DEPENDANTS),
-        ("CA-AB", "ca-ab/ab428_allowable_medical_expenses_for_other_dependants_line_50"),
-    ],
-)
-def test_the_other_dependants_medical_expenses_inputs_refuse_a_fraction_of_a_cent(
-    code: str, name: str
-) -> None:
-    with pytest.raises(SubCentAmountError, match=f"{name} must be in whole cents"):
-        _compute(code, {name: "1000.005"})
-
-    _compute(code, {name: "1000.01"})
 
 
 @pytest.mark.parametrize(
