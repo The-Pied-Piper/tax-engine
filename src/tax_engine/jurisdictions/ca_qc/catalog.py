@@ -3169,9 +3169,27 @@ $3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
 of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
-child"): Quebec's `ca/age_19_or_older` flag, worked out once from the year of birth, taken by
-`core/first_record_count`: 1 or 0, blank when the year is blank. Quebec's flag takes no spouse or
-child answers; not a line of the form."""
+child"): worked out in Schedule 6 from the checked year of birth (`ca-qc/cwb_birth_year`), residing
+with the partner (`ca-qc/cwb_resided_with_partner`) and the eligible dependant answer
+(`ca-qc/cwb_eligible_dependant_checked_line_38100`): 1 or 0, blank when the year is blank. A filer
+under 19 passes only by residing with a partner or having an eligible dependant. Not a line of the
+form."""
+
+CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
+"""The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
+by the Schedule 6 (5005-S6) age test. Not a line of the form."""
+
+CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
+"""Resided with your spouse or common-law partner, as Schedule 6 (5005-S6) reads it in its opening
+conditions ("you resided with your spouse or common-law partner"): 1 only with a spouse or
+common-law partner (`ca-qc/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
+apart for 90 days or more including December 31
+(`ca-qc/cwb_partner_separate_and_apart_90_days_checked`) and not a partner who died after June 30
+without the filer cohabiting on the date of death
+(`ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked`), else 0, never
+blank. Not a line of the form."""
 
 AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
 """Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
