@@ -5,6 +5,10 @@ negative, enter "0") (maximum $19,491) =". Line 16 is line 14 less line 15, not 
 the printed maximum. A blank line 15 (no dependant net income) is no claim, so line 16 is blank and
 line 20 reads it as 0.
 
+Line 16 is not credited together with line 13: a partner net income and a dependant net income that
+both leave an amount (each below 21,440.00) are refused, as federal Schedule 5 line 30400 refuses
+both of its amounts. Either alone is credited.
+
 Hand-computed: net income 0 gives 21,440.00 less 0, held to 19,491.00; 1,949.00 gives 19,491.00;
 10,000.00 gives 11,440.00; 21,440.00 and more gives 0.00; a loss of 500.00 gives 21,940.00, held to
 19,491.00. Line 20 adds line 16 to line 9 (19,491.00).
@@ -18,6 +22,7 @@ from pathlib import Path
 import pytest
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.worksheet import Worksheet
 from tests.jurisdictions.ca_sk import sk428_credits_support as s
 from tests.jurisdictions.ca_sk.support import saskatchewan_kinds
@@ -42,9 +47,16 @@ LINE_20 = "ca-sk/sk428_credits_subtotal_line_20"
 EXPORTS = (LINE_16, LINE_20)
 
 
-def _sheet(tmp_path: Path, dependant: str | None) -> Worksheet:
-    kind = saskatchewan_kinds().kind("ca/eligible_dependant_net_income_line_4")
-    given = () if dependant is None else (Artifact(kind, D(dependant)),)
+def _sheet(tmp_path: Path, dependant: str | None, partner: str | None = None) -> Worksheet:
+    kinds = saskatchewan_kinds()
+    given: tuple[Artifact[Decimal] | Artifact[int], ...] = ()
+    if dependant is not None:
+        given += (Artifact(kinds.kind("ca/eligible_dependant_net_income_line_4"), D(dependant)),)
+    if partner is not None:
+        given += (
+            Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)),
+            Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        )
     return s.sheet(tmp_path, "70000", LINES, EXPORTS, given)
 
 
@@ -73,3 +85,21 @@ def test_no_dependant_net_income_is_no_claim_and_line_20_is_line_9_alone(tmp_pat
 
     assert sheet.get(saskatchewan_kinds().kind(LINE_16)).is_blank
     assert s.value(sheet, LINE_20) == D("19491.00")
+
+
+@pytest.mark.parametrize(
+    ("dependant", "partner"), [("17000", "0"), ("0", "17000"), ("21439", "21439")]
+)
+def test_both_amounts_claimed_is_refused(tmp_path: Path, dependant: str, partner: str) -> None:
+    with pytest.raises(InputBelowBoundError):
+        _sheet(tmp_path, dependant, partner)
+
+
+@pytest.mark.parametrize(
+    ("dependant", "partner", "line_20"),
+    [("17000", "21440", "23931.00"), ("21440", "17000", "23931.00"), ("17000", None, "23931.00")],
+)
+def test_one_amount_alone_is_credited(
+    tmp_path: Path, dependant: str, partner: str | None, line_20: str
+) -> None:
+    assert s.value(_sheet(tmp_path, dependant, partner), LINE_20) == D(line_20)
