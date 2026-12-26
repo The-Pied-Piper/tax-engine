@@ -1,9 +1,9 @@
 """The Ontario marginal tax rate when the net income is a loss, 2025, through the real engine.
 
 Salary 20,000 and a social benefits repayment (T1 line 23500) of 30,000 make the net income (T1
-line 23600) -10,165.00. The marginal rate form totals that signed figure into
-`ca/marginal_net_income`; it must not refuse a loss. No tax is payable, so the federal and Ontario
-parts are 0 and only the contributions are left: CPP 4.95% + 1% and EI 1.64%, 7.59%.
+line 23600) -10,165.00, which the T1 prints as 0. The marginal rate form totals the printed
+line 23600 into `ca/marginal_net_income`; it must not refuse a loss. No tax is payable, so the
+federal and Ontario parts are 0 and only the contributions are left: CPP 4.95% + 1% and EI 1.64%, 7.59%.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def test_a_net_income_loss_leaves_only_the_contribution_rate() -> None:
 
     assert worksheets["ca/take_home_marginal_rates"][0].get(
         kinds.kind("ca/marginal_net_income")
-    ).value == D("-10165.00")
+    ).value == D("0")
     assert worksheets["ca-on/return"][0].get(kinds.kind("ca-on/marginal_tax_rate")).value == D(
         "0.0759"
     )

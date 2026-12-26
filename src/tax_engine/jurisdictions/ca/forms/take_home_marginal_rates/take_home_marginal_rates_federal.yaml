@@ -1,7 +1,7 @@
 # Take-home marginal rates: the federal rate. The bracket rate (T1 line 73 "Line 73: Rate", read
 # from the T1 export into `ca/marginal_federal_bracket_column_rate`) times the net income rate,
 # plus the fall of the basic personal amount (T1 line 77, Federal Worksheet 5000-D1): over the net
-# income (T1 line 23600, read into `ca/marginal_net_income`) threshold and under its upper end the
+# income (T1 line 23600 as printed, floored at 0, read into `ca/marginal_net_income`) threshold and under its upper end the
 # amount falls by the supplement over the range for each dollar of net income, the rate the
 # `ca/basic_personal_amount` dataset says, and each dollar of that fall is tax at the federal credit
 # rate (T1 line 114, the `ca/credit_rate` dataset as it is: its cent rounding is for the credit
@@ -75,7 +75,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/t1_taxable_income.net_income_signed
+      records: ca/t1_taxable_income.net_income
     produces:
       output: ca/marginal_net_income
   - name: ca/tapered_amount_rate
