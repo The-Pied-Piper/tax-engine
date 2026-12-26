@@ -3,6 +3,7 @@ form:
   name: ca-qc/tp1_schedule_k
 capabilities:
   - name: core/record_total
+    title: "Amount from line 275 of your spouse's return (entered)"
     unit: ca/cad
     consumes:
       records: ca/schedule_5.spouse_net_income_line_4_if_spouse
@@ -12,6 +13,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_spouse_net_income_line_37
   - name: core/sum_not_below_zero
+    title: "Amount from line 275 of your spouse's return"
     reference: "37"
     unit: ca/cad
     params:

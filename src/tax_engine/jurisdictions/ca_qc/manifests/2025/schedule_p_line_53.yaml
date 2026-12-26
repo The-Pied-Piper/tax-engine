@@ -19,6 +19,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_p_spouse_net_income_entered_line_53
   - name: core/sum_not_below_zero
+    title: "Amount from line 275 of your spouse's return (not below 0)"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

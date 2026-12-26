@@ -57,6 +57,7 @@ def test_the_floor_is_a_step_of_the_part_that_passes_a_blank_on() -> None:
 
     assert part["capabilities"][1] == {
         "name": "core/sum_not_below_zero",
+        "title": "Amount from line 275 of your spouse's return",
         "reference": "37",
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
