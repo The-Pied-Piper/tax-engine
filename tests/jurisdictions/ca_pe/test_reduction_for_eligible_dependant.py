@@ -27,6 +27,8 @@ D = Decimal
 SOURCE = YamlParameterSource(
     tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
 )
+FORM = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt"
+GUIDE = "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt"
 CREDIT_FAMILY = "ca-pe/reduction_for_eligible_dependant"
 CONDITIONS_FAMILY = "ca-pe/reduction_for_eligible_dependant_claim_conditions"
 
@@ -42,6 +44,7 @@ def test_the_credit_is_350_rounded_half_up(year: int) -> None:
 
     assert data.values == Credit(amount=D("350"))
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
+    assert data.sources == (FORM,)
 
 
 @pytest.mark.parametrize("year", [2025, 2026])
@@ -59,3 +62,4 @@ def test_the_dependant_is_claimed_only_with_line_16_and_no_partner(
 
     assert result.outputs == (Artifact(CLAIMED, claimed),)
     assert data.rounding == NO_ROUNDING
+    assert data.sources == (GUIDE,)
