@@ -106,6 +106,8 @@ def test_family_income_is_line_275_plus_the_partner_net_income_when_had_a_spouse
         Artifact(quebec_kinds().kind(SPOUSE_ANSWER), line_40),
         Artifact(quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), had_spouse),
     ]
+    if partner is None and had_spouse:
+        partner = "0"
     if partner is not None:
         starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
 

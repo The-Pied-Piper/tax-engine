@@ -28,7 +28,10 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.end_to_end.test_schedule_6 import FORM, FORM_PART, HEADER
 from tests.jurisdictions.ca_qc.support import (
@@ -58,6 +61,7 @@ def _benefit(
     ]
     if spouse is not None:
         answers.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        answers.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if parent is not None:
         answers.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = take_home_service(

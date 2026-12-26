@@ -73,6 +73,8 @@ def _sheet(
         artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(partner)))
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        if spouse and partner is None:
+            artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if parent is not None:
         artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
     if line_38101 is not None:

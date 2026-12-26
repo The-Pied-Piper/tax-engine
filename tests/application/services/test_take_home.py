@@ -684,11 +684,14 @@ def test_the_canada_workers_benefit_is_paid_only_from_age_19(
 def test_an_under_19_filer_with_a_spouse_or_a_child_is_paid_the_canada_workers_benefit(
     service: TakeHomeService, code: str, answer: str
 ) -> None:
-    def paid(inputs: dict[str, int]) -> Decimal:
+    def paid(inputs: dict[str, int | Decimal]) -> Decimal:
         request = TakeHomeRequest(
             JurisdictionCode(f"CA-{code}"), 2025, Decimal(20000), inputs=inputs
         )
         (cwb,) = (b for b in service.compute(request).return_benefits if b.reference == "45300")
         return cwb.amount
 
-    assert paid({BIRTH: 2007, answer: 1}) == paid({answer: 1})
+    given: dict[str, int | Decimal] = {answer: 1}
+    if answer == "ca/spouse_or_common_law_partner_on_december_31":
+        given["ca/spouse_net_income_line_4"] = Decimal(0)
+    assert paid({BIRTH: 2007, **given}) == paid(given)

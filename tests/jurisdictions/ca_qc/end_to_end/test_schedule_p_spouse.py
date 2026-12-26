@@ -78,6 +78,8 @@ def schedule_p(**given: str | int) -> Worksheet:
         "line_86": LINE_86,
     }
     starting: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("20000"))]
+    if given.get("spouse") == 1 and "net" not in given:
+        given = {**given, "net": "0"}
     for name, value in given.items():
         kind = kinds.kind(answers[name])
         starting.append(Artifact(kind, value if isinstance(value, int) else D(value)))
