@@ -27,7 +27,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_p_age_18_or_older
   - name: core/sum
-    title: "Credits before the age test"
+    title: "Credits before the age test: line 88 plus line 89 (line 89 is line 85 less line 86, so a line 86 above line 85 can make it negative)"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

@@ -1092,3 +1092,12 @@ def test_the_trap_covers_a_capability_late_in_the_order() -> None:
 
     with pytest.raises(CapabilityContractError, match=r"^Multiply .*inexact"):
         composition.compute(Artifact(A, FIFTEEN_DIGITS))
+
+
+def test_a_produced_negative_names_the_figure_title_when_it_has_one() -> None:
+    with pytest.raises(CapabilityContractError) as raised:
+        negative_output_composition().compute(
+            Artifact(A, D(1)), figure_titles={"h": "The h figure"}
+        )
+
+    assert str(raised.value) == 'Link produced ex/h -4, which cannot be negative ("The h figure")'

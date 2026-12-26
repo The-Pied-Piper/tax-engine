@@ -69,9 +69,9 @@ class Composition:
 
         The starting artifacts are exactly one of each input kind; only a kind in `blank_inputs` may
         be blank (else BlankNotAllowedError). A capability producing a value below zero for a
-        non-negative kind raises CapabilityContractError naming it. `form_title`, `figure_titles`,
-        `figure_references`, `figure_positions`, `imported_figures` and `defaulted` only annotate
-        the worksheet's trace. `figure_units` also stamps each artifact the worksheet holds with its
+        non-negative kind raises CapabilityContractError naming it and its figure title, if any.
+        `form_title`, `figure_titles`, `figure_references`, `figure_positions`,
+        `imported_figures` and `defaulted` only annotate the worksheet's trace. `figure_units` also stamps each artifact the worksheet holds with its
         figure's unit, replacing any unit an artifact arrived with.
         """
         worksheet = Worksheet(
@@ -100,7 +100,13 @@ class Composition:
                     if error.identifier is not None
                     else f"a value that cannot be negative: {error}"
                 )
-                raise CapabilityContractError(f"{name} produced {produced}") from error
+                title = (
+                    worksheet.title(error.identifier.partition("/")[2])
+                    if error.identifier
+                    else None
+                )
+                named = f' ("{title}")' if title else ""
+                raise CapabilityContractError(f"{name} produced {produced}{named}") from error
         return worksheet
 
     def _check_blank_inputs(self) -> None:
