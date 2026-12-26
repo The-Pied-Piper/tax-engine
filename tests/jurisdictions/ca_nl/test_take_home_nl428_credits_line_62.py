@@ -35,6 +35,7 @@ from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_nl.support import (
+    NL428_S2_FORM,
     newfoundland_capabilities,
     newfoundland_kinds,
     newfoundland_packages,
@@ -93,7 +94,7 @@ NL_PART_NAMES = (
     "nl428_credits_line_43.yaml",
     "nl428_credits_line_44_input.yaml",
     "nl428_credits_line_45_input.yaml",
-    "nl428_credits_line_46_input.yaml",
+    "nl428_credits_line_46.yaml",
     "nl428_credits_line_47.yaml",
     "nl428_credits_line_48.yaml",
     "nl428_credits_line_49.yaml",
@@ -159,6 +160,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_form_0_s2.yaml").write_text(NL428_S2_FORM, encoding="utf-8")
     forms = FORMS.split("---\n")
     for number, text in enumerate(forms, start=1):
         (folder / f"01_form_{number}.yaml").write_text(text, encoding="utf-8")
