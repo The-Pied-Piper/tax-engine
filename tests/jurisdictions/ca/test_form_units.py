@@ -78,6 +78,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cwb_dependant_died_on_or_before_june_30_checked": None,
     "ca/cwb_dependant_19_or_older_on_december_31": None,
     "ca/cwb_dependant_19_or_older_on_december_31_checked": None,
+    "ca/cwb_dependant_partner_child": None,
+    "ca/cwb_dependant_partner_child_checked": None,
     "ca/cwb_resided_with_child": None,
     "ca/cwb_resided_with_child_checked": None,
     "ca/cwb_partner_died_on_or_before_june_30": None,

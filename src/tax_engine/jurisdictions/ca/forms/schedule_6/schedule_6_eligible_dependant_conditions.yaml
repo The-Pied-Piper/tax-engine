@@ -61,3 +61,11 @@ capabilities:
       count: "0"
     produces:
       output: ca/cwb_dependant_19_or_older_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: "Child of your spouse or common-law partner answer"
+    consumes:
+      count: ca/cwb_dependant_partner_child
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_partner_child_checked

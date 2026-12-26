@@ -1,9 +1,9 @@
 # Schedule 6 (5000-S6, 2025) inputs: the remaining printed conditions of an eligible dependant (the form's
 # "An eligible dependant is a person who meets all of the following conditions"), each a yes or no answer, 1
-# for yes and 0 for no, and a caller who gives none gets 0. Two are the kinds of child the T1's parent
+# for yes and 0 for no, and a caller who gives none gets 0. Three are the kinds of child the T1's parent
 # answer does not cover and each satisfies "They were your or your spouse's or common-law partner's child"
-# on its own (a child under the filer's custody and control, a kinship or close relationship program
-# child); the others are 1 when the dependant fails a condition (eligible for the CWB, died after June 30
+# on its own (a child of the filer's spouse or common-law partner, a child under the filer's custody and control,
+# a kinship or close relationship program child); the others are 1 when the dependant fails a condition (eligible for the CWB, died after June 30
 # without living with the filer on the date of death). Not lines of the form.
 form:
   name: ca/schedule_6
@@ -43,3 +43,8 @@ inputs:
     required: false
     default: null
     basis: 'Schedule 6 (5000-S6): "They were under 19 years of age and lived with you on December 31, 2025 (or, if they died after June 30, 2025, they lived with you on the date of death and would have been under 19 years of age on December 31, 2025)"'
+  - name: ca/cwb_dependant_partner_child
+    title: "You have a child of your spouse or common-law partner who is not your child (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were your or your spouse''s or common-law partner''s child"'

@@ -75,6 +75,7 @@ def test_a_parent_who_does_not_answer_no_on_line_38100_has_an_eligible_dependant
     [
         (0, {"ca/cwb_dependant_custody_and_control_child": 1}, 1),
         (None, {"ca/cwb_dependant_kinship_child": 1}, 1),
+        (0, {"ca/cwb_dependant_partner_child": 1}, 1),
         (0, {"ca/cwb_dependant_custody_and_control_child": 0}, 0),
         (1, {"ca/cwb_dependant_eligible_for_cwb": 1}, 0),
         (1, {"ca/cwb_dependant_died_after_june_30_not_living_with_you": 1}, 0),
@@ -131,6 +132,7 @@ def test_the_part_reads_the_parent_answer_and_line_38100() -> None:
             "ca/cwb_dependant_not_living_with_you_on_december_31_checked",
             "ca/cwb_dependant_died_on_or_before_june_30_checked",
             "ca/cwb_dependant_19_or_older_on_december_31_checked",
+            "ca/cwb_dependant_partner_child_checked",
         ],
         "amounts": [],
     }

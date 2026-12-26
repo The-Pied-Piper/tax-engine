@@ -35,6 +35,7 @@ CONDITIONS = (
     "ca/cwb_dependant_not_living_with_you_on_december_31",
     "ca/cwb_dependant_died_on_or_before_june_30",
     "ca/cwb_dependant_19_or_older_on_december_31",
+    "ca/cwb_dependant_partner_child",
 )
 HEADER = dedent("""\
     jurisdiction: CA-ON

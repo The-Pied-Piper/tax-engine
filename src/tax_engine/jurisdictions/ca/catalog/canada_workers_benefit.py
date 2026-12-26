@@ -260,6 +260,20 @@ CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31_CHECKED = CountKind.declare(
 """Schedule 6 (5000-S6) dependant 19 or older on December 31, checked: the answer, refused
 above 1 so that it cannot be answered twice. Not a line of the form."""
 
+CWB_DEPENDANT_PARTNER_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child", non_negative=True
+)
+"""Child of your spouse or common-law partner, Schedule 6 (5000-S6): "They were your or your
+spouse's or common-law partner's child". 1 for yes, which satisfies the child condition of an
+eligible dependant on its own, 0 for no, read as 0 when the caller gives none. Not a line of the
+form."""
+
+CWB_DEPENDANT_PARTNER_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child_checked", non_negative=True
+)
+"""Child of your spouse or common-law partner, checked, Schedule 6 (5000-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
 CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
     CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
 )
