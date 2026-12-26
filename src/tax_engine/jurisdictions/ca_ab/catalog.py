@@ -68,6 +68,41 @@ AB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23 = AmountKind.declare(
 enter "0")": line 21 less line 22, not below zero; blank where no dependant net income is given,
 which is no claim. A part of line 25."""
 
+AB428_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "ab428_spouse_amount_claimed", non_negative=True
+)
+"""Spouse or common-law partner amount claimed, AB428 line 20 read as 0 where it is blank, which is
+no claim. A figure no form prints, which the claim check reads
+(`ab428_line_23_claim_check.yaml`)."""
+
+AB428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "ab428_eligible_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed, AB428 line 23 read as 0 where it is blank, which is no
+claim. A figure no form prints, which the claim check and the allowed amount read
+(`ab428_line_23_claim_check.yaml`)."""
+
+AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "ab428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether AB428 line 23 may be claimed beside line 20, from Schedule 5 line 30400 "If you did not
+claim an amount on line 30300 of your return, you may be able to claim the amount for one eligible
+dependant": 0 when an amount is claimed on line 20 and on line 23, else 1, a starting count (see
+`ca-ab/ab428_eligible_dependant_claim_allowed_checked`)."""
+
+AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "ab428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""Whether AB428 line 23 may be claimed beside line 20, checked: the count of
+`ca-ab/ab428_eligible_dependant_claim_allowed` when it is 1, the only value produced. A count of 0
+is an input error, not capped, so the amounts of line 20 and line 23 are never credited together."""
+
+AB428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "ab428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Amount for an eligible dependant claimed once the claim is checked: line 23 read as 0 where it
+is blank, times the checked count of 1. A figure no form prints, which line 25 adds."""
+
 AB428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
     CATALOG, "ab428_credits_subtotal_line_25", non_negative=True
 )

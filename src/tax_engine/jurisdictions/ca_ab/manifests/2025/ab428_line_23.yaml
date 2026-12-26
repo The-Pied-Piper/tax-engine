@@ -1,9 +1,9 @@
 # AB428 (2025) line 23 and line 58160. Form AB428 (CRA 5009-c-25e): "Line 23 and line 58160: Line
 # 21 minus line 22 (if negative, enter "0") =". The form prints no maximum, so one step,
 # core/subtract_not_below_zero, as line 20 is. A blank line 22 (no dependant net income) is no
-# claim, so the blank is passed on and line 23 is blank; line 25 reads a blank line 23 as 0. The
-# amount is not claimed together with line 20 (the spouse amount): Schedule 5 refuses a return that
-# claims both, so this form adds no second check.
+# claim, so the blank is passed on and line 23 is blank. The amount is not claimed together with
+# line 20 (the spouse amount): `ab428_line_23_claim_check.yaml` refuses a return that claims both,
+# and line 25 adds its allowed amount.
 form:
   name: ca-ab/ab428_credits
 capabilities:

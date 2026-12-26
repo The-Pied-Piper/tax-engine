@@ -1,0 +1,67 @@
+# AB428 (2025) line 23, the claim check. Schedule 5 (CRA 5000-S5-25E) line 30400: "If you did not claim
+# an amount on line 30300 of your return, you may be able to claim the amount for one eligible
+# dependant"; AB428 line 20 (spouse or common-law partner) and line 23 (eligible dependant) are those
+# two amounts at the Alberta base, which can both be above 0 when the partner's net income is between
+# the federal basic personal amount and the Alberta base (22,323.00), where Schedule 5 compares only
+# the federal amounts, both 0. Steps 1 and 2 read line 20 and line 23 as 0 where they are blank, a
+# figure no form prints. Step 3 counts whether the claim is allowed: 0 when an amount is claimed on
+# line 20 and on line 23, else 1 (`ca-ab/ab428_line_23_conditions`). Step 4 refuses a count below the
+# printed one (`ca-ab/ab428_line_23_claim_allowed_minimum`), so the two amounts are never credited
+# together, not capped. Step 5 multiplies the amount claimed by that count of 1, which line 25 adds.
+# None of these steps is a line of the form; they mirror Schedule 5's claim check.
+form:
+  name: ca-ab/ab428_credits
+capabilities:
+  - name: core/sum
+    title: "Spouse or common-law partner amount"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/ab428_spouse_amount_line_20
+    blank:
+      ca-ab/ab428_spouse_amount_line_20: "0"
+    produces:
+      output: ca-ab/ab428_spouse_amount_claimed
+  - name: core/sum
+    title: "Amount for an eligible dependant"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/ab428_eligible_dependant_amount_line_23
+    blank:
+      ca-ab/ab428_eligible_dependant_amount_line_23: "0"
+    produces:
+      output: ca-ab/ab428_eligible_dependant_amount_claimed
+  - name: ca/count_by_conditions
+    title: "Whether line 23 may be claimed beside line 20"
+    params:
+      conditions: ca-ab/ab428_line_23_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-ab/ab428_spouse_amount_claimed
+        - ca-ab/ab428_eligible_dependant_amount_claimed
+    produces:
+      output: ca-ab/ab428_eligible_dependant_claim_allowed
+  - name: core/count_at_least_figure
+    title: "Line 23 may be claimed beside line 20"
+    params:
+      minimum: ca-ab/ab428_line_23_claim_allowed_minimum
+    consumes:
+      count: ca-ab/ab428_eligible_dependant_claim_allowed
+    produces:
+      output: ca-ab/ab428_eligible_dependant_claim_allowed_checked
+  - name: core/times_count
+    title: "Amount for an eligible dependant allowed"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      amount: ca-ab/ab428_eligible_dependant_amount_claimed
+      count: ca-ab/ab428_eligible_dependant_claim_allowed_checked
+    produces:
+      output: ca-ab/ab428_eligible_dependant_amount_allowed

@@ -108,6 +108,7 @@ ALBERTA_LINE_PARTS = (
     "ab428_line_21.yaml",
     "ab428_line_22.yaml",
     "ab428_line_23.yaml",
+    "ab428_line_23_claim_check.yaml",
     "ab428_line_25.yaml",
     "ab428_credits_line_27.yaml",
     "ab428_line_29.yaml",
