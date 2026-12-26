@@ -96,18 +96,19 @@ class Composition:
                 worksheet.apply(capability)
             except NegativeArtifactError as error:
                 name = type(capability).__name__
+                titled = (
+                    worksheet.title(error.identifier.partition("/")[2])
+                    if error.identifier is not None
+                    else None
+                )
                 produced = (
                     f"{error.identifier} {error.value}, which cannot be negative"
                     if error.identifier is not None
                     else f"a value that cannot be negative: {error}"
                 )
-                title = (
-                    worksheet.title(error.identifier.partition("/")[2])
-                    if error.identifier
-                    else None
-                )
-                named = f' ("{title}")' if title else ""
-                raise CapabilityContractError(f"{name} produced {produced}{named}") from error
+                if titled:
+                    produced = f'{produced} ("{titled}")'
+                raise CapabilityContractError(f"{name} produced {produced}") from error
         return worksheet
 
     def _check_blank_inputs(self) -> None:
