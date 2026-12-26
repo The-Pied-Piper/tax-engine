@@ -181,7 +181,7 @@ def test_schedule_6_line_28_is_zero_for_a_filer_under_19_at_the_end_of_2025(
     "condition",
     [
         "ca/cwb_filer_not_resident_throughout_year",
-        "ca/cwb_filer_full_time_student_without_eligible_dependant",
+        "ca/cwb_filer_full_time_student_more_than_13_weeks",
         "ca/cwb_filer_confined_90_days",
         "ca/cwb_filer_exempt_from_income_tax",
         "ca/cwb_filer_died_on_or_before_june_30",
