@@ -60,3 +60,19 @@ def new_brunswick_parameter_parsers() -> ParameterParserRegistry:
     registry = ParameterParserRegistry()
     new_brunswick_packages().register_parameter_parsers(registry)
     return registry
+
+
+# Schedule NB(S2), test-local, for a test that composes line 37 of the credits form without the
+# schedule: it takes line 12, which line 37 reads across the forms, as an input of 0.
+NB428_S2_FORM = (
+    "form:\n  name: ca-nb/nb428_s2\n  required: true\n  exports:\n"
+    "    - ca-nb/nb428_s2_amounts_transferred_line_12\n"
+    "inputs:\n"
+    "  - name: ca-nb/nb428_s2_amounts_transferred_line_12\n"
+    '    title: "Provincial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "12"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 12"\n'
+)

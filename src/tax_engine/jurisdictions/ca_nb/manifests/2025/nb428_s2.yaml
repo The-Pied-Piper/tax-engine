@@ -1,0 +1,16 @@
+# Schedule NB(S2) 2025 (CRA 5004-s2-25e), amounts transferred from your spouse or common-law partner.
+# This part names the form and its export; line parts carry capabilities. Every figure from the
+# spouse's own Form NB428 or return is an input (nb428_s2_inputs.yaml), as the engine computes one
+# return, not theirs; line 1 counts their age amount only when they were born in 1960 or earlier,
+# read from their year of birth (`ca/t1_lines_copied_by_provinces.partner_age_65_or_older`). Export:
+# line 12, which says "Enter this amount on line 58640 of your Form NB428"
+# (`ca-nb/nb428_s2_amounts_transferred_line_12`), read by NB428 line 36. The form needs nothing from
+# the filer's own return. Its eligibility sentence ("You can claim these amounts if you are eligible to claim the
+# equivalent federal amounts on your federal Schedule 2") is line 12's second and third steps.
+form:
+  name: ca-nb/nb428_s2
+  title: "Schedule NB(S2): Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+  required: true
+  exports:
+    - ca-nb/nb428_s2_amounts_transferred_line_12
+capabilities: []
