@@ -175,6 +175,7 @@ def service(tmp_path: Path, exports: tuple[str, ...]) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(base.HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(base.NS428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(
         _form(tuple(dict.fromkeys((*exports, LINE_99)))), encoding="utf-8"
     )
