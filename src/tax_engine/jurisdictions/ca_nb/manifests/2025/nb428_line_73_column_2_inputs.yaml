@@ -5,7 +5,7 @@
 # are optional with no default and refuse a fraction of a cent (`whole_cents`): a request that
 # leaves one out is blank, which the column 2 total of line 73 reads as 0.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 inputs:
   - name: ca-nb/nb428_uccb_income_line_11700_column_2
     title: "Spouse or common-law partner's UCCB income"

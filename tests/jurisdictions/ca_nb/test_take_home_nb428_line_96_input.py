@@ -99,7 +99,7 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
     part = _part()
 
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     assert part["inputs"] == [
         {
             "name": IDENTIFIER,

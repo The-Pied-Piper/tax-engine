@@ -1,9 +1,10 @@
 """NB428 (2025) line 38, real parts.
 
 Form text (Form NB428, CRA 5004-C, on the ticket, read 26 Nov 2026):
-"Line 38: Add lines 33 to 37.". Lines 34 to 36 are not built, so the one step is a core/sum over
-line 33 and line 37 (the amounts transferred from a spouse, 0 here). Figures hand-computed: line
-26, plus the transferred amount typed in.
+"Line 38: Add lines 33 to 37.". Line 35 (Schedule NB(S11)) is not built yet, so the one step is a
+core/sum over line 33, line 34 (student loan interest), line 36 (tuition transferred from a child
+or grandchild, a blank read as 0) and line 37 (the amounts transferred from a spouse, 0 here).
+Figures hand-computed: line 26, plus the amounts typed in.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_nb.support import (
     NB428_S2_FORM,
     TRANSFERRED_LINE_12,
+    nb428_first_part_form,
     new_brunswick_capabilities,
     new_brunswick_kinds,
     new_brunswick_packages,
@@ -70,6 +72,8 @@ NB_PART_NAMES = (
     "nb428_line_26.yaml",
     "nb428_line_30.yaml",
     "nb428_line_33.yaml",
+    "nb428_line_34.yaml",
+    "nb428_line_36_input.yaml",
     "nb428_line_37.yaml",
     "nb428_line_38.yaml",
 )
@@ -83,7 +87,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-nb/nb428
+      name: ca-nb/nb428_tax
       required: true
       exports:
         - ca-nb/nb428_credits_subtotal_line_38
@@ -106,6 +110,9 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "01_first_part_form.yaml").write_text(
+        nb428_first_part_form(NB_PART_NAMES), encoding="utf-8"
+    )
     (folder / "01_s2_form.yaml").write_text(NB428_S2_FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
@@ -134,7 +141,7 @@ def _value(tmp_path: Path, salary: str, given: dict[str, str] | None = None) -> 
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     return D(sheet.get(_kind(IDENTIFIER)).value)
 
 
@@ -150,6 +157,18 @@ def test_line_38_adds_the_amounts_transferred_from_a_spouse(tmp_path: Path) -> N
     given = {TRANSFERRED_LINE_12: "1234.50"}
 
     assert _value(tmp_path, "70000", given) == D("18999.73")
+
+
+def test_line_38_adds_the_student_loan_interest_and_the_tuition_from_a_child(
+    tmp_path: Path,
+) -> None:
+    given = {
+        "ca/student_loan_interest": "1000",
+        "ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36": "250.25",
+        TRANSFERRED_LINE_12: "1234.50",
+    }
+
+    assert _value(tmp_path, "70000", given) == D("20249.98")
 
 
 def _part() -> dict[str, Any]:
@@ -169,8 +188,15 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
-    (step,) = part["capabilities"]
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
+    copy, step = part["capabilities"]
+    assert copy == {
+        "name": "core/record_total",
+        "title": "Credits subtotal from line 33",
+        "unit": "ca/cad",
+        "consumes": {"records": "ca-nb/nb428.nb428_credits_subtotal_line_33"},
+        "produces": {"output": "ca-nb/nb428_credits_from_line_33_line_38"},
+    }
     assert step == {
         "name": "core/sum",
         "reference": "38",
@@ -178,9 +204,12 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
         "params": {"rounding": "ca-nb/cent_rounding"},
         "consumes": {
             "parts": [
-                "ca-nb/nb428_credits_subtotal_line_33",
+                "ca-nb/nb428_credits_from_line_33_line_38",
+                "ca-nb/nb428_student_loan_interest_line_34",
+                "ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
                 "ca-nb/nb428_amounts_transferred_from_spouse_line_37",
             ]
         },
+        "blank": {"ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36": "0"},
         "produces": {"output": IDENTIFIER},
     }

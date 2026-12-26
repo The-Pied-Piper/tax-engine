@@ -4,7 +4,7 @@
 # line 82 (`ca-nb/low_income_reduction_base_amount`), not below 0, rounded half-up to the cent by the
 # dataset's rule. Neither figure is ever blank. The form prints no title for the line.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "83"

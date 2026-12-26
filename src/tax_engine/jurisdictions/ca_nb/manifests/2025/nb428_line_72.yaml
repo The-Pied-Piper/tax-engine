@@ -7,10 +7,23 @@
 # Column 2 "Your spouse or common-law partner" (same form text) adds the same two lines for the
 # partner: line 70 column 2 (the partner net income that line 12 copies, blank when none is given,
 # read as 0 here so a repayment given without a net income still counts) and line 71 column 2
-# (never blank).
+# (never blank). Line 12 is on the first part of the form (`ca-nb/nb428`, lines 1 to 33), so a
+# core/record_total over that part's line 12 export comes first; it is a copy with a plain-words
+# title and no reference, because the numbered line's sentence may not name a figure by its internal
+# label.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
+  - name: core/record_total
+    title: "Spouse or common-law partner's net income from line 12"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428.nb428_spouse_net_income_line_12
+    blank:
+      records:
+        ca-nb/nb428_spouse_net_income_line_12: pass_on
+    produces:
+      output: ca-nb/nb428_spouse_net_income_from_line_12_line_70
   - name: core/sum
     reference: "72 (column 1)"
     unit: ca/cad
@@ -26,8 +39,8 @@ capabilities:
     params:
       rounding: ca-nb/cent_rounding
     consumes:
-      parts: [ca-nb/nb428_spouse_net_income_line_12, ca-nb/nb428_spouse_uccb_rdsp_repayments_line_71]
+      parts: [ca-nb/nb428_spouse_net_income_from_line_12_line_70, ca-nb/nb428_spouse_uccb_rdsp_repayments_line_71]
     blank:
-      ca-nb/nb428_spouse_net_income_line_12: "0"
+      ca-nb/nb428_spouse_net_income_from_line_12_line_70: "0"
     produces:
       output: ca-nb/nb428_spouse_family_income_line_72

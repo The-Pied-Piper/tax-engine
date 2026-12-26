@@ -73,7 +73,14 @@ NB428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 )
 """Spouse's or common-law partner's net income, NB428 line 12 "Your spouse's or common-law
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
-for that figure. Signed because the form prints no floor; blank where no figure is given."""
+for that figure. Signed because the form prints no floor; blank where no figure is given. The
+second part of the form reads it as line 70 column 2 (line 72)."""
+
+NB428_SPOUSE_NET_INCOME_FROM_LINE_12_LINE_70 = AmountKind.declare(
+    CATALOG, "nb428_spouse_net_income_from_line_12_line_70", non_negative=False
+)
+"""The partner's net income as NB428 line 70 column 2 takes it from line 12 (the form's second part
+reads line 12 of its first part). Signed like line 12; blank where no figure is given."""
 
 NB428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
     CATALOG, "nb428_spouse_net_income_line_12_not_below_zero", non_negative=True
@@ -211,6 +218,12 @@ NB428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
 """New Brunswick tax on taxable income, NB428 line 8 "Line 8: Line 6 plus line 7 New Brunswick tax
 on taxable income =": line 6 plus line 7, read by line 54 on the tax form."""
 
+NB428_TAX_FROM_LINE_8_LINE_54 = AmountKind.declare(
+    CATALOG, "nb428_tax_from_line_8_line_54", non_negative=True
+)
+"""New Brunswick tax on taxable income copied to NB428 line 54 "New Brunswick tax on taxable income
+from line 8" (the form's second part reads line 8 of its first part)."""
+
 NB428_CREDITS_SUBTOTAL_LINE_30 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_30", non_negative=True
 )
@@ -221,7 +234,28 @@ NB428_CREDITS_SUBTOTAL_LINE_33 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_33", non_negative=True
 )
 """New Brunswick credits subtotal, NB428 line 33 "Add lines 30 to 32.": line 30, the disability
-amounts being blank claims."""
+amounts being blank claims. The second part of the form reads it for line 38."""
+
+NB428_CREDITS_FROM_LINE_33_LINE_38 = AmountKind.declare(
+    CATALOG, "nb428_credits_from_line_33_line_38", non_negative=True
+)
+"""Line 33 as line 38 adds it: NB428 line 38 "Add lines 33 to 37." (the form's second part reads
+line 33 of its first part)."""
+
+NB428_STUDENT_LOAN_INTEREST_LINE_34 = AmountKind.declare(
+    CATALOG, "nb428_student_loan_interest_line_34", non_negative=True
+)
+"""Interest paid on your student loans, NB428 line 34 and line 58520 "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 when the caller has none."""
+
+NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36 = AmountKind.declare(
+    CATALOG,
+    "nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
+    non_negative=True,
+)
+"""Tuition amounts transferred from a child or grandchild, NB428 line 36 and line 58600: the amount
+as the filer gives it, an optional input; a blank input is read as blank."""
 
 NB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_37 = AmountKind.declare(
     CATALOG, "nb428_amounts_transferred_from_spouse_line_37", non_negative=True

@@ -6,7 +6,7 @@
 # only. The sum is not a line of the form and has a plain-words title, which the line's trace names
 # it by.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/sum
     title: "Lines 77 to 79 added"
