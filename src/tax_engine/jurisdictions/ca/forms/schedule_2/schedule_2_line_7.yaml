@@ -1,0 +1,25 @@
+# Schedule 2 (2025) line 7. Schedule 2 (CRA 5000-s2-25e): "Spouse's or common-law partner's taxable
+# income: Line 7: Enter the amount from line 26000 of their return on line 7 if it is $57,375 or
+# less. If it is more than $57,375, enter the result of the following calculation: amount from line
+# 76 of their return divided by 14.5% =". One ca/amount_or_divided_by_rate step, as Schedule ON(S2)
+# line 5 is: the amount is their line 26000, the dividend line 76 of their return (both inputs,
+# schedule_2_inputs.yaml), and the printed threshold and rate are the `ca/s2_spouse_income_limit`
+# dataset, which also rounds the result. Both figures are read blank when left out; the step
+# refuses the one the form needs and is missing.
+form:
+  name: ca/schedule_2
+capabilities:
+  - name: ca/amount_or_divided_by_rate
+    title: "Spouse's or common-law partner's taxable income"
+    reference: "7"
+    unit: ca/cad
+    params:
+      limit: ca/s2_spouse_income_limit
+    consumes:
+      amount: ca/spouse_return_taxable_income
+      dividend: ca/spouse_return_federal_basic_tax
+    blank:
+      amount: compute
+      dividend: compute
+    produces:
+      output: ca/spouse_income_for_transfer
