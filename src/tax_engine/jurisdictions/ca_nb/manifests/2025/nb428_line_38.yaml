@@ -1,11 +1,22 @@
-# Form NB428 (CRA 5004-C) line 38: "Line 38: Add lines 33 to 37.". Lines 34 to 37 (student loan
-# interest, tuition and education amounts, tuition transferred from a child or grandchild, amounts
-# transferred from a spouse) are blank claims, zero for a salary-only filer, and are not built: the
-# one step is a core/sum over line 33 alone, as ca-sk/sk428_credits line 42 is
-# (sk428_credits_line_42.yaml). The form prints no label.
+# Form NB428 (CRA 5004-C) line 38: "Line 38: Add lines 33 to 37.". Line 33 is on the first part of the form
+# (`ca-nb/nb428`, lines 1 to 33), so the first step is core/record_total over that part's line 33 export,
+# and the second adds it, line 34 (the student loan interest, nb428_line_34.yaml), line 35 (your tuition
+# and education amounts, nb428_line_35.yaml), line 36 (the tuition amounts
+# transferred from a child or grandchild, an optional input, nb428_line_36_input.yaml, read as 0 when
+# blank) and line 37 (the amounts transferred from a spouse or common-law partner,
+# nb428_line_37.yaml) with core/sum, as ca-yt/yt428_credits line 34 does
+# (yt428_credits_line_34.yaml). The form prints no label; the copy step has a plain-words title and
+# no reference, because the numbered line's sentence may not name a figure by its internal label.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
+  - name: core/record_total
+    title: "Credits subtotal from line 33"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428.nb428_credits_subtotal_line_33
+    produces:
+      output: ca-nb/nb428_credits_from_line_33_line_38
   - name: core/sum
     reference: "38"
     unit: ca/cad
@@ -13,6 +24,12 @@ capabilities:
       rounding: ca-nb/cent_rounding
     consumes:
       parts:
-        - ca-nb/nb428_credits_subtotal_line_33
+        - ca-nb/nb428_credits_from_line_33_line_38
+        - ca-nb/nb428_student_loan_interest_line_34
+        - ca-nb/nb428_tuition_and_education_amounts_line_35
+        - ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36
+        - ca-nb/nb428_amounts_transferred_from_spouse_line_37
+    blank:
+      ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36: "0"
     produces:
       output: ca-nb/nb428_credits_subtotal_line_38

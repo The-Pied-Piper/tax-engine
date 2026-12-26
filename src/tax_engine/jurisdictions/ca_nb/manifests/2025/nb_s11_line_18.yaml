@@ -1,0 +1,16 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 18: "Line 18: Line 13 minus line 17 Unused provincial tuition and
+# education amounts available to carry forward to a future year =". Nothing on the return reads it; it is a form export.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/subtract
+    title: "Unused provincial tuition and education amounts available to carry forward to a future year"
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb_s11_total_unused_line_13
+      less: ca-nb/nb_s11_amount_transferred_checked_line_17
+    produces:
+      output: ca-nb/nb_s11_carry_forward_line_18

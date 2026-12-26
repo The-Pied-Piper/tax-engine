@@ -25,6 +25,7 @@ from tax_engine.jurisdictions.ca_yt.catalog import (
     YT428_POLITICAL_CONTRIBUTION_TAX_CREDIT_MAXIMUM,
 )
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import S2
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.jurisdictions.ca_yt.tax_support import CHAIN_78, HEADER, compute, form
 from tests.kinds import non_negative
@@ -39,7 +40,9 @@ PARTS = CHAIN_78
 
 
 def _sheet(take_home_service: TakeHomeService, given: dict[str, str] | None = None) -> Any:
-    service = take_home_service(HEADER, form(IDENTIFIER, "ca-yt/yt428_tax_line_76"), *PARTS)
+    service = take_home_service(
+        HEADER, form(IDENTIFIER, "ca-yt/yt428_tax_line_76"), *PARTS, other_forms=(S2,)
+    )
     return compute(service, "30000", given)
 
 

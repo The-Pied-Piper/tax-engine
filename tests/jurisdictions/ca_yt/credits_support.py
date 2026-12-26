@@ -28,6 +28,21 @@ HEADER = dedent("""\
     outputs: []
     capabilities: []
     """)
+# Schedule YT(S2), declared apart for the tests of YT428 line 33 and the lines after it: its line
+# 13 is an input read as 0 and an export, as the part reads it as a record list. The real form is
+# pinned by the end-to-end test of the schedule.
+S2 = dedent("""\
+    form:
+      name: ca-yt/yt428_s2
+      required: true
+      exports:
+        - ca-yt/yt428_s2_amounts_transferred_line_13
+    inputs:
+      - name: ca-yt/yt428_s2_amounts_transferred_line_13
+        required: false
+        default: "0"
+        basis: "Schedule YT(S2) line 13, as a test stand-in"
+    """)
 # The T1 employment income form owns the salary input; Schedule 8, T2204 and the T1 lines copied by
 # provinces give the CPP and EI amounts and the self-employed amounts the credits copy.
 SALARY_PARTS = form_part_names("t1_employment_income")

@@ -5,7 +5,7 @@
 # 96: the entered amount (nb428_line_96_input.yaml) passed on unchanged, titled "Small business investor tax credit". An
 # entry above the printed maximum is refused, not capped. A blank entry passes on as blank.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/credit_amount
     unit: ca/cad

@@ -4,7 +4,8 @@ Form text (Form NT428, CRA 5012-c-25e.txt): "Line 36: Add lines 31 to 35. =". On
 `nt428_credits_subtotal_line_31`, `nt428_student_loan_interest_line_32`,
 `nt428_tuition_and_education_amounts_line_33`,
 `nt428_tuition_and_education_amounts_transferred_line_34`,
-`nt428_amounts_transferred_from_spouse_or_partner_line_35`.
+`nt428_amounts_transferred_from_spouse_or_partner_line_35` (a record total of Schedule NT(S2)
+line 12, typed here through a test-local stand-in for the schedule).
 """
 
 from __future__ import annotations
@@ -61,7 +62,7 @@ PARTS = (
     "nt428_credits_line_32.yaml",
     "nt428_credits_line_33_input.yaml",
     "nt428_credits_line_34_input.yaml",
-    "nt428_credits_line_35_input.yaml",
+    "nt428_credits_line_35.yaml",
     PART_NAME,
 )
 
@@ -96,7 +97,7 @@ def test_line_36_adds_the_parts_given_together(take_home_service: TakeHomeServic
     given: dict[str, str] = {
         "ca-nt/nt428_tuition_and_education_amounts_line_33": "1000.10",
         "ca-nt/nt428_tuition_and_education_amounts_transferred_line_34": "2000.20",
-        "ca-nt/nt428_amounts_transferred_from_spouse_or_partner_line_35": "3000.30",
+        "ca-nt/nt428_s2_amounts_transferred_line_12": "3000.30",
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -110,7 +111,7 @@ def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     given: dict[str, str] = {
         "ca-nt/nt428_tuition_and_education_amounts_line_33": "1000.10",
         "ca-nt/nt428_tuition_and_education_amounts_transferred_line_34": "2000.20",
-        "ca-nt/nt428_amounts_transferred_from_spouse_or_partner_line_35": "3000.30",
+        "ca-nt/nt428_s2_amounts_transferred_line_12": "3000.30",
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -147,7 +148,7 @@ def test_the_part_is_one_untitled_sum_step_over_the_parts() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-nt/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": {LINES[2]: "0", LINES[3]: "0", LINES[4]: "0"},
+        "blank": {LINES[2]: "0", LINES[3]: "0"},
         "produces": {"output": IDENTIFIER},
     }
 
