@@ -6,8 +6,8 @@
 # 0, and line 12 is 0. The two figures line 6 reads, and lines 7 to 9, are read as blank instead:
 # line 6 refuses one left blank when the form needs it, and line 10's part refuses a line 7, 8 or 9
 # left blank while line 5 is above 0. Every figure is a dollars-and-cents box on the form, so each
-# refuses a fraction of a cent (`whole_cents`). Line 1 is 0 when their year of birth is left out (the
-# owner's decision on the ticket), not refused.
+# refuses a fraction of a cent (`whole_cents`). Line 1 is 0 when their year of birth is left out, not
+# refused.
 form:
   name: ca-pe/pe428_s2
 inputs:

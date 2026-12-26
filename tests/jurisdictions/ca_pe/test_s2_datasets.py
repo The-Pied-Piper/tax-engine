@@ -1,5 +1,5 @@
 """The Schedule PE(S2) datasets (2025 and provisional 2026), checked against Schedule PE(S2)
-(5003-S2, 2025).
+(5002-S2, 2025).
 
 Line 2: "Enter the amount from line 58360 of their Form PE428. (maximum $1,000)". Line 6: "Enter the
 amount from line 26000 of their return on line 6 if it is $33,328 or less. If it is more than

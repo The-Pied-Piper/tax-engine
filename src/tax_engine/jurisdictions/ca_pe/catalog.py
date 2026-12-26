@@ -583,7 +583,7 @@ PE428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
 )
 """Schedule PE(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
 58640 of your Form PE428": the amounts transferred from the spouse, not below zero; the form's
-export, read by PE428 line 36."""
+export, read by PE428 line 38."""
 
 PE428_CREDITS_SUBTOTAL_LINE_39 = AmountKind.declare(
     CATALOG, "pe428_credits_subtotal_line_39", non_negative=True
