@@ -1,9 +1,9 @@
 # NT428 (2025) input a salary-only caller does not give.
 # Line 43 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet NT428) (Form NT428, CRA 5012-C).
 # The figure is taken as one optional input the way the form takes it, a dollar amount entered on the line. A request
-# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0.
-# The amount is keyed in from a worksheet printed in dollars and cents, so the input refuses a
-# fraction of a cent (`whole_cents`).
+# that leaves the line out is read as blank, and the sum that reads it counts a blank as 0. The
+# amount is keyed in from a worksheet printed in dollars and cents, so the input refuses a fraction
+# of a cent (`whole_cents`).
 form:
   name: ca-nt/nt428_credits
 inputs:
@@ -12,6 +12,6 @@ inputs:
     reference: "43"
     unit: ca/cad
     required: false
-    whole_cents: true
     default: null
+    whole_cents: true
     basis: "Line 43 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet NT428)"

@@ -121,7 +121,7 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
         "reference",
         "unit",
         "required",
-        "whole_cents",
         "default",
+        "whole_cents",
         "basis",
     ]

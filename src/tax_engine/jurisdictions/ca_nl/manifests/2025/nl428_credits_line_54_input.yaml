@@ -2,9 +2,9 @@
 # Line 54: "Line 54 and line 58729: Allowable amount of medical expenses for other dependants (use
 # Worksheet NL428)" (Form NL428, CRA 5001-C). The Worksheet NL428 section behind this line exists
 # only to compute a claim a salary-only caller leaves empty, so that block is skipped and the line
-# is taken as one optional input. A request that leaves the line out is read as blank.
-# The amount is keyed in from a worksheet printed in dollars and cents, so the input refuses a
-# fraction of a cent (`whole_cents`).
+# is taken as one optional input. A request that leaves the line out is read as blank. The amount is
+# keyed in from a worksheet printed in dollars and cents, so the input refuses a fraction of a cent
+# (`whole_cents`).
 form:
   name: ca-nl/nl428_credits
 inputs:
@@ -13,6 +13,6 @@ inputs:
     reference: "54"
     unit: ca/cad
     required: false
-    whole_cents: true
     default: null
+    whole_cents: true
     basis: "Line 54 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet NL428)"

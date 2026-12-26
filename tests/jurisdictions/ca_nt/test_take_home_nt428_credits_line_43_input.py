@@ -73,6 +73,7 @@ def test_the_part_declares_the_one_optional_input_as_printed(tmp_path: Path) -> 
     )
     assert declaration.reference == "43"
     assert declaration.unit == "ca/cad"
+    assert declaration.whole_cents
 
 
 def test_a_request_that_leaves_the_line_out_is_read_as_blank(tmp_path: Path) -> None:
