@@ -1,0 +1,14 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 7. The form prints: "Line 7: Income threshold 33,294.00": a printed figure,
+# claimed whole through core/credit_amount from the `ca/medical_supplement_threshold` dataset.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/credit_amount
+    title: "Income threshold"
+    reference: "7"
+    unit: ca/cad
+    params:
+      amount: ca/medical_supplement_threshold
+    produces:
+      output: ca/medical_supplement_income_threshold

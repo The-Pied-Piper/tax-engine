@@ -12,4 +12,5 @@ form:
     - ca/cwb_benefit_line_28
     - ca/cwb_spouse_uccb_and_rdsp_repayment_line_9
     - ca/cwb_spouse_uccb_and_rdsp_income_line_11
+    - ca/cwb_filer_not_resident_throughout_year_checked
 capabilities: []

@@ -103,6 +103,7 @@ PARTS = (
     *(part.name for part in sorted(TAKE_HOME.rglob("on428*.yaml"))),
     *(part.name for part in sorted(TAKE_HOME.rglob("on_s11*.yaml"))),
     *form_part_names("schedule_6"),
+    *form_part_names("federal_worksheet_line_45200"),
     "t1_tax_and_credits_line_43500.yaml",
     "t1_tax_and_credits_line_47900.yaml",
     "t1_tax_and_credits_line_48200.yaml",
@@ -189,6 +190,7 @@ def test_the_real_t1_form_header_exports() -> None:
         "ca/ei_overpayment_line_45000",
         "ca/cwb_line_45300",
         "ca/provincial_credits_line_47900",
+        "ca/medical_claim",
     }
     assert FEDERAL_TAX_ON_TAXABLE_INCOME_LINE_76 not in exports
 

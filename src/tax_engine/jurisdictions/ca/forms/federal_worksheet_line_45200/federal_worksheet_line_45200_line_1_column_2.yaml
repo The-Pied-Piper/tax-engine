@@ -1,0 +1,20 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 1, column 2 "Your spouse or common-law partner". The partner's net income is the
+# figure Schedule 5 line 4 asks for, so the input is Schedule 5's
+# (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this form never asks it again;
+# core/record_total totals it, signed, a request that gives no partner net income being blank and read
+# as 0 (as BC479 line 1 column 2 does).
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/record_total
+    title: "Net income amount from line 23600 of the return (or the amount you would have entered if the instructions on line 23600 said \"if negative, show in brackets\")"
+    reference: "1 column 2"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
+    blank:
+      records:
+        ca/spouse_net_income_line_4_if_spouse: "0"
+    produces:
+      output: ca/medical_supplement_column_2_line_1

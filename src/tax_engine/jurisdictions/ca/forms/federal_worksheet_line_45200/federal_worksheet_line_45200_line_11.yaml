@@ -1,0 +1,17 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 11. The form prints: "Line 11: Line 9 plus line 10". Line 9 is not built (see line
+# 10), so the sum has one part, as Schedule 6 line 5 has.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/sum
+    title: "Line 9 plus line 10"
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/medical_supplement_line_10
+    produces:
+      output: ca/medical_supplement_line_11

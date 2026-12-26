@@ -1,0 +1,17 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 14. The form prints: "Line 14: Enter whichever is less: amount from line 13 or
+# $1,504". One core/capped_amount step: line 13, or the printed maximum (the
+# `ca/medical_supplement_maximum` dataset) if less.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/capped_amount
+    title: "Whichever is less: amount from line 13 or the maximum"
+    reference: "14"
+    unit: ca/cad
+    params:
+      cap: ca/medical_supplement_maximum
+    consumes:
+      base: ca/medical_supplement_line_13
+    produces:
+      output: ca/medical_supplement_line_14

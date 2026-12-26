@@ -58,6 +58,11 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/cwb_spouse_or_common_law_partner": None,
     "ca/cwb_parent_of_a_child": None,
     "ca/cwb_eligible_spouse_line_38101": None,
+    # The Federal Worksheet for line 45200 counts (yes or no, 1 or 0), not money.
+    "ca/medical_supplement_spouse_or_common_law_partner": None,
+    "ca/medical_supplement_age_18_or_older": None,
+    "ca/medical_supplement_not_resident_throughout_year": None,
+    "ca/medical_supplement_conditions_count": None,
     "ca/cwb_eligible_spouse_checked_line_38101": None,
     "ca/cwb_partner_died_on_or_before_june_30": None,
     "ca/cwb_partner_died_on_or_before_june_30_checked": None,

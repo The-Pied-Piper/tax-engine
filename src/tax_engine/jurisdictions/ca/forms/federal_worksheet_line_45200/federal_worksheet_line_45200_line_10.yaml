@@ -1,0 +1,16 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 10. The form prints: "Line 10: Amount from line 33200 of your return". Line 33200
+# is the T1's medical claim (`ca/t1_tax_and_credits.medical_claim`), read as a record list, so
+# core/record_total totals the one amount. Line 9 (the amount from line 21500) is not built in the
+# take-home return, so it is not a step, and line 11 adds line 10 alone.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 33200 of your return"
+    reference: "10"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.medical_claim
+    produces:
+      output: ca/medical_supplement_line_10
