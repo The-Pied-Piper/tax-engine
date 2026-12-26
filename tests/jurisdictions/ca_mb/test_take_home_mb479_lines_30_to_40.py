@@ -68,6 +68,7 @@ LINE_33 = "ca-mb/mb479_renters_base_less_reduction_line_33"
 LINE_34 = "ca-mb/mb479_renters_months_in_year_line_34"
 AGE_65 = "ca-mb/mb479_renters_age_65_or_older"
 AGE_16 = "ca-mb/mb479_renters_age_16_or_older"
+CONDITIONS_39 = "ca-mb/mb479_renters_credit_conditions_count_line_39"
 CREDIT_BEFORE_AGE = "ca-mb/mb479_renters_credit_before_age_check"
 BEFORE_AGE = "ca-mb/mb479_renters_monthly_amount_before_age_check"
 LINE_35 = "ca-mb/mb479_renters_monthly_amount_line_35"
@@ -107,6 +108,9 @@ READ_PARTS = (
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
+    # Lines 28 and 39 read line 7's checked "not a resident" answer, so line 7 is real too.
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
 )
 CENT = "ca-mb/cent_rounding"
 FEDERAL_FORM_NAMES = (
@@ -129,6 +133,7 @@ FORM = dedent(f"""\
       required: true
       exports:
         - {LINE_6}
+        - ca-mb/mb479_basic_credit_line_7
         - {LINE_28}
         - {LINE_32}
         - {LINE_35}
@@ -425,13 +430,23 @@ EXPECTED_PARTS = {
             "produces": {"output": CREDIT_BEFORE_AGE},
         },
         {
+            "name": "ca/count_by_conditions",
+            "title": "Can claim the renters affordability tax credit",
+            "params": {"conditions": "ca-mb/homeowners_and_renters_credits_conditions"},
+            "consumes": {
+                "counts": [AGE_16, "ca-mb/mb479_not_resident_line_7_checked"],
+                "amounts": [],
+            },
+            "blank": {"counts": "1"},
+            "produces": {"output": CONDITIONS_39},
+        },
+        {
             "name": "core/times_count",
             "title": "Renters tax credit",
             "reference": "39",
             "unit": "ca/cad",
             "params": {"rounding": CENT},
-            "consumes": {"amount": CREDIT_BEFORE_AGE, "count": AGE_16},
-            "blank": {"count": "1"},
+            "consumes": {"amount": CREDIT_BEFORE_AGE, "count": CONDITIONS_39},
             "produces": {"output": LINE_39},
         },
     ],
