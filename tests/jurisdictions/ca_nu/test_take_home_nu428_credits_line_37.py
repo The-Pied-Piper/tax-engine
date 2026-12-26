@@ -25,6 +25,8 @@ from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
     FEDERAL_PARTS,
     HEADER,
+    NU428_S2_PARTS,
+    SPOUSE_TRANSFER_OF_3000_30,
     compute,
     form,
     value,
@@ -71,7 +73,8 @@ PARTS = (
     "nu428_credits_line_33.yaml",
     "nu428_credits_line_34_input.yaml",
     "nu428_credits_line_35_input.yaml",
-    "nu428_credits_line_36_input.yaml",
+    "nu428_credits_line_36.yaml",
+    *NU428_S2_PARTS,
     PART_NAME,
 )
 
@@ -106,7 +109,7 @@ def test_line_37_adds_the_parts_given_together(take_home_service: TakeHomeServic
     given: dict[str, str] = {
         "ca-nu/nu428_tuition_education_and_textbook_amounts_line_34": "1000.10",
         "ca-nu/nu428_tuition_education_and_textbook_amounts_transferred_line_35": "2000.20",
-        "ca-nu/nu428_amounts_transferred_from_spouse_or_partner_line_36": "3000.30",
+        **SPOUSE_TRANSFER_OF_3000_30,
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -120,7 +123,7 @@ def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     given: dict[str, str] = {
         "ca-nu/nu428_tuition_education_and_textbook_amounts_line_34": "1000.10",
         "ca-nu/nu428_tuition_education_and_textbook_amounts_transferred_line_35": "2000.20",
-        "ca-nu/nu428_amounts_transferred_from_spouse_or_partner_line_36": "3000.30",
+        **SPOUSE_TRANSFER_OF_3000_30,
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -157,7 +160,7 @@ def test_the_part_is_one_untitled_sum_step_over_the_parts() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-nu/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": {LINES[2]: "0", LINES[3]: "0", LINES[4]: "0"},
+        "blank": {LINES[2]: "0", LINES[3]: "0"},
         "produces": {"output": IDENTIFIER},
     }
 
