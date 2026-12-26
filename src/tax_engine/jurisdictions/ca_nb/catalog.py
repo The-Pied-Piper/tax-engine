@@ -318,6 +318,43 @@ NB_S11_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
 """Schedule NB(S11) line 10 "Line 7 plus line 9", your New Brunswick tuition and education amounts
 claimed for 2025, entered on NB428 line 58560 (line 35)."""
 
+NB_S11_TOTAL_UNUSED_LINE_13 = AmountKind.declare(
+    CATALOG, "nb_s11_total_unused_line_13", non_negative=True
+)
+"""Schedule NB(S11) line 13 "Line 11 minus line 12", the total unused amount (line 11 is line 3 and
+line 12 is line 10)."""
+
+NB_S11_TRANSFERABLE_MAXIMUM_LINE_14 = AmountKind.declare(
+    CATALOG, "nb_s11_transferable_maximum_line_14", non_negative=True
+)
+"""Schedule NB(S11) line 14 "Amount from line 2 of the previous page (maximum $5,000)": line 2, held
+to the printed maximum from the `ca-nb/unused_tuition_transfer_maximum` dataset."""
+
+NB_S11_AVAILABLE_TO_TRANSFER_LINE_16 = AmountKind.declare(
+    CATALOG, "nb_s11_available_to_transfer_line_16", non_negative=True
+)
+"""Schedule NB(S11) line 16 "Line 14 minus line 15 (if negative, enter "0")", the unused provincial
+tuition amount available to transfer (line 15 is line 9)."""
+
+NB_S11_AMOUNT_TRANSFERRED_LINE_17 = AmountKind.declare(
+    CATALOG, "nb_s11_amount_transferred_line_17", non_negative=True
+)
+"""Schedule NB(S11) line 17 and line 59200, the provincial amount transferred to a designated
+individual as the Tuition and Enrolment Certificate shows it: a caller input, read as 0 when it is
+left out."""
+
+NB_S11_AMOUNT_TRANSFERRED_CHECKED_LINE_17 = AmountKind.declare(
+    CATALOG, "nb_s11_amount_transferred_checked_line_17", non_negative=True
+)
+"""Schedule NB(S11) line 17, the amount transferred: the entered amount, passed on unchanged when it
+is at most line 16; above line 16 it is refused, not capped."""
+
+NB_S11_CARRY_FORWARD_LINE_18 = AmountKind.declare(
+    CATALOG, "nb_s11_carry_forward_line_18", non_negative=True
+)
+"""Schedule NB(S11) line 18 "Line 13 minus line 17", the unused provincial tuition and education
+amounts available to carry forward to a future year."""
+
 NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36 = AmountKind.declare(
     CATALOG,
     "nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
