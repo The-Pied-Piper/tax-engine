@@ -1,0 +1,26 @@
+# Schedule NB(S2) (2025) line 2 and line 59050. Schedule NB(S2) (CRA 5004-s2-25e): "Line 2 and line
+# 59050: Enter the amount from line 58360 of their Form NB428. (maximum $1,000)". No arithmetic is
+# printed, so line 2 is an entry line in two steps. The first,
+# core/credit_amount, supplies the printed maximum from the `ca-nb/s2_pension_income_amount_maximum`
+# dataset; it is not a line of the form, so it has no reference. The second, core/at_most, is line 2:
+# the entered amount (nb428_s2_inputs.yaml) passed on unchanged. An entry above the printed maximum
+# is refused, not capped. The input is read as 0 when left out, so no blank rule is needed.
+form:
+  name: ca-nb/nb428_s2
+capabilities:
+  - name: core/credit_amount
+    title: "Most they can claim for pension income"
+    unit: ca/cad
+    params:
+      amount: ca-nb/s2_pension_income_amount_maximum
+    produces:
+      output: ca-nb/nb428_s2_pension_income_amount_maximum_line_2
+  - name: core/at_most
+    title: "Pension income amount"
+    reference: "2"
+    unit: ca/cad
+    consumes:
+      amount: ca-nb/nb428_s2_pension_income_amount_line_2
+      bound: ca-nb/nb428_s2_pension_income_amount_maximum_line_2
+    produces:
+      output: ca-nb/nb428_s2_pension_income_amount_checked_line_2
