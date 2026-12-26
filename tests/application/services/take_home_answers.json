@@ -1479,7 +1479,7 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 181
+    "lines": 195
    },
    {
     "form": "ca-mb/mb428_a",
@@ -1514,7 +1514,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "54e51084e30dd8959e97ce0b26cd4350d88935625717177b65717bab82d1865b"
+  "trace_sha256": "d9ecb7e7b21d33c73fc86b9c6b9028ec5b406eed1f9aaac3a19371541306aeb3"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1717,7 +1717,7 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 181
+    "lines": 195
    },
    {
     "form": "ca-mb/mb428_a",
@@ -1752,7 +1752,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "6bedbc8968902792d2bd8e711d28b005ff67f1ff63e2cdb87d02197ed568f816"
+  "trace_sha256": "05a22ec003690023a2164165ca12abf23cb1da49c4239b22dd1da62cc0cc09a6"
  },
  {
   "jurisdiction": "CA-MB",

@@ -73,6 +73,7 @@ PARTS = (
     MB_PARTS / "mb479_line_7_inputs.yaml",
     MB_PARTS / "mb479_line_7.yaml",
     MB_PARTS / "mb479_line_8.yaml",
+    MB_PARTS / "mb479_personal_tax_credit_exclusions.yaml",
     MB_PARTS / "mb479_line_13_dependants_inputs.yaml",
     MB_PARTS / "mb479_line_14_dependants_inputs.yaml",
     MB_PARTS / "mb479_line_15_dependants_inputs.yaml",
@@ -82,6 +83,8 @@ PARTS = (
     MB_PARTS / "mb479_line_9_inputs.yaml",
     MB_PARTS / "mb479_line_9.yaml",
     MB_PARTS / "mb479_line_12_inputs.yaml",
+    MB_PARTS / "mb479_line_10.yaml",
+    MB_PARTS / "mb479_line_11.yaml",
     MB_PARTS / "mb479_line_12.yaml",
     *(
         MB_PARTS / f"mb479_line_{n}{suffix}.yaml"
@@ -279,6 +282,17 @@ def test_line_13_is_0_when_the_spouse_basic_credit_of_line_9_is_claimed(tmp_path
 
     assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D("0.00")
     assert _total(sheet) == D("390.00")
+
+
+def test_line_13_is_0_when_a_non_qualifying_condition_of_line_7_applies(tmp_path: Path) -> None:
+    sheet = _sheet(
+        tmp_path,
+        Artifact(manitoba_kinds().kind(LINE_16), D("9134")),
+        Artifact(manitoba_kinds().kind("ca-mb/mb479_claimed_as_dependant_line_7"), 1),
+    )
+
+    assert D(sheet.get(manitoba_kinds().kind(DEPENDANT_CREDIT)).value) == D("0.00")
+    assert _total(sheet) == D("0.00")
 
 
 def test_a_given_input_prints_no_left_blank_row_of_its_own(tmp_path: Path) -> None:

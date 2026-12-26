@@ -1,0 +1,20 @@
+# Form MB479 (2025, CRA 5007-TC) line 10: "Line 10: Age credit for spouse or common-law partner (if they were born in 1960 or earlier) Claim $113". The credit claimed is the caller's input
+# (mb479_line_12_inputs.yaml; the engine asks no partner birth year or partner disability answer), read as blank when left out and then
+# as 0. Guide 5007-PC, "Individuals who do not qualify", heads the whole personal tax credit, so one core/times_count of that claim by the
+# count of mb479_personal_tax_credit_exclusions.yaml (0 when a bar applies, else 1) is line 10, never blank. Line 12 adds it.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: core/times_count
+    title: "Age credit for spouse or common-law partner"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_age_credit_spouse_claim_line_10
+      count: ca-mb/mb479_personal_tax_credit_exclusions_count
+    blank:
+      amount: "0"
+    produces:
+      output: ca-mb/mb479_age_credit_spouse_line_10

@@ -1227,10 +1227,23 @@ MB428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
 """Tax on the taxable income over the lower bound, MB428 line 6 "Line 6: Line 4 multiplied by the
 percentage from line 5 =": line 4 times the line 5 rate, rounded half-up to the cent."""
 
+MB479_PERSONAL_TAX_CREDIT_EXCLUSIONS_COUNT = CountKind.declare(
+    CATALOG, "mb479_personal_tax_credit_exclusions_count", non_negative=True
+)
+"""Personal tax credit multiplier, MB479 lines 8 and 10 to 16: 0 when any of line 7's six answers
+(the guide's non-qualifying conditions, residency, one claim per couple) is yes, else 1, from the
+`ca-mb/personal_tax_credit_lines_exclusions` dataset. Not a printed line."""
+
+MB479_AGE_CREDIT_BEFORE_EXCLUSIONS_LINE_8 = AmountKind.declare(
+    CATALOG, "mb479_age_credit_before_exclusions_line_8", non_negative=True
+)
+"""Age credit for self before the non-qualifying conditions, MB479 line 8: $113.00 when born in 1960
+or earlier, 0.00 otherwise. Not a printed line."""
+
 MB479_AGE_CREDIT_LINE_8 = AmountKind.declare(CATALOG, "mb479_age_credit_line_8", non_negative=True)
 """Age credit for self, MB479 line 8 "Age credit for self (if you were born in 1960 or earlier)
-Claim $113": $113.00 when born in 1960 or earlier, 0.00 otherwise, from the year of birth
-(`ca/birth_year`)."""
+Claim $113": $113.00 when born in 1960 or earlier and no non-qualifying condition applies, 0.00
+otherwise, from the year of birth (`ca/birth_year`)."""
 
 MB479_AGE_CREDIT_CLAIM_LINE_8 = AmountKind.declare(
     CATALOG, "mb479_age_credit_claim_line_8", non_negative=True
@@ -1283,18 +1296,34 @@ line 7's six answers (the guide's non-qualifying conditions, residency, one clai
 yes, or the filer had no spouse or common-law partner, else 1, from the
 `ca-mb/basic_credit_spouse_exclusions` dataset. Not a printed line."""
 
+MB479_AGE_CREDIT_SPOUSE_CLAIM_LINE_10 = AmountKind.declare(
+    CATALOG, "mb479_age_credit_spouse_claim_line_10", non_negative=True
+)
+"""Age credit for spouse or common-law partner claimed, MB479 line 10 "Line 10: Age credit for
+spouse or common-law partner (if they were born in 1960 or earlier) Claim $113": a caller input that
+is read as blank when left out; line 10 is this claim times the personal tax credit exclusions
+count."""
+
 MB479_AGE_CREDIT_SPOUSE_LINE_10 = AmountKind.declare(
     CATALOG, "mb479_age_credit_spouse_line_10", non_negative=True
 )
 """Age credit for spouse or common-law partner, MB479 line 10 "Line 10: Age credit for spouse or
-common-law partner (if they were born in 1960 or earlier) Claim $113": a caller input that is read
-as blank when left out."""
+common-law partner (if they were born in 1960 or earlier) Claim $113": the claimed credit, 0.00 when
+none is claimed or a non-qualifying condition applies; line 12 adds it."""
+
+MB479_DISABILITY_CREDIT_SPOUSE_CLAIM_LINE_11 = AmountKind.declare(
+    CATALOG, "mb479_disability_credit_spouse_claim_line_11", non_negative=True
+)
+"""Disability credit for spouse or common-law partner claimed, MB479 line 11 "Line 11: Disability
+credit for spouse or common-law partner Claim $113": a caller input that is read as blank when left
+out; line 11 is this claim times the personal tax credit exclusions count."""
 
 MB479_DISABILITY_CREDIT_SPOUSE_LINE_11 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_spouse_line_11", non_negative=True
 )
 """Disability credit for spouse or common-law partner, MB479 line 11 "Line 11: Disability credit for
-spouse or common-law partner Claim $113": a caller input that is read as blank when left out."""
+spouse or common-law partner Claim $113": the claimed credit, 0.00 when none is claimed or a
+non-qualifying condition applies; line 12 adds it."""
 
 MB479_SPOUSE_CREDITS_LINE_12 = AmountKind.declare(
     CATALOG, "mb479_spouse_credits_line_12", non_negative=True
@@ -1322,6 +1351,12 @@ MB479_ELIGIBLE_DEPENDANT_CREDIT_CLAIM_LINE_13 = AmountKind.declare(
 """Eligible dependant credit claim, MB479 line 13 "Claim $195": the printed figure, from the
 `ca-mb/eligible_dependant_credit_amount_line_13` dataset."""
 
+MB479_ELIGIBLE_DEPENDANT_CREDIT_BEFORE_EXCLUSIONS_LINE_13 = AmountKind.declare(
+    CATALOG, "mb479_eligible_dependant_credit_before_exclusions_line_13", non_negative=True
+)
+"""Eligible dependant credit before the non-qualifying conditions, MB479 line 13.
+Not a printed line."""
+
 MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13 = AmountKind.declare(
     CATALOG, "mb479_eligible_dependant_credit_line_13", non_negative=True
 )
@@ -1340,6 +1375,12 @@ MB479_DISABILITY_CREDIT_AMOUNT_LINE_14 = AmountKind.declare(
 )
 """Amount for each of the disability claims, MB479 line 14 "multiplied by $113 =": the printed $113,
 from the `ca-mb/disability_credit_amount_line_14` dataset."""
+
+MB479_DISABILITY_CREDIT_BEFORE_EXCLUSIONS_LINE_14 = AmountKind.declare(
+    CATALOG, "mb479_disability_credit_before_exclusions_line_14", non_negative=True
+)
+"""Disability credit before the non-qualifying conditions, MB479 line 14.
+Not a printed line."""
 
 MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_line_14", non_negative=True
@@ -1361,6 +1402,12 @@ MB479_DISABLED_DEPENDANTS_CREDIT_AMOUNT_LINE_15 = AmountKind.declare(
 """Amount for each of the disabled dependants, MB479 line 15 "multiplied by $62 =": the printed $62,
 from the `ca-mb/disabled_dependants_credit_amount_line_15` dataset."""
 
+MB479_DISABLED_DEPENDANTS_CREDIT_BEFORE_EXCLUSIONS_LINE_15 = AmountKind.declare(
+    CATALOG, "mb479_disabled_dependants_credit_before_exclusions_line_15", non_negative=True
+)
+"""Disabled dependants credit before the non-qualifying conditions, MB479 line 15.
+Not a printed line."""
+
 MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
     CATALOG, "mb479_disabled_dependants_credit_line_15", non_negative=True
 )
@@ -1380,6 +1427,12 @@ MB479_DEPENDENT_CHILDREN_CREDIT_AMOUNT_LINE_16 = AmountKind.declare(
 )
 """Amount for each of the dependent children, MB479 line 16 "multiplied by $26 =": the printed $26,
 from the `ca-mb/dependent_children_credit_amount_line_16` dataset."""
+
+MB479_DEPENDENT_CHILDREN_CREDIT_BEFORE_EXCLUSIONS_LINE_16 = AmountKind.declare(
+    CATALOG, "mb479_dependent_children_credit_before_exclusions_line_16", non_negative=True
+)
+"""Dependent children credit before the non-qualifying conditions, MB479 line 16.
+Not a printed line."""
 
 MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
     CATALOG, "mb479_dependent_children_credit_line_16", non_negative=True

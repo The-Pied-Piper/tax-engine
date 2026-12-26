@@ -59,6 +59,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
     title, stem = PLAIN_TITLES[line]
     after_assistance = f"ca-mb/mb479_{stem}_after_social_assistance_line_{line}"
     counted = f"ca-mb/mb479_{stem}_counted_line_{line}"
+    before = f"ca-mb/mb479_{out}_before_exclusions_line_{line}"
 
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
@@ -86,12 +87,23 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
             },
             {
                 "name": "core/times_count",
-                "reference": f"{line} box B",
+                "title": "Credit before the non-qualifying conditions",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca-mb/cent_rounding"},
                 "consumes": {
                     "amount": f"ca-mb/{amount}",
                     "count": counted,
+                },
+                "produces": {"output": before},
+            },
+            {
+                "name": "core/times_count",
+                "reference": f"{line} box B",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-mb/cent_rounding"},
+                "consumes": {
+                    "amount": before,
+                    "count": "ca-mb/mb479_personal_tax_credit_exclusions_count",
                 },
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
             },

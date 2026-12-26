@@ -13,6 +13,10 @@
 # are out, so box A, the number printed on the line and multiplied, is the last of two ca-mb/subtract_counts
 # steps: the filer's count (the input of mb479_line_16_inputs.yaml, no reference of its own) less each optional
 # answer of mb479_line_16_dependants_inputs.yaml (blank read as 0). The product of box B reads box A.
+#
+# The guide's "Individuals who do not qualify" heads the whole personal tax credit, so a last core/times_count step multiplies the
+# product by the count of mb479_personal_tax_credit_exclusions.yaml (0 when a bar applies, else 1); that step is box B, the line's
+# output. The step before it, the product before the bars, is not a line of the form.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -36,12 +40,22 @@ capabilities:
     produces:
       output: ca-mb/mb479_dependent_children_counted_line_16
   - name: core/times_count
-    reference: "16 box B"
+    title: "Credit before the non-qualifying conditions"
     unit: ca/cad
     params:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/dependent_children_credit_amount_line_16
       count: ca-mb/mb479_dependent_children_counted_line_16
+    produces:
+      output: ca-mb/mb479_dependent_children_credit_before_exclusions_line_16
+  - name: core/times_count
+    reference: "16 box B"
+    unit: ca/cad
+    params:
+      rounding: ca-mb/cent_rounding
+    consumes:
+      amount: ca-mb/mb479_dependent_children_credit_before_exclusions_line_16
+      count: ca-mb/mb479_personal_tax_credit_exclusions_count
     produces:
       output: ca-mb/mb479_dependent_children_credit_line_16

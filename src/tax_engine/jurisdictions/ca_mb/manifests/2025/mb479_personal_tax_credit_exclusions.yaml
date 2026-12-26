@@ -1,0 +1,28 @@
+# Form MB479 (2025, CRA 5007-TC), personal tax credit, lines 8 and 10 to 16. Guide 5007-PC, "Individuals who do not
+# qualify": "You cannot claim this credit if any of the following applies: You were claimed as a dependant by anyone
+# on their Form MB428 / You were confined to a prison or a similar institution at the end of the year and you were
+# there for six months or more during the year / Your spouse or common-law partner is claiming a transfer of part or
+# all of your age amount or your disability amount on their Schedule MB(S2) / Another person is claiming a transfer of
+# part or all of your disability amount on line 58480 of their Form MB428", plus the residency requirement and "You and
+# your spouse or common-law partner need to decide who will claim this credit for both of you". The list heads the whole
+# credit, so lines 8 and 10 to 16 read it as lines 7 and 9 do. One ca/count_by_conditions over line 7's six checked
+# answers (mb479_line_7.yaml): 0 when any is 1, else 1; the `ca-mb/personal_tax_credit_lines_exclusions` dataset. Not a
+# line of the form.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: ca/count_by_conditions
+    title: "Multiplier for the non-qualifying conditions"
+    params:
+      conditions: ca-mb/personal_tax_credit_lines_exclusions
+    consumes:
+      counts:
+        - ca-mb/mb479_claimed_as_dependant_line_7_checked
+        - ca-mb/mb479_confined_to_institution_line_7_checked
+        - ca-mb/mb479_spouse_transfer_line_7_checked
+        - ca-mb/mb479_disability_transfer_line_7_checked
+        - ca-mb/mb479_not_resident_line_7_checked
+        - ca-mb/mb479_spouse_claiming_credit_line_7_checked
+      amounts: []
+    produces:
+      output: ca-mb/mb479_personal_tax_credit_exclusions_count
