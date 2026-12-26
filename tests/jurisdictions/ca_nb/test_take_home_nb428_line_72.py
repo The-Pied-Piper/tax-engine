@@ -229,8 +229,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
     assert part["capabilities"] == [
         {
             "name": "core/record_total",
-            "title": "Net income from line 23600",
-            "reference": "70 (column 2)",
+            "title": "Spouse or common-law partner's net income from line 12",
             "unit": "ca/cad",
             "consumes": {"records": "ca-nb/nb428.nb428_spouse_net_income_line_12"},
             "blank": {"records": {"ca-nb/nb428_spouse_net_income_line_12": "pass_on"}},

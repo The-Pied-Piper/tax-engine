@@ -7,13 +7,14 @@
 # partner: line 70 column 2 (the partner net income that line 12 copies, blank when none is given,
 # read as 0 here so a repayment given without a net income still counts) and line 71 column 2
 # (never blank). Line 12 is on the first part of the form (`ca-nb/nb428`, lines 1 to 33), so a
-# core/record_total over that part's line 12 export comes first.
+# core/record_total over that part's line 12 export comes first; it is a copy with a plain-words
+# title and no reference, because the numbered line's sentence may not name a figure by its internal
+# label.
 form:
   name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
-    title: "Net income from line 23600"
-    reference: "70 (column 2)"
+    title: "Spouse or common-law partner's net income from line 12"
     unit: ca/cad
     consumes:
       records: ca-nb/nb428.nb428_spouse_net_income_line_12

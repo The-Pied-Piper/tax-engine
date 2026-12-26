@@ -177,6 +177,7 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
     copy, step = part["capabilities"]
     assert copy == {
         "name": "core/record_total",
+        "title": "Credits subtotal from line 33",
         "unit": "ca/cad",
         "consumes": {"records": "ca-nb/nb428.nb428_credits_subtotal_line_33"},
         "produces": {"output": "ca-nb/nb428_credits_from_line_33_line_38"},

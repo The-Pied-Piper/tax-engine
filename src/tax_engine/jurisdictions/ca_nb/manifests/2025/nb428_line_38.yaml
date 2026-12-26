@@ -3,11 +3,13 @@
 # built: line 33 is on the first part of the form (`ca-nb/nb428`, lines 1 to 33), so the first step is
 # core/record_total over that part's line 33 export, and the second adds it and line 37 (the amounts transferred from a
 # spouse or common-law partner, nb428_line_37.yaml) with core/sum, as ca-ns/ns428 line 37 does
-# (ns428_line_37.yaml). The form prints no label.
+# (ns428_line_37.yaml). The form prints no label; the copy step has a plain-words title and no
+# reference, because the numbered line's sentence may not name a figure by its internal label.
 form:
   name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
+    title: "Credits subtotal from line 33"
     unit: ca/cad
     consumes:
       records: ca-nb/nb428.nb428_credits_subtotal_line_33
