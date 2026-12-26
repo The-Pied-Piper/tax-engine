@@ -76,7 +76,10 @@ def test_the_part_is_one_sum_of_line_10_and_line_12() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
-            "parts": ["ca-qc/schedule_b_line_10", "ca-qc/schedule_b_spouse_net_income_line_12"]
+            "parts": [
+                "ca-qc/schedule_b_line_10",
+                "ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero",
+            ]
         },
         "produces": {"output": IDENTIFIER},
     }

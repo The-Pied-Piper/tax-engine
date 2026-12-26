@@ -51,7 +51,7 @@ def test_the_part_is_one_sum_of_lines_36_and_37() -> None:
     assert step["consumes"] == {
         "parts": [
             "ca-qc/schedule_k_net_income_line_36",
-            "ca-qc/schedule_k_spouse_net_income_line_37",
+            "ca-qc/schedule_k_spouse_net_income_line_37_not_below_zero",
         ]
     }
     assert "blank" not in step

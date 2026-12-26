@@ -3487,8 +3487,8 @@ SCHEDULE_P_SPOUSE_WORK_INCOME_LINE_49 = AmountKind.declare(
 income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the cent.
 Signed. Not a line of the form."""
 
-SCHEDULE_P_SPOUSE_NET_INCOME_NOT_BELOW_ZERO_LINE_53 = AmountKind.declare(
-    CATALOG, "schedule_p_spouse_net_income_not_below_zero_line_53", non_negative=True
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
 )
 """The entered figure of line 53 (`schedule_p_spouse_net_income_entered_line_53`) with a negative
 one taken as 0, as line 275 of TP-1 never prints below zero. Not a line of the form."""
@@ -3793,19 +3793,20 @@ SCHEDULE_B_LINE_10 = AmountKind.declare(CATALOG, "schedule_b_line_10", non_negat
 the TP-1 net income form, read from its export. Produced by one core/record_total
 (`schedule_b_line_10.yaml`)."""
 
-SCHEDULE_B_SPOUSE_NET_INCOME_ENTERED_LINE_12 = AmountKind.declare(
-    CATALOG, "schedule_b_spouse_net_income_entered_line_12", non_negative=False
-)
-"""The partner's net income as the caller gives it, Schedule 5's line 4 input totalled into this
-form's own artifact (`schedule_b_line_12.yaml`). Signed, as a partner's net income can be a loss; 0
-where none is given. Not a line of the form."""
-
 SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
-    CATALOG, "schedule_b_spouse_net_income_line_12", non_negative=True
+    CATALOG, "schedule_b_spouse_net_income_line_12", non_negative=False
 )
 """Schedule B Part A line 12, "Amount from line 275 of your spouse's return (spouse on December 31,
-2025)": the entered figure with a negative one taken as 0, as line 275 of TP-1 never prints below
-zero; 0 where none is given."""
+2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's own artifact
+(`schedule_b_line_12.yaml`). Signed, as a partner's net income can be a loss; 0 where none is
+given."""
+
+SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_b_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Line 12 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_b_spouse_net_income_line_12` with a negative figure taken as 0, which line 14 adds. Not a
+line of the form."""
 
 SCHEDULE_B_LINE_14 = AmountKind.declare(CATALOG, "schedule_b_line_14", non_negative=False)
 """Schedule B Part A line 14, "Add lines 10 and 12. Family income": line 275 of the filer's return
@@ -4014,19 +4015,20 @@ or common-law partner on December 31 question
 `core/first_record_count` (`tp1_schedule_k_spouse.yaml`): 1 or 0, never blank because that answer
 reads as 0 when left out. Not a line of the form."""
 
-SCHEDULE_K_SPOUSE_NET_INCOME_ENTERED_LINE_37 = AmountKind.declare(
-    CATALOG, "schedule_k_spouse_net_income_entered_line_37", non_negative=False
-)
-"""The partner's net income as the caller gives it, Schedule 5's line 4 input totalled into this
-form's own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a
-loss; 0 where none is given. Not a line of the form."""
-
 SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37 = AmountKind.declare(
-    CATALOG, "schedule_k_spouse_net_income_line_37", non_negative=True
+    CATALOG, "schedule_k_spouse_net_income_line_37", non_negative=False
 )
 """Spouse's net income, Schedule K line 37 "Amount from line 275 of your spouse's return (spouse on
-December 31, 2025)": the entered figure with a negative one taken as 0, as line 275 of TP-1 never
-prints below zero; 0 where none is given."""
+December 31, 2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's
+own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a loss; 0
+where none is given."""
+
+SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_net_income_line_37_not_below_zero", non_negative=True
+)
+"""Line 37 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_k_spouse_net_income_line_37` with a negative figure taken as 0, which line 40 adds. Not a
+line of the form."""
 
 SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_40", non_negative=False

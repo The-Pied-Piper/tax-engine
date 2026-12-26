@@ -13,7 +13,8 @@
 # (`ca-nu/nu428_net_income_signed`) is above that figure, else 1. Equal net incomes claim: the engine computes one
 # return and does not choose between the couple's two returns. None of these steps is a line of the
 # form.
-# The printed sentence says "net income" with no bracket wording, where the worksheet lines that want
+# The printed sentence says only "net income" (the guide adds neither "line 23600" nor "including zero
+# income" for Nunavut), with no bracket wording, where the worksheet lines that want
 # a negative figure print "(or the amount you would have entered if the instructions on line 23600
 # said "if negative, show in brackets")". So the plain net income is line 23600 as T1 prints it, never
 # below zero ("if negative, enter 0"): each figure goes through core/sum_not_below_zero (blank passed
