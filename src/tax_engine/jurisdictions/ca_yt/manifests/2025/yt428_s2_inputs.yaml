@@ -1,0 +1,91 @@
+# Schedule YT(S2) (2025) inputs, each a figure from the spouse's or common-law partner's own return.
+# Schedule YT(S2) (CRA 5011-s2-25e): "If your spouse or common-law partner is filing a return, use
+# the amounts that they entered on their Form YT428." The engine does not compute their return, so
+# lines 1 to 5, 8, 9 and 10, and the two figures line 7 reads (their line 26000 and their Form YT428
+# line 8), are inputs. A caller with no spouse transfer leaves them out, so lines 1 to 5 are read as
+# 0, and line 13 is 0. The two figures line 7 reads, and lines 8 to 10, are read as blank instead:
+# line 7 refuses one left blank when the form needs it, and line 11's part refuses a line 8, 9 or 10
+# left blank while line 6 is above 0. Every figure is a dollars-and-cents box on the form, so each
+# refuses a fraction of a cent (`whole_cents`). Line 1 is 0 when their year of birth is left out, not
+# refused.
+form:
+  name: ca-yt/yt428_s2
+inputs:
+  - name: ca-yt/yt428_s2_age_amount_line_1_input
+    title: "Age amount"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 1 and line 59020: Enter the amount from line 58080 of their Form YT428.'
+  - name: ca-yt/yt428_s2_infirm_children_amount_line_2
+    title: "Caregiver amount for infirm children under 18 years of age"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 2 and line 59040: Enter the amount from line 58189 of their Form YT428.'
+  - name: ca-yt/yt428_s2_pension_income_amount_line_3
+    title: "Pension income amount"
+    reference: "3"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 3 and line 59050: Enter the amount from line 58360 of their Form YT428. (maximum $2,000)'
+  - name: ca-yt/yt428_s2_disability_amount_line_4
+    title: "Disability amount"
+    reference: "4"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 4 and line 59070: Enter the amount from line 58440 of their Form YT428.'
+  - name: ca-yt/yt428_s2_tuition_amount_line_5
+    title: "Tuition amount"
+    reference: "5"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 5 and line 59090: Enter the territorial amount designated to you from their forms T2202, TL11A, or TL11C.'
+  - name: ca-yt/yt428_s2_spouse_taxable_income_line_7_input
+    title: "Amount from line 26000 of their return"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Enter the amount from line 26000 of their return on line 7 if it is $57,375 or less.'
+  - name: ca-yt/yt428_s2_spouse_tax_line_7_input
+    title: "Amount from line 8 of their Form YT428"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'If it is more than $57,375, enter the result of the following calculation: Line 7: Amount from line 8 of their Form YT428 divided by 6.4%'
+  - name: ca-yt/yt428_s2_line_8_input
+    title: "Amount from line 58040 of their Form YT428"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 8: Amount from line 58040 of their Form YT428'
+  - name: ca-yt/yt428_s2_line_9_input
+    title: "Amount from line 24 of their Form YT428"
+    reference: "9"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 9: Amount from line 24 of their Form YT428'
+  - name: ca-yt/yt428_s2_line_10_input
+    title: "Amount from line 58560 of their Form YT428"
+    reference: "10"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 10: Amount from line 58560 of their Form YT428'
