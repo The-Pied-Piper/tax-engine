@@ -1,9 +1,11 @@
-# Schedule NB(S11) New Brunswick Tuition and Education Amounts 2025 (CRA 5004-s11-25e), the front: lines 1
-# to 10. This part names the form and its exports; line parts carry capabilities. Exports: line 10, your New
+# Schedule NB(S11) New Brunswick Tuition and Education Amounts 2025 (CRA 5004-s11-25e), lines 1
+# to 18. This part names the form and its exports; line parts carry capabilities. Exports: line 10, your New
 # Brunswick tuition and education amounts claimed for 2025 (`ca-nb/nb_s11_amount_claimed_line_10`), which
 # line 10 says to enter on line 58560 of Form NB428 (line 35, read by `ca-nb/nb428_tax`). It also exports
-# line 3, the total available tuition and education amounts (`ca-nb/nb_s11_total_available_line_3`), which
-# nothing on the front reads (the back of the schedule, lines 11 to 18, is not built). The schedule reads
+# line 3, the total available tuition and education amounts (`ca-nb/nb_s11_total_available_line_3`), and the
+# back of the schedule: line 13 (`ca-nb/nb_s11_total_unused_line_13`), line 16 (`ca-nb/nb_s11_available_to_transfer_line_16`),
+# line 17 (`ca-nb/nb_s11_amount_transferred_checked_line_17`) and line 18, the amount to carry forward
+# (`ca-nb/nb_s11_carry_forward_line_18`). Nothing on the return reads them. The schedule reads
 # lines 8 and 33 of the first part of Form NB428 (`ca-nb/nb428`), which is why that form is split in two.
 form:
   name: ca-nb/nb_s11
@@ -12,4 +14,8 @@ form:
   exports:
     - ca-nb/nb_s11_total_available_line_3
     - ca-nb/nb_s11_amount_claimed_line_10
+    - ca-nb/nb_s11_total_unused_line_13
+    - ca-nb/nb_s11_available_to_transfer_line_16
+    - ca-nb/nb_s11_amount_transferred_checked_line_17
+    - ca-nb/nb_s11_carry_forward_line_18
 capabilities: []

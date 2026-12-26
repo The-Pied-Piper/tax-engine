@@ -1,0 +1,15 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 17 and line 59200: "(cannot be more than the amount at line 16)".
+# The entered amount (nb_s11_line_17_input.yaml) is passed on unchanged when it is at most line 16. An amount above line
+# 16 is refused, not capped.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/at_most
+    title: "Provincial tuition amount transferred"
+    reference: "17"
+    unit: ca/cad
+    consumes:
+      amount: ca-nb/nb_s11_amount_transferred_line_17
+      bound: ca-nb/nb_s11_available_to_transfer_line_16
+    produces:
+      output: ca-nb/nb_s11_amount_transferred_checked_line_17
