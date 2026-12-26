@@ -4,9 +4,23 @@
 # claim, so the blank is passed on and line 16 is blank; line 19 reads a blank line 16 as 0. The
 # amount is not claimed together with line 13 (the spouse amount): Schedule 5 refuses a return that
 # claims both, so this form adds no second check.
+# The net income is the figure of line 23600 of their return, which T1 never prints below zero
+# ("if negative, enter 0"), so the first step reads a negative figure as 0
+# (core/sum_not_below_zero, blank passed on) and the subtraction takes that. The figure itself
+# stays signed for the lines that print a negative one in brackets.
 form:
   name: ca-nu/nu428_eligible_dependant
 capabilities:
+  - name: core/sum_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts: [ca-nu/nu428_eligible_dependant_net_income_line_15]
+    blank:
+      ca-nu/nu428_eligible_dependant_net_income_line_15: pass_on
+    produces:
+      output: ca-nu/nu428_eligible_dependant_net_income_line_15_not_below_zero
   - name: core/subtract_not_below_zero
     title: "Amount for an eligible dependant"
     reference: "16"
@@ -15,7 +29,7 @@ capabilities:
       rounding: ca-nu/cent_rounding
     consumes:
       amount: ca-nu/eligible_dependant_amount_base
-      less: ca-nu/nu428_eligible_dependant_net_income_line_15
+      less: ca-nu/nu428_eligible_dependant_net_income_line_15_not_below_zero
     blank:
       less: pass_on
     produces:

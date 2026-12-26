@@ -5,9 +5,23 @@
 # blank, a figure no form prints, for the claim check, which T1 line 80 and the shared take-home
 # marginal rate form read after it. core/sum reads the blank as 0 and rounds once, half-up to the cent, through the
 # shared `ca/cent_rounding` dataset.
+# The net income is the figure of line 23600 of their return, which T1 never prints below zero
+# ("if negative, enter 0"), so the first step reads a negative figure as 0
+# (core/sum_not_below_zero, blank passed on) and the subtraction takes that. The figure itself
+# stays signed for the lines that print a negative one in brackets.
 form:
   name: ca/schedule_5
 capabilities:
+  - name: core/sum_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts: [ca/eligible_dependant_net_income_line_4]
+    blank:
+      ca/eligible_dependant_net_income_line_4: pass_on
+    produces:
+      output: ca/eligible_dependant_net_income_line_4_not_below_zero
   - name: core/subtract_not_below_zero
     title: "Amount for an eligible dependant"
     reference: "30400 line 5"
@@ -16,7 +30,7 @@ capabilities:
       rounding: ca/cent_rounding
     consumes:
       amount: ca/eligible_dependant_amount_line_3
-      less: ca/eligible_dependant_net_income_line_4
+      less: ca/eligible_dependant_net_income_line_4_not_below_zero
     blank:
       less: pass_on
     produces:
