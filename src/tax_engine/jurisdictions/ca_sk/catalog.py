@@ -321,6 +321,26 @@ SK428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
 blank where no dependant net income is given, which is no claim. A part of line 20."""
 
+SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "sk428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether SK428 line 16 may be claimed beside line 13, as federal Schedule 5 line 30400 does for
+line 30300: 0 when an amount is claimed on both lines, else 1, a starting count (see
+`ca-sk/sk428_eligible_dependant_claim_allowed_checked`)."""
+
+SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "sk428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""The count of `ca-sk/sk428_eligible_dependant_claim_allowed` when it is 1, the only value
+produced; a count of 0 is an input error, not capped, so lines 13 and 16 are never credited
+together."""
+
+SK428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Line 16 once the claim is checked: line 16 times the checked count of 1, blank where line 16 is
+blank. A figure no form prints, which line 20 adds."""
+
 SK428_CREDITS_SUBTOTAL_LINE_20 = AmountKind.declare(
     CATALOG, "sk428_credits_subtotal_line_20", non_negative=True
 )

@@ -97,6 +97,7 @@ PARTS = [
             "sk428_credits_line_14.yaml",
             "sk428_credits_line_15.yaml",
             "sk428_credits_line_16.yaml",
+            "sk428_credits_line_16_claim_check.yaml",
             "sk428_credits_line_19.yaml",
         )
     ),
@@ -175,13 +176,13 @@ def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_16_and_19() -> Non
                 "ca-sk/basic_personal_amount",
                 "ca-sk/sk428_age_amount_line_10",
                 "ca-sk/sk428_spouse_amount_line_13",
-                "ca-sk/sk428_eligible_dependant_amount_line_16",
+                "ca-sk/sk428_eligible_dependant_amount_allowed",
                 "ca-sk/sk428_senior_supplementary_amount_line_19",
             ]
         },
         "blank": {
             "ca-sk/sk428_spouse_amount_line_13": "0",
-            "ca-sk/sk428_eligible_dependant_amount_line_16": "0",
+            "ca-sk/sk428_eligible_dependant_amount_allowed": "0",
         },
         "produces": {"output": KIND},
     }
