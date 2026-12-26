@@ -10,6 +10,10 @@
 # that and the printed maximum passes it on again. The line's number is on the final step only. The
 # amount is not claimed together with line 20 (the spouse amount): Schedule 5 refuses a return that
 # claims both, so this form adds no second check.
+# The net income is the figure of line 23600 of their return, which T1 never prints below zero
+# ("if negative, enter 0"), so the first step reads a negative figure as 0
+# (core/sum_not_below_zero, blank passed on) and the subtraction takes that. The figure itself
+# stays signed for the lines that print a negative one in brackets.
 form:
   name: ca-nl/nl428_credits
 capabilities:
@@ -18,13 +22,23 @@ capabilities:
       amount: ca-nl/eligible_dependant_amount_maximum
     produces:
       output: ca-nl/eligible_dependant_amount_maximum
+  - name: core/sum_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-nl/cent_rounding
+    consumes:
+      parts: [ca-nl/nl428_eligible_dependant_net_income_line_22]
+    blank:
+      ca-nl/nl428_eligible_dependant_net_income_line_22: pass_on
+    produces:
+      output: ca-nl/nl428_eligible_dependant_net_income_line_22_not_below_zero
   - name: core/subtract_not_below_zero
     unit: ca/cad
     params:
       rounding: ca-nl/cent_rounding
     consumes:
       amount: ca-nl/eligible_dependant_amount_base
-      less: ca-nl/nl428_eligible_dependant_net_income_line_22
+      less: ca-nl/nl428_eligible_dependant_net_income_line_22_not_below_zero
     blank:
       less: pass_on
     produces:

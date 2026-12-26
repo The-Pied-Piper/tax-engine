@@ -112,10 +112,11 @@ def test_a_partner_amount_and_a_dependant_amount_together_are_refused(
         _sheet(take_home_service, "20000", given)
 
 
+@pytest.mark.parametrize("dependant", ["17000", "-100"])  # a negative figure is read as 0
 def test_a_dependant_net_income_in_the_band_with_a_partner_amount_is_refused(
-    take_home_service: TakeHomeService,
+    take_home_service: TakeHomeService, dependant: str
 ) -> None:
-    given = {PARTNER_NET_INCOME: "5000", SPOUSE: "1", DEPENDANT_NET_INCOME: "17000"}
+    given = {PARTNER_NET_INCOME: "5000", SPOUSE: "1", DEPENDANT_NET_INCOME: dependant}
 
     with pytest.raises(InputBelowBoundError):
         _sheet(take_home_service, "20000", given)
