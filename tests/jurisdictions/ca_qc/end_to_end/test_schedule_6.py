@@ -112,6 +112,8 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     if spouse is not None:
         given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
+        if spouse and partner is None:
+            given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(0)))
     if line_38101 is not None:
         given.append(Artifact(quebec_kinds().kind(ELIGIBLE_SPOUSE), line_38101))
     if partner_died is not None:

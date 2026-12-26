@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
-from tax_engine.domain.errors import InputAboveBoundError
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
@@ -46,9 +46,10 @@ def test_line_73_is_300_when_line_16_is_claimed(
 
 
 def test_line_73_is_refused_beside_a_claim_on_line_72(tmp_path: Path) -> None:
-    given = {DEPENDANT: "12617", PARTNER: "1"}
+    given = {DEPENDANT: "12617", PARTNER: "1", "ca/spouse_net_income_line_4": "0"}
 
-    with pytest.raises(InputAboveBoundError, match="line_73"):
+    # Schedule 5 refuses the dependant claim of a filer with a partner before line 73 is reached.
+    with pytest.raises(InputBelowBoundError, match="eligible_dependant_claim_allowed"):
         s.line(tmp_path, "70000", s.LINE_73, given)
 
 

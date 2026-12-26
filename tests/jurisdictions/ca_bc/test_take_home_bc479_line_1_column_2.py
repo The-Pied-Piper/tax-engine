@@ -118,8 +118,8 @@ def test_line_1_column_2_keeps_a_negative_net_income(tmp_path: Path) -> None:
     assert _line(tmp_path, "-5000") == D("-5000")
 
 
-def test_line_1_column_2_is_0_without_a_partner_net_income(tmp_path: Path) -> None:
-    assert _line(tmp_path, None) == D("0")
+def test_line_1_column_2_is_0_with_a_partner_net_income_of_0(tmp_path: Path) -> None:
+    assert _line(tmp_path, "0") == D("0")
 
 
 def test_line_1_column_2_is_0_without_a_partner(tmp_path: Path) -> None:

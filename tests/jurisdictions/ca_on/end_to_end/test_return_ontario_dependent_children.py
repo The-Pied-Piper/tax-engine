@@ -129,20 +129,17 @@ def test_equal_net_incomes_claim_and_one_cent_above_does_not(offset: str, line_7
     assert _line_75(str(partner)) == D(line_75)
 
 
-def test_a_partner_without_a_net_income_is_refused_only_when_children_are_given() -> None:
+@pytest.mark.parametrize("children", [0, 1])
+def test_a_partner_without_a_net_income_is_refused_whatever_the_children(children: int) -> None:
     kinds = artifact_kinds()
 
-    def compute(children: int) -> object:
-        given = (
-            Artifact(EMPLOYMENT_INCOME, D("46000")),
-            Artifact(kinds.kind(CHILDREN), children),
-            Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
-        )
-        return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, given))
-
-    compute(0)
-    with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
-        compute(1)
+    given = (
+        Artifact(EMPLOYMENT_INCOME, D("46000")),
+        Artifact(kinds.kind(CHILDREN), children),
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+    )
+    with pytest.raises(BlankNotAllowedError, match="'spouse_net_income_line_4' was left blank"):
+        build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, given))
 
 
 def test_no_children_is_0_whatever_the_partner_earns() -> None:
