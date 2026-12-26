@@ -80,32 +80,7 @@ def test_a_parent_who_does_not_answer_no_on_line_38100_has_an_eligible_dependant
     assert sheet.get(kinds.kind("ca/cwb_eligible_dependant")).value == expected
 
 
-@pytest.mark.parametrize(
-    ("parent", "answers", "expected"),
-    [
-        (0, {"ca/cwb_dependant_custody_and_control_child": 1}, 1),
-        (None, {"ca/cwb_dependant_kinship_child": 1}, 1),
-        (0, {"ca/cwb_dependant_partner_child": 1}, 1),
-        (0, {"ca/cwb_dependant_custody_and_control_child": 0}, 0),
-        (1, {"ca/cwb_dependant_eligible_for_cwb": 1}, 0),
-        (1, {"ca/cwb_dependant_died_after_june_30_not_living_with_you": 1}, 0),
-        (1, {"ca/cwb_dependant_not_living_with_you_on_december_31": 1}, 0),
-        (1, {"ca/cwb_dependant_died_on_or_before_june_30": 1}, 0),
-        (
-            0,
-            {
-                "ca/cwb_dependant_custody_and_control_child": 1,
-                "ca/cwb_dependant_19_or_older_on_december_31": 1,
-            },
-            0,
-        ),
-        (0, {"ca/cwb_dependant_kinship_child": 1, "ca/cwb_dependant_eligible_for_cwb": 1}, 0),
-        (1, {"ca/cwb_dependant_eligible_for_cwb": 0}, 1),
-    ],
-)
-def test_a_custody_or_kinship_child_counts_and_a_dependant_who_fails_a_condition_does_not(
-    take_home_service: TakeHomeService, parent: int | None, answers: dict[str, int], expected: int
-) -> None:
+def _count(take_home_service: TakeHomeService, parent: int | None, answers: dict[str, int]) -> int:
     kinds = bundled_kinds()
     given = [Artifact(kinds.kind(name), value) for name, value in answers.items()]
     if parent is not None:
@@ -114,8 +89,32 @@ def test_a_custody_or_kinship_child_counts_and_a_dependant_who_fails_a_condition
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
     (sheet,) = worksheets["ca/schedule_6"]
+    value = sheet.get(kinds.kind("ca/cwb_eligible_dependant")).value
+    assert isinstance(value, int)
+    return value
 
-    assert sheet.get(kinds.kind("ca/cwb_eligible_dependant")).value == expected
+
+@pytest.mark.parametrize(
+    ("parent", "answers", "expected"),
+    [
+        (0, {"ca/cwb_dependant_custody_and_control_child": 1}, 1),
+        (None, {"ca/cwb_dependant_kinship_child": 1}, 1),
+        (0, {"ca/cwb_dependant_partner_child": 1}, 1),
+        (0, {"ca/cwb_dependant_custody_and_control_child": 0}, 0),
+        (1, {"ca/cwb_dependant_eligible_for_cwb": 0}, 1),
+    ],
+)
+def test_a_custody_kinship_or_partners_child_is_a_child_beside_the_parent_answer(
+    take_home_service: TakeHomeService, parent: int | None, answers: dict[str, int], expected: int
+) -> None:
+    assert _count(take_home_service, parent, answers) == expected
+
+
+@pytest.mark.parametrize("condition", CONDITIONS[2:7])
+def test_a_dependant_who_fails_a_printed_condition_is_not_an_eligible_dependant(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    assert _count(take_home_service, 1, {condition: 1}) == 0
 
 
 def test_the_part_reads_the_parent_answer_and_line_38100() -> None:
