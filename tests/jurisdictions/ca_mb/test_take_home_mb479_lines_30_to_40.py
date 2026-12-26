@@ -14,7 +14,8 @@ Renters tax credit"; "Line 40: Line 29 plus line 39 =".
 Lines 30 and 37 are inputs (0 when not given). Line 31, 34 and the 47.91 are core/credit_amount
 datasets; line 32 is core/apply_rate, the printed maximum and core/lesser_of; line 33 core/subtract;
 line 35 is three steps (the 65 flag, core/divide to the cent, core/times_count by the flag);
-line 36 core/greater_of; line 38 core/multiply; line 39 is three steps (the 16 flag, core/lesser_of,
+line 36 core/greater_of; line 38 is two steps (core/at_most, a refusal of months above the 12 of
+line 34, then core/multiply); line 39 is three steps (the 16 flag, core/lesser_of,
 core/times_count by the flag: 0.00 for a filer under 16); line 40 core/sum of line 28
 (line 29 copies it) and line 39. The figures are hand-computed from the printed form, not a CRA
 example. The spouse or common-law partner's age is not modelled. Line 53 is not wired here.
@@ -36,6 +37,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
@@ -73,6 +75,7 @@ BEFORE_AGE = "ca-mb/mb479_renters_monthly_amount_before_age_check"
 LINE_35 = "ca-mb/mb479_renters_monthly_amount_line_35"
 MINIMUM = "ca-mb/mb479_renters_monthly_minimum"
 LINE_36 = "ca-mb/mb479_renters_monthly_credit_line_36"
+MONTHS_CHECKED = "ca-mb/mb479_months_rented_checked_line_37"
 LINE_38 = "ca-mb/mb479_renters_credit_by_months_line_38"
 LINE_39 = "ca-mb/mb479_renters_credit_line_39"
 LINE_40 = "ca-mb/mb479_homeowners_and_renters_credits_line_40"
@@ -211,6 +214,11 @@ def test_lines_36_38_39_and_40_for_a_filer_under_65(
     assert _value(sheet, LINE_39) == D(line_39)
     assert _figure(sheet, LINE_40) == line_40
     assert _value(sheet, LINE_35) == D("0.00")
+
+
+def test_a_month_above_the_months_of_the_year_is_refused_not_capped(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _sheet(tmp_path, rent="99999", months="13")
 
 
 def test_nothing_given_makes_the_renters_credit_0_00(tmp_path: Path) -> None:
@@ -400,14 +408,21 @@ EXPECTED_PARTS = {
         ),
     ],
     "mb479_line_38.yaml": [
+        {
+            "name": "core/at_most",
+            "title": "Months rented, at most the months in the year",
+            "unit": "core/months",
+            "consumes": {"amount": MONTHS, "bound": LINE_34},
+            "produces": {"output": MONTHS_CHECKED},
+        },
         _step(
             "core/multiply",
             "38",
             unit="ca/cad",
             params={"rounding": CENT},
-            consumes={"multiplicand": LINE_36, "multiplier": MONTHS},
+            consumes={"multiplicand": LINE_36, "multiplier": MONTHS_CHECKED},
             produces={"output": LINE_38},
-        )
+        ),
     ],
     "mb479_line_39.yaml": [
         {
@@ -461,6 +476,7 @@ def test_each_new_kind_is_a_registered_non_negative_kind() -> None:
     amounts = (
         RENT,
         MONTHS,
+        MONTHS_CHECKED,
         LINE_31,
         RATE_PRODUCT,
         MAXIMUM,
