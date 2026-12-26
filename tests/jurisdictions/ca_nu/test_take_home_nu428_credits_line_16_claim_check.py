@@ -14,20 +14,16 @@ line 16 of 14,274.00.
 from __future__ import annotations
 
 from decimal import Decimal
-from pathlib import Path
-from typing import Any
 
 import pytest
-import yaml
 
-import tax_engine.jurisdictions.ca_nu
-import tax_engine.registrations
-from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.conditions import CONDITIONS
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
 from tests.jurisdictions.ca_nu.credits_support import value
+from tests.jurisdictions.ca_nu.nu428_support import parameter_source
+from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_18_chart import _part
 from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_19 import (
     DEPENDANT_NET_INCOME,
     IDENTIFIER,
@@ -38,16 +34,10 @@ from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_19 import (
 )
 
 D = Decimal
-PART = Path(tax_engine.jurisdictions.ca_nu.__file__).parent / "manifests" / "2025"
-SOURCE = YamlParameterSource(
-    tax_engine.registrations.JURISDICTIONS.roots(), tax_engine.registrations.parameter_parsers()
-)
 
 
 def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16() -> None:
-    part: dict[str, Any] = yaml.safe_load(
-        (PART / "nu428_credits_line_16_claim_check.yaml").read_text(encoding="utf-8")
-    )
+    part = _part("nu428_credits_line_16_claim_check.yaml")
 
     assert part["form"] == {"name": "ca-nu/nu428_credits"}
     assert part["capabilities"] == [
@@ -136,8 +126,10 @@ def test_the_part_is_one_of_the_parts_line_19_needs() -> None:
 def test_the_condition_and_the_minimum_are_the_schedule_5_ones_on_lines_13_and_16(
     year: int,
 ) -> None:
-    conditions = SOURCE.get("ca-nu/eligible_dependant_claim_conditions", year, CONDITIONS)
-    minimum = SOURCE.get("ca-nu/eligible_dependant_claim_allowed_minimum", year, AMOUNT)
+    conditions = parameter_source().get(
+        "ca-nu/eligible_dependant_claim_conditions", year, CONDITIONS
+    )
+    minimum = parameter_source().get("ca-nu/eligible_dependant_claim_allowed_minimum", year, AMOUNT)
 
     assert conditions.values.count_when_any_applies == 0
     assert [
