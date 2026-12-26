@@ -1,0 +1,45 @@
+# Guide 5014-PC (line 58160): the amount for an eligible dependant is claimed "if the rules are met
+# for claiming the amount on line 30400 of your return", which Schedule 5 allows only when no amount
+# was claimed on line 30300, the spouse amount of this form's line 13 (line 58120). Built as
+# Schedule 5 line 30400 is (`ca/schedule_5_line_30400_claim_check`), on this form's own lines.
+# Step 1 counts whether the claim is allowed: 0 when an amount is claimed on line 13 and on line 16
+# (each read as 0 where blank), else 1 (`ca-nu/eligible_dependant_claim_conditions`). Step 2 refuses
+# a count below the printed one (`ca-nu/eligible_dependant_claim_allowed_minimum`), so the two
+# amounts are never credited together, not capped. Step 3 multiplies line 16 by that count of 1,
+# which line 19 reads. None of these steps is a line of the form.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: ca/count_by_conditions
+    title: "Whether line 16 may be claimed beside line 13"
+    params:
+      conditions: ca-nu/eligible_dependant_claim_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-nu/nu428_spouse_or_common_law_partner_amount_line_13
+        - ca-nu/nu428_eligible_dependant_amount_copied_line_16
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-nu/nu428_eligible_dependant_claim_allowed
+  - name: core/count_at_least_figure
+    title: "Line 16 may be claimed beside line 13"
+    params:
+      minimum: ca-nu/eligible_dependant_claim_allowed_minimum
+    consumes:
+      count: ca-nu/nu428_eligible_dependant_claim_allowed
+    produces:
+      output: ca-nu/nu428_eligible_dependant_claim_allowed_checked
+  - name: core/times_count
+    title: "Amount for an eligible dependant allowed"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu428_eligible_dependant_amount_copied_line_16
+      count: ca-nu/nu428_eligible_dependant_claim_allowed_checked
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-nu/nu428_eligible_dependant_amount_allowed
