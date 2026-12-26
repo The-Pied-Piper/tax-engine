@@ -24,9 +24,9 @@ SOURCE = YamlParameterSource(
 CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt"
 FINANCE_REPORT = "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html"
 PROVISIONAL_HEADER = (
-    '# Provisional: derived from the Department of Finance report "Report on the Impact of Reducing '
-    'the Lowest Marginal Personal Income Tax Rate on Non-Refundable Tax Credits" and the 2025 form '
-    "text; to be confirmed against the 2026 form text when CRA publishes it."
+    '# Provisional: derived from the Department of Finance report "Report on the Impact of '
+    'Reducing the Lowest Marginal Personal Income Tax Rate on Non-Refundable Tax Credits" and the '
+    "2025 form text; to be confirmed against the 2026 form text when CRA publishes it."
 )
 
 
