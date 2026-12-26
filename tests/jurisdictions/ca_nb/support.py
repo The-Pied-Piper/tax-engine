@@ -97,6 +97,21 @@ def nb428_first_part_form(part_names: Iterable[str]) -> str:
     return f"form:\n  name: ca-nb/nb428\n  required: true\n  exports:\n{lines}capabilities: []\n"
 
 
+# Schedule NB(S11), test-local, for a test that composes line 35 of the credits form without the
+# schedule: it takes line 10, which line 35 reads across the forms, as an input of 0.
+NB_S11_FORM = (
+    "form:\n  name: ca-nb/nb_s11\n  required: true\n  exports:\n"
+    "    - ca-nb/nb_s11_amount_claimed_line_10\n"
+    "inputs:\n"
+    "  - name: ca-nb/nb_s11_amount_claimed_line_10\n"
+    '    title: "Your New Brunswick tuition and education amounts claimed"\n'
+    '    reference: "10"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 10"\n'
+)
+
 TRANSFERRED_LINE_12 = "ca-nb/nb428_s2_amounts_transferred_line_12"
 
 

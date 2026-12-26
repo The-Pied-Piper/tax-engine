@@ -249,6 +249,75 @@ NB428_STUDENT_LOAN_INTEREST_LINE_34 = AmountKind.declare(
 loans (amount from line 31900 of your return)": a record total of the T1's export
 (`ca/student_loan_interest_line_31900`), 0 when the caller has none."""
 
+NB428_TUITION_AND_EDUCATION_AMOUNTS_LINE_35 = AmountKind.declare(
+    CATALOG, "nb428_tuition_and_education_amounts_line_35", non_negative=True
+)
+"""Your tuition and education amounts, NB428 line 35 and line 58560 "Your tuition and education
+amounts (attach Schedule NB(S11))": a record total of Schedule NB(S11) line 10."""
+
+NB_S11_UNUSED_AMOUNTS_LINE_1 = AmountKind.declare(
+    CATALOG, "nb_s11_unused_amounts_line_1", non_negative=True
+)
+"""Schedule NB(S11) line 1 "Enter your unused amounts from your 2024 notice of assessment or
+reassessment": a caller input, read as 0 when it is left out."""
+
+NB_S11_FEDERAL_TUITION_LINE_2 = AmountKind.declare(
+    CATALOG, "nb_s11_federal_tuition_line_2", non_negative=True
+)
+"""Schedule NB(S11) line 2 and line 59140 "Enter the amount from line 8 of your federal Schedule
+11": a caller input, read as 0 when it is left out, because the engine does not build the federal
+Schedule 11."""
+
+NB_S11_TOTAL_AVAILABLE_LINE_3 = AmountKind.declare(
+    CATALOG, "nb_s11_total_available_line_3", non_negative=True
+)
+"""Schedule NB(S11) line 3 "Line 1 plus line 2": the total available tuition and education
+amounts."""
+
+NB_S11_TAXABLE_INCOME = AmountKind.declare(CATALOG, "nb_s11_taxable_income", non_negative=True)
+"""Schedule NB(S11) line 4, the amount from line 26000 of the return (T1 taxable income), the figure
+tested against the $51,306 threshold. Not a printed line of the schedule."""
+
+NB_S11_NEW_BRUNSWICK_TAX_ON_TAXABLE_INCOME = AmountKind.declare(
+    CATALOG, "nb_s11_new_brunswick_tax_on_taxable_income", non_negative=True
+)
+"""Schedule NB(S11) line 4, the "Amount from line 8 of your Form NB428" that is divided by 9.4% over
+the threshold. Not a printed line of the schedule."""
+
+NB_S11_INCOME_BASE_LINE_4 = AmountKind.declare(
+    CATALOG, "nb_s11_income_base_line_4", non_negative=True
+)
+"""Schedule NB(S11) line 4: line 26000 if it is $51,306 or less, otherwise NB428 line 8 divided by
+9.4%."""
+
+NB_S11_CREDITS_LINE_5 = AmountKind.declare(CATALOG, "nb_s11_credits_line_5", non_negative=True)
+"""Schedule NB(S11) line 5 "Enter the amount from line 33 of your Form NB428"."""
+
+NB_S11_INCOME_BASE_LESS_CREDITS_LINE_6 = AmountKind.declare(
+    CATALOG, "nb_s11_income_base_less_credits_line_6", non_negative=True
+)
+"""Schedule NB(S11) line 6 "Line 4 minus line 5 (if negative, enter "0")"."""
+
+NB_S11_UNUSED_AMOUNTS_CLAIMED_LINE_7 = AmountKind.declare(
+    CATALOG, "nb_s11_unused_amounts_claimed_line_7", non_negative=True
+)
+"""Schedule NB(S11) line 7, the unused tuition and education amounts claimed for 2025: the lesser of
+line 1 and line 6."""
+
+NB_S11_REMAINDER_LINE_8 = AmountKind.declare(CATALOG, "nb_s11_remainder_line_8", non_negative=True)
+"""Schedule NB(S11) line 8 "Line 6 minus line 7"."""
+
+NB_S11_TUITION_AMOUNT_LINE_9 = AmountKind.declare(
+    CATALOG, "nb_s11_tuition_amount_line_9", non_negative=True
+)
+"""Schedule NB(S11) line 9, the 2025 tuition amount: the lesser of line 2 and line 8."""
+
+NB_S11_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
+    CATALOG, "nb_s11_amount_claimed_line_10", non_negative=True
+)
+"""Schedule NB(S11) line 10 "Line 7 plus line 9", your New Brunswick tuition and education amounts
+claimed for 2025, entered on NB428 line 58560 (line 35)."""
+
 NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36 = AmountKind.declare(
     CATALOG,
     "nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
@@ -408,8 +477,7 @@ export, read by NB428 line 37."""
 NB428_CREDITS_SUBTOTAL_LINE_38 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_38", non_negative=True
 )
-"""New Brunswick credits subtotal, NB428 line 38 "Add lines 33 to 37.": line 33 and line 37, lines
-34 to 36 not being built."""
+"""New Brunswick credits subtotal, NB428 line 38 "Add lines 33 to 37."."""
 
 NB428_MEDICAL_EXPENSES_LINE_46 = AmountKind.declare(
     CATALOG, "nb428_medical_expenses_line_46", non_negative=True

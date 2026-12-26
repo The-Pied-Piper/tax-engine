@@ -1,0 +1,15 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 7: "Line 7: Enter whichever is less: amount from line 1 or line
+# 6." (Unused tuition and education amounts claimed for 2025.)
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/lesser_of
+    title: "Your unused tuition and education amounts claimed for 2025"
+    reference: "7"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-nb/nb_s11_unused_amounts_line_1
+        - ca-nb/nb_s11_income_base_less_credits_line_6
+    produces:
+      output: ca-nb/nb_s11_unused_amounts_claimed_line_7

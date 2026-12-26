@@ -3,7 +3,7 @@
 # lists. This part names the form and its exports; line parts carry capabilities. Exports: line 5,
 # the bracket rate, which the return reads for the marginal tax rate; line 8, the tax on taxable
 # income, line 12, the partner's net income, and line 33, the credits subtotal, which the second
-# part reads (and Schedule NB(S11) will); and the age amount worksheet's line 4 (the net income over
+# part and Schedule NB(S11) (`ca-nb/nb_s11`) read; and the age amount worksheet's line 4 (the net income over
 # the age threshold) and the age amount claimed before the printed maximum check (line 10's first
 # step), which the return reads for the fall of the age amount.
 form:

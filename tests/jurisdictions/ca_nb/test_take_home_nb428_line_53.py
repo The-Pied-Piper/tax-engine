@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_nb.support import (
     NB428_S2_FORM,
+    NB_S11_FORM,
     nb428_first_part_form,
     new_brunswick_capabilities,
     new_brunswick_kinds,
@@ -72,6 +73,7 @@ NB_PART_NAMES = (
     "nb428_line_30.yaml",
     "nb428_line_33.yaml",
     "nb428_line_34.yaml",
+    "nb428_line_35.yaml",
     "nb428_line_36_input.yaml",
     "nb428_line_37.yaml",
     "nb428_line_38.yaml",
@@ -120,6 +122,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
         nb428_first_part_form(NB_PART_NAMES), encoding="utf-8"
     )
     (folder / "01_s2_form.yaml").write_text(NB428_S2_FORM, encoding="utf-8")
+    (folder / "01_s11_form.yaml").write_text(NB_S11_FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{found.name}").write_text(text, encoding="utf-8")
