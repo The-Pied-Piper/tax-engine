@@ -37,6 +37,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_CREDIT_BEFORE_REDUCTION_LINE_11
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_bc.support import (
@@ -127,7 +128,10 @@ def _sheet(tmp_path: Path, salary: str, partner: int | None = None) -> Worksheet
         *(
             ()
             if partner is None
-            else (Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),)
+            else (
+                Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),
+                Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
+            )
         ),
     )
     worksheets = _service(tmp_path).compute(

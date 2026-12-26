@@ -254,6 +254,13 @@ NU428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+NU428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nu428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `nu428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "nu428_spouse_or_common_law_partner_amount_line_13", non_negative=True
 )
@@ -273,6 +280,13 @@ NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, NU428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `nu428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "nu428_eligible_dependant_amount_line_16", non_negative=True
@@ -532,8 +546,160 @@ NU428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_36 = AmountKind.declare(
     CATALOG, "nu428_amounts_transferred_from_spouse_or_partner_line_36", non_negative=True
 )
 """Amounts transferred from your spouse or common-law partner, NU428 line 36 and line 58640
-"(attach Schedule NU(S2))": the amount as the filer gives it, an optional input; a blank input
-is read as blank."""
+"(attach Schedule NU(S2))": a record total of Schedule NU(S2) line 13, 0 when no spouse figures are
+given."""
+
+NU428_S2_YOUNG_CHILDREN_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "nu428_s2_young_children_amount_line_1", non_negative=True
+)
+"""Schedule NU(S2) line 1 and line 59000 "Enter the amount from line 58230 of their Form NU428": the
+amount for young children less than 6 years of age as they entered it, an input read as 0 when left
+out."""
+
+NU428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "nu428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule NU(S2)
+line 2, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank. Not a line of the form."""
+
+NU428_S2_AGE_AMOUNT_LINE_2_INPUT = AmountKind.declare(
+    CATALOG, "nu428_s2_age_amount_line_2_input", non_negative=True
+)
+"""Schedule NU(S2) line 2 and line 59020 "Enter the amount from line 58080 of their Form NU428": the
+spouse's age amount as entered, an input read as 0 when left out; line 2 counts it only when they
+were born in 1960 or earlier."""
+
+NU428_S2_AGE_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "nu428_s2_age_amount_line_2", non_negative=True
+)
+"""Schedule NU(S2) line 2 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form NU428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+NU428_S2_PENSION_INCOME_AMOUNT_LINE_3_INPUT = AmountKind.declare(
+    CATALOG, "nu428_s2_pension_income_amount_line_3_input", non_negative=True
+)
+"""Schedule NU(S2) line 3 and line 59050 "Enter the amount from line 58360 of their Form NU428.
+(maximum $2,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 3 step checks it against the printed maximum."""
+
+NU428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_3 = AmountKind.declare(
+    CATALOG, "nu428_s2_pension_income_amount_maximum_line_3", non_negative=True
+)
+"""Schedule NU(S2) line 3 "(maximum $2,000)": the printed maximum, from the `ca-
+nu/s2_pension_income_amount_maximum` dataset; the bound line 3 cannot pass."""
+
+NU428_S2_PENSION_INCOME_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "nu428_s2_pension_income_amount_line_3", non_negative=True
+)
+"""Schedule NU(S2) line 3 and line 59050 "Enter the amount from line 58360 of their Form NU428.
+(maximum $2,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+NU428_S2_DISABILITY_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "nu428_s2_disability_amount_line_4", non_negative=True
+)
+"""Schedule NU(S2) line 4 and line 59070 "Enter the amount from line 58440 of their Form NU428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+NU428_S2_TUITION_AMOUNT_LINE_5 = AmountKind.declare(
+    CATALOG, "nu428_s2_tuition_amount_line_5", non_negative=True
+)
+"""Schedule NU(S2) line 5 and line 59090 "Enter the territorial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition, education, and textbook amounts, an input read as 0 when
+left out."""
+
+NU428_S2_TRANSFERABLE_AMOUNTS_LINE_6 = AmountKind.declare(
+    CATALOG, "nu428_s2_transferable_amounts_line_6", non_negative=True
+)
+"""Schedule NU(S2) line 6 "Add lines 1 to 5.": the spouse's young children, age, pension income,
+disability and tuition, education, and textbook amounts."""
+
+NU428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_6 = AmountKind.declare(
+    CATALOG, "nu428_s2_transferable_amounts_checked_line_6", non_negative=True
+)
+"""Schedule NU(S2) line 6, passed on unchanged once their line 26000 or their Form NU428 line 8 is
+given: line 6 above 0 with both left out is refused. Not a line of the form."""
+
+NU428_S2_SPOUSE_TAXABLE_INCOME_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "nu428_s2_spouse_taxable_income_line_7_input", non_negative=True
+)
+"""Schedule NU(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$54,707 or less": their taxable income, an input read as blank when left out."""
+
+NU428_S2_SPOUSE_TAX_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "nu428_s2_spouse_tax_line_7_input", non_negative=True
+)
+"""Schedule NU(S2) line 7 "Amount from line 8 of their Form NU428 divided by 4%": their line 8, an
+input read as blank when left out."""
+
+NU428_S2_SPOUSE_INCOME_LINE_7 = AmountKind.declare(
+    CATALOG, "nu428_s2_spouse_income_line_7", non_negative=True
+)
+"""Schedule NU(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$54,707 or less. If it is more than $54,707, enter the result of the following calculation: Amount
+from line 8 of their Form NU428 divided by 4%": their taxable income up to the threshold, above it
+their line 8 divided by the rate."""
+
+NU428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "nu428_s2_line_8_input", non_negative=True)
+"""Schedule NU(S2) line 8 "Amount from line 58040 of their Form NU428": an input read as blank when
+left out."""
+
+NU428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "nu428_s2_line_9_input", non_negative=True)
+"""Schedule NU(S2) line 9 "Amount from line 24 of their Form NU428": an input read as blank when
+left out."""
+
+NU428_S2_LINE_10_INPUT = AmountKind.declare(CATALOG, "nu428_s2_line_10_input", non_negative=True)
+"""Schedule NU(S2) line 10 "Amount from line 58560 of their Form NU428": an input read as blank when
+left out."""
+
+NU428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "nu428_s2_line_8_checked", non_negative=True)
+"""Schedule NU(S2) line 8, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+NU428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "nu428_s2_line_9_checked", non_negative=True)
+"""Schedule NU(S2) line 9, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+NU428_S2_LINE_10_CHECKED = AmountKind.declare(
+    CATALOG, "nu428_s2_line_10_checked", non_negative=True
+)
+"""Schedule NU(S2) line 10, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+NU428_S2_DEDUCTIONS_LINE_11 = AmountKind.declare(
+    CATALOG, "nu428_s2_deductions_line_11", non_negative=True
+)
+"""Schedule NU(S2) line 11 "Add lines 8 to 10.": the sum of lines 8, 9 and 10."""
+
+NU428_S2_ADJUSTED_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "nu428_s2_adjusted_income_line_12", non_negative=True
+)
+"""Schedule NU(S2) line 12 and line 59120 "Line 7 minus line 11 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+NU428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "nu428_s2_unused_amounts", non_negative=True)
+"""Schedule NU(S2) line 13 "Line 6 minus line 12 (if negative, enter "0")": line 6 less line 12, not
+below zero, before the rule that a filer who cannot claim the federal transfer claims none. Not a
+line of the form."""
+
+NU428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "nu428_s2_not_separated_90_days", non_negative=True
+)
+"""The filer was not separated for 90 days or more including December 31, 1 or 0, read from Schedule
+2 (`ca/schedule_2.spouse_not_separated_90_days_checked`) because Schedule NU(S2) lets the filer
+claim these amounts only if they are eligible to claim the equivalent federal amounts on their
+federal Schedule 2. Not a line of the form."""
+
+NU428_S2_AMOUNTS_TRANSFERRED_LINE_13 = AmountKind.declare(
+    CATALOG, "nu428_s2_amounts_transferred_line_13", non_negative=True
+)
+"""Schedule NU(S2) line 13 "Line 6 minus line 12 (if negative, enter "0") Enter this amount on line
+58640 of your Form NU428. Territorial amounts transferred from your spouse or common-law partner":
+the amounts transferred from the spouse, not below zero; the form's export, read by NU428 line
+36."""
 
 NU428_CREDITS_SUBTOTAL_LINE_37 = AmountKind.declare(
     CATALOG, "nu428_credits_subtotal_line_37", non_negative=True

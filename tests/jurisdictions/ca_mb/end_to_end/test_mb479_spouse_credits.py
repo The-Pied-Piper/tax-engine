@@ -32,6 +32,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
@@ -54,6 +55,7 @@ def _mb479(
     artifacts += [Artifact(inputs[name], D(value)) for name, value in given.items()]
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     for identifier, answer in (answers or {}).items():
         kind = artifact_kinds().kind(identifier)
         assert isinstance(kind, CountKind)
