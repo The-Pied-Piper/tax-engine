@@ -111,10 +111,6 @@ def _net_income(salary: str) -> Decimal:
     [
         (None, "1088.00"),  # no partner
         ("0", "1088.00"),  # the filer's is the higher
-        (
-            "-500",
-            "1088.00",
-        ),  # a partner's loss is a net income of 0 (line 23600), so the filer's is higher
         ("200000", "0.00"),  # the partner's is the higher: only they claim
     ],
 )

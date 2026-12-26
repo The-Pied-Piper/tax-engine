@@ -3487,12 +3487,6 @@ SCHEDULE_P_SPOUSE_WORK_INCOME_LINE_49 = AmountKind.declare(
 income for a filer who had a spouse on December 31, 0 for one without, rounded half-up to the cent.
 Signed. Not a line of the form."""
 
-SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
-    CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
-)
-"""The entered figure of line 53 (`schedule_p_spouse_net_income_entered_line_53`) with a negative
-one taken as 0, as line 275 of TP-1 never prints below zero. Not a line of the form."""
-
 SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_entered_line_53"
 )
@@ -3500,6 +3494,12 @@ SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
 as the caller gives it: the partner's net income Schedule 5 line 4 asks for
 (`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
 loss is allowed. Not a line of the form."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
+)
+"""The entered figure of line 53 (`schedule_p_spouse_net_income_entered_line_53`) with a negative
+one taken as 0, as line 275 of TP-1 never prints below zero. Not a line of the form."""
 
 SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_line_53"

@@ -1,12 +1,9 @@
 # Form ON428 (CRA 5006-C) line 75, printed above it: "If you had a spouse or common-law partner on
 # December 31, 2025, only the individual with the higher net income can claim the amounts on lines 75
 # and 76." Steps, none of them a line of the form (each reads another form's export as a record list):
-# core/record_total copies the filer's net income (`ca/t1_taxable_income.net_income`, line 23600 as T1
-# prints it, never below 0) and the partner's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`, as line 12
-# does). The guide (5006-PC) says "the spouse or common-law partner with the higher net income from line
-# 23600 of their return", and line 23600 is never printed below zero ("if negative, enter 0"), so the
-# partner's figure goes through core/sum_not_below_zero (blank passed on) before the comparison.
-# core/first_record_count reads the T1's checked "spouse or common-law partner on December 31" answer
+# core/record_total copies the filer's net income before its floor (`ca/t1_taxable_income.net_income_signed`,
+# as ON428-A line 6 does) and the partner's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`, as line 12
+# does). core/first_record_count reads the T1's checked "spouse or common-law partner on December 31" answer
 # (1 or 0, a blank read as 0). ca/count_by_conditions
 # (`ca-on/on428_line_75_partner_figure_needed_conditions`) gives 1 when that answer is 1 and the filer gives
 # children, else 0: only then is the partner's net income needed. core/choose_by_count gives the net income to
@@ -21,10 +18,10 @@ form:
   name: ca-on/on428_tax
 capabilities:
   - name: core/record_total
-    title: "Net income from line 23600 of your return"
+    title: "Net income from line 23600 of your return before its floor"
     unit: ca/cad
     consumes:
-      records: ca/t1_taxable_income.net_income
+      records: ca/t1_taxable_income.net_income_signed
     produces:
       output: ca-on/on428_line_75_net_income
   - name: core/record_total
@@ -37,16 +34,6 @@ capabilities:
         ca/spouse_net_income_line_4_if_spouse: pass_on
     produces:
       output: ca-on/on428_line_75_spouse_net_income
-  - name: core/sum_not_below_zero
-    unit: ca/cad
-    params:
-      rounding: ca-on/cent_rounding
-    consumes:
-      parts: [ca-on/on428_line_75_spouse_net_income]
-    blank:
-      ca-on/on428_line_75_spouse_net_income: pass_on
-    produces:
-      output: ca-on/on428_line_75_spouse_net_income_not_below_zero
   - name: core/first_record_count
     title: "Spouse or common-law partner on December 31"
     consumes:
@@ -70,7 +57,7 @@ capabilities:
     consumes:
       count: ca-on/on428_line_75_partner_figure_needed
       when_none: ca-on/on428_line_75_net_income
-      when_any: ca-on/on428_line_75_spouse_net_income_not_below_zero
+      when_any: ca-on/on428_line_75_spouse_net_income
     blank:
       when_any: compute
     produces:
