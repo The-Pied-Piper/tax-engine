@@ -109,9 +109,12 @@ def test_line_16_is_blank_when_no_dependant_net_income_is_given(
     assert line_16(take_home_service, None) is None
 
 
-def test_line_16_beside_a_line_13_amount_is_refused(take_home_service: TakeHomeService) -> None:
+@pytest.mark.parametrize("partner", ["17000", "0", "-100"])
+def test_line_16_beside_a_line_13_amount_is_refused(
+    take_home_service: TakeHomeService, partner: str
+) -> None:
     with pytest.raises(InputBelowBoundError, match="nt428_eligible_dependant_claim_allowed"):
-        line_16(take_home_service, "17000", partner="17000")
+        line_16(take_home_service, "17000", partner=partner)
 
 
 def test_line_16_of_nothing_beside_a_line_13_amount_is_allowed(
