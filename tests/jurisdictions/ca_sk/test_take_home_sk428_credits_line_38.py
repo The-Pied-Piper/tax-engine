@@ -117,6 +117,7 @@ def _part_files() -> Iterator[Path]:
     yield SK_PARTS / "sk428_credits_line_14.yaml"
     yield SK_PARTS / "sk428_credits_line_15.yaml"
     yield SK_PARTS / "sk428_credits_line_16.yaml"
+    yield SK_PARTS / "sk428_credits_line_16_claim_check.yaml"
     yield SK_PARTS / "sk428_credits_line_20.yaml"
     yield SK_PARTS / "sk428_credits_line_22.yaml"
     yield SK_PARTS / "sk428_credits_line_24.yaml"

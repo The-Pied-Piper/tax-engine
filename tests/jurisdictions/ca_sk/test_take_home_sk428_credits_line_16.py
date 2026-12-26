@@ -18,10 +18,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
 
 import pytest
-import yaml
 
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import InputBelowBoundError
@@ -41,6 +39,7 @@ LINES = (
     "sk428_credits_line_14.yaml",
     "sk428_credits_line_15.yaml",
     "sk428_credits_line_16.yaml",
+    "sk428_credits_line_16_claim_check.yaml",
     "sk428_credits_line_19.yaml",
     "sk428_credits_line_20.yaml",
 )
@@ -105,44 +104,3 @@ def test_one_amount_alone_is_credited(
     tmp_path: Path, dependant: str, partner: str | None, line_20: str
 ) -> None:
     assert s.value(_sheet(tmp_path, dependant, partner), LINE_20) == D(line_20)
-
-
-def test_the_claim_check_steps_follow_the_line_16_box() -> None:
-    part: Any = yaml.safe_load((s.SK_PARTS / "sk428_credits_line_16.yaml").read_text("utf-8"))
-
-    assert part["form"] == {"name": "ca-sk/sk428_credits"}
-    assert part["capabilities"][-3:] == [
-        {
-            "name": "ca/count_by_conditions",
-            "title": "Whether line 16 may be claimed beside line 13",
-            "params": {"conditions": "ca/schedule_5_line_30400_conditions"},
-            "consumes": {
-                "counts": [],
-                "amounts": [
-                    "ca-sk/sk428_spouse_amount_line_13",
-                    "ca-sk/sk428_eligible_dependant_amount_line_16",
-                ],
-            },
-            "blank": {"amounts": "0"},
-            "produces": {"output": "ca-sk/sk428_eligible_dependant_claim_allowed"},
-        },
-        {
-            "name": "core/count_at_least_figure",
-            "title": "Line 16 may be claimed beside line 13",
-            "params": {"minimum": "ca/schedule_5_line_30400_claim_allowed_minimum"},
-            "consumes": {"count": "ca-sk/sk428_eligible_dependant_claim_allowed"},
-            "produces": {"output": "ca-sk/sk428_eligible_dependant_claim_allowed_checked"},
-        },
-        {
-            "name": "core/times_count",
-            "title": "Amount for an eligible dependant allowed",
-            "unit": "ca/cad",
-            "params": {"rounding": "ca-sk/cent_rounding"},
-            "consumes": {
-                "amount": "ca-sk/sk428_eligible_dependant_amount_line_16",
-                "count": "ca-sk/sk428_eligible_dependant_claim_allowed_checked",
-            },
-            "blank": {"amount": "pass_on"},
-            "produces": {"output": "ca-sk/sk428_eligible_dependant_amount_allowed"},
-        },
-    ]

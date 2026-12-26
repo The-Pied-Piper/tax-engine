@@ -4,18 +4,9 @@
 # negative, enter 0)", then core/lesser_of against the printed maximum (`ca-sk/eligible_dependant_amount_maximum`, a
 # dataset figure core/credit_amount produces as an artifact first so the line can read it). A blank
 # line 15 (no dependant net income) is no claim, so both steps pass the blank on and line 16 is
-# blank. The line's reference is on the final box step only. The amount is not claimed together with
-# line 13 (the spouse amount). Guide 5008-PC, line 58160: "You can claim this amount if the rules are
-# met for claiming the amount on line 30400 of your return and your dependant's net income [...] is
-# less than $21,440", and line 58120 the same for line 30300. Federal Schedule 5 line 30400 ("If you
-# did not claim an amount on line 30300 of your return") allows the dependant amount only where the
-# spouse amount is not claimed, but compares the federal amounts, which are both 0 where the
-# partner's net income is between the federal basic personal amount and line 11, so this form applies
-# that rule to its own two. The three steps after the box are Schedule 5's claim check
-# (`ca/schedule_5_line_30400_claim_check`) over lines 13 and 16, each read as 0 where blank, using its
-# datasets: a count of 0 when an amount is claimed on both lines, a refusal of that count, then line
-# 16 times the checked count of 1 (blank stays blank). Line 20 reads that amount. None of these three
-# steps is a line of the form.
+# blank. The line's reference is on the final step only. The amount is not claimed together with
+# line 13 (the spouse amount): the claim check beside this part
+# (`sk428_credits_line_16_claim_check.yaml`) refuses a return that claims both.
 form:
   name: ca-sk/sk428_credits
 capabilities:
@@ -48,36 +39,3 @@ capabilities:
       amounts: pass_on
     produces:
       output: ca-sk/sk428_eligible_dependant_amount_line_16
-  - name: ca/count_by_conditions
-    title: "Whether line 16 may be claimed beside line 13"
-    params:
-      conditions: ca/schedule_5_line_30400_conditions
-    consumes:
-      counts: []
-      amounts:
-        - ca-sk/sk428_spouse_amount_line_13
-        - ca-sk/sk428_eligible_dependant_amount_line_16
-    blank:
-      amounts: "0"
-    produces:
-      output: ca-sk/sk428_eligible_dependant_claim_allowed
-  - name: core/count_at_least_figure
-    title: "Line 16 may be claimed beside line 13"
-    params:
-      minimum: ca/schedule_5_line_30400_claim_allowed_minimum
-    consumes:
-      count: ca-sk/sk428_eligible_dependant_claim_allowed
-    produces:
-      output: ca-sk/sk428_eligible_dependant_claim_allowed_checked
-  - name: core/times_count
-    title: "Amount for an eligible dependant allowed"
-    unit: ca/cad
-    params:
-      rounding: ca-sk/cent_rounding
-    consumes:
-      amount: ca-sk/sk428_eligible_dependant_amount_line_16
-      count: ca-sk/sk428_eligible_dependant_claim_allowed_checked
-    blank:
-      amount: pass_on
-    produces:
-      output: ca-sk/sk428_eligible_dependant_amount_allowed
