@@ -4,7 +4,7 @@ Form text (Form SK428, CRA 5008-c-25e.txt): "Line 20: Add lines 9, 10, 13, and 1
 10 and 19 (age amount and senior supplementary amount) are 0.00 unless the filer gives a year of
 birth of 1960 or earlier, and 13 and 16 (the spouse or common-law partner amount and the
 amount for an eligible dependant) are blank without a partner or dependant net income and read as
-0, and 17 and 18 are not built, so for a salary-only filer only
+0, and 18 is 0.00 without a count of children, and 17 is not built, so for a salary-only filer only
 line 9, the basic personal amount (19,491.00), contributes, at every salary. The form prints no
 label for line 20, so the step has no title.
 
@@ -97,6 +97,9 @@ PARTS = [
             "sk428_credits_line_14.yaml",
             "sk428_credits_line_15.yaml",
             "sk428_credits_line_16.yaml",
+            "sk428_credits_line_18_input.yaml",
+            "sk428_credits_line_18_amount.yaml",
+            "sk428_credits_line_18.yaml",
             "sk428_credits_line_19.yaml",
         )
     ),
@@ -164,7 +167,7 @@ def _step() -> dict[str, Any]:
     return step
 
 
-def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_16_and_19() -> None:
+def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_16_18_and_19() -> None:
     assert _step() == {
         "name": "core/sum",
         "reference": "20",
@@ -176,6 +179,7 @@ def test_the_part_is_one_untitled_sum_step_over_lines_9_10_13_16_and_19() -> Non
                 "ca-sk/sk428_age_amount_line_10",
                 "ca-sk/sk428_spouse_amount_line_13",
                 "ca-sk/sk428_eligible_dependant_amount_line_16",
+                "ca-sk/sk428_dependent_children_amount_line_18",
                 "ca-sk/sk428_senior_supplementary_amount_line_19",
             ]
         },

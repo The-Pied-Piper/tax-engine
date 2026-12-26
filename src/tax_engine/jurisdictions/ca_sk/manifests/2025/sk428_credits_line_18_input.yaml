@@ -1,0 +1,21 @@
+# SK428 (2025) line 18's input, the number of dependent children. Form SK428 (CRA 5008-C): "Line 18
+# and line 58210: Amount for dependent children born in 2007 or later (complete the chart on the
+# last page) Number of children Line 58209 multiplied by $7,704 =". The line has two boxes: the
+# number (box A, the input here) and the multiplied result (box B, the step in
+# sk428_credits_line_18.yaml). The form does not name them; "box A" and "box B" are the owner's
+# naming, as on NS428 line 75. A salary-only caller has none, so a request that leaves the line out
+# is read as 0 (the input's own default), and the step multiplies it. The filer gives the count the
+# form asks for; the engine does not subtract a child claimed on line 14 to 16 (ticket decision, as
+# NS428 line 75: the question to the filer says "not a child you claim as your eligible dependant").
+# The 2026 government page adds the criteria for a child: 18 or younger on 31 December 2026, lived
+# with the filer on 31 December, not claimed as an equivalent-to-spouse by anyone. They belong to the
+# filer's answer, not to a step, and are not modelled.
+form:
+  name: ca-sk/sk428_credits
+inputs:
+  - name: ca-sk/sk428_dependent_children_number_line_18
+    title: "Number of children"
+    reference: "18 box A"
+    required: false
+    default: "0"
+    basis: 'Amount for dependent children born in 2007 or later. Line 18: Number of children Line 58209'

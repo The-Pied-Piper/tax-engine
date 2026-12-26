@@ -1,0 +1,8 @@
+# Form SK428 line 18 and line 58210 (CRA 5008-C), the amount for each dependent child born in 2007 or later, 2025 tax year: "Number of children Line 58209 multiplied by $7,704 =". The printed $7,704 is the amount for each child counted in the box above it, claimed whole, so it takes the credit kind. Line 18 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/dependent_children_amount_line_18
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "7704"
