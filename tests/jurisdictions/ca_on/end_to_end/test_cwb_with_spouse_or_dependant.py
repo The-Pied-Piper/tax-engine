@@ -25,6 +25,7 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_BENEFIT_LINE_28,
+    CWB_ELIGIBLE_DEPENDANT_LINE_38100,
     CWB_ELIGIBLE_SPOUSE_LINE_38101,
     CWB_MAXIMUM,
     CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30,
@@ -243,6 +244,28 @@ def test_a_filer_under_19_resides_with_a_partner_only_if_not_separate_or_decease
     (sheet,) = worksheets["ca/schedule_6"]
 
     assert (sheet.get(CWB_BENEFIT_LINE_28).value > 0) is benefit
+
+
+def test_a_filer_under_19_whose_line_38100_answer_is_no_has_no_child_they_resided_with() -> None:
+    # A parent answer of yes does not pass an under-19 filer when line 38100 says they have no
+    # eligible dependant (a child under 19 who lived with them).
+    def benefit(line_38100: int | None) -> Decimal:
+        artifacts: list[Artifact[Any]] = [
+            Artifact(EMPLOYMENT_INCOME, D("10000")),
+            Artifact(BIRTH_YEAR, 2009),
+            Artifact(PARENT_OF_A_CHILD, 1),
+        ]
+        if line_38100 is not None:
+            artifacts.append(Artifact(CWB_ELIGIBLE_DEPENDANT_LINE_38100, line_38100))
+        worksheets = build_tax_computation().compute(
+            TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
+        )
+        (sheet,) = worksheets["ca/schedule_6"]
+        return sheet.get(CWB_BENEFIT_LINE_28).value
+
+    assert benefit(None) > 0
+    assert benefit(1) > 0
+    assert benefit(0) == 0
 
 
 def test_a_filer_under_19_whose_partner_died_after_june_30_without_cohabiting_gets_nothing() -> (

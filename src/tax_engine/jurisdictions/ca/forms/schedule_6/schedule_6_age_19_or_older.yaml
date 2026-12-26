@@ -2,8 +2,10 @@
 # years of age or older, or you resided with your spouse or common-law partner or your child". Schedule 6
 # works the test out itself, not from the shared `ca/age_19_or_older` flag (which BC479 and MB479 read, and
 # which passes a filer under 19 on a spouse answer alone). A filer under 19 passes only by residing with a
-# partner (schedule_6_resided_with_partner.yaml) or a parent answer of yes (wider than "resided with your
-# child"). The checked year of birth is read from the T1 form's export; a blank year passes on and is read
+# partner (schedule_6_resided_with_partner.yaml) or an eligible dependant
+# (schedule_6_eligible_dependant.yaml, a child under 19 who lived with the filer, line 38100; an under-19
+# filer's child can only be under 19, so it is the form's "resided with your child"). The checked year of birth is read from the T1 form's export; a blank
+# year passes on and is read
 # as 1 by line 21, so a request that leaves the year out keeps the benefit. Not a line of the form.
 form:
   name: ca/schedule_6
@@ -25,7 +27,7 @@ capabilities:
       counts:
         - ca/cwb_birth_year
         - ca/cwb_resided_with_partner
-        - ca/cwb_parent_of_a_child
+        - ca/cwb_eligible_dependant
       amounts: []
     blank:
       counts: pass_on
