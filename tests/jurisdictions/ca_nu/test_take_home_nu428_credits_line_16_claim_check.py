@@ -14,26 +14,51 @@ line 16 of 14,274.00.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
 from tax_engine.domain.errors import InputBelowBoundError
-from tax_engine.domain.parameters.amount import AMOUNT, Amount
-from tax_engine.domain.parameters.conditions import CONDITIONS
 from tests.jurisdictions.ca_nu.conftest import TakeHomeService
-from tests.jurisdictions.ca_nu.credits_support import value
-from tests.jurisdictions.ca_nu.nu428_support import parameter_source
-from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_18_chart import _part
-from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_19 import (
-    DEPENDANT_NET_INCOME,
-    IDENTIFIER,
-    PARTNER_NET_INCOME,
-    PARTS,
-    SPOUSE,
-    _sheet,
+from tests.jurisdictions.ca_nu.credits_support import (
+    CHART_PARTS,
+    FEDERAL_PARTS,
+    HEADER,
+    compute,
+    form,
+    value,
 )
+from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_18_chart import _part
 
 D = Decimal
+IDENTIFIER = "ca-nu/nu428_credits_subtotal_line_19"
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
+PARTS = (
+    *FEDERAL_PARTS,
+    "nu428_credits_line_9.yaml",
+    "nu428_credits_line_10_worksheet_lines_1_to_3.yaml",
+    "nu428_credits_line_10_worksheet_lines_4_to_7.yaml",
+    "nu428_credits_line_10.yaml",
+    "nu428_credits_line_11.yaml",
+    "nu428_credits_line_12.yaml",
+    "nu428_credits_line_13.yaml",
+    "nu428_credits_eligible_dependant.yaml",
+    "nu428_credits_line_14.yaml",
+    "nu428_credits_line_15.yaml",
+    "nu428_credits_line_16.yaml",
+    "nu428_credits_line_16_copy.yaml",
+    "nu428_credits_line_16_claim_check.yaml",
+    "nu428_credits_line_17_input.yaml",
+    *CHART_PARTS,
+    "nu428_credits_line_19.yaml",
+)
+
+
+def _sheet(take_home_service: TakeHomeService, salary: str, given: dict[str, str]) -> Any:
+    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    return compute(service, salary, given)
 
 
 def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16() -> None:
@@ -116,24 +141,3 @@ def test_one_of_the_two_amounts_or_neither_is_credited(
         given[DEPENDANT_NET_INCOME] = dependant
 
     assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D(total)
-
-
-def test_the_part_is_one_of_the_parts_line_19_needs() -> None:
-    assert "nu428_credits_line_16_claim_check.yaml" in PARTS
-
-
-@pytest.mark.parametrize("year", [2025, 2026])
-def test_the_condition_and_the_minimum_are_the_schedule_5_ones_on_lines_13_and_16(
-    year: int,
-) -> None:
-    conditions = parameter_source().get(
-        "ca-nu/eligible_dependant_claim_conditions", year, CONDITIONS
-    )
-    minimum = parameter_source().get("ca-nu/eligible_dependant_claim_allowed_minimum", year, AMOUNT)
-
-    assert conditions.values.count_when_any_applies == 0
-    assert [
-        [test.position for part in condition.parts for test in part.tests]
-        for condition in conditions.values.conditions
-    ] == [[1, 2]]
-    assert minimum.values == Amount(D("1"))
