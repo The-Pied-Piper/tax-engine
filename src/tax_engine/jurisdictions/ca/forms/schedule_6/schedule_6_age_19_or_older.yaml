@@ -4,7 +4,8 @@
 # which passes a filer under 19 on a spouse answer alone). A filer under 19 passes only by residing with a
 # partner (schedule_6_resided_with_partner.yaml) or an eligible dependant
 # (schedule_6_eligible_dependant.yaml, a child under 19 who lived with the filer, line 38100; an under-19
-# filer's child can only be under 19, so it is the form's "resided with your child"). The checked year of birth is read from the T1 form's export; a blank year passes on and is read
+# filer's child can only be under 19, so it is the form's "resided with your child"). The checked year of birth is read from the T1 form's export; a blank
+# year passes on and is read
 # as 1 by line 21, so a request that leaves the year out keeps the benefit. Not a line of the form.
 form:
   name: ca/schedule_6
