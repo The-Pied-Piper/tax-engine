@@ -42,11 +42,13 @@ class TakeHomeService(Protocol):
 
 
 def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
-    """Schedule B line 12, Schedule K line 37, Schedule P line 53, the solidarity credit's family
-    income and the shared Schedule 6 line 7 (column 2) read the partner's net income that Schedule 5
-    owns, so a test that composes any of them gets the real Schedule 5 import, as the Quebec
-    manifest has it, and the real Quebec parts that give its line 1 the basic personal amount (the
-    Step 3 and Step 4 chain to line 23600 and the form that works out line 30000)."""
+    """The shared Schedule 6 line 7 (column 2) reads the partner's net income that Schedule 5 owns,
+    so a test that composes it gets the real Schedule 5 import, as the Quebec manifest has it. So
+    does a test of Schedule B line 12, Schedule K line 37, Schedule P line 53 or the solidarity
+    credit's family income: they read the spouse's line 275, not Schedule 5, but the requests of
+    those tests also give the partner's line 4 with the spouse answer, which Schedule 5 declares.
+    It gets the real Quebec parts that give its line 1 the basic personal amount (the Step 3 and
+    Step 4 chain to line 23600 and the form that works out line 30000)."""
     from tests.jurisdictions.ca_qc.basic_personal_amount_support import STEP_3_PARTS, STEP_4_PARTS
     from tests.jurisdictions.ca_qc.support import real_import
 

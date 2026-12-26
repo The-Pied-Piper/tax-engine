@@ -11,6 +11,7 @@ form:
 inputs:
   - name: ca-qc/spouse_net_income_line_275
     title: "Amount from line 275 of your spouse's return"
+    reference: "12"
     unit: ca/cad
     required: false
     default: null
