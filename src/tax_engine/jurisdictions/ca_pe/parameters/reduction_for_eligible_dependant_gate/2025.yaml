@@ -1,0 +1,15 @@
+# Reduction for an eligible dependant claimed on line 58160 gate, 2025 tax year (Form PE428 line 79 and
+# line 63410): "Reduction for an eligible dependant claimed on line 58160 Claim $350". The form prints
+# no table; the rows are a switch that gives the printed $350 only where the base is above 0: PE428
+# line 16 (line 58160), the amount for an eligible dependant. A base of 0.00 gives 0 and a base of one
+# cent or more gives 350, the figure the form prints. A base exactly at a row's `over` is in the lower
+# band, so the second row starts above 0.005.
+family: ca-pe/reduction_for_eligible_dependant_gate
+tax_year: 2025
+kind: amount_by_band
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rows:
+  - {over: "0", amount: "0"}
+  - {over: "0.005", amount: "350"}
