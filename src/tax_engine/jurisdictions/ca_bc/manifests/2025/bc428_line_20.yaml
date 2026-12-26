@@ -5,6 +5,10 @@
 # core/credit_amount produces as an artifact first so the line can read it). A blank line 19 (no
 # partner net income) is no claim, so both steps pass the blank on and line 20 is blank; line 25
 # reads a blank line 20 as 0. The line's reference is on the final step only.
+# The net income is the figure of line 23600 of their return, which T1 never prints below zero
+# ("if negative, enter 0"), so the first step reads a negative figure as 0
+# (core/sum_not_below_zero, blank passed on) and the subtraction takes that. The figure itself
+# stays signed for the lines that print a negative one in brackets.
 form:
   name: ca-bc/bc428
 capabilities:
@@ -14,13 +18,23 @@ capabilities:
       amount: ca-bc/spouse_amount_maximum
     produces:
       output: ca-bc/spouse_amount_maximum
+  - name: core/sum_not_below_zero
+    unit: ca/cad
+    params:
+      rounding: ca-bc/cent_rounding
+    consumes:
+      parts: [ca-bc/bc428_spouse_net_income_line_19]
+    blank:
+      ca-bc/bc428_spouse_net_income_line_19: pass_on
+    produces:
+      output: ca-bc/bc428_spouse_net_income_line_19_not_below_zero
   - name: core/subtract_not_below_zero
     unit: ca/cad
     params:
       rounding: ca-bc/cent_rounding
     consumes:
       amount: ca-bc/spouse_amount_base
-      less: ca-bc/bc428_spouse_net_income_line_19
+      less: ca-bc/bc428_spouse_net_income_line_19_not_below_zero
     blank:
       less: pass_on
     produces:

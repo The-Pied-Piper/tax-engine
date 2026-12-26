@@ -24,7 +24,12 @@ AMOUNT = "ca-ns/low_income_reduction_spouse"
 
 
 @pytest.mark.parametrize(
-    ("given", "line_72"), [({ANSWER: "1"}, "300.00"), ({ANSWER: "0"}, "0.00"), ({}, "0.00")]
+    ("given", "line_72"),
+    [
+        ({ANSWER: "1", "ca/spouse_net_income_line_4": "0"}, "300.00"),
+        ({ANSWER: "0"}, "0.00"),
+        ({}, "0.00"),
+    ],
 )
 def test_line_72_is_300_with_a_partner_and_0_without(
     tmp_path: Path, given: dict[str, str], line_72: str
