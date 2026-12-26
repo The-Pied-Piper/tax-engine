@@ -48,13 +48,26 @@ EXPECTED: dict[str, Any] = {
         },
         {
             "text": (
+                "On December 31, 2025, you were confined to a prison or a similar institution "
+                "for a total of more than six months during 2025"
+            ),
+            "parts": [
+                {
+                    "tests": [
+                        {"reads": "count", "position": "2", "relation": "equal_to", "than": "1"}
+                    ]
+                }
+            ],
+        },
+        {
+            "text": (
                 "You cannot claim the low-income tax reduction under the age, spouse and parent "
                 "conditions"
             ),
             "parts": [
                 {
                     "tests": [
-                        {"reads": "count", "position": "2", "relation": "equal_to", "than": "0"}
+                        {"reads": "count", "position": "3", "relation": "equal_to", "than": "0"}
                     ]
                 }
             ],

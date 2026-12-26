@@ -1,11 +1,13 @@
-"""NS428 (2025) lines 65 to 85's optional yes or no input, as the Nova Scotia take-home manifest
+"""NS428 (2025) lines 65 to 85's optional yes or no inputs, as the Nova Scotia take-home manifest
 part declares it.
 
 Nova Scotia guide 5003-PC (Nova Scotia low-income tax reduction): "If you had a spouse or
 common-law partner on December 31, 2025, you and your spouse or common-law partner need to decide
-who will claim the low-income tax reduction". One input, the filer's answer: 1 for yes (the
-partner is claiming it), 0 or blank for no. A request that leaves it out is read as blank, and the
-age-gate steps read that blank as 0 (the part's own test pins them). Above 1 is refused there too.
+who will claim the low-income tax reduction", and "You cannot claim the tax reduction if, on
+December 31, 2025, you were confined to a prison or a similar institution for a total of more than
+six months during 2025". Two inputs, the filer's answers: 1 for yes, 0 or blank for no. A request
+that leaves one out is read as blank, and the age-gate steps read that blank as 0 (the part's own
+test pins them). Above 1 is refused there too.
 
 The real part is loaded under a test-local header over the Nova Scotia package list of `support.py`.
 """
@@ -16,6 +18,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_ns
@@ -41,9 +44,14 @@ outputs: []
 capabilities: []
 """
 IDENTIFIER = "ca-ns/ns428_spouse_claiming_reduction"
+PRISON = "ca-ns/ns428_confined_to_institution_line_78"
 BASIS = (
     "If you had a spouse or common-law partner on December 31, 2025, you and your spouse or "
     "common-law partner need to decide who will claim the low-income tax reduction"
+)
+PRISON_BASIS = (
+    "You cannot claim the tax reduction if, on December 31, 2025, you were confined to a prison "
+    "or a similar institution for a total of more than six months during 2025"
 )
 
 
@@ -53,7 +61,7 @@ def _manifest(tmp_path: Path) -> Manifest:
     (folder / "header.yaml").write_text(HEADER)
     shutil.copy(PART, folder / PART.name)
     form = {
-        "form": {"name": "ca-ns/ns428", "required": True, "exports": [IDENTIFIER]},
+        "form": {"name": "ca-ns/ns428", "required": True, "exports": [IDENTIFIER, PRISON]},
         "capabilities": [],
     }
     (folder / "form.yaml").write_text(yaml.safe_dump(form), encoding="utf-8")
@@ -63,7 +71,7 @@ def _manifest(tmp_path: Path) -> Manifest:
     return source.load(folder)
 
 
-def test_the_part_declares_only_the_one_optional_answer_as_printed() -> None:
+def test_the_part_declares_only_the_two_optional_answers_as_printed() -> None:
     part: dict[str, Any] = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
@@ -79,15 +87,27 @@ def test_the_part_declares_only_the_one_optional_answer_as_printed() -> None:
             "required": False,
             "default": None,
             "basis": BASIS,
-        }
+        },
+        {
+            "name": PRISON,
+            "title": (
+                "On December 31, you were confined to a prison or a similar institution for a "
+                "total of more than six months during the year (1 for yes, 0 for no)"
+            ),
+            "reference": "65 to 85",
+            "required": False,
+            "default": None,
+            "basis": PRISON_BASIS,
+        },
     ]
 
 
-def test_the_answer_is_a_registered_non_negative_count_left_blank_by_default(
-    tmp_path: Path,
+@pytest.mark.parametrize("identifier", [IDENTIFIER, PRISON])
+def test_each_answer_is_a_registered_non_negative_count_left_blank_by_default(
+    tmp_path: Path, identifier: str
 ) -> None:
-    kind = nova_scotia_kinds().kind(IDENTIFIER)
-    declaration = input_named(_manifest(tmp_path), IDENTIFIER)
+    kind = nova_scotia_kinds().kind(identifier)
+    declaration = input_named(_manifest(tmp_path), identifier)
     default = declaration.default_artifact(kind)
 
     assert isinstance(kind, CountKind)
