@@ -1,7 +1,7 @@
 """Schedule 6 (5000-S6, 2025) opening condition "You were, at the end of the year, 19 years of
-age or older, or you resided with your spouse or common-law partner or your child", as the real manifest
-parts wire it: `schedule_6_resided_with_partner.yaml` and `schedule_6_age_19_or_older.yaml`, loaded
-from the package. The behaviour is tested end to end in
+age or older, or you resided with your spouse or common-law partner or your child", as the real
+manifest parts wire it: `schedule_6_resided_with_partner.yaml` and
+`schedule_6_age_19_or_older.yaml`, loaded from the package. The behaviour is tested end to end in
 `end_to_end/test_cwb_with_spouse_or_dependant.py` and through line 21 in
 `test_take_home_schedule_6_line_21.py`.
 """
