@@ -76,6 +76,8 @@ PARTS = (
     "schedule_6_line_18.yaml",
     "schedule_6_line_20.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_resided_with_partner.yaml",
+    "schedule_6_age_19_or_older.yaml",
     "schedule_6_line_21.yaml",
     "schedule_6_line_22.yaml",
     "schedule_6_line_24.yaml",

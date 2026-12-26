@@ -50,6 +50,8 @@ PARTS = (
     "schedule_6_eligible_spouse_conditions.yaml",
     "schedule_6_eligible_spouse.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_resided_with_partner.yaml",
+    "schedule_6_age_19_or_older.yaml",
     "schedule_6_line_21.yaml",
 )
 
@@ -96,17 +98,12 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     assert value.as_tuple().exponent == -2
 
 
-def test_the_part_reads_the_flag_claims_both_figures_chooses_one_and_multiplies_by_the_flag() -> (
-    None
-):
+def test_the_part_claims_both_figures_chooses_one_and_multiplies_by_the_age_test() -> None:
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    flag, claim, family_claim, choice, line = part["capabilities"]
-    assert flag["name"] == "core/first_record_count"
-    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
-    assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
+    claim, family_claim, choice, line = part["capabilities"]
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca/cwb_maximum"}
     assert claim["produces"] == {"output": "ca/cwb_maximum_claim"}
