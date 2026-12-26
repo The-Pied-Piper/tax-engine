@@ -374,10 +374,10 @@ NB428_UCCB_RDSP_REPAYMENTS_LINE_71 = AmountKind.declare(
 repayments added."""
 
 NB428_FAMILY_INCOME_LINE_72 = AmountKind.declare(
-    CATALOG, "nb428_family_income_line_72", non_negative=True
+    CATALOG, "nb428_family_income_line_72", non_negative=False
 )
 """NB428 line 72 "Line 70 plus line 71", column 1: the net income plus the UCCB and RDSP
-repayments."""
+repayments. Signed, as line 70 is; line 74 is where the form floors it."""
 
 NB428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
     CATALOG, "nb428_uccb_repayment_line_21300_column_2", non_negative=True

@@ -188,6 +188,13 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
         {"ca/uccb_income": "200", "ca/rdsp_income": "300"},
         {"ca-nb/nb428_family_income_line_72": "20335.00"},
     ),
+    # A social benefits repayment of 30,000 against a salary of 20,000: line 70 is -10,165.00 and
+    # line 72 adds line 71 (0) to it with no floor (line 74 is where the form floors).
+    (
+        "20000",
+        {"ca/social_benefits_repayment": "30000.00"},
+        {"ca-nb/nb428_family_income_line_72": "-10165.00"},
+    ),
 ]
 
 
@@ -207,11 +214,11 @@ def _part() -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("identifier", ("ca-nb/nb428_family_income_line_72",))
-def test_the_kind_is_a_registered_non_negative_amount_kind(identifier: str) -> None:
+def test_the_kind_is_a_registered_signed_amount_kind(identifier: str) -> None:
     kind = new_brunswick_kinds().kind(identifier)
 
     assert isinstance(kind, AmountKind)
-    assert non_negative(kind)
+    assert not non_negative(kind)
 
 
 def test_the_part_names_the_form_and_has_its_steps() -> None:
