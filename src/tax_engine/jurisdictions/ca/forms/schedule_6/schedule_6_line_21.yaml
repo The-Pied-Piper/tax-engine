@@ -45,6 +45,7 @@ capabilities:
         - ca/cwb_spouse_or_common_law_partner
         - ca/cwb_partner_died_on_or_before_june_30_checked
         - ca/cwb_partner_separate_and_apart_90_days_checked
+        - ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked
       amounts: []
     produces:
       output: ca/cwb_resided_with_partner

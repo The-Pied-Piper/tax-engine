@@ -535,8 +535,8 @@ CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner"
 (`ca/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
 (`ca/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
 apart for 90 days or more including December 31
-(`ca/cwb_partner_separate_and_apart_90_days_checked`), else 0, never blank. Not a line of the
-form."""
+(`ca/cwb_partner_separate_and_apart_90_days_checked`) and not a partner who died after June 30
+without the filer cohabiting on the date of death, else 0, never blank. Not a line of the form."""
 
 CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 """Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter $2,813. If not,

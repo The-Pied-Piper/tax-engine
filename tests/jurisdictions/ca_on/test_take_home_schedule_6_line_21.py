@@ -113,6 +113,7 @@ def test_the_part_reads_the_year_works_out_the_age_test_claims_both_figures_and_
         "ca/cwb_spouse_or_common_law_partner",
         "ca/cwb_partner_died_on_or_before_june_30_checked",
         "ca/cwb_partner_separate_and_apart_90_days_checked",
+        "ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked",
     ]
     assert resided["produces"] == {"output": "ca/cwb_resided_with_partner"}
     assert flag["name"] == "ca/count_by_conditions"

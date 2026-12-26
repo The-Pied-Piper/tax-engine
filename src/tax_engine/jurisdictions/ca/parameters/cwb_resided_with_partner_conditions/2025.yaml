@@ -1,4 +1,4 @@
-# Schedule 6 (5000-S6, 2025 tax year) opening condition "you resided with your spouse or common-law partner": a partner you lived separate and apart from because of a breakdown in the relationship for 90 days or more that include December 31, or who died on or before June 30, is not someone you resided with ("You are considered to have had a cohabiting spouse or common-law partner, on December 31, 2025, if you had not been living separate and apart because of a breakdown in your marriage or common-law partnership for a period of at least 90 days, that includes December 31, 2025"; "if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death"). Three conditions, any of which gives 0: no spouse or common-law partner (position 1 is 0), the partner died on or before June 30 (position 2 is 1), or the partner was separate and apart for 90 days or more including December 31 (position 3 is 1); else 1. The result is a count, so there is no rounding.
+# Schedule 6 (5000-S6, 2025 tax year) opening condition "you resided with your spouse or common-law partner": a partner you lived separate and apart from because of a breakdown in the relationship for 90 days or more that include December 31, or who died on or before June 30, is not someone you resided with ("You are considered to have had a cohabiting spouse or common-law partner, on December 31, 2025, if you had not been living separate and apart because of a breakdown in your marriage or common-law partnership for a period of at least 90 days, that includes December 31, 2025"; "if they died after June 30, 2025, they were your cohabiting spouse or common-law partner on the date of death"). Four conditions, any of which gives 0: no spouse or common-law partner (position 1 is 0), the partner died on or before June 30 (position 2 is 1), the partner was separate and apart for 90 days or more including December 31 (position 3 is 1), or the partner died after June 30 and the filer was not their cohabiting partner on the date of death (position 4 is 1); else 1. The result is a count, so there is no rounding.
 family: ca/cwb_resided_with_partner_conditions
 tax_year: 2025
 kind: conditions
@@ -19,3 +19,7 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "3", relation: equal_to, than: "1"}
+  - text: Died after June 30 and not cohabiting on the date of death
+    parts:
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
