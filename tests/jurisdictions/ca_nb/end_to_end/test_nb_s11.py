@@ -221,6 +221,7 @@ def test_nothing_transferred_is_not_refused_when_both_answers_are_yes() -> None:
     ]
 
 
-def test_an_answer_above_1_is_refused() -> None:
+@pytest.mark.parametrize("answers", [("2", None), (None, "2")])
+def test_an_answer_above_1_is_refused(answers: tuple[str | None, str | None]) -> None:
     with pytest.raises(InputAboveBoundError):
-        _back("90000", "8000", "2000", ("2", None))
+        _back("90000", "8000", "2000", answers)

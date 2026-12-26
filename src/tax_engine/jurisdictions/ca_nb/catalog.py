@@ -361,7 +361,7 @@ NB_S11_SPOUSE_CLAIMS_YOU_LINE_17 = CountKind.declare(
     CATALOG, "nb_s11_spouse_claims_you_line_17", non_negative=True
 )
 """Schedule NB(S11) back, Note: the answer, 1 for yes and 0 for no, that the filer's spouse or
-common- law partner is claiming an amount for them on line 58120 or line 58640 of their Form
+common-law partner is claiming an amount for them on line 58120 or line 58640 of their Form
 NB428. The engine computes one return, so it is a caller input, read as 0 when left out. Not a
 line of the form."""
 
