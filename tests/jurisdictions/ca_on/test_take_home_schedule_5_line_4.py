@@ -37,7 +37,7 @@ def test_the_part_declares_the_spouse_answer_and_the_gated_line_4() -> None:
                 "amount": "ca/spouse_net_income_line_4",
                 "count": "ca/schedule_5_spouse_or_common_law_partner",
             },
-            "blank": {"amount": "pass_on"},
+            "blank": {"amount": "compute"},
             "produces": {"output": "ca/spouse_net_income_line_4_if_spouse"},
         },
     ]

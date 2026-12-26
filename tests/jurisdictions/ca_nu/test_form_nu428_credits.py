@@ -26,6 +26,7 @@ from tests.jurisdictions.ca_nu.credits_support import (
     CHART_PARTS,
     FEDERAL_PARTS,
     HEADER,
+    NU428_S2_PARTS,
     compute,
     value,
 )
@@ -72,7 +73,8 @@ LINE_PARTS = (
     "nu428_credits_line_33.yaml",
     "nu428_credits_line_34_input.yaml",
     "nu428_credits_line_35_input.yaml",
-    "nu428_credits_line_36_input.yaml",
+    "nu428_credits_line_36.yaml",
+    *NU428_S2_PARTS,
     "nu428_credits_line_37.yaml",
     "nu428_credits_line_38.yaml",
     "nu428_credits_line_39.yaml",

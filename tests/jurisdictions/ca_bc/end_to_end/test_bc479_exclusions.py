@@ -50,7 +50,10 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_RENTERS_MONTHS_LINE_37
 from tax_engine.registrations import artifact_kinds
 
@@ -105,6 +108,7 @@ def _bc479(year: int, *answers: tuple[str, int], income: str = "10000") -> Works
         Artifact(EMPLOYMENT_INCOME, D(income)),
         Artifact(BIRTH_YEAR, 1980),
         Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
         Artifact(BC479_RENTERS_MONTHS_LINE_37, 12),
         *(Artifact(artifact_kinds().kind(name), value) for name, value in answers),
     )

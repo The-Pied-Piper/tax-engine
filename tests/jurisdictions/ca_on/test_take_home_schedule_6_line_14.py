@@ -106,8 +106,8 @@ def _line_14(
 @pytest.mark.parametrize(
     ("salary", "working", "net", "expected"),
     [
-        # No partner figures: the partner's working income is 0, so column 2 is 0.
-        ("20000", None, None, "0.00"),
+        # No partner working income: it is 0, so column 2 is 0 (the net income is given as 0).
+        ("20000", None, "0", "0.00"),
         # You earn more: the lesser of the partner's line 5 and line 12 (column 2).
         ("20000", "15000", "14000", "14000.00"),
         # The partner earns more: the lesser of your line 5 and line 12 (column 1), 14,885.00.
