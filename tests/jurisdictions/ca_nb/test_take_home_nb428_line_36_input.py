@@ -24,16 +24,23 @@ import yaml
 
 import tax_engine.jurisdictions.ca_nb
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
+from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import SubCentAmountError
+from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
+from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_nb.catalog import (
     NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36,
 )
 from tests.jurisdictions.ca_nb.support import (
+    new_brunswick_capabilities,
     new_brunswick_kinds,
     new_brunswick_packages,
+    new_brunswick_parameter_parsers,
     new_brunswick_units,
 )
 from tests.kinds import non_negative
@@ -88,11 +95,31 @@ def test_a_request_that_leaves_out_line_36_is_read_as_blank(tmp_path: Path) -> N
 
 @pytest.mark.parametrize("figure", ["1000.005", "250.254"])
 def test_a_figure_with_a_fraction_of_a_cent_is_refused(tmp_path: Path, figure: str) -> None:
-    declaration = input_named(_manifest(tmp_path), IDENTIFIER)
+    folder = tmp_path / "manifests" / "2025"
+    folder.mkdir(parents=True)
+    (folder / "00_header.yaml").write_text(HEADER)
+    (folder / "01_form.yaml").write_text(
+        f"form:\n  name: ca-nb/nb428\n  required: true\n  exports:\n    - {IDENTIFIER}\n"
+        "capabilities: []\n"
+    )
+    shutil.copy(PART, folder / f"02_{PART.name}")
+    service = TaxComputationService(
+        YamlJurisdictionSource(
+            {**new_brunswick_packages().roots(), Namespace("ca-nb"): tmp_path},
+            new_brunswick_kinds(),
+            new_brunswick_units(),
+        ),
+        YamlParameterSource(
+            new_brunswick_packages().roots(),
+            new_brunswick_parameter_parsers(),
+            new_brunswick_units(),
+        ),
+        new_brunswick_capabilities(),
+    )
     given = Artifact(new_brunswick_kinds().kind(IDENTIFIER), Decimal(figure))
 
     with pytest.raises(SubCentAmountError, match=f"{IDENTIFIER} must be in whole cents"):
-        declaration.check_given(given)
+        service.compute(TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, (given,)))
 
 
 def test_the_tuition_amounts_transferred_line_36_is_a_non_negative_amount_kind() -> None:
