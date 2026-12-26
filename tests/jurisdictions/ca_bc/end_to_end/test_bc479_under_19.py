@@ -34,7 +34,10 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_RENTERS_MONTHS_LINE_37
 from tax_engine.registrations import artifact_kinds
 
@@ -61,7 +64,11 @@ def _bc479(
 ) -> Worksheet:
     rent = () if months is None else (Artifact(BC479_RENTERS_MONTHS_LINE_37, months),)
     if spouse is not None:
-        rent = (*rent, Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        rent = (
+            *rent,
+            Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse),
+            Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
+        )
     if parent is not None:
         rent = (*rent, Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = build_tax_computation().compute(

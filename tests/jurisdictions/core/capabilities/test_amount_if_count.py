@@ -22,7 +22,7 @@ import pytest
 
 from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.blank import BLANK, PASS_ON
+from tax_engine.domain.blank import BLANK, COMPUTE, PASS_ON
 from tax_engine.domain.errors import (
     BlankNotAllowedError,
     InvalidCapabilityError,
@@ -230,3 +230,26 @@ def test_pass_on_for_a_blank_amount_blanks_the_output_for_any_count() -> None:
         result = passing.run((Artifact(FIGURE, BLANK), Artifact(PARTNERS, count)))
         assert result.outputs == (Artifact(KEPT, BLANK),)
         assert isinstance(result.trace[0], BlankPassedOnLine)
+
+
+def test_under_a_compute_rule_a_blank_amount_is_refused_for_a_count_other_than_zero() -> None:
+    computing = capability().with_blank_rules({"amount": COMPUTE})
+
+    for count in (1, 2):
+        with pytest.raises(BlankNotAllowedError, match="'partner_figure' was left blank"):
+            computing.run((Artifact(FIGURE, BLANK), Artifact(PARTNERS, count)))
+
+
+def test_under_a_compute_rule_a_blank_amount_with_a_count_of_zero_is_left_blank() -> None:
+    computing = capability().with_blank_rules({"amount": COMPUTE})
+
+    result = computing.run((Artifact(FIGURE, BLANK), Artifact(PARTNERS, 0)))
+
+    assert result.outputs == (Artifact(KEPT, BLANK),)
+    assert result.trace == (BlankPassedOnLine(KEPT, (FIGURE,)),)
+
+
+def test_under_a_compute_rule_a_given_amount_is_kept_as_without_a_rule() -> None:
+    computing = capability().with_blank_rules({"amount": COMPUTE})
+
+    assert computing.run(inputs(1, "0")).outputs == (Artifact(KEPT, D("0")),)
