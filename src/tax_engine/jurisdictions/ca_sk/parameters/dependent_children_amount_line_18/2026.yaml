@@ -1,0 +1,10 @@
+# Provisional: taken from the Saskatchewan Ministry of Finance page "Personal income tax structure" (2026 figures; saved in cra-docs as 2026-indexation/sk-pit-structure); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: the page prints "Dependent child amount $8,358" and "Claim $8,358 for each child that meets all of these criteria"; the 2025 figure 7,704 is printed on SK428.
+# Form SK428 line 18 and line 58210 (CRA 5008-C), the amount for each dependent child born in 2007 or later, 2026 tax year: claimed whole, so it takes the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/dependent_children_amount_line_18
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.saskatchewan.ca/residents/taxes-and-investments/personal-income-tax/personal-income-tax-structure
+rounding: {increment: "0.01", mode: half_up}
+amount: "8358"
