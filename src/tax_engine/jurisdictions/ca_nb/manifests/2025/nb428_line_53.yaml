@@ -4,7 +4,7 @@
 # (0.00 for a salary-only filer). The form exports the result for line 57, as
 # ca-sk/sk428_credits line 57 does (sk428_credits_line_57.yaml).
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/sum
     title: "New Brunswick non-refundable tax credits"

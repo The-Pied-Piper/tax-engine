@@ -6,6 +6,7 @@ build their own package list (core, federal, New Brunswick) here and take their 
 capabilities from it. Each registry is built once per test process; never register into one.
 """
 
+from collections.abc import Iterable, Mapping
 from functools import cache
 
 import tax_engine.jurisdictions.ca
@@ -13,9 +14,11 @@ import tax_engine.jurisdictions.ca_nb
 import tax_engine.jurisdictions.core
 from tax_engine.adapters.outbound.jurisdiction_packages import JurisdictionPackages
 from tax_engine.adapters.outbound.parameter_parser import ParameterParserRegistry
-from tax_engine.domain.artifact import ArtifactRegistry
+from tax_engine.domain.artifact import Artifact, ArtifactKind, ArtifactRegistry
 from tax_engine.domain.capability import CapabilityRegistry
+from tax_engine.domain.errors import MissingArtifactError
 from tax_engine.domain.unit import UnitRegistry
+from tax_engine.domain.worksheet import Worksheet
 
 
 @cache
@@ -77,4 +80,34 @@ NB428_S2_FORM = (
     '    basis: "Line 12"\n'
 )
 
+# The first part of Form NB428 (lines 1 to 33), test-local, for a test that composes a line of the
+# second part (`ca-nb/nb428_tax`) with the real line parts: the second part reads its lines 8, 12
+# and 33 across the forms, so the first part exports each of them that the composed parts include.
+_FIRST_PART_EXPORTS = {
+    "nb428_line_8.yaml": "ca-nb/nb428_tax_on_taxable_income_line_8",
+    "nb428_line_12.yaml": "ca-nb/nb428_spouse_net_income_line_12",
+    "nb428_line_33.yaml": "ca-nb/nb428_credits_subtotal_line_33",
+}
+
+
+def nb428_first_part_form(part_names: Iterable[str]) -> str:
+    """The first-part form declaration over the named line parts."""
+    exports = [kind for part, kind in _FIRST_PART_EXPORTS.items() if part in set(part_names)]
+    lines = "".join(f"    - {kind}\n" for kind in exports)
+    return f"form:\n  name: ca-nb/nb428\n  required: true\n  exports:\n{lines}capabilities: []\n"
+
+
 TRANSFERRED_LINE_12 = "ca-nb/nb428_s2_amounts_transferred_line_12"
+
+
+def nb428_figure[V](
+    worksheets: Mapping[str, tuple[Worksheet, ...]], kind: ArtifactKind[V]
+) -> Artifact[V]:
+    """The figure of `kind` on whichever part of Form NB428 (lines 1 to 33, or 34 to 97) has it."""
+    for name in ("ca-nb/nb428_tax", "ca-nb/nb428"):
+        (sheet,) = worksheets[name]
+        try:
+            return sheet.get(kind)
+        except MissingArtifactError:
+            continue
+    raise MissingArtifactError(f"no value for {kind.label!r}")

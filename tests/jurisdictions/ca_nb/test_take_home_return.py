@@ -90,11 +90,18 @@ NB428_FORM = dedent("""\
       required: true
       exports:
         - ca-nb/nb428_bracket_rate_line_5
+        - ca-nb/worksheet_nb428_age_amount_line_4
+        - ca-nb/nb428_age_amount_claimed_line_10
+    capabilities: []
+    """)
+NB428_TAX_FORM = dedent("""\
+    form:
+      name: ca-nb/nb428_tax
+      required: true
+      exports:
         - ca-nb/nb428_line_83
         - ca-nb/nb428_line_86
         - ca-nb/nb428_new_brunswick_tax_line_97
-        - ca-nb/worksheet_nb428_age_amount_line_4
-        - ca-nb/nb428_age_amount_claimed_line_10
     capabilities: []
     """)
 CREDITS_INPUT = dedent("""\
@@ -148,9 +155,9 @@ OTHER_STEPS = [
     ("ca/t1_tax_and_credits", "ca/federal_bracket_column_rate_line_73", "core/percent"),
     ("ca/t1_tax_and_credits", "ca/federal_tax_after_credits", "ca/cad"),
     ("ca-nb/nb428", "ca-nb/nb428_bracket_rate_line_5", "core/percent"),
-    ("ca-nb/nb428", "ca-nb/nb428_line_83", "ca/cad"),
-    ("ca-nb/nb428", "ca-nb/nb428_line_86", "ca/cad"),
-    ("ca-nb/nb428", "ca-nb/nb428_new_brunswick_tax_line_97", "ca/cad"),
+    ("ca-nb/nb428_tax", "ca-nb/nb428_line_83", "ca/cad"),
+    ("ca-nb/nb428_tax", "ca-nb/nb428_line_86", "ca/cad"),
+    ("ca-nb/nb428_tax", "ca-nb/nb428_new_brunswick_tax_line_97", "ca/cad"),
     ("ca-nb/nb428", "ca-nb/worksheet_nb428_age_amount_line_4", "ca/cad"),
     ("ca-nb/nb428", "ca-nb/nb428_age_amount_claimed_line_10", "ca/cad"),
 ]
@@ -202,9 +209,12 @@ def _service(tmp_path: Path) -> TaxComputationService:
         ("02_credits_input.yaml", CREDITS_INPUT),
         ("03_t1_step.yaml", T1_STEP),
         ("03a_nb428_form.yaml", NB428_FORM),
+        ("03a_nb428_tax_form.yaml", NB428_TAX_FORM),
         *[
             (f"03b_{number}_salary.yaml", _salary_total(form))
-            for number, form in enumerate(("ca/t1_tax_and_credits", "ca-nb/nb428"))
+            for number, form in enumerate(
+                ("ca/t1_tax_and_credits", "ca-nb/nb428", "ca-nb/nb428_tax")
+            )
         ],
         *[
             (f"03d_{number}.yaml", _other_step(form, out, unit))

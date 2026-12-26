@@ -206,7 +206,7 @@ STEPS: dict[str, tuple[dict[str, str], list[dict[str, Any]]]] = {
         ],
     ),
     "nb428_line_37.yaml": (
-        {"name": "ca-nb/nb428"},
+        {"name": "ca-nb/nb428_tax"},
         [
             {
                 "name": "core/record_total",

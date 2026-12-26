@@ -1,11 +1,19 @@
 # Form NB428 (CRA 5004-C) line 38: "Line 38: Add lines 33 to 37.". Lines 34 to 36 (student loan
 # interest, tuition and education amounts, tuition transferred from a child or grandchild) are not
-# built: the one step adds line 33 (nb428_line_33.yaml) and line 37 (the amounts transferred from a
+# built: line 33 is on the first part of the form (`ca-nb/nb428`, lines 1 to 33), so the first step is
+# core/record_total over that part's line 33 export, and the second adds it and line 37 (the amounts transferred from a
 # spouse or common-law partner, nb428_line_37.yaml) with core/sum, as ca-ns/ns428 line 37 does
 # (ns428_line_37.yaml). The form prints no label.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
+  - name: core/record_total
+    title: "Credits subtotal from line 33"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428.nb428_credits_subtotal_line_33
+    produces:
+      output: ca-nb/nb428_credits_from_line_33_line_38
   - name: core/sum
     reference: "38"
     unit: ca/cad
@@ -13,7 +21,7 @@ capabilities:
       rounding: ca-nb/cent_rounding
     consumes:
       parts:
-        - ca-nb/nb428_credits_subtotal_line_33
+        - ca-nb/nb428_credits_from_line_33_line_38
         - ca-nb/nb428_amounts_transferred_from_spouse_line_37
     produces:
       output: ca-nb/nb428_credits_subtotal_line_38

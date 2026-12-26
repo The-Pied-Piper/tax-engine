@@ -1029,3 +1029,21 @@ NB428_AGE_65_OR_OLDER = CountKind.declare(CATALOG, "nb428_age_65_or_older", non_
 """Aged 65 or older at the end of the year, read from the T1's `ca/age_65_or_older` (worked out
 once there from the year of birth) for the age lines of NB428: 1 or 0, blank when the year is
 blank."""
+
+NB428_CREDITS_FROM_LINE_33_LINE_38 = AmountKind.declare(
+    CATALOG, "nb428_credits_from_line_33_line_38", non_negative=True
+)
+"""Line 33 as line 38 adds it: NB428 line 38 "Add lines 33 to 37." (the form's second part reads
+line 33 of its first part)."""
+
+NB428_TAX_FROM_LINE_8_LINE_54 = AmountKind.declare(
+    CATALOG, "nb428_tax_from_line_8_line_54", non_negative=True
+)
+"""New Brunswick tax on taxable income copied to NB428 line 54 "New Brunswick tax on taxable income
+from line 8" (the form's second part reads line 8 of its first part)."""
+
+NB428_SPOUSE_NET_INCOME_FROM_LINE_12_LINE_70 = AmountKind.declare(
+    CATALOG, "nb428_spouse_net_income_from_line_12_line_70", non_negative=False
+)
+"""The partner's net income as NB428 line 70 column 2 takes it from line 12 (the form's second part
+reads line 12 of its first part). Signed like line 12; blank where no figure is given."""

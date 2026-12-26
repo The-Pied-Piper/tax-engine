@@ -23,7 +23,7 @@
 # 9. core/multiply: step 1 times the gate, so line 86 is the figure of step 1 where the test is met
 # and "0" otherwise, as the form prints.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     title: "Low-income tax reduction before the eligibility test"

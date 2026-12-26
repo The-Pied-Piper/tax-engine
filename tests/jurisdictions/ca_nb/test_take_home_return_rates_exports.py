@@ -81,7 +81,7 @@ def test_the_nb428_form_exports_the_line_5_rate(year: int, salary: str, line_5: 
 def test_the_nb428_form_exports_lines_83_86_and_97(
     salary: str, line_83: str, line_86: str, line_97: str
 ) -> None:
-    sheet = _sheet(2025, salary, "ca-nb/nb428")
+    sheet = _sheet(2025, salary, "ca-nb/nb428_tax")
 
     assert _value(sheet, "ca-nb/nb428_line_83") == D(line_83)
     assert _value(sheet, "ca-nb/nb428_line_86") == D(line_86)

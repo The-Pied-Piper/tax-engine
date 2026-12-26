@@ -41,6 +41,7 @@ from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
+from tests.jurisdictions.ca_nb.support import nb428_figure
 
 D = Decimal
 PARTNER_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
@@ -66,8 +67,7 @@ def _lines(salary: str, given: dict[str, str], year: int = 2025) -> dict[str, De
     sheets = build_tax_computation().compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), year, tuple(typed))
     )
-    (nb428,) = sheets["ca-nb/nb428"]
-    return {key: D(nb428.get(kinds.kind(name)).value) for key, name in LINES.items()}
+    return {key: D(nb428_figure(sheets, kinds.kind(name)).value) for key, name in LINES.items()}
 
 
 def _expected(**figures: str) -> dict[str, Decimal]:

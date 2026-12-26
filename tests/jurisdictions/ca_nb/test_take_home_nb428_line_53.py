@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_nb.support import (
     NB428_S2_FORM,
+    nb428_first_part_form,
     new_brunswick_capabilities,
     new_brunswick_kinds,
     new_brunswick_packages,
@@ -90,7 +91,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-nb/nb428
+      name: ca-nb/nb428_tax
       required: true
       exports:
         - ca-nb/nb428_non_refundable_credits_line_53
@@ -113,6 +114,9 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "01_first_part_form.yaml").write_text(
+        nb428_first_part_form(NB_PART_NAMES), encoding="utf-8"
+    )
     (folder / "01_s2_form.yaml").write_text(NB428_S2_FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
@@ -141,7 +145,7 @@ def _value(tmp_path: Path, salary: str, given: dict[str, str] | None = None) -> 
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     return D(sheet.get(_kind(IDENTIFIER)).value)
 
 
@@ -177,7 +181,7 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     (step,) = part["capabilities"]
     assert step == {
         "name": "core/sum",

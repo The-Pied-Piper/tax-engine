@@ -57,7 +57,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-nb/nb428
+      name: ca-nb/nb428_tax
       required: true
       exports:
         - ca-nb/nb428_donations_credit_line_52
@@ -107,7 +107,7 @@ def _value(tmp_path: Path, salary: str, given: dict[str, str] | None = None) -> 
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     return D(sheet.get(_kind(IDENTIFIER)).value)
 
 
@@ -140,7 +140,7 @@ def test_the_part_names_the_form_and_has_the_one_step() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     (step,) = part["capabilities"]
     assert step == {
         "name": "core/sum",
