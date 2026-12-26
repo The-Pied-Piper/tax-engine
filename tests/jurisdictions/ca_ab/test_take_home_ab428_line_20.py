@@ -57,6 +57,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-ab/ab428_spouse_amount_line_20
+        - ca-ab/ab428_spouse_amount_claimed
     """)
 
 

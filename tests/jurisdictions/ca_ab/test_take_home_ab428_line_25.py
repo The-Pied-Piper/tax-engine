@@ -61,6 +61,7 @@ AGE_PARTS = (
     "ab428_line_21.yaml",
     "ab428_line_22.yaml",
     "ab428_line_23.yaml",
+    "ab428_line_23_claim_check.yaml",
 )
 
 HEADER = dedent("""\
