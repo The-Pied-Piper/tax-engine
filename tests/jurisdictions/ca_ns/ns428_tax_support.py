@@ -118,6 +118,7 @@ LINE_75_AMOUNT = "ca-ns/dependent_children_amount_line_75"
 LINE_75 = "ca-ns/ns428_dependent_children_reduction_line_75"
 LINE_76 = "ca-ns/ns428_low_income_reduction_line_76"
 CLAIMABLE = "ca-ns/ns428_low_income_reduction_claimable"
+EXCLUSIONS_COUNT = "ca-ns/ns428_low_income_reduction_exclusions_count"
 LINE_80 = "ca-ns/low_income_reduction_base_amount"
 LINE_81 = "ca-ns/ns428_line_81"
 LINE_83 = "ca-ns/ns428_line_83"
@@ -161,7 +162,11 @@ def _part_names() -> list[Path]:
         return int(path.name.split("_")[2].split(".")[0])
 
     lines = sorted(NS_PARTS.glob("ns428_line_*.yaml"), key=lambda path: (number(path), path.name))
-    return [NS_PARTS / "ns428_eligible_dependant.yaml", *lines]
+    return [
+        NS_PARTS / "ns428_eligible_dependant.yaml",
+        NS_PARTS / "ns428_low_income_reduction_inputs.yaml",
+        *lines,
+    ]
 
 
 def _form(exports: tuple[str, ...]) -> str:
