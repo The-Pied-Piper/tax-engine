@@ -11,6 +11,7 @@
 # supplies line 21 (the sum of lines 13 and 20, capped at the printed $942) as
 # `ca/provincial_credits.amount` for T1 line 47900. It comes after T1 line 43500, so it is not in
 # the take-home; it changes T1 line 167 only.
+# Schedule NT(S2), the partner's unused amounts, is built as `ca-nt/nt428_s2` and read by NT428 line 35.
 #
 # Northwest Territories is listed in `registrations.JURISDICTIONS`: every listed jurisdiction is
 # composed by `tests/application/services/test_every_resolvable_year.py`, and this manifest is
