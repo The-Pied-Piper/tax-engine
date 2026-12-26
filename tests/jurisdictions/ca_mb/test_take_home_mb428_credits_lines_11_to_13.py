@@ -168,3 +168,14 @@ def test_lines_11_and_13_carry_their_printed_references() -> None:
     assert _step("11")["reference"] == "11"
     assert _step("13")["reference"] == "13"
     assert _step("13")["blank"] == {"less": "pass_on"}
+
+
+def test_line_13_floors_the_net_income_before_subtracting_it() -> None:
+    part = yaml.safe_load((MB_PARTS / "mb428_credits_line_13.yaml").read_text(encoding="utf-8"))
+    floor, subtract = part["capabilities"]
+
+    assert floor["name"] == "core/sum_not_below_zero"
+    assert floor["consumes"] == {"parts": ["ca-mb/mb428_spouse_net_income_line_12"]}
+    assert floor["blank"] == {"ca-mb/mb428_spouse_net_income_line_12": "pass_on"}
+    assert floor["produces"] == {"output": "ca-mb/mb428_spouse_net_income_line_12_not_below_zero"}
+    assert subtract["consumes"]["less"] == "ca-mb/mb428_spouse_net_income_line_12_not_below_zero"
