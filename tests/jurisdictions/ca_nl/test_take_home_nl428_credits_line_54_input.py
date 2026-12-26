@@ -110,6 +110,7 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
             "reference": "54",
             "unit": "ca/cad",
             "required": False,
+            "whole_cents": True,
             "default": None,
             "basis": PRINTED_BASIS,
         }
@@ -121,5 +122,6 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
         "unit",
         "required",
         "default",
+        "whole_cents",
         "basis",
     ]
