@@ -47,6 +47,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/age_65_or_older": None,
     "ca/age_19_or_older": None,
     "ca/cwb_age_19_or_older": None,
+    "ca/cwb_birth_year": None,
+    "ca/cwb_resided_with_partner": None,
     "ca/spouse_or_parent": None,
     # Schedule 6 line 26, the printed rates (15%; Nunavut 8% or 4%), read as rates, not money.
     "ca/cwb_reduction_rate": "core/percent",

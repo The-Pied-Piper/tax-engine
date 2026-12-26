@@ -4,7 +4,7 @@
 # (line 62 reads its blank inputs as 0). The form prints no title for the line, so the step is
 # untitled.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "63"

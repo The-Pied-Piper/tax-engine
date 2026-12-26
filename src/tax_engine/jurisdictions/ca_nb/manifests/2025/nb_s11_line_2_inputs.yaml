@@ -1,0 +1,15 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 2 and line 59140: "Line 2 and line 59140: Enter the amount from
+# line 8 of your federal Schedule 11." The engine does not build the federal Schedule 11, so the figure is
+# an input, taken the way the form takes it. A caller who gives none has no federal tuition amount, so the
+# line is read as 0. The line is a dollars-and-cents box, so a fraction of a cent is refused (`whole_cents`).
+form:
+  name: ca-nb/nb_s11
+inputs:
+  - name: ca-nb/nb_s11_federal_tuition_line_2
+    title: "Your tuition amount from line 8 of your federal Schedule 11"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    whole_cents: true
+    default: "0"
+    basis: 'Line 2 and line 59140: Enter the amount from line 8 of your federal Schedule 11.'

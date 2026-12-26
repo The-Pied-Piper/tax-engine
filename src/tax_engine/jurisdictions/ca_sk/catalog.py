@@ -276,6 +276,13 @@ SK428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+SK428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "sk428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `sk428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 SK428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
     CATALOG, "sk428_spouse_amount_before_maximum_line_13", non_negative=True
 )
@@ -307,6 +314,13 @@ SK428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, SK428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+SK428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `sk428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 SK428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
     CATALOG, "sk428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
@@ -453,12 +467,170 @@ SK428_CREDITS_SUBTOTAL_LINE_38 = AmountKind.declare(
 """Saskatchewan credits subtotal, SK428 line 38 "Line 38: Add lines 35 to 37. =": line 35, lines 36
 and 37 (the disability amounts) not being built."""
 
+SK428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_41 = AmountKind.declare(
+    CATALOG, "sk428_amounts_transferred_from_spouse_line_41", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, SK428 line 41 and line 58640 "Line 41
+and line 58640: Amounts transferred from your spouse or common-law partner (attach Schedule
+SK(S2))": a record total of Schedule SK(S2) line 13, 0 when no spouse figures are given."""
+
+SK428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "sk428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule SK(S2)
+line 2, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+SK428_S2_DEPENDENT_CHILDREN_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "sk428_s2_dependent_children_amount_line_1", non_negative=True
+)
+"""Schedule SK(S2) line 1 and line 59010 "Enter the amount from line 58210 of their Form SK428": the
+spouse's amount for dependent children born in 2007 or later as entered, an input read as 0 when
+left out."""
+
+SK428_S2_AGE_AMOUNT_LINE_2_INPUT = AmountKind.declare(
+    CATALOG, "sk428_s2_age_amount_line_2_input", non_negative=True
+)
+"""Schedule SK(S2) line 2 and line 59020 "Enter the amount from line 58080 of their Form SK428": the
+spouse's age amount as entered, an input read as 0 when left out; line 2 counts it only when they
+were born in 1960 or earlier."""
+
+SK428_S2_AGE_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "sk428_s2_age_amount_line_2", non_negative=True
+)
+"""Schedule SK(S2) line 2 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form SK428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+SK428_S2_SENIOR_SUPPLEMENTARY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "sk428_s2_senior_supplementary_amount_line_3", non_negative=True
+)
+"""Schedule SK(S2) line 3 and line 59030 "Senior supplementary amount: Enter the amount from line
+58220 of their Form SK428": the spouse's senior supplementary amount, an input read as 0 when left
+out."""
+
+SK428_S2_PENSION_INCOME_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "sk428_s2_pension_income_amount_line_4", non_negative=True
+)
+"""Schedule SK(S2) line 4 and line 59050 "Enter the amount from line 58360 of their Form SK428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 4 step checks it against the printed maximum."""
+
+SK428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_4 = AmountKind.declare(
+    CATALOG, "sk428_s2_pension_income_amount_maximum_line_4", non_negative=True
+)
+"""Schedule SK(S2) line 4 "(maximum $1,000)": the printed maximum, from the
+`ca-sk/s2_pension_income_amount_maximum` dataset; the bound line 4 cannot pass."""
+
+SK428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_4 = AmountKind.declare(
+    CATALOG, "sk428_s2_pension_income_amount_checked_line_4", non_negative=True
+)
+"""Schedule SK(S2) line 4 and line 59050 "Enter the amount from line 58360 of their Form SK428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+SK428_S2_DISABILITY_AMOUNT_LINE_5 = AmountKind.declare(
+    CATALOG, "sk428_s2_disability_amount_line_5", non_negative=True
+)
+"""Schedule SK(S2) line 5 and line 59070 "Enter the amount from line 58440 of their Form SK428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+SK428_S2_TRANSFERABLE_AMOUNTS_LINE_6 = AmountKind.declare(
+    CATALOG, "sk428_s2_transferable_amounts_line_6", non_negative=True
+)
+"""Schedule SK(S2) line 6 "Add lines 1 to 5.": the spouse's amount for dependent children, age
+amount, senior supplementary amount, pension income amount (after its maximum check) and disability
+amount."""
+
+SK428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_6 = AmountKind.declare(
+    CATALOG, "sk428_s2_transferable_amounts_checked_line_6", non_negative=True
+)
+"""Schedule SK(S2) line 6, passed on unchanged once their line 26000 or their Form SK428 line 8 is
+given: line 6 above 0 with both left out is refused. Not a line of the form."""
+
+SK428_S2_SPOUSE_TAXABLE_INCOME_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "sk428_s2_spouse_taxable_income_line_7_input", non_negative=True
+)
+"""Schedule SK(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$53,463 or less": their taxable income, an input read as blank when left out."""
+
+SK428_S2_SPOUSE_TAX_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "sk428_s2_spouse_tax_line_7_input", non_negative=True
+)
+"""Schedule SK(S2) line 7 "Amount from line 8 of their Form SK428 divided by 10.5%": their line 8,
+an input read as blank when left out."""
+
+SK428_S2_SPOUSE_INCOME_LINE_7 = AmountKind.declare(
+    CATALOG, "sk428_s2_spouse_income_line_7", non_negative=True
+)
+"""Schedule SK(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$53,463 or less. If it is more than $53,463, enter the result of the following calculation: Amount
+from line 8 of their Form SK428 divided by 10.5%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+SK428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "sk428_s2_line_8_input", non_negative=True)
+"""Schedule SK(S2) line 8 "Amount from line 58040 of their Form SK428": an input read as blank when
+left out."""
+
+SK428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "sk428_s2_line_9_input", non_negative=True)
+"""Schedule SK(S2) line 9 "Amount from line 31 of their Form SK428": an input read as blank when
+left out."""
+
+SK428_S2_LINE_10_INPUT = AmountKind.declare(CATALOG, "sk428_s2_line_10_input", non_negative=True)
+"""Schedule SK(S2) line 10 "Amount from line 58560 of their Form SK428": an input read as blank
+when left out."""
+
+SK428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "sk428_s2_line_8_checked", non_negative=True)
+"""Schedule SK(S2) line 8, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SK428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "sk428_s2_line_9_checked", non_negative=True)
+"""Schedule SK(S2) line 9, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SK428_S2_LINE_10_CHECKED = AmountKind.declare(
+    CATALOG, "sk428_s2_line_10_checked", non_negative=True
+)
+"""Schedule SK(S2) line 10, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SK428_S2_DEDUCTIONS_LINE_11 = AmountKind.declare(
+    CATALOG, "sk428_s2_deductions_line_11", non_negative=True
+)
+"""Schedule SK(S2) line 11 "Add lines 8 to 10.": the sum of lines 8, 9 and 10."""
+
+SK428_S2_ADJUSTED_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "sk428_s2_adjusted_income_line_12", non_negative=True
+)
+"""Schedule SK(S2) line 12 and line 59120 "Line 7 minus line 11 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+SK428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "sk428_s2_unused_amounts", non_negative=True)
+"""Schedule SK(S2) line 13 "Line 6 minus line 12 (if negative, enter "0")": line 6 less line 12, not
+below zero, before the separation rule. Not a line of the form."""
+
+SK428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "sk428_s2_not_separated_90_days", non_negative=True
+)
+"""Schedule SK(S2) "You can claim these amounts if you are eligible to claim the equivalent federal
+amounts on your federal Schedule 2": the federal schedule's checked answer on separation for 90 days
+or more including December 31, 1 when not separated and 0 when separated, which line 13 is counted
+by. Not a line of the form."""
+
+SK428_S2_AMOUNTS_TRANSFERRED_LINE_13 = AmountKind.declare(
+    CATALOG, "sk428_s2_amounts_transferred_line_13", non_negative=True
+)
+"""Schedule SK(S2) line 13 "Line 6 minus line 12 (if negative, enter "0") Enter this amount on line
+58640 of your Form SK428": the amounts transferred from the spouse, not below zero; the form's
+export, read by SK428 line 41."""
+
 SK428_CREDITS_SUBTOTAL_LINE_42 = AmountKind.declare(
     CATALOG, "sk428_credits_subtotal_line_42", non_negative=True
 )
-"""Saskatchewan credits subtotal, SK428 line 42 "Line 42: Add lines 38 to 41. =": line 38, lines 39
-to 41 (student loan interest, unused tuition and education amounts, amounts transferred from a
-spouse) not being built."""
+"""Saskatchewan credits subtotal, SK428 line 42 "Line 42: Add lines 38 to 41. =": line 38 plus
+line 41, lines 39 and 40 (student loan interest, unused tuition and education amounts) not being
+built."""
 
 SK428_PENSION_INCOME_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "sk428_pension_income_amount_maximum", non_negative=True

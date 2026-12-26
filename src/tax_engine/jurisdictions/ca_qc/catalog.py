@@ -3495,16 +3495,22 @@ as the caller gives it: the partner's net income Schedule 5 line 4 asks for
 (`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
 loss is allowed. Not a line of the form."""
 
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
+)
+"""The entered figure of line 53 (`schedule_p_spouse_net_income_entered_line_53`) with a negative
+one taken as 0, as line 275 of TP-1 never prints below zero. Not a line of the form."""
+
 SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_line_53"
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)":
 the partner's net income for a filer who had a spouse on December 31, 0 for one without, rounded
-half-up to the cent. Signed."""
+half-up to the cent, from the partner's figure with a loss read as 0."""
 
 SCHEDULE_P_FAMILY_INCOME_LINE_54 = AmountKind.declare(CATALOG, "schedule_p_family_income_line_54")
 """Schedule P Part C line 54, "Add lines 52 and 53", "Family income", rounded half-up to the cent.
-Signed, as the partner's net income may be a loss."""
+Line 53 reads a partner's loss as 0."""
 
 SCHEDULE_P_WITH_SPOUSE_LINE_64 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_64")
 """Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
@@ -3795,10 +3801,17 @@ SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 (`schedule_b_line_12.yaml`). Signed, as a partner's net income can be a loss; 0 where none is
 given."""
 
+SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_b_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Line 12 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_b_spouse_net_income_line_12` with a negative figure taken as 0, which line 14 adds. Not a
+line of the form."""
+
 SCHEDULE_B_LINE_14 = AmountKind.declare(CATALOG, "schedule_b_line_14", non_negative=False)
 """Schedule B Part A line 14, "Add lines 10 and 12. Family income": line 275 of the filer's return
-plus the partner's (line 12 is 0 where none is given). Signed, as a partner's loss can bring it
-below 0. Produced by one core/sum (`schedule_b_line_14.yaml`)."""
+plus the partner's (line 12 is 0 where none is given, and a loss reads as 0).
+Produced by one core/sum (`schedule_b_line_14.yaml`)."""
 
 SCHEDULE_B_THRESHOLD_LINE_16 = AmountKind.declare(
     CATALOG, "schedule_b_threshold_line_16", non_negative=True
@@ -4010,12 +4023,19 @@ December 31, 2025)": the partner's net income, Schedule 5's line 4 input totalle
 own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a loss; 0
 where none is given."""
 
+SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_net_income_line_37_not_below_zero", non_negative=True
+)
+"""Line 37 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_k_spouse_net_income_line_37` with a negative figure taken as 0, which line 40 adds. Not a
+line of the form."""
+
 SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_40", non_negative=False
 )
 """Total, Schedule K line 40 "Add lines 36 and 37": line 36 and line 37 added, rounded half-up to
-the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Signed, as line 37 can be a loss; line
-48 then enters 0."""
+the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Line 37 reads a loss as
+0."""
 
 SCHEDULE_K_LINE_41_AMOUNT_WITHOUT_SPOUSE = AmountKind.declare(
     CATALOG, "schedule_k_line_41_amount_without_spouse", non_negative=True
@@ -4883,10 +4903,25 @@ your spouse received the Family Allowance", the children in shared custody, none
 `ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
 0 when the caller gives none."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_CHECKED_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_checked_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?", checked: the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0, refused above 1."""
+
 SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
-spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+spouse?": the checked answer times the filer having had a spouse on December 31
+(`ca-qc/solidarity_family_income_spouse`), 1 or 0, so an answer of yes without a spouse is
+ignored."""
+
+SOLIDARITY_LIVED_ALONE_CLAIMED_LINE_12 = CountKind.declare(
+    CATALOG, "solidarity_lived_alone_claimed_line_12", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 12, the one claimed: the checked answer, refused
+when line 40 is also yes (`ca-qc/solidarity_spouse`), since one who lives alone does not live with a
+spouse."""
 
 SOLIDARITY_FAMILY_INCOME_SPOUSE = CountKind.declare(
     CATALOG, "solidarity_family_income_spouse", non_negative=True

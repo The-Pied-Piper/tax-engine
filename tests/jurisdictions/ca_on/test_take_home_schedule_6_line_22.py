@@ -91,6 +91,8 @@ def line_22(take_home_service: TakeHomeService, salary: str) -> Decimal:
         LINE_18_PART,
         LINE_20_PART,
         ELIGIBLE_PART,
+        "schedule_6_resided_with_partner.yaml",
+        "schedule_6_age_19_or_older.yaml",
         LINE_21_PART,
         LINE_22_PART,
     ).compute(

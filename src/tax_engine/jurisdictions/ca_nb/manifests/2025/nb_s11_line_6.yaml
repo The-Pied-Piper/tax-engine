@@ -1,0 +1,14 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 6: "Line 6: Line 4 minus line 5 (if negative, enter "0") ="
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb_s11_income_base_line_4
+      less: ca-nb/nb_s11_credits_line_5
+    produces:
+      output: ca-nb/nb_s11_income_base_less_credits_line_6

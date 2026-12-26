@@ -67,6 +67,7 @@ LINE_6 = "ca-mb/mb479_family_income_line_6"
 LINE_22 = "ca-mb/mb479_school_taxes_plus_advance_line_22"
 LINE_24 = "ca-mb/mb479_days_divided_by_365_line_24"
 LINE_26 = "ca-mb/mb479_homeowners_credit_before_advance_line_26"
+CONDITIONS_52 = "ca-mb/mb479_seniors_school_tax_rebate_conditions_count_line_52"
 AGE_65 = "ca-mb/mb479_age_65_or_older"
 BEFORE_MAXIMUM_44 = "ca-mb/mb479_school_taxes_over_credit_before_maximum_line_44"
 LINE_44 = "ca-mb/mb479_school_taxes_over_credit_line_44"
@@ -98,8 +99,6 @@ REAL_PARTS = (
     "mb479_line_5.yaml",
     "mb479_line_5_column_2_input.yaml",
     "mb479_line_6.yaml",
-    "mb479_line_7_inputs.yaml",
-    "mb479_line_7.yaml",
     "mb479_line_8.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
     "mb479_line_22.yaml",
@@ -108,6 +107,9 @@ REAL_PARTS = (
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
+    # Line 52 read line 7's checked "not a resident" answer, so line 7 and its answers are real too.
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
     *LINE_PARTS,
 )
 FEDERAL_FORM_NAMES = (
@@ -117,9 +119,9 @@ FEDERAL_FORM_NAMES = (
     "t1_lines_copied_by_provinces",
 )
 EXPORTED = (
-    "ca-mb/mb479_age_credit_line_8",
     "ca-mb/mb479_basic_credit_line_7",
     "ca-mb/mb479_homeowners_affordability_credit_line_28",
+    "ca-mb/mb479_age_credit_line_8",
     BEFORE_MAXIMUM_44,
     LINE_44,
     LINE_47,
@@ -379,13 +381,21 @@ EXPECTED_PARTS: dict[str, list[dict[str, Any]]] = {
             produces={"output": AFTER_INCOME},
         ),
         _step(
+            "ca/count_by_conditions",
+            None,
+            title="Can claim the seniors school tax rebate",
+            params={"conditions": "ca-mb/seniors_school_tax_rebate_conditions"},
+            consumes={"counts": [AGE_65, "ca-mb/mb479_not_resident_line_7_checked"], "amounts": []},
+            blank={"counts": "0"},
+            produces={"output": CONDITIONS_52},
+        ),
+        _step(
             "core/times_count",
             "52",
             title="Seniors school tax rebate",
             unit="ca/cad",
             params={"rounding": CENT},
-            consumes={"amount": AFTER_INCOME, "count": AGE_65},
-            blank={"count": "0"},
+            consumes={"amount": AFTER_INCOME, "count": CONDITIONS_52},
             produces={"output": LINE_52},
         ),
     ],
