@@ -242,6 +242,21 @@ NB428_CREDITS_FROM_LINE_33_LINE_38 = AmountKind.declare(
 """Line 33 as line 38 adds it: NB428 line 38 "Add lines 33 to 37." (the form's second part reads
 line 33 of its first part)."""
 
+NB428_STUDENT_LOAN_INTEREST_LINE_34 = AmountKind.declare(
+    CATALOG, "nb428_student_loan_interest_line_34", non_negative=True
+)
+"""Interest paid on your student loans, NB428 line 34 and line 58520 "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 when the caller has none."""
+
+NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36 = AmountKind.declare(
+    CATALOG,
+    "nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
+    non_negative=True,
+)
+"""Tuition amounts transferred from a child or grandchild, NB428 line 36 and line 58600: the amount
+as the filer gives it, an optional input; a blank input is read as blank."""
+
 NB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_37 = AmountKind.declare(
     CATALOG, "nb428_amounts_transferred_from_spouse_line_37", non_negative=True
 )
