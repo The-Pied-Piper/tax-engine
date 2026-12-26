@@ -13,6 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.mb428_medical_support import MB_PARTS, compute_line
@@ -82,3 +83,24 @@ def test_line_11_is_the_claim_unless_a_bar_applies(
     tmp_path: Path, given: dict[str, str], expected: str
 ) -> None:
     assert _line_11(tmp_path, given) == expected
+
+
+def test_the_part_is_one_product_of_the_claim_by_line_9s_count() -> None:
+    part = yaml.safe_load((MB_PARTS / "mb479_line_11.yaml").read_text(encoding="utf-8"))
+
+    assert part["form"] == {"name": "ca-mb/mb479"}
+    assert part["capabilities"] == [
+        {
+            "name": "core/times_count",
+            "title": "Disability credit for spouse or common-law partner",
+            "reference": "11",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-mb/cent_rounding"},
+            "consumes": {
+                "amount": CLAIM,
+                "count": "ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9",
+            },
+            "blank": {"amount": "0"},
+            "produces": {"output": OUTPUT},
+        }
+    ]
