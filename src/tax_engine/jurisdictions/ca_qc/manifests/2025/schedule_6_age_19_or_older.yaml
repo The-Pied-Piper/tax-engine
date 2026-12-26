@@ -1,0 +1,35 @@
+# The age part of Schedule 6's (5005-S6, 2025) opening condition "You were, at the end of the year, 19
+# years of age or older, or you resided with your spouse or common-law partner or your child". Quebec's
+# Schedule 6 works the test out itself, not from the T1 form's `ca/age_19_or_older` flag (which passes a
+# filer under 19 on a spouse answer alone). A filer under 19 passes only by residing with a partner
+# (schedule_6_resided_with_partner.yaml) or an eligible dependant, the form's own line 38100 answer (a
+# child under 19 who lived with the filer). The checked year of birth is read from the T1 form's export;
+# a blank year passes on and is read as 1 by line 21, so a request that leaves the year out keeps the
+# benefit.
+# Not a line of the form.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/first_record_count
+    title: Year of birth
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.birth_year_checked
+    blank:
+      records:
+        ca/birth_year_checked: pass_on
+    produces:
+      output: ca-qc/cwb_birth_year
+  - name: ca/count_by_conditions
+    title: Aged 19 or older at the end of the year
+    params:
+      conditions: ca-qc/cwb_age_19_or_older_conditions
+    consumes:
+      counts:
+        - ca-qc/cwb_birth_year
+        - ca-qc/cwb_resided_with_partner
+        - ca-qc/cwb_eligible_dependant_checked_line_38100
+      amounts: []
+    blank:
+      counts: pass_on
+    produces:
+      output: ca-qc/cwb_age_19_or_older

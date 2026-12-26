@@ -28,7 +28,7 @@ PARTS = ("tp1_schedule_k_line_36.yaml", "tp1_schedule_k_line_37.yaml", PART)
         # Line 275 is 67,915.00 at $70,000 and 18,635.00 at $20,000.
         ("70000", (), "67915.00"),
         ("70000", partner("1", "5000.25"), "72915.25"),
-        ("20000", partner("1", "-30000"), "-11365.00"),
+        ("20000", partner("1", "-30000"), "18635.00"),
     ],
 )
 def test_line_40_adds_the_partner_net_income_to_line_36(
@@ -51,7 +51,7 @@ def test_the_part_is_one_sum_of_lines_36_and_37() -> None:
     assert step["consumes"] == {
         "parts": [
             "ca-qc/schedule_k_net_income_line_36",
-            "ca-qc/schedule_k_spouse_net_income_line_37",
+            "ca-qc/schedule_k_spouse_net_income_line_37_not_below_zero",
         ]
     }
     assert "blank" not in step

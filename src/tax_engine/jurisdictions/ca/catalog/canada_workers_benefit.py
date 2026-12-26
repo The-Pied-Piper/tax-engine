@@ -142,6 +142,18 @@ CWB_ELIGIBLE_SPOUSE_CHECKED_LINE_38101 = CountKind.declare(
 """Eligible spouse answer, checked, Schedule 6 (5000-S6) line 38101 "Do you have an eligible spouse?
 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
 
+CWB_ELIGIBLE_DEPENDANT_LINE_38100 = CountKind.declare(
+    CATALOG, "cwb_eligible_dependant_line_38100", non_negative=True
+)
+"""Eligible dependant answer, Schedule 6 (5000-S6) line 38100 "Do you have an eligible dependant? 1
+Yes or 2 No": 1 for yes, 0 for no, read as the T1's parent answer when the caller gives none."""
+
+CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
+    CATALOG, "cwb_eligible_dependant_checked_line_38100", non_negative=True
+)
+"""Eligible dependant answer, checked, Schedule 6 (5000-S6) line 38100 "Do you have an eligible
+dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice."""
+
 CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
     CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
 )
@@ -519,11 +531,25 @@ dataset figure (`ca/cwb_maximum`); not a line of the form."""
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 reads it ("You were, at the end of the
 year, 19 years of age or older, or you resided with your spouse or common-law partner or your
-child"): the T1's `ca/age_19_or_older` (worked out once there from the year of birth), taken from
-the export of `ca/t1_lines_copied_by_provinces` by `core/first_record_count`: 1 or 0, blank when
-the year is blank. The flag also passes a filer under 19 who answers that they have a spouse or
-common-law partner or are a parent (a little wider than "resided with"); the Quebec T1 form takes
-the same two answers. Not a line of the form."""
+child"): worked out in Schedule 6 from the checked year of birth (`ca/cwb_birth_year`), residing
+with the partner (`ca/cwb_resided_with_partner`) and the eligible dependant
+(`ca/cwb_eligible_dependant`): 1 or 0, blank when the year is blank. A filer under 19 passes
+only by residing with a partner or an eligible dependant (a child under 19 who lived with the
+filer). Not a line of the form."""
+
+CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
+"""The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
+by the Schedule 6 age test. Not a line of the form."""
+
+CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
+"""Resided with your spouse or common-law partner, as Schedule 6 reads it in its opening conditions
+("you resided with your spouse or common-law partner"): 1 only with a spouse or common-law partner
+(`ca/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
+(`ca/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
+apart for 90 days or more including December 31
+(`ca/cwb_partner_separate_and_apart_90_days_checked`) and not a partner who died after June 30
+without the filer cohabiting on the date of death, else 0, never blank. Not a line of the form."""
 
 CWB_MAXIMUM = AmountKind.declare(CATALOG, "cwb_maximum", non_negative=True)
 """Schedule 6 line 21 "If you had an eligible spouse or an eligible dependant, enter $2,813. If not,
@@ -536,13 +562,20 @@ CWB_ELIGIBLE_SPOUSE_OR_DEPENDANT = CountKind.declare(
 )
 """Had an eligible spouse or an eligible dependant as Schedule 6 reads it (line 21 "If you had an
 eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633."): 1 with an eligible
-spouse (`ca/cwb_eligible_spouse`) or a parent answer of yes (`ca/cwb_parent_of_a_child`), else 0.
+spouse (`ca/cwb_eligible_spouse`) or an eligible dependant (`ca/cwb_eligible_dependant`), else 0.
 Lines 21, 24 and 26 choose their printed figure by it. Not a line of the form."""
 
 CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
 """Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
 answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
-Wider than the form's eligible dependant. Not a line of the form."""
+Read by the eligible dependant count. Not a line of the form."""
+
+CWB_ELIGIBLE_DEPENDANT = CountKind.declare(CATALOG, "cwb_eligible_dependant", non_negative=True)
+"""Had an eligible dependant as Schedule 6 (5000-S6) reads it ("An eligible dependant is a person
+who ... was under 19 years of age and lived with you on December 31"; line 38100 "Do you have an
+eligible dependant? 1 Yes or 2 No"): 1 only with a parent answer of yes
+(`ca/cwb_parent_of_a_child`) and a yes on line 38100
+(`ca/cwb_eligible_dependant_checked_line_38100`), else 0, never blank. Not a line of the form."""
 
 CWB_MAXIMUM_CLAIM_WITH_ELIGIBLE_SPOUSE_OR_DEPENDANT = AmountKind.declare(
     CATALOG, "cwb_maximum_claim_with_eligible_spouse_or_dependant", non_negative=True
