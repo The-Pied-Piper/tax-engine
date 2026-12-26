@@ -1,15 +1,15 @@
 # Whether the filer "had an eligible dependant", the dependant side of Schedule 6's (5000-S6, 2025)
-# "eligible spouse or an eligible dependant" (lines 21, 24 and 26) and the "your child" of its opening
-# condition ("you resided with your spouse or common-law partner or your child"). The form asks it as
-# line 38100 ("Do you have an eligible dependant? 1 Yes or 2 No", the optional input of
+# "eligible spouse or an eligible dependant" (lines 21, 24 and 26). The form asks it as line 38100
+# ("Do you have an eligible dependant? 1 Yes or 2 No", the optional input of
 # schedule_6_line_38100_inputs.yaml, checked in schedule_6_line_38100.yaml). An eligible dependant is a
 # child of the filer or their partner who was under 19 and lived with them on December 31, so the
-# answer counts only with the T1's parent answer
+# answer counts only with a child: the T1's parent answer
 # (`ca/t1_lines_copied_by_provinces.parent_of_a_child_checked`, the optional yes or no answer the T1
-# form takes) or with a custody and control child or a kinship child (the child the T1 answer does
-# not cover), and a caller who gives no line 38100 answer gets the T1 answer. A dependant who was
-# eligible for the CWB, who did not live with the filer, was 19 or older or died on or before June 30,
-# or who died after June 30 without living with the filer on the date of death, is not an eligible dependant (schedule_6_eligible_dependant_conditions_inputs.yaml). Never blank. Not a line of the form.
+# form takes), or a partner's, custody and control or kinship child
+# (schedule_6_eligible_dependant_conditions_inputs.yaml). A caller who gives no line 38100 answer gets
+# a yes there. A dependant who fails one of the other printed conditions (the same inputs file) is not
+# an eligible dependant. Never blank. Not a line of the form. The "your child" of the opening condition
+# is its own answer (schedule_6_resided_with_child.yaml).
 form:
   name: ca/schedule_6
 capabilities:
