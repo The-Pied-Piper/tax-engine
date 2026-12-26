@@ -27,6 +27,7 @@ from tax_engine.jurisdictions.ca_yt.catalog import (
     YT428_BUSINESS_INVESTMENT_TAX_CREDIT_MAXIMUM,
 )
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import S2
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.jurisdictions.ca_yt.tax_support import CHAIN_67, HEADER, compute, form, value
 from tests.kinds import non_negative
@@ -55,7 +56,7 @@ CASES: list[tuple[str, dict[str, str], str]] = [
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(OUTPUT), *PARTS)
+    service = take_home_service(HEADER, form(OUTPUT), *PARTS, other_forms=(S2,))
     return compute(service, salary, given)
 
 

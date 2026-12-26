@@ -29,6 +29,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
@@ -46,6 +47,7 @@ def _figures(year: int, salary: str, partner: int) -> tuple[Decimal, ...]:
             (
                 Artifact(EMPLOYMENT_INCOME, D(salary)),
                 Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),
+                Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
             ),
         )
     )
