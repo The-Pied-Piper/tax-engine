@@ -19,11 +19,13 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_nb
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import SubCentAmountError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_nb.catalog import (
@@ -82,6 +84,15 @@ def test_a_request_that_leaves_out_line_36_is_read_as_blank(tmp_path: Path) -> N
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
     assert default is not None and default.is_blank
+
+
+@pytest.mark.parametrize("figure", ["1000.005", "250.254"])
+def test_a_figure_with_a_fraction_of_a_cent_is_refused(tmp_path: Path, figure: str) -> None:
+    declaration = input_named(_manifest(tmp_path), IDENTIFIER)
+    given = Artifact(new_brunswick_kinds().kind(IDENTIFIER), Decimal(figure))
+
+    with pytest.raises(SubCentAmountError, match=f"{IDENTIFIER} must be in whole cents"):
+        declaration.check_given(given)
 
 
 def test_the_tuition_amounts_transferred_line_36_is_a_non_negative_amount_kind() -> None:

@@ -25,7 +25,6 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import SubCentAmountError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
@@ -166,13 +165,6 @@ def test_line_38_adds_the_student_loan_interest_and_the_tuition_from_a_child(
     }
 
     assert _value(tmp_path, "70000", given) == D("20249.98")
-
-
-def test_line_36_refuses_a_fraction_of_a_cent(tmp_path: Path) -> None:
-    given = {"ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36": "0.005"}
-
-    with pytest.raises(SubCentAmountError):
-        _value(tmp_path, "70000", given)
 
 
 def _part() -> dict[str, Any]:
