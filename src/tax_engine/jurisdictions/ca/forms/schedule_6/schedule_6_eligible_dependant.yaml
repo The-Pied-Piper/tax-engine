@@ -1,0 +1,30 @@
+# Whether the filer "had an eligible dependant", the dependant side of Schedule 6's (5000-S6, 2025)
+# "eligible spouse or an eligible dependant" (lines 21, 24 and 26) and the "your child" of its opening
+# condition ("you resided with your spouse or common-law partner or your child"). The form asks it as
+# line 38100 ("Do you have an eligible dependant? 1 Yes or 2 No", the optional input of
+# schedule_6_line_38100_inputs.yaml, checked in schedule_6_line_38100.yaml). An eligible dependant is a
+# child of the filer or their partner who was under 19 and lived with them on December 31, so the
+# answer counts only with the T1's parent answer
+# (`ca/t1_lines_copied_by_provinces.parent_of_a_child_checked`, the optional yes or no answer the T1
+# form takes), and a caller who gives no line 38100 answer gets that T1 answer. Never blank. Not a line
+# of the form.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: core/first_record_count
+    title: Was a parent of a child
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.parent_of_a_child_checked
+    produces:
+      output: ca/cwb_parent_of_a_child
+  - name: ca/count_by_conditions
+    title: Had an eligible dependant
+    params:
+      conditions: ca/cwb_eligible_dependant_conditions
+    consumes:
+      counts:
+        - ca/cwb_parent_of_a_child
+        - ca/cwb_eligible_dependant_checked_line_38100
+      amounts: []
+    produces:
+      output: ca/cwb_eligible_dependant
