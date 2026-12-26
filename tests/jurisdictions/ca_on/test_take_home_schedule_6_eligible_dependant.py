@@ -22,6 +22,16 @@ from tests.federal_forms import FEDERAL_FORMS, form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 from tests.kinds import bundled_kinds
 
+CONDITIONS = (
+    "ca/cwb_dependant_custody_and_control_child",
+    "ca/cwb_dependant_kinship_child",
+    "ca/cwb_dependant_eligible_for_cwb",
+    "ca/cwb_dependant_died_after_june_30_not_living_with_you",
+    "ca/cwb_dependant_not_living_with_you_on_december_31",
+    "ca/cwb_dependant_died_on_or_before_june_30",
+    "ca/cwb_dependant_19_or_older_on_december_31",
+    "ca/cwb_dependant_partner_child",
+)
 PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     "schedule_6_line_38100_inputs.yaml",
@@ -125,14 +135,7 @@ def test_the_part_reads_the_parent_answer_and_line_38100() -> None:
         "counts": [
             "ca/cwb_parent_of_a_child",
             "ca/cwb_eligible_dependant_checked_line_38100",
-            "ca/cwb_dependant_custody_and_control_child_checked",
-            "ca/cwb_dependant_kinship_child_checked",
-            "ca/cwb_dependant_eligible_for_cwb_checked",
-            "ca/cwb_dependant_died_after_june_30_not_living_with_you_checked",
-            "ca/cwb_dependant_not_living_with_you_on_december_31_checked",
-            "ca/cwb_dependant_died_on_or_before_june_30_checked",
-            "ca/cwb_dependant_19_or_older_on_december_31_checked",
-            "ca/cwb_dependant_partner_child_checked",
+            *(f"{condition}_checked" for condition in CONDITIONS),
         ],
         "amounts": [],
     }

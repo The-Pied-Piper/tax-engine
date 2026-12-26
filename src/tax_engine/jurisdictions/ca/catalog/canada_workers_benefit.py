@@ -206,17 +206,6 @@ CWB_DEPENDANT_DIED_AFTER_JUNE_30_NOT_LIVING_WITH_YOU_CHECKED = CountKind.declare
 Schedule 6 (5000-S6): the answer, refused above 1 so that it cannot be answered twice. Not a
 line of the form."""
 
-CWB_RESIDED_WITH_CHILD = CountKind.declare(CATALOG, "cwb_resided_with_child", non_negative=True)
-"""Resided with your child, Schedule 6 (5000-S6): the opening condition "you resided with your
-spouse or common-law partner or your child". 1 for yes, 0 for no, read as 0 when the caller
-gives none. Not a line of the form."""
-
-CWB_RESIDED_WITH_CHILD_CHECKED = CountKind.declare(
-    CATALOG, "cwb_resided_with_child_checked", non_negative=True
-)
-"""Resided with your child, checked, Schedule 6 (5000-S6): the answer, refused above 1 so that it
-cannot be answered twice. Not a line of the form."""
-
 CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31 = CountKind.declare(
     CATALOG, "cwb_dependant_not_living_with_you_on_december_31", non_negative=True
 )
@@ -273,6 +262,17 @@ CWB_DEPENDANT_PARTNER_CHILD_CHECKED = CountKind.declare(
 )
 """Child of your spouse or common-law partner, checked, Schedule 6 (5000-S6): the answer, refused
 above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD = CountKind.declare(CATALOG, "cwb_resided_with_child", non_negative=True)
+"""Resided with your child, Schedule 6 (5000-S6): the opening condition "you resided with your
+spouse or common-law partner or your child". 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_resided_with_child_checked", non_negative=True
+)
+"""Resided with your child, checked, Schedule 6 (5000-S6): the answer, refused above 1 so that it
+cannot be answered twice. Not a line of the form."""
 
 CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
     CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
