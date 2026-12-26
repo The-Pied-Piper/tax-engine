@@ -2,7 +2,8 @@
 # step over line 70 (the net income, `ca-nb/nb428_net_income_line_70`) and line 71 (the UCCB and
 # RDSP repayments, `ca-nb/nb428_uccb_rdsp_repayments_line_71`). Line 71 is the total of the two T1
 # repayment lines (the form's own line 71 step), so it is never blank. The form prints no title
-# for the line, so the step has none.
+# for the line, so the step has none. Line 70 is signed (the form prints the bracket wording), so
+# the sum is signed too; line 74 is where the form floors it.
 # Column 2 "Your spouse or common-law partner" (same form text) adds the same two lines for the
 # partner: line 70 column 2 (the partner net income that line 12 copies, blank when none is given,
 # read as 0 here so a repayment given without a net income still counts) and line 71 column 2

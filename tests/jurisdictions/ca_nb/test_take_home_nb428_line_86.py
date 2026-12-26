@@ -446,3 +446,12 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
             "produces": {"output": "ca-nb/nb428_line_86"},
         },
     ]
+
+
+def test_a_net_income_loss_is_under_the_single_limit(tmp_path: Path) -> None:
+    # A social benefits repayment of 30,000 against a salary of 20,000: line 70 is -10,165.00, shown
+    # in brackets as the form prints it, so the limit less line 70 is 48,653.00 + 10,165.00.
+    values = _values(tmp_path, "20000", {"ca/social_benefits_repayment": "30000.00"})
+
+    assert values["ca-nb/nb428_income_under_single_limit"] == D("58818.00")
+    assert values["ca-nb/nb428_line_86_eligibility_gate"] == D("1.00")
