@@ -1,5 +1,5 @@
-"""The 2026 `ca/top_up_threshold` dataset, derived from 14% of the first bracket threshold 58,523 (Department of Finance report) and the
-2025 form text, pinned with its source and provisional header.
+"""The 2026 `ca/top_up_threshold` dataset, derived from 14% of the first bracket threshold 58,523
+(Department of Finance report) and the 2025 form text, pinned with its source and header.
 """
 
 from __future__ import annotations

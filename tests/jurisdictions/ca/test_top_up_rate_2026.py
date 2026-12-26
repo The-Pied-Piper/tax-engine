@@ -1,5 +1,5 @@
-"""The 2026 `ca/top_up_rate` dataset, derived from the lowest federal rate of 14% (Department of Finance report) and the
-2025 form text, pinned with its source and provisional header.
+"""The 2026 `ca/top_up_rate` dataset, derived from the lowest federal rate of 14%
+(Department of Finance report) and the 2025 form text, pinned with its source and header.
 """
 
 from __future__ import annotations
