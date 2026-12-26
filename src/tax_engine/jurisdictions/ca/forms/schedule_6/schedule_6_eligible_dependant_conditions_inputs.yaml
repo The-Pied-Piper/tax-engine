@@ -28,3 +28,18 @@ inputs:
     required: false
     default: null
     basis: 'Schedule 6 (5000-S6): "if they died after June 30, 2025, they lived with you on the date of death and would have been under 19 years of age on December 31, 2025"'
+  - name: ca/cwb_dependant_not_living_with_you_on_december_31
+    title: "Your dependant did not live with you on December 31, and did not die after June 30 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were under 19 years of age and lived with you on December 31, 2025"'
+  - name: ca/cwb_dependant_died_on_or_before_june_30
+    title: "Your dependant died on or before June 30 (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "(or, if they died after June 30, 2025, they lived with you on the date of death"'
+  - name: ca/cwb_dependant_19_or_older_on_december_31
+    title: "Your dependant was 19 years of age or older on December 31, or, if they died after June 30, would have been (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5000-S6): "They were under 19 years of age and lived with you on December 31, 2025 (or, if they died after June 30, 2025, they lived with you on the date of death and would have been under 19 years of age on December 31, 2025)"'

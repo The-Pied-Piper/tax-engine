@@ -8,8 +8,8 @@
 # (`ca/t1_lines_copied_by_provinces.parent_of_a_child_checked`, the optional yes or no answer the T1
 # form takes) or with a custody and control child or a kinship child (the child the T1 answer does
 # not cover), and a caller who gives no line 38100 answer gets the T1 answer. A dependant who was
-# eligible for the CWB, or who died after June 30 without living with the filer on the date of death,
-# is not an eligible dependant (schedule_6_line_38100_inputs.yaml). Never blank. Not a line of the form.
+# eligible for the CWB, who did not live with the filer, was 19 or older or died on or before June 30,
+# or who died after June 30 without living with the filer on the date of death, is not an eligible dependant (schedule_6_eligible_dependant_conditions_inputs.yaml). Never blank. Not a line of the form.
 form:
   name: ca/schedule_6
 capabilities:
@@ -31,6 +31,9 @@ capabilities:
         - ca/cwb_dependant_kinship_child_checked
         - ca/cwb_dependant_eligible_for_cwb_checked
         - ca/cwb_dependant_died_after_june_30_not_living_with_you_checked
+        - ca/cwb_dependant_not_living_with_you_on_december_31_checked
+        - ca/cwb_dependant_died_on_or_before_june_30_checked
+        - ca/cwb_dependant_19_or_older_on_december_31_checked
       amounts: []
     produces:
       output: ca/cwb_eligible_dependant

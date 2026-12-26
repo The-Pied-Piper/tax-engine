@@ -217,6 +217,48 @@ CWB_RESIDED_WITH_CHILD_CHECKED = CountKind.declare(
 """Resided with your child, checked, Schedule 6 (5000-S6): the answer, refused above 1 so that it
 cannot be answered twice. Not a line of the form."""
 
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31", non_negative=True
+)
+"""Your dependant did not live with you on December 31, and did not die after June 30, Schedule 6
+(5000-S6): a condition of an eligible dependant ("They were under 19 years of age and lived with
+you on Decemb"). 1 for yes, which means the dependant is not an eligible dependant, 0 for no,
+read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5000-S6) dependant not living with you on december 31, checked: the answer, checked,
+refused above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30", non_negative=True
+)
+"""Your dependant died on or before June 30, Schedule 6 (5000-S6): a condition of an eligible
+dependant ("(or, if they died after June 30, 2025, they lived with you o"). 1 for yes, which
+means the dependant is not an eligible dependant, 0 for no, read as 0 when the caller gives
+none. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Schedule 6 (5000-S6) dependant died on or before june 30, checked: the answer, checked, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31", non_negative=True
+)
+"""Your dependant was 19 years of age or older on December 31, or, if they died after June 30,
+would have been, Schedule 6 (5000-S6): a condition of an eligible dependant ("They were under 19
+years of age and lived with you on Decemb"). 1 for yes, which means the dependant is not an
+eligible dependant, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5000-S6) dependant 19 or older on december 31, checked: the answer, checked, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
 CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
     CATALOG, "cwb_partner_died_on_or_before_june_30", non_negative=True
 )

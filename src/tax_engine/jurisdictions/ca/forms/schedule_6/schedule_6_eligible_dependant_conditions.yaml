@@ -37,3 +37,27 @@ capabilities:
       count: "0"
     produces:
       output: ca/cwb_dependant_died_after_june_30_not_living_with_you_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant not living with you on December 31 answer"
+    consumes:
+      count: ca/cwb_dependant_not_living_with_you_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_not_living_with_you_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant died on or before June 30 answer"
+    consumes:
+      count: ca/cwb_dependant_died_on_or_before_june_30
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_died_on_or_before_june_30_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant 19 or older on December 31 answer"
+    consumes:
+      count: ca/cwb_dependant_19_or_older_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_19_or_older_on_december_31_checked

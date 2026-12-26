@@ -1,4 +1,4 @@
-# Schedule 6 (2025 tax year) line 38100, "Do you have an eligible dependant? 1 Yes or 2 No": the answer is yes only for a child of the filer or their partner who was under 19 and lived with them on December 31, so it is never yes for a filer who is not a parent. Four conditions, any of which gives 0: not a parent (position 1 is 0) and no custody and control child (position 3 is 0) and no kinship child (position 4 is 0), the line 38100 answer is no (position 2 is 0), the dependant was eligible for the CWB (position 5 is 1), or the dependant died after June 30 without living with the filer on the date of death (position 6 is 1); else 1. The result is a count, so there is no rounding.
+# Schedule 6 (2025 tax year) line 38100, "Do you have an eligible dependant? 1 Yes or 2 No": the answer is yes only for a child of the filer or their partner who was under 19 and lived with them on December 31, so it is never yes for a filer who is not a parent. Seven conditions, any of which gives 0: not a parent (position 1 is 0) and no custody and control child (position 3 is 0) and no kinship child (position 4 is 0), the line 38100 answer is no (position 2 is 0), the dependant was eligible for the CWB (position 5 is 1), the dependant died after June 30 without living with the filer on the date of death (position 6 is 1), or the dependant did not live with the filer on December 31 (position 7 is 1), died on or before June 30 (position 8 is 1) or was 19 or older (position 9 is 1); else 1. The result is a count, so there is no rounding.
 family: ca/cwb_eligible_dependant_conditions
 tax_year: 2025
 kind: conditions
@@ -27,3 +27,15 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "6", relation: equal_to, than: "1"}
+  - text: Did not live with you on December 31
+    parts:
+      - tests:
+          - {reads: count, position: "7", relation: equal_to, than: "1"}
+  - text: Died on or before June 30
+    parts:
+      - tests:
+          - {reads: count, position: "8", relation: equal_to, than: "1"}
+  - text: 19 years of age or older on December 31
+    parts:
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
