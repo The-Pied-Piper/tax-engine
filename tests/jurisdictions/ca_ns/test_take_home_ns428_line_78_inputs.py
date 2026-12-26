@@ -71,7 +71,10 @@ def test_the_part_declares_only_the_optional_answer_as_printed() -> None:
     assert part["inputs"] == [
         {
             "name": PRISON,
-            "title": f"On {CONDITION[3:]} (1 for yes, 0 for no)",
+            "title": (
+                "On December 31, you were confined to a prison or a similar institution for a "
+                "total of more than six months during the year (1 for yes, 0 for no)"
+            ),
             "reference": "78",
             "required": False,
             "default": None,
