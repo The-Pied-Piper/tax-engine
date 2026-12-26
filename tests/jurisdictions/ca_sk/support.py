@@ -61,3 +61,19 @@ def saskatchewan_parameter_parsers() -> ParameterParserRegistry:
     registry = ParameterParserRegistry()
     saskatchewan_packages().register_parameter_parsers(registry)
     return registry
+
+
+# Schedule SK(S2), test-local, for a test that composes line 41 of the credits form without the
+# schedule: it takes line 13, which line 41 reads across the forms, as an input of 0.
+SK428_S2_FORM = (
+    "form:\n  name: ca-sk/sk428_s2\n  required: true\n  exports:\n"
+    "    - ca-sk/sk428_s2_amounts_transferred_line_13\n"
+    "inputs:\n"
+    "  - name: ca-sk/sk428_s2_amounts_transferred_line_13\n"
+    '    title: "Provincial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "13"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 13"\n'
+)
