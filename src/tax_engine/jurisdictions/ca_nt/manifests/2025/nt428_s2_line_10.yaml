@@ -1,0 +1,51 @@
+# Schedule NT(S2) (2025) line 10. Schedule NT(S2) (CRA 5012-s2-25e): "Line 10: Add lines 7 to 9." One
+# core/sum in line order over lines 7, 8 and 9 as checked. The three steps before it are not lines of
+# the form, so they have no reference: lines 7 to 9 are inputs (nt428_s2_inputs.yaml) that read their
+# figures from their Form NT428, so each is refused when left blank while line 5 is above 0 (read as
+# 0 when line 5 is 0), and an explicit 0 is accepted.
+form:
+  name: ca-nt/nt428_s2
+capabilities:
+  - name: ca/figure_needed_for_amount
+    title: "Line 7, with its figure given"
+    unit: ca/cad
+    consumes:
+      amount: ca-nt/nt428_s2_transferable_amounts_checked_line_5
+      figure: ca-nt/nt428_s2_line_7_input
+    blank:
+      figure: compute
+    produces:
+      output: ca-nt/nt428_s2_line_7_checked
+  - name: ca/figure_needed_for_amount
+    title: "Line 8, with its figure given"
+    unit: ca/cad
+    consumes:
+      amount: ca-nt/nt428_s2_transferable_amounts_checked_line_5
+      figure: ca-nt/nt428_s2_line_8_input
+    blank:
+      figure: compute
+    produces:
+      output: ca-nt/nt428_s2_line_8_checked
+  - name: ca/figure_needed_for_amount
+    title: "Line 9, with its figure given"
+    unit: ca/cad
+    consumes:
+      amount: ca-nt/nt428_s2_transferable_amounts_checked_line_5
+      figure: ca-nt/nt428_s2_line_9_input
+    blank:
+      figure: compute
+    produces:
+      output: ca-nt/nt428_s2_line_9_checked
+  - name: core/sum
+    title: "Add lines 7 to 9"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts:
+        - ca-nt/nt428_s2_line_7_checked
+        - ca-nt/nt428_s2_line_8_checked
+        - ca-nt/nt428_s2_line_9_checked
+    produces:
+      output: ca-nt/nt428_s2_deductions_line_10
