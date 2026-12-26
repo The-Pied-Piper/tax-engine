@@ -27,6 +27,7 @@ CARRIED_FORWARD_FAMILIES = [
     "cent_rounding",
     "cwb_base_amount",
     "cwb_eligible_spouse_conditions",
+    "cwb_resided_with_partner_conditions",
     "cwb_base_amount_with_eligible_spouse",
     "cwb_rate",
     "cwb_rate_with_eligible_dependant",
