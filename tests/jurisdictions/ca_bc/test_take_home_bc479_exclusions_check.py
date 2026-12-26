@@ -111,12 +111,14 @@ def test_the_check_part_checks_each_answer_once_and_counts_each_credit() -> None
                 PARTNER_EXEMPT,
             ),
             SALES_ALLOWED,
+            "ca-bc/bc479_spouse_or_common_law_partner",
         ),
         counted(
             "Renter's tax credit not barred",
             "ca-bc/renters_credit_exclusions",
             (CONFINED, DIED, BANKRUPT, NOT_RESIDENT, FOREIGN, PARTNER_CLAIMING_RENTERS),
             RENTERS_ALLOWED,
+            "ca-bc/bc479_spouse_or_common_law_partner",
         ),
         {
             "name": "ca/count_by_conditions",

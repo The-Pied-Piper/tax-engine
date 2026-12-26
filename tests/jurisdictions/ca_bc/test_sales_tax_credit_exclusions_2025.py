@@ -66,14 +66,19 @@ TEXTS = (
 )
 
 # Made up for this test and not registered: the answers and the count they give.
-ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 8 + 1))
+ANSWERS = tuple(CountKind(f"ex/answer_{number}") for number in range(1, 9 + 1))
 ALLOWED = CountKind("ex/allowed")
 
 
+PARTNER_POSITIONS = (6, 7, 8)
+PARTNER = 9
+
+
 def _condition(position: int, text: str) -> Condition:
-    return Condition(
-        text, (ConditionPart((ConditionTest("count", position, "equal_to", D(1), None),)),)
-    )
+    parts = [ConditionPart((ConditionTest("count", position, "equal_to", D(1), None),))]
+    if position in PARTNER_POSITIONS:
+        parts.append(ConditionPart((ConditionTest("count", PARTNER, "equal_to", D(1), None),)))
+    return Condition(text, tuple(parts))
 
 
 def test_the_count_is_0_when_any_of_the_8_answers_is_yes() -> None:
@@ -82,7 +87,7 @@ def test_the_count_is_0_when_any_of_the_8_answers_is_yes() -> None:
     assert data.values == ConditionList(
         0, tuple(_condition(number, text) for number, text in enumerate(TEXTS, start=1))
     )
-    assert data.values.count_positions_read == frozenset(range(1, 8 + 1))
+    assert data.values.count_positions_read == frozenset(range(1, 9 + 1))
     assert data.values.amount_positions_read == frozenset()
 
 
@@ -99,7 +104,18 @@ def test_the_dataset_cites_the_guide_and_does_not_round() -> None:
 def test_one_yes_answer_gives_0_and_all_no_gives_1(yes: int | None, count: int) -> None:
     capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (), ALLOWED)
     given = tuple(
-        Artifact(kind, int(yes == number)) for number, kind in enumerate(ANSWERS, start=1)
+        Artifact(kind, int(yes == number or number == PARTNER))
+        for number, kind in enumerate(ANSWERS, start=1)
     )
 
     assert capability.compute(given).outputs == (Artifact(ALLOWED, count),)
+
+
+@pytest.mark.parametrize("position", PARTNER_POSITIONS)
+def test_a_partner_answer_of_yes_bars_nothing_without_a_partner(position: int) -> None:
+    capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), ANSWERS, (), ALLOWED)
+    given = tuple(
+        Artifact(kind, int(number == position)) for number, kind in enumerate(ANSWERS, start=1)
+    )
+
+    assert capability.compute(given).outputs == (Artifact(ALLOWED, 1),)
