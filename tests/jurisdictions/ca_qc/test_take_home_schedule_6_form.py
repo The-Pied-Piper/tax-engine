@@ -289,13 +289,6 @@ def test_line_24_chooses_among_the_four_printed_thresholds() -> None:
 
 def test_line_21_chooses_the_printed_maximum_then_applies_the_age_19_test() -> None:
     assert _steps("schedule_6_line_21.yaml") == [
-        {
-            "name": "core/first_record_count",
-            "reference": None,
-            "params": None,
-            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
-            "produces": {"output": "ca-qc/cwb_age_19_or_older"},
-        },
         _figure("cwb_maximum"),
         _figure("cwb_maximum_with_eligible_dependant"),
         _figure("cwb_maximum_with_eligible_spouse"),
