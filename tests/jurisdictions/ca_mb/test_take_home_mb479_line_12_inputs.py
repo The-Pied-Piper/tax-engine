@@ -60,6 +60,12 @@ LINES = [
     ),
 ]
 
+# The title each input carries; the basis keeps the printed text.
+CLAIMED = {
+    "10": "Age credit for spouse or common-law partner claimed",
+    "11": "Disability credit for spouse or common-law partner claimed",
+}
+
 FORM = """\
 form:
   name: ca-mb/mb479
@@ -94,7 +100,7 @@ def test_the_part_declares_only_the_two_spouse_credit_inputs() -> None:
     assert part["inputs"] == [
         {
             "name": identifier,
-            "title": title,
+            "title": CLAIMED[reference],
             "unit": "ca/cad",
             "required": False,
             "default": None,

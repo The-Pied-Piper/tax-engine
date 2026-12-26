@@ -38,14 +38,13 @@ LINE_10 = "ca-mb/mb479_age_credit_spouse_line_10"
 LINE_11 = "ca-mb/mb479_disability_credit_spouse_line_11"
 CLAIM_10 = "ca-mb/mb479_age_credit_spouse_claim_line_10"
 CLAIM_11 = "ca-mb/mb479_disability_credit_spouse_claim_line_11"
-EXCLUSIONS = "ca-mb/mb479_personal_tax_credit_exclusions_count"
 
 
 def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
     value = compute_line(
         tmp_path,
         FILE,
-        {EXCLUSIONS: "1"},
+        {},
         OUTPUT,
         extra_parts=(
             *form_parts("t1_lines_copied_by_provinces"),
@@ -53,8 +52,6 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
             MB_PARTS / "mb479_line_9_inputs.yaml",
             MB_PARTS / "mb479_line_9.yaml",
             MB_PARTS / "mb479_line_12_inputs.yaml",
-            MB_PARTS / "mb479_line_10.yaml",
-            MB_PARTS / "mb479_line_11.yaml",
             MB_PARTS / "mb479_line_10.yaml",
             MB_PARTS / "mb479_line_11.yaml",
         ),
@@ -74,11 +71,11 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
         ({}, "0.00"),
         ({SPOUSE: "1"}, "195.00"),
         ({SPOUSE: "0"}, "0.00"),
-        ({CLAIM_10: "113"}, "113.00"),
-        ({CLAIM_11: "113"}, "113.00"),
+        ({SPOUSE: "1", CLAIM_10: "113"}, "308.00"),
+        ({SPOUSE: "0", CLAIM_11: "113"}, "0.00"),
         ({SPOUSE: "1", CLAIM_11: "113"}, "308.00"),
         ({SPOUSE: "1", CLAIM_10: "113", CLAIM_11: "113"}, "421.00"),
-        ({CLAIM_10: "0.005"}, "0.01"),
+        ({SPOUSE: "1", CLAIM_10: "0.005"}, "195.01"),
     ],
 )
 def test_line_12_adds_lines_9_to_11(tmp_path: Path, given: dict[str, str], expected: str) -> None:

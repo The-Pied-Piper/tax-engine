@@ -73,7 +73,6 @@ PARTS = (
     MB_PARTS / "mb479_line_7_inputs.yaml",
     MB_PARTS / "mb479_line_7.yaml",
     MB_PARTS / "mb479_line_8.yaml",
-    MB_PARTS / "mb479_personal_tax_credit_exclusions.yaml",
     MB_PARTS / "mb479_line_13_dependants_inputs.yaml",
     MB_PARTS / "mb479_line_14_dependants_inputs.yaml",
     MB_PARTS / "mb479_line_15_dependants_inputs.yaml",

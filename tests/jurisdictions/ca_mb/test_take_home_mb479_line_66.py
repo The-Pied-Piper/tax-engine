@@ -77,7 +77,6 @@ MB479_PARTS = (
     "mb479_line_16_dependants_inputs.yaml",
     "mb479_line_13.yaml",
     "mb479_line_8.yaml",
-    "mb479_personal_tax_credit_exclusions.yaml",
     "mb479_line_9_inputs.yaml",
     "mb479_line_9.yaml",
     "mb479_line_12_inputs.yaml",

@@ -1227,13 +1227,6 @@ MB428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
 """Tax on the taxable income over the lower bound, MB428 line 6 "Line 6: Line 4 multiplied by the
 percentage from line 5 =": line 4 times the line 5 rate, rounded half-up to the cent."""
 
-MB479_PERSONAL_TAX_CREDIT_EXCLUSIONS_COUNT = CountKind.declare(
-    CATALOG, "mb479_personal_tax_credit_exclusions_count", non_negative=True
-)
-"""Personal tax credit multiplier, MB479 lines 8 and 10 to 16: 0 when any of line 7's six answers
-(the guide's non-qualifying conditions, residency, one claim per couple) is yes, else 1, from the
-`ca-mb/personal_tax_credit_lines_exclusions` dataset. Not a printed line."""
-
 MB479_AGE_CREDIT_BEFORE_EXCLUSIONS_LINE_8 = AmountKind.declare(
     CATALOG, "mb479_age_credit_before_exclusions_line_8", non_negative=True
 )

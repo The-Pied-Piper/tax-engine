@@ -1,7 +1,7 @@
 # Form MB479 (2025, CRA 5007-TC) line 11: "Line 11: Disability credit for spouse or common-law partner Claim $113". The credit claimed is the caller's input
 # (mb479_line_12_inputs.yaml; the engine asks no partner birth year or partner disability answer), read as blank when left out and then
 # as 0. Guide 5007-PC, "Individuals who do not qualify", heads the whole personal tax credit, so one core/times_count of that claim by the
-# count of mb479_personal_tax_credit_exclusions.yaml (0 when a bar applies, else 1) is line 11, never blank. Line 12 adds it.
+# count of mb479_line_9.yaml (`ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9`: the spouse confined answer, line 7's six answers and whether there was a spouse) (0 when a bar applies, else 1) is line 11, never blank. Line 12 adds it.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -13,7 +13,7 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_disability_credit_spouse_claim_line_11
-      count: ca-mb/mb479_personal_tax_credit_exclusions_count
+      count: ca-mb/mb479_basic_credit_spouse_exclusions_count_line_9
     blank:
       amount: "0"
     produces:

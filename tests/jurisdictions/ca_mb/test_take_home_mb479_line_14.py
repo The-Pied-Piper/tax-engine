@@ -21,7 +21,7 @@ from tests.jurisdictions.ca_mb.support import manitoba_kinds
 
 D = Decimal
 INPUT = "ca-mb/mb479_disability_claims_number_line_14"
-EXCLUSIONS = "ca-mb/mb479_personal_tax_credit_exclusions_count"
+EXCLUSIONS = "ca-mb/mb479_basic_credit_exclusions_count_line_7"
 OUTPUT = "ca-mb/mb479_disability_credit_line_14"
 
 

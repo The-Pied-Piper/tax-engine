@@ -99,7 +99,7 @@ def test_the_part_is_the_copy_the_conditions_the_claim_and_the_product() -> None
             "params": {"rounding": "ca-mb/cent_rounding"},
             "consumes": {
                 "amount": BEFORE,
-                "count": "ca-mb/mb479_personal_tax_credit_exclusions_count",
+                "count": "ca-mb/mb479_basic_credit_exclusions_count_line_7",
             },
             "produces": {"output": LINE_13},
         },

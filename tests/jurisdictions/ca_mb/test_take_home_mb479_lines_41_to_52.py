@@ -100,7 +100,6 @@ REAL_PARTS = (
     "mb479_line_6.yaml",
     "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
-    "mb479_personal_tax_credit_exclusions.yaml",
     "mb479_line_8.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
     "mb479_line_22.yaml",

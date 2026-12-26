@@ -31,7 +31,6 @@ LINES = (
     "mb479_line_28.yaml",
     "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
-    "mb479_personal_tax_credit_exclusions.yaml",
     "mb479_line_8.yaml",
 )
 LINE_8 = "ca-mb/mb479_age_credit_line_8"

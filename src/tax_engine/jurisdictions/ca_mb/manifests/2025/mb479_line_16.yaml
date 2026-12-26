@@ -15,7 +15,7 @@
 # answer of mb479_line_16_dependants_inputs.yaml (blank read as 0). The product of box B reads box A.
 #
 # The guide's "Individuals who do not qualify" heads the whole personal tax credit, so a last core/times_count step multiplies the
-# product by the count of mb479_personal_tax_credit_exclusions.yaml (0 when a bar applies, else 1); that step is box B, the line's
+# product by the count of mb479_line_7.yaml (`ca-mb/mb479_basic_credit_exclusions_count_line_7`) (0 when a bar applies, else 1); that step is box B, the line's
 # output. The step before it, the product before the bars, is not a line of the form.
 form:
   name: ca-mb/mb479
@@ -56,6 +56,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_dependent_children_credit_before_exclusions_line_16
-      count: ca-mb/mb479_personal_tax_credit_exclusions_count
+      count: ca-mb/mb479_basic_credit_exclusions_count_line_7
     produces:
       output: ca-mb/mb479_dependent_children_credit_line_16

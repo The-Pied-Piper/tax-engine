@@ -103,7 +103,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
                 "params": {"rounding": "ca-mb/cent_rounding"},
                 "consumes": {
                     "amount": before,
-                    "count": "ca-mb/mb479_personal_tax_credit_exclusions_count",
+                    "count": "ca-mb/mb479_basic_credit_exclusions_count_line_7",
                 },
                 "produces": {"output": f"ca-mb/mb479_{out}_line_{line}"},
             },
