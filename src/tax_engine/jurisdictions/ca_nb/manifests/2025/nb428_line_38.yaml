@@ -8,7 +8,6 @@ form:
   name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
-    title: "Credits subtotal from line 33"
     unit: ca/cad
     consumes:
       records: ca-nb/nb428.nb428_credits_subtotal_line_33
