@@ -59,7 +59,7 @@ def test_line_84_is_one_titled_subtract_not_below_zero() -> None:
             "reference": "84",
             "unit": "ca/cad",
             "params": {"rounding": "ca-ns/cent_rounding"},
-            "consumes": {"amount": s.LINE_76, "less": s.LINE_83},
+            "consumes": {"amount": s.LINE_78, "less": s.LINE_83},
             "produces": {"output": s.LINE_84},
         }
     ]

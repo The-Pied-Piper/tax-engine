@@ -851,6 +851,19 @@ NS428_LOW_INCOME_REDUCTION_LINE_76 = AmountKind.declare(
 """NS428 line 76 "Line 74 plus line 75": the reduction of line 74 plus the reduction for dependent
 children. Line 78 is a copy of it and has no step."""
 
+NS428_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "ns428_age_19_or_older", non_negative=True)
+"""Aged 19 or older, or with a spouse or common-law partner, or a parent, for the low-income tax
+reduction (NS428 lines 65 to 85): the T1's `ca/age_19_or_older` flag, 1 or 0; blank when the year
+of birth is blank, and the reduction is then claimed in full. Not a line of the form."""
+
+NS428_LOW_INCOME_REDUCTION_LINE_78 = AmountKind.declare(
+    CATALOG, "ns428_low_income_reduction_line_78", non_negative=True
+)
+"""NS428 line 78 "Amount from line 76 of the previous page", for a filer who can claim the
+reduction: line 76 where the filer was 19 or older, had a spouse or common-law partner or was a
+parent (the guide 5003-PC's conditions for the low-income tax reduction), else 0.00. Line 84 reads
+it."""
+
 LOW_INCOME_REDUCTION_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "low_income_reduction_base_amount", non_negative=True
 )
