@@ -101,6 +101,25 @@ def test_a_partner_on_december_31_refuses_line_30400_even_when_their_amount_is_n
         _sheets("70000", {PARTNER: "30000", SPOUSE: "1", DEPENDANT: "0"})
 
 
+def test_a_partner_on_december_31_refuses_line_30400_for_2026_too() -> None:
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(kinds.kind(SPOUSE), 1),
+        Artifact(kinds.kind(PARTNER), D("30000")),
+        Artifact(kinds.kind(DEPENDANT), D("0")),
+    ]
+    with pytest.raises(InputBelowBoundError, match="ca/eligible_dependant_claim_allowed"):
+        build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2026, tuple(given)))
+
+
+def test_a_partner_with_no_dependant_claim_is_unchanged() -> None:
+    sheets = _sheets("70000", {PARTNER: "30000", SPOUSE: "1"})
+    (t1,) = sheets["ca/t1_tax_and_credits"]
+
+    assert t1.get(artifact_kinds().kind("ca/eligible_dependant_amount_line_80")).value == D("0.00")
+
+
 def test_no_partner_on_december_31_leaves_line_30400_allowed() -> None:
     kinds = artifact_kinds()
     sheets = _sheets("70000", {SPOUSE: "0", DEPENDANT: "0"})

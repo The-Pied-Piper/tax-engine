@@ -16,7 +16,8 @@
 # (`ca/eligible_dependant_net_income_line_4`) and the amount claimed
 # (`ca/eligible_dependant_amount_allowed`, line 5 read as 0 where it is blank, no printed line, which
 # T1 line 80, and so line 84, and the shared take-home marginal rate form read). The form allows line
-# 30400 only if no amount is claimed on line 30300: an amount claimed on both is refused.
+# 30400 only if no amount is claimed on line 30300 and the filer had no spouse or common-law partner on
+# December 31 (the T1 partner answer): an amount claimed on both, or beside a partner, is refused.
 # The block "Information about your dependant" of line 30400 asks the dependant's "Year of birth"
 # (`ca/eligible_dependant_birth_year`, an optional input, blank when no dependant is named), exported
 # for the provincial forms that copy the claim (the young-children charts of Nova Scotia and Nunavut
