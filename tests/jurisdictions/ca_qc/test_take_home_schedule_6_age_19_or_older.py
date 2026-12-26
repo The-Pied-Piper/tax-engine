@@ -22,15 +22,10 @@ def test_the_age_parts_read_the_year_and_work_out_the_age_test() -> None:
 
     assert resided_part["form"] == age_part["form"] == {"name": "ca-qc/schedule_6"}
     (resided,) = resided_part["capabilities"]
-    year, parent, flag = age_part["capabilities"]
+    year, flag = age_part["capabilities"]
     assert year["name"] == "core/first_record_count"
     assert year["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.birth_year_checked"}
     assert year["produces"] == {"output": "ca-qc/cwb_birth_year"}
-    assert parent["name"] == "core/first_record_count"
-    assert parent["consumes"] == {
-        "records": "ca/t1_lines_copied_by_provinces.parent_of_a_child_checked"
-    }
-    assert parent["produces"] == {"output": "ca-qc/cwb_parent_of_a_child"}
     assert resided["name"] == "ca/count_by_conditions"
     assert resided["params"] == {"conditions": "ca-qc/cwb_resided_with_partner_conditions"}
     assert resided["consumes"]["counts"] == [
@@ -45,6 +40,6 @@ def test_the_age_parts_read_the_year_and_work_out_the_age_test() -> None:
     assert flag["consumes"]["counts"] == [
         "ca-qc/cwb_birth_year",
         "ca-qc/cwb_resided_with_partner",
-        "ca-qc/cwb_parent_of_a_child",
+        "ca-qc/cwb_eligible_dependant_checked_line_38100",
     ]
     assert flag["produces"] == {"output": "ca-qc/cwb_age_19_or_older"}

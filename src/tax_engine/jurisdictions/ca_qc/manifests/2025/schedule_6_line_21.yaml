@@ -10,7 +10,7 @@
 #
 # The schedule's opening condition on age (page 1) is `ca-qc/cwb_age_19_or_older`, worked out in
 # schedule_6_age_19_or_older.yaml, so a filer under 19 does not complete the schedule and has no
-# benefit unless they resided with a partner or are a parent.
+# benefit unless they resided with a partner or have an eligible dependant.
 # 1 to 4. the four printed figures; 5 to 7. the choices between them (not lines of the form).
 # 8. core/times_count: the chosen figure times the age test is line 21: the figure when it passes,
 #    $0.00 when not (a blank test is read as 1), so lines 22 and 28 are 0.00 as well.
