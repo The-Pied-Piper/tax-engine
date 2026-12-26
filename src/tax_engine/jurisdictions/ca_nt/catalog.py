@@ -147,8 +147,8 @@ NT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 )
 """Amount for an eligible dependant, NT428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
 enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
-which is no claim. Checked against line 13 (`nt428_credits_line_16.yaml`), then read by line 18 as
-`nt428_eligible_dependant_amount_allowed`."""
+which is no claim. Checked against line 13 (`nt428_credits_line_16_claim_check.yaml`), then read by
+line 18 as `nt428_eligible_dependant_amount_allowed`."""
 
 NT428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "nt428_eligible_dependant_claim_allowed", non_negative=True
