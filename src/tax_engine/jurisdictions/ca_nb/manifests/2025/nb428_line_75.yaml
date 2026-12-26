@@ -5,7 +5,7 @@
 # "Amount from line 75 of the previous page" is a copy of this line with no step of its own (owner
 # ruling, 18 Nov 2026), and line 83 reads this line.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/sum
     title: "Adjusted family income"

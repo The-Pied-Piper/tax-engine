@@ -1,0 +1,16 @@
+# Form NB428 (CRA 5004-C) line 37 and line 58640: "Line 37 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule NB(S2))". Schedule NB(S2) line 12 says to enter its
+# amount on line 58640 of Form NB428, so the one step is core/record_total over the schedule's line 12
+# export. A caller with no spouse figures has line 12 of 0, so line 37 is
+# 0. Line 38 adds it.
+form:
+  name: ca-nb/nb428_tax
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "37"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428_s2.nb428_s2_amounts_transferred_line_12
+    produces:
+      output: ca-nb/nb428_amounts_transferred_from_spouse_line_37

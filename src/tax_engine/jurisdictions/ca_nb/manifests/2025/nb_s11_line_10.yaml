@@ -1,0 +1,18 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 10: "Line 10: Line 7 plus line 9 Enter this amount on line 58560
+# of your Form NB428. Your New Brunswick tuition and education amounts claimed for 2025 =". The output is the
+# schedule's export, read by NB428 line 35.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/sum
+    title: "Your New Brunswick tuition and education amounts claimed for 2025"
+    reference: "10"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      parts:
+        - ca-nb/nb_s11_unused_amounts_claimed_line_7
+        - ca-nb/nb_s11_tuition_amount_line_9
+    produces:
+      output: ca-nb/nb_s11_amount_claimed_line_10

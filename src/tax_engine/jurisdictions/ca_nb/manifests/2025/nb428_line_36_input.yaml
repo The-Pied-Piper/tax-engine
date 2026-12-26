@@ -1,0 +1,18 @@
+# NB428 (2025) input a salary-only caller does not give.
+# Line 36 and line 58600: Tuition amounts transferred from a child or grandchild (Form NB428, CRA
+# 5004-C). The figure is taken as one optional input the way the form takes it, a dollar amount
+# entered on the line. A request that leaves the line out is read as blank, and the sum that reads
+# it (line 38) counts a blank as 0. The line is a dollars-and-cents box, so a fraction of a cent is
+# refused (`whole_cents`). Guide 5004-PC (line 58600) caps each student's transfer at $5,000 less
+# their own claim; that is per student and the line takes one total, so no cap is applied here.
+form:
+  name: ca-nb/nb428_tax
+inputs:
+  - name: ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36
+    title: "Tuition amounts transferred from a child or grandchild"
+    reference: "36"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: "Line 36 and line 58600: Tuition amounts transferred from a child or grandchild"

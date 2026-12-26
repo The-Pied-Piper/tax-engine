@@ -36,6 +36,13 @@ MB428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+MB428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "mb428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `mb428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 MB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "mb428_spouse_amount_line_13", non_negative=True
 )
@@ -55,6 +62,13 @@ MB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, MB428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+MB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "mb428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `mb428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 MB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "mb428_eligible_dependant_amount_line_16", non_negative=True
@@ -1736,6 +1750,13 @@ MB479_MONTHS_RENTED_LINE_37 = AmountKind.declare(
 """Number of months, MB479 line 37 "Line 37 and line 61167: Number of months (total of column C
 above)": the column total as the filer gives it, an optional input that is 0 when left out; line 38
 multiplies line 36 by it."""
+
+MB479_MONTHS_RENTED_CHECKED_LINE_37 = AmountKind.declare(
+    CATALOG, "mb479_months_rented_checked_line_37", non_negative=True
+)
+"""Number of months, MB479 line 37 "Number of months (total of column C above)" against line 34
+"Number of months in the year 12": the months entered, passed on unchanged when at most the 12
+months of the year, refused above it."""
 
 MB479_RENTERS_BASE_AMOUNT_LINE_31 = AmountKind.declare(
     CATALOG, "mb479_renters_base_amount_line_31", non_negative=True

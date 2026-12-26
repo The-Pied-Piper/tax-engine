@@ -73,7 +73,21 @@ NB428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 )
 """Spouse's or common-law partner's net income, NB428 line 12 "Your spouse's or common-law
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
-for that figure. Signed because the form prints no floor; blank where no figure is given."""
+for that figure. Signed because the form prints no floor; blank where no figure is given. The
+second part of the form reads it as line 70 column 2 (line 72)."""
+
+NB428_SPOUSE_NET_INCOME_FROM_LINE_12_LINE_70 = AmountKind.declare(
+    CATALOG, "nb428_spouse_net_income_from_line_12_line_70", non_negative=False
+)
+"""The partner's net income as NB428 line 70 column 2 takes it from line 12 (the form's second part
+reads line 12 of its first part). Signed like line 12; blank where no figure is given."""
+
+NB428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nb428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `nb428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
 
 NB428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_13 = AmountKind.declare(
     CATALOG, "nb428_spouse_amount_before_maximum_line_13", non_negative=True
@@ -106,6 +120,13 @@ NB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, NB428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+NB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nb428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `nb428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 NB428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_16 = AmountKind.declare(
     CATALOG, "nb428_eligible_dependant_amount_before_maximum_line_16", non_negative=True
@@ -197,6 +218,12 @@ NB428_TAX_ON_TAXABLE_INCOME_LINE_8 = AmountKind.declare(
 """New Brunswick tax on taxable income, NB428 line 8 "Line 8: Line 6 plus line 7 New Brunswick tax
 on taxable income =": line 6 plus line 7, read by line 54 on the tax form."""
 
+NB428_TAX_FROM_LINE_8_LINE_54 = AmountKind.declare(
+    CATALOG, "nb428_tax_from_line_8_line_54", non_negative=True
+)
+"""New Brunswick tax on taxable income copied to NB428 line 54 "New Brunswick tax on taxable income
+from line 8" (the form's second part reads line 8 of its first part)."""
+
 NB428_CREDITS_SUBTOTAL_LINE_30 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_30", non_negative=True
 )
@@ -207,13 +234,250 @@ NB428_CREDITS_SUBTOTAL_LINE_33 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_33", non_negative=True
 )
 """New Brunswick credits subtotal, NB428 line 33 "Add lines 30 to 32.": line 30, the disability
-amounts being blank claims."""
+amounts being blank claims. The second part of the form reads it for line 38."""
+
+NB428_CREDITS_FROM_LINE_33_LINE_38 = AmountKind.declare(
+    CATALOG, "nb428_credits_from_line_33_line_38", non_negative=True
+)
+"""Line 33 as line 38 adds it: NB428 line 38 "Add lines 33 to 37." (the form's second part reads
+line 33 of its first part)."""
+
+NB428_STUDENT_LOAN_INTEREST_LINE_34 = AmountKind.declare(
+    CATALOG, "nb428_student_loan_interest_line_34", non_negative=True
+)
+"""Interest paid on your student loans, NB428 line 34 and line 58520 "Interest paid on your student
+loans (amount from line 31900 of your return)": a record total of the T1's export
+(`ca/student_loan_interest_line_31900`), 0 when the caller has none."""
+
+NB428_TUITION_AND_EDUCATION_AMOUNTS_LINE_35 = AmountKind.declare(
+    CATALOG, "nb428_tuition_and_education_amounts_line_35", non_negative=True
+)
+"""Your tuition and education amounts, NB428 line 35 and line 58560 "Your tuition and education
+amounts (attach Schedule NB(S11))": a record total of Schedule NB(S11) line 10."""
+
+NB_S11_UNUSED_AMOUNTS_LINE_1 = AmountKind.declare(
+    CATALOG, "nb_s11_unused_amounts_line_1", non_negative=True
+)
+"""Schedule NB(S11) line 1 "Enter your unused amounts from your 2024 notice of assessment or
+reassessment": a caller input, read as 0 when it is left out."""
+
+NB_S11_FEDERAL_TUITION_LINE_2 = AmountKind.declare(
+    CATALOG, "nb_s11_federal_tuition_line_2", non_negative=True
+)
+"""Schedule NB(S11) line 2 and line 59140 "Enter the amount from line 8 of your federal Schedule
+11": a caller input, read as 0 when it is left out, because the engine does not build the federal
+Schedule 11."""
+
+NB_S11_TOTAL_AVAILABLE_LINE_3 = AmountKind.declare(
+    CATALOG, "nb_s11_total_available_line_3", non_negative=True
+)
+"""Schedule NB(S11) line 3 "Line 1 plus line 2": the total available tuition and education
+amounts."""
+
+NB_S11_TAXABLE_INCOME = AmountKind.declare(CATALOG, "nb_s11_taxable_income", non_negative=True)
+"""Schedule NB(S11) line 4, the amount from line 26000 of the return (T1 taxable income), the figure
+tested against the $51,306 threshold. Not a printed line of the schedule."""
+
+NB_S11_NEW_BRUNSWICK_TAX_ON_TAXABLE_INCOME = AmountKind.declare(
+    CATALOG, "nb_s11_new_brunswick_tax_on_taxable_income", non_negative=True
+)
+"""Schedule NB(S11) line 4, the "Amount from line 8 of your Form NB428" that is divided by 9.4% over
+the threshold. Not a printed line of the schedule."""
+
+NB_S11_INCOME_BASE_LINE_4 = AmountKind.declare(
+    CATALOG, "nb_s11_income_base_line_4", non_negative=True
+)
+"""Schedule NB(S11) line 4: line 26000 if it is $51,306 or less, otherwise NB428 line 8 divided by
+9.4%."""
+
+NB_S11_CREDITS_LINE_5 = AmountKind.declare(CATALOG, "nb_s11_credits_line_5", non_negative=True)
+"""Schedule NB(S11) line 5 "Enter the amount from line 33 of your Form NB428"."""
+
+NB_S11_INCOME_BASE_LESS_CREDITS_LINE_6 = AmountKind.declare(
+    CATALOG, "nb_s11_income_base_less_credits_line_6", non_negative=True
+)
+"""Schedule NB(S11) line 6 "Line 4 minus line 5 (if negative, enter "0")"."""
+
+NB_S11_UNUSED_AMOUNTS_CLAIMED_LINE_7 = AmountKind.declare(
+    CATALOG, "nb_s11_unused_amounts_claimed_line_7", non_negative=True
+)
+"""Schedule NB(S11) line 7, the unused tuition and education amounts claimed for 2025: the lesser of
+line 1 and line 6."""
+
+NB_S11_REMAINDER_LINE_8 = AmountKind.declare(CATALOG, "nb_s11_remainder_line_8", non_negative=True)
+"""Schedule NB(S11) line 8 "Line 6 minus line 7"."""
+
+NB_S11_TUITION_AMOUNT_LINE_9 = AmountKind.declare(
+    CATALOG, "nb_s11_tuition_amount_line_9", non_negative=True
+)
+"""Schedule NB(S11) line 9, the 2025 tuition amount: the lesser of line 2 and line 8."""
+
+NB_S11_AMOUNT_CLAIMED_LINE_10 = AmountKind.declare(
+    CATALOG, "nb_s11_amount_claimed_line_10", non_negative=True
+)
+"""Schedule NB(S11) line 10 "Line 7 plus line 9", your New Brunswick tuition and education amounts
+claimed for 2025, entered on NB428 line 58560 (line 35)."""
+
+NB428_TUITION_AMOUNTS_TRANSFERRED_FROM_CHILD_OR_GRANDCHILD_LINE_36 = AmountKind.declare(
+    CATALOG,
+    "nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36",
+    non_negative=True,
+)
+"""Tuition amounts transferred from a child or grandchild, NB428 line 36 and line 58600: the amount
+as the filer gives it, an optional input; a blank input is read as blank."""
+
+NB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_37 = AmountKind.declare(
+    CATALOG, "nb428_amounts_transferred_from_spouse_line_37", non_negative=True
+)
+"""Amounts transferred from your spouse or common-law partner, NB428 line 37 and line 58640 "Line 37
+and line 58640: Amounts transferred from your spouse or common-law partner (attach Schedule
+NB(S2))": a record total of Schedule NB(S2) line 12, 0 when no spouse figures are given."""
+
+NB428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "nb428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule NB(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+NB428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "nb428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule NB(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form NB428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+NB428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "nb428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule NB(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form NB428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+NB428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "nb428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule NB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form NB428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+NB428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "nb428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule NB(S2) line 2 "(maximum $1,000)": the printed maximum, from the
+`ca-nb/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+NB428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "nb428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule NB(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form NB428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+NB428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "nb428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule NB(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form NB428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+NB428_S2_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "nb428_s2_tuition_amount_line_4", non_negative=True
+)
+"""Schedule NB(S2) line 4 and line 59090 "Enter the provincial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition and education amounts, an input read as 0 when left
+out."""
+
+NB428_S2_TRANSFERABLE_AMOUNTS_LINE_5 = AmountKind.declare(
+    CATALOG, "nb428_s2_transferable_amounts_line_5", non_negative=True
+)
+"""Schedule NB(S2) line 5 "Add lines 1 to 4.": the spouse's age amount, pension income amount (after
+its maximum check), disability amount and tuition and education amounts."""
+
+NB428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_5 = AmountKind.declare(
+    CATALOG, "nb428_s2_transferable_amounts_checked_line_5", non_negative=True
+)
+"""Schedule NB(S2) line 5, passed on unchanged once their line 26000 or their Form NB428 line 8 is
+given: line 5 above 0 with both left out is refused. Not a line of the form."""
+
+NB428_S2_SPOUSE_TAXABLE_INCOME_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "nb428_s2_spouse_taxable_income_line_6_input", non_negative=True
+)
+"""Schedule NB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$51,306 or less": their taxable income, an input read as blank when left out."""
+
+NB428_S2_SPOUSE_TAX_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "nb428_s2_spouse_tax_line_6_input", non_negative=True
+)
+"""Schedule NB(S2) line 6 "Amount from line 8 of their Form NB428 divided by 9.4%": their line 8,
+an input read as blank when left out."""
+
+NB428_S2_SPOUSE_INCOME_LINE_6 = AmountKind.declare(
+    CATALOG, "nb428_s2_spouse_income_line_6", non_negative=True
+)
+"""Schedule NB(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$51,306 or less. If it is more than $51,306, enter the result of the following calculation: Amount
+from line 8 of their Form NB428 divided by 9.4%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+NB428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "nb428_s2_line_7_input", non_negative=True)
+"""Schedule NB(S2) line 7 "Amount from line 58040 of their Form NB428": an input read as blank when
+left out."""
+
+NB428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "nb428_s2_line_8_input", non_negative=True)
+"""Schedule NB(S2) line 8 "Amount from line 25 of their Form NB428": an input read as blank when
+left out."""
+
+NB428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "nb428_s2_line_9_input", non_negative=True)
+"""Schedule NB(S2) line 9 "Amount from line 58560 of their Form NB428": an input read as blank when
+left out."""
+
+NB428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "nb428_s2_line_7_checked", non_negative=True)
+"""Schedule NB(S2) line 7, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NB428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "nb428_s2_line_8_checked", non_negative=True)
+"""Schedule NB(S2) line 8, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NB428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "nb428_s2_line_9_checked", non_negative=True)
+"""Schedule NB(S2) line 9, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NB428_S2_DEDUCTIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "nb428_s2_deductions_line_10", non_negative=True
+)
+"""Schedule NB(S2) line 10 "Add lines 7 to 9.": the sum of lines 7, 8 and 9."""
+
+NB428_S2_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "nb428_s2_adjusted_income_line_11", non_negative=True
+)
+"""Schedule NB(S2) line 11 and line 59120 "Line 6 minus line 10 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+NB428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "nb428_s2_unused_amounts", non_negative=True)
+"""Schedule NB(S2) line 12 "Line 5 minus line 11 (if negative, enter "0")": line 5 less line 11, not
+below zero, before the separation rule. Not a line of the form."""
+
+NB428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "nb428_s2_not_separated_90_days", non_negative=True
+)
+"""Schedule NB(S2) "You can claim these amounts if you are eligible to claim the equivalent federal
+amounts on your federal Schedule 2": the federal schedule's checked answer on separation for 90 days
+or more including December 31, 1 when not separated and 0 when separated, which line 12 is counted
+by. Not a line of the form."""
+
+NB428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "nb428_s2_amounts_transferred_line_12", non_negative=True
+)
+"""Schedule NB(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
+58640 of your Form NB428": the amounts transferred from the spouse, not below zero; the form's
+export, read by NB428 line 37."""
 
 NB428_CREDITS_SUBTOTAL_LINE_38 = AmountKind.declare(
     CATALOG, "nb428_credits_subtotal_line_38", non_negative=True
 )
-"""New Brunswick credits subtotal, NB428 line 38 "Add lines 33 to 37.": line 33, lines 34 to 37
-being blank claims."""
+"""New Brunswick credits subtotal, NB428 line 38 "Add lines 33 to 37."."""
 
 NB428_MEDICAL_EXPENSES_LINE_46 = AmountKind.declare(
     CATALOG, "nb428_medical_expenses_line_46", non_negative=True
@@ -333,10 +597,12 @@ NB428_TAX_LINE_67 = AmountKind.declare(CATALOG, "nb428_tax_line_67", non_negativ
 foreign tax credit, not below zero; line 69 reads it."""
 
 NB428_NET_INCOME_LINE_70 = AmountKind.declare(
-    CATALOG, "nb428_net_income_line_70", non_negative=True
+    CATALOG, "nb428_net_income_line_70", non_negative=False
 )
-"""Net income, NB428 line 70 "Net income from line 23600": the T1 net income, read for the
-adjusted family income and for the low-income reduction's printed eligibility test. Column 1 (you);
+"""Net income, NB428 line 70 "Net income from line 23600 of the return (or the amount you would have
+entered if the instructions on line 23600 said "if negative, show in brackets")": the T1 net income
+before its floor, so it can be negative; read for the adjusted family income and for the low-income
+reduction's printed eligibility test. Column 1 (you);
 column 2 (your spouse or common-law partner) is `NB428_SPOUSE_NET_INCOME_LINE_12`, the total that
 line 12 already makes."""
 
@@ -358,10 +624,10 @@ NB428_UCCB_RDSP_REPAYMENTS_LINE_71 = AmountKind.declare(
 repayments added."""
 
 NB428_FAMILY_INCOME_LINE_72 = AmountKind.declare(
-    CATALOG, "nb428_family_income_line_72", non_negative=True
+    CATALOG, "nb428_family_income_line_72", non_negative=False
 )
 """NB428 line 72 "Line 70 plus line 71", column 1: the net income plus the UCCB and RDSP
-repayments."""
+repayments. Signed, as line 70 is; line 74 is where the form floors it."""
 
 NB428_UCCB_REPAYMENT_LINE_21300_COLUMN_2 = AmountKind.declare(
     CATALOG, "nb428_uccb_repayment_line_21300_column_2", non_negative=True

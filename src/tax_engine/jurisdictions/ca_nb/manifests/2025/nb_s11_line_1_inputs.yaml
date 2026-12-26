@@ -1,0 +1,18 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 1: "Line 1: Enter your unused amounts from your 2024 notice of
+# assessment or reassessment." The figure comes from the notice of assessment, so it is an input, taken the
+# way the form takes it. A caller who gives none has no unused amount, so the line is read as 0. The form's
+# paragraph on a filer who lived in another province or territory on December 31, 2024 ("enter your unused
+# federal tuition, education, and textbook amounts from your 2024 notice of assessment or reassessment on
+# line 1") is a rule for what the filer enters, so the filer enters line 1 as the notice states it. The
+# line is a dollars-and-cents box, so a fraction of a cent is refused (`whole_cents`).
+form:
+  name: ca-nb/nb_s11
+inputs:
+  - name: ca-nb/nb_s11_unused_amounts_line_1
+    title: "Your unused New Brunswick tuition and education amounts from your notice of assessment or reassessment for the year before"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    whole_cents: true
+    default: "0"
+    basis: 'Line 1: Enter your unused amounts from your 2024 notice of assessment or reassessment.'

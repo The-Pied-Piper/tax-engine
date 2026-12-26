@@ -16,7 +16,7 @@
 # that most (both lines claimed). Steps 1 to 3 are not lines of the form: plain-words titles, no
 # reference.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
     title: "Amount for an eligible dependant claimed on line 30400 of your return"

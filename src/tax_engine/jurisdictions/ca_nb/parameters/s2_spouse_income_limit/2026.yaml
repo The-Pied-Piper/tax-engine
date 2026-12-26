@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2026) Table 8.1, the first New Brunswick bracket; to be confirmed against the 2026 form text when CRA publishes the schedule.
+# Derivation: the 2025 schedule prints the first New Brunswick bracket's upper bound ($51,306) and rate (9.4%) on line 6; the 2026 first bracket is 52,333 at 9.4% (ca-nb/brackets for 2026, T4127 (Jan 2026) Table 8.1), so the threshold is 52,333 and the rate is 9.4%.
+# The 2026 Schedule NB(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule NB(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule NB(S2) line 6, 2026: "Enter the amount from line 26000 of their return on line 6 if it is $51,306 or less ... Amount from line 8 of their Form NB428 divided by 9.4%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nb/s2_spouse_income_limit
+tax_year: 2026
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+threshold: "52333"
+rate: "0.094"

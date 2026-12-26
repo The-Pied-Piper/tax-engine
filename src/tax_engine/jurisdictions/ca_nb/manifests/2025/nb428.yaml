@@ -1,24 +1,20 @@
-# Form NB428 New Brunswick Tax 2025 (CRA 5004-C), lines 1 to 97. This part names the form and its
-# exports; line parts carry capabilities. Exports: line 5, the bracket rate, line 83, the adjusted
-# family income over the base amount, line 86, the low-income tax reduction, and line 97, the New
-# Brunswick tax; the return summary reads lines 5, 83, 86 and 97 for the marginal tax rate, and the
-# age amount worksheet's line 4 (the net income over the age threshold) and the age amount claimed
-# before the printed maximum check (line 10's first step) for the fall of the age amount. Lines 54,
-# 57 and 59 are copies (of lines 8, 53 and 58) and have no step, so the lines after them read lines
-# 8, 53 and 58 directly. Line 97, the New Brunswick tax that goes to T1 line 42800, is supplied as
-# `ca/provincial_tax.amount`, the name the federal T1 reads; the lines before it are read by the
-# lines that follow them.
+# Form NB428 New Brunswick Tax 2025 (CRA 5004-C), lines 1 to 33, the first part of the form. The second
+# part (`ca-nb/nb428_tax`, lines 34 to 97, same title) reads this part's lines 8, 12 and 33 as record
+# lists. This part names the form and its exports; line parts carry capabilities. Exports: line 5,
+# the bracket rate, which the return reads for the marginal tax rate; line 8, the tax on taxable
+# income, line 12, the partner's net income, and line 33, the credits subtotal, which the second
+# part and Schedule NB(S11) (`ca-nb/nb_s11`) read; and the age amount worksheet's line 4 (the net income over
+# the age threshold) and the age amount claimed before the printed maximum check (line 10's first
+# step), which the return reads for the fall of the age amount.
 form:
   name: ca-nb/nb428
   title: "Form NB428: New Brunswick Tax and Credits"
   required: true
   exports:
     - ca-nb/nb428_bracket_rate_line_5
-    - ca-nb/nb428_line_83
-    - ca-nb/nb428_line_86
-    - ca-nb/nb428_new_brunswick_tax_line_97
+    - ca-nb/nb428_tax_on_taxable_income_line_8
+    - ca-nb/nb428_spouse_net_income_line_12
+    - ca-nb/nb428_credits_subtotal_line_33
     - ca-nb/worksheet_nb428_age_amount_line_4
     - ca-nb/nb428_age_amount_claimed_line_10
-  supplies:
-    ca/provincial_tax.amount: ca-nb/nb428_new_brunswick_tax_line_97
 capabilities: []

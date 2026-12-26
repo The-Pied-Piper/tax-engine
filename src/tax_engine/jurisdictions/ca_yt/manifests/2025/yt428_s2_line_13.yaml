@@ -1,0 +1,40 @@
+# Schedule YT(S2) (2025) line 13. Schedule YT(S2) (CRA 5011-s2-25e): "Line 13: Line 6 minus line 12 (if
+# negative, enter "0") Enter this amount on line 58640 of your Form YT428. Territorial amounts transferred
+# from your spouse or common-law partner =". Three steps, as federal Schedule 2 line 13 is. The first is
+# core/subtract_not_below_zero: line 6 (as checked) less line 12, to the cent, 0 when negative
+# (`ca-yt/yt428_s2_unused_amounts`, not a line of the form, so no reference). The form also says "You can
+# claim these amounts if you are eligible to claim the equivalent federal amounts on your federal
+# Schedule 2": the second step reads federal Schedule 2's checked answer on separation for 90 days or more
+# including December 31 (`ca/schedule_2.spouse_not_separated_90_days_checked`, a count of 1 or 0, 1 when
+# left out there), and the third, core/times_count, multiplies the first by it, so a separated filer's
+# line 13 is 0. The third step is line 13 and the form's export, which YT428 line 33 reads.
+form:
+  name: ca-yt/yt428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's unused amounts"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_s2_transferable_amounts_checked_line_6
+      less: ca-yt/yt428_s2_adjusted_income_line_12
+    produces:
+      output: ca-yt/yt428_s2_unused_amounts
+  - name: core/first_record_count
+    title: "Not separated for 90 days or more including December 31"
+    consumes:
+      records: ca/schedule_2.spouse_not_separated_90_days_checked
+    produces:
+      output: ca-yt/yt428_s2_not_separated_90_days
+  - name: core/times_count
+    title: "Territorial amounts transferred from your spouse or common-law partner"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca-yt/cent_rounding
+    consumes:
+      amount: ca-yt/yt428_s2_unused_amounts
+      count: ca-yt/yt428_s2_not_separated_90_days
+    produces:
+      output: ca-yt/yt428_s2_amounts_transferred_line_13

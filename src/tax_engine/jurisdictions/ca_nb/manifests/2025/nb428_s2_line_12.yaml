@@ -1,0 +1,41 @@
+# Schedule NB(S2) (2025) line 12. Schedule NB(S2) (CRA 5004-s2-25e): "Line 12: Line 5 minus line 11
+# (if negative, enter "0") Enter this amount on line 58640 of your Form NB428. Provincial amounts
+# transferred from your spouse or common-law partner =". Three steps. The first is
+# core/subtract_not_below_zero: line 5 (as checked) less line 11, to the cent, 0 when negative
+# (`ca-nb/nb428_s2_unused_amounts`, not a line of the form, so no reference). The form also says "You
+# can claim these amounts if you are eligible to claim the equivalent federal amounts on your federal
+# Schedule 2", and the federal schedule says a filer separated for 90 days or more including
+# December 31 cannot transfer any unused amounts: the second step reads the federal schedule's
+# checked answer (1 not separated, 0 separated; `ca/schedule_2.spouse_not_separated_90_days_checked`)
+# and the third, core/times_count, multiplies the first by it, so a separated filer's line 12 is 0.
+# The third step is line 12 and the form's export, which NB428 line 37 reads.
+form:
+  name: ca-nb/nb428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's unused amounts"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb428_s2_transferable_amounts_checked_line_5
+      less: ca-nb/nb428_s2_adjusted_income_line_11
+    produces:
+      output: ca-nb/nb428_s2_unused_amounts
+  - name: core/first_record_count
+    title: "Not separated for 90 days or more including December 31"
+    consumes:
+      records: ca/schedule_2.spouse_not_separated_90_days_checked
+    produces:
+      output: ca-nb/nb428_s2_not_separated_90_days
+  - name: core/times_count
+    title: "Provincial amounts transferred from your spouse or common-law partner"
+    reference: "12"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb428_s2_unused_amounts
+      count: ca-nb/nb428_s2_not_separated_90_days
+    produces:
+      output: ca-nb/nb428_s2_amounts_transferred_line_12

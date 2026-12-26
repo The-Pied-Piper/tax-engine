@@ -1,9 +1,9 @@
-# Schedule K (TP-1.D.K-V, 2025-12) Part A line 37: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the partner's net income, the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`, counted only with the spouse answer) and this form never asks it again, as Schedule B line 12 does; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 37. Signed, as the form prints no floor. A request that gives no partner net income leaves the input blank, and the form says nothing for the line then, so the blank is read as 0 here: line 40 adds a figure that is never blank, as a blank line on the paper form is 0.
+# Schedule K (TP-1.D.K-V, 2025-12) Part A line 37: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the partner's net income, the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`, counted only with the spouse answer) and this form never asks it again, as Schedule B line 12 does; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 37. The total is a copy, signed as the input is. Line 275 is never below zero ("if negative, enter 0" on TP-1), so a second step, core/sum_not_below_zero, carries the line's reference and reads a negative figure as 0. A request that gives no partner net income leaves the input blank, and the form says nothing for the line then, so the blank is read as 0 here: line 40 adds a figure that is never blank, as a blank line on the paper form is 0.
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
   - name: core/record_total
-    reference: "37"
+    title: "Amount from line 275 of your spouse's return (entered)"
     unit: ca/cad
     consumes:
       records: ca/schedule_5.spouse_net_income_line_4_if_spouse
@@ -12,3 +12,15 @@ capabilities:
         ca/spouse_net_income_line_4_if_spouse: "0"
     produces:
       output: ca-qc/schedule_k_spouse_net_income_line_37
+  - name: core/sum_not_below_zero
+    title: "Amount from line 275 of your spouse's return"
+    reference: "37"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts: [ca-qc/schedule_k_spouse_net_income_line_37]
+    blank:
+      ca-qc/schedule_k_spouse_net_income_line_37: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_net_income_line_37_not_below_zero

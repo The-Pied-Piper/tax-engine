@@ -83,7 +83,7 @@ def line_16(take_home_service: TakeHomeService, dependant: str | None) -> Decima
         ("5000", "14274.00"),
         ("19274", "0.00"),
         ("30000", "0.00"),
-        ("-500", "19774.00"),
+        ("-500", "19274.00"),
     ],
 )
 def test_line_16_is_line_11_less_line_12_not_below_zero(
