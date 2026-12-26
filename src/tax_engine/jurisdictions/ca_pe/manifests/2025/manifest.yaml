@@ -10,6 +10,8 @@
 # files are 404), so the federal Schedule 6, Schedule 8, T2204 and T1 are imported unchanged
 # (standard CPP and EI, no QPP, no Schedule 6 swap). PE428 line 98 (the volunteer credit, T1 line
 # 47900) comes after T1 line 43500 and is not built.
+# Schedule PE(S2), the partner's unused amounts, is built as `ca-pe/pe428_s2` and read by PE428
+# line 38.
 #
 # The default form's export is T1 line 167, refund or balance owing (positive is owing, negative
 # is a refund).

@@ -40,6 +40,22 @@ FEDERAL_PARTS = (
 )
 
 
+# Schedule PE(S2), test-local, for a test that composes line 38 of the credits form without the
+# schedule: it takes line 12, which line 38 reads across the forms, as an input of 0.
+PE428_S2_FORM = (
+    "form:\n  name: ca-pe/pe428_s2\n  required: true\n  exports:\n"
+    "    - ca-pe/pe428_s2_amounts_transferred_line_12\n"
+    "inputs:\n"
+    "  - name: ca-pe/pe428_s2_amounts_transferred_line_12\n"
+    '    title: "Provincial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "12"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 12"\n'
+)
+
+
 def form(*exports: str) -> str:
     """The test-local declaration of the PE428 form, exporting the lines a test reads."""
     listed = "".join(f"    - {name}\n" for name in exports)
@@ -148,7 +164,7 @@ CHAIN_39 = (
     "pe428_line_35.yaml",
     "pe428_line_36_input.yaml",
     "pe428_line_37_input.yaml",
-    "pe428_line_38_input.yaml",
+    "pe428_line_38.yaml",
     "pe428_line_39.yaml",
 )
 

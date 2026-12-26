@@ -3,7 +3,7 @@
 # line is taken as one optional input, as the form takes it. A request that leaves the line out is
 # read as blank; the step that reads line 61 reads that blank as 0.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 inputs:
   - name: ca-nb/nb428_minimum_tax_carryover_line_61
     title: "Amount from line 40427 of your return multiplied by 57%"

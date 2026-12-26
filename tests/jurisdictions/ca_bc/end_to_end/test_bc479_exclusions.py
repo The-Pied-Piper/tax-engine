@@ -25,6 +25,9 @@ only. A partner
 claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
 both bars line 44.
 
+The partner answers apply only when the T1 says there was a spouse or common-law partner on
+December 31; with none they bar nothing.
+
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
 400.00. A barred credit is 0.00.
@@ -103,11 +106,13 @@ def _figure(sheet: Worksheet, name: str) -> Decimal:
     return sheet.get(kind).value
 
 
-def _bc479(year: int, *answers: tuple[str, int], income: str = "10000") -> Worksheet:
+def _bc479(
+    year: int, *answers: tuple[str, int], income: str = "10000", partner: int = 1
+) -> Worksheet:
     given: tuple[Artifact[Any], ...] = (
         Artifact(EMPLOYMENT_INCOME, D(income)),
         Artifact(BIRTH_YEAR, 1980),
-        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),
         Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
         Artifact(BC479_RENTERS_MONTHS_LINE_37, 12),
         *(Artifact(artifact_kinds().kind(name), value) for name, value in answers),
@@ -157,6 +162,24 @@ def test_a_partner_incarcerated_or_exempted_bars_line_10_at_afni_21750_or_more(
     sheet = _bc479(year, (answer, 1), income=income)
 
     assert str(_figure(sheet, LINE_10)) == line_10
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize("answer", [PARTNER_CONFINED, PARTNER_EXEMPT, PARTNER_CLAIMING_SALES])
+def test_a_partner_answer_bars_the_sales_tax_credit_only_with_a_partner(
+    year: int, answer: str
+) -> None:
+    sheet = _bc479(year, (answer, 1), partner=0)
+
+    assert str(_figure(sheet, LINE_9)) == "75.00"
+    assert str(_figure(sheet, LINE_10)) == "0.00"
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_the_partner_renters_answer_bars_line_44_only_with_a_partner(year: int) -> None:
+    sheet = _bc479(year, (PARTNER_CLAIMING_RENTERS, 1), partner=0)
+
+    assert str(_figure(sheet, LINE_44)) == "400.00"
 
 
 @pytest.mark.parametrize("answer", ANSWERS)

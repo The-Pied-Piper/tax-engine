@@ -6,7 +6,7 @@
 # `ca-nb/nb428_new_brunswick_tax_line_97`, the New Brunswick tax entered on line 42800, supplied
 # through the form's `ca/provincial_tax.amount`.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "97"

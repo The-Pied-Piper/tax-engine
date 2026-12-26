@@ -1,7 +1,8 @@
 # Form PE428 (CRA 5002-C) line 39: "Line 39: Add lines 34 to 38. =". Line 34 is the running
 # subtotal (pe428_line_34.yaml); line 35 is a linked record total (pe428_line_35.yaml, never
-# blank) and lines 36 to 38 are optional inputs (pe428_line_36_input.yaml to
-# pe428_line_38_input.yaml) that a salary-only filer leaves blank, read as 0. The form prints no
+# blank), line 36 and line 37 are optional inputs (pe428_line_36_input.yaml,
+# pe428_line_37_input.yaml) that a salary-only filer leaves blank, read as 0, and line 38 is a
+# linked record total (pe428_line_38.yaml, never blank). The form prints no
 # label for line 39, so the step has no title.
 form:
   name: ca-pe/pe428
@@ -21,6 +22,5 @@ capabilities:
     blank:
       ca-pe/pe428_tuition_and_education_amounts_line_36: "0"
       ca-pe/pe428_tuition_transferred_from_child_or_grandchild_line_37: "0"
-      ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38: "0"
     produces:
       output: ca-pe/pe428_credits_subtotal_line_39

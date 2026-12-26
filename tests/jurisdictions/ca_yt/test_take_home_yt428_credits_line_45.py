@@ -17,7 +17,14 @@ import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_CREDITS_AT_RATE_LINE_45
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
-from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_yt.credits_support import (
+    FEDERAL_PARTS,
+    HEADER,
+    S2,
+    compute,
+    form,
+    value,
+)
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.kinds import non_negative
 
@@ -52,7 +59,7 @@ PARTS = (
     "yt428_credits_line_30.yaml",
     "yt428_credits_line_31_input.yaml",
     "yt428_credits_line_32_input.yaml",
-    "yt428_credits_line_33_input.yaml",
+    "yt428_credits_line_33.yaml",
     "yt428_credits_line_34.yaml",
     "yt428_credits_line_35.yaml",
     "yt428_credits_line_36.yaml",
@@ -69,7 +76,7 @@ PARTS = (
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS, other_forms=(S2,))
     return compute(service, salary, given)
 
 

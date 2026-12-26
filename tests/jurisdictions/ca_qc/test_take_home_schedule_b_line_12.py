@@ -67,12 +67,42 @@ def test_line_12_is_zero_when_the_partner_net_income_is_given_for_no_spouse(
 def test_the_part_is_one_record_total_that_reads_a_blank_partner_net_income_as_zero() -> None:
     part: dict[str, Any] = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
-    (step,) = part["capabilities"]
+    step = part["capabilities"][0]
     assert step == {
         "name": "core/record_total",
-        "title": "Amount from line 275 of your spouse's return",
         "unit": "ca/cad",
         "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
         "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}},
         "produces": {"output": IDENTIFIER},
+    }
+
+
+def test_line_14_reads_a_negative_partner_net_income_as_zero(
+    take_home_service: TakeHomeService,
+) -> None:
+    kinds = artifact_kinds()
+    given = (
+        Artifact(kinds.kind("ca/spouse_net_income_line_4"), D("-500")),
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+    )
+    floored = "ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero"
+    sheet = schedule_b_sheet(
+        take_home_service, "70000", (IDENTIFIER, floored, "ca-qc/schedule_b_line_14"), PARTS, *given
+    )
+
+    assert sheet.get(SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12).value == D("-500")
+    assert sheet.get(artifact_kinds().kind(floored)).value == D("0")
+
+
+def test_the_floor_is_a_step_of_the_part_that_passes_a_blank_on() -> None:
+    part: dict[str, Any] = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
+
+    assert part["capabilities"][1] == {
+        "name": "core/sum_not_below_zero",
+        "title": "Amount from line 275 of your spouse's return",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-qc/cent_rounding"},
+        "consumes": {"parts": [IDENTIFIER]},
+        "blank": {IDENTIFIER: "pass_on"},
+        "produces": {"output": IDENTIFIER + "_not_below_zero"},
     }

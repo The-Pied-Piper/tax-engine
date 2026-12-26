@@ -124,6 +124,13 @@ from line 23600 of their return": a copy of Schedule 5 line 4 (line 30400), the 
 figure. Signed because a dependant's net income can be a loss, and the form prints no floor; blank
 where no figure is given."""
 
+NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nl428_eligible_dependant_net_income_line_22_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `nl428_eligible_dependant_net_income_line_22` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
+
 NL428_INFIRM_DEPENDANTS_AMOUNT_LINE_24 = AmountKind.declare(
     CATALOG, "nl428_infirm_dependants_amount_line_24", non_negative=True
 )
@@ -688,6 +695,13 @@ NL428_SPOUSE_NET_INCOME_LINE_19 = AmountKind.declare(
 """Spouse's or common-law partner's net income, NL428 line 19 "Line 19: Your spouse's or common-law
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
+
+NL428_SPOUSE_NET_INCOME_LINE_19_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nl428_spouse_net_income_line_19_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `nl428_spouse_net_income_line_19` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
 
 NL428_SPOUSE_AMOUNT_BEFORE_MAXIMUM_LINE_20 = AmountKind.declare(
     CATALOG, "nl428_spouse_amount_before_maximum_line_20", non_negative=True

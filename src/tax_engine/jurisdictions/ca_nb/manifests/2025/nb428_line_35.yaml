@@ -1,0 +1,14 @@
+# Form NB428 (CRA 5004-C) line 35 and line 58560: "Your tuition and education amounts (attach Schedule
+# NB(S11))". Schedule NB(S11) line 10 says to enter its amount on line 58560, so the step is a record total
+# over that export (`ca-nb/nb_s11.nb_s11_amount_claimed_line_10`). Line 38 adds it.
+form:
+  name: ca-nb/nb428_tax
+capabilities:
+  - name: core/record_total
+    title: "Your tuition and education amounts"
+    reference: "35"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb_s11.nb_s11_amount_claimed_line_10
+    produces:
+      output: ca-nb/nb428_tuition_and_education_amounts_line_35
