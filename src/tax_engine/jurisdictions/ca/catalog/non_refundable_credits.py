@@ -519,14 +519,58 @@ SPOUSE_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "spouse_unused_amounts", non
 """Spouse's unused amounts, Schedule 2 line 13 "Line 6 minus line 12 (if negative, enter "0")":
 line 6 less line 12, not below zero, before the separation rule."""
 
+SCHEDULE_2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "schedule_2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule 2 line
+1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0, blank
+when their year is blank. Not a line of the form."""
+
+SCHEDULE_2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "schedule_2_age_amount_line_1", non_negative=True
+)
+"""Schedule 2 line 1 and line 35200 "Age amount (if your spouse or common-law partner was born in
+1960 or earlier): Enter the amount from line 30100 of their return": the entered amount
+(`ca/spouse_return_age_amount`) when their year of birth shows 65 or older, 0 otherwise."""
+
+SCHEDULE_2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_6 = AmountKind.declare(
+    CATALOG, "schedule_2_transferable_amounts_checked_line_6", non_negative=True
+)
+"""Schedule 2 line 6, passed on unchanged once their line 26000 or line 76 of their return is
+given: line 6 above 0 with both left out is refused. Not a line of the form."""
+
+SCHEDULE_2_LINE_8_CHECKED = AmountKind.declare(
+    CATALOG, "schedule_2_line_8_checked", non_negative=True
+)
+"""Schedule 2 line 8, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SCHEDULE_2_LINE_9_CHECKED = AmountKind.declare(
+    CATALOG, "schedule_2_line_9_checked", non_negative=True
+)
+"""Schedule 2 line 9, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SCHEDULE_2_LINE_10_CHECKED = AmountKind.declare(
+    CATALOG, "schedule_2_line_10_checked", non_negative=True
+)
+"""Schedule 2 line 10, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+SCHEDULE_2_AMOUNTS_TRANSFERRED_LINE_13 = AmountKind.declare(
+    CATALOG, "schedule_2_amounts_transferred_line_13", non_negative=True
+)
+"""Schedule 2 line 13 "Line 6 minus line 12 (if negative, enter "0") Enter this amount on line 32600
+of your return. Federal amounts transferred from your spouse or common-law partner": the amounts
+transferred from the spouse, not below zero; the form's export, read by T1 line 105."""
+
 AMOUNTS_TRANSFERRED_FROM_SPOUSE = AmountKind.declare(
     CATALOG, "amounts_transferred_from_spouse", non_negative=True
 )
-"""Amounts transferred from a spouse, Schedule 2 line 13 "Enter this amount on line 32600 of your
-return. Federal amounts transferred from your spouse or common-law partner", T1 line 105 and line
-32600 "Amounts transferred from your spouse or common-law partner (complete Schedule 2)": line 13,
-or nothing when separated for 90 days or more including December 31, a part of the total of the
-credit amounts on the T1 (line 33500)."""
+"""Amounts transferred from a spouse, T1 line 105 and line 32600 "Amounts transferred from your
+spouse or common-law partner (complete Schedule 2)": a record total of Schedule 2 line 13, 0 when no
+spouse figures are given, a part of the total of the credit amounts on the T1 (line 33500)."""
 
 NON_REFUNDABLE_CREDIT_AMOUNTS = AmountKind.declare(
     CATALOG, "non_refundable_credit_amounts", non_negative=True

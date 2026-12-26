@@ -1,0 +1,17 @@
+# T1 General 2025 (form 5006-R), Step 5 Part B line 105 and line 32600 "Amounts transferred from your
+# spouse or common-law partner (complete Schedule 2)" (CRA 5006-R-25E). Schedule 2 line 13 says to
+# enter its amount on line 32600 of the return. Another form's export is read only as a record list,
+# so the one step is core/record_total over that export
+# (`ca/schedule_2.schedule_2_amounts_transferred_line_13`), as ON428 line 34 reads Schedule ON(S2).
+# A caller with no spouse figures has line 13 of 0, so line 105 is 0. Line 106 adds it.
+form:
+  name: ca/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "32600"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_2.schedule_2_amounts_transferred_line_13
+    produces:
+      output: ca/amounts_transferred_from_spouse

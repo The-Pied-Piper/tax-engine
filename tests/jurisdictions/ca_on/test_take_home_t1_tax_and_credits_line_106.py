@@ -4,10 +4,10 @@ salary alone.
 Line 106 is "Add lines 101 to 105." (T1 General 5006-R, CRA 5006-R-25E, confirmed). Line 101 is
 `ca/credit_amounts_subtotal`. Line 102 (line 31900, student loan interest) is a copy of line 31900,
 which the T1 lines copied by provinces form owns as an optional input (0 when blank) and exports,
-so it is a `core/record_total` (`ca/student_loan_interest_line_102`). Lines 103 to 105 are not
-built and are left out. Line 106 is one `core/sum` over lines 101 and 102, rounded half-up to the
-cent with the shared `ca/cent_rounding` dataset, and produces `ca/credit_amounts_line_106`, a
-non-negative kind.
+so it is a `core/record_total` (`ca/student_loan_interest_line_102`). Lines 103 and 104 are not
+built and are left out; line 105 (line 32600) is `ca/amounts_transferred_from_spouse`. Line 106 is
+one `core/sum` over lines 101, 102 and 105, rounded half-up to the cent with the shared
+`ca/cent_rounding` dataset, and produces `ca/credit_amounts_line_106`, a non-negative kind.
 
 The real parts are composed beside a test-local header: the salary, the real Schedule 8 and T2204
 parts, the real T1 taxable-income lines and inputs (line 23600 feeds line 30000), line 30000, line
@@ -50,11 +50,13 @@ PARTS = (
     *form_part_names("t2204"),
     *form_part_names("t1_taxable_income", "t1_employment_income"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_2"),
     *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_84.yaml",
     "t1_tax_and_credits_line_96.yaml",
     "t1_tax_and_credits_line_98.yaml",
     "t1_tax_and_credits_line_101.yaml",
+    "t1_tax_and_credits_line_105.yaml",
     "t1_tax_and_credits_line_106.yaml",
 )
 HEADER = dedent("""\
@@ -86,7 +88,7 @@ def _sheet(take_home_service: TakeHomeService, salary: str, *given: Artifact[Dec
 @pytest.mark.parametrize(
     ("salary", "expected"),
     [
-        # $70,000: line 101 alone (16,129.00 + 5,840.23), lines 102 to 105 being 0.
+        # $70,000: line 101 alone (16,129.00 + 5,840.23), lines 102 and 105 being 0.
         ("70000", "21969.23"),
         # $20,000: line 101 alone (16,129.00 + 2,615.75).
         ("20000", "18744.75"),
@@ -109,7 +111,8 @@ def test_line_106_names_line_101_and_its_rounding_in_the_trace(
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
     assert (
-        "Line 101 (CA$21969.23) plus line 31900 (CA$0.00) gives CA$21969.23 "
+        "Line 101 (CA$21969.23) plus line 31900 (CA$0.00) plus line 32600 (CA$0.00) gives "
+        "CA$21969.23 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 
@@ -131,6 +134,7 @@ def test_line_106_adds_line_102_the_student_loan_interest(
     assert sheet.get(kinds.kind("ca/student_loan_interest_line_102")).value == D("300.00")
     assert sheet.get(kinds.kind(LINE_106)).value == D("22269.23")
     assert (
-        "Line 101 (CA$21969.23) plus line 31900 (CA$300.00) gives CA$22269.23 "
+        "Line 101 (CA$21969.23) plus line 31900 (CA$300.00) plus line 32600 (CA$0.00) gives "
+        "CA$22269.23 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)

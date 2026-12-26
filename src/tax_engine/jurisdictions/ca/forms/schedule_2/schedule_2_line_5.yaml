@@ -1,0 +1,29 @@
+# Schedule 2 (2025) line 5 and line 36000. Schedule 2 (CRA 5000-s2-25e): "Tuition amount: Line 5 and
+# line 36000: Enter the federal amount designated to you from their forms T2202, TL11A, or TL11C.
+# (Note 2)", and Note 2: "The maximum tuition amount your spouse or common-law partner can transfer to
+# you is $5,000 minus the current year amounts they use, even if there is still an unused part for
+# the year." The entered amount is the amount they designate to the filer, which is what is left
+# after the amounts they use themselves, so the printed $5,000 is the bound: two steps, as line 3 is.
+# The first, core/credit_amount, supplies the maximum from the `ca/spouse_designated_tuition_maximum`
+# dataset; it is not a line of the form, so it has no reference. The second, core/at_most, is line 5:
+# the entered amount (schedule_2_inputs.yaml) passed on unchanged. An entry above the maximum is
+# refused, not capped. The input is read as 0 when left out, so no blank rule is needed.
+form:
+  name: ca/schedule_2
+capabilities:
+  - name: core/credit_amount
+    title: "Most they can transfer for tuition"
+    unit: ca/cad
+    params:
+      amount: ca/spouse_designated_tuition_maximum
+    produces:
+      output: ca/spouse_designated_tuition_maximum
+  - name: core/at_most
+    title: "Tuition amount"
+    reference: "5"
+    unit: ca/cad
+    consumes:
+      amount: ca/spouse_designated_tuition
+      bound: ca/spouse_designated_tuition_maximum
+    produces:
+      output: ca/spouse_designated_tuition_checked
