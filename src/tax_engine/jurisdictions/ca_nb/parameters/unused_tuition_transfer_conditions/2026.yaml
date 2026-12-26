@@ -1,0 +1,17 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 Schedule NB(S11) when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file: the condition is the form's wording, not a figure.
+# Schedule NB(S11) back, Note, 2026 tax year, taken as printed in 2025: a spouse or common-law partner claiming an amount for the filer on line 58120 or line 58640 of their Form NB428 bars a transfer to a parent or grandparent. The count is 0 when the transfer is barred and 1 otherwise; nothing is rounded.
+family: ca-nb/unused_tuition_transfer_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s11/5004-s11-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, and you are transferring to your (or your spouse's or common-law partner's) parent or grandparent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
