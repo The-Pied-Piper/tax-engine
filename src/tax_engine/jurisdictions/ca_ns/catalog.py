@@ -863,6 +863,27 @@ NS428_LOW_INCOME_REDUCTION_CAN_CLAIM = CountKind.declare(
 common-law partner, or a parent: the guide 5003-PC's conditions), else 0, from the
 `ca-ns/low_income_reduction_conditions` dataset. Not a line of the form."""
 
+NS428_CONFINED_TO_INSTITUTION_LINE_78 = CountKind.declare(
+    CATALOG, "ns428_confined_to_institution_line_78", non_negative=True
+)
+"""Confined to a prison or a similar institution, NS428 lines 65 to 85, guide 5003-PC "Nova Scotia
+low-income tax reduction" "You cannot claim the tax reduction if, on December 31, 2025, you were
+confined to a prison or a similar institution for a total of more than six months during 2025": the
+filer's answer, 1 for yes and 0 for no, an optional input; read as blank when left out."""
+
+NS428_CONFINED_TO_INSTITUTION_LINE_78_CHECKED = CountKind.declare(
+    CATALOG, "ns428_confined_to_institution_line_78_checked", non_negative=True
+)
+"""Confined to a prison or a similar institution, checked, NS428 lines 65 to 85: the answer with a
+blank read as 0, refused above 1."""
+
+NS428_LOW_INCOME_REDUCTION_EXCLUSIONS_COUNT = CountKind.declare(
+    CATALOG, "ns428_low_income_reduction_exclusions_count", non_negative=True
+)
+"""0 when a condition that bars the low-income tax reduction applies (confined to a prison, or not
+aged 19 or older with no spouse or parent), else 1, from the
+`ca-ns/low_income_reduction_exclusions` dataset. Not a line of the form."""
+
 NS428_LOW_INCOME_REDUCTION_CLAIMABLE = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_claimable", non_negative=True
 )

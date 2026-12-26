@@ -1,0 +1,15 @@
+# NS428 (2025) low-income tax reduction (lines 65 to 85): the optional answer to the guide's prison condition. Nova Scotia
+# guide 5003-PC (Nova Scotia low-income tax reduction): "You cannot claim the tax reduction if, on December 31, 2025, you
+# were confined to a prison or a similar institution for a total of more than six months during 2025." The answer is a count:
+# 1 for yes, 0 or blank for no. A request that leaves it out is read as blank; the gate (ns428_line_78_age_gate.yaml) reads
+# that blank as 0 and refuses a count above 1. The title leaves out the year, as no input title names one; the basis is the
+# printed sentence.
+form:
+  name: ca-ns/ns428
+inputs:
+  - name: ca-ns/ns428_confined_to_institution_line_78
+    title: "On December 31, you were confined to a prison or a similar institution for a total of more than six months during the year (1 for yes, 0 for no)"
+    reference: "78"
+    required: false
+    default: null
+    basis: 'You cannot claim the tax reduction if, on December 31, 2025, you were confined to a prison or a similar institution for a total of more than six months during 2025'

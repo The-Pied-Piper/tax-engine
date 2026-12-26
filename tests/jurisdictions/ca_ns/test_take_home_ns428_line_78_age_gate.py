@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
@@ -24,6 +25,7 @@ SPOUSE = {
     "ca/spouse_net_income_line_4": "0",
 }
 PARENT = {"ca/parent_of_a_child": "1"}
+PRISON = "ca-ns/ns428_confined_to_institution_line_78"
 
 
 @pytest.mark.parametrize(
@@ -54,14 +56,34 @@ def test_the_part_is_the_flag_the_conditions_and_the_gated_line_76() -> None:
     assert [step["name"] for step in steps] == [
         "core/first_record_count",
         "ca/count_by_conditions",
+        "ca/yes_or_no_count",
+        "ca/count_by_conditions",
         "core/times_count",
     ]
     assert steps[1]["params"] == {"conditions": "ca-ns/low_income_reduction_conditions"}
-    assert steps[2]["consumes"] == {
-        "amount": s.LINE_76,
-        "count": "ca-ns/ns428_low_income_reduction_can_claim",
-    }
-    assert steps[2]["produces"] == {"output": s.CLAIMABLE}
+    assert steps[3]["params"] == {"conditions": "ca-ns/low_income_reduction_exclusions"}
+    assert steps[4]["consumes"] == {"amount": s.LINE_76, "count": s.EXCLUSIONS_COUNT}
+    assert steps[4]["produces"] == {"output": s.CLAIMABLE}
+
+
+@pytest.mark.parametrize(
+    ("given", "line_84"),
+    [
+        ({"ca/birth_year": "2006", PRISON: "1"}, "0.00"),
+        ({"ca/birth_year": "2006", PRISON: "0"}, "157.25"),
+        ({PRISON: "1"}, "0.00"),
+        ({"ca/birth_year": "2008", **SPOUSE, PRISON: "1"}, "0.00"),
+    ],
+)
+def test_line_84_for_a_filer_confined_to_a_prison(
+    tmp_path: Path, given: dict[str, str], line_84: str
+) -> None:
+    assert str(s.line(tmp_path, "18000", s.LINE_84, given)) == line_84
+
+
+def test_an_answer_above_1_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        s.line(tmp_path, "18000", s.LINE_84, {PRISON: "2"})
 
 
 def test_the_kinds_are_registered_non_negative_kinds() -> None:
