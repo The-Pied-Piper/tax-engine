@@ -25,6 +25,9 @@ only. A partner
 claiming the sales tax credit for both bars lines 9 and 10, and claiming the renter's tax credit for
 both bars line 44.
 
+The partner answers apply only when the T1 says there was a spouse or common-law partner on
+December 31; with none they bar nothing.
+
 Figures are hand-computed from the printed form (not a CRA example): at a salary of $10,000, born
 in 1980, with a spouse and 12 months of rent, line 9 is 75.00, line 10 is 75.00 and line 44 is
 400.00. A barred credit is 0.00.
