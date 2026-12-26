@@ -23,8 +23,8 @@ import tax_engine.jurisdictions.ca_mb
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.domain.manifest import Manifest
 from tax_engine.jurisdictions.ca_mb.catalog import (
-    MB479_AGE_CREDIT_SPOUSE_LINE_10,
-    MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
+    MB479_AGE_CREDIT_SPOUSE_CLAIM_LINE_10,
+    MB479_DISABILITY_CREDIT_SPOUSE_CLAIM_LINE_11,
 )
 from tests.jurisdictions.ca_mb.support import (
     manitoba_kinds,
@@ -47,18 +47,24 @@ capabilities: []
 # (kind, identifier, reference, printed title), in the order of the form.
 LINES = [
     (
-        MB479_AGE_CREDIT_SPOUSE_LINE_10,
-        "ca-mb/mb479_age_credit_spouse_line_10",
+        MB479_AGE_CREDIT_SPOUSE_CLAIM_LINE_10,
+        "ca-mb/mb479_age_credit_spouse_claim_line_10",
         "10",
         "Age credit for spouse or common-law partner (if they were born in 1960 or earlier)",
     ),
     (
-        MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
-        "ca-mb/mb479_disability_credit_spouse_line_11",
+        MB479_DISABILITY_CREDIT_SPOUSE_CLAIM_LINE_11,
+        "ca-mb/mb479_disability_credit_spouse_claim_line_11",
         "11",
         "Disability credit for spouse or common-law partner",
     ),
 ]
+
+# The title each input carries; the basis keeps the printed text.
+CLAIMED = {
+    "10": "Age credit for spouse or common-law partner claimed",
+    "11": "Disability credit for spouse or common-law partner claimed",
+}
 
 FORM = """\
 form:
@@ -94,8 +100,7 @@ def test_the_part_declares_only_the_two_spouse_credit_inputs() -> None:
     assert part["inputs"] == [
         {
             "name": identifier,
-            "title": title,
-            "reference": reference,
+            "title": CLAIMED[reference],
             "unit": "ca/cad",
             "required": False,
             "default": None,
@@ -107,7 +112,6 @@ def test_the_part_declares_only_the_two_spouse_credit_inputs() -> None:
         assert list(declared) == [
             "name",
             "title",
-            "reference",
             "unit",
             "required",
             "default",

@@ -80,6 +80,8 @@ MB479_PARTS = (
     "mb479_line_9_inputs.yaml",
     "mb479_line_9.yaml",
     "mb479_line_12_inputs.yaml",
+    "mb479_line_10.yaml",
+    "mb479_line_11.yaml",
     "mb479_line_12.yaml",
     "mb479_line_14_inputs.yaml",
     "mb479_line_14_amount.yaml",

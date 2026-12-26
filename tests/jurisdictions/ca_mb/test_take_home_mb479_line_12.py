@@ -36,6 +36,8 @@ LINE_9 = "ca-mb/mb479_basic_credit_spouse_line_9"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 LINE_10 = "ca-mb/mb479_age_credit_spouse_line_10"
 LINE_11 = "ca-mb/mb479_disability_credit_spouse_line_11"
+CLAIM_10 = "ca-mb/mb479_age_credit_spouse_claim_line_10"
+CLAIM_11 = "ca-mb/mb479_disability_credit_spouse_claim_line_11"
 
 
 def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
@@ -50,6 +52,8 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
             MB_PARTS / "mb479_line_9_inputs.yaml",
             MB_PARTS / "mb479_line_9.yaml",
             MB_PARTS / "mb479_line_12_inputs.yaml",
+            MB_PARTS / "mb479_line_10.yaml",
+            MB_PARTS / "mb479_line_11.yaml",
         ),
         outputs=(
             "ca-mb/mb479_basic_credit_line_7",
@@ -67,18 +71,18 @@ def _line_12(tmp_path: Path, given: dict[str, str]) -> str:
         ({}, "0.00"),
         ({SPOUSE: "1"}, "195.00"),
         ({SPOUSE: "0"}, "0.00"),
-        ({LINE_10: "113"}, "113.00"),
-        ({LINE_11: "113"}, "113.00"),
-        ({SPOUSE: "1", LINE_11: "113"}, "308.00"),
-        ({SPOUSE: "1", LINE_10: "113", LINE_11: "113"}, "421.00"),
-        ({LINE_10: "0.005"}, "0.01"),
+        ({SPOUSE: "1", CLAIM_10: "113"}, "308.00"),
+        ({SPOUSE: "0", CLAIM_11: "113"}, "0.00"),
+        ({SPOUSE: "1", CLAIM_11: "113"}, "308.00"),
+        ({SPOUSE: "1", CLAIM_10: "113", CLAIM_11: "113"}, "421.00"),
+        ({SPOUSE: "1", CLAIM_10: "0.005"}, "195.01"),
     ],
 )
 def test_line_12_adds_lines_9_to_11(tmp_path: Path, given: dict[str, str], expected: str) -> None:
     assert _line_12(tmp_path, given) == expected
 
 
-def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_input_line() -> None:
+def test_the_part_is_one_sum_step_of_lines_9_to_11() -> None:
     part = yaml.safe_load((MB_PARTS / FILE).read_text("utf-8"))
 
     assert list(part) == ["form", "capabilities"]
@@ -91,7 +95,6 @@ def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_input_line() -> Non
         "unit",
         "params",
         "consumes",
-        "blank",
         "produces",
     ]
     assert step == {
@@ -101,6 +104,5 @@ def test_the_part_is_one_sum_step_with_a_blank_rule_for_each_input_line() -> Non
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
         "consumes": {"parts": [LINE_9, LINE_10, LINE_11]},
-        "blank": {LINE_10: "0", LINE_11: "0"},
         "produces": {"output": OUTPUT},
     }

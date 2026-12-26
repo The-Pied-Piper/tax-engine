@@ -98,6 +98,8 @@ REAL_PARTS = (
     "mb479_line_5.yaml",
     "mb479_line_5_column_2_input.yaml",
     "mb479_line_6.yaml",
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
     "mb479_line_8.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
     "mb479_line_22.yaml",
@@ -105,6 +107,7 @@ REAL_PARTS = (
     "mb479_line_24.yaml",
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
+    "mb479_line_28.yaml",
     *LINE_PARTS,
 )
 FEDERAL_FORM_NAMES = (
@@ -115,6 +118,8 @@ FEDERAL_FORM_NAMES = (
 )
 EXPORTED = (
     "ca-mb/mb479_age_credit_line_8",
+    "ca-mb/mb479_basic_credit_line_7",
+    "ca-mb/mb479_homeowners_affordability_credit_line_28",
     BEFORE_MAXIMUM_44,
     LINE_44,
     LINE_47,
