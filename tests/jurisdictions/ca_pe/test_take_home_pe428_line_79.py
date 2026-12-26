@@ -62,9 +62,6 @@ def _capabilities(part: str) -> list[dict[str, Any]]:
 
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 LINE = "ca-pe/pe428_reduction_for_eligible_dependant_line_79"
-BEFORE_CHECK = "ca-pe/pe428_reduction_for_eligible_dependant_before_check_line_79"
-MOST = "ca-pe/pe428_reduction_for_eligible_dependant_most_line_79"
-LINE_77 = "ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77"
 
 
 @pytest.mark.parametrize(
@@ -72,6 +69,7 @@ LINE_77 = "ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77"
     [
         ({DEPENDANT: "5000"}, "350.00"),
         ({DEPENDANT: "0"}, "350.00"),
+        ({DEPENDANT: "-100"}, "350.00"),
         ({DEPENDANT: "13687"}, "0.00"),
         ({}, "0.00"),
     ],
@@ -80,33 +78,18 @@ def test_line_79(take_home_service: TakeHomeService, given: dict[str, str], amou
     assert _line(take_home_service, LINE, given) == D(amount)
 
 
-def test_the_part_is_two_untitled_helper_steps_and_the_titled_line() -> None:
+def test_the_part_is_one_amount_by_band_over_line_16() -> None:
     assert _capabilities("pe428_line_79.yaml") == [
         {
             "name": "core/amount_by_band",
-            "title": "Reduction for an eligible dependant, before the line 77 check",
+            "title": "Reduction for an eligible dependant claimed on line 58160",
+            "reference": "79",
             "unit": "ca/cad",
             "params": {"table": "ca-pe/reduction_for_eligible_dependant_gate"},
             "consumes": {"base": "ca-pe/pe428_eligible_dependant_amount_line_16"},
             "blank": {"base": "0"},
-            "produces": {"output": BEFORE_CHECK},
-        },
-        {
-            "name": "core/subtract_not_below_zero",
-            "title": "Most the reduction for an eligible dependant may be, less line 77",
-            "unit": "ca/cad",
-            "params": {"rounding": "ca-pe/cent_rounding"},
-            "consumes": {"amount": BEFORE_CHECK, "less": LINE_77},
-            "produces": {"output": MOST},
-        },
-        {
-            "name": "core/at_most",
-            "title": "Reduction for an eligible dependant claimed on line 58160",
-            "reference": "79",
-            "unit": "ca/cad",
-            "consumes": {"amount": BEFORE_CHECK, "bound": MOST},
             "produces": {"output": LINE},
-        },
+        }
     ]
 
 

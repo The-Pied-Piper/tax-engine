@@ -1,19 +1,18 @@
 # Form PE428 (CRA 5002-C) line 79 and line 63410: "Reduction for an eligible dependant claimed on line
 # 58160 Claim $350". The guide (5002-PC): "Claim $350 if you claimed an amount for an eligible
-# dependant on line 58160 of your Form PE428 and you did not claim an amount on line 77." Built as
-# ca-ns/ns428 line 73 is, three steps.
-# 1. core/amount_by_band over line 16 (`ca-pe/pe428_eligible_dependant_amount_line_16`, line 58160):
-# the `ca-pe/reduction_for_eligible_dependant_gate` dataset gives the printed 350 where line 16 is
-# above 0 and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0.
-# 2. core/subtract_not_below_zero: that figure less line 77, so the most line 79 may be is the whole
-# figure, or 0 where line 77 is claimed.
-# 3. core/at_most is line 79: the step 1 figure passed on, or the return refused when it is above that
-# most (both lines claimed). Steps 1 and 2 are not lines of the form: plain-words titles, no reference.
+# dependant on line 58160 of your Form PE428 and you did not claim an amount on line 77." One
+# core/amount_by_band over line 16 (`ca-pe/pe428_eligible_dependant_amount_line_16`, line 58160): the
+# `ca-pe/reduction_for_eligible_dependant_gate` dataset gives the printed 350 where line 16 is above 0
+# and 0 where it is 0.00. A blank line 16 (no dependant net income) is no claim and is read as 0. The
+# guide's "did not claim an amount on line 77" needs no step here: Schedule 5 refuses a return that
+# claims an eligible dependant together with a spouse or common-law partner, so line 77 is 0 whenever
+# line 16 is above 0.
 form:
   name: ca-pe/pe428
 capabilities:
   - name: core/amount_by_band
-    title: "Reduction for an eligible dependant, before the line 77 check"
+    title: "Reduction for an eligible dependant claimed on line 58160"
+    reference: "79"
     unit: ca/cad
     params:
       table: ca-pe/reduction_for_eligible_dependant_gate
@@ -21,24 +20,5 @@ capabilities:
       base: ca-pe/pe428_eligible_dependant_amount_line_16
     blank:
       base: "0"
-    produces:
-      output: ca-pe/pe428_reduction_for_eligible_dependant_before_check_line_79
-  - name: core/subtract_not_below_zero
-    title: "Most the reduction for an eligible dependant may be, less line 77"
-    unit: ca/cad
-    params:
-      rounding: ca-pe/cent_rounding
-    consumes:
-      amount: ca-pe/pe428_reduction_for_eligible_dependant_before_check_line_79
-      less: ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77
-    produces:
-      output: ca-pe/pe428_reduction_for_eligible_dependant_most_line_79
-  - name: core/at_most
-    title: "Reduction for an eligible dependant claimed on line 58160"
-    reference: "79"
-    unit: ca/cad
-    consumes:
-      amount: ca-pe/pe428_reduction_for_eligible_dependant_before_check_line_79
-      bound: ca-pe/pe428_reduction_for_eligible_dependant_most_line_79
     produces:
       output: ca-pe/pe428_reduction_for_eligible_dependant_line_79

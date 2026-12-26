@@ -838,25 +838,12 @@ PE428_AGE_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_78 = AmountKind.declar
 spouse or common-law partner (if they were born in 1960 or earlier) Claim $250": $250.00 when they
 were born in 1960 or earlier, 0.00 otherwise."""
 
-PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_BEFORE_CHECK_LINE_79 = AmountKind.declare(
-    CATALOG, "pe428_reduction_for_eligible_dependant_before_check_line_79", non_negative=True
-)
-"""Reduction for an eligible dependant before the line 77 check, PE428 line 79: the printed $350
-where line 16 is above 0, else 0.00, from the `ca-pe/reduction_for_eligible_dependant_gate`
-dataset."""
-
-PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_MOST_LINE_79 = AmountKind.declare(
-    CATALOG, "pe428_reduction_for_eligible_dependant_most_line_79", non_negative=True
-)
-"""Most the reduction for an eligible dependant may be, PE428 line 79: the figure before the check
-less line 77, not below 0.00."""
-
 PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_LINE_79 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_eligible_dependant_line_79", non_negative=True
 )
 """Reduction for an eligible dependant, PE428 line 79 and line 63410 "Reduction for an eligible
-dependant claimed on line 58160 Claim $350": $350.00 when line 16 is claimed and line 77 is not,
-0.00 when line 16 is not claimed; refused when both lines are claimed."""
+dependant claimed on line 58160 Claim $350": $350.00 when line 16 is claimed, 0.00 when it is not,
+from the `ca-pe/reduction_for_eligible_dependant_gate` dataset."""
 
 PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = CountKind.declare(
     CATALOG, "pe428_dependent_children_number_line_80", non_negative=True
