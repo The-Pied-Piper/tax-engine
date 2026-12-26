@@ -54,6 +54,7 @@ def _benefit(
     birth_year: int,
     spouse: int | None = None,
     parent: int | None = None,
+    partner_answers: dict[str, int] | None = None,
 ) -> Decimal:
     answers: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D("20000")),
@@ -64,6 +65,8 @@ def _benefit(
         answers.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if parent is not None:
         answers.append(Artifact(PARENT_OF_A_CHILD, parent))
+    for name, value in (partner_answers or {}).items():
+        answers.append(Artifact(quebec_kinds().kind(name), value))
     worksheets = take_home_service(
         HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(answers)))
@@ -110,3 +113,30 @@ def test_an_answer_above_1_is_refused(
 ) -> None:
     with pytest.raises(InputAboveBoundError):
         _benefit(take_home_service, 2007, spouse, parent)
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "ca-qc/cwb_partner_died_on_or_before_june_30",
+        "ca-qc/cwb_partner_separate_and_apart_90_days",
+        "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
+    ],
+)
+def test_a_filer_under_19_whose_partner_is_not_one_they_resided_with_is_paid_nothing(
+    take_home_service: TakeHomeService, answer: str
+) -> None:
+    assert _benefit(take_home_service, 2007, 1, partner_answers={answer: 1}) == D("0.00")
+
+
+def test_a_filer_under_19_whose_partner_is_not_one_they_resided_with_but_is_a_parent_is_paid(
+    take_home_service: TakeHomeService,
+) -> None:
+    benefit = _benefit(
+        take_home_service,
+        2007,
+        1,
+        1,
+        {"ca-qc/cwb_partner_separate_and_apart_90_days": 1},
+    )
+    assert benefit == D("2679.07")
