@@ -97,7 +97,7 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
 
 
 @pytest.mark.parametrize(
-    ("dependant", "partner"), [("0", "17000"), ("17000", "0"), ("5000", "22000")]
+    ("dependant", "partner"), [("0", "17000"), ("0", "22322.99"), ("17000", "0"), ("5000", "22000")]
 )
 def test_an_amount_claimed_on_line_20_and_line_23_is_refused(dependant: str, partner: str) -> None:
     with pytest.raises(InputBelowBoundError, match="ca-ab/ab428_eligible_dependant_claim_allowed"):

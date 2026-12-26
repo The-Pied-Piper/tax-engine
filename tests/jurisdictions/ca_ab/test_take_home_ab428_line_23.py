@@ -56,6 +56,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-ab/ab428_eligible_dependant_amount_line_23
+        - ca-ab/ab428_eligible_dependant_amount_claimed
     """)
 
 

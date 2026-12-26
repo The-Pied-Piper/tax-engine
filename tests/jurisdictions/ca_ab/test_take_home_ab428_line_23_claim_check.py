@@ -22,24 +22,6 @@ def test_the_part_declares_the_claim_check() -> None:
     assert part["form"] == {"name": "ca-ab/ab428_credits"}
     assert part["capabilities"] == [
         {
-            "name": "core/sum",
-            "title": "Spouse or common-law partner amount",
-            "unit": "ca/cad",
-            "params": {"rounding": "ca-ab/cent_rounding"},
-            "consumes": {"parts": ["ca-ab/ab428_spouse_amount_line_20"]},
-            "blank": {"ca-ab/ab428_spouse_amount_line_20": "0"},
-            "produces": {"output": "ca-ab/ab428_spouse_amount_claimed"},
-        },
-        {
-            "name": "core/sum",
-            "title": "Amount for an eligible dependant",
-            "unit": "ca/cad",
-            "params": {"rounding": "ca-ab/cent_rounding"},
-            "consumes": {"parts": ["ca-ab/ab428_eligible_dependant_amount_line_23"]},
-            "blank": {"ca-ab/ab428_eligible_dependant_amount_line_23": "0"},
-            "produces": {"output": "ca-ab/ab428_eligible_dependant_amount_claimed"},
-        },
-        {
             "name": "ca/count_by_conditions",
             "title": "Whether line 23 may be claimed beside line 20",
             "params": {"conditions": "ca-ab/ab428_line_23_conditions"},

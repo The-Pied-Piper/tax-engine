@@ -2,6 +2,8 @@
 # 18 minus line 19 (if negative, enter "0") =". The form prints no maximum, so one step,
 # core/subtract_not_below_zero, as ca/schedule_5 line 5 is. A blank line 19 (no partner net income)
 # is no claim, so the blank is passed on and line 20 is blank; line 25 reads a blank line 20 as 0.
+# Also the amount claimed (`ca-ab/ab428_spouse_amount_claimed`): line 20 read as 0 where it is blank, a figure no form
+# prints, for the claim check (`ab428_line_23_claim_check.yaml`), as Schedule 5 line 5 does.
 form:
   name: ca-ab/ab428_credits
 capabilities:
@@ -18,3 +20,15 @@ capabilities:
       less: pass_on
     produces:
       output: ca-ab/ab428_spouse_amount_line_20
+  - name: core/sum
+    title: "Spouse or common-law partner amount"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/ab428_spouse_amount_line_20
+    blank:
+      ca-ab/ab428_spouse_amount_line_20: "0"
+    produces:
+      output: ca-ab/ab428_spouse_amount_claimed

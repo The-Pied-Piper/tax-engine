@@ -4,6 +4,8 @@
 # claim, so the blank is passed on and line 23 is blank. The amount is not claimed together with
 # line 20 (the spouse amount): `ab428_line_23_claim_check.yaml` refuses a return that claims both,
 # and line 25 adds its allowed amount.
+# Also the amount claimed (`ca-ab/ab428_eligible_dependant_amount_claimed`): line 23 read as 0 where it is blank, a figure no form
+# prints, for the claim check (`ab428_line_23_claim_check.yaml`), as Schedule 5 line 5 does.
 form:
   name: ca-ab/ab428_credits
 capabilities:
@@ -20,3 +22,15 @@ capabilities:
       less: pass_on
     produces:
       output: ca-ab/ab428_eligible_dependant_amount_line_23
+  - name: core/sum
+    title: "Amount for an eligible dependant"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/ab428_eligible_dependant_amount_line_23
+    blank:
+      ca-ab/ab428_eligible_dependant_amount_line_23: "0"
+    produces:
+      output: ca-ab/ab428_eligible_dependant_amount_claimed

@@ -72,15 +72,14 @@ AB428_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
     CATALOG, "ab428_spouse_amount_claimed", non_negative=True
 )
 """Spouse or common-law partner amount claimed, AB428 line 20 read as 0 where it is blank, which is
-no claim. A figure no form prints, which the claim check reads
-(`ab428_line_23_claim_check.yaml`)."""
+no claim. A figure no form prints, which the claim check reads (`ab428_line_20.yaml`)."""
 
 AB428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
     CATALOG, "ab428_eligible_dependant_amount_claimed", non_negative=True
 )
 """Amount for an eligible dependant claimed, AB428 line 23 read as 0 where it is blank, which is no
 claim. A figure no form prints, which the claim check and the allowed amount read
-(`ab428_line_23_claim_check.yaml`)."""
+(`ab428_line_23.yaml`)."""
 
 AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "ab428_eligible_dependant_claim_allowed", non_negative=True
