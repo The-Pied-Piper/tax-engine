@@ -1,0 +1,31 @@
+# Form PE428 (CRA 5002-C) line 77 and line 63390: "Reduction for spouse or common-law partner (if you
+# had a spouse or common-law partner on December 31, 2025) Claim $350". Built as line 76 is, two steps:
+# 1. core/credit_amount: the printed claim $350 (`ca-pe/reduction_for_spouse_or_common_law_partner`), not
+# a line of the form, so plain-words title and no reference.
+# 2. core/times_count: the claim times the T1's checked "spouse or common-law partner on December 31"
+# answer (1 or 0, a blank read as 0, `ca-pe/pe428_spouse_or_common_law_partner_on_december_31`, read
+# from the T1 by pe428_line_18_lower_income_claim.yaml), so line 77 is $350.00 with a partner and 0.00
+# without. Line 81 adds it.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/credit_amount
+    title: Reduction for spouse or common-law partner claim
+    unit: ca/cad
+    params:
+      amount: ca-pe/reduction_for_spouse_or_common_law_partner
+    produces:
+      output: ca-pe/pe428_reduction_for_spouse_or_common_law_partner_claim
+  - name: core/times_count
+    title: Reduction for spouse or common-law partner
+    reference: "77"
+    unit: ca/cad
+    params:
+      rounding: ca-pe/cent_rounding
+    consumes:
+      amount: ca-pe/pe428_reduction_for_spouse_or_common_law_partner_claim
+      count: ca-pe/pe428_spouse_or_common_law_partner_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77

@@ -29,7 +29,6 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
-LINE_77 = "ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77"
 
 
 def _figures(given: dict[str, str]) -> tuple[Decimal, ...]:
@@ -62,7 +61,6 @@ def _figures(given: dict[str, str]) -> tuple[Decimal, ...]:
             {
                 "ca/spouse_net_income_line_4": "8000.00",
                 "ca/spouse_or_common_law_partner_on_december_31": "1",
-                LINE_77: "350.00",
             },
             "35755.00",
             "13105.00",
@@ -72,7 +70,6 @@ def _figures(given: dict[str, str]) -> tuple[Decimal, ...]:
             {
                 "ca/spouse_net_income_line_4": "8000.00",
                 "ca/spouse_or_common_law_partner_on_december_31": "1",
-                LINE_77: "350.00",
                 "ca-pe/pe428_uccb_repayment_line_69_column_2": "100.00",
                 "ca-pe/pe428_uccb_income_line_71_column_2": "300.00",
             },
@@ -80,7 +77,7 @@ def _figures(given: dict[str, str]) -> tuple[Decimal, ...]:
             "12905.00",
             "54.75",
         ),
-        ({LINE_77: "350.00"}, "27755.00", "5105.00", "444.75"),
+        ({}, "27755.00", "5105.00", "94.75"),
     ],
 )
 def test_the_partner_column_reaches_line_73_and_the_low_income_reduction(

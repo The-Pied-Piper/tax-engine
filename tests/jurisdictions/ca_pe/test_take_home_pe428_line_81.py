@@ -3,9 +3,9 @@
 Form text (Form PE428, CRA 5002-C, confirmed 2026-11-26 from the text version):
 Line 81: Add lines 75 to 80 =
 
-One core/sum over lines 75 to 80. Lines 76 to 80 are optional inputs a salary-only caller leaves
-out, each read as 0, so the line is 350.00. With 350.00 on line 77, 250.00 on line 78, 350.00 on
-line 79 and one dependent child on line 80 (300.00) it is 1,600.00.
+One core/sum over lines 75 to 80. A salary-only caller claims nothing on lines 76 to 80, so the
+line is 350.00. With a partner born in 1960 or earlier (350.00 and 250.00 on lines 77 and 78) and
+one dependent child on line 80 (300.00) it is 1,250.00.
 
 The test builds the engine over the real federal parts and the real parts of lines 1 to 81 through
 the shared `take_home_service` fixture.
@@ -58,12 +58,12 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     (
         "20000",
         {
-            "ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77": "350",
-            "ca-pe/pe428_age_reduction_for_spouse_or_common_law_partner_line_78": "250",
-            "ca-pe/pe428_reduction_for_eligible_dependant_line_79": "350",
+            "ca/spouse_or_common_law_partner_on_december_31": "1",
+            "ca/spouse_net_income_line_4": "0",
+            "ca/partner_birth_year": "1950",
             "ca-pe/pe428_dependent_children_number_line_80": "1",
         },
-        {"ca-pe/pe428_low_income_reductions_total_line_81": "1600.00"},
+        {"ca-pe/pe428_low_income_reductions_total_line_81": "1250.00"},
     ),
 ]
 
@@ -88,7 +88,7 @@ def test_the_line_figures(
         assert value(sheet, identifier) == D(amount)
 
 
-def test_the_trace_is_one_sum_of_lines_75_to_80_with_the_blank_parts_read_as_0(
+def test_the_trace_is_one_sum_of_lines_75_to_80(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "20000")
@@ -98,9 +98,9 @@ def test_the_trace_is_one_sum_of_lines_75_to_80_with_the_blank_parts_read_as_0(
     assert [(kind.identifier, amount) for kind, amount in line.parts] == [
         ("ca-pe/low_income_reduction_basic", D("350.00")),
         ("ca-pe/pe428_age_reduction_for_self_line_76", D("0.00")),
-        ("ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77", D("0")),
-        ("ca-pe/pe428_age_reduction_for_spouse_or_common_law_partner_line_78", D("0")),
-        ("ca-pe/pe428_reduction_for_eligible_dependant_line_79", D("0")),
+        ("ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77", D("0.00")),
+        ("ca-pe/pe428_age_reduction_for_spouse_or_common_law_partner_line_78", D("0.00")),
+        ("ca-pe/pe428_reduction_for_eligible_dependant_line_79", D("0.00")),
         ("ca-pe/pe428_reduction_for_dependent_children_line_80", D("0.00")),
     ]
     assert line.total == D("350.00")
@@ -130,11 +130,6 @@ def test_the_part_is_the_steps_the_form_prints() -> None:
                     "ca-pe/pe428_reduction_for_eligible_dependant_line_79",
                     "ca-pe/pe428_reduction_for_dependent_children_line_80",
                 ]
-            },
-            "blank": {
-                "ca-pe/pe428_reduction_for_spouse_or_common_law_partner_line_77": "0",
-                "ca-pe/pe428_age_reduction_for_spouse_or_common_law_partner_line_78": "0",
-                "ca-pe/pe428_reduction_for_eligible_dependant_line_79": "0",
             },
             "produces": {"output": "ca-pe/pe428_low_income_reductions_total_line_81"},
         }

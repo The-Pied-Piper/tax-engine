@@ -216,9 +216,9 @@ CHAIN_75 = (*CHAIN_73, "pe428_line_75.yaml")
 CHAIN_81 = (
     *CHAIN_75,
     "pe428_line_76.yaml",
-    "pe428_line_77_input.yaml",
-    "pe428_line_78_input.yaml",
-    "pe428_line_79_input.yaml",
+    "pe428_line_77.yaml",
+    "pe428_line_78.yaml",
+    "pe428_line_79.yaml",
     "pe428_line_80_input.yaml",
     "pe428_line_80_amount.yaml",
     "pe428_line_80.yaml",

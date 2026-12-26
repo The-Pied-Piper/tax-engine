@@ -805,28 +805,57 @@ PE428_AGE_REDUCTION_FOR_SELF_LINE_76 = AmountKind.declare(
 """Age reduction for self, PE428 line 76 and line 63380 "Age reduction for self (if you were born in
 1960 or earlier) Claim $250": $250.00 when born in 1960 or earlier, 0.00 otherwise."""
 
+PE428_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_reduction_for_spouse_or_common_law_partner_claim", non_negative=True
+)
+"""Reduction for spouse or common-law partner claim, PE428 line 77 "Claim $350": the printed
+figure, from the `ca-pe/reduction_for_spouse_or_common_law_partner` dataset."""
+
 PE428_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_77 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_spouse_or_common_law_partner_line_77", non_negative=True
 )
 """Reduction for spouse or common-law partner, PE428 line 77 and line 63390 "Reduction for spouse or
-common-law partner (if you had a spouse or common-law partner on December 31, 2025) Claim $350": the
-amount as the filer gives it, an optional input; a blank input is read as blank, and the sum that
-reads it reads it as 0."""
+common-law partner (if you had a spouse or common-law partner on December 31, 2025) Claim $350":
+$350.00 with a partner on December 31, 0.00 otherwise."""
+
+PE428_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "pe428_partner_age_65_or_older", non_negative=True
+)
+"""Whether the spouse or common-law partner was born in 1960 or earlier, PE428 line 78: 1 or 0, from
+`ca/partner_age_65_or_older` (worked out once on the T1 from their year of birth); a blank is read
+as 0."""
+
+PE428_AGE_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_age_reduction_for_spouse_or_common_law_partner_claim", non_negative=True
+)
+"""Age reduction for spouse or common-law partner claim, PE428 line 78 "Claim $250": the printed
+figure, from the `ca-pe/age_reduction_for_spouse_or_common_law_partner` dataset."""
 
 PE428_AGE_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_78 = AmountKind.declare(
     CATALOG, "pe428_age_reduction_for_spouse_or_common_law_partner_line_78", non_negative=True
 )
 """Age reduction for spouse or common-law partner, PE428 line 78 and line 63400 "Age reduction for
-spouse or common-law partner (if they were born in 1960 or earlier) Claim $250": the amount as the
-filer gives it, an optional input; a blank input is read as blank, and the sum that reads it reads
-it as 0."""
+spouse or common-law partner (if they were born in 1960 or earlier) Claim $250": $250.00 when they
+were born in 1960 or earlier, 0.00 otherwise."""
+
+PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_CLAIMED = CountKind.declare(
+    CATALOG, "pe428_reduction_for_eligible_dependant_claimed", non_negative=True
+)
+"""Whether the reduction for an eligible dependant may be claimed, PE428 line 79: 1 when line 16 is
+above 0 and line 77 is not claimed, else 0."""
+
+PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_reduction_for_eligible_dependant_claim", non_negative=True
+)
+"""Reduction for an eligible dependant claim, PE428 line 79 "Claim $350": the printed figure, from
+the `ca-pe/reduction_for_eligible_dependant` dataset."""
 
 PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_LINE_79 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_eligible_dependant_line_79", non_negative=True
 )
 """Reduction for an eligible dependant, PE428 line 79 and line 63410 "Reduction for an eligible
-dependant claimed on line 58160 Claim $350": the amount as the filer gives it, an optional input; a
-blank input is read as blank, and the sum that reads it reads it as 0."""
+dependant claimed on line 58160 Claim $350": $350.00 when line 16 is claimed and line 77 is not,
+0.00 otherwise."""
 
 PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = CountKind.declare(
     CATALOG, "pe428_dependent_children_number_line_80", non_negative=True
