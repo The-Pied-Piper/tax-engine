@@ -1,0 +1,21 @@
+# The spouse's line 275 as the forms of this return read it (Schedule B line 12, Schedule K line 37,
+# Schedule P line 53 and the solidarity credit's family income, which all ask for "line 275 of your
+# spouse's return"). It is a figure of the spouse's own return, which the engine does not compute, so it
+# is the input of schedule_b_line_12_input.yaml (`ca-qc/spouse_net_income_line_275`) and is never worked
+# out from other figures: the spouse's line 23600 (Schedule 5 line 4) is a different figure. As Schedule 5
+# passes line 4 on, core/amount_if_count passes the input on for a filer who had a spouse on December 31
+# (`ca-qc/schedule_b_spouse_on_december_31`) and leaves it blank for one without; a blank input with a
+# spouse is refused, naming the input. Not a line of the form.
+form:
+  name: ca-qc/schedule_b
+capabilities:
+  - name: core/amount_if_count
+    title: "Amount from line 275 of your spouse's return"
+    unit: ca/cad
+    consumes:
+      amount: ca-qc/spouse_net_income_line_275
+      count: ca-qc/schedule_b_spouse_on_december_31
+    blank:
+      amount: compute
+    produces:
+      output: ca-qc/spouse_line_275

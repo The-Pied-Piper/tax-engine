@@ -42,11 +42,13 @@ class TakeHomeService(Protocol):
 
 
 def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[str, tuple[str, ...]]:
-    """Schedule B line 12, Schedule K line 37, Schedule P line 53, the solidarity credit's family
-    income and the shared Schedule 6 line 7 (column 2) read the partner's net income that Schedule 5
-    owns, so a test that composes any of them gets the real Schedule 5 import, as the Quebec
-    manifest has it, and the real Quebec parts that give its line 1 the basic personal amount (the
-    Step 3 and Step 4 chain to line 23600 and the form that works out line 30000)."""
+    """The shared Schedule 6 line 7 (column 2) reads the partner's net income that Schedule 5 owns,
+    so a test that composes it gets the real Schedule 5 import, as the Quebec manifest has it. So
+    does a test of Schedule B line 12, Schedule K line 37, Schedule P line 53 or the solidarity
+    credit's family income: they read the spouse's line 275, not Schedule 5, but the requests of
+    those tests also give the partner's line 4 with the spouse answer, which Schedule 5 declares.
+    It gets the real Quebec parts that give its line 1 the basic personal amount (the Step 3 and
+    Step 4 chain to line 23600 and the form that works out line 30000)."""
     from tests.jurisdictions.ca_qc.basic_personal_amount_support import STEP_3_PARTS, STEP_4_PARTS
     from tests.jurisdictions.ca_qc.support import real_import
 
@@ -63,6 +65,49 @@ def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[st
     )
     # A test that already composes some of these chains (and its own form declaration) keeps them.
     return header, (*parts, *(part for part in needed if part not in parts))
+
+
+SPOUSE_LINE_275_READERS = (
+    "schedule_b_line_12.yaml",
+    "tp1_schedule_k_line_37.yaml",
+    "schedule_p_line_53.yaml",
+    "solidarity_credit_family_income.yaml",
+)
+SPOUSE_LINE_275_PARTS = (
+    "schedule_b_line_12_input.yaml",
+    "schedule_b_spouse.yaml",
+    "schedule_b_spouse_line_275.yaml",
+)
+
+
+def _form_declaration(name: str, *exports: str) -> str:
+    lines = "".join(f"    - {kind}\n" for kind in exports)
+    return f"form:\n  name: {name}\n  required: true\n  exports:\n{lines}capabilities: []\n"
+
+
+def _with_spouse_line_275(
+    form: str, parts: tuple[str, ...]
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Schedule K line 37, Schedule P line 53 and the solidarity credit's family income read the
+    spouse's line 275 that Schedule B owns, so a test that composes any of them gets Schedule B's
+    real parts for the figure, the T1 birth year parts that give the spouse answer, and a form
+    declaration of Schedule B that exports only what is read, unless the test declares that form
+    itself or composes the real one. Returns the extra form declarations and the parts."""
+    from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS
+
+    reads_line_12 = "tp1_schedule_k_line_37.yaml" in parts or "schedule_b_line_12.yaml" in parts
+    extra: list[str] = []
+    if "ca-qc/schedule_b" not in form and "schedule_b.yaml" not in parts:
+        exports = ["ca-qc/spouse_line_275"]
+        if "tp1_schedule_k_line_37.yaml" in parts:
+            exports.append("ca-qc/schedule_b_spouse_net_income_line_12")
+        extra.append(_form_declaration("ca-qc/schedule_b", *exports))
+    needed = (
+        *SPOUSE_LINE_275_PARTS,
+        *(("schedule_b_line_12.yaml",) if reads_line_12 else ()),
+        *T1_BIRTH_YEAR_PARTS,
+    )
+    return tuple(extra), (*parts, *(part for part in needed if part not in parts))
 
 
 @pytest.fixture
@@ -94,10 +139,15 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
             or "schedule_6_line_7_column_2.yaml" in parts
         ):
             header, parts = _with_schedule_5(header, form, parts)
+        extra_forms: tuple[str, ...] = ()
+        if any(part in SPOUSE_LINE_275_READERS for part in parts):
+            extra_forms, parts = _with_spouse_line_275(form, parts)
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
         (folder / "01_form.yaml").write_text(form, encoding="utf-8")
+        for index, declaration in enumerate(extra_forms):
+            (folder / f"01_{index}_form.yaml").write_text(declaration, encoding="utf-8")
         # A part named twice (a chain that several lists of a test share) is copied once.
         for number, part in enumerate(dict.fromkeys(parts), start=2):
             (folder / f"{number:02d}_{part}").write_text(

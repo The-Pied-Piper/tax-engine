@@ -36,7 +36,8 @@ PARTS = ("schedule_b_line_10.yaml", "schedule_b_line_12.yaml", PART)
         ("70000", None, "67915.00"),
         ("70000", "0", "67915.00"),
         ("70000", "10000.50", "77915.50"),
-        ("200000", "-500", "197006.00"),
+        # A partner's loss gives a line 275 of 0.
+        ("200000", "-500", "197506.00"),
     ],
 )
 def test_line_14_adds_the_partner_net_income_to_line_10(
@@ -47,6 +48,9 @@ def test_line_14_adds_the_partner_net_income_to_line_10(
         if partner is None
         else (
             Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)),
+            Artifact(
+                artifact_kinds().kind("ca-qc/spouse_net_income_line_275"), max(D(partner), D(0))
+            ),
             Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
         )
     )
