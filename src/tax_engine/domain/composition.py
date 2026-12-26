@@ -71,8 +71,9 @@ class Composition:
         be blank (else BlankNotAllowedError). A capability producing a value below zero for a
         non-negative kind raises CapabilityContractError naming it and its figure title, if any.
         `form_title`, `figure_titles`, `figure_references`, `figure_positions`,
-        `imported_figures` and `defaulted` only annotate the worksheet's trace. `figure_units` also stamps each artifact the worksheet holds with its
-        figure's unit, replacing any unit an artifact arrived with.
+        `imported_figures` and `defaulted` only annotate the worksheet's trace. `figure_units`
+        also stamps each artifact the worksheet holds with its figure's unit, replacing any unit
+        an artifact arrived with.
         """
         worksheet = Worksheet(
             *artifacts,
