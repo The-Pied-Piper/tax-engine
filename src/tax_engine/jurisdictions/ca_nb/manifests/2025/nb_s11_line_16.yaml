@@ -1,0 +1,17 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 16: "Line 16: Line 14 minus line 15 (if negative, enter "0") Unused
+# provincial tuition amount available to transfer =". Line 15 is "Amount from line 9 of the previous page", read straight
+# from that line as line 9 reads line 2.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Unused provincial tuition amount available to transfer"
+    reference: "16"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb_s11_transferable_maximum_line_14
+      less: ca-nb/nb_s11_tuition_amount_line_9
+    produces:
+      output: ca-nb/nb_s11_available_to_transfer_line_16

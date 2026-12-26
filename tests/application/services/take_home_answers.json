@@ -4611,7 +4611,7 @@
    },
    {
     "form": "ca-nb/nb_s11",
-    "lines": 12
+    "lines": 18
    },
    {
     "form": "ca-nb/nb428_tax",
@@ -4638,7 +4638,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "0932c8b71399ee839626757e0145c8d76b6253fbb46f05c19326b0e580b12c05"
+  "trace_sha256": "7b2c8689eb537e67badad0df79fe5b032db39106ecee21995be5a916dffb38eb"
  },
  {
   "jurisdiction": "CA-NB",
@@ -4833,7 +4833,7 @@
    },
    {
     "form": "ca-nb/nb_s11",
-    "lines": 12
+    "lines": 18
    },
    {
     "form": "ca-nb/nb428_tax",
@@ -4860,7 +4860,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "c590180a4ede18963c1265a4139b1835023aa105131329a534007f8a1cb56da4"
+  "trace_sha256": "b3d9ba7417eddc458e93c50f50515f3d97bcfa28674e12b4cc37c45021ca7f28"
  },
  {
   "jurisdiction": "CA-NB",

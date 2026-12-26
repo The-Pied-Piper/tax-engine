@@ -1,0 +1,11 @@
+# Schedule NB(S11) line 14, maximum, 2025 tax year (CRA 5004-s11-25e): "Line 14: Amount from line 2 of the previous page (maximum $5,000)".
+# The printed figure has no cents, so the amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nb/unused_tuition_transfer_maximum
+tax_year: 2025
+kind: amount
+title: "unused provincial tuition transfer maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s11/5004-s11-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "5000"

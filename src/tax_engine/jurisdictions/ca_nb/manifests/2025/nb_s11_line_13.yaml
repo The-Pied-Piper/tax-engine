@@ -1,0 +1,17 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 13: "Line 13: Line 11 minus line 12 Total unused amount =".
+# Line 11 is "Amount from line 3 of the previous page" and line 12 is "Amount from line 10 of the previous page", read
+# straight from those lines as line 9 reads line 2. Line 10 is never more than line 3, so the difference is never negative.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/subtract
+    title: "Total unused amount"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      amount: ca-nb/nb_s11_total_available_line_3
+      less: ca-nb/nb_s11_amount_claimed_line_10
+    produces:
+      output: ca-nb/nb_s11_total_unused_line_13
