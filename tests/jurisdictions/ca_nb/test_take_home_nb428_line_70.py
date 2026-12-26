@@ -160,6 +160,8 @@ def _values(tmp_path: Path, salary: str, given: dict[str, str]) -> dict[str, Dec
     return {name: D(sheet.get(_kind(name)).value) for name in ("ca-nb/nb428_net_income_line_70",)}
 
 
+NEGATIVE_NET_INCOME = "ca/social_benefits_repayment"
+
 CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
     ("20000", {}, {"ca-nb/nb428_net_income_line_70": "19835.00"}),
     ("30000", {}, {"ca-nb/nb428_net_income_line_70": "29735.00"}),
@@ -177,6 +179,13 @@ CASES: list[tuple[str, dict[str, str], dict[str, str]]] = [
         "20000",
         {"ca/uccb_income": "200", "ca/rdsp_income": "300"},
         {"ca-nb/nb428_net_income_line_70": "20335.00"},
+    ),
+    # A social benefits repayment of 30,000 against a salary of 20,000 leaves a net income of
+    # -10,165.00, shown in brackets as the line prints it.
+    (
+        "20000",
+        {NEGATIVE_NET_INCOME: "30000.00"},
+        {"ca-nb/nb428_net_income_line_70": "-10165.00"},
     ),
 ]
 
@@ -197,11 +206,11 @@ def _part() -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("identifier", ("ca-nb/nb428_net_income_line_70",))
-def test_the_kind_is_a_registered_non_negative_amount_kind(identifier: str) -> None:
+def test_the_kind_is_a_registered_signed_amount_kind(identifier: str) -> None:
     kind = new_brunswick_kinds().kind(identifier)
 
     assert isinstance(kind, AmountKind)
-    assert non_negative(kind)
+    assert not non_negative(kind)
 
 
 def test_the_part_names_the_form_and_has_its_steps() -> None:
@@ -215,7 +224,7 @@ def test_the_part_names_the_form_and_has_its_steps() -> None:
             "title": "Net income from line 23600",
             "reference": "70 (column 1)",
             "unit": "ca/cad",
-            "consumes": {"records": "ca/t1_taxable_income.net_income"},
+            "consumes": {"records": "ca/t1_taxable_income.net_income_signed"},
             "produces": {"output": "ca-nb/nb428_net_income_line_70"},
         }
     ]

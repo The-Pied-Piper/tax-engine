@@ -347,10 +347,12 @@ NB428_TAX_LINE_67 = AmountKind.declare(CATALOG, "nb428_tax_line_67", non_negativ
 foreign tax credit, not below zero; line 69 reads it."""
 
 NB428_NET_INCOME_LINE_70 = AmountKind.declare(
-    CATALOG, "nb428_net_income_line_70", non_negative=True
+    CATALOG, "nb428_net_income_line_70", non_negative=False
 )
-"""Net income, NB428 line 70 "Net income from line 23600": the T1 net income, read for the
-adjusted family income and for the low-income reduction's printed eligibility test. Column 1 (you);
+"""Net income, NB428 line 70 "Net income from line 23600 of the return (or the amount you would have
+entered if the instructions on line 23600 said "if negative, show in brackets")": the T1 net income
+before its floor, so it can be negative; read for the adjusted family income and for the low-income
+reduction's printed eligibility test. Column 1 (you);
 column 2 (your spouse or common-law partner) is `NB428_SPOUSE_NET_INCOME_LINE_12`, the total that
 line 12 already makes."""
 
