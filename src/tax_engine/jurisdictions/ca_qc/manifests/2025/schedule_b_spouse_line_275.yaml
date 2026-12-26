@@ -7,7 +7,9 @@
 # the maximum), 0 if negative. The spouse's working income is Schedule 6 line 5 column 2's input
 # (`ca-qc/schedule_6.cwb_spouse_working_income`), 0 when left out. None of these steps is a line of the
 # form. The partner's income and working income are read as 0 when left out, so a request that gives no
-# partner figure has a line 275 of 0.
+# partner figure has a line 275 of 0. The worked-out figure is exact for a spouse whose income is a
+# salary: Work Chart 201 line 8 and Schedule 6's working income are taken as the same, and the spouse's
+# other lines 254 and 260 are not known, so a spouse with those gives line 275 itself.
 form:
   name: ca-qc/schedule_b
 capabilities:

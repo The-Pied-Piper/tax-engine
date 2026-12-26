@@ -3491,9 +3491,8 @@ SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_entered_line_53"
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)",
-as the caller gives it: the partner's net income Schedule 5 line 4 asks for
-(`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
-loss is allowed. Not a line of the form."""
+before the spouse answer is counted: the spouse's line 275 Schedule B owns
+(`ca-qc/spouse_line_275`), never below 0. Not a line of the form."""
 
 SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_line_53"
@@ -3794,7 +3793,8 @@ SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
 input, a figure of the spouse's return, which is not this return. It is the figure Schedule B line
 12, Schedule K line 37, Schedule P line 53 and the solidarity credit's family income ask for, and
 not Schedule 5 line 4's, which is line 23600 of the spouse's federal return. Left out, the figure is
-worked out (`schedule_b_spouse_line_275.yaml`)."""
+worked out (`schedule_b_spouse_line_275.yaml`), exact for a spouse whose income is a salary; a
+spouse with other deductions or income gives the figure."""
 
 SPOUSE_NET_INCOME_LINE_4_TOTAL = AmountKind.declare(CATALOG, "spouse_net_income_line_4_total")
 """The partner's net income Schedule 5 line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`),
@@ -4054,9 +4054,8 @@ SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37 = AmountKind.declare(
     CATALOG, "schedule_k_spouse_net_income_line_37", non_negative=False
 )
 """Spouse's net income, Schedule K line 37 "Amount from line 275 of your spouse's return (spouse on
-December 31, 2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's
-own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a loss; 0
-where none is given."""
+December 31, 2025)": the spouse's line 275, Schedule B line 12's figure totalled into this form's
+own artifact (`tp1_schedule_k_line_37.yaml`); 0 where the filer had no spouse."""
 
 SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_40", non_negative=False
@@ -4895,8 +4894,8 @@ SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
     CATALOG, "solidarity_spouse_net_income", non_negative=False
 )
 """Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
-return" (if you had a spouse), the figure Schedule 5 line 4 asks for, read as 0 when the caller
-gives none. Signed here; the next step floors it at 0."""
+return" (if you had a spouse): the spouse's line 275 Schedule B owns (`ca-qc/spouse_line_275`).
+The next step floors it at 0, which it already is."""
 
 SOLIDARITY_SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
     CATALOG, "solidarity_spouse_net_income_line_275", non_negative=True
