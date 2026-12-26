@@ -1,7 +1,7 @@
 """Schedule NL(S2) (2025, amounts transferred from a spouse or common-law partner) and NL428 line
 46, through the real engine, from typed partner figures.
 
-Form text (CRA 5001-s2-25e.txt, Schedule NL(S2), cra-docs 64de0534): "You can claim these amounts
+Form text (CRA 5001-s2-25e.txt, Schedule NL(S2)): "You can claim these amounts
 if you are eligible to claim the equivalent federal amounts on your federal Schedule 2." ; "Age
 amount (if your spouse or common-law partner was born in 1960 or earlier)" (line 1); "Add lines 1
 to 4." (line 5); "Enter the amount from line 26000 of their return on line 6 if it is $44,192 or
