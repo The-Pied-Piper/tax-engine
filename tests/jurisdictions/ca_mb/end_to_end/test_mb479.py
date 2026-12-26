@@ -24,6 +24,7 @@ import pytest
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
@@ -106,3 +107,20 @@ def test_a_return_with_rent_carries_line_53_to_line_81_and_t1_line_47900() -> No
     assert _figure(mb479, MB479_LINE_53) == D("574.92")
     assert _figure(mb479, MB479_LINE_81) == D("574.92")
     assert _figure(t1, LINE_47900) == D("574.92")
+
+
+@pytest.mark.parametrize("tax_year", [2025, 2026])
+def test_a_return_with_13_months_rented_is_refused_not_paid(tax_year: int) -> None:
+    kinds = artifact_kinds()
+    request = TaxCalculationRequest(
+        MANITOBA,
+        tax_year,
+        (
+            Artifact(EMPLOYMENT_INCOME, D("35000")),
+            Artifact(kinds.kind(RENT_PAID), D("99999.00")),
+            Artifact(kinds.kind(MONTHS_RENTED), D(13)),
+        ),
+    )
+
+    with pytest.raises(InputAboveBoundError):
+        build_tax_computation().compute(request)
