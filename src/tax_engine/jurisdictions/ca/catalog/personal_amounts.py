@@ -408,6 +408,13 @@ SPOUSE_NET_INCOME_LINE_4_IF_SPOUSE = AmountKind.declare(
 without, which is no claim, as a blank input is. Signed, as the input is. The figure every form
 that asks for the partner's net income reads (`schedule_5_line_4.yaml`). Not a line of the form."""
 
+SPOUSE_NET_INCOME_LINE_4_IF_SPOUSE_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "spouse_net_income_line_4_if_spouse_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `spouse_net_income_line_4_if_spouse` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 SPOUSE_AMOUNT_LINE_3 = AmountKind.declare(CATALOG, "spouse_amount_line_3", non_negative=True)
 """Basis of the spouse or common-law partner amount, Schedule 5 line 30300, line 3 "Line 1 plus
 line 2". Line 2 (the Canada caregiver $2,687) is left blank, so the sum is line 1."""
@@ -442,6 +449,13 @@ ELIGIBLE_DEPENDANT_NET_INCOME_LINE_4 = AmountKind.declare(
 line 23600 of their return": the amount as the filer gives it, an optional input. It is signed
 because a dependant's net income can be a loss and the form prints no floor; a blank input is read
 as blank, which is no claim."""
+
+ELIGIBLE_DEPENDANT_NET_INCOME_LINE_4_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "eligible_dependant_net_income_line_4_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `eligible_dependant_net_income_line_4` with a negative figure taken as 0; blank where no
+figure is given, which is no claim. Not a line of the form."""
 
 ELIGIBLE_DEPENDANT_BIRTH_YEAR = CountKind.declare(
     CATALOG, "eligible_dependant_birth_year", non_negative=True

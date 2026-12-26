@@ -7,7 +7,8 @@
 # `ca-sk/sk428_credits` (SK428 lines 1 to 57) and `ca-sk/sk428` (SK428 lines 58 to 82), which
 # supplies `ca/provincial_tax.amount` for T1 line 42800. There is no worksheet and no MB479
 # equivalent: neither contributes a line for a salary-only filer. Only the age amount section of
-# Worksheet SK428 (5008-D) is built (SK428 line 10).
+# Worksheet SK428 (5008-D) is built (SK428 line 10). Schedule SK(S2), the partner's unused amounts, is
+# built as `ca-sk/sk428_s2` and read by SK428 line 41.
 #
 # Stated assumption: the filer was born in 1961 or later unless the optional `ca/birth_year` answer
 # (the T1's, read as an export) says otherwise (SK428 line 10, the age amount, and line 19, the senior supplementary amount, read

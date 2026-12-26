@@ -99,11 +99,11 @@ def test_the_partner_amount_reaches_5005_r_line_85_and_the_federal_total_payable
     assert t1.get(kinds.kind("ca-qc/total_payable_line_151")).value == D(total_payable)
 
 
-def test_a_partner_net_income_that_is_a_loss_is_added_to_the_basic_personal_amount() -> None:
+def test_a_partner_net_income_that_is_a_loss_is_read_as_0() -> None:
     kinds = artifact_kinds()
     (schedule_5,) = _sheets("70000", "-500")["ca/schedule_5"]
 
-    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16629.00")
+    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16129.00")
 
 
 @pytest.mark.parametrize(

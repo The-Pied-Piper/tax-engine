@@ -1,0 +1,16 @@
+# Form PE428 (CRA 5002-C) line 38 and line 58640: "Line 38 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule PE(S2))". Schedule PE(S2) line 12 says to enter its
+# amount on line 58640 of Form PE428, so the one step is core/record_total over the schedule's line 12
+# export (same as pe428_line_35.yaml). A caller with no spouse figures has line 12 of 0, so line 38 is
+# 0. Line 39 adds it.
+form:
+  name: ca-pe/pe428
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "38"
+    unit: ca/cad
+    consumes:
+      records: ca-pe/pe428_s2.pe428_s2_amounts_transferred_line_12
+    produces:
+      output: ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38

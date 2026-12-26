@@ -14,7 +14,7 @@ import tax_engine.jurisdictions.ca_yt
 from tax_engine.domain.kinds import AmountKind
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
-from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, compute, value
+from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, S2, compute, value
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.kinds import non_negative
 
@@ -48,7 +48,7 @@ LINE_PARTS = (
     "yt428_credits_line_30.yaml",
     "yt428_credits_line_31_input.yaml",
     "yt428_credits_line_32_input.yaml",
-    "yt428_credits_line_33_input.yaml",
+    "yt428_credits_line_33.yaml",
     "yt428_credits_line_34.yaml",
     "yt428_credits_line_35.yaml",
     "yt428_credits_line_36.yaml",
@@ -109,6 +109,7 @@ def test_the_real_form_part_and_the_line_parts_compose_to_line_28(
         *FEDERAL_PARTS,
         *form_part_names("schedule_9"),
         *LINE_PARTS,
+        other_forms=(S2,),
     )
 
     assert value(compute(service, salary), LINE_28) == D(line_28)
@@ -127,6 +128,7 @@ def test_the_real_form_part_and_the_line_parts_compose_to_line_49(
         *FEDERAL_PARTS,
         *form_part_names("schedule_9"),
         *LINE_PARTS,
+        other_forms=(S2,),
     )
 
     assert value(compute(service, salary), LINE_49) == D(line_49)

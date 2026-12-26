@@ -1,8 +1,9 @@
-# Form NB428 (CRA 5004-C) line 38: "Line 38: Add lines 33 to 37.". Lines 34 to 37 (student loan
-# interest, tuition and education amounts, tuition transferred from a child or grandchild, amounts
-# transferred from a spouse) are blank claims, zero for a salary-only filer, and are not built: the
-# one step is a core/sum over line 33 alone, as ca-sk/sk428_credits line 42 is
-# (sk428_credits_line_42.yaml). The form prints no label.
+# Form NB428 (CRA 5004-C) line 38: "Line 38: Add lines 33 to 37.". Line 35 (your tuition and education
+# amounts, Schedule NB(S11)) is not built yet: the one step adds line 33 (nb428_line_33.yaml), line 34
+# (the student loan interest, nb428_line_34.yaml), line 36 (the tuition amounts transferred from a
+# child or grandchild, an optional input, nb428_line_36_input.yaml, read as 0 when blank) and line 37
+# (the amounts transferred from a spouse or common-law partner, nb428_line_37.yaml) with core/sum, as
+# ca-yt/yt428_credits line 34 does (yt428_credits_line_34.yaml). The form prints no label.
 form:
   name: ca-nb/nb428
 capabilities:
@@ -14,5 +15,10 @@ capabilities:
     consumes:
       parts:
         - ca-nb/nb428_credits_subtotal_line_33
+        - ca-nb/nb428_student_loan_interest_line_34
+        - ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36
+        - ca-nb/nb428_amounts_transferred_from_spouse_line_37
+    blank:
+      ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36: "0"
     produces:
       output: ca-nb/nb428_credits_subtotal_line_38
