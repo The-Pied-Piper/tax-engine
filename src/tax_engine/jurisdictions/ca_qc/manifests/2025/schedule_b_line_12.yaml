@@ -1,9 +1,8 @@
-# Schedule B (TP-1.D.B-V, 2025-12) Part A line 12: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the partner's net income, the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this form never asks it again; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 12. The step is a copy and carries the printed words as its title but no reference, so that line 14, the printed line that adds it, can name the figure the form's way (a numbered copy fails the printed-names guard where its blank is read). Signed, as the form prints no floor here; line 275 is never below zero ("if negative, enter 0" on TP-1), so a second step, core/sum_not_below_zero, reads a negative figure as 0 for the line that adds it. A request that gives no partner net income leaves the input blank, and the form says nothing for the line then, so the blank is read as 0 here: line 14 adds a figure that is never blank, as a blank line on the paper form is 0.
+# Schedule B (TP-1.D.B-V, 2025-12) Part A line 12: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the partner's net income, the same figure Schedule 5 line 4 asks for, so the input is Schedule 5's (`ca/schedule_5.spouse_net_income_line_4_if_spouse`) and this form never asks it again; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 12. The total is a copy, signed as the input is. Line 275 is never below zero ("if negative, enter 0" on TP-1), so a second step, core/sum_not_below_zero, reads a negative figure as 0; it carries the printed words as its title but no reference, so that line 14, the printed line that adds it, can name the figure the form's way (a numbered copy fails the printed-names guard where its blank is read). A request that gives no partner net income leaves the input blank, and the form says nothing for the line then, so the blank is read as 0 here: line 14 adds a figure that is never blank, as a blank line on the paper form is 0.
 form:
   name: ca-qc/schedule_b
 capabilities:
   - name: core/record_total
-    title: "Amount from line 275 of your spouse's return"
     unit: ca/cad
     consumes:
       records: ca/schedule_5.spouse_net_income_line_4_if_spouse
@@ -13,6 +12,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_b_spouse_net_income_line_12
   - name: core/sum_not_below_zero
+    title: "Amount from line 275 of your spouse's return"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

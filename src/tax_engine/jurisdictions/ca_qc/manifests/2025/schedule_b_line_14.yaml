@@ -1,4 +1,4 @@
-# Schedule B (TP-1.D.B-V, 2025-12) Part A line 14: "Add lines 10 and 12. Family income". One step, core/sum, rounded half-up to the cent through ca-qc/cent_rounding. Line 12 reads a partner net income left out as 0, so a filer with no partner has a family income of line 10, as before. Signed: a partner's net income can be a loss and the form prints no floor, so the sum is not floored. Line 15 "Amount from line 14" is a pure copy and has no step.
+# Schedule B (TP-1.D.B-V, 2025-12) Part A line 14: "Add lines 10 and 12. Family income". One step, core/sum, rounded half-up to the cent through ca-qc/cent_rounding. Line 12 reads a partner net income left out as 0, so a filer with no partner has a family income of line 10, as before. Line 12 is read floored (line 275 is never below zero), so the sum is never below 0. Line 15 "Amount from line 14" is a pure copy and has no step.
 form:
   name: ca-qc/schedule_b
 capabilities:

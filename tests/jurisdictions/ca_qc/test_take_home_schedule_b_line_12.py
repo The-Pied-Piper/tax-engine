@@ -70,7 +70,6 @@ def test_the_part_is_one_record_total_that_reads_a_blank_partner_net_income_as_z
     step = part["capabilities"][0]
     assert step == {
         "name": "core/record_total",
-        "title": "Amount from line 275 of your spouse's return",
         "unit": "ca/cad",
         "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
         "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}},
@@ -100,6 +99,7 @@ def test_the_floor_is_a_step_of_the_part_that_passes_a_blank_on() -> None:
 
     assert part["capabilities"][1] == {
         "name": "core/sum_not_below_zero",
+        "title": "Amount from line 275 of your spouse's return",
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {"parts": [IDENTIFIER]},

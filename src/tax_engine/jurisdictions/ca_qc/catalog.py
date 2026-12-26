@@ -3506,11 +3506,11 @@ SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)":
 the partner's net income for a filer who had a spouse on December 31, 0 for one without, rounded
-half-up to the cent. Signed."""
+half-up to the cent, from the partner's figure with a loss read as 0."""
 
 SCHEDULE_P_FAMILY_INCOME_LINE_54 = AmountKind.declare(CATALOG, "schedule_p_family_income_line_54")
 """Schedule P Part C line 54, "Add lines 52 and 53", "Family income", rounded half-up to the cent.
-Signed, as the partner's net income may be a loss."""
+Line 53 reads a partner's loss as 0."""
 
 SCHEDULE_P_WITH_SPOUSE_LINE_64 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_64")
 """Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
@@ -3810,8 +3810,8 @@ line of the form."""
 
 SCHEDULE_B_LINE_14 = AmountKind.declare(CATALOG, "schedule_b_line_14", non_negative=False)
 """Schedule B Part A line 14, "Add lines 10 and 12. Family income": line 275 of the filer's return
-plus the partner's (line 12 is 0 where none is given). Signed, as a partner's loss can bring it
-below 0. Produced by one core/sum (`schedule_b_line_14.yaml`)."""
+plus the partner's (line 12 is 0 where none is given, and a loss reads as 0).
+Produced by one core/sum (`schedule_b_line_14.yaml`)."""
 
 SCHEDULE_B_THRESHOLD_LINE_16 = AmountKind.declare(
     CATALOG, "schedule_b_threshold_line_16", non_negative=True
@@ -4034,8 +4034,8 @@ SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_40", non_negative=False
 )
 """Total, Schedule K line 40 "Add lines 36 and 37": line 36 and line 37 added, rounded half-up to
-the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Signed, as line 37 can be a loss; line
-48 then enters 0."""
+the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Line 37 reads a loss as
+0."""
 
 SCHEDULE_K_LINE_41_AMOUNT_WITHOUT_SPOUSE = AmountKind.declare(
     CATALOG, "schedule_k_line_41_amount_without_spouse", non_negative=True

@@ -46,7 +46,6 @@ def test_the_part_is_one_record_total_of_schedule_5_line_4_that_reads_a_blank_as
     assert part["form"] == {"name": "ca-qc/tp1_schedule_k"}
     step = part["capabilities"][0]
     assert step["name"] == "core/record_total"
-    assert step["reference"] == "37"
     assert step["unit"] == "ca/cad"
     assert step["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"}
     assert step["blank"] == {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}}
@@ -58,6 +57,7 @@ def test_the_floor_is_a_step_of_the_part_that_passes_a_blank_on() -> None:
 
     assert part["capabilities"][1] == {
         "name": "core/sum_not_below_zero",
+        "reference": "37",
         "unit": "ca/cad",
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {"parts": [LINE_37]},
