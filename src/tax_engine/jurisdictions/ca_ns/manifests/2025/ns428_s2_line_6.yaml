@@ -1,0 +1,24 @@
+# Schedule NS(S2) (2025) line 6. Schedule NS(S2) (CRA 5003-s2-25e): "Line 6: Enter the amount from
+# line 26000 of their return on line 6 if it is $30,507 or less. If it is more than $30,507, enter the
+# result of the following calculation: Amount from line 8 of their Form NS428 divided by 8.79% =".
+# One ca/amount_or_divided_by_rate step, as Schedule ON(S2) line 5 is: the amount is their line 26000,
+# the dividend their Form NS428 line 8 (both inputs, ns428_s2_inputs.yaml), and the printed threshold
+# and rate are the `ca-ns/s2_spouse_income_limit` dataset, which also rounds the result. Both figures
+# are read blank when left out; the step refuses the one the form needs and is missing.
+form:
+  name: ca-ns/ns428_s2
+capabilities:
+  - name: ca/amount_or_divided_by_rate
+    title: "Spouse's or common-law partner's taxable income"
+    reference: "6"
+    unit: ca/cad
+    params:
+      limit: ca-ns/s2_spouse_income_limit
+    consumes:
+      amount: ca-ns/ns428_s2_spouse_taxable_income_line_6_input
+      dividend: ca-ns/ns428_s2_spouse_tax_line_6_input
+    blank:
+      amount: compute
+      dividend: compute
+    produces:
+      output: ca-ns/ns428_s2_spouse_income_line_6

@@ -98,6 +98,7 @@ LINE_27 = "ca-ns/ns428_pension_income_amount_checked_line_27"
 LINE_29 = "ca-ns/ns428_credits_subtotal_line_29"
 LINE_32 = "ca-ns/ns428_credits_subtotal_line_32"
 LINE_33 = "ca-ns/ns428_student_loan_interest_line_33"
+TRANSFERRED_LINE_12 = "ca-ns/ns428_s2_amounts_transferred_line_12"
 LINE_37 = "ca-ns/ns428_credits_subtotal_line_37"
 LINE_38 = "ca-ns/ns428_medical_expenses_line_38"
 LINE_39 = "ca-ns/ns428_net_income_line_39"
@@ -139,6 +140,22 @@ def part_path(name: str) -> Path:
     return NS_PARTS / name
 
 
+# Schedule NS(S2), test-local, for a test that composes line 36 of the credits form without the
+# schedule: it takes line 12, which line 36 reads across the forms, as an input of 0.
+NS428_S2_FORM = (
+    "form:\n  name: ca-ns/ns428_s2\n  required: true\n  exports:\n"
+    "    - ca-ns/ns428_s2_amounts_transferred_line_12\n"
+    "inputs:\n"
+    "  - name: ca-ns/ns428_s2_amounts_transferred_line_12\n"
+    '    title: "Provincial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "12"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 12"\n'
+)
+
+
 def _form(exports: tuple[str, ...]) -> str:
     listed = "\n".join(f"    - {each}" for each in exports)
     return f"form:\n  name: {FORM_NAME}\n  required: true\n  exports:\n{listed}\ncapabilities: []\n"
@@ -166,6 +183,7 @@ def service(
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(NS428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(_form(exports), encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files(lines)), start=2):
         (folder / f"{number:02d}_{part.name}").write_text(

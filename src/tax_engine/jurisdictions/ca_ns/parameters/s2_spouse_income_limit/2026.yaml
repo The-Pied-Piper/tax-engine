@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2026) Table 8.1, the first Nova Scotia bracket; to be confirmed against the 2026 form text when CRA publishes the schedule.
+# Derivation: the 2025 schedule prints the first Nova Scotia bracket's upper bound ($30,507) and rate (8.79%) on line 6; the 2026 first bracket is 30,995 at 8.79% (ca-ns/brackets for 2026, T4127 (Jan 2026) Table 8.1), so the threshold is 30,995 and the rate is 8.79%.
+# The 2026 Schedule NS(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule NS(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule NS(S2) line 6, 2026: "Enter the amount from line 26000 of their return on line 6 if it is $30,507 or less ... Amount from line 8 of their Form NS428 divided by 8.79%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/s2_spouse_income_limit
+tax_year: 2026
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+threshold: "30995"
+rate: "0.0879"
