@@ -39,5 +39,6 @@ def test_the_t1_line_has_an_optional_input_left_blank_by_a_salary_only_caller() 
         "unit": "ca/cad",
         "required": False,
         "default": None,
+        "whole_cents": True,
         "basis": BASIC,
     }
