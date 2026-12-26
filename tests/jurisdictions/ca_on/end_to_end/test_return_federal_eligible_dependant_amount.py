@@ -45,13 +45,14 @@ ONTARIO = JurisdictionCode("CA-ON")
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTNER = "ca/spouse_net_income_line_4"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+LIVED_WITH = "ca/partner_lived_with_supported_or_supported_by"
 
 
 def _sheets(salary: str, given_figures: dict[str, str]) -> TaxCalculationResult:
     kinds = artifact_kinds()
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     given += [
-        Artifact(kinds.kind(name), int(value) if name == SPOUSE else D(value))
+        Artifact(kinds.kind(name), int(value) if name in (SPOUSE, LIVED_WITH) else D(value))
         for name, value in given_figures.items()
     ]
     return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
@@ -118,6 +119,19 @@ def test_a_partner_with_no_dependant_claim_is_unchanged() -> None:
     (t1,) = sheets["ca/t1_tax_and_credits"]
 
     assert t1.get(artifact_kinds().kind("ca/eligible_dependant_amount_line_80")).value == D("0.00")
+
+
+def test_a_partner_not_lived_with_or_supported_leaves_line_30400_allowed() -> None:
+    kinds = artifact_kinds()
+    sheets = _sheets("70000", {SPOUSE: "1", PARTNER: "30000", LIVED_WITH: "0", DEPENDANT: "0"})
+    (t1,) = sheets["ca/t1_tax_and_credits"]
+
+    assert t1.get(kinds.kind("ca/eligible_dependant_amount_line_80")).value == D("16129.00")
+
+
+def test_a_partner_lived_with_refuses_line_30400() -> None:
+    with pytest.raises(InputBelowBoundError, match="ca/eligible_dependant_claim_allowed"):
+        _sheets("70000", {SPOUSE: "1", PARTNER: "30000", LIVED_WITH: "1", DEPENDANT: "0"})
 
 
 def test_no_partner_on_december_31_leaves_line_30400_allowed() -> None:

@@ -17,11 +17,22 @@ def test_the_part_declares_the_form_line() -> None:
     assert part["form"] == {"name": "ca/schedule_5"}
     assert part["capabilities"] == [
         {
+            "name": "ca/yes_or_no_count",
+            "title": "Living with, supporting, or being supported by your spouse or common-law "
+            "partner",
+            "consumes": {"count": "ca/partner_lived_with_supported_or_supported_by"},
+            "blank": {"count": "1"},
+            "produces": {"output": "ca/partner_lived_with_supported_or_supported_by_checked"},
+        },
+        {
             "name": "ca/count_by_conditions",
             "title": "Whether line 30400 may be claimed beside line 30300",
             "params": {"conditions": "ca/schedule_5_line_30400_conditions"},
             "consumes": {
-                "counts": ["ca/schedule_5_spouse_or_common_law_partner"],
+                "counts": [
+                    "ca/schedule_5_spouse_or_common_law_partner",
+                    "ca/partner_lived_with_supported_or_supported_by_checked",
+                ],
                 "amounts": ["ca/spouse_amount_claimed", "ca/eligible_dependant_amount_claimed"],
             },
             "produces": {"output": "ca/eligible_dependant_claim_allowed"},

@@ -109,6 +109,8 @@ EXCEPTIONS: dict[str, str | None] = {
     # Whether Schedule 5 line 30400 may be claimed beside line 30300, a 1 or 0 count with no unit.
     "ca/eligible_dependant_claim_allowed": None,
     "ca/eligible_dependant_claim_allowed_checked": None,
+    "ca/partner_lived_with_supported_or_supported_by": None,
+    "ca/partner_lived_with_supported_or_supported_by_checked": None,
     # The 0 or 1 flags of T2204 lines 1 and 15 are counts, not money.
     "ca/t2204_line_1_count": None,
     "ca/t2204_line_15_count": None,
