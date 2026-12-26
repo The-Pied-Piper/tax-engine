@@ -1,0 +1,18 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part A line 12: "Amount from line 275 of your spouse's return (spouse
+# on December 31, 2025)". TP-1 line 275 is "Add lines 256 and 260. If the result is negative, enter 0",
+# a figure of the spouse's own return, so it is an optional input, never below 0. It is not the figure
+# Schedule 5 line 4 asks for (line 23600 of the spouse's federal return), which differs by the
+# spouse's deduction for workers, so Schedule 5's input does not stand in for it. This form owns the
+# input; Schedule K line 37, Schedule P line 53 and the solidarity credit's family income read it from
+# here. Left out, it is worked out (schedule_b_spouse_line_275.yaml). A figure with a fraction of a cent
+# is refused (`whole_cents`).
+form:
+  name: ca-qc/schedule_b
+inputs:
+  - name: ca-qc/spouse_net_income_line_275
+    title: "Amount from line 275 of your spouse's return"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)"

@@ -4,16 +4,15 @@ Source: Revenu Quebec "Calculation of the Credit" (a web page) and Schedule D: t
 2026 to June 2027 is reduced from "line 275 of your return plus, if you had a spouse, line 275 of
 your spouse's return". Line 275 is the export of the TP-1 net income form, which another form reads
 as a record list, so the first step is `core/record_total` over
-`ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's net income is the figure Schedule 5
-line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`, as Schedule B line 12 reads it), a blank
-read as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure goes
-through `core/sum_not_below_zero` alone (a loss adds 0) to its own kind. The partner's income is
-added only when the filer had a spouse on December 31 (`ca-qc/solidarity_family_income_spouse`, not
-line 40): `core/times_count` of the floored figure by that count gives the claimed figure, and the
-last step is a plain `core/sum` of line 275 and the claimed figure, with no floor on the total. The
-tests run the real net income lines on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at
-a salary of 20,000 / 70,000 / 200,000 (hand-computed from the printed lines, not an official
-example)."""
+`ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's income is the spouse's line 275
+Schedule B owns (`ca-qc/schedule_b.spouse_line_275`, never blank). TP-1 line 275 is floored per
+person on its own return, so the partner's figure goes through `core/sum_not_below_zero` alone (a
+loss adds 0) to its own kind. The partner's income is added only when the filer had a spouse on
+December 31 (`ca-qc/solidarity_family_income_spouse`, not line 40): `core/times_count` of the
+floored figure by that count gives the claimed figure, and the last step is a plain `core/sum` of
+line 275 and the claimed figure, with no floor on the total. The tests run the real net income
+lines on the salary: line 275 is 18,635.00 / 67,915.00 / 197,506.00 at a salary of 20,000 / 70,000 /
+200,000 (hand-computed from the printed lines, not an official example)."""
 
 from __future__ import annotations
 
@@ -146,8 +145,7 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
         {
             "name": "core/record_total",
             "unit": "ca/cad",
-            "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4"},
-            "blank": {"records": {"ca/spouse_net_income_line_4": "0"}},
+            "consumes": {"records": "ca-qc/schedule_b.spouse_line_275"},
             "produces": {"output": "ca-qc/solidarity_spouse_net_income"},
         },
         {

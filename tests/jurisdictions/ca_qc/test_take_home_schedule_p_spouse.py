@@ -65,7 +65,7 @@ def test_line_53_is_the_partner_net_income_counted_only_with_a_spouse() -> None:
     counted = "ca-qc/schedule_p_spouse_net_income_line_53"
 
     assert total["name"] == "core/record_total"
-    assert total["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4"}
+    assert total["consumes"] == {"records": "ca-qc/schedule_b.spouse_line_275"}
     assert total["produces"] == {"output": entered}
     assert counting == _step(
         "core/times_count", "53", {"amount": entered, "count": FLAG}, counted
