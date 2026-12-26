@@ -47,6 +47,7 @@ PARTS = (
     "nt428_credits_line_14.yaml",
     "nt428_credits_line_15.yaml",
     "nt428_credits_line_16.yaml",
+    "nt428_credits_line_16_claim_check.yaml",
 )
 
 HEADER = dedent("""\
@@ -117,3 +118,14 @@ def test_line_16_of_nothing_beside_a_line_13_amount_is_allowed(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_16(take_home_service, "17842", partner="17000") == D("0.00")
+
+
+@pytest.mark.parametrize(("partner", "allowed"), [("17841.99", False), ("17842", True)])
+def test_the_partner_base_is_where_line_13_stops_blocking_line_16(
+    take_home_service: TakeHomeService, partner: str, allowed: bool
+) -> None:
+    if allowed:
+        assert line_16(take_home_service, "10000", partner=partner) == D("7842.00")
+    else:
+        with pytest.raises(InputBelowBoundError):
+            line_16(take_home_service, "10000", partner=partner)
