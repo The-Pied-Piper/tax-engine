@@ -1,0 +1,28 @@
+# Schedule NU(S2) (2025) line 3 and line 59050. Schedule NU(S2) (CRA 5014-s2-25e): "Pension income
+# amount: Line 3 and line 59050: Enter the amount from line 58360 of their Form NU428. (maximum
+# $2,000)". No arithmetic is printed, so line 3 is an entry line in two steps, as Schedule 2 line 3
+# is. The first, core/credit_amount, supplies the printed maximum from the
+# `ca-nu/s2_pension_income_amount_maximum` dataset; it is not a line of the form, so it has no
+# reference. The second, core/at_most, is line 3: the entered amount (nu428_s2_inputs.yaml) passed on
+# unchanged. An entry above the printed maximum is refused, not capped. The input is read as 0 when
+# left out, so no blank rule is needed. Lines 1, 4 and 5 are entry lines with no printed maximum, so
+# each is its input and needs no step of its own.
+form:
+  name: ca-nu/nu428_s2
+capabilities:
+  - name: core/credit_amount
+    title: "Most they can claim for pension income"
+    unit: ca/cad
+    params:
+      amount: ca-nu/s2_pension_income_amount_maximum
+    produces:
+      output: ca-nu/nu428_s2_pension_income_amount_maximum_line_3
+  - name: core/at_most
+    title: "Pension income amount"
+    reference: "3"
+    unit: ca/cad
+    consumes:
+      amount: ca-nu/nu428_s2_pension_income_amount_line_3_input
+      bound: ca-nu/nu428_s2_pension_income_amount_maximum_line_3
+    produces:
+      output: ca-nu/nu428_s2_pension_income_amount_line_3
