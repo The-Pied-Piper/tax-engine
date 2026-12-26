@@ -31,6 +31,7 @@ def _sheets(year: int, spouse: int | None) -> TaxCalculationResult:
     given: list[Artifact[Decimal] | Artifact[int]] = [Artifact(EMPLOYMENT_INCOME, D("10000"))]
     if spouse is not None:
         given.append(Artifact(artifact_kinds().kind(SPOUSE), spouse))
+        given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(0)))
     return build_tax_computation().compute(TaxCalculationRequest(MANITOBA, year, tuple(given)))
 
 

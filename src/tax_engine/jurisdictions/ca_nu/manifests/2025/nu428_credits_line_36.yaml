@@ -1,0 +1,16 @@
+# Form NU428 (CRA 5014-C) line 36 and line 58640: "Line 36 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule NU(S2))". Schedule NU(S2) line 13 says to enter its
+# amount on line 58640 of Form NU428, so the one step is core/record_total over the schedule's line 13
+# export (same as mb428_credits_line_40.yaml). A caller with no spouse figures has line 13 of 0, so
+# line 36 is 0. Line 37 adds it.
+form:
+  name: ca-nu/nu428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "36"
+    unit: ca/cad
+    consumes:
+      records: ca-nu/nu428_s2.nu428_s2_amounts_transferred_line_13
+    produces:
+      output: ca-nu/nu428_amounts_transferred_from_spouse_or_partner_line_36

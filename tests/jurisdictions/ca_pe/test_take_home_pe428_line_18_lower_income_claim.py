@@ -117,13 +117,5 @@ def test_a_tie_claims_and_one_cent_decides_otherwise(
 def test_a_partner_without_a_net_income_is_refused(take_home_service: TakeHomeService) -> None:
     sheet_of = s.service(take_home_service, s.LINE_18)
 
-    with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
+    with pytest.raises(BlankNotAllowedError, match="'spouse_net_income_line_4' was left blank"):
         compute(sheet_of, "40000", {ANSWER: "1"}, BORN)
-
-
-def test_a_partner_without_a_net_income_is_not_needed_with_no_child(
-    take_home_service: TakeHomeService,
-) -> None:
-    sheet = compute(s.service(take_home_service, s.LINE_18), "40000", {ANSWER: "1"})
-
-    assert value(sheet, s.LINE_18) == D("0.00")

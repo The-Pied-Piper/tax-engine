@@ -36,7 +36,10 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
@@ -75,6 +78,7 @@ def _mb479(
         artifacts.append(Artifact(kind, D(value)))
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if parent is not None:
         artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
     worksheets = build_tax_computation().compute(

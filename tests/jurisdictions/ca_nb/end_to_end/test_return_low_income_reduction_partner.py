@@ -37,7 +37,7 @@ from tax_engine import build_take_home, build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
@@ -148,9 +148,9 @@ def test_the_partner_and_dependant_reach_lines_75_to_87(
     assert _lines_of(salary, given, *expected) == expected
 
 
-def test_a_partner_is_read_from_the_answer_and_a_blank_partner_income_counts_as_nothing() -> None:
-    # No partner net income given: line 12 is blank, column 2 of line 72 reads it as 0.
-    assert _lines_of("40000", {PARTNER_ANSWER: "1"}, "line_78", "line_75", "line_86") == _expected(
+def test_a_partner_is_read_from_the_answer_and_a_partner_income_of_0_counts_as_nothing() -> None:
+    given = {PARTNER_ANSWER: "1", PARTNER_INCOME: "0"}
+    assert _lines_of("40000", given, "line_78", "line_75", "line_86") == _expected(
         line_78="802.00", line_75="39635.00", line_86="1072.55"
     )
 
@@ -168,9 +168,10 @@ def test_the_family_income_test_is_met_only_under_75387(
 
 
 def test_a_partner_and_an_eligible_dependant_together_are_refused_on_line_79() -> None:
-    given = {PARTNER_ANSWER: "1", DEPENDANT_INCOME: "5000"}
+    given = {PARTNER_ANSWER: "1", PARTNER_INCOME: "0", DEPENDANT_INCOME: "5000"}
 
-    with pytest.raises(InputAboveBoundError, match="line_79"):
+    # Schedule 5 refuses the dependant claim of a filer with a partner before line 79 is reached.
+    with pytest.raises(InputBelowBoundError, match="eligible_dependant_claim_allowed"):
         _lines("40000", given)
 
 

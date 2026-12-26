@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jul 2026), the first Prince Edward Island bracket; to be confirmed against the 2026 form text when CRA publishes the schedule.
+# Derivation: the 2025 schedule prints the first Prince Edward Island bracket's upper bound ($33,328) and rate (9.5%) on line 6; the 2026 first bracket is 33,928 at 9.5% (ca-pe/brackets for 2026, T4127 (Jul 2026) Table 8.1), so the threshold is 33,928 and the rate is 9.5%.
+# The 2026 Schedule PE(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule PE(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule PE(S2) line 6, 2026: "Enter the amount from line 26000 of their return on line 6 if it is $33,328 or less ... Amount from line 8 of their Form PE428 divided by 9.5%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-pe/s2_spouse_income_limit
+tax_year: 2026
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+threshold: "33928"
+rate: "0.095"

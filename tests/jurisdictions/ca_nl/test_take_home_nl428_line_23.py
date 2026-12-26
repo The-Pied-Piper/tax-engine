@@ -45,7 +45,7 @@ from tax_engine.jurisdictions.ca_nl.catalog import (
     ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM,
     NL428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_23,
     NL428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23,
-    NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22,
+    NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22_NOT_BELOW_ZERO,
 )
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_nl.support import (
@@ -191,7 +191,7 @@ def test_the_trace_records_the_subtraction_and_the_lesser_of(tmp_path: Path) -> 
     assert subtracted.output is NL428_ELIGIBLE_DEPENDANT_AMOUNT_BEFORE_MAXIMUM_LINE_23
     assert subtracted.minuend is ELIGIBLE_DEPENDANT_AMOUNT_BASE
     assert subtracted.minuend_amount == D("9948.00")
-    assert subtracted.subtrahend is NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22
+    assert subtracted.subtrahend is NL428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22_NOT_BELOW_ZERO
     assert subtracted.subtrahend_amount == D("5000")
     assert subtracted.result == D("4948.00")
     (lesser,) = [line for line in trace if isinstance(line, LesserOfLine)]
@@ -210,7 +210,12 @@ def test_the_part_names_the_form_and_has_the_three_steps_in_order() -> None:
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM}
-    maximum, subtract, lesser = part["capabilities"]
+    maximum, floor, subtract, lesser = part["capabilities"]
+    assert floor["name"] == "core/sum_not_below_zero"
+    assert floor["consumes"] == {"parts": ["ca-nl/nl428_eligible_dependant_net_income_line_22"]}
+    assert floor["produces"] == {
+        "output": "ca-nl/nl428_eligible_dependant_net_income_line_22_not_below_zero"
+    }
     assert maximum["name"] == "core/credit_amount"
     assert maximum["params"] == {"amount": "ca-nl/eligible_dependant_amount_maximum"}
     assert maximum["produces"] == {"output": "ca-nl/eligible_dependant_amount_maximum"}
@@ -220,7 +225,7 @@ def test_the_part_names_the_form_and_has_the_three_steps_in_order() -> None:
     assert subtract["params"] == {"rounding": "ca-nl/cent_rounding"}
     assert subtract["consumes"] == {
         "amount": "ca-nl/eligible_dependant_amount_base",
-        "less": "ca-nl/nl428_eligible_dependant_net_income_line_22",
+        "less": "ca-nl/nl428_eligible_dependant_net_income_line_22_not_below_zero",
     }
     assert subtract["blank"] == {"less": "pass_on"}
     assert subtract["produces"] == {
