@@ -4,7 +4,7 @@
 # return, not theirs; line 1 counts their age amount only when they were born in 1960 or earlier,
 # read from their year of birth (`ca/t1_lines_copied_by_provinces.partner_age_65_or_older`). Export:
 # line 12, which says "Enter this amount on line 58640 of your Form NB428"
-# (`ca-nb/nb428_s2_amounts_transferred_line_12`), read by NB428 line 36. The form needs nothing from
+# (`ca-nb/nb428_s2_amounts_transferred_line_12`), read by NB428 line 37. The form needs nothing from
 # the filer's own return. Its eligibility sentence ("You can claim these amounts if you are eligible to claim the
 # equivalent federal amounts on your federal Schedule 2") is line 12's second and third steps.
 form:

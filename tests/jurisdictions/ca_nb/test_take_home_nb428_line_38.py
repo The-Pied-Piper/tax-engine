@@ -31,6 +31,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_nb.support import (
     NB428_S2_FORM,
+    TRANSFERRED_LINE_12,
     new_brunswick_capabilities,
     new_brunswick_kinds,
     new_brunswick_packages,
@@ -146,7 +147,7 @@ def test_line_38_at_the_salary(tmp_path: Path, salary: str, expected: str) -> No
 
 
 def test_line_38_adds_the_amounts_transferred_from_a_spouse(tmp_path: Path) -> None:
-    given = {"ca-nb/nb428_s2_amounts_transferred_line_12": "1234.50"}
+    given = {TRANSFERRED_LINE_12: "1234.50"}
 
     assert _value(tmp_path, "70000", given) == D("18999.73")
 

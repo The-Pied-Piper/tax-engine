@@ -7,7 +7,7 @@
 # line 6 refuses one left blank when the form needs it, and line 10's part refuses a line 7, 8 or 9
 # left blank while line 5 is above 0. Every figure is a dollars-and-cents box on the form, so each
 # refuses a fraction of a cent (`whole_cents`). Line 1 is 0 when their year of birth is left out (the
-# owner's decision on the ticket), not refused.
+# decision recorded on the ticket for Schedule NB(S2)), not refused.
 form:
   name: ca-nb/nb428_s2
 inputs:

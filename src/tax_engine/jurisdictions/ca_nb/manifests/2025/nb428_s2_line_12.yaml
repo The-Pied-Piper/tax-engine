@@ -8,7 +8,7 @@
 # December 31 cannot transfer any unused amounts: the second step reads the federal schedule's
 # checked answer (1 not separated, 0 separated; `ca/schedule_2.spouse_not_separated_90_days_checked`)
 # and the third, core/times_count, multiplies the first by it, so a separated filer's line 12 is 0.
-# The third step is line 12 and the form's export, which NB428 line 36 reads.
+# The third step is line 12 and the form's export, which NB428 line 37 reads.
 form:
   name: ca-nb/nb428_s2
 capabilities:

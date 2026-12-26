@@ -76,3 +76,5 @@ NB428_S2_FORM = (
     '    default: "0"\n'
     '    basis: "Line 12"\n'
 )
+
+TRANSFERRED_LINE_12 = "ca-nb/nb428_s2_amounts_transferred_line_12"
