@@ -3,7 +3,8 @@
 Salary 20,000 and a social benefits repayment (T1 line 23500) of 30,000 make the net income (T1
 line 23600) -10,165.00, which the T1 prints as 0. The marginal rate form totals the printed
 line 23600 into `ca/marginal_net_income`; it must not refuse a loss. No tax is payable, so the
-federal and Ontario parts are 0 and only the contributions are left: CPP 4.95% + 1% and EI 1.64%, 7.59%.
+federal and Ontario parts are 0 and only the contributions are left: CPP 4.95% + 1% and EI
+1.64%, 7.59%.
 """
 
 from __future__ import annotations
