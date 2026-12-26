@@ -101,13 +101,12 @@ class Composition:
                     if error.identifier is not None
                     else None
                 )
+                named = f' ("{titled}")' if titled else ""
                 produced = (
-                    f"{error.identifier} {error.value}, which cannot be negative"
+                    f"{error.identifier} {error.value}, which cannot be negative{named}"
                     if error.identifier is not None
                     else f"a value that cannot be negative: {error}"
                 )
-                if titled:
-                    produced = f'{produced} ("{titled}")'
                 raise CapabilityContractError(f"{name} produced {produced}") from error
         return worksheet
 
