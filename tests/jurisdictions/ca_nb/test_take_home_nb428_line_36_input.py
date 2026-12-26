@@ -3,7 +3,9 @@
 Form text (Form NB428, CRA 5004-C): "Line 36 and line 58600: Tuition amounts transferred from a
 child or grandchild". The figure is a dollar amount entered on the line, so it is taken as one
 optional input, and a request that leaves the line out is read as blank. The amount is
-non-negative: the form prints no floor or maximum on the line.
+non-negative and a whole number of cents: the form prints no floor or maximum on the line. Guide
+5004-PC (line 58600) caps each student's transfer at $5,000 less their own claim, per student, which
+one total cannot apply.
 
 The real part is loaded under a test-local header, as the take-home header is another part's.
 New Brunswick is not yet listed in the registrations, so the source is built over the New
@@ -105,6 +107,7 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
             "unit": "ca/cad",
             "required": False,
             "default": None,
+            "whole_cents": True,
             "basis": PRINTED_BASIS,
         }
     ]
@@ -115,5 +118,6 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
         "unit",
         "required",
         "default",
+        "whole_cents",
         "basis",
     ]
