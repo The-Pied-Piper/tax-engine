@@ -4,6 +4,8 @@ is "If the result is negative, enter 0", so a partner's loss is 0 on this line."
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from tax_engine.domain.artifact import ArtifactKind
@@ -24,7 +26,7 @@ LINE_53 = "ca-qc/schedule_p_spouse_net_income_line_53"
 FORM = schedule_p_form(LINE_53)
 
 
-def _kind(identifier: str) -> ArtifactKind:
+def _kind(identifier: str) -> ArtifactKind[Any]:
     return artifact_kinds().kind(identifier)
 
 
