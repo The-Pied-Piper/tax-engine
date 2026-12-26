@@ -4,7 +4,7 @@
 # with core/sum, as ca-nl/nl428_credits line 47 does (nl428_credits_line_47.yaml). The form prints
 # no label.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/sum
     reference: "47"

@@ -55,7 +55,7 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
-      name: ca-nb/nb428
+      name: ca-nb/nb428_tax
       required: true
       exports:
         - ca-nb/nb428_donations_credit_at_rate_line_50
@@ -105,7 +105,7 @@ def _value(tmp_path: Path, salary: str, given: dict[str, str] | None = None) -> 
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     return D(sheet.get(_kind(IDENTIFIER)).value)
 
 
@@ -143,7 +143,7 @@ def test_the_kind_is_a_registered_non_negative_amount_kind() -> None:
 
 def test_the_part_is_a_record_total_of_the_schedule_9_export_then_one_rate_step() -> None:
     assert _part() == {
-        "form": {"name": "ca-nb/nb428"},
+        "form": {"name": "ca-nb/nb428_tax"},
         "capabilities": [
             {
                 "name": "core/record_total",

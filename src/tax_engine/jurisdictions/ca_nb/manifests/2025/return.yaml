@@ -136,13 +136,13 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-nb/nb428.nb428_line_83
+      records: ca-nb/nb428_tax.nb428_line_83
     produces:
       output: ca-nb/income_over_base_amount_return
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-nb/nb428.nb428_line_86
+      records: ca-nb/nb428_tax.nb428_line_86
     produces:
       output: ca-nb/low_income_tax_reduction_return
   - name: core/amount_by_band_rate
@@ -278,7 +278,7 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca-nb/nb428.nb428_new_brunswick_tax_line_97
+      records: ca-nb/nb428_tax.nb428_new_brunswick_tax_line_97
     produces:
       output: ca-nb/new_brunswick_tax_return
   - name: core/amount_by_band_rate

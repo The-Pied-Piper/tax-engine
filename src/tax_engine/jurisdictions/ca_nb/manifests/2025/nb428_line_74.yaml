@@ -9,7 +9,7 @@
 # columns 1 and 2" is its own step (nb428_line_75.yaml) and line 81 "Amount from line 75" is a copy
 # of it. The form prints no title for the line, so the steps have none.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "74 (column 1)"
