@@ -41,6 +41,13 @@ AB428_SPOUSE_NET_INCOME_LINE_19 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+AB428_SPOUSE_NET_INCOME_LINE_19_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "ab428_spouse_net_income_line_19_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `ab428_spouse_net_income_line_19` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 AB428_SPOUSE_AMOUNT_LINE_20 = AmountKind.declare(
     CATALOG, "ab428_spouse_amount_line_20", non_negative=True
 )
@@ -60,6 +67,13 @@ AB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22 = AmountKind.declare(
 """Eligible dependant's net income, AB428 line 22 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+AB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_22_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "ab428_eligible_dependant_net_income_line_22_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `ab428_eligible_dependant_net_income_line_22` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 AB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23 = AmountKind.declare(
     CATALOG, "ab428_eligible_dependant_amount_line_23", non_negative=True

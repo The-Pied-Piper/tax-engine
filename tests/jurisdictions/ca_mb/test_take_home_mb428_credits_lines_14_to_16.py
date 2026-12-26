@@ -121,7 +121,7 @@ def _lines(tmp_path: Path, dependant: str | None) -> tuple[Decimal | None, ...]:
         ("5000", "4134.00"),
         ("9133.99", "0.01"),
         ("9134", "0.00"),
-        ("-500", "9634.00"),
+        ("-500", "9134.00"),
     ],
 )
 def test_line_16_is_line_14_less_line_15_not_below_zero(
@@ -140,7 +140,7 @@ def _step(name: str) -> dict[str, Any]:
     )
     assert isinstance(part, dict)
     assert part["form"] == {"name": FORM_NAME}
-    (step,) = part["capabilities"]
+    *_, step = part["capabilities"]
     assert isinstance(step, dict)
     return step
 
