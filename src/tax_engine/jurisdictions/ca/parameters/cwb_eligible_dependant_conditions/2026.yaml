@@ -1,5 +1,5 @@
 # Provisional: carried forward from 2025 (the test does not depend on the year); to be confirmed against the 2026 form text when CRA publishes it.
-# Schedule 6 (2026 tax year) line 38100, "Do you have an eligible dependant? 1 Yes or 2 No": the answer is yes only for a child of the filer or their partner who was under 19 and lived with them on December 31, so it is never yes for a filer who is not a parent. Two conditions, either of which gives 0: not a parent (position 1 is 0), or the line 38100 answer is no (position 2 is 0); else 1. The result is a count, so there is no rounding.
+# Schedule 6 (2026 tax year) line 38100, "Do you have an eligible dependant? 1 Yes or 2 No": the answer is yes only for a child of the filer or their partner who was under 19 and lived with them on December 31, so it is never yes for a filer who is not a parent. Four conditions, any of which gives 0: not a parent (position 1 is 0) and no custody and control child (position 3 is 0) and no kinship child (position 4 is 0), the line 38100 answer is no (position 2 is 0), the dependant was eligible for the CWB (position 5 is 1), or the dependant died after June 30 without living with the filer on the date of death (position 6 is 1); else 1. The result is a count, so there is no rounding.
 family: ca/cwb_eligible_dependant_conditions
 tax_year: 2026
 kind: conditions
@@ -8,11 +8,23 @@ sources:
 rounding: none
 count_when_any_applies: "0"
 conditions:
-  - text: Not a parent of a child
+  - text: Not a parent of a child, no custody and control child and no kinship child
     parts:
       - tests:
           - {reads: count, position: "1", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "0"}
   - text: No eligible dependant on line 38100
     parts:
       - tests:
           - {reads: count, position: "2", relation: equal_to, than: "0"}
+  - text: Eligible for the CWB themselves
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}
+  - text: Died after June 30 and did not live with you on the date of death
+    parts:
+      - tests:
+          - {reads: count, position: "6", relation: equal_to, than: "1"}
