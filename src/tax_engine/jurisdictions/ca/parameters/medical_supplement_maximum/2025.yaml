@@ -1,0 +1,11 @@
+# Refundable medical expense supplement, 2025 tax year (Federal Worksheet 5000-D1, "Line 45200 - Refundable medical expense supplement"), line 14 "Enter whichever is less: amount from line 13 or $1,504":
+# the printed maximum of line 14, the cap on the lesser of line 13 and the maximum. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/medical_supplement_maximum
+tax_year: 2025
+kind: amount
+title: "maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1504"

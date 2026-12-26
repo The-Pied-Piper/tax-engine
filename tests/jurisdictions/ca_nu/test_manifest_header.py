@@ -58,6 +58,10 @@ def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rate
         "marginal_tax_rate": {"form": "ca-nu/return", "kind": "ca-nu/marginal_tax_rate"},
         "return_benefits": [
             {"form": "ca/t1_tax_and_credits", "kind": "ca/cwb_line_45300"},
+            {
+                "form": "ca/federal_worksheet_line_45200",
+                "kind": "ca/refundable_medical_expense_supplement",
+            },
             {"form": "ca/t1_tax_and_credits", "kind": "ca/provincial_credits_line_47900"},
         ],
     }
@@ -98,6 +102,7 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_nunavu
         "ca/schedule_9",
         "ca/schedule_9_allowable_donations",
         "ca/t2204",
+        "ca/federal_worksheet_line_45200",
         "ca/t691",
         "ca/t2222",
         "ca/take_home_average_rate",

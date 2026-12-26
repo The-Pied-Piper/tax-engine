@@ -1,0 +1,18 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 5, column 2 "Your spouse or common-law partner". The form prints: "Line 5: Line 3
+# minus line 4 (if negative, enter "0")". One core/subtract_not_below_zero step: line 3 (signed) less
+# line 4, floored at 0 as the form prints.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Line 3 minus line 4"
+    reference: "5 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/medical_supplement_column_2_line_3
+      less: ca/medical_supplement_column_2_line_4
+    produces:
+      output: ca/medical_supplement_column_2_line_5

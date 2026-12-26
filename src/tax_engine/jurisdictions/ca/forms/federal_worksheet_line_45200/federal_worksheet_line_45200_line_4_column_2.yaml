@@ -1,0 +1,29 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 4, column 2 "Your spouse or common-law partner". The partner's UCCB and RDSP
+# income is the one figure Schedule 6 line 11, column 2, already asks, so the input is Schedule 6's
+# (`ca/cwb_spouse_uccb_and_rdsp_income_line_11`); core/record_total totals it (0 when left out) and
+# core/times_count counts it only for a filer who had a partner (as BC479 line 4 column 2 does).
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/record_total
+    title: "Amount from lines 11700 and 12500 of the partner's return (UCCB and RDSP income)"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_6.cwb_spouse_uccb_and_rdsp_income_line_11
+    blank:
+      records:
+        ca/cwb_spouse_uccb_and_rdsp_income_line_11: "0"
+    produces:
+      output: ca/medical_supplement_column_2_line_4_entered
+  - name: core/times_count
+    title: "Total of the UCCB income (line 11700 of the return) and the RDSP income (line 12500 of the return)"
+    reference: "4 column 2"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/medical_supplement_column_2_line_4_entered
+      count: ca/medical_supplement_spouse_or_common_law_partner
+    produces:
+      output: ca/medical_supplement_column_2_line_4
