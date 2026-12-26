@@ -68,3 +68,23 @@ def test_the_average_rate_with_two_children() -> None:
     assert answer.take_home == D("53905.67")
     assert answer.average_tax_rate is not None
     assert answer.average_tax_rate.value == D("0.2299")
+
+
+@pytest.mark.parametrize("salary", ["70000", "110000"])
+def test_the_marginal_rate_with_children_is_what_a_hundred_dollar_raise_takes_off_the_take_home(
+    salary: str,
+) -> None:
+    inputs = {CHILDREN: 2}
+    low = build_take_home().compute(
+        TakeHomeRequest(SASKATCHEWAN, 2025, D(salary), include_rates=True, inputs=inputs)
+    )
+    high = build_take_home().compute(
+        TakeHomeRequest(SASKATCHEWAN, 2025, D(salary) + 100, inputs=inputs)
+    )
+    assert low.marginal_tax_rate is not None
+
+    # Each take-home is rounded to the cent, so the hundred-dollar slope is good to 0.0002.
+
+    assert abs(1 - (high.take_home - low.take_home) / 100 - low.marginal_tax_rate.value) <= D(
+        "0.0002"
+    )
