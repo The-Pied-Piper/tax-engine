@@ -120,6 +120,35 @@ def test_line_2_counts_the_age_amount_only_for_a_partner_born_in_1960_or_earlier
     assert sheet.get(nu.NU428_S2_AGE_AMOUNT_LINE_2).value == D(line_2)
 
 
+@pytest.mark.parametrize(
+    ("tax_year", "income", "line_7"),
+    [
+        (2025, "54707.00", "54707.00"),
+        (2025, "54707.01", "50000.00"),
+        (2026, "55801.00", "55801.00"),
+        (2026, "55801.01", "50000.00"),
+    ],
+)
+def test_line_7_switches_to_line_8_over_4_percent_just_above_the_printed_limit(
+    tax_year: int, income: str, line_7: str
+) -> None:
+    figures = {
+        **LOW,
+        "spouse_taxable_income_line_7_input": income,
+        "spouse_tax_line_7_input": "2000",
+    }
+    artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    artifacts += [
+        Artifact(getattr(nu, f"NU428_S2_{name.upper()}"), D(v)) for name, v in figures.items()
+    ]
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(NUNAVUT, tax_year, tuple(artifacts))
+    )
+    (sheet,) = worksheets["ca-nu/nu428_s2"]
+
+    assert sheet.get(nu.NU428_S2_SPOUSE_INCOME_LINE_7).value == D(line_7)
+
+
 def test_a_filer_separated_for_90_days_including_december_31_claims_nothing() -> None:
     assert _s2(LOW, not_separated=0).get(nu.NU428_S2_AMOUNTS_TRANSFERRED_LINE_13).value == D("0.00")
     assert _s2(LOW, not_separated=1).get(nu.NU428_S2_AMOUNTS_TRANSFERRED_LINE_13).value == D(
