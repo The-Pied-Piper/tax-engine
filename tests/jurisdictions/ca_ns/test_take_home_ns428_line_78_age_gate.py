@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
+from tax_engine.domain.errors import ValidationError
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
 from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
@@ -43,6 +44,25 @@ def test_line_84_for_a_filer_under_19(tmp_path: Path, given: dict[str, str], lin
     assert str(s.line(tmp_path, "18000", s.LINE_84, given)) == line_84
 
 
+@pytest.mark.parametrize(
+    ("given", "line_84"),
+    [
+        ({"ca-ns/ns428_spouse_claiming_reduction": "1"}, "0.00"),
+        ({"ca-ns/ns428_spouse_claiming_reduction": "0"}, "157.25"),
+        ({"ca/birth_year": "2008", **SPOUSE, "ca-ns/ns428_spouse_claiming_reduction": "1"}, "0.00"),
+    ],
+)
+def test_line_84_is_0_when_the_partner_is_claiming_the_reduction(
+    tmp_path: Path, given: dict[str, str], line_84: str
+) -> None:
+    assert str(s.line(tmp_path, "18000", s.LINE_84, given)) == line_84
+
+
+def test_an_answer_above_1_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValidationError):
+        s.line(tmp_path, "18000", s.LINE_84, {"ca-ns/ns428_spouse_claiming_reduction": "2"})
+
+
 def test_the_claimable_amount_is_line_76_or_0_00(tmp_path: Path) -> None:
     assert s.line(tmp_path, "18000", s.CLAIMABLE, {}) == s.line(tmp_path, "18000", s.LINE_76, {})
     assert str(s.line(tmp_path, "18000", s.CLAIMABLE, {"ca/birth_year": "2008"})) == "0.00"
@@ -54,14 +74,21 @@ def test_the_part_is_the_flag_the_conditions_and_the_gated_line_76() -> None:
     assert [step["name"] for step in steps] == [
         "core/first_record_count",
         "ca/count_by_conditions",
+        "ca/yes_or_no_count",
+        "ca/count_by_conditions",
         "core/times_count",
     ]
     assert steps[1]["params"] == {"conditions": "ca-ns/low_income_reduction_conditions"}
-    assert steps[2]["consumes"] == {
+    assert steps[3]["params"] == {"conditions": "ca-ns/low_income_reduction_exclusions"}
+    assert steps[3]["consumes"]["counts"] == [
+        "ca-ns/ns428_spouse_claiming_reduction_checked",
+        "ca-ns/ns428_low_income_reduction_can_claim",
+    ]
+    assert steps[4]["consumes"] == {
         "amount": s.LINE_76,
-        "count": "ca-ns/ns428_low_income_reduction_can_claim",
+        "count": "ca-ns/ns428_low_income_reduction_exclusions_count",
     }
-    assert steps[2]["produces"] == {"output": s.CLAIMABLE}
+    assert steps[4]["produces"] == {"output": s.CLAIMABLE}
 
 
 def test_the_kinds_are_registered_non_negative_kinds() -> None:

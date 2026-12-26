@@ -863,11 +863,33 @@ NS428_LOW_INCOME_REDUCTION_CAN_CLAIM = CountKind.declare(
 common-law partner, or a parent: the guide 5003-PC's conditions), else 0, from the
 `ca-ns/low_income_reduction_conditions` dataset. Not a line of the form."""
 
+NS428_SPOUSE_CLAIMING_REDUCTION = CountKind.declare(
+    CATALOG, "ns428_spouse_claiming_reduction", non_negative=True
+)
+"""Spouse or common-law partner claiming the low-income tax reduction, NS428 lines 65 to 85, guide
+5003-PC "If you had a spouse or common-law partner on December 31, 2025, you and your spouse or
+common-law partner need to decide who will claim the low-income tax reduction": the filer's answer,
+1 for yes (the partner is claiming it) and 0 for no, an optional input; read as blank when left
+out."""
+
+NS428_SPOUSE_CLAIMING_REDUCTION_CHECKED = CountKind.declare(
+    CATALOG, "ns428_spouse_claiming_reduction_checked", non_negative=True
+)
+"""Spouse or common-law partner claiming the low-income tax reduction, checked, NS428 lines 65 to
+85: the answer with a blank read as 0, refused above 1."""
+
+NS428_LOW_INCOME_REDUCTION_EXCLUSIONS_COUNT = CountKind.declare(
+    CATALOG, "ns428_low_income_reduction_exclusions_count", non_negative=True
+)
+"""Low-income tax reduction multiplier, NS428 lines 65 to 85: 0 when the partner is claiming the
+reduction or the filer cannot claim it, else 1, from the `ca-ns/low_income_reduction_exclusions`
+dataset. Not a line of the form."""
+
 NS428_LOW_INCOME_REDUCTION_CLAIMABLE = AmountKind.declare(
     CATALOG, "ns428_low_income_reduction_claimable", non_negative=True
 )
-"""Line 76 for a filer who can claim the low-income tax reduction, else 0.00. Not a line of the form
-(line 78 is a plain copy of line 76); line 84 reads it."""
+"""Line 76 for a filer who can claim the low-income tax reduction and whose partner is not claiming
+it, else 0.00. Not a line of the form (line 78 is a plain copy of line 76); line 84 reads it."""
 
 LOW_INCOME_REDUCTION_BASE_AMOUNT = AmountKind.declare(
     CATALOG, "low_income_reduction_base_amount", non_negative=True

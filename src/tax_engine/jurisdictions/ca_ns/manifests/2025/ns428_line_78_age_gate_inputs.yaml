@@ -1,0 +1,15 @@
+# NS428 (2025) lines 65 to 85, the Nova Scotia low-income tax reduction: the optional answer on who claims it.
+# Nova Scotia guide 5003-PC (Nova Scotia low-income tax reduction): "If you had a spouse or common-law partner on
+# December 31, 2025, you and your spouse or common-law partner need to decide who will claim the low-income tax
+# reduction". The filer's answer, a count: 1 for yes (the partner is claiming it), 0 or blank for no. A request that
+# leaves it out is read as blank; the age-gate steps (ns428_line_78_age_gate.yaml) read that blank as 0 and refuse a
+# count above 1.
+form:
+  name: ca-ns/ns428
+inputs:
+  - name: ca-ns/ns428_spouse_claiming_reduction
+    title: "Your spouse or common-law partner is claiming the low-income tax reduction (1 for yes, 0 for no)"
+    reference: "65 to 85"
+    required: false
+    default: null
+    basis: 'If you had a spouse or common-law partner on December 31, 2025, you and your spouse or common-law partner need to decide who will claim the low-income tax reduction'
