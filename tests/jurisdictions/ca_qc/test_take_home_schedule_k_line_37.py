@@ -25,7 +25,7 @@ PART = "tp1_schedule_k_line_37.yaml"
     ("given", "expected"),
     [
         (partner("1", "5000.50"), "5000.50"),
-        (partner("1", "-500"), "-500"),
+        (partner("1", "-500"), "0"),
         (partner("0", "5000.50"), "0"),
         ((), "0"),
     ],
@@ -38,14 +38,23 @@ def test_line_37_is_the_partner_net_income_only_with_a_spouse_and_0_when_left_ou
     assert Decimal(line_value(sheet, LINE_37)) == Decimal(expected)
 
 
-def test_the_part_is_one_record_total_of_schedule_5_line_4_that_reads_a_blank_as_zero() -> None:
+def test_the_part_is_a_record_total_of_schedule_5_line_4_then_a_floor_at_zero() -> None:
     part: dict[str, Any] = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca-qc/tp1_schedule_k"}
-    (step,) = part["capabilities"]
-    assert step["name"] == "core/record_total"
-    assert step["reference"] == "37"
-    assert step["unit"] == "ca/cad"
-    assert step["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"}
-    assert step["blank"] == {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}}
-    assert step["produces"] == {"output": LINE_37}
+    entered, floor = part["capabilities"]
+    assert entered == {
+        "name": "core/record_total",
+        "unit": "ca/cad",
+        "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
+        "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}},
+        "produces": {"output": "ca-qc/schedule_k_spouse_net_income_entered_line_37"},
+    }
+    assert floor == {
+        "name": "core/sum_not_below_zero",
+        "reference": "37",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-qc/cent_rounding"},
+        "consumes": {"parts": ["ca-qc/schedule_k_spouse_net_income_entered_line_37"]},
+        "produces": {"output": LINE_37},
+    }

@@ -49,13 +49,31 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_lower_net_incom
                 "produces": {"output": "ca-ns/ns428_young_children_partner_figure_needed"},
             },
             {
+                "name": "core/sum_not_below_zero",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-ns/cent_rounding"},
+                "consumes": {"parts": ["ca-ns/ns428_spouse_net_income"]},
+                "blank": {"ca-ns/ns428_spouse_net_income": "pass_on"},
+                "produces": {
+                    "output": "ca-ns/ns428_young_children_spouse_net_income_not_below_zero"
+                },
+            },
+            {
+                "name": "core/sum_not_below_zero",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-ns/cent_rounding"},
+                "consumes": {"parts": ["ca-ns/ns428_net_income_line_65"]},
+                "blank": {"ca-ns/ns428_net_income_line_65": "pass_on"},
+                "produces": {"output": "ca-ns/ns428_young_children_net_income_not_below_zero"},
+            },
+            {
                 "name": "core/choose_by_count",
                 "title": "Net income to compare with the filer's",
                 "unit": "ca/cad",
                 "consumes": {
                     "count": "ca-ns/ns428_young_children_partner_figure_needed",
-                    "when_none": "ca-ns/ns428_net_income_line_65",
-                    "when_any": "ca-ns/ns428_spouse_net_income",
+                    "when_none": "ca-ns/ns428_young_children_net_income_not_below_zero",
+                    "when_any": "ca-ns/ns428_young_children_spouse_net_income_not_below_zero",
                 },
                 "blank": {"when_any": "compute"},
                 "produces": {"output": "ca-ns/ns428_young_children_compared_net_income"},
@@ -68,7 +86,7 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_lower_net_incom
                 "consumes": {
                     "counts": [],
                     "amounts": [
-                        "ca-ns/ns428_net_income_line_65",
+                        "ca-ns/ns428_young_children_net_income_not_below_zero",
                         "ca-ns/ns428_young_children_compared_net_income",
                     ],
                 },
@@ -112,3 +130,9 @@ def test_a_tie_claims_and_one_cent_decides_otherwise(
 def test_a_partner_without_a_net_income_is_refused(tmp_path: Path) -> None:
     with pytest.raises(BlankNotAllowedError, match="'spouse_net_income_line_4' was left blank"):
         s.line(tmp_path, "40000", s.LINE_18, {ANSWER: "1"}, BORN)
+
+
+def test_a_partner_loss_is_a_net_income_of_zero_so_it_ties_with_a_filer_of_zero(
+    tmp_path: Path,
+) -> None:
+    assert s.line(tmp_path, "0", s.LINE_18, {ANSWER: "1", PARTNER: "-500"}, BORN) == D("1200.00")

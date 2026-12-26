@@ -2,8 +2,9 @@
 
 Form ON428 (CRA 5006-C), printed above line 75: "If you had a spouse or common-law partner on
 December 31, 2025, only the individual with the higher net income can claim the amounts on lines 75
-and 76." The filer's net income is
-line 23600 before its floor and the partner's is the figure of line 12 (Schedule 5 line 4); the
+and 76." Guide 5006-PC: "the spouse or common-law partner with the higher net income from line
+23600 of their return". Both figures are line 23600 as the return prints it, never below 0: the
+filer's net income and the partner's, the figure of line 12 (Schedule 5 line 4) floored at 0; the
 filer claims unless the partner's net income is above theirs, and a partner whose net income is left
 out is refused when children are given. The claim multiplies the number in box A.
 """
@@ -22,9 +23,9 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_higher_net_inco
     assert part["capabilities"] == [
         {
             "name": "core/record_total",
-            "title": "Net income from line 23600 of your return before its floor",
+            "title": "Net income from line 23600 of your return",
             "unit": "ca/cad",
-            "consumes": {"records": "ca/t1_taxable_income.net_income_signed"},
+            "consumes": {"records": "ca/t1_taxable_income.net_income"},
             "produces": {"output": "ca-on/on428_line_75_net_income"},
         },
         {
@@ -34,6 +35,14 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_higher_net_inco
             "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
             "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "pass_on"}},
             "produces": {"output": "ca-on/on428_line_75_spouse_net_income"},
+        },
+        {
+            "name": "core/sum_not_below_zero",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-on/cent_rounding"},
+            "consumes": {"parts": ["ca-on/on428_line_75_spouse_net_income"]},
+            "blank": {"ca-on/on428_line_75_spouse_net_income": "pass_on"},
+            "produces": {"output": "ca-on/on428_line_75_spouse_net_income_not_below_zero"},
         },
         {
             "name": "core/first_record_count",
@@ -64,7 +73,7 @@ def test_the_claim_is_a_partner_check_then_the_conditions_of_the_higher_net_inco
             "consumes": {
                 "count": "ca-on/on428_line_75_partner_figure_needed",
                 "when_none": "ca-on/on428_line_75_net_income",
-                "when_any": "ca-on/on428_line_75_spouse_net_income",
+                "when_any": "ca-on/on428_line_75_spouse_net_income_not_below_zero",
             },
             "blank": {"when_any": "compute"},
             "produces": {"output": "ca-on/on428_line_75_compared_net_income"},

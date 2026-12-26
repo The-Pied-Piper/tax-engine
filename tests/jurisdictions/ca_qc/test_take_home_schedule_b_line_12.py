@@ -36,7 +36,7 @@ def test_line_12_is_the_partner_net_income_schedule_5_holds(
         take_home_service, "70000", (IDENTIFIER, "ca-qc/schedule_b_line_14"), PARTS, *given
     )
 
-    assert sheet.get(SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12).value == D(partner)
+    assert sheet.get(SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12).value == max(D(partner), D("0"))
 
 
 def test_line_12_is_zero_when_no_partner_net_income_is_given(
@@ -64,15 +64,22 @@ def test_line_12_is_zero_when_the_partner_net_income_is_given_for_no_spouse(
     assert sheet.get(SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12).value == D("0")
 
 
-def test_the_part_is_one_record_total_that_reads_a_blank_partner_net_income_as_zero() -> None:
+def test_the_part_is_a_record_total_that_reads_a_blank_as_zero_then_a_floor_at_zero() -> None:
     part: dict[str, Any] = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
-    (step,) = part["capabilities"]
-    assert step == {
+    entered, floor = part["capabilities"]
+    assert entered == {
         "name": "core/record_total",
-        "title": "Amount from line 275 of your spouse's return",
         "unit": "ca/cad",
         "consumes": {"records": "ca/schedule_5.spouse_net_income_line_4_if_spouse"},
         "blank": {"records": {"ca/spouse_net_income_line_4_if_spouse": "0"}},
+        "produces": {"output": "ca-qc/schedule_b_spouse_net_income_entered_line_12"},
+    }
+    assert floor == {
+        "name": "core/sum_not_below_zero",
+        "title": "Amount from line 275 of your spouse's return",
+        "unit": "ca/cad",
+        "params": {"rounding": "ca-qc/cent_rounding"},
+        "consumes": {"parts": ["ca-qc/schedule_b_spouse_net_income_entered_line_12"]},
         "produces": {"output": IDENTIFIER},
     }

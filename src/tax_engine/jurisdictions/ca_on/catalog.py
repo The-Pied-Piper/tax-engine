@@ -820,18 +820,26 @@ ON428_LINE_75_SPOUSE_NET_INCOME = AmountKind.declare(
 Schedule 5 line 4 read for the higher net income rule of ON428 line 75. Signed, as the figure is;
 blank where no figure is given. Not a line of the form."""
 
-ON428_LINE_75_NET_INCOME = AmountKind.declare(
-    CATALOG, "on428_line_75_net_income", non_negative=False
+ON428_LINE_75_SPOUSE_NET_INCOME_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "on428_line_75_spouse_net_income_not_below_zero", non_negative=True
 )
-"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
-income rule of ON428 line 75. Signed, as the partner's is. Not a line of the form."""
+"""Spouse's or common-law partner's net income as line 23600 of their return prints it ("if
+negative, enter 0"): `on428_line_75_spouse_net_income` with a negative figure taken as 0; blank
+where no figure is given. Not a line of the form."""
+
+ON428_LINE_75_NET_INCOME = AmountKind.declare(
+    CATALOG, "on428_line_75_net_income", non_negative=True
+)
+"""The filer's net income from line 23600 of their return as T1 prints it (never below 0), read for
+the higher net income rule of ON428 line 75. Not a line of the form."""
 
 ON428_LINE_75_COMPARED_NET_INCOME = AmountKind.declare(
-    CATALOG, "on428_line_75_compared_net_income", non_negative=False
+    CATALOG, "on428_line_75_compared_net_income", non_negative=True
 )
 """Net income to compare with the filer's for the higher net income rule of ON428 line 75: the
 spouse's or common-law partner's from line 23600 when the filer had one on December 31 and gives
-children, else the filer's own, which is never above itself. Signed; not a line of the form."""
+children, else the filer's own, which is never above itself. Never below 0; not a line of the
+form."""
 
 ON428_LINE_75_HIGHER_INCOME_CLAIM = CountKind.declare(
     CATALOG, "on428_line_75_higher_income_claim", non_negative=True
