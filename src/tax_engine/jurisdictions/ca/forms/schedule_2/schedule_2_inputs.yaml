@@ -1,0 +1,91 @@
+# Schedule 2 (2025) inputs, each a figure from the spouse's or common-law partner's own return.
+# Schedule 2 (CRA 5000-s2-25e): "If your spouse or common-law partner is filing a return, use the
+# amounts entered on their return." The engine does not compute their return, so lines 1 to 5, 8, 9
+# and 10, and the two figures line 7 reads (their line 26000 and line 76 of their return), are
+# inputs. A caller with no spouse transfer leaves them out, so lines 1 to 5 are read as 0, and line
+# 13 is 0. The two figures line 7 reads, and lines 8 to 10, are read as blank instead: line 7
+# refuses one left blank when the form needs it, and line 11's part refuses a line 8, 9 or 10 left
+# blank while line 6 is above 0. Every figure is a dollars-and-cents box on the form, so each
+# refuses a fraction of a cent (`whole_cents`). Line 1 is 0 when their year of birth is left out,
+# not refused.
+form:
+  name: ca/schedule_2
+inputs:
+  - name: ca/spouse_return_age_amount
+    title: "Age amount"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 1 and line 35200: Enter the amount from line 30100 of their return.'
+  - name: ca/spouse_return_infirm_children_amount
+    title: "Canada caregiver amount for infirm children under 18 years of age"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 2 and line 35300: Enter the amount from line 30500 of their return.'
+  - name: ca/spouse_return_pension_income_amount
+    title: "Pension income amount"
+    reference: "3"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 3 and line 35500: Enter the amount from line 31400 of their return. (maximum $2,000)'
+  - name: ca/spouse_return_disability_amount
+    title: "Disability amount"
+    reference: "4"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 4 and line 35700: Enter the amount from line 31600 of their return.'
+  - name: ca/spouse_designated_tuition
+    title: "Tuition amount"
+    reference: "5"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 5 and line 36000: Enter the federal amount designated to you from their forms T2202, TL11A, or TL11C.'
+  - name: ca/spouse_return_taxable_income
+    title: "Amount from line 26000 of their return"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 7: Enter the amount from line 26000 of their return on line 7 if it is $57,375 or less.'
+  - name: ca/spouse_return_federal_basic_tax
+    title: "Amount from line 76 of their return"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'If it is more than $57,375, enter the result of the following calculation: amount from line 76 of their return divided by 14.5%'
+  - name: ca/spouse_return_basic_personal_amount
+    title: "Amount from line 30000 of their return"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 8: Amount from line 30000 of their return'
+  - name: ca/spouse_return_line_96
+    title: "Amount from line 96 of their return"
+    reference: "9"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 9: Amount from line 96 of their return'
+  - name: ca/spouse_return_federal_tuition_amount
+    title: "Amount from line 32300 of their return"
+    reference: "10"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 10: Amount from line 32300 of their return'
