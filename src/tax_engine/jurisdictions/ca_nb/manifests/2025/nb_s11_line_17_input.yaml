@@ -1,0 +1,16 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 17 and line 59200: "Enter the provincial amount you are
+# transferring to a designated individual as shown on your Tuition and Enrolment Certificate (cannot be more than the
+# amount at line 16)." The figure comes from the certificate, so it is an input, taken the way the form takes it. A
+# caller who transfers nothing gives none, so the line is read as 0. The line is a dollars-and-cents box, so a fraction
+# of a cent is refused (`whole_cents`). Line 17 itself, with the check against line 16, is in nb_s11_line_17.yaml.
+form:
+  name: ca-nb/nb_s11
+inputs:
+  - name: ca-nb/nb_s11_amount_transferred_line_17
+    title: "Provincial tuition amount you are transferring to a designated individual, as shown on your Tuition and Enrolment Certificate"
+    reference: "17"
+    unit: ca/cad
+    required: false
+    whole_cents: true
+    default: "0"
+    basis: 'Line 17 and line 59200: Enter the provincial amount you are transferring to a designated individual as shown on your Tuition and Enrolment Certificate (cannot be more than the amount at line 16).'
