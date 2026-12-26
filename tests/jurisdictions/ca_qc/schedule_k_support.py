@@ -94,6 +94,13 @@ def partner(
     ]
     if net_income is not None:
         answers.append((cast(AmountKind, kinds.kind(PARTNER_NET_INCOME)), net_income))
+        if spouse == "1":
+            answers.append(
+                (
+                    cast(AmountKind, kinds.kind("ca-qc/spouse_net_income_line_275")),
+                    str(max(D(net_income), D(0))),
+                )
+            )
     return tuple(answers)
 
 

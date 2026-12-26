@@ -14,7 +14,8 @@ salary is there); the first test, which compares with the extra deductions, stil
 The salaries are high enough that the amount does not move the zero-tax step (at low salaries it
 legitimately does) and away from the bracket, surtax and credit thresholds, where the rate steps and
 a $1,000 window would straddle it. Quebec reads both answers on federal Schedule 5 line 4, and the
-partner's also as Revenu Quebec's Schedule B family income, so it is checked here too. Which
+partner's also as Revenu Quebec's Schedule B family income (through the spouse's line 275, which a
+Quebec partner answer needs as well), so it is checked here too. Which
 provinces also read the dependant answer for their own line is not asserted: the checks hold
 whichever do.
 """
@@ -55,6 +56,8 @@ def _answer(
         inputs[CLAIMS[claim]] = D(net_income)
         if claim == "partner":
             inputs["ca/spouse_or_common_law_partner_on_december_31"] = 1
+            if code == "QC":
+                inputs["ca-qc/spouse_net_income_line_275"] = max(D(net_income), D(0))
     request = TakeHomeRequest(
         JurisdictionCode(f"CA-{code}"), year, salary, include_rates=rates, inputs=inputs
     )

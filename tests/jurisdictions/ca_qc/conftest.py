@@ -73,8 +73,8 @@ SPOUSE_LINE_275_READERS = (
 )
 SPOUSE_LINE_275_PARTS = (
     "schedule_b_line_12_input.yaml",
+    "schedule_b_spouse.yaml",
     "schedule_b_spouse_line_275.yaml",
-    "schedule_6_line_5_column_2_inputs.yaml",
 )
 
 
@@ -87,12 +87,10 @@ def _with_spouse_line_275(
     form: str, parts: tuple[str, ...]
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Schedule K line 37, Schedule P line 53 and the solidarity credit's family income read the
-    spouse's line 275 that Schedule B owns (and Schedule B line 12 and the spouse's working income
-    of Schedule 6 are what it is worked out from), so a test that composes any of them gets Schedule
-    B's real parts for the figure, the T1 birth year parts that give the spouse answer, and a form
-    declaration of Schedule B and of Schedule 6 that exports only what is read, unless the test
-    declares those forms itself or composes the real ones. Returns the extra form declarations and
-    the parts."""
+    spouse's line 275 that Schedule B owns, so a test that composes any of them gets Schedule B's
+    real parts for the figure, the T1 birth year parts that give the spouse answer, and a form
+    declaration of Schedule B that exports only what is read, unless the test declares that form
+    itself or composes the real one. Returns the extra form declarations and the parts."""
     from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS
 
     reads_line_12 = "tp1_schedule_k_line_37.yaml" in parts or "schedule_b_line_12.yaml" in parts
@@ -102,11 +100,9 @@ def _with_spouse_line_275(
         if "tp1_schedule_k_line_37.yaml" in parts:
             exports.append("ca-qc/schedule_b_spouse_net_income_line_12")
         extra.append(_form_declaration("ca-qc/schedule_b", *exports))
-    if "ca-qc/schedule_6" not in form and "schedule_6.yaml" not in parts:
-        extra.append(_form_declaration("ca-qc/schedule_6", "ca-qc/cwb_spouse_working_income"))
     needed = (
         *SPOUSE_LINE_275_PARTS,
-        *(("schedule_b_line_12.yaml", "schedule_b_spouse.yaml") if reads_line_12 else ()),
+        *(("schedule_b_line_12.yaml",) if reads_line_12 else ()),
         *T1_BIRTH_YEAR_PARTS,
     )
     return tuple(extra), (*parts, *(part for part in needed if part not in parts))

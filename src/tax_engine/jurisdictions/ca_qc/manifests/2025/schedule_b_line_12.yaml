@@ -1,14 +1,16 @@
-# Schedule B (TP-1.D.B-V, 2025-12) Part A line 12: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". The figure is the spouse's line 275 (`ca-qc/spouse_line_275`, schedule_b_spouse_line_275.yaml), which this form owns and the other forms read from here; the line is completed only for a filer who had a spouse on December 31 (`ca-qc/schedule_b_spouse_on_december_31`) and is 0 for one without, rounded half-up to the cent. Signed, as the form prints no floor. The step carries the printed words as its title but no reference, so that line 14, the printed line that adds it, can name the figure the form's way (a numbered copy fails the printed-names guard where its blank is read).
+# Schedule B (TP-1.D.B-V, 2025-12) Part A line 12: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". The figure is the spouse's line 275 (`ca-qc/spouse_line_275`, schedule_b_spouse_line_275.yaml), which this form owns and the other forms read from here; it is blank for a filer who had no spouse on December 31, and a blank line on the paper form is 0, so core/sum reads it as 0 and rounds once, half-up to the cent. Signed, as the form prints no floor. The step carries the printed words as its title but no reference, so that line 14, the printed line that adds it, can name the figure the form's way (a numbered copy fails the printed-names guard where its blank is read).
 form:
   name: ca-qc/schedule_b
 capabilities:
-  - name: core/times_count
+  - name: core/sum
     title: "Amount from line 275 of your spouse's return"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding
     consumes:
-      amount: ca-qc/spouse_line_275
-      count: ca-qc/schedule_b_spouse_on_december_31
+      parts:
+        - ca-qc/spouse_line_275
+    blank:
+      ca-qc/spouse_line_275: "0"
     produces:
       output: ca-qc/schedule_b_spouse_net_income_line_12

@@ -1,73 +1,21 @@
 # The spouse's line 275 as the forms of this return read it (Schedule B line 12, Schedule K line 37,
 # Schedule P line 53 and the solidarity credit's family income, which all ask for "line 275 of your
-# spouse's return"). The figure the filer gives (`ca-qc/spouse_net_income_line_275`, schedule_b_line_12_input.yaml)
-# is taken as it is. Left out, it is worked out the way TP-1 line 275 follows from line 23600 for a
-# worker: the partner's net income Schedule 5 line 4 asks for, less the spouse's deduction for workers
-# (TP-1 line 201, Work Chart 201 line 9: the rate of 6% applied to the spouse's working income, not above
-# the maximum), 0 if negative. The spouse's working income is Schedule 6 line 5 column 2's input
-# (`ca-qc/schedule_6.cwb_spouse_working_income`), 0 when left out. None of these steps is a line of the
-# form. The partner's income and working income are read as 0 when left out, so a request that gives no
-# partner figure has a line 275 of 0. The worked-out figure is exact for a spouse whose income is a
-# salary: Work Chart 201 line 8 and Schedule 6's working income are taken as the same, and the spouse's
-# other lines 254 and 260 are not known, so a spouse with those gives line 275 itself.
+# spouse's return"). It is a figure of the spouse's own return, which the engine does not compute, so it
+# is the input of schedule_b_line_12_input.yaml (`ca-qc/spouse_net_income_line_275`) and is never worked
+# out from other figures: the spouse's line 23600 (Schedule 5 line 4) is a different figure. As Schedule 5
+# passes line 4 on, core/amount_if_count passes the input on for a filer who had a spouse on December 31
+# (`ca-qc/schedule_b_spouse_on_december_31`) and leaves it blank for one without; a blank input with a
+# spouse is refused, naming the input. Not a line of the form.
 form:
   name: ca-qc/schedule_b
 capabilities:
-  - name: core/record_total
-    title: "Spouse's net income from line 23600"
-    unit: ca/cad
-    consumes:
-      records: ca/schedule_5.spouse_net_income_line_4
-    blank:
-      records:
-        ca/spouse_net_income_line_4: "0"
-    produces:
-      output: ca-qc/spouse_net_income_line_4_total
-  - name: core/record_total
-    title: "Spouse's working income"
-    unit: ca/cad
-    consumes:
-      records: ca-qc/schedule_6.cwb_spouse_working_income
-    blank:
-      records:
-        ca-qc/cwb_spouse_working_income: "0"
-    produces:
-      output: ca-qc/spouse_working_income_total
-  - name: core/apply_rate
-    title: "Spouse's deduction for workers before the maximum"
-    unit: ca/cad
-    params:
-      rate: ca-qc/work_chart_201_rate
-    consumes:
-      base: ca-qc/spouse_working_income_total
-    produces:
-      output: ca-qc/spouse_deduction_for_workers_before_maximum
-  - name: core/capped_amount
-    title: "Spouse's deduction for workers"
-    unit: ca/cad
-    params:
-      cap: ca-qc/work_chart_201_maximum
-    consumes:
-      base: ca-qc/spouse_deduction_for_workers_before_maximum
-    produces:
-      output: ca-qc/spouse_deduction_for_workers
-  - name: core/subtract_not_below_zero
-    title: "Spouse's line 275 worked out"
-    unit: ca/cad
-    params:
-      rounding: ca-qc/cent_rounding
-    consumes:
-      amount: ca-qc/spouse_net_income_line_4_total
-      less: ca-qc/spouse_deduction_for_workers
-    produces:
-      output: ca-qc/spouse_net_income_line_275_computed
-  - name: ca-qc/given_or_fallback
+  - name: core/amount_if_count
     title: "Amount from line 275 of your spouse's return"
     unit: ca/cad
     consumes:
-      given: ca-qc/spouse_net_income_line_275
-      fallback: ca-qc/spouse_net_income_line_275_computed
+      amount: ca-qc/spouse_net_income_line_275
+      count: ca-qc/schedule_b_spouse_on_december_31
     blank:
-      given: compute
+      amount: compute
     produces:
       output: ca-qc/spouse_line_275

@@ -4,8 +4,8 @@
 # the TP-1 net income form, which another form reads only as a record list
 # (`ca-qc/tp1_net_income.tp1_net_income_line_275`), so core/record_total totals it, as Schedule P
 # line 10 reads line 101. The spouse's line 275 is the figure Schedule B owns
-# (`ca-qc/schedule_b.spouse_line_275`, never blank), totalled the way Schedule B line 12 is read. TP-1
-# line 275 is floored per person on its own return, so the partner's figure is floored at 0 alone
+# (`ca-qc/schedule_b.spouse_line_275`), totalled the way Schedule B line 12 is read, a blank read
+# as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure is floored at 0 alone
 # (the figure is never below 0 already). The partner's income counts when the
 # filer "had a spouse" on December 31, 2025 (Schedule D Part B: "Complete this part only if, on
 # December 31, 2025, you had a spouse"; the definition of a spouse does not require living together,
@@ -36,6 +36,9 @@ capabilities:
     unit: ca/cad
     consumes:
       records: ca-qc/schedule_b.spouse_line_275
+    blank:
+      records:
+        ca-qc/spouse_line_275: "0"
     produces:
       output: ca-qc/solidarity_spouse_net_income
   - name: core/sum_not_below_zero

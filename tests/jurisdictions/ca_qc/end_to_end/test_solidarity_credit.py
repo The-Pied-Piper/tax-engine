@@ -120,6 +120,12 @@ def sheet(
         given.append(
             Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner_income))
         )
+        given.append(
+            Artifact(
+                quebec_kinds().kind("ca-qc/spouse_net_income_line_275"),
+                max(D(partner_income), D(0)),
+            )
+        )
     service = take_home_service(HEADER, FORM_PART, *PARTS)
     (worksheet,) = service.compute(
         TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given))

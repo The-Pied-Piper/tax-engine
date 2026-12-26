@@ -3792,41 +3792,13 @@ SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
 """Line 275 of the spouse's TP-1, "Net income" (lines 256 and 260 added, 0 if negative): an optional
 input, a figure of the spouse's return, which is not this return. It is the figure Schedule B line
 12, Schedule K line 37, Schedule P line 53 and the solidarity credit's family income ask for, and
-not Schedule 5 line 4's, which is line 23600 of the spouse's federal return. Left out, the figure is
-worked out (`schedule_b_spouse_line_275.yaml`), exact for a spouse whose income is a salary; a
-spouse with other deductions or income gives the figure."""
-
-SPOUSE_NET_INCOME_LINE_4_TOTAL = AmountKind.declare(CATALOG, "spouse_net_income_line_4_total")
-"""The partner's net income Schedule 5 line 4 asks for (`ca/schedule_5.spouse_net_income_line_4`),
-read as 0 when left out. Signed. Not a line of the form."""
-
-SPOUSE_WORKING_INCOME_TOTAL = AmountKind.declare(
-    CATALOG, "spouse_working_income_total", non_negative=True
-)
-"""The spouse's working income Schedule 6 asks for (`ca-qc/schedule_6.cwb_spouse_working_income`),
-read as 0 when left out. Not a line of the form."""
-
-SPOUSE_DEDUCTION_FOR_WORKERS_BEFORE_MAXIMUM = AmountKind.declare(
-    CATALOG, "spouse_deduction_for_workers_before_maximum", non_negative=True
-)
-"""The spouse's deduction for workers (TP-1 line 201) before its maximum: the Work Chart 201 rate
-applied to the spouse's working income, unrounded. Not a line of the form."""
-
-SPOUSE_DEDUCTION_FOR_WORKERS = AmountKind.declare(
-    CATALOG, "spouse_deduction_for_workers", non_negative=True
-)
-"""The spouse's deduction for workers (TP-1 line 201): the figure before the maximum, not above the
-Work Chart 201 maximum, rounded half-up to the cent. Not a line of the form."""
-
-SPOUSE_NET_INCOME_LINE_275_COMPUTED = AmountKind.declare(
-    CATALOG, "spouse_net_income_line_275_computed", non_negative=True
-)
-"""The spouse's line 275 worked out when the filer gives none: the partner's net income Schedule 5
-line 4 asks for, less the spouse's deduction for workers, 0 if negative. Not a line of the form."""
+not Schedule 5 line 4's, which is line 23600 of the spouse's federal return. A filer who had a
+spouse must give it: the engine does not work it out from other figures."""
 
 SPOUSE_LINE_275 = AmountKind.declare(CATALOG, "spouse_line_275", non_negative=True)
-"""The spouse's line 275 the forms of this return read: the figure the filer gave, else the one
-worked out. Not a line of the form."""
+"""The spouse's line 275 (`ca-qc/spouse_net_income_line_275`) for a filer who had a spouse on
+December 31, blank for one without. The forms of this return that ask for it read this figure. Not
+a line of the form."""
 
 SCHEDULE_B_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
     CATALOG, "schedule_b_spouse_on_december_31", non_negative=True

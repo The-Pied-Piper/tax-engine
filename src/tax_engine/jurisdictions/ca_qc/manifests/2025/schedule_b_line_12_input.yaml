@@ -4,7 +4,7 @@
 # Schedule 5 line 4 asks for (line 23600 of the spouse's federal return), which differs by the
 # spouse's deduction for workers, so Schedule 5's input does not stand in for it. This form owns the
 # input; Schedule K line 37, Schedule P line 53 and the solidarity credit's family income read it from
-# here. Left out, it is worked out (schedule_b_spouse_line_275.yaml). A figure with a fraction of a cent
+# here. A filer who had a spouse on December 31 must give it (schedule_b_spouse_line_275.yaml). A figure with a fraction of a cent
 # is refused (`whole_cents`).
 form:
   name: ca-qc/schedule_b

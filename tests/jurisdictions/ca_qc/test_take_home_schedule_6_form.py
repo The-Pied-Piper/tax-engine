@@ -57,7 +57,7 @@ def test_the_form_declaration_exports_line_28() -> None:
     form = _part("schedule_6.yaml")["form"]
 
     assert form["required"] is True
-    assert form["exports"] == ["ca-qc/cwb_benefit_line_28", "ca-qc/cwb_spouse_working_income"]
+    assert form["exports"] == ["ca-qc/cwb_benefit_line_28"]
 
 
 def test_line_14_has_no_part_and_declares_no_input() -> None:

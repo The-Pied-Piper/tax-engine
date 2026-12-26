@@ -1,16 +1,15 @@
 # Revenu Quebec TP-1.D.B-V (2025-12), Schedule B (Tax Relief Measures), Part A "family income" and
 # Part B, lines 10 to 34: the amount for a person living alone, which line 34 carries to line 361 of
 # the TP-1. This part names the form; each printed line's capability is a part of its own with the
-# same `form.name`. Line 12 is the spouse's line 275 (an optional input of this form, worked out from Schedule 5
-# line 4 and the spouse's working income when left out), for a filer who had a spouse on December 31, and
-# line 14 adds it to line 10, the family income that line 18 reads. Line 33 (the spouse's
+# same `form.name`. Line 12 is the spouse's line 275 (an optional input of this form, required of a filer who
+# had a spouse on December 31) and line 14 adds it to line 10, the family income that line 18 reads. Line 33 (the spouse's
 # claim) stays an optional input, and the spouse gate of line 20 is left out (moot: line 32 is 0 long before line 18 reaches it). Lines 21 to 28
 # (the other amounts of line 30) are not built. Exports: line 34, the figure TP-1 line 361 reads,
 # and, for the fall of the age amount in the marginal rate (`return.yaml`), line 18 (the net income
 # over the threshold) and line 32 (the amount still claimed, before the spouse's line 33), and the
-# spouse's line 275 for the forms that ask for it too: line 12 (counted only with a spouse, read by
-# Schedule K line 37) and the figure before that count (`ca-qc/spouse_line_275`, read by Schedule P line
-# 53 and the solidarity credit, which count it by their own spouse answers).
+# spouse's line 275 for the forms that ask for it too: line 12 (read by Schedule K line 37) and
+# the spouse's figure itself (`ca-qc/spouse_line_275`, blank without a spouse, read by Schedule P line 53
+# and the solidarity credit, which count it by their own spouse answers).
 form:
   name: ca-qc/schedule_b
   title: "Schedule B: Tax Relief Measures"

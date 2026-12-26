@@ -1,10 +1,11 @@
 """The spouse's line 275 (TP-1 line 275: "Add lines 256 and 260. If the result is negative, enter
 0") that Schedule B line 12, Schedule K line 37, Schedule P line 53 and the solidarity credit's
-family income ask for. It is an optional input of Schedule B (`ca-qc/spouse_net_income_line_275`).
-Left out, it is worked out from the partner's net income Schedule 5 line 4 asks for (line 23600 of
-the spouse's federal return), less the spouse's deduction for workers (the Work Chart 201 rate of 6%
-of the spouse's working income, not above $1,420), 0 if negative. A spouse with a salary of $10,000
-has a line 23600 of 9,935 and a line 275 of 9,335."""
+family income ask for. It is a figure of the spouse's own return, which the engine does not
+compute, so it is an optional input of Schedule B (`ca-qc/spouse_net_income_line_275`), never below
+0, and not the figure Schedule 5 line 4 asks for (line 23600 of the spouse's federal return). A
+filer who had a spouse on December 31 must give it; a request that leaves it blank is refused,
+naming the input, as Schedule 5 refuses a blank line 4. For a filer without a spouse it is blank
+and the forms read it as 0."""
 
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import BlankNotAllowedError, NegativeArtifactError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import SPOUSE_LINE_275, SPOUSE_NET_INCOME_LINE_275
 from tax_engine.registrations import artifact_kinds
@@ -29,25 +31,15 @@ LINE_12 = "ca-qc/schedule_b_spouse_net_income_line_12"
 PARTS = ("schedule_b_line_10.yaml", "schedule_b_line_12.yaml", "schedule_b_line_14.yaml")
 
 
-def _line_275(
-    take_home_service: TakeHomeService,
-    *,
-    partner: str | None = None,
-    working_income: str | None = None,
-    typed: str | None = None,
-    spouse: int = 1,
+def _line_12(
+    take_home_service: TakeHomeService, *, line_4: str, line_275: str | None, spouse: int
 ) -> Decimal:
     given: list[Artifact[Any]] = [
-        Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), spouse)
+        Artifact(artifact_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), spouse),
+        Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(line_4)),
     ]
-    if partner is not None:
-        given.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
-    if working_income is not None:
-        given.append(
-            Artifact(quebec_kinds().kind("ca-qc/cwb_spouse_working_income"), D(working_income))
-        )
-    if typed is not None:
-        given.append(Artifact(quebec_kinds().kind("ca-qc/spouse_net_income_line_275"), D(typed)))
+    if line_275 is not None:
+        given.append(Artifact(quebec_kinds().kind("ca-qc/spouse_net_income_line_275"), D(line_275)))
     sheet = schedule_b_sheet(
         take_home_service, "70000", (LINE_12, "ca-qc/schedule_b_line_14"), PARTS, *given
     )
@@ -57,74 +49,58 @@ def _line_275(
 
 
 @pytest.mark.parametrize(
-    ("partner", "working_income", "expected"),
+    ("line_4", "line_275", "expected"),
     [
-        # A salary of 10,000: line 23600 is 9,935 and the deduction for workers is 6%, 600.
-        ("9935", "10000", "9335.00"),
-        # The deduction does not pass the Work Chart 201 maximum of 1,420.
-        ("50000", "50000", "48580.00"),
-        # No working income: no deduction, the partner's net income is line 275.
-        ("9935", None, "9935.00"),
-        # Line 275 is 0 if negative, as on the spouse's return.
-        ("-500", None, "0.00"),
-        ("100", "10000", "0.00"),
+        # A spouse with a salary of 10,000: line 23600 is 9,935 and line 275 is 9,335.
+        ("9935", "9335", "9335.00"),
+        ("9935", "9000.25", "9000.25"),
+        # A given 0 is a figure, not a blank.
+        ("9935", "0", "0.00"),
+        # A partner's loss is on line 4 only; line 275 is 0 if negative.
+        ("-500", "0", "0.00"),
     ],
 )
-def test_left_out_it_is_the_partner_net_income_less_the_deduction_for_workers_and_never_below_zero(
-    take_home_service: TakeHomeService,
-    partner: str | None,
-    working_income: str | None,
-    expected: str,
+def test_the_figure_the_filer_gives_is_line_12_whatever_line_4_is(
+    take_home_service: TakeHomeService, line_4: str, line_275: str, expected: str
 ) -> None:
-    value = _line_275(take_home_service, partner=partner, working_income=working_income)
-
-    assert value == D(expected)
+    assert _line_12(take_home_service, line_4=line_4, line_275=line_275, spouse=1) == D(expected)
 
 
-def test_a_figure_the_filer_gives_is_taken_as_it_is_whatever_the_partner_net_income_is(
+def test_a_blank_line_275_with_a_spouse_is_refused_naming_the_input(
     take_home_service: TakeHomeService,
 ) -> None:
-    value = _line_275(take_home_service, partner="9935", working_income="10000", typed="9000.25")
-
-    assert value == D("9000.25")
-
-
-def test_a_given_zero_is_a_figure_not_a_blank(take_home_service: TakeHomeService) -> None:
-    value = _line_275(take_home_service, partner="9935", working_income="10000", typed="0")
-
-    assert value == D("0")
+    with pytest.raises(BlankNotAllowedError, match="spouse_net_income_line_275"):
+        _line_12(take_home_service, line_4="9935", line_275=None, spouse=1)
 
 
+@pytest.mark.parametrize("line_275", ["9335", None])
 def test_the_figure_counts_only_for_a_filer_with_a_spouse(
-    take_home_service: TakeHomeService,
+    take_home_service: TakeHomeService, line_275: str | None
 ) -> None:
-    value = _line_275(
-        take_home_service, partner="9935", working_income="10000", typed="9335", spouse=0
-    )
-
-    assert value == D("0")
+    assert _line_12(take_home_service, line_4="9935", line_275=line_275, spouse=0) == D("0")
 
 
-def test_the_part_works_the_figure_out_in_printed_order_and_takes_the_given_figure_first() -> None:
+def test_a_negative_line_275_is_refused(take_home_service: TakeHomeService) -> None:
+    with pytest.raises(NegativeArtifactError):
+        _line_12(take_home_service, line_4="9935", line_275="-1", spouse=1)
+
+
+def test_the_part_passes_the_input_on_for_a_spouse_and_reads_a_blank_as_the_count_decides() -> None:
     part: dict[str, Any] = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca-qc/schedule_b"}
-    names = [step["name"] for step in part["capabilities"]]
-    assert names == [
-        "core/record_total",
-        "core/record_total",
-        "core/apply_rate",
-        "core/capped_amount",
-        "core/subtract_not_below_zero",
-        "ca-qc/given_or_fallback",
-    ]
-    last = part["capabilities"][-1]
-    assert last["consumes"] == {
-        "given": "ca-qc/spouse_net_income_line_275",
-        "fallback": "ca-qc/spouse_net_income_line_275_computed",
+    (step,) = part["capabilities"]
+    assert step == {
+        "name": "core/amount_if_count",
+        "title": "Amount from line 275 of your spouse's return",
+        "unit": "ca/cad",
+        "consumes": {
+            "amount": "ca-qc/spouse_net_income_line_275",
+            "count": "ca-qc/schedule_b_spouse_on_december_31",
+        },
+        "blank": {"amount": "compute"},
+        "produces": {"output": "ca-qc/spouse_line_275"},
     }
-    assert last["blank"] == {"given": "compute"}
-    assert last["produces"] == {"output": "ca-qc/spouse_line_275"}
 
 
 def test_the_input_is_an_optional_whole_cents_figure_of_schedule_b_that_is_never_below_zero() -> (
