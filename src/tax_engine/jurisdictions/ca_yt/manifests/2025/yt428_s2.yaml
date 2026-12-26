@@ -1,0 +1,17 @@
+# Schedule YT(S2) 2025 (CRA 5011-s2-25e), territorial amounts transferred from your spouse or
+# common-law partner. This part names the form and its export; line parts carry capabilities. Every
+# figure from the spouse's own Form YT428 or return is an input (yt428_s2_inputs.yaml), as the engine
+# computes one return, not theirs; line 1 counts their age amount only when they were born in 1960 or
+# earlier, read from their year of birth (`ca/t1_lines_copied_by_provinces.partner_age_65_or_older`).
+# Export: line 13, which says "Enter this amount on line 58640 of your Form YT428"
+# (`ca-yt/yt428_s2_amounts_transferred_line_13`), read by YT428 line 33. The form's sentence "You can
+# claim these amounts if you are eligible to claim the equivalent federal amounts on your federal
+# Schedule 2" is line 13's second and third steps, as federal Schedule 2 line 13 is. The form needs
+# nothing from the filer's own return.
+form:
+  name: ca-yt/yt428_s2
+  title: "Schedule YT(S2): Territorial Amounts Transferred from your Spouse or Common-Law Partner"
+  required: true
+  exports:
+    - ca-yt/yt428_s2_amounts_transferred_line_13
+capabilities: []

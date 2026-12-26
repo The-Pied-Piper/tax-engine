@@ -8,7 +8,7 @@
 # so the two partner figures are inputs of this form (nb428_line_71_column_2_inputs.yaml), and the
 # column 2 total is one core/sum over them, each left out read as 0.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
     title: "Amount from line 21300 of the return (UCCB repayment)"

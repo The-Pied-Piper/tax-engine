@@ -1,10 +1,10 @@
 """SK428 (2025) line 42, lines 38 to 41 added, from the salary alone, real parts.
 
 Form text (Form SK428, CRA 5008-c-25e.txt line 131): "Line 42: Add lines 38 to 41. =". Line 42 is
-a core/sum over line 38 alone, as line 38 is over line 35 alone: a sum with one contributing part is
-still built. Lines 39 to 41 (student loan interest, unused tuition and education amounts, amounts
-transferred from a spouse or common-law partner, form text lines 125 to 129) are not built, so they
-add nothing (zero for a salary-only filer). The pension income amount on line 33 flows through
+a core/sum over line 38 and line 41 (the amounts transferred from a spouse or common-law partner,
+0 here: the test-local Schedule SK(S2) takes its line 13 as an input of 0). Lines 39 and 40 (student
+loan interest, unused tuition and education amounts, form text lines 125 to 129) are not built, so
+they add nothing (zero for a salary-only filer). The pension income amount on line 33 flows through
 lines 35 and 38. The form prints no label for line 42, so the step has no title.
 
 The test composes the T1 employment income form, the real Schedule 8 and T2204 parts, the real
@@ -46,6 +46,7 @@ from tax_engine.jurisdictions.ca_sk.catalog import (
 )
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_sk.support import (
+    SK428_S2_FORM,
     saskatchewan_capabilities,
     saskatchewan_kinds,
     saskatchewan_packages,
@@ -128,6 +129,7 @@ def _part_files() -> Iterator[Path]:
     yield SK_PARTS / "sk428_credits_line_33.yaml"
     yield SK_PARTS / "sk428_credits_line_35.yaml"
     yield SK_PARTS / "sk428_credits_line_38.yaml"
+    yield SK_PARTS / "sk428_line_41.yaml"
     yield PART
 
 
@@ -137,6 +139,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(SK428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=2):
         (folder / f"{number:02d}_{part.name}").write_text(
@@ -210,13 +213,18 @@ def test_line_42_adds_the_pension_income_amount_entered_on_line_33(
     assert _line_42(service, salary, pension) - _line_42(service, salary) == D(pension)
 
 
-def test_the_part_is_one_untitled_sum_step_over_line_38_alone() -> None:
+def test_the_part_is_one_untitled_sum_step_over_lines_38_and_41() -> None:
     assert _step() == {
         "name": "core/sum",
         "reference": "42",
         "unit": "ca/cad",
         "params": {"rounding": "ca-sk/cent_rounding"},
-        "consumes": {"parts": ["ca-sk/sk428_credits_subtotal_line_38"]},
+        "consumes": {
+            "parts": [
+                "ca-sk/sk428_credits_subtotal_line_38",
+                "ca-sk/sk428_amounts_transferred_from_spouse_line_41",
+            ]
+        },
         "produces": {"output": IDENTIFIER},
     }
 

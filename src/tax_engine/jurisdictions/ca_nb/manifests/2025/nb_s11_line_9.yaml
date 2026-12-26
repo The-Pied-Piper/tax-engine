@@ -1,0 +1,15 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 9: "Line 9: Enter whichever is less: amount from line 2 or line
+# 8." (2025 tuition amount.)
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/lesser_of
+    title: "Your 2025 tuition amount"
+    reference: "9"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-nb/nb_s11_federal_tuition_line_2
+        - ca-nb/nb_s11_remainder_line_8
+    produces:
+      output: ca-nb/nb_s11_tuition_amount_line_9

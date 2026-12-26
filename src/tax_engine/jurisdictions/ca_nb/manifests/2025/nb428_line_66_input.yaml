@@ -3,7 +3,7 @@
 # line is taken as one optional input, as the form takes it. A request that leaves the line out is
 # read as blank; the step that reads line 66 reads that blank as 0.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 inputs:
   - name: ca-nb/nb428_provincial_foreign_tax_credit_line_66
     title: "Provincial foreign tax credit"

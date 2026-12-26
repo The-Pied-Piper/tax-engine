@@ -18,7 +18,7 @@ from tests.jurisdictions.ca_nb.support import new_brunswick_kinds
 from tests.kinds import non_negative
 
 NB_PARTS = Path(tax_engine.jurisdictions.ca_nb.__file__).parent / "manifests" / "2025"
-FORM = {"name": "ca-nb/nb428"}
+FORM = {"name": "ca-nb/nb428_tax"}
 
 
 def _part(name: str) -> dict[str, Any]:
