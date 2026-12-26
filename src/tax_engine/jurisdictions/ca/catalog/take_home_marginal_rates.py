@@ -53,7 +53,7 @@ before its floor at zero: a signed figure, negative below the maximum pensionabl
 second additional rate reads it, not line 4, because line 4 is 0 both below that maximum and at it,
 which hides that a further dollar at it is the first of the band."""
 
-MARGINAL_NET_INCOME = AmountKind.declare(CATALOG, "marginal_net_income", non_negative=True)
+MARGINAL_NET_INCOME = AmountKind.declare(CATALOG, "marginal_net_income", non_negative=False)
 """Net income, T1 line 23600 (the signed figure): the T1 taxable income form's export totalled into
 the marginal rate form's own artifact, the base of the federal basic personal amount band."""
 
