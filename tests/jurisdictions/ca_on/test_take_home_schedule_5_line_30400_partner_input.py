@@ -37,5 +37,10 @@ def test_the_part_declares_the_form_line() -> None:
     ]
 
 
-def test_the_kind_is_a_registered_count_kind() -> None:
+def test_the_form_exports_the_kind_and_it_is_a_registered_count_kind() -> None:
+    form: Any = yaml.safe_load(
+        (FEDERAL_FORMS / "schedule_5" / "schedule_5.yaml").read_text(encoding="utf-8")
+    )
+
+    assert KIND in form["form"]["exports"]
     assert isinstance(artifact_kinds().kind(KIND), CountKind)

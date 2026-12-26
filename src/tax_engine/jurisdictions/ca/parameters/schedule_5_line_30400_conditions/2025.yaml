@@ -23,7 +23,7 @@ conditions:
           - {reads: amount, position: "1", relation: more_than, than: "0"}
       - tests:
           - {reads: amount, position: "2", relation: more_than, than: "0"}
-  - text: had a spouse or common-law partner on December 31, lived with, supported or was supported by them, and an amount is claimed on line 30400
+  - text: Had a partner, lived with, supported or was supported by them, and claims line 30400
     parts:
       - tests:
           - {reads: count, position: "1", relation: equal_to, than: "1"}

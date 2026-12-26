@@ -48,14 +48,16 @@ SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 LIVED_WITH = "ca/partner_lived_with_supported_or_supported_by"
 
 
-def _sheets(salary: str, given_figures: dict[str, str]) -> TaxCalculationResult:
+def _sheets(
+    salary: str, given_figures: dict[str, str], tax_year: int = 2025
+) -> TaxCalculationResult:
     kinds = artifact_kinds()
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     given += [
         Artifact(kinds.kind(name), int(value) if name in (SPOUSE, LIVED_WITH) else D(value))
         for name, value in given_figures.items()
     ]
-    return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
+    return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, tax_year, tuple(given)))
 
 
 @pytest.mark.parametrize(
@@ -103,15 +105,8 @@ def test_a_partner_on_december_31_refuses_line_30400_even_when_their_amount_is_n
 
 
 def test_a_partner_on_december_31_refuses_line_30400_for_2026_too() -> None:
-    kinds = artifact_kinds()
-    given: list[Artifact[Any]] = [
-        Artifact(EMPLOYMENT_INCOME, D("70000")),
-        Artifact(kinds.kind(SPOUSE), 1),
-        Artifact(kinds.kind(PARTNER), D("30000")),
-        Artifact(kinds.kind(DEPENDANT), D("0")),
-    ]
     with pytest.raises(InputBelowBoundError, match="ca/eligible_dependant_claim_allowed"):
-        build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2026, tuple(given)))
+        _sheets("70000", {SPOUSE: "1", PARTNER: "30000", DEPENDANT: "0"}, 2026)
 
 
 def test_a_partner_with_no_dependant_claim_is_unchanged() -> None:

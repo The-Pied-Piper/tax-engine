@@ -34,4 +34,5 @@ form:
     - ca/eligible_dependant_net_income_line_4
     - ca/eligible_dependant_amount_allowed
     - ca/eligible_dependant_birth_year
+    - ca/partner_lived_with_supported_or_supported_by
 capabilities: []

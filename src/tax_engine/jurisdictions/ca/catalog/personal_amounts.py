@@ -474,18 +474,18 @@ read (`schedule_5_line_30400_line_5.yaml`)."""
 PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
     CATALOG, "partner_lived_with_supported_or_supported_by", non_negative=True
 )
-"""Schedule 5 line 30400, "You did not have a spouse or common-law partner or, if you did, you were
-not living with them, supporting them, or being supported by them": the caller's count, 1 when the
-filer had a spouse or common-law partner and was living with them, supporting them or being
-supported by them at any time in the year, and 0 when not (only 0 or 1 is valid). Left blank it is
-read as 1."""
+"""Living with, supporting or supported by a partner, Schedule 5 line 30400 "You did not have a
+spouse or common-law partner or, if you did, you were not living with them, supporting them, or
+being supported by them": the caller's count, 1 when the filer had a spouse or common-law partner
+and was living with them, supporting them or being supported by them at any time in the year, and 0
+when not (only 0 or 1 is valid). Left blank it is read as 1."""
 
 PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
     CATALOG, "partner_lived_with_supported_or_supported_by_checked", non_negative=True
 )
-"""Schedule 5 line 30400: the answer of `ca/partner_lived_with_supported_or_supported_by` after the
-check that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1. A count of 2 or more is refused,
-not capped."""
+"""Living with, supporting or supported by a partner, Schedule 5 line 30400: the answer of
+`ca/partner_lived_with_supported_or_supported_by` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 1. A count of 2 or more is refused, not capped."""
 
 ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "eligible_dependant_claim_allowed", non_negative=True
