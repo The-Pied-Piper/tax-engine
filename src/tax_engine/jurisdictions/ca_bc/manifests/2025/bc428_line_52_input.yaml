@@ -1,7 +1,8 @@
 # BC428 (2025) line 52's input. Form BC428 (CRA 5010-C): "Line 52 and line 58729: Allowable amount of
 # medical expenses for other dependants (use Worksheet BC428)". Worksheet BC428 is not built, so the
 # figure is taken as one optional input. A request that leaves the line out is read as blank; the line
-# 53 step reads that blank as 0.
+# 53 step reads that blank as 0. The amount is keyed in from a worksheet printed in dollars and
+# cents, so the input refuses a fraction of a cent (`whole_cents`).
 form:
   name: ca-bc/bc428
 inputs:
@@ -11,4 +12,5 @@ inputs:
     unit: ca/cad
     required: false
     default: null
+    whole_cents: true
     basis: 'Line 52 and line 58729: Allowable amount of medical expenses for other dependants (use Worksheet BC428)'
