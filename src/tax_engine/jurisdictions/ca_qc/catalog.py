@@ -4883,10 +4883,25 @@ your spouse received the Family Allowance", the children in shared custody, none
 `ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
 0 when the caller gives none."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_CHECKED_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_checked_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?", checked: the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0, refused above 1."""
+
 SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
-spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+spouse?": the checked answer times the filer having had a spouse on December 31
+(`ca-qc/solidarity_family_income_spouse`), 1 or 0, so an answer of yes without a spouse is
+ignored."""
+
+SOLIDARITY_LIVED_ALONE_CLAIMED_LINE_12 = CountKind.declare(
+    CATALOG, "solidarity_lived_alone_claimed_line_12", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 12, the one claimed: the checked answer, refused
+when line 40 is also yes (`ca-qc/solidarity_spouse`), since one who lives alone does not live with a
+spouse."""
 
 SOLIDARITY_FAMILY_INCOME_SPOUSE = CountKind.declare(
     CATALOG, "solidarity_family_income_spouse", non_negative=True

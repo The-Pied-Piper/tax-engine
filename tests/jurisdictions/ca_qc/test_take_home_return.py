@@ -30,6 +30,7 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca.catalog.refund import REFUND_OR_BALANCE_OWING
 from tax_engine.jurisdictions.ca_qc.catalog import (
@@ -38,6 +39,7 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_B_LIVED_ALONE_LINE_20,
     SOLIDARITY_CREDIT,
     SOLIDARITY_LIVED_ALONE_LINE_12,
+    SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
     SOLIDARITY_TENANT_OR_OWNER_LINES_32_36,
     TOTAL_PAYABLE,
     TP1_FINANCIAL_COMPENSATION_LINE_466,
@@ -213,6 +215,30 @@ def test_a_tenant_answer_changes_the_solidarity_credit_only(
     assert str(sheet.get(REFUND_OR_BALANCE_OWING).value) == "-3135.08"
     assert str(sheet.get(TOTAL_PAYABLE).value) == "151.53"
     assert sheet.get(SOLIDARITY_CREDIT).value > D("363.00")
+
+
+def test_living_with_a_spouse_without_a_spouse_leaves_the_solidarity_credit_unchanged(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = return_sheet(
+        take_home_service, "20000", Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, 1)
+    )
+
+    assert str(sheet.get(SOLIDARITY_CREDIT).value) == "363.00"
+
+
+def test_living_alone_and_living_with_a_spouse_together_are_refused(
+    take_home_service: TakeHomeService,
+) -> None:
+    with pytest.raises(InputAboveBoundError):
+        return_sheet(
+            take_home_service,
+            "20000",
+            Artifact(quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+            Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D("0")),
+            Artifact(SOLIDARITY_LIVED_ALONE_LINE_12, 1),
+            Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, 1),
+        )
 
 
 def _steps() -> list[dict[str, Any]]:
