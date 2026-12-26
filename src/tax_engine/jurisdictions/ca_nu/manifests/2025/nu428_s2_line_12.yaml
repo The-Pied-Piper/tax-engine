@@ -1,0 +1,18 @@
+# Schedule NU(S2) (2025) line 12 and line 59120. Schedule NU(S2) (CRA 5014-s2-25e): "Spouse's or
+# common-law partner's adjusted taxable income: Line 12 and line 59120: Line 7 minus line 11 (if
+# negative, enter "0") =". One core/subtract_not_below_zero: line 7 less line 11, to the cent, 0 when
+# negative.
+form:
+  name: ca-nu/nu428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's adjusted taxable income"
+    reference: "12"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      amount: ca-nu/nu428_s2_spouse_income_line_7
+      less: ca-nu/nu428_s2_deductions_line_11
+    produces:
+      output: ca-nu/nu428_s2_adjusted_income_line_12
