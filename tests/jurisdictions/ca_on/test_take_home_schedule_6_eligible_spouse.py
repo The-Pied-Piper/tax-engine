@@ -31,6 +31,7 @@ CONDITIONS = (
     "ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
     "ca/cwb_partner_died_after_june_30_other_partner_on_december_31",
 )
+STUDENT = CONDITIONS[2]
 SPOUSE_RECORDS = (
     "ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked"
 )
@@ -123,9 +124,6 @@ def test_a_spouse_who_fails_a_printed_condition_is_not_an_eligible_spouse(
     take_home_service: TakeHomeService, condition: str
 ) -> None:
     assert eligible_spouse(take_home_service, 1, None, None, condition) == 0
-
-
-STUDENT = "ca/cwb_partner_full_time_student_more_than_13_weeks"
 
 
 def test_a_student_spouse_with_an_eligible_dependant_is_an_eligible_spouse(

@@ -43,7 +43,6 @@ CONDITIONS = (
     "ca/cwb_filer_died_on_or_before_june_30",
 )
 MEETS = "ca/cwb_filer_meets_conditions"
-STUDENT = "ca/cwb_filer_full_time_student_more_than_13_weeks"
 HEADER = dedent("""\
     jurisdiction: CA-ON
     version: 1
@@ -61,11 +60,14 @@ def _part(name: str) -> dict[str, Any]:
 
 
 def _meets(
-    take_home_service: TakeHomeService, answers: dict[str, int], parent_of_a_child: int = 0
+    take_home_service: TakeHomeService,
+    answers: dict[str, int],
+    parent_of_a_child: int | None = None,
 ) -> int:
     kinds = bundled_kinds()
     given = [Artifact(kinds.kind(name), answer) for name, answer in answers.items()]
-    given.append(Artifact(PARENT_OF_A_CHILD, parent_of_a_child))
+    if parent_of_a_child is not None:
+        given.append(Artifact(PARENT_OF_A_CHILD, parent_of_a_child))
     worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
         TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
     )
@@ -129,13 +131,13 @@ def test_a_filer_who_gives_no_answer_meets_the_conditions(
 def test_a_full_time_student_with_an_eligible_dependant_meets_the_conditions(
     take_home_service: TakeHomeService,
 ) -> None:
-    assert _meets(take_home_service, {STUDENT: 1}, parent_of_a_child=1) == 1
+    assert _meets(take_home_service, {CONDITIONS[1]: 1}, parent_of_a_child=1) == 1
 
 
 def test_an_eligible_dependant_does_not_excuse_another_failed_condition(
     take_home_service: TakeHomeService,
 ) -> None:
-    answers = {STUDENT: 1, "ca/cwb_filer_confined_90_days": 1}
+    answers = {CONDITIONS[1]: 1, "ca/cwb_filer_confined_90_days": 1}
 
     assert _meets(take_home_service, answers, parent_of_a_child=1) == 0
 
