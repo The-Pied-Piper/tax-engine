@@ -57,6 +57,7 @@ PARTS = (
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
     "nu428_credits_line_16_copy.yaml",
+    "nu428_credits_line_16_claim_check.yaml",
     "nu428_credits_line_17_input.yaml",
     *CHART_PARTS,
     "nu428_credits_line_19.yaml",
