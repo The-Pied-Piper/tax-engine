@@ -34,6 +34,7 @@ from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.non_refundable_credits import SPOUSE_NOT_SEPARATED_90_DAYS
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import PARTNER_BIRTH_YEAR
+from tests.jurisdictions.ca_nb.support import nb428_figure
 
 D = Decimal
 NEW_BRUNSWICK = JurisdictionCode("CA-NB")
@@ -138,14 +139,15 @@ def test_a_filer_separated_for_90_days_or_more_cannot_transfer_any_unused_amount
 
 def test_nb428_line_37_is_line_12_and_lowers_the_new_brunswick_tax() -> None:
     worksheets = _compute(LOW)
-    (credits,) = worksheets["ca-nb/nb428"]
-    (without,) = _compute({})["ca-nb/nb428"]
+    without = _compute({})
 
-    assert credits.get(nb.NB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_37).value == D("2286.10")
-    line_38 = credits.get(nb.NB428_CREDITS_SUBTOTAL_LINE_38).value
-    assert line_38 - without.get(nb.NB428_CREDITS_SUBTOTAL_LINE_38).value == D("2286.10")
-    assert credits.get(nb.NB428_NEW_BRUNSWICK_TAX_LINE_97).value < (
-        without.get(nb.NB428_NEW_BRUNSWICK_TAX_LINE_97).value
+    assert nb428_figure(worksheets, nb.NB428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_37).value == D(
+        "2286.10"
+    )
+    line_38 = nb428_figure(worksheets, nb.NB428_CREDITS_SUBTOTAL_LINE_38).value
+    assert line_38 - nb428_figure(without, nb.NB428_CREDITS_SUBTOTAL_LINE_38).value == D("2286.10")
+    assert nb428_figure(worksheets, nb.NB428_NEW_BRUNSWICK_TAX_LINE_97).value < (
+        nb428_figure(without, nb.NB428_NEW_BRUNSWICK_TAX_LINE_97).value
     )
 
 

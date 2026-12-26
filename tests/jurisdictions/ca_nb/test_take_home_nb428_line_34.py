@@ -81,11 +81,18 @@ HEADER = dedent("""\
     """)
 FORM = dedent("""\
     form:
+      name: ca-nb/nb428_tax
+      required: true
+      exports:
+        - ca-nb/nb428_student_loan_interest_line_34
+    capabilities: []
+    """)
+FIRST_PART_FORM = dedent("""\
+    form:
       name: ca-nb/nb428
       required: true
       exports:
         - ca-nb/nb428_credits_subtotal_line_33
-        - ca-nb/nb428_student_loan_interest_line_34
     capabilities: []
     """)
 
@@ -105,6 +112,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
+    (folder / "01_first_part_form.yaml").write_text(FIRST_PART_FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
         (folder / f"{number:02d}_{found.name}").write_text(text, encoding="utf-8")
@@ -132,7 +140,7 @@ def _value(tmp_path: Path, salary: str, given: dict[str, str] | None = None) -> 
     worksheets = _service(tmp_path).compute(
         TaxCalculationRequest(JurisdictionCode("CA-NB"), 2025, tuple(artifacts))
     )
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     return D(sheet.get(_kind(IDENTIFIER)).value)
 
 
@@ -168,7 +176,7 @@ def test_the_part_names_the_form_and_has_exactly_the_printed_step() -> None:
     part = _part()
 
     assert list(part) == ["form", "capabilities"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     assert part["capabilities"] == [
         {
             "name": "core/record_total",

@@ -6,7 +6,7 @@
 # refused (`whole_cents`). Guide 5004-PC (line 58600) caps each student's transfer at $5,000 less
 # their own claim; that is per student and the line takes one total, so no cap is applied here.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 inputs:
   - name: ca-nb/nb428_tuition_amounts_transferred_from_child_or_grandchild_line_36
     title: "Tuition amounts transferred from a child or grandchild"

@@ -4,10 +4,10 @@
 # core/record_total over those records, as NS428 line 39 is. Column 2 "Your spouse or common-law
 # partner" (same form text): the partner's net income is the figure Schedule 5 line 4 already asks
 # for. Line 12 already totals it into `ca-nb/nb428_spouse_net_income_line_12` (signed, blank when no
-# partner net income is given), so line 70 column 2 is that total and has no step of its own;
-# line 72 column 2 reads it.
+# partner net income is given), so line 70 column 2 is that total and is the copy step at the head of
+# `nb428_line_72.yaml`, which line 72 column 2 reads.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
     title: "Net income from line 23600"
