@@ -3,7 +3,8 @@
 # reduction if you were a resident of Nova Scotia on December 31, 2025, and any of the following conditions applied to
 # you: You were 19 years of age or older / You had a spouse or common-law partner / You were a parent". The T1's
 # age-19 flag (`ca/age_19_or_older`) already counts the optional spouse and parent answers, so the one condition is that
-# flag (count 1). The count is 1 when it applies, else 0; nothing is rounded.
+# flag (count 1). "You were a parent" is the T1's own optional parent answer, as for MB479 line 7, not line 75's
+# count of children. The count is 1 when it applies, else 0; nothing is rounded.
 family: ca-ns/low_income_reduction_conditions
 tax_year: 2025
 kind: conditions
