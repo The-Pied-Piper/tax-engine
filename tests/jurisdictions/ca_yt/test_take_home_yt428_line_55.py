@@ -23,6 +23,7 @@ from tax_engine.jurisdictions.ca_yt.catalog import (
     YT428_MINIMUM_TAX_CARRYOVER_LINE_55,
 )
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import S2
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.jurisdictions.ca_yt.tax_support import CHAIN_55, HEADER, compute, form, value
 from tests.kinds import non_negative
@@ -77,7 +78,7 @@ KINDS: list[tuple[str, AmountKind]] = [
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS)
+    service = take_home_service(HEADER, form(*OUTPUTS), *PARTS, other_forms=(S2,))
     return compute(service, salary, given)
 
 
