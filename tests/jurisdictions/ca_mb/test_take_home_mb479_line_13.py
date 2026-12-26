@@ -82,10 +82,7 @@ def test_the_part_is_the_copy_the_conditions_the_claim_and_the_product() -> None
         },
         {
             "name": "core/times_count",
-            "title": (
-                "Credit for an eligible dependant claimed on line 58160 of your Form MB428 "
-                "before the non-qualifying conditions"
-            ),
+            "title": "Credit for an eligible dependant before the non-qualifying conditions",
             "unit": "ca/cad",
             "params": {"rounding": "ca-mb/cent_rounding"},
             "consumes": {"amount": CLAIM, "count": CAN_CLAIM},

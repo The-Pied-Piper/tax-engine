@@ -16,9 +16,9 @@
 # 3. core/credit_amount: the printed 195.00, the `ca-mb/eligible_dependant_credit_amount_line_13`
 #    dataset; not a line of the form.
 # 4. core/times_count: that claim times the count of step 2, before the bars (not a line of the form).
-# 5. core/times_count: that product times line 7's count (`ca-mb/mb479_basic_credit_exclusions_count_line_7`, mb479_line_7.yaml;
-#    the guide's "Individuals who do not qualify" head the whole personal tax credit; 0 when a bar applies, else 1)
-#    is line 13, never blank. Line 17 adds it.
+# 5. core/times_count: that product times line 7's count (`ca-mb/mb479_basic_credit_exclusions_count_line_7`,
+#    mb479_line_7.yaml; the guide's "Individuals who do not qualify" head the whole personal tax credit; 0 when a
+#    bar applies, else 1) is line 13, never blank. Line 17 adds it.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -71,7 +71,7 @@ capabilities:
     produces:
       output: ca-mb/mb479_eligible_dependant_credit_claim_line_13
   - name: core/times_count
-    title: "Credit for an eligible dependant claimed on line 58160 of your Form MB428 before the non-qualifying conditions"
+    title: "Credit for an eligible dependant before the non-qualifying conditions"
     unit: ca/cad
     params:
       rounding: ca-mb/cent_rounding
