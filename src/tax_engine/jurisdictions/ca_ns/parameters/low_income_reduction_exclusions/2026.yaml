@@ -1,0 +1,24 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not yet published.
+# Nova Scotia low-income tax reduction: who cannot claim it (NS428 lines 65 to 85)
+# Nova Scotia guide 5003-PC (Nova Scotia low-income tax reduction): "If you had a spouse or common-law partner on
+# December 31, 2025, you and your spouse or common-law partner need to decide who will claim the low-income tax
+# reduction". Count 1 is the filer's answer (1 for yes, the partner is claiming it); count 2 is whether the filer can
+# claim at all under the age, spouse and parent conditions (`ca-ns/low_income_reduction_conditions`; 0 for no). The
+# count is 0 when either applies, else 1; nothing is rounded.
+family: ca-ns/low_income_reduction_exclusions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Your spouse or common-law partner is claiming the low-income tax reduction
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: You cannot claim the low-income tax reduction under the age, spouse and parent conditions
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "0"}
