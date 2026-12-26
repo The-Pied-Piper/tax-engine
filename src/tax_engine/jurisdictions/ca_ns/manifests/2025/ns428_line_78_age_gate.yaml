@@ -4,9 +4,8 @@
 # spouse or common-law partner / You were a parent". A filer under 19 with neither gets no reduction. Line 78 stays
 # the plain copy of line 76 (no step); this part gives the amount line 84 reads. Built as MB479 line 7 is, three steps:
 # 1. core/first_record_count: the T1's age-19 flag (`ca/t1_lines_copied_by_provinces.age_19_or_older`, worked out once
-#    from the year of birth, counting the optional spouse and parent answers; blank passes on).
-# "You were a parent" is the T1's own optional parent answer (ticket #2540 decided so, as MB479 line 7 does), not
-#    line 75's count of children or the line 73 claim.
+#    from the year of birth, counting the optional spouse and parent answers, as MB479 line 7 reads it, not line 75's
+#    count of children; blank passes on).
 # 2. ca/count_by_conditions: 1 when it applies, else 0; the `ca-ns/low_income_reduction_conditions` dataset. A blank
 #    year reads as 1, so a request that leaves the year out claims in full.
 # 3. core/times_count: line 76 times that count, the amount line 84 reads (no printed reference).

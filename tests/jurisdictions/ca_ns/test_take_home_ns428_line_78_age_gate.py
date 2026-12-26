@@ -13,7 +13,11 @@ from pathlib import Path
 
 import pytest
 
+import tax_engine.jurisdictions.ca_ns.catalog as ns_catalog
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_ns import ns428_tax_support as s
+from tests.jurisdictions.ca_ns.support import nova_scotia_kinds
+from tests.kinds import non_negative
 
 SPOUSE = {
     "ca/spouse_or_common_law_partner_on_december_31": "1",
@@ -42,3 +46,30 @@ def test_line_84_for_a_filer_under_19(tmp_path: Path, given: dict[str, str], lin
 def test_the_claimable_amount_is_line_76_or_0_00(tmp_path: Path) -> None:
     assert s.line(tmp_path, "18000", s.CLAIMABLE, {}) == s.line(tmp_path, "18000", s.LINE_76, {})
     assert str(s.line(tmp_path, "18000", s.CLAIMABLE, {"ca/birth_year": "2008"})) == "0.00"
+
+
+def test_the_part_is_the_flag_the_conditions_and_the_gated_line_76() -> None:
+    steps = s.part("ns428_line_78_age_gate.yaml")["capabilities"]
+
+    assert [step["name"] for step in steps] == [
+        "core/first_record_count",
+        "ca/count_by_conditions",
+        "core/times_count",
+    ]
+    assert steps[1]["params"] == {"conditions": "ca-ns/low_income_reduction_conditions"}
+    assert steps[2]["consumes"] == {
+        "amount": s.LINE_76,
+        "count": "ca-ns/ns428_low_income_reduction_can_claim",
+    }
+    assert steps[2]["produces"] == {"output": s.CLAIMABLE}
+
+
+def test_the_kinds_are_registered_non_negative_kinds() -> None:
+    claimable = nova_scotia_kinds().kind(s.CLAIMABLE)
+    can_claim = nova_scotia_kinds().kind("ca-ns/ns428_low_income_reduction_can_claim")
+
+    assert isinstance(claimable, AmountKind)
+    assert isinstance(can_claim, CountKind)
+    assert non_negative(claimable)
+    assert non_negative(can_claim)
+    assert claimable is ns_catalog.NS428_LOW_INCOME_REDUCTION_CLAIMABLE
