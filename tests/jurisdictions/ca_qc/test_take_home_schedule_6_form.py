@@ -26,7 +26,7 @@ SPOUSE = "ca-qc/cwb_eligible_spouse"
 CONDITIONS = (
     "ca-qc/cwb_partner_separate_and_apart_90_days",
     "ca-qc/cwb_partner_not_resident_throughout_year",
-    "ca-qc/cwb_partner_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_partner_full_time_student_more_than_13_weeks",
     "ca-qc/cwb_partner_confined_90_days",
     "ca-qc/cwb_partner_exempt_from_income_tax",
     "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
@@ -34,7 +34,7 @@ CONDITIONS = (
 )
 FILER_CONDITIONS = (
     "ca-qc/cwb_filer_not_resident_throughout_year",
-    "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_filer_full_time_student_more_than_13_weeks",
     "ca-qc/cwb_filer_confined_90_days",
     "ca-qc/cwb_filer_exempt_from_income_tax",
     "ca-qc/cwb_filer_died_on_or_before_june_30",
@@ -141,7 +141,10 @@ def test_the_filer_conditions_met_counts_the_checked_answers() -> None:
             "reference": None,
             "params": {"conditions": "ca-qc/cwb_filer_conditions"},
             "consumes": {
-                "counts": [f"{condition}_checked" for condition in FILER_CONDITIONS],
+                "counts": [
+                    *(f"{condition}_checked" for condition in FILER_CONDITIONS),
+                    "ca-qc/cwb_eligible_dependant_checked_line_38100",
+                ],
                 "amounts": [],
             },
             "produces": {"output": "ca-qc/cwb_filer_meets_conditions"},
@@ -195,6 +198,7 @@ def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None
                     "ca-qc/cwb_eligible_spouse_checked_line_38101",
                     "ca-qc/cwb_partner_died_on_or_before_june_30_checked",
                     *(f"{condition}_checked" for condition in CONDITIONS),
+                    "ca-qc/cwb_eligible_dependant_checked_line_38100",
                 ],
                 "amounts": [],
             },
@@ -289,13 +293,6 @@ def test_line_24_chooses_among_the_four_printed_thresholds() -> None:
 
 def test_line_21_chooses_the_printed_maximum_then_applies_the_age_19_test() -> None:
     assert _steps("schedule_6_line_21.yaml") == [
-        {
-            "name": "core/first_record_count",
-            "reference": None,
-            "params": None,
-            "consumes": {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"},
-            "produces": {"output": "ca-qc/cwb_age_19_or_older"},
-        },
         _figure("cwb_maximum"),
         _figure("cwb_maximum_with_eligible_dependant"),
         _figure("cwb_maximum_with_eligible_spouse"),

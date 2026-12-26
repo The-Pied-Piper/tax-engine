@@ -60,15 +60,20 @@ def test_the_spouse_flag_is_the_t1s_checked_spouse_answer() -> None:
 
 
 def test_line_53_is_the_partner_net_income_counted_only_with_a_spouse() -> None:
-    total, counting = _steps("schedule_p_line_53.yaml")
+    total, floor, counting = _steps("schedule_p_line_53.yaml")
     entered = "ca-qc/schedule_p_spouse_net_income_entered_line_53"
+    floored = "ca-qc/schedule_p_spouse_net_income_line_53_not_below_zero"
     counted = "ca-qc/schedule_p_spouse_net_income_line_53"
 
     assert total["name"] == "core/record_total"
     assert total["consumes"] == {"records": "ca/schedule_5.spouse_net_income_line_4"}
     assert total["produces"] == {"output": entered}
+    assert floor["name"] == "core/sum_not_below_zero"
+    assert floor["consumes"] == {"parts": [entered]}
+    assert floor["blank"] == {entered: "pass_on"}
+    assert floor["produces"] == {"output": floored}
     assert counting == _step(
-        "core/times_count", "53", {"amount": entered, "count": FLAG}, counted
+        "core/times_count", "53", {"amount": floored, "count": FLAG}, counted
     ) | {"produces": {"output": counted}}
 
 

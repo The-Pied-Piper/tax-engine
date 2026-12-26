@@ -85,6 +85,7 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
         "t2222_days_in_year",
         "schedule_5_line_30400_claim_allowed_minimum",
         "schedule_k_months_and_situations_minimum",
+        "solidarity_living_alone_or_with_spouse_maximum",
         "young_child_age_limit",
     }
     assert [

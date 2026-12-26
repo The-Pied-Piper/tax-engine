@@ -32,7 +32,10 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
@@ -44,15 +47,18 @@ def _mb479(
     spouse: int | None = None,
     answers: dict[str, int] | None = None,
     year: int = 2025,
+    birth_year: int | None = None,
     **given: str,
 ) -> Worksheet:
     """The MB479 sheet; `answers` gives the optional yes or no answers by identifier."""
     inputs = {
-        "line_10": mb.MB479_AGE_CREDIT_SPOUSE_LINE_10,
-        "line_11": mb.MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
+        "line_10": mb.MB479_AGE_CREDIT_SPOUSE_CLAIM_LINE_10,
+        "line_11": mb.MB479_DISABILITY_CREDIT_SPOUSE_CLAIM_LINE_11,
     }
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     artifacts += [Artifact(inputs[name], D(value)) for name, value in given.items()]
+    if birth_year is not None:
+        artifacts.append(Artifact(BIRTH_YEAR, birth_year))
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
         artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
@@ -140,3 +146,62 @@ def test_a_yes_to_a_line_7_condition_takes_lines_7_and_9_away(year: int, answer:
 
     assert _value(sheet, mb.MB479_BASIC_CREDIT_SPOUSE_LINE_9) == D("0.00")
     assert _value(sheet, mb.MB479_TOTAL_CREDITS_LINE_17) == D("0.00")
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "ca-mb/mb479_claimed_as_dependant_line_7",
+        "ca-mb/mb479_confined_to_institution_line_7",
+        "ca-mb/mb479_spouse_transfer_line_7",
+        "ca-mb/mb479_disability_transfer_line_7",
+        "ca-mb/mb479_not_resident_line_7",
+        "ca-mb/mb479_spouse_claiming_credit_line_7",
+    ],
+)
+def test_a_yes_to_a_line_7_condition_takes_every_other_personal_credit_line_away(
+    year: int, answer: str
+) -> None:
+    counts = {
+        "ca-mb/mb479_disability_claims_number_line_14": 1,
+        "ca-mb/mb479_disabled_dependants_number_line_15": 1,
+        "ca-mb/mb479_dependent_children_number_line_16": 1,
+    }
+    kept = _mb479(
+        "70000",
+        spouse=1,
+        answers=counts,
+        year=year,
+        birth_year=1950,
+        line_10="113",
+        line_11="113",
+    )
+    barred = _mb479(
+        "70000",
+        spouse=1,
+        answers={**counts, answer: 1},
+        year=year,
+        birth_year=1950,
+        line_10="113",
+        line_11="113",
+    )
+
+    # Line 8 113, lines 10 and 11 113 each, line 14 113, line 15 62, line 16 26, as the form prints.
+    assert _value(kept, mb.MB479_AGE_CREDIT_LINE_8) == D("113.00")
+    assert _value(kept, mb.MB479_AGE_CREDIT_SPOUSE_LINE_10) == D("113.00")
+    assert _value(kept, mb.MB479_DISABILITY_CREDIT_SPOUSE_LINE_11) == D("113.00")
+    assert _value(kept, mb.MB479_DISABILITY_CREDIT_LINE_14) == D("113.00")
+    assert _value(kept, mb.MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15) == D("62.00")
+    assert _value(kept, mb.MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16) == D("26.00")
+    for kind in (
+        mb.MB479_BASIC_CREDIT_LINE_7,
+        mb.MB479_AGE_CREDIT_LINE_8,
+        mb.MB479_AGE_CREDIT_SPOUSE_LINE_10,
+        mb.MB479_DISABILITY_CREDIT_SPOUSE_LINE_11,
+        mb.MB479_DISABILITY_CREDIT_LINE_14,
+        mb.MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15,
+        mb.MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16,
+        mb.MB479_TOTAL_CREDITS_LINE_17,
+    ):
+        assert _value(barred, kind) == D("0.00")

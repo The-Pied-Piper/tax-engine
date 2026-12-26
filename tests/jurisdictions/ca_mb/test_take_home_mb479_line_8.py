@@ -20,13 +20,29 @@ from tests.jurisdictions.ca_mb import age_support as s
 
 D = Decimal
 FORM_NAME = "ca-mb/mb479"
-LINES = ("mb479_line_8.yaml",)
+# The bars multiplier reads line 7's six answers, which line 7's parts and the lines they read give.
+LINES = (
+    "mb479_lines_20_21_24_inputs.yaml",
+    "mb479_line_22.yaml",
+    "mb479_line_23.yaml",
+    "mb479_line_24.yaml",
+    "mb479_line_25.yaml",
+    "mb479_line_26.yaml",
+    "mb479_line_28.yaml",
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
+    "mb479_line_8.yaml",
+)
 LINE_8 = "ca-mb/mb479_age_credit_line_8"
+LINE_7 = "ca-mb/mb479_basic_credit_line_7"
+LINE_28 = "ca-mb/mb479_homeowners_affordability_credit_line_28"
 
 
 def _line_8(tmp_path: Path, salary: str, year: int | None) -> Decimal:
     given = () if year is None else (Artifact(BIRTH_YEAR, year),)
-    return s.value(s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_8,), given), LINE_8)
+    return s.value(
+        s.sheet(tmp_path, FORM_NAME, salary, LINES, (LINE_8, LINE_7, LINE_28), given), LINE_8
+    )
 
 
 @pytest.mark.parametrize("salary", ["20000", "30000", "70000"])

@@ -130,14 +130,6 @@ def test_the_part_names_the_form_and_the_steps_total_floor_the_partner_claim_it_
     assert part["form"] == {"name": FORM}
     assert part["capabilities"] == [
         {
-            "name": "core/first_record_count",
-            "title": "Had a spouse on December 31",
-            "consumes": {
-                "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
-            },
-            "produces": {"output": "ca-qc/solidarity_family_income_spouse"},
-        },
-        {
             "name": "core/record_total",
             "unit": "ca/cad",
             "consumes": {"records": "ca-qc/tp1_net_income.tp1_net_income_line_275"},

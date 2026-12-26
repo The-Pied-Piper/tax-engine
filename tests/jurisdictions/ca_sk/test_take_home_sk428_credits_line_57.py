@@ -46,6 +46,7 @@ from tax_engine.jurisdictions.ca_sk.catalog import (
 )
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_sk.support import (
+    SK428_S2_FORM,
     saskatchewan_capabilities,
     saskatchewan_kinds,
     saskatchewan_packages,
@@ -147,6 +148,7 @@ def _part_files() -> Iterator[Path]:
     yield SK_PARTS / "sk428_credits_line_35.yaml"
     yield SK_PARTS / "sk428_credits_line_38.yaml"
     yield SK_PARTS / "sk428_credits_line_42.yaml"
+    yield SK_PARTS / "sk428_line_41.yaml"
     for name in (
         "sk428_credits_line_43.yaml",
         "sk428_credits_line_44.yaml",
@@ -171,6 +173,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(SK428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
     for number, part in enumerate(dict.fromkeys(_part_files()), start=2):
         (folder / f"{number:02d}_{part.name}").write_text(

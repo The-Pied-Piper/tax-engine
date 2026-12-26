@@ -36,6 +36,13 @@ MB428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+MB428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "mb428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `mb428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 MB428_SPOUSE_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "mb428_spouse_amount_line_13", non_negative=True
 )
@@ -55,6 +62,13 @@ MB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, MB428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+MB428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "mb428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `mb428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 MB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "mb428_eligible_dependant_amount_line_16", non_negative=True
@@ -1227,10 +1241,16 @@ MB428_TAX_ON_EXCESS_LINE_6 = AmountKind.declare(
 """Tax on the taxable income over the lower bound, MB428 line 6 "Line 6: Line 4 multiplied by the
 percentage from line 5 =": line 4 times the line 5 rate, rounded half-up to the cent."""
 
+MB479_AGE_CREDIT_BEFORE_EXCLUSIONS_LINE_8 = AmountKind.declare(
+    CATALOG, "mb479_age_credit_before_exclusions_line_8", non_negative=True
+)
+"""Age credit for self before the non-qualifying conditions, MB479 line 8: $113.00 when born in 1960
+or earlier, 0.00 otherwise. Not a printed line."""
+
 MB479_AGE_CREDIT_LINE_8 = AmountKind.declare(CATALOG, "mb479_age_credit_line_8", non_negative=True)
 """Age credit for self, MB479 line 8 "Age credit for self (if you were born in 1960 or earlier)
-Claim $113": $113.00 when born in 1960 or earlier, 0.00 otherwise, from the year of birth
-(`ca/birth_year`)."""
+Claim $113": $113.00 when born in 1960 or earlier and no non-qualifying condition applies, 0.00
+otherwise, from the year of birth (`ca/birth_year`)."""
 
 MB479_AGE_CREDIT_CLAIM_LINE_8 = AmountKind.declare(
     CATALOG, "mb479_age_credit_claim_line_8", non_negative=True
@@ -1283,18 +1303,34 @@ line 7's six answers (the guide's non-qualifying conditions, residency, one clai
 yes, or the filer had no spouse or common-law partner, else 1, from the
 `ca-mb/basic_credit_spouse_exclusions` dataset. Not a printed line."""
 
+MB479_AGE_CREDIT_SPOUSE_CLAIM_LINE_10 = AmountKind.declare(
+    CATALOG, "mb479_age_credit_spouse_claim_line_10", non_negative=True
+)
+"""Age credit for spouse or common-law partner claimed, MB479 line 10 "Line 10: Age credit for
+spouse or common-law partner (if they were born in 1960 or earlier) Claim $113": a caller input that
+is read as blank when left out; line 10 is this claim times the personal tax credit exclusions
+count."""
+
 MB479_AGE_CREDIT_SPOUSE_LINE_10 = AmountKind.declare(
     CATALOG, "mb479_age_credit_spouse_line_10", non_negative=True
 )
 """Age credit for spouse or common-law partner, MB479 line 10 "Line 10: Age credit for spouse or
-common-law partner (if they were born in 1960 or earlier) Claim $113": a caller input that is read
-as blank when left out."""
+common-law partner (if they were born in 1960 or earlier) Claim $113": the claimed credit, 0.00 when
+none is claimed or a non-qualifying condition applies; line 12 adds it."""
+
+MB479_DISABILITY_CREDIT_SPOUSE_CLAIM_LINE_11 = AmountKind.declare(
+    CATALOG, "mb479_disability_credit_spouse_claim_line_11", non_negative=True
+)
+"""Disability credit for spouse or common-law partner claimed, MB479 line 11 "Line 11: Disability
+credit for spouse or common-law partner Claim $113": a caller input that is read as blank when left
+out; line 11 is this claim times the personal tax credit exclusions count."""
 
 MB479_DISABILITY_CREDIT_SPOUSE_LINE_11 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_spouse_line_11", non_negative=True
 )
 """Disability credit for spouse or common-law partner, MB479 line 11 "Line 11: Disability credit for
-spouse or common-law partner Claim $113": a caller input that is read as blank when left out."""
+spouse or common-law partner Claim $113": the claimed credit, 0.00 when none is claimed or a
+non-qualifying condition applies; line 12 adds it."""
 
 MB479_SPOUSE_CREDITS_LINE_12 = AmountKind.declare(
     CATALOG, "mb479_spouse_credits_line_12", non_negative=True
@@ -1322,6 +1358,12 @@ MB479_ELIGIBLE_DEPENDANT_CREDIT_CLAIM_LINE_13 = AmountKind.declare(
 """Eligible dependant credit claim, MB479 line 13 "Claim $195": the printed figure, from the
 `ca-mb/eligible_dependant_credit_amount_line_13` dataset."""
 
+MB479_ELIGIBLE_DEPENDANT_CREDIT_BEFORE_EXCLUSIONS_LINE_13 = AmountKind.declare(
+    CATALOG, "mb479_eligible_dependant_credit_before_exclusions_line_13", non_negative=True
+)
+"""Eligible dependant credit before the non-qualifying conditions, MB479 line 13.
+Not a printed line."""
+
 MB479_ELIGIBLE_DEPENDANT_CREDIT_LINE_13 = AmountKind.declare(
     CATALOG, "mb479_eligible_dependant_credit_line_13", non_negative=True
 )
@@ -1340,6 +1382,12 @@ MB479_DISABILITY_CREDIT_AMOUNT_LINE_14 = AmountKind.declare(
 )
 """Amount for each of the disability claims, MB479 line 14 "multiplied by $113 =": the printed $113,
 from the `ca-mb/disability_credit_amount_line_14` dataset."""
+
+MB479_DISABILITY_CREDIT_BEFORE_EXCLUSIONS_LINE_14 = AmountKind.declare(
+    CATALOG, "mb479_disability_credit_before_exclusions_line_14", non_negative=True
+)
+"""Disability credit before the non-qualifying conditions, MB479 line 14.
+Not a printed line."""
 
 MB479_DISABILITY_CREDIT_LINE_14 = AmountKind.declare(
     CATALOG, "mb479_disability_credit_line_14", non_negative=True
@@ -1361,6 +1409,12 @@ MB479_DISABLED_DEPENDANTS_CREDIT_AMOUNT_LINE_15 = AmountKind.declare(
 """Amount for each of the disabled dependants, MB479 line 15 "multiplied by $62 =": the printed $62,
 from the `ca-mb/disabled_dependants_credit_amount_line_15` dataset."""
 
+MB479_DISABLED_DEPENDANTS_CREDIT_BEFORE_EXCLUSIONS_LINE_15 = AmountKind.declare(
+    CATALOG, "mb479_disabled_dependants_credit_before_exclusions_line_15", non_negative=True
+)
+"""Disabled dependants credit before the non-qualifying conditions, MB479 line 15.
+Not a printed line."""
+
 MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
     CATALOG, "mb479_disabled_dependants_credit_line_15", non_negative=True
 )
@@ -1380,6 +1434,12 @@ MB479_DEPENDENT_CHILDREN_CREDIT_AMOUNT_LINE_16 = AmountKind.declare(
 )
 """Amount for each of the dependent children, MB479 line 16 "multiplied by $26 =": the printed $26,
 from the `ca-mb/dependent_children_credit_amount_line_16` dataset."""
+
+MB479_DEPENDENT_CHILDREN_CREDIT_BEFORE_EXCLUSIONS_LINE_16 = AmountKind.declare(
+    CATALOG, "mb479_dependent_children_credit_before_exclusions_line_16", non_negative=True
+)
+"""Dependent children credit before the non-qualifying conditions, MB479 line 16.
+Not a printed line."""
 
 MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
     CATALOG, "mb479_dependent_children_credit_line_16", non_negative=True
@@ -1718,12 +1778,20 @@ MB479_HOMEOWNERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
 """Homeowners affordability tax credit before the age check, MB479 line 28 "Line 26 minus line 27
 (if negative, enter "0")": line 26 less the advance of line 21, not below 0, to the cent."""
 
+MB479_HOMEOWNERS_CREDIT_CONDITIONS_COUNT_LINE_28 = CountKind.declare(
+    CATALOG, "mb479_homeowners_credit_conditions_count_line_28", non_negative=True
+)
+"""Line 28 multiplier, MB479 line 28: 0 when the filer was under 16 at the end of the year or was
+not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else 1,
+from the `ca-mb/homeowners_and_renters_credits_conditions` dataset. Not a printed line."""
+
 MB479_HOMEOWNERS_AFFORDABILITY_CREDIT_LINE_28 = AmountKind.declare(
     CATALOG, "mb479_homeowners_affordability_credit_line_28", non_negative=True
 )
 """Homeowners affordability tax credit, MB479 line 28 "Line 28: Line 26 minus line 27 (if negative,
 enter "0") Homeowners affordability tax credit =": line 26 minus line 27 (a copy of line 21, blank
-read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year."""
+read as 0), not below 0, rounded to the cent, and 0 when under 16 at the end of the year or not a
+resident of Manitoba at its end."""
 
 MB479_RENT_PAID_LINE_30 = AmountKind.declare(CATALOG, "mb479_rent_paid_line_30", non_negative=True)
 """Rent paid, MB479 line 30 "Line 30 and line 61165: Rent paid (total of column B above)": the
@@ -1736,6 +1804,13 @@ MB479_MONTHS_RENTED_LINE_37 = AmountKind.declare(
 """Number of months, MB479 line 37 "Line 37 and line 61167: Number of months (total of column C
 above)": the column total as the filer gives it, an optional input that is 0 when left out; line 38
 multiplies line 36 by it."""
+
+MB479_MONTHS_RENTED_CHECKED_LINE_37 = AmountKind.declare(
+    CATALOG, "mb479_months_rented_checked_line_37", non_negative=True
+)
+"""Number of months, MB479 line 37 "Number of months (total of column C above)" against line 34
+"Number of months in the year 12": the months entered, passed on unchanged when at most the 12
+months of the year, refused above it."""
 
 MB479_RENTERS_BASE_AMOUNT_LINE_31 = AmountKind.declare(
     CATALOG, "mb479_renters_base_amount_line_31", non_negative=True
@@ -1828,12 +1903,19 @@ MB479_RENTERS_CREDIT_BEFORE_AGE_CHECK = AmountKind.declare(
 """Renters tax credit before the age check, MB479 line 39 "Enter whichever is less: amount from
 line 30 or line 38": the lesser of the rent paid and line 38."""
 
+MB479_RENTERS_CREDIT_CONDITIONS_COUNT_LINE_39 = CountKind.declare(
+    CATALOG, "mb479_renters_credit_conditions_count_line_39", non_negative=True
+)
+"""Line 39 multiplier, MB479 line 39: 0 when the filer was under 16 at the end of the year or was
+not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else 1,
+from the `ca-mb/homeowners_and_renters_credits_conditions` dataset. Not a printed line."""
+
 MB479_RENTERS_CREDIT_LINE_39 = AmountKind.declare(
     CATALOG, "mb479_renters_credit_line_39", non_negative=True
 )
 """Renters tax credit, MB479 line 39 "Line 39: Enter whichever is less: amount from line 30 or line
 38. Renters tax credit": the lesser of the rent paid and line 38 when the filer was 16 or older at
-the end of the year, 0 when under 16."""
+the end of the year, 0 when under 16 or not a resident of Manitoba at the end of the year."""
 
 MB479_HOMEOWNERS_AND_RENTERS_CREDITS_LINE_40 = AmountKind.declare(
     CATALOG, "mb479_homeowners_and_renters_credits_line_40", non_negative=True
@@ -1914,13 +1996,20 @@ MB479_SENIORS_REBATE_AFTER_INCOME_CONDITION = AmountKind.declare(
 52 if all of the following conditions are met: ... Your family income (line 6) is less than
 $63,500": the figure before the conditions times the income gate, rounded to the cent."""
 
+MB479_SENIORS_SCHOOL_TAX_REBATE_CONDITIONS_COUNT_LINE_52 = CountKind.declare(
+    CATALOG, "mb479_seniors_school_tax_rebate_conditions_count_line_52", non_negative=True
+)
+"""Line 52 multiplier, MB479 line 52: 0 when the filer was not 65 or older at the end of the year or
+was not a resident of Manitoba at the end of the year (the guide's "Individuals who qualify"), else
+1, from the `ca-mb/seniors_school_tax_rebate_conditions` dataset. Not a printed line."""
+
 MB479_SENIORS_SCHOOL_TAX_REBATE_LINE_52 = AmountKind.declare(
     CATALOG, "mb479_seniors_school_tax_rebate_line_52", non_negative=True
 )
 """Seniors school tax rebate, MB479 line 52 "Line 52: Line 50 multiplied by line 51 Seniors school
 tax rebate =": calculated, line 50 multiplied by line 51 (a copy of line 24), 0 unless family income
-is under $63,500 and the filer is 65 or older at the end of the year (blank read as 0), rounded to
-the cent."""
+is under $63,500 and the filer is 65 or older and was a resident of Manitoba at the end of the year
+(blank age read as 0), rounded to the cent."""
 
 MB479_RENTAL_HOUSING_CONSTRUCTION_INCENTIVE_TAX_CREDIT_LINE_80 = AmountKind.declare(
     CATALOG,
