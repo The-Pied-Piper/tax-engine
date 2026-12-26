@@ -147,7 +147,29 @@ NT428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 )
 """Amount for an eligible dependant, NT428 line 16 (line 58160) "Line 14 minus line 15 (if negative,
 enter "0")": line 14 less line 15, not below zero; blank where no dependant net income is given,
-which is no claim. A part of line 18."""
+which is no claim. Checked against line 13 (`nt428_credits_line_16_claim_check.yaml`), then read by
+line 18 as `nt428_eligible_dependant_amount_allowed`."""
+
+NT428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "nt428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether NT428 line 16 may be claimed beside line 13, from the rule of Schedule 5 line 30400 ("If
+you did not claim an amount on line 30300 of your return, you may be able to claim the amount for
+one eligible dependant"): 0 when an amount is claimed on line 13 and on line 16, else 1, a starting
+count (see `ca-nt/nt428_eligible_dependant_claim_allowed_checked`)."""
+
+NT428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "nt428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""Whether NT428 line 16 may be claimed beside line 13, checked: the count of
+`ca-nt/nt428_eligible_dependant_claim_allowed` when it is 1, the only value produced. A count of 0
+is an input error, not capped, so the amounts of line 13 and line 16 are never credited together."""
+
+NT428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "nt428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Amount for an eligible dependant claimed once the claim is checked: line 16 times the checked
+count of 1; blank where line 16 is blank. A figure no form prints, which line 18 adds."""
 
 NT428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "nt428_infirm_dependants_amount_line_17", non_negative=True

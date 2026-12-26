@@ -40,6 +40,7 @@ PARTS = (
     "nt428_credits_line_14.yaml",
     "nt428_credits_line_15.yaml",
     "nt428_credits_line_16.yaml",
+    "nt428_credits_line_16_claim_check.yaml",
     "nt428_credits_line_17_input.yaml",
     "nt428_credits_line_18.yaml",
     "nt428_credits_line_19.yaml",

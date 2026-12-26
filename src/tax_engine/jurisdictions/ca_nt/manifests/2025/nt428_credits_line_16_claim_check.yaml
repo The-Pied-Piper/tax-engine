@@ -1,0 +1,49 @@
+# NT428 (2025) line 16 and line 58160, claim check. Guide 5012-PC, line 58160: "You can claim this
+# amount if the rules are met for claiming the amount on line 30400 of your return", and Schedule 5
+# (5000-S5) line 30400: "If you did not claim an amount on line 30300 of your return, you may be
+# able to claim the amount for one eligible dependant". Line 13 is the amount for line 58120 (line
+# 30300), so line 16 is not claimed with it. Schedule 5 compares only the federal amounts, and the
+# federal spouse amount is 0 when the partner's net income is between the federal basic personal
+# amount and the territorial base, so the territorial pair is checked here as Schedule 5 checks
+# its own pair (ca/schedule_5, line 30400 claim check). Step 1 counts 0 when an amount is claimed
+# on line 13 and on line 16 (each read as 0 where blank), else 1
+# (`ca-nt/nt428_line_16_conditions`). Step 2 refuses a count below the printed one
+# (`ca-nt/nt428_line_16_claim_allowed_minimum`), so the two amounts are never credited together,
+# not capped. Step 3 multiplies line 16 by that count of 1 (a blank line 16 is passed on), which
+# line 18 reads. None of these steps is a line of the form.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: ca/count_by_conditions
+    title: "Whether line 16 may be claimed beside line 13"
+    params:
+      conditions: ca-nt/nt428_line_16_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-nt/nt428_spouse_or_common_law_partner_amount_line_13
+        - ca-nt/nt428_eligible_dependant_amount_line_16
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-nt/nt428_eligible_dependant_claim_allowed
+  - name: core/count_at_least_figure
+    title: "Line 16 may be claimed beside line 13"
+    params:
+      minimum: ca-nt/nt428_line_16_claim_allowed_minimum
+    consumes:
+      count: ca-nt/nt428_eligible_dependant_claim_allowed
+    produces:
+      output: ca-nt/nt428_eligible_dependant_claim_allowed_checked
+  - name: core/times_count
+    title: "Amount for an eligible dependant allowed"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt428_eligible_dependant_amount_line_16
+      count: ca-nt/nt428_eligible_dependant_claim_allowed_checked
+    blank:
+      amount: pass_on
+    produces:
+      output: ca-nt/nt428_eligible_dependant_amount_allowed

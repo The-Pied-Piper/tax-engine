@@ -29,6 +29,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.application.models.calculation_result import TaxCalculationResult
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
@@ -104,4 +105,42 @@ def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes
 
     assert abs((high.income_tax - low.income_tax) / 100 - low.marginal_tax_rate.value) <= D(
         "0.0001"
+    )
+
+
+# The guide allows line 58160 only when the rules for line 30400 are met, and Schedule 5 allows
+# line 30400 only with no amount on line 30300. A partner net income between the federal basic
+# personal amount and the territorial base of 17,842 makes line 13 above 0 while the federal
+# spouse amount is 0, so Schedule 5 alone does not catch the pair.
+PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+
+
+def _both_claimed(partner: str, dependant: str) -> TaxCalculationResult:
+    kinds = artifact_kinds()
+    given = [
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(kinds.kind(PARTNER), D(partner)),
+        Artifact(kinds.kind(SPOUSE), 1),
+        Artifact(kinds.kind(DEPENDANT), D(dependant)),
+    ]
+    return build_tax_computation().compute(
+        TaxCalculationRequest(NORTHWEST_TERRITORIES, 2025, tuple(given))
+    )
+
+
+@pytest.mark.parametrize("partner", ["17000", "0"])
+def test_the_dependant_amount_is_refused_when_the_territorial_spouse_amount_is_claimed(
+    partner: str,
+) -> None:
+    with pytest.raises(InputBelowBoundError, match="ca-nt/nt428_eligible_dependant_claim_allowed"):
+        _both_claimed(partner, "17000")
+
+
+def test_the_dependant_amount_is_credited_when_the_partner_is_above_the_territorial_base() -> None:
+    kinds = artifact_kinds()
+    (credits,) = _both_claimed("18000", "10000")["ca-nt/nt428_credits"]
+
+    assert credits.get(kinds.kind("ca-nt/nt428_eligible_dependant_amount_allowed")).value == D(
+        "7842.00"
     )

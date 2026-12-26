@@ -73,7 +73,8 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     # (`ca/latest_birth_year`, `ca/earliest_birth_year`, in `core/years`) and the days of the tax
     # year
     # (`ca/t2222_days_in_year`, in `core/days`), and the one claim of Schedule 5 line 30400 that is
-    # allowed (`ca/schedule_5_line_30400_claim_allowed_minimum`, a count with no unit), the one
+    # allowed (`ca/schedule_5_line_30400_claim_allowed_minimum`, a count with no unit) and the one
+    # claim of NT428 line 16 (`ca-nt/nt428_line_16_claim_allowed_minimum`, likewise), the one
     # agreement of the situations and months of Quebec Schedule K Part B that is required
     # (`ca-qc/schedule_k_months_and_situations_minimum`, a count with no unit), and the age
     # under which a child counts for the amount for young children
@@ -84,6 +85,7 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
         "earliest_birth_year",
         "t2222_days_in_year",
         "schedule_5_line_30400_claim_allowed_minimum",
+        "nt428_line_16_claim_allowed_minimum",
         "schedule_k_months_and_situations_minimum",
         "young_child_age_limit",
     }
