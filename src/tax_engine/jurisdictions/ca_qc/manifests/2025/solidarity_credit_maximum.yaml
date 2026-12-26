@@ -33,7 +33,6 @@ capabilities:
     produces:
       output: ca-qc/solidarity_housing_received
   - name: core/first_record_count
-    title: Had a spouse on December 31
     consumes:
       records: ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked
     produces:

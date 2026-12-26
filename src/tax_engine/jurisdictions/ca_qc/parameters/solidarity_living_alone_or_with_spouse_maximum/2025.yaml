@@ -1,4 +1,4 @@
-# Solidarity tax credit (Revenu Quebec TP-1.D.D-V (2025-12), Schedule D), line 12 "Did you live alone in a dwelling throughout 2025?" and line 40 "On December 31, 2025, were you living with your spouse?": the most the two yes answers (1 each) may add up to, 1, since one who lived alone throughout the year did not live with a spouse. The form prints no such figure; it is the 1 that the rule above needs. A count, so there is no rounding.
+# Solidarity tax credit (Revenu Quebec TP-1.D.D-V (2025-12), Schedule D), line 12 "Did you live alone in a dwelling throughout 2025?" and line 40 "On December 31, 2025, were you living with your spouse?": the most the two yes answers (1 each) may add up to, 1, since one who lived alone throughout the year did not live with a spouse. The form prints no such figure; it is the 1 that the refusal of both answers needs. A count, so there is no rounding.
 family: ca-qc/solidarity_living_alone_or_with_spouse_maximum
 tax_year: 2025
 kind: amount
