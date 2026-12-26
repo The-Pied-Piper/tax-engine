@@ -1,0 +1,25 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2025 file; the 2026 guide is not yet published.
+# Manitoba seniors school tax rebate: who can claim it (MB479 line 52)
+# Manitoba guide 5007-PC (Form MB479), "Seniors school tax rebate", "Individuals who qualify": "You can claim this
+# rebate if all of the following conditions are met: You (or your spouse or common-law partner) were residents of
+# Manitoba at the end of the year / You (or your spouse or common-law partner) were 65 years of age or older at the end
+# of the year / ...". Count 1 is the aged 65 or older flag (1 for yes); count 2 is line 7's answer that the filer was
+# not a resident of Manitoba at the end of the year (1 for yes). The count is 0 when the filer was not 65 or older or
+# was not a resident, else 1; nothing is rounded. The filer's own age is read; a spouse's is not asked.
+family: ca-mb/seniors_school_tax_rebate_conditions
+tax_year: 2026
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: You were not 65 years of age or older at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "0"}
+  - text: You were not a resident of Manitoba at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
