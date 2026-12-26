@@ -65,6 +65,27 @@ STEPS: dict[Path, tuple[dict[str, str], list[dict[str, Any]]]] = {
             },
         ],
     ),
+    SCHEDULE_2 / "schedule_2_line_5.yaml": (
+        SCHEDULE_2_FORM,
+        [
+            {
+                "name": "core/credit_amount",
+                "unit": "ca/cad",
+                "params": {"amount": "ca/spouse_designated_tuition_maximum"},
+                "produces": {"output": "ca/spouse_designated_tuition_maximum"},
+            },
+            {
+                "name": "core/at_most",
+                "reference": "5",
+                "unit": "ca/cad",
+                "consumes": {
+                    "amount": "ca/spouse_designated_tuition",
+                    "bound": "ca/spouse_designated_tuition_maximum",
+                },
+                "produces": {"output": "ca/spouse_designated_tuition_checked"},
+            },
+        ],
+    ),
     SCHEDULE_2 / "schedule_2_line_6.yaml": (
         SCHEDULE_2_FORM,
         [
@@ -79,7 +100,7 @@ STEPS: dict[Path, tuple[dict[str, str], list[dict[str, Any]]]] = {
                         "ca/spouse_return_infirm_children_amount",
                         "ca/spouse_return_pension_income_amount_checked",
                         "ca/spouse_return_disability_amount",
-                        "ca/spouse_designated_tuition",
+                        "ca/spouse_designated_tuition_checked",
                     ]
                 },
                 "produces": {"output": "ca/spouse_transferable_amounts"},
@@ -171,15 +192,31 @@ STEPS: dict[Path, tuple[dict[str, str], list[dict[str, Any]]]] = {
         [
             {
                 "name": "core/subtract_not_below_zero",
-                "reference": "13",
                 "unit": "ca/cad",
                 "params": {"rounding": "ca/cent_rounding"},
                 "consumes": {
                     "amount": "ca/schedule_2_transferable_amounts_checked_line_6",
                     "less": "ca/spouse_adjusted_taxable_income",
                 },
+                "produces": {"output": "ca/spouse_unused_amounts"},
+            },
+            {
+                "name": "ca/yes_or_no_count",
+                "consumes": {"count": "ca/spouse_not_separated_90_days"},
+                "blank": {"count": "1"},
+                "produces": {"output": "ca/spouse_not_separated_90_days_checked"},
+            },
+            {
+                "name": "core/times_count",
+                "reference": "13",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca/cent_rounding"},
+                "consumes": {
+                    "amount": "ca/spouse_unused_amounts",
+                    "count": "ca/spouse_not_separated_90_days_checked",
+                },
                 "produces": {"output": "ca/schedule_2_amounts_transferred_line_13"},
-            }
+            },
         ],
     ),
     T1 / "t1_tax_and_credits_line_105.yaml": (
@@ -208,6 +245,7 @@ INPUTS = [
     ("ca/spouse_return_basic_personal_amount", "ca/cad", False, None, True),
     ("ca/spouse_return_line_96", "ca/cad", False, None, True),
     ("ca/spouse_return_federal_tuition_amount", "ca/cad", False, None, True),
+    ("ca/spouse_not_separated_90_days", None, False, None, None),
 ]
 
 
@@ -227,7 +265,7 @@ def test_the_inputs_are_optional_cent_figures_defaulting_as_the_form_needs() -> 
 
     assert loaded["form"] == SCHEDULE_2_FORM
     assert [
-        (i["name"], i["unit"], i["required"], i["default"], i.get("whole_cents"))
+        (i["name"], i.get("unit"), i["required"], i["default"], i.get("whole_cents"))
         for i in loaded["inputs"]
     ] == INPUTS
 

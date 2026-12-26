@@ -42,6 +42,8 @@ EXCEPTIONS: dict[str, str | None] = {
     "ca/partner_birth_year_not_too_early": None,
     "ca/partner_age_65_or_older": None,
     "ca/schedule_2_partner_age_65_or_older": None,
+    "ca/spouse_not_separated_90_days": None,
+    "ca/spouse_not_separated_90_days_checked": None,
     "ca/age_65_or_older": None,
     "ca/age_19_or_older": None,
     "ca/cwb_age_19_or_older": None,

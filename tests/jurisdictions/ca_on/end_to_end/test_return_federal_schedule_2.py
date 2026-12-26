@@ -165,6 +165,37 @@ def test_a_partner_born_in_1960_with_no_income_takes_14_5_percent_of_the_age_amo
     assert without - _t1(result).get(kinds.kind("ca/total_payable")).value == D("1309.06")
 
 
+@pytest.mark.parametrize(("answer", "line_13"), [(None, "2786.35"), (1, "2786.35"), (0, "0.00")])
+def test_a_filer_separated_for_90_days_or_more_gets_no_transfer(
+    answer: int | None, line_13: str
+) -> None:
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    given += [Artifact(kinds.kind(f"ca/{name}"), D(value)) for name, value in LOW.items()]
+    given.append(Artifact(PARTNER_BIRTH_YEAR, 1950))
+    if answer is not None:
+        given.append(Artifact(kinds.kind("ca/spouse_not_separated_90_days"), answer))
+    result = build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
+
+    (sheet,) = result["ca/schedule_2"]
+    assert sheet.get(SCHEDULE_2_AMOUNTS_TRANSFERRED_LINE_13).value == D(line_13)
+
+
+def test_an_answer_above_one_to_the_separation_question_is_refused() -> None:
+    kinds = artifact_kinds()
+    given: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(kinds.kind("ca/spouse_not_separated_90_days"), 2),
+    ]
+    with pytest.raises(InputAboveBoundError):
+        build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
+
+
+def test_a_tuition_amount_above_the_printed_maximum_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError):
+        _s2({**LOW, "spouse_designated_tuition": "5000.01"})
+
+
 def test_a_pension_income_amount_above_the_printed_maximum_is_refused() -> None:
     with pytest.raises(InputAboveBoundError):
         _s2({**LOW, "spouse_return_pension_income_amount": "2000.01"})

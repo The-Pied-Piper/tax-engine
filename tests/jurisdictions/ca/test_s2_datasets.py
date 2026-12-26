@@ -3,8 +3,9 @@
 Line 7: "Enter the amount from line 26000 of their return on line 7 if it is $57,375 or less. If it
 is more than $57,375, enter the result of the following calculation: amount from line 76 of their
 return divided by 14.5%". 2026 takes the first federal bracket (58,523 at 14%) from T4127 (Jan
-2026) until the 2026 schedule is published. Line 3: "(maximum $2,000)"; the 2026 maximum is the
-2025 one carried forward. Each rounds half-up to the cent, the project's choice.
+2026) until the 2026 schedule is published. Line 3: "(maximum $2,000)"; Note 2 on line 5: the
+maximum tuition amount is $5,000. The 2026 maximums are the 2025 ones carried forward. Each rounds
+half-up to the cent, the project's choice.
 """
 
 from __future__ import annotations
@@ -60,6 +61,14 @@ def test_the_pension_income_amount_maximum_is_2000(year: int) -> None:
     data = SOURCE.get(PENSION_MAXIMUM, year, CREDIT)
 
     assert data.values == Credit(amount=D("2000"))
+    assert data.rounding == CENT
+
+
+@pytest.mark.parametrize("year", [2025, 2026])
+def test_the_designated_tuition_maximum_is_5000(year: int) -> None:
+    data = SOURCE.get("ca/spouse_designated_tuition_maximum", year, CREDIT)
+
+    assert data.values == Credit(amount=D("5000"))
     assert data.rounding == CENT
 
 

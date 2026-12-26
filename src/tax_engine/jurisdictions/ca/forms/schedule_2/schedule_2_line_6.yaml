@@ -1,7 +1,7 @@
 # Schedule 2 (2025) line 6. Schedule 2 (CRA 5000-s2-25e): "Line 6: Add lines 1 to 5." One core/sum in
 # line order: line 1 (age amount), line 2 (Canada caregiver amount for infirm children), line 3 (the
 # pension income amount after its maximum check), line 4 (disability amount) and line 5 (tuition
-# amount). Each input is read as 0 when left out, so the sum is too. The second step is not a line of
+# amount after its maximum check). Each input is read as 0 when left out, so the sum is too. The second step is not a line of
 # the form, so it has no reference: line 7 reads their line 26000 and line 76 of their return, and
 # with both left out reads 0, which would make the whole of line 6 transferable, so line 6 above 0
 # with both left out is refused (asking for their line 26000) and the sum passes on unchanged
@@ -21,7 +21,7 @@ capabilities:
         - ca/spouse_return_infirm_children_amount
         - ca/spouse_return_pension_income_amount_checked
         - ca/spouse_return_disability_amount
-        - ca/spouse_designated_tuition
+        - ca/spouse_designated_tuition_checked
     produces:
       output: ca/spouse_transferable_amounts
   - name: ca/amount_needing_a_figure

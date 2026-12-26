@@ -4,10 +4,8 @@
 # theirs; line 1 counts their age amount only when they were born in 1960 or earlier, read from their
 # year of birth (`ca/t1_lines_copied_by_provinces.partner_age_65_or_older`). Export: line 13, which
 # says "Enter this amount on line 32600 of your return" (`ca/schedule_2_amounts_transferred_line_13`),
-# read by T1 line 105 and line 32600. The form needs nothing from the filer's own return. The form
-# tells a filer separated for 90 days or more including December 31 that no unused amount can be
-# transferred; the filer then gives no figures of their spouse or common-law partner, as for
-# Schedule ON(S2).
+# read by T1 line 105 and line 32600. The form needs nothing from the filer's own return. Its sentence
+# on a filer separated for 90 days or more including December 31 is line 13's second and third steps.
 form:
   name: ca/schedule_2
   title: "Schedule 2: Federal Amounts Transferred from your Spouse or Common-Law Partner"
