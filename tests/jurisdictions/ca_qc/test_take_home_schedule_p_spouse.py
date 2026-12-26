@@ -150,7 +150,9 @@ def test_a_spouse_answer_above_1_is_refused() -> None:
 
 def test_a_line_86_above_line_85_is_refused_because_a_credit_cannot_be_negative() -> None:
     kinds = artifact_kinds()
-    with pytest.raises(CapabilityContractError, match="cannot be negative"):
+    with pytest.raises(
+        CapabilityContractError, match="cannot be negative .*line 89 is work premium less line 86"
+    ):
         build_tax_computation().compute(
             TaxCalculationRequest(
                 JurisdictionCode("CA-QC"),
