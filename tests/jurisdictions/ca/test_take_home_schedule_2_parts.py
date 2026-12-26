@@ -270,7 +270,7 @@ def test_the_inputs_are_optional_cent_figures_defaulting_as_the_form_needs() -> 
     ] == INPUTS
 
 
-def test_the_schedule_is_required_and_exports_line_13() -> None:
+def test_the_schedule_is_required_and_exports_line_13_and_the_separation_answer() -> None:
     form = yaml.safe_load((SCHEDULE_2 / "schedule_2.yaml").read_text(encoding="utf-8"))
 
     assert form["form"]["exports"] == [
