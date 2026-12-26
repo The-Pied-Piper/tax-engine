@@ -68,6 +68,8 @@ from tax_engine.jurisdictions.ca.catalog import (
     FEDERAL_TAX_TAXABLE_INCOME_LINE_70,
     INFIRM_CHILDREN_AMOUNT,
     MEDICAL_CLAIM,
+    PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY,
+    PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED,
     MEDICAL_EXPENSES,
     MEDICAL_EXPENSES_OVER_THRESHOLD,
     MEDICAL_NET_INCOME_SHARE,
@@ -539,6 +541,32 @@ def test_the_eligible_dependant_claim_allowed_counts_are_registered_non_negative
         assert non_negative(kind) is True, identifier
         assert identifier in COUNTS
     assert ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED is not ELIGIBLE_DEPENDANT_CLAIM_ALLOWED
+
+
+def test_the_partner_lived_with_counts_are_registered_non_negative_int_counts(
+    registry: ArtifactRegistry,
+) -> None:
+    # Schedule 5 line 30400 "you were not living with them, supporting them, or being supported by
+    # them": the optional answer, and its checked count, which refuses a 2 (an input error, not
+    # capped).
+    for identifier, kind in (
+        (
+            "ca/partner_lived_with_supported_or_supported_by",
+            PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY,
+        ),
+        (
+            "ca/partner_lived_with_supported_or_supported_by_checked",
+            PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED,
+        ),
+    ):
+        assert registry.get(identifier) is kind
+        assert kind.value_type is int, identifier
+        assert non_negative(kind) is True, identifier
+        assert identifier in COUNTS
+    assert (
+        PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED
+        is not PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY
+    )
 
 
 def test_the_caregiver_without_its_base_counts_are_registered_non_negative_int_counts(
