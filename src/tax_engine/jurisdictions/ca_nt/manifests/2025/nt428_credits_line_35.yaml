@@ -1,0 +1,16 @@
+# Form NT428 (CRA 5012-C) line 35 and line 58640: "Line 35 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule NT(S2))". Schedule NT(S2) line 12 says to enter its
+# amount on line 58640 of Form NT428, so the one step is core/record_total over the schedule's line 12
+# export (same as nt428_credits_line_32.yaml). A caller with no spouse figures has line 12 of 0, so line 35 is
+# 0. Line 36 adds it.
+form:
+  name: ca-nt/nt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "35"
+    unit: ca/cad
+    consumes:
+      records: ca-nt/nt428_s2.nt428_s2_amounts_transferred_line_12
+    produces:
+      output: ca-nt/nt428_amounts_transferred_from_spouse_or_partner_line_35

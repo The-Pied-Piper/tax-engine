@@ -308,15 +308,156 @@ NT428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_LINE_35 = AmountKind.declare(
     CATALOG, "nt428_amounts_transferred_from_spouse_or_partner_line_35", non_negative=True
 )
 """Amounts transferred from your spouse or common-law partner, NT428 line 35 and line 58640
-"(attach Schedule NT(S2))": the amount as the filer gives it, an optional input; a blank input
-is read as blank."""
+"(attach Schedule NT(S2))": a record total of Schedule NT(S2) line 12, 0 when no spouse figures are
+given."""
+
+NT428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "nt428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule NT(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+NT428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "nt428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule NT(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form NT428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+NT428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "nt428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule NT(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form NT428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+NT428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "nt428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule NT(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form NT428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+NT428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "nt428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule NT(S2) line 2 "(maximum $1,000)": the printed maximum, from the
+`ca-nt/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+NT428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "nt428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule NT(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form NT428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+NT428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "nt428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule NT(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form NT428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+NT428_S2_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "nt428_s2_tuition_amount_line_4", non_negative=True
+)
+"""Schedule NT(S2) line 4 and line 59090 "Enter the territorial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition and education amounts, an input read as 0 when left
+out."""
+
+NT428_S2_TRANSFERABLE_AMOUNTS_LINE_5 = AmountKind.declare(
+    CATALOG, "nt428_s2_transferable_amounts_line_5", non_negative=True
+)
+"""Schedule NT(S2) line 5 "Add lines 1 to 4.": the spouse's age amount, pension income amount (after
+its maximum check), disability amount and tuition and education amounts."""
+
+NT428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_5 = AmountKind.declare(
+    CATALOG, "nt428_s2_transferable_amounts_checked_line_5", non_negative=True
+)
+"""Schedule NT(S2) line 5, passed on unchanged once their line 26000 or their Form NT428 line 8 is
+given: line 5 above 0 with both left out is refused. Not a line of the form."""
+
+NT428_S2_SPOUSE_TAXABLE_INCOME_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "nt428_s2_spouse_taxable_income_line_6_input", non_negative=True
+)
+"""Schedule NT(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$51,964 or less": their taxable income, an input read as blank when left out."""
+
+NT428_S2_SPOUSE_TAX_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "nt428_s2_spouse_tax_line_6_input", non_negative=True
+)
+"""Schedule NT(S2) line 6 "Amount from line 8 of their Form NT428 divided by 5.9%": their line 8,
+an input read as blank when left out."""
+
+NT428_S2_SPOUSE_INCOME_LINE_6 = AmountKind.declare(
+    CATALOG, "nt428_s2_spouse_income_line_6", non_negative=True
+)
+"""Schedule NT(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$51,964 or less. If it is more than $51,964, enter the result of the following calculation: Amount
+from line 8 of their Form NT428 divided by 5.9%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+NT428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "nt428_s2_line_7_input", non_negative=True)
+"""Schedule NT(S2) line 7 "Amount from line 58040 of their Form NT428": an input read as blank when
+left out."""
+
+NT428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "nt428_s2_line_8_input", non_negative=True)
+"""Schedule NT(S2) line 8 "Amount from line 23 of their Form NT428": an input read as blank when
+left out."""
+
+NT428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "nt428_s2_line_9_input", non_negative=True)
+"""Schedule NT(S2) line 9 "Amount from line 58560 of their Form NT428": an input read as blank when
+left out."""
+
+NT428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "nt428_s2_line_7_checked", non_negative=True)
+"""Schedule NT(S2) line 7, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NT428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "nt428_s2_line_8_checked", non_negative=True)
+"""Schedule NT(S2) line 8, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NT428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "nt428_s2_line_9_checked", non_negative=True)
+"""Schedule NT(S2) line 9, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+NT428_S2_DEDUCTIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "nt428_s2_deductions_line_10", non_negative=True
+)
+"""Schedule NT(S2) line 10 "Add lines 7 to 9.": the sum of lines 7, 8 and 9."""
+
+NT428_S2_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "nt428_s2_adjusted_income_line_11", non_negative=True
+)
+"""Schedule NT(S2) line 11 and line 59120 "Line 6 minus line 10 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+NT428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "nt428_s2_unused_amounts", non_negative=True)
+"""Schedule NT(S2) line 12 "Line 5 minus line 11 (if negative, enter "0")": line 5 less line 11, not
+below zero, before the separation rule. Not a line of the form."""
+
+NT428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "nt428_s2_not_separated_90_days", non_negative=True
+)
+"""Schedule NT(S2) "You can claim these amounts if you are eligible to claim the equivalent federal
+amounts on your federal Schedule 2": the federal schedule's checked answer on separation for 90 days
+or more including December 31, 1 when not separated and 0 when separated, which line 12 is counted
+by. Not a line of the form."""
+
+NT428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "nt428_s2_amounts_transferred_line_12", non_negative=True
+)
+"""Schedule NT(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
+58640 of your Form NT428": the amounts transferred from the spouse, not below zero; the form's
+export, read by NT428 line 35."""
 
 NT428_CREDITS_SUBTOTAL_LINE_36 = AmountKind.declare(
     CATALOG, "nt428_credits_subtotal_line_36", non_negative=True
 )
 """Northwest Territories credits subtotal, NT428 line 36 "Line 36: Add lines 31 to
-35. = ^": line 31 plus the student loan interest and the optional lines 33 to 35 read as 0 when
-blank."""
+35. = ^": line 31 plus the student loan interest, the optional lines 33 and 34 read as 0 when
+blank, and line 35 (the amounts transferred from a spouse)."""
 
 NT428_MEDICAL_EXPENSES_LINE_37 = AmountKind.declare(
     CATALOG, "nt428_medical_expenses_line_37", non_negative=True
