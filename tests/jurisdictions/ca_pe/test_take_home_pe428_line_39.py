@@ -1,8 +1,9 @@
 """PE428 (2025) line 39, add lines 34 to 38, from the salary alone, real parts.
 
 Form text (Form PE428, CRA 5002-c-25e.txt): "Line 39: Add lines 34 to 38. = ^". Line 35 is the
-student loan interest read from the return (0.00 for a salary-only filer) and lines 36 to 38 are
-optional lines left blank, read as 0, so line 39 equals line 34 (15,794.75 at $20,000, 16,453.75
+student loan interest read from the return (0.00 for a salary-only filer) and lines 36 and 37 are
+optional lines left blank, read as 0, and line 38 is the amounts transferred from a spouse (0 with
+no schedule figures), so line 39 equals line 34 (15,794.75 at $20,000, 16,453.75
 at $30,000, 19,019.23 at $70,000). With a student loan interest of 100.10 on the return and lines
 36 to 38 given as 200.20, 300.30 and 400.40 at $20,000 the sum is 15,794.75 + 1,001.00 =
 16,795.75. The form prints no label for line 39, so the step has no title.
@@ -50,7 +51,7 @@ CASES = [
             "ca/student_loan_interest": "100.10",
             "ca-pe/pe428_tuition_and_education_amounts_line_36": "200.20",
             "ca-pe/pe428_tuition_transferred_from_child_or_grandchild_line_37": "300.30",
-            "ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38": "400.40",
+            "ca-pe/pe428_s2_amounts_transferred_line_12": "400.40",
         },
         {
             "ca-pe/pe428_student_loan_interest_line_35": "100.10",
@@ -96,7 +97,7 @@ def test_the_trace_is_one_sum_with_the_blank_parts_read_as_0(
         ("ca-pe/pe428_student_loan_interest_line_35", D("0.00")),
         ("ca-pe/pe428_tuition_and_education_amounts_line_36", D("0")),
         ("ca-pe/pe428_tuition_transferred_from_child_or_grandchild_line_37", D("0")),
-        ("ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38", D("0")),
+        ("ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38", D("0.00")),
     ]
     assert line.total == D("15794.75")
 
@@ -128,7 +129,6 @@ def test_the_part_is_the_steps_the_form_prints() -> None:
             "blank": {
                 "ca-pe/pe428_tuition_and_education_amounts_line_36": "0",
                 "ca-pe/pe428_tuition_transferred_from_child_or_grandchild_line_37": "0",
-                "ca-pe/pe428_amounts_transferred_from_spouse_or_partner_line_38": "0",
             },
             "produces": {"output": "ca-pe/pe428_credits_subtotal_line_39"},
         }
