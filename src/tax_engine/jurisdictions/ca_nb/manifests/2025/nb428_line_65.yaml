@@ -2,7 +2,7 @@
 # 64 is an optional input a salary-only caller leaves out, so the blank rule below reads it as 0.
 # The form prints no title for the line, so the step is untitled.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/sum
     reference: "65"

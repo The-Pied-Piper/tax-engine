@@ -1,0 +1,16 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 3: "Line 3: Line 1 plus line 2 Total available tuition and
+# education amounts =".
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/sum
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/cent_rounding
+    consumes:
+      parts:
+        - ca-nb/nb_s11_unused_amounts_line_1
+        - ca-nb/nb_s11_federal_tuition_line_2
+    produces:
+      output: ca-nb/nb_s11_total_available_line_3

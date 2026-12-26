@@ -17,6 +17,14 @@ def test_the_part_declares_the_form_line() -> None:
     assert part["form"] == {"name": "ca/schedule_5"}
     assert part["capabilities"] == [
         {
+            "name": "core/sum_not_below_zero",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca/cent_rounding"},
+            "consumes": {"parts": ["ca/spouse_net_income_line_4_if_spouse"]},
+            "blank": {"ca/spouse_net_income_line_4_if_spouse": "pass_on"},
+            "produces": {"output": "ca/spouse_net_income_line_4_if_spouse_not_below_zero"},
+        },
+        {
             "name": "core/subtract_not_below_zero",
             "title": "Spouse or common-law partner amount",
             "reference": "5",
@@ -24,7 +32,7 @@ def test_the_part_declares_the_form_line() -> None:
             "params": {"rounding": "ca/cent_rounding"},
             "consumes": {
                 "amount": "ca/spouse_amount_line_3",
-                "less": "ca/spouse_net_income_line_4_if_spouse",
+                "less": "ca/spouse_net_income_line_4_if_spouse_not_below_zero",
             },
             "blank": {"less": "pass_on"},
             "produces": {"output": "ca/spouse_amount_line_30300"},

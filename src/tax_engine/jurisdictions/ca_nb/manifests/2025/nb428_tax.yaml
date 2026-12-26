@@ -1,0 +1,20 @@
+# Form NB428 New Brunswick Tax 2025 (CRA 5004-C), lines 34 to 97, the second part of the form. The form
+# is split in two with the same title (Umar, 2026-11-20, split forms share a title) so Schedule
+# NB(S11) can sit between the parts: S11 reads lines 8 and 33 of the first part (`ca-nb/nb428`,
+# lines 1 to 33) and line 35 of this part reads S11. Lines of the first part are read here as record
+# lists (line 33 by line 38, line 8 by line 54, line 12 by line 72). Exports: line 83, the adjusted
+# family income over the base amount, line 86, the low-income tax reduction, and line 97, the New
+# Brunswick tax, which line 97 says to enter on line 42800 of the return; the return reads them for
+# the marginal tax rate. The form supplies line 97 as `ca/provincial_tax.amount`, the name the
+# federal T1 reads.
+form:
+  name: ca-nb/nb428_tax
+  title: "Form NB428: New Brunswick Tax and Credits"
+  required: true
+  exports:
+    - ca-nb/nb428_line_83
+    - ca-nb/nb428_line_86
+    - ca-nb/nb428_new_brunswick_tax_line_97
+  supplies:
+    ca/provincial_tax.amount: ca-nb/nb428_new_brunswick_tax_line_97
+capabilities: []
