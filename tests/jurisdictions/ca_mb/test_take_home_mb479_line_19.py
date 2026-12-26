@@ -145,6 +145,8 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_9_inputs.yaml"
     yield MB_PARTS / "mb479_line_9.yaml"
     yield MB_PARTS / "mb479_line_12_inputs.yaml"
+    yield MB_PARTS / "mb479_line_10.yaml"
+    yield MB_PARTS / "mb479_line_11.yaml"
     yield MB_PARTS / "mb479_line_12.yaml"
     for n in ("14", "15", "16"):
         for suffix in ("_inputs", "_amount", ""):
