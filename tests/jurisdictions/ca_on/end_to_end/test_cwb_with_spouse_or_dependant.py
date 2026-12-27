@@ -209,6 +209,21 @@ def test_a_partner_who_fails_a_printed_condition_takes_the_no_spouse_figures(
 
 
 @pytest.mark.parametrize(
+    "condition",
+    ["ca/cwb_dependant_eligible_for_cwb", "ca/cwb_dependant_not_living_with_you_on_december_31"],
+)
+def test_a_dependant_who_fails_a_printed_condition_takes_the_no_dependant_figures(
+    condition: str,
+) -> None:
+    sheet = _sheet("CA-ON", 2025, "20000", 0, 1, None, None, None, condition)
+    line_21, line_24, line_26 = FIGURES[("CA-ON", 2025)][0]
+
+    assert sheet.get(CWB_MAXIMUM).value == line_21
+    assert sheet.get(CWB_REDUCTION_THRESHOLD).value == line_24
+    assert sheet.get(CWB_REDUCTION_RATE_LINE_26).value == line_26
+
+
+@pytest.mark.parametrize(
     ("died_on_or_before_june_30", "separate_and_apart", "parent", "benefit"),
     [
         (None, None, None, True),

@@ -30,6 +30,8 @@ PARTS = (
     *form_part_names("t1_lines_copied_by_provinces"),
     "schedule_6_line_38100_inputs.yaml",
     "schedule_6_line_38100.yaml",
+    "schedule_6_eligible_dependant_conditions_inputs.yaml",
+    "schedule_6_eligible_dependant_conditions.yaml",
     "schedule_6_eligible_dependant.yaml",
     "schedule_6_filer_conditions_inputs.yaml",
     "schedule_6_filer_conditions.yaml",
