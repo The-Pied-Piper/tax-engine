@@ -6,7 +6,7 @@
 # figure is ever blank. The form prints no title for the line. The output is exported until the
 # lines that follow read it.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "87"

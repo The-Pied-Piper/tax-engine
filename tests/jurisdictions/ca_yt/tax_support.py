@@ -88,7 +88,7 @@ CREDIT_PARTS = (
     "yt428_credits_line_30.yaml",
     "yt428_credits_line_31_input.yaml",
     "yt428_credits_line_32_input.yaml",
-    "yt428_credits_line_33_input.yaml",
+    "yt428_credits_line_33.yaml",
     "yt428_credits_line_34.yaml",
     "yt428_credits_line_35.yaml",
     "yt428_credits_line_36.yaml",

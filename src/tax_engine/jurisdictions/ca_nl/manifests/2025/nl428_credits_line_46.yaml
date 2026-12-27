@@ -1,0 +1,16 @@
+# Form NL428 (CRA 5001-C) line 46 and line 58640: "Line 46 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule NL(S2))". Schedule NL(S2) (CRA 5001-S2) line 12 says to
+# enter its amount on line 58640 of Form NL428, so the one step is core/record_total over the schedule's
+# line 12 export (same as nl428_credits_line_43.yaml). A caller with no spouse figures has line 12 of 0,
+# so line 46 is 0. Line 47 adds it.
+form:
+  name: ca-nl/nl428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "46"
+    unit: ca/cad
+    consumes:
+      records: ca-nl/nl428_s2.nl428_s2_amounts_transferred_line_12
+    produces:
+      output: ca-nl/nl428_amounts_transferred_from_your_spouse_or_common_law_partner_line_46

@@ -1,0 +1,16 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 14: "Line 14: Amount from line 2 of the previous page (maximum $5,000)".
+# Line 2 can be more than the maximum (it is the federal tuition amount), so the maximum, a dataset figure taken as
+# printed, holds the line down, as NB428 line 80 holds its sum to its maximum; it is not refused.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/capped_amount
+    title: "Your tuition amount from line 2, up to the maximum"
+    reference: "14"
+    unit: ca/cad
+    params:
+      cap: ca-nb/unused_tuition_transfer_maximum
+    consumes:
+      base: ca-nb/nb_s11_federal_tuition_line_2
+    produces:
+      output: ca-nb/nb_s11_transferable_maximum_line_14

@@ -3,7 +3,9 @@
 # one, so a line ticket adds only its own part file; the federal forms are imported by name below,
 # their parts in the `ca` package (`ca/forms/<name>/`).
 #
-# New Brunswick builds Form NB428 (CRA 5004-C). No New Brunswick NB479, T1 edition or Schedule 6
+# New Brunswick builds Form NB428 (CRA 5004-C) and Schedule NB(S2) (5004-S2), the partner's unused
+# amounts, as `ca-nb/nb428_s2`, read by NB428 line 37, and Schedule NB(S11) (5004-S11), the tuition and
+# education amounts, as `ca-nb/nb_s11`, read by NB428 line 35. No New Brunswick NB479, T1 edition or Schedule 6
 # was found (the 5004-tc, 5004-r and 5004-s6 text files are 404 on CRA, tried 2026-11-26), so the
 # federal forms apply unchanged. Schedule 8 and T2204 carry the standard federal CPP and EI (no
 # QPP). NB428 line 97 supplies `ca/provincial_tax.amount`, so the T1 forms are imported below with

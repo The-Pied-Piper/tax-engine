@@ -14,10 +14,10 @@
 # single filer, and they are deferred.
 #
 # Form NL479 is not built: its only credits (physical activity, and research and development) are
-# claims that need receipts or Form T1129. Schedules NL(S2) and NL(S11) are not built: they feed
-# NL428 line 46 (amounts transferred from a spouse or common-law partner) and line 44 (tuition and
-# education amounts), which for this take-home scope (salary only, optional inputs left blank) are
-# optional inputs read as 0.
+# claims that need receipts or Form T1129. Schedule NL(S11) is not built: it feeds NL428 line 44
+# (tuition and education amounts), which for this take-home scope (salary only, optional inputs left
+# blank) is an optional input read as 0. Schedule NL(S2), the partner's unused amounts, is built as
+# `ca-nl/nl428_s2` and read by NL428 line 46.
 #
 # The default form's export is T1 line 167, refund or balance owing (positive is owing, negative
 # is a refund). Newfoundland and Labrador uses the standard federal CPP and EI (no QPP), so Schedule

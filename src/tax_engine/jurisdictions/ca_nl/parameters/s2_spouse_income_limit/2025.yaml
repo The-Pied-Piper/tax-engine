@@ -1,0 +1,10 @@
+# Income threshold and rate for the spouse's taxable income on Schedule NL(S2) line 6, 2025 tax year (CRA 5001-S2): "Enter the amount from line 26000 of their return on line 6 if it is $44,192 or less. If it is more than $44,192, enter the result of the following calculation: Amount from line 8 or 15, whichever applies, of their Form NL428 divided by 8.7% =". At or below the threshold line 6 is their taxable income; above it, their Form NL428 line 8 divided by the rate.
+# Line 6 is a dollars-and-cents box, so the result rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nl/s2_spouse_income_limit
+tax_year: 2025
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+threshold: "44192"
+rate: "0.087"

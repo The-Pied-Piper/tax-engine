@@ -3,7 +3,7 @@
 # Line 94 is an optional input a salary-only caller leaves out, read as blank and then as 0 by the
 # blank rule. The form prints no title for the line, so the step is untitled. Line 97 reads the output.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/subtract_not_below_zero
     reference: "95"

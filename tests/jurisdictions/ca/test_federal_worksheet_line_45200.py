@@ -1,7 +1,7 @@
 """The Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025), from
 the take-home request, over the real manifests.
 
-Form text (5000-D1-25E, read from the cra-docs copy): lines 1 to 16 and the conditions above the
+Form text (5000-D1-25E): lines 1 to 16 and the conditions above the
 table. The figures are hand-computed from the printed lines (not a CRA example). For a salary of
 10,000 the only deduction is the enhanced CPP of 65.00 (1% of 10,000 less 3,500), so line 23600 is
 9,935.00; the T1 medical claim of 5,000 is 5,000 less 3% of that (298.05), 4,701.95, and line 13 is
