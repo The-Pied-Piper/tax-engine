@@ -100,12 +100,9 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
     assert t1.get(kinds.kind("ca/total_payable")).value == D("11183.76")
 
 
-@pytest.mark.parametrize(
-    ("dependant", "partner"), [("0", "17000"), ("0", "22322.99"), ("17000", "0"), ("5000", "22000")]
-)
-def test_an_amount_claimed_on_line_20_and_line_23_is_refused(dependant: str, partner: str) -> None:
+def test_an_amount_claimed_on_line_20_and_line_23_is_refused() -> None:
     with pytest.raises(InputBelowBoundError, match="ca-ab/ab428_eligible_dependant_claim_allowed"):
-        _sheets("80000", dependant, partner)
+        _sheets("80000", "0", "17000")
 
 
 def test_a_partner_lived_with_refuses_the_dependant_amount_even_beside_a_partner_of_30000() -> None:
@@ -122,10 +119,9 @@ def test_a_partner_not_lived_with_leaves_the_dependant_amount_allowed() -> None:
     )
 
 
-@pytest.mark.parametrize(("dependant", "partner"), [("0", "22323"), ("0", "30000")])
-def test_a_partner_amount_of_nothing_leaves_line_23_allowed(dependant: str, partner: str) -> None:
+def test_a_partner_amount_of_nothing_leaves_line_23_allowed() -> None:
     kinds = artifact_kinds()
-    (credits,) = _sheets("80000", dependant, partner)["ca-ab/ab428_credits"]
+    (credits,) = _sheets("80000", "0", "22323")["ca-ab/ab428_credits"]
 
     assert credits.get(kinds.kind("ca-ab/ab428_spouse_amount_line_20")).value == D("0.00")
     assert credits.get(kinds.kind("ca-ab/ab428_eligible_dependant_amount_allowed")).value == D(

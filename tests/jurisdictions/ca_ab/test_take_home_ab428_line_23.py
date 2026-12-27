@@ -15,11 +15,13 @@ from __future__ import annotations
 
 from decimal import Decimal
 from textwrap import dedent
+from typing import Any
 
 import pytest
 
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_ab.catalog import AB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23
@@ -38,9 +40,13 @@ PARTS = (
         "t1_lines_copied_by_provinces",
         "schedule_9",
     ),
+    "ab428_line_18.yaml",
+    "ab428_line_19.yaml",
+    "ab428_line_20.yaml",
     "ab428_line_21.yaml",
     "ab428_line_22.yaml",
     "ab428_line_23.yaml",
+    "ab428_line_23_claim_check.yaml",
 )
 
 HEADER = dedent("""\
@@ -56,12 +62,21 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-ab/ab428_eligible_dependant_amount_line_23
-        - ca-ab/ab428_eligible_dependant_amount_claimed
+        - ca-ab/ab428_eligible_dependant_amount_allowed
+        - ca-ab/ab428_spouse_amount_claimed
     """)
 
 
-def line_23(take_home_service: TakeHomeService, dependant: str | None) -> Decimal | None:
-    given = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+def line_23(
+    take_home_service: TakeHomeService, dependant: str | None, partner: str | None = None
+) -> Decimal | None:
+    given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
+    if partner is not None:
+        kinds = artifact_kinds()
+        given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)))
+        given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
+        # A filer who had a partner claims the dependant only if not living with them.
+        given.append(Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), 0))
     if dependant is not None:
         given.append(
             Artifact(artifact_kinds().kind("ca/eligible_dependant_net_income_line_4"), D(dependant))
@@ -94,3 +109,23 @@ def test_line_23_is_blank_when_no_dependant_net_income_is_given(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_23(take_home_service, None) is None
+
+
+@pytest.mark.parametrize("partner", ["17000", "22322.99", "-100"])
+def test_line_23_beside_a_line_20_amount_is_refused(
+    take_home_service: TakeHomeService, partner: str
+) -> None:
+    with pytest.raises(InputBelowBoundError, match="ab428_eligible_dependant_claim_allowed"):
+        line_23(take_home_service, "17000", partner=partner)
+
+
+def test_line_23_of_nothing_beside_a_line_20_amount_is_allowed(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert line_23(take_home_service, "22323", partner="17000") == D("0.00")
+
+
+def test_the_partner_base_is_where_line_20_stops_blocking_line_23(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert line_23(take_home_service, "10000", partner="22323") == D("12323.00")
