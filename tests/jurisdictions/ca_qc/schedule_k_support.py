@@ -98,7 +98,7 @@ def partner(
             answers.append(
                 (
                     cast(AmountKind, kinds.kind("ca-qc/spouse_net_income_line_275")),
-                    str(max(D(net_income), D(0))),
+                    net_income,
                 )
             )
     return tuple(answers)

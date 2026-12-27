@@ -111,9 +111,7 @@ def test_family_income_is_line_275_plus_the_partner_net_income_when_had_a_spouse
     if partner is not None:
         starting.append(Artifact(artifact_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
         starting.append(
-            Artifact(
-                artifact_kinds().kind("ca-qc/spouse_net_income_line_275"), max(D(partner), D(0))
-            )
+            Artifact(artifact_kinds().kind("ca-qc/spouse_net_income_line_275"), D(partner))
         )
 
     (sheet,) = service.compute(

@@ -3511,7 +3511,8 @@ SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)",
 before the spouse answer is counted: the spouse's line 275 Schedule B owns
-(`ca-qc/spouse_line_275`), never below 0. Not a line of the form."""
+(`ca-qc/spouse_line_275`), signed as typed (the next step reads a negative figure as 0). Not a line
+of the form."""
 
 SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
@@ -4905,7 +4906,7 @@ SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
 )
 """Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
 return" (if you had a spouse): the spouse's line 275 Schedule B owns (`ca-qc/spouse_line_275`).
-The next step floors it at 0, which it already is."""
+The input is signed as typed, so the next step reads a negative figure as 0."""
 
 SOLIDARITY_SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
     CATALOG, "solidarity_spouse_net_income_line_275", non_negative=True
