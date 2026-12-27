@@ -8,7 +8,8 @@ claim an amount on line 77."
 Hand-computed: a dependant net income of 5,000 leaves line 16 at 8,687.00, so line 79 is 350.00;
 13,687 or more leaves line 16 at 0.00, so line 79 is 0.00; no dependant net income is no claim,
 0.00. A partner on December 31 claims line 77, so line 79 is 0.00 whatever the dependant claim, even
-with a high partner income (which Schedule 5 does not refuse).
+with a high partner income (Schedule 5 refuses the dependant claim beside a partner the filer lived
+with, supported or was supported by, so this case is a partner the filer did not).
 """
 
 from __future__ import annotations
@@ -29,8 +30,11 @@ LINE = "ca-pe/pe428_reduction_for_eligible_dependant_line_79"
 COUNT = "ca-pe/pe428_reduction_for_eligible_dependant_claimed"
 CLAIM = "ca-pe/pe428_reduction_for_eligible_dependant_claim"
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
-HIGH_INCOME_PARTNER = {**PARTNER, "ca/spouse_net_income_line_4": "50000"}
-HIGH_INCOME_PARTNER = {**PARTNER, "ca/spouse_net_income_line_4": "50000"}
+HIGH_INCOME_PARTNER = {
+    **PARTNER,
+    "ca/spouse_net_income_line_4": "50000",
+    "ca/partner_lived_with_supported_or_supported_by": "0",
+}
 
 
 @pytest.mark.parametrize(

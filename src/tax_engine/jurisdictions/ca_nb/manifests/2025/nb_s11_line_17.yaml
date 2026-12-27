@@ -1,15 +1,57 @@
-# Schedule NB(S11) (CRA 5004-s11-25e) back, line 17 and line 59200: "(cannot be more than the amount at line 16)".
-# The entered amount (nb_s11_line_17_input.yaml) is passed on unchanged when it is at most line 16. An amount above line
-# 16 is refused, not capped.
+# Schedule NB(S11) (CRA 5004-s11-25e) back, line 17 and line 59200: "(cannot be more than the amount at line 16)", and the Note above
+# line 11: "If your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, you cannot
+# transfer your unused provincial tuition amount to your (or your spouse's or common-law partner's) parent or grandparent." The
+# form has no line for who the designated individual is (the certificate names them) or for the spouse's claim, so each is an
+# optional 0/1 answer (nb_s11_line_17_input.yaml): steps 1 and 2 check them (a blank read as 0, above 1 refused), step 3 counts 0
+# when both are yes and 1 otherwise, and step 4 is line 16 times that count, so the most line 17 may be is 0 when the Note bars the
+# transfer. The entered amount (nb_s11_line_17_input.yaml) is passed on unchanged by step 5, line 17, when it is at most that
+# figure. An amount above it is refused, not capped. Steps 1 to 4 are not lines of the form: plain-words titles, no reference.
 form:
   name: ca-nb/nb_s11
 capabilities:
+  - name: ca/yes_or_no_count
+    title: "Transferring to a parent or grandparent"
+    consumes:
+      count: ca-nb/nb_s11_transfer_to_parent_or_grandparent_line_17
+    blank:
+      count: "0"
+    produces:
+      output: ca-nb/nb_s11_transfer_to_parent_or_grandparent_checked
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner claiming an amount for you"
+    consumes:
+      count: ca-nb/nb_s11_spouse_claims_you_line_17
+    blank:
+      count: "0"
+    produces:
+      output: ca-nb/nb_s11_spouse_claims_you_checked
+  - name: ca/count_by_conditions
+    title: "Transfer allowed, 0 when your spouse is claiming an amount for you and you transfer to a parent or grandparent"
+    params:
+      conditions: ca-nb/unused_tuition_transfer_conditions
+    consumes:
+      counts:
+        - ca-nb/nb_s11_transfer_to_parent_or_grandparent_checked
+        - ca-nb/nb_s11_spouse_claims_you_checked
+      amounts: []
+    produces:
+      output: ca-nb/nb_s11_transfer_allowed
+  - name: core/times_count
+    title: "Unused provincial tuition amount available to transfer, after the Note"
+    unit: ca/cad
+    params:
+      rounding: ca-nb/exact_rounding
+    consumes:
+      amount: ca-nb/nb_s11_available_to_transfer_line_16
+      count: ca-nb/nb_s11_transfer_allowed
+    produces:
+      output: ca-nb/nb_s11_transferable_after_note
   - name: core/at_most
     title: "Provincial tuition amount transferred"
     reference: "17"
     unit: ca/cad
     consumes:
       amount: ca-nb/nb_s11_amount_transferred_line_17
-      bound: ca-nb/nb_s11_available_to_transfer_line_16
+      bound: ca-nb/nb_s11_transferable_after_note
     produces:
       output: ca-nb/nb_s11_amount_transferred_checked_line_17

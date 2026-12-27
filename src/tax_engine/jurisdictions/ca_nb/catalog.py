@@ -343,6 +343,47 @@ NB_S11_AMOUNT_TRANSFERRED_LINE_17 = AmountKind.declare(
 individual as the Tuition and Enrolment Certificate shows it: a caller input, read as 0 when it is
 left out."""
 
+NB_S11_TRANSFER_TO_PARENT_OR_GRANDPARENT_LINE_17 = CountKind.declare(
+    CATALOG, "nb_s11_transfer_to_parent_or_grandparent_line_17", non_negative=True
+)
+"""Schedule NB(S11) back, Note: the answer, 1 for yes and 0 for no, that the amount is
+transferred to the filer's (or their spouse's or common-law partner's) parent or grandparent.
+The Tuition and Enrolment Certificate names the designated individual, so it is a caller
+input, read as 0 when left out. Not a line of the form."""
+
+NB_S11_TRANSFER_TO_PARENT_OR_GRANDPARENT_CHECKED = CountKind.declare(
+    CATALOG, "nb_s11_transfer_to_parent_or_grandparent_checked", non_negative=True
+)
+"""The answer on the transfer to a parent or grandparent, checked to be 0 or 1 (a blank read as
+0). Not a line of the form."""
+
+NB_S11_SPOUSE_CLAIMS_YOU_LINE_17 = CountKind.declare(
+    CATALOG, "nb_s11_spouse_claims_you_line_17", non_negative=True
+)
+"""Schedule NB(S11) back, Note: the answer, 1 for yes and 0 for no, that the filer's spouse or
+common-law partner is claiming an amount for them on line 58120 or line 58640 of their Form
+NB428. The engine computes one return, so it is a caller input, read as 0 when left out. Not a
+line of the form."""
+
+NB_S11_SPOUSE_CLAIMS_YOU_CHECKED = CountKind.declare(
+    CATALOG, "nb_s11_spouse_claims_you_checked", non_negative=True
+)
+"""The answer on the spouse's claim, checked to be 0 or 1 (a blank read as 0). Not a line of the
+form."""
+
+NB_S11_TRANSFER_ALLOWED = CountKind.declare(CATALOG, "nb_s11_transfer_allowed", non_negative=True)
+"""Schedule NB(S11) back, Note "If your spouse or common-law partner is claiming an amount for
+you on line 58120 or line 58640 of their Form NB428, you cannot transfer your unused
+provincial tuition amount to your (or your spouse's or common-law partner's) parent or
+grandparent": 0 when both answers are yes, else 1 (`ca/count_by_conditions`). Not a line of
+the form."""
+
+NB_S11_TRANSFERABLE_AFTER_NOTE = AmountKind.declare(
+    CATALOG, "nb_s11_transferable_after_note", non_negative=True
+)
+"""Line 16 times the count above: the most that line 17 may be, 0 when the Note bars the
+transfer. Not a line of the form."""
+
 NB_S11_AMOUNT_TRANSFERRED_CHECKED_LINE_17 = AmountKind.declare(
     CATALOG, "nb_s11_amount_transferred_checked_line_17", non_negative=True
 )

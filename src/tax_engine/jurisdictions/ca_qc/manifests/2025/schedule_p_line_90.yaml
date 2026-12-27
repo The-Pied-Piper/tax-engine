@@ -27,7 +27,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_p_age_18_or_older
   - name: core/sum
-    title: "Credits before the age test"
+    title: "Credits before the age test (with a spouse, line 89 is work premium less line 86)"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

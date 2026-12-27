@@ -2787,20 +2787,21 @@ CWB_PARTNER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer, refused
 above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6): a
-condition of an eligible spouse ("An eligible spouse is a person who meets all of the following
-conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
-0 for no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+spouse or common-law partner ("enrolled as a full-time student at a designated educational
+institution for a total of more than 13 weeks in the year, unless ... an eligible dependant at
+the end of the year"). 1 for yes, 0 for no, read as 0 when the caller gives none. The exclusion
+applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`).
+Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_PARTNER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_partner_confined_90_days", non_negative=True
@@ -3321,20 +3322,20 @@ CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer,
 refused above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6):
-a condition on the filer's own claim ("You cannot claim the CWB if any of the following
-conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
-no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+filer ("enrolled as a full-time student at a designated educational institution for a total of
+more than 13 weeks in the year, unless ... an eligible dependant at the end of the year"). 1 for
+yes, 0 for no, read as 0 when the caller gives none. The exclusion applies only without an
+eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`). Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_FILER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_filer_confined_90_days", non_negative=True

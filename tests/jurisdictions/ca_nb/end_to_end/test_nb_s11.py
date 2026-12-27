@@ -23,6 +23,7 @@ Hand-computed at a $70,000 salary: taxable income is over $51,306, so line 4 is 
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -57,15 +58,26 @@ BACK_LINES = (
 )
 
 
-def _back(line_1: str, line_2: str, line_17: str | None) -> list[Decimal]:
-    """Lines 13, 14, 16, 17 and 18 of a $70,000 salary."""
-    artifacts = [
+def _back(
+    line_1: str,
+    line_2: str,
+    line_17: str | None,
+    answers: tuple[str | None, str | None] = (None, None),
+) -> list[Decimal]:
+    """Lines 13, 14, 16, 17 and 18 of a $70,000 salary; `answers` are the transfer to a parent or
+    grandparent and the spouse's claim."""
+    artifacts: list[Artifact[Any]] = [
         Artifact(EMPLOYMENT_INCOME, D("70000")),
         Artifact(nb.NB_S11_UNUSED_AMOUNTS_LINE_1, D(line_1)),
         Artifact(nb.NB_S11_FEDERAL_TUITION_LINE_2, D(line_2)),
     ]
     if line_17 is not None:
         artifacts.append(Artifact(nb.NB_S11_AMOUNT_TRANSFERRED_LINE_17, D(line_17)))
+    parent, spouse = answers
+    if parent is not None:
+        artifacts.append(Artifact(nb.NB_S11_TRANSFER_TO_PARENT_OR_GRANDPARENT_LINE_17, int(parent)))
+    if spouse is not None:
+        artifacts.append(Artifact(nb.NB_S11_SPOUSE_CLAIMS_YOU_LINE_17, int(spouse)))
     worksheets = build_tax_computation().compute(
         TaxCalculationRequest(NEW_BRUNSWICK, 2025, tuple(artifacts))
     )
@@ -184,3 +196,32 @@ def test_a_transfer_above_line_16_is_refused() -> None:
 def test_a_fraction_of_a_cent_on_line_17_is_refused() -> None:
     with pytest.raises(SubCentAmountError):
         _back("90000", "8000", "100.005")
+
+
+@pytest.mark.parametrize(
+    ("parent", "spouse"),
+    [(None, None), ("1", None), (None, "1"), ("1", "0"), ("0", "1"), ("0", "0")],
+)
+def test_the_note_does_not_bar_a_transfer_unless_both_answers_are_yes(
+    parent: str | None, spouse: str | None
+) -> None:
+    lines = _back("90000", "8000", "2000", (parent, spouse))
+
+    assert lines[3] == D("2000")
+
+
+def test_a_transfer_to_a_parent_while_the_spouse_claims_you_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError):
+        _back("90000", "8000", "2000", ("1", "1"))
+
+
+def test_nothing_transferred_is_not_refused_when_both_answers_are_yes() -> None:
+    assert _back("90000", "8000", None, ("1", "1")) == [
+        D(v) for v in ["37607.57", "5000", "5000", "0", "37607.57"]
+    ]
+
+
+@pytest.mark.parametrize("answers", [("2", None), (None, "2")])
+def test_an_answer_above_1_is_refused(answers: tuple[str | None, str | None]) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _back("90000", "8000", "2000", answers)

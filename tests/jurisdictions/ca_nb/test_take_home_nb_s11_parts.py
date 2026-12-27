@@ -219,15 +219,49 @@ STEPS: dict[str, tuple[dict[str, str], list[dict[str, Any]]]] = {
         S11,
         [
             {
+                "name": "ca/yes_or_no_count",
+                "consumes": {"count": "ca-nb/nb_s11_transfer_to_parent_or_grandparent_line_17"},
+                "blank": {"count": "0"},
+                "produces": {"output": "ca-nb/nb_s11_transfer_to_parent_or_grandparent_checked"},
+            },
+            {
+                "name": "ca/yes_or_no_count",
+                "consumes": {"count": "ca-nb/nb_s11_spouse_claims_you_line_17"},
+                "blank": {"count": "0"},
+                "produces": {"output": "ca-nb/nb_s11_spouse_claims_you_checked"},
+            },
+            {
+                "name": "ca/count_by_conditions",
+                "params": {"conditions": "ca-nb/unused_tuition_transfer_conditions"},
+                "consumes": {
+                    "counts": [
+                        "ca-nb/nb_s11_transfer_to_parent_or_grandparent_checked",
+                        "ca-nb/nb_s11_spouse_claims_you_checked",
+                    ],
+                    "amounts": [],
+                },
+                "produces": {"output": "ca-nb/nb_s11_transfer_allowed"},
+            },
+            {
+                "name": "core/times_count",
+                "unit": "ca/cad",
+                "params": {"rounding": "ca-nb/exact_rounding"},
+                "consumes": {
+                    "amount": "ca-nb/nb_s11_available_to_transfer_line_16",
+                    "count": "ca-nb/nb_s11_transfer_allowed",
+                },
+                "produces": {"output": "ca-nb/nb_s11_transferable_after_note"},
+            },
+            {
                 "name": "core/at_most",
                 "reference": "17",
                 "unit": "ca/cad",
                 "consumes": {
                     "amount": "ca-nb/nb_s11_amount_transferred_line_17",
-                    "bound": "ca-nb/nb_s11_available_to_transfer_line_16",
+                    "bound": "ca-nb/nb_s11_transferable_after_note",
                 },
                 "produces": {"output": "ca-nb/nb_s11_amount_transferred_checked_line_17"},
-            }
+            },
         ],
     ),
     "nb_s11_line_18.yaml": (
@@ -294,13 +328,30 @@ def test_each_input_is_an_optional_cent_figure_read_as_zero_when_left_out(part: 
     loaded: dict[str, Any] = yaml.safe_load((PARTS / part).read_text(encoding="utf-8"))
 
     assert loaded["form"] == S11
-    (declaration,) = loaded["inputs"]
+    declaration = loaded["inputs"][0]
     assert declaration["name"] == name
     assert declaration["unit"] == "ca/cad"
     assert declaration["required"] is False
     assert declaration["whole_cents"] is True
     assert declaration["default"] == "0"
     assert declaration["basis"] == basis
+
+
+def test_the_two_line_17_answers_are_optional_counts_left_blank_when_left_out() -> None:
+    loaded: dict[str, Any] = yaml.safe_load(
+        (PARTS / "nb_s11_line_17_input.yaml").read_text(encoding="utf-8")
+    )
+
+    answers = loaded["inputs"][1:]
+    assert [a["name"] for a in answers] == [
+        "ca-nb/nb_s11_transfer_to_parent_or_grandparent_line_17",
+        "ca-nb/nb_s11_spouse_claims_you_line_17",
+    ]
+    for answer in answers:
+        assert answer["required"] is False
+        assert answer["default"] is None
+        assert "unit" not in answer
+        assert "line 58120 or line 58640 of their Form NB428" in answer["basis"]
 
 
 def test_the_schedule_is_required_and_exports_lines_3_10_13_16_17_and_18() -> None:
