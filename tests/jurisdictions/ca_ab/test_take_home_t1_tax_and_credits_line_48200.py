@@ -117,7 +117,7 @@ def test_line_48200_prints_a_left_blank_row_for_the_blank_line_47900(
     take_home_service: TakeHomeService,
 ) -> None:
     _, sheet = _sheets(take_home_service, "70000")
-    kind = bundled_kinds().kind("ca/total_credits_provincial_credits_line_47900")
+    kind = bundled_kinds().kind("ca/provincial_credits_from_line_47900_line_48200")
 
     (blank,) = [
         each for each in sheet.trace if isinstance(each, BlankFallbackLine) and each.kind is kind

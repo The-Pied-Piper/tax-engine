@@ -180,7 +180,7 @@ def test_line_47900_is_not_blank_so_line_48200_prints_no_left_blank_row_for_it(
     (t1,) = worksheets[T1_FORM]
     (refund,) = worksheets[REFUND_FORM]
     kind = british_columbia_kinds().kind(LINE_47900)
-    copy = british_columbia_kinds().kind("ca/total_credits_provincial_credits_line_47900")
+    copy = british_columbia_kinds().kind("ca/provincial_credits_from_line_47900_line_48200")
 
     assert not t1.get(kind).is_blank
     assert not [

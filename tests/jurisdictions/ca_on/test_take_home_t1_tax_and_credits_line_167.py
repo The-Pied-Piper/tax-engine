@@ -182,13 +182,13 @@ def test_line_167_equals_line_43500_less_line_48200_read_from_the_sheet(
     assert sheet.get(kinds.kind(LINE_167)).value == line_43500 - line_48200
 
 
-def test_line_167_names_line_149_line_48200_and_its_rounding_in_the_trace(
+def test_line_167_names_line_148_line_48200_and_its_rounding_in_the_trace(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 149 (CA$11497.09) less line 48200 (CA$0.00) gives CA$11497.09 "
+        '"Amount from line 148" (CA$11497.09) less line 48200 (CA$0.00) gives CA$11497.09 '
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 

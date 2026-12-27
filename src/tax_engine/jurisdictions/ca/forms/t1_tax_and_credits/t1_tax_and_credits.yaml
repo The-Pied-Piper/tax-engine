@@ -1,6 +1,7 @@
-# T1 General 2025 (form 5006-R), tax and credits, from Step 5 Part A onward. This
-# part names the form and its exports; each line's capability goes in a part of its own with the
-# same `form.name`.
+# T1 General 2025 (form 5006-R), tax and credits, from Step 5 Part A to line 47900, the first part of
+# the form. The second part (`ca/t1_refund_or_balance_owing`, lines 48200 and 167, same title) reads
+# this part's lines 43500, 45000, 45300 and 47900 as record lists. This part names the form and its
+# exports; each line's capability goes in a part of its own with the same `form.name`.
 # Exports: what the take-home return reads from this form.
 #   - Line 43500 (`ca/total_payable`, "Total payable") is, for the take-home filer, line 143 plus
 #     line 147 (the federal and the Ontario income tax); the return summary reads it for the average

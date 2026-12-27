@@ -139,7 +139,7 @@ T1_STEP = dedent("""\
         params:
           rounding: ca/cent_rounding
         consumes:
-          amount: ca/total_payable_line_167
+          amount: ca/total_payable_from_line_148_line_149
           less: ca/total_credits
         produces:
           output: ca/refund_or_balance_owing
@@ -150,7 +150,7 @@ T1_STEP = dedent("""\
 # real kind that form's line 10100 total would hold (the kinds are made up here for the stand-ins:
 # a form needs a kind of its own, and no stand-in form has one for the salary).
 SALARY_OF = {
-    "ca/t1_refund_or_balance_owing": "ca/total_payable_line_167",
+    "ca/t1_refund_or_balance_owing": "ca/total_payable_from_line_148_line_149",
     "ca/t1_tax_and_credits": "ca/canada_employment_amount_line_1",
     "ca-mb/mb428_credits": "ca/schedule_8_employment_income_line_10100",
     "ca-mb/mb428": "ca/t2204_employment_income_line_10100",

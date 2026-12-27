@@ -10,12 +10,11 @@ form:
 capabilities:
   - name: core/record_total
     title: "Amount from line 148"
-    reference: "149"
     unit: ca/cad
     consumes:
       records: ca/t1_tax_and_credits.total_payable
     produces:
-      output: ca/total_payable_line_167
+      output: ca/total_payable_from_line_148_line_149
   - name: core/subtract
     title: "Refund or balance owing"
     reference: "167"
@@ -23,7 +22,7 @@ capabilities:
     params:
       rounding: ca/cent_rounding
     consumes:
-      amount: ca/total_payable_line_167
+      amount: ca/total_payable_from_line_148_line_149
       less: ca/total_credits
     produces:
       output: ca/refund_or_balance_owing

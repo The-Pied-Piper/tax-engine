@@ -17,7 +17,9 @@
 #     names the figure by its internal label, as the printed-names test refuses.
 #
 # The sum is rounded once, half-up to the cent, through the shared ca/cent_rounding dataset, in line
-# order. The result is signed, as the line prints no floor.
+# order. The four copy steps carry no line number (the lines are the first part's, or the worksheet's,
+# and are numbered there), as the copies of the NB428 split are. The result is signed, as the line
+# prints no floor.
 #
 # Lines left out, for the take-home filer (single, salary only, no T4, basic credits only):
 #   - 150 (43700, tax deducted) is always 0 with no T4 slip.
@@ -30,28 +32,25 @@ form:
 capabilities:
   - name: core/record_total
     title: "Employment insurance (EI) overpayment"
-    reference: "45000"
     unit: ca/cad
     consumes:
       records: ca/t1_tax_and_credits.ei_overpayment_line_45000
     produces:
-      output: ca/total_credits_ei_overpayment_line_45000
+      output: ca/ei_overpayment_from_line_45000_line_48200
   - name: core/record_total
     title: "Refundable medical expense supplement (use Federal Worksheet)"
-    reference: "45200"
     unit: ca/cad
     consumes:
       records: ca/federal_worksheet_line_45200.refundable_medical_expense_supplement
     produces:
-      output: ca/total_credits_supplement_line_45200
+      output: ca/supplement_from_line_45200_line_48200
   - name: core/record_total
     title: "Canada workers benefit (CWB)"
-    reference: "45300"
     unit: ca/cad
     consumes:
       records: ca/t1_tax_and_credits.cwb_line_45300
     produces:
-      output: ca/total_credits_cwb_line_45300
+      output: ca/cwb_from_line_45300_line_48200
   - name: core/record_total
     title: "Provincial or territorial credits"
     unit: ca/cad
@@ -61,7 +60,7 @@ capabilities:
       records:
         ca/provincial_credits_line_47900: pass_on
     produces:
-      output: ca/total_credits_provincial_credits_line_47900
+      output: ca/provincial_credits_from_line_47900_line_48200
   - name: core/sum
     title: "Total credits"
     reference: "48200"
@@ -70,11 +69,11 @@ capabilities:
       rounding: ca/cent_rounding
     consumes:
       parts:
-        - ca/total_credits_ei_overpayment_line_45000
-        - ca/total_credits_supplement_line_45200
-        - ca/total_credits_cwb_line_45300
-        - ca/total_credits_provincial_credits_line_47900
+        - ca/ei_overpayment_from_line_45000_line_48200
+        - ca/supplement_from_line_45200_line_48200
+        - ca/cwb_from_line_45300_line_48200
+        - ca/provincial_credits_from_line_47900_line_48200
     blank:
-      ca/total_credits_provincial_credits_line_47900: "0"
+      ca/provincial_credits_from_line_47900_line_48200: "0"
     produces:
       output: ca/total_credits

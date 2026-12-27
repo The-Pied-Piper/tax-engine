@@ -188,13 +188,15 @@ def test_the_total_credits_kind_stays_registered_and_signed() -> None:
     assert non_negative(kind) is False
 
 
-def test_line_48200_names_lines_45000_45200_45300_and_47900_and_its_rounding_in_the_trace(
+def test_line_48200_names_the_four_credits_and_its_rounding_in_the_trace(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
 
     assert (
-        "Line 45000 (CA$0.00) plus line 45200 (CA$70000.00) plus line 45300 (CA$0.00) plus "
+        '"Employment insurance (EI) overpayment" (CA$0.00) plus '
+        '"Refundable medical expense supplement (use Federal Worksheet)" (CA$70000.00) plus '
+        '"Canada workers benefit (CWB)" (CA$0.00) plus '
         '"Provincial or territorial credits" (CA$0.00) gives CA$70000.00 '
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
@@ -215,7 +217,7 @@ def test_line_48200_prints_a_left_blank_row_for_the_blank_line_47900(
     take_home_service: TakeHomeService,
 ) -> None:
     sheet = _sheet(take_home_service, "70000")
-    kind = bundled_kinds().kind("ca/total_credits_provincial_credits_line_47900")
+    kind = bundled_kinds().kind("ca/provincial_credits_from_line_47900_line_48200")
 
     (blank,) = [
         each for each in sheet.trace if isinstance(each, BlankFallbackLine) and each.kind is kind

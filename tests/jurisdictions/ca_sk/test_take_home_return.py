@@ -125,13 +125,13 @@ T1_STEP = dedent("""\
         consumes:
           records: ca/t1_employment_income.employment_income_line_10100
         produces:
-          output: ca/total_payable_line_167
+          output: ca/total_payable_from_line_148_line_149
       - name: core/subtract
         unit: ca/cad
         params:
           rounding: ca/cent_rounding
         consumes:
-          amount: ca/total_payable_line_167
+          amount: ca/total_payable_from_line_148_line_149
           less: ca/total_credits
         produces:
           output: ca/refund_or_balance_owing
