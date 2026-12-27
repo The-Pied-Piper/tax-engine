@@ -40,6 +40,7 @@ def test_the_age_parts_read_the_year_and_work_out_the_age_test() -> None:
     assert flag["consumes"]["counts"] == [
         "ca-qc/cwb_birth_year",
         "ca-qc/cwb_resided_with_partner",
-        "ca-qc/cwb_eligible_dependant_checked_line_38100",
+        "ca-qc/cwb_eligible_dependant",
+        "ca-qc/cwb_resided_with_child_checked",
     ]
     assert flag["produces"] == {"output": "ca-qc/cwb_age_19_or_older"}
