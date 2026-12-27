@@ -123,12 +123,14 @@ def _both_claimed(partner: str, dependant: str) -> TaxCalculationResult:
     return build_tax_computation().compute(TaxCalculationRequest(NUNAVUT, 2025, tuple(given)))
 
 
-@pytest.mark.parametrize("partner", ["17000", "19273.99"])
+@pytest.mark.parametrize(
+    ("partner", "dependant"), [("17000", "17000"), ("19273.99", "17000"), ("17000", "-100")]
+)
 def test_the_dependant_amount_is_refused_when_the_territorial_spouse_amount_is_claimed(
-    partner: str,
+    partner: str, dependant: str
 ) -> None:
     with pytest.raises(InputBelowBoundError, match="ca-nu/nu428_eligible_dependant_claim_allowed"):
-        _both_claimed(partner, "17000")
+        _both_claimed(partner, dependant)
 
 
 def test_the_dependant_amount_is_credited_when_the_partner_is_above_the_territorial_base() -> None:
