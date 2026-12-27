@@ -19,7 +19,8 @@ PROVINCIAL_CREDITS_LINE_47900 = AmountKind.declare(
     CATALOG, "provincial_credits_line_47900", non_negative=True
 )
 """Provincial or territorial credits, T1 line 47900 "Provincial or territorial credits": the total
-of the provincial credits record list, blank when no provincial form supplies one."""
+of the provincial credits record list, blank when no provincial form supplies one. The second part
+of the T1 form reads it for line 48200."""
 
 CANADA_TRAINING_CREDIT = AmountKind.declare(CATALOG, "canada_training_credit", non_negative=True)
 """Canada training credit, Schedule 11 line 5 "Enter this amount on line 45350 of your return. Your
@@ -316,7 +317,7 @@ medical expense supplement" when every condition it states holds, else 0: the wo
 $4,390 or more, "You were resident in Canada throughout 2025" and "You were 18 years of age or older
 at the end of 2025" (each a caller's count of 0 or 1). "You entered an amount on line 21500 or line
 33200 of your return" and "Your adjusted family net income is less than $63,374" take no step, as
-lines 11 and 16 are already 0 there."""
+lines 11 and 16 are already 0 there. The second part of the T1 form reads it for line 48200."""
 
 MEDICAL_SUPPLEMENT_EMPLOYMENT_INCOME_LINE_10100 = AmountKind.declare(
     CATALOG, "medical_supplement_employment_income_line_10100", non_negative=True

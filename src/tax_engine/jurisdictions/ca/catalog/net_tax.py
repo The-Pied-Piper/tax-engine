@@ -171,7 +171,8 @@ split income."""
 NET_FEDERAL_TAX = AmountKind.declare(CATALOG, "net_federal_tax", non_negative=True)
 """Net federal tax, T1 line 142 (line 42000) "Add lines 139 to 141. Net federal tax", as built for
 the take-home return: the sum of one part, line 139 (`federal_tax_less_credits`, line 41700). Lines
-140 (41500) and 141 (41800) are absent for the take-home filer and are left out.
+140 (41500) and 141 (41800) are absent for the take-home filer and are left out. The second part of the T1 form reads it as
+line 149 of line 167.
 """
 
 CPP_PAYABLE_ON_SELF_EMPLOYMENT = AmountKind.declare(
