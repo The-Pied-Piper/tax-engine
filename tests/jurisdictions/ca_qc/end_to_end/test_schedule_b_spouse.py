@@ -64,13 +64,13 @@ def test_a_spouse_with_a_salary_has_a_line_275_under_line_23600_on_every_quebec_
     )
 
 
-def test_a_partner_with_a_loss_has_a_line_275_of_0_and_the_federal_amount_keeps_the_loss() -> None:
-    sheets = _sheets(spouse=1, line_4="-500", line_275="0")
+def test_a_partner_with_a_loss_is_read_as_0_by_line_12_and_the_federal_amount() -> None:
+    sheets = _sheets(spouse=1, line_4="-500", line_275="-500")
 
-    assert _value(sheets, "ca-qc/schedule_b", "ca-qc/schedule_b_spouse_net_income_line_12") == (
-        "0.00"
-    )
-    assert _value(sheets, "ca/schedule_5", "ca/spouse_amount_line_30300") == "16629.00"
+    assert _value(
+        sheets, "ca-qc/schedule_b", "ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero"
+    ) == ("0.00")
+    assert _value(sheets, "ca/schedule_5", "ca/spouse_amount_line_30300") == "16129.00"
 
 
 def test_a_filer_with_a_spouse_who_gives_no_line_275_is_refused() -> None:

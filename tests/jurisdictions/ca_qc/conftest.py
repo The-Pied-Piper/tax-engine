@@ -100,7 +100,7 @@ def _with_spouse_line_275(
     if "ca-qc/schedule_b" not in form and "schedule_b.yaml" not in parts:
         exports = ["ca-qc/spouse_line_275"]
         if "tp1_schedule_k_line_37.yaml" in parts:
-            exports.append("ca-qc/schedule_b_spouse_net_income_line_12")
+            exports.append("ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero")
         extra.append(_form_declaration("ca-qc/schedule_b", *exports))
     needed = (
         *SPOUSE_LINE_275_PARTS,

@@ -1,0 +1,16 @@
+# Form SK428 (CRA 5008-C) line 41 and line 58640: "Line 41 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule SK(S2))". Schedule SK(S2) line 13 says to enter its
+# amount on line 58640 of Form SK428, so the one step is core/record_total over the schedule's line 13
+# export (a record total, as ca-ns/ns428_line_36.yaml is). A caller with no
+# spouse figures has line 13 of 0, so line 41 is 0. Line 42 adds it.
+form:
+  name: ca-sk/sk428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "41"
+    unit: ca/cad
+    consumes:
+      records: ca-sk/sk428_s2.sk428_s2_amounts_transferred_line_13
+    produces:
+      output: ca-sk/sk428_amounts_transferred_from_spouse_line_41

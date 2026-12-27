@@ -1,0 +1,34 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 4: "Enter the amount from line 26000 of your return on line 4 if
+# it is $51,306 or less. If it is more than $51,306, enter the result of the following calculation: Line 4:
+# Amount from line 8 of your Form NB428 divided by 9.4% =". The first two steps read the two figures: line
+# 26000 from the T1 (an export, so a record total) and line 8 from the first part of Form NB428
+# (`ca-nb/nb428`). They are not lines of the schedule, so they carry no reference. The third,
+# ca/amount_or_divided_by_rate, is line 4: the dataset holds the printed $51,306 and 9.4%.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 26000 of your return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_deductions_from_net_income.taxable_income
+    produces:
+      output: ca-nb/nb_s11_taxable_income
+  - name: core/record_total
+    title: "Amount from line 8 of your Form NB428"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428.nb428_tax_on_taxable_income_line_8
+    produces:
+      output: ca-nb/nb_s11_new_brunswick_tax_on_taxable_income
+  - name: ca/amount_or_divided_by_rate
+    title: "Income base for the tuition and education amounts"
+    reference: "4"
+    unit: ca/cad
+    params:
+      limit: ca-nb/unused_tuition_income_limit
+    consumes:
+      amount: ca-nb/nb_s11_taxable_income
+      dividend: ca-nb/nb_s11_new_brunswick_tax_on_taxable_income
+    produces:
+      output: ca-nb/nb_s11_income_base_line_4

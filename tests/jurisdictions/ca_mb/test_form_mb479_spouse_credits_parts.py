@@ -42,7 +42,10 @@ def test_the_input_part_declares_only_lines_10_and_11_as_optional_blank_inputs()
 
     assert list(part) == ["form", "inputs"]
     assert part["form"] == {"name": "ca-mb/mb479"}
-    assert [item["name"] for item in part["inputs"]] == list(KINDS)[1:3]
+    assert [item["name"] for item in part["inputs"]] == [
+        "ca-mb/mb479_age_credit_spouse_claim_line_10",
+        "ca-mb/mb479_disability_credit_spouse_claim_line_11",
+    ]
     for declared in part["inputs"]:
         assert declared["required"] is False
         assert declared["default"] is None

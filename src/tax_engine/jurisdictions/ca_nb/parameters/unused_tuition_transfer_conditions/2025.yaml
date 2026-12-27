@@ -1,0 +1,15 @@
+# Schedule NB(S11) back, Note (CRA 5004-S11, 2025; Guide 5004-PC, line 58560, "Transferring amounts", prints the same rule in different words): "If your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, you cannot transfer your unused provincial tuition amount to your (or your spouse's or common-law partner's) parent or grandparent." Copied as one condition of two parts that both must hold: the amount is transferred to a parent or grandparent (count 1) and the spouse or common-law partner is claiming an amount for the filer (count 2), each equal to 1. The count is 0 when the transfer is barred and 1 otherwise. The result is a count, so there is no rounding.
+family: ca-nb/unused_tuition_transfer_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s11/5004-s11-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, and you are transferring to your (or your spouse's or common-law partner's) parent or grandparent
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}

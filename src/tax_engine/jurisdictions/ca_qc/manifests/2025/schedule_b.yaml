@@ -18,6 +18,6 @@ form:
     - ca-qc/schedule_b_line_34
     - ca-qc/schedule_b_line_18
     - ca-qc/schedule_b_line_32
-    - ca-qc/schedule_b_spouse_net_income_line_12
+    - ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero
     - ca-qc/spouse_line_275
 capabilities: []

@@ -2,7 +2,9 @@
 and the family income.
 
 The partner answer is Schedule D line 40's own optional input
-(`ca-qc/solidarity_lived_with_spouse_line_40`), given by `spouse=`.
+(`ca-qc/solidarity_lived_with_spouse_line_40`), given by `spouse=`; the T1 identification form's
+spouse or common-law partner answer (which line 40 is ignored without) is given by `had_spouse=`
+and follows `spouse` when it is left out.
 
 The wiring part files are `solidarity_credit_answers.yaml` (the optional answers),
 `solidarity_credit_maximum.yaml` (the QST and housing components, added) and
@@ -23,7 +25,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.support import quebec_kinds
+from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS, quebec_kinds
 
 FORM = "ca-qc/solidarity_credit"
 ALONE = "ca-qc/solidarity_lived_alone_line_12"
@@ -89,6 +91,7 @@ def maximum_figure(
     spouse: int | None = None,
     children: int | None = None,
     shared_children: int | None = None,
+    had_spouse: int | None = None,
 ) -> Any:
     """The figure `identifier` of the maximum chain for the given answers (a left-out answer takes
     its default)."""
@@ -98,9 +101,18 @@ def maximum_figure(
         form_part(identifier, parts),
         AMOUNTS_PART,
         ANSWERS_PART,
+        *T1_BIRTH_YEAR_PARTS,
         *parts,
     )
     given: list[Artifact[Any]] = []
+    if had_spouse is None:
+        had_spouse = spouse
+    if had_spouse is not None:
+        given.append(
+            Artifact(
+                quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), had_spouse
+            )
+        )
     for name, answer in (
         (ALONE, alone),
         (TENANT, tenant),

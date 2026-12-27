@@ -82,7 +82,7 @@ def line_13(take_home_service: TakeHomeService, partner: str | None) -> Decimal 
         ("5000", "12842.00"),
         ("17842", "0.00"),
         ("30000", "0.00"),
-        ("-500", "18342.00"),
+        ("-500", "17842.00"),
     ],
 )
 def test_line_13_is_line_11_less_line_12_not_below_zero(

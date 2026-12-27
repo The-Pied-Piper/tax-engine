@@ -1,11 +1,23 @@
-# Schedule K (TP-1.D.K-V, 2025-12) Part A line 37: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the partner's net income, the same figure as Schedule B line 12, so this form reads Schedule B's export of it (`ca-qc/schedule_b.schedule_b_spouse_net_income_line_12`, counted only with the spouse answer, 0 when the request gives no partner figure) and never asks it again; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 37. Signed, as the form prints no floor. Line 40 adds a figure that is never blank.
+# Schedule K (TP-1.D.K-V, 2025-12) Part A line 37: "Amount from line 275 of your spouse's return (spouse on December 31, 2025)". It is the same figure as Schedule B line 12, so this form reads Schedule B's export of it (`ca-qc/schedule_b.schedule_b_spouse_net_income_line_12_not_below_zero`, counted only with the spouse answer) and never asks it again; a form reads another form's export only as a record list, so core/record_total totals the one figure into line 37. Line 275 is never below zero ("if negative, enter 0" on TP-1), so a second step, core/sum_not_below_zero, carries the line's reference and reads a negative figure as 0. Line 40 adds a figure that is never blank.
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
   - name: core/record_total
-    reference: "37"
+    title: "Amount from line 275 of your spouse's return (entered)"
     unit: ca/cad
     consumes:
-      records: ca-qc/schedule_b.schedule_b_spouse_net_income_line_12
+      records: ca-qc/schedule_b.schedule_b_spouse_net_income_line_12_not_below_zero
     produces:
       output: ca-qc/schedule_k_spouse_net_income_line_37
+  - name: core/sum_not_below_zero
+    title: "Amount from line 275 of your spouse's return"
+    reference: "37"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts: [ca-qc/schedule_k_spouse_net_income_line_37]
+    blank:
+      ca-qc/schedule_k_spouse_net_income_line_37: pass_on
+    produces:
+      output: ca-qc/schedule_k_spouse_net_income_line_37_not_below_zero
