@@ -16,7 +16,7 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import BlankNotAllowedError
+from tax_engine.domain.errors import BlankNotAllowedError, SubCentAmountError
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import SPOUSE_LINE_275, SPOUSE_NET_INCOME_LINE_275
 from tax_engine.registrations import artifact_kinds
@@ -84,6 +84,28 @@ def test_the_figure_counts_only_for_a_filer_with_a_spouse(
     take_home_service: TakeHomeService, line_275: str | None
 ) -> None:
     assert _line_12(take_home_service, line_4="9935", line_275=line_275, spouse=0) == D("0")
+
+
+def test_a_line_275_with_a_fraction_of_a_cent_is_refused(
+    take_home_service: TakeHomeService,
+) -> None:
+    with pytest.raises(
+        SubCentAmountError, match="spouse_net_income_line_275 must be in whole cents"
+    ):
+        _line_12(take_home_service, line_4="9935", line_275="9335.005", spouse=1)
+
+
+def test_the_spouse_flag_is_the_t1s_checked_spouse_answer() -> None:
+    part: dict[str, Any] = yaml.safe_load(
+        (QUEBEC_PARTS / "schedule_b_spouse.yaml").read_text(encoding="utf-8")
+    )
+
+    (step,) = part["capabilities"]
+    assert step["name"] == "core/first_record_count"
+    assert step["consumes"] == {
+        "records": "ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked"
+    }
+    assert step["produces"] == {"output": "ca-qc/schedule_b_spouse_on_december_31"}
 
 
 def test_a_negative_line_275_is_read_as_zero_by_line_12(
