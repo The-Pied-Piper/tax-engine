@@ -175,8 +175,15 @@ NT428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
     CATALOG, "nt428_line_16_partner_lived_with_supported_or_supported_by", non_negative=True
 )
 """Living with, supporting or being supported by a partner, read from Schedule 5's answer
-(`ca/partner_lived_with_supported_or_supported_by`, already checked as 0 or 1 there) for NT428 line
-16: a blank is read as 1, as Schedule 5 reads it."""
+(`ca/partner_lived_with_supported_or_supported_by`) for NT428 line 16; blank when not given."""
+
+NT428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG,
+    "nt428_line_16_partner_lived_with_supported_or_supported_by_checked",
+    non_negative=True,
+)
+"""The answer of `ca-nt/nt428_line_16_partner_lived_with_supported_or_supported_by` after the check
+that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1, as Schedule 5 reads it."""
 
 NT428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "nt428_eligible_dependant_claim_allowed", non_negative=True
