@@ -391,6 +391,25 @@ SK428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 """SK428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet SK428)
 (maximum $5,785)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
 
+SK428_DEPENDENT_CHILDREN_NUMBER_LINE_18 = CountKind.declare(
+    CATALOG, "sk428_dependent_children_number_line_18", non_negative=True
+)
+"""Number of children, SK428 line 18 box A "Number of children Line 58209": the number as the filer
+gives it, an optional input; left out, it is 0."""
+
+SK428_DEPENDENT_CHILDREN_AMOUNT_PER_CHILD_LINE_18 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_18", non_negative=True
+)
+"""Amount for each dependent child, SK428 line 18 "multiplied by $7,704 =": the printed $7,704, from
+the `ca-sk/dependent_children_amount_line_18` dataset. Not a line of the form."""
+
+SK428_DEPENDENT_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
+    CATALOG, "sk428_dependent_children_amount_line_18", non_negative=True
+)
+"""SK428 line 18 box B "Amount for dependent children born in 2007 or later Number of children
+Line 58209 multiplied by $7,704 =": the number in box A times $7,704, rounded to the cent; line 20
+adds it."""
+
 SK428_SENIOR_SUPPLEMENTARY_CLAIM = AmountKind.declare(
     CATALOG, "sk428_senior_supplementary_claim", non_negative=True
 )

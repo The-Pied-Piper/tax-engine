@@ -34,6 +34,9 @@ LINES = (
     "sk428_credits_line_14.yaml",
     "sk428_credits_line_15.yaml",
     "sk428_credits_line_16.yaml",
+    "sk428_credits_line_18_input.yaml",
+    "sk428_credits_line_18_amount.yaml",
+    "sk428_credits_line_18.yaml",
     "sk428_credits_line_19.yaml",
     "sk428_credits_line_20.yaml",
 )
