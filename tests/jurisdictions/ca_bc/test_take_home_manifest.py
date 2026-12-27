@@ -85,7 +85,7 @@ def test_the_return_still_totals_line_167() -> None:
     name, _, consumes, produces = _return_steps()[0]
 
     assert name == "core/record_total"
-    assert consumes == {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"}
+    assert consumes == {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"}
     assert produces == {"output": "ca/refund_or_balance_owing"}
 
 

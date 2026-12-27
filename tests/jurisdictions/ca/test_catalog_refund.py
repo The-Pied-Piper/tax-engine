@@ -6,8 +6,10 @@ from decimal import Decimal
 
 from tax_engine.domain.artifact import ArtifactKind, ArtifactRegistry
 from tax_engine.jurisdictions.ca.catalog import (
+    CWB_FROM_LINE_45300_LINE_48200,
     CWB_LINE_45300,
     EI_OVERPAYMENT,
+    EI_OVERPAYMENT_FROM_LINE_45000_LINE_48200,
     EI_OVERPAYMENT_LINE_45000,
     FARM_FUEL_CHARGE_CREDIT_TOTAL,
     FARM_FUEL_CHARGE_CREDIT_TOTAL_CHECKED,
@@ -42,8 +44,10 @@ from tax_engine.jurisdictions.ca.catalog import (
     FUEL_CHARGE_PARTNERSHIP_CREDIT_PE,
     FUEL_CHARGE_PARTNERSHIP_CREDIT_SK,
     FUEL_CHARGE_PARTNERSHIP_CREDIT_TOTAL,
+    PROVINCIAL_CREDITS_FROM_LINE_47900_LINE_48200,
     REFUND,
     REFUND_OR_BALANCE_OWING,
+    SUPPLEMENT_FROM_LINE_45200_LINE_48200,
     T2204_EMPLOYMENT_INCOME_LINE_10100,
     T2204_EXEMPTION,
     T2204_LINE_1,
@@ -64,6 +68,7 @@ from tax_engine.jurisdictions.ca.catalog import (
     T2204_PREMIUMS_DEDUCTED_GIVEN,
     T2204_SELF_EMPLOYMENT_EARNINGS,
     TOTAL_CREDITS,
+    TOTAL_PAYABLE_FROM_LINE_148_LINE_149,
 )
 from tests.jurisdictions.ca.catalog_snapshot import REGISTERED
 from tests.kinds import non_negative
@@ -102,6 +107,11 @@ def test_the_refund_kinds_are_money() -> None:
         TOTAL_CREDITS,
         EI_OVERPAYMENT_LINE_45000,
         CWB_LINE_45300,
+        EI_OVERPAYMENT_FROM_LINE_45000_LINE_48200,
+        SUPPLEMENT_FROM_LINE_45200_LINE_48200,
+        CWB_FROM_LINE_45300_LINE_48200,
+        PROVINCIAL_CREDITS_FROM_LINE_47900_LINE_48200,
+        TOTAL_PAYABLE_FROM_LINE_148_LINE_149,
         REFUND_OR_BALANCE_OWING,
         REFUND,
     ):

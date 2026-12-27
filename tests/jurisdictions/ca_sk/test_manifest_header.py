@@ -50,6 +50,7 @@ def test_the_federal_forms_are_imported_in_order() -> None:
         "ca/t1_taxable_income",
         "ca/t1_deductions_from_net_income",
         "ca/t1_tax_and_credits",
+        "ca/t1_refund_or_balance_owing",
         "ca/t1_lines_copied_by_provinces",
         "ca/t1_personal_amounts_copied_by_provinces",
         "ca/schedule_2",

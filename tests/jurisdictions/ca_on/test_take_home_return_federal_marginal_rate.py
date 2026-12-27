@@ -105,9 +105,10 @@ PARTS = (
     *form_part_names("schedule_6"),
     *form_part_names("federal_worksheet_line_45200"),
     "t1_tax_and_credits_line_43500.yaml",
+    "t1_tax_and_credits_line_45000.yaml",
+    "t1_tax_and_credits_line_45300.yaml",
     "t1_tax_and_credits_line_47900.yaml",
-    "t1_tax_and_credits_line_48200.yaml",
-    "t1_tax_and_credits_line_167.yaml",
+    *form_part_names("t1_refund_or_balance_owing"),
     "return.yaml",
 )
 
@@ -203,10 +204,10 @@ def test_the_federal_marginal_rate_prints_as_a_percentage(
     assert any("gives 19.57725%" in line for line in lines)
 
 
-def test_the_real_t1_form_exports_include_line_167_the_line_73_rate_and_line_42900() -> None:
+def test_the_real_t1_form_exports_include_the_line_73_rate_and_line_42900() -> None:
     exports = yaml.safe_load(REAL_FORM)["form"]["exports"]
 
-    assert {LINE_167, LINE_73, BASIC_FEDERAL_TAX} <= set(exports)
+    assert {LINE_73, BASIC_FEDERAL_TAX} <= set(exports)
 
 
 def test_the_real_ontario_manifest_computes_the_federal_marginal_rate_at_70000() -> None:

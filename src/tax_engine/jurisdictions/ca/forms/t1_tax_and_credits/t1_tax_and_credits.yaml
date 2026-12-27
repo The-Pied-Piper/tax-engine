@@ -1,9 +1,8 @@
-# T1 General 2025 (form 5006-R), tax and credits, from Step 5 Part A onward. This
-# part names the form and its exports; each line's capability goes in a part of its own with the
-# same `form.name`.
+# T1 General 2025 (form 5006-R), tax and credits, from Step 5 Part A to line 47900, the first part of
+# the form. The second part (`ca/t1_refund_or_balance_owing`, lines 48200 and 167, same title) reads
+# this part's lines 43500, 45000, 45300 and 47900 as record lists. This part names the form and its
+# exports; each line's capability goes in a part of its own with the same `form.name`.
 # Exports: what the take-home return reads from this form.
-#   - Line 167 (`ca/refund_or_balance_owing`, "Refund or balance owing") is the figure the take-home
-#     return reads; positive is a balance owing, negative a refund.
 #   - Line 43500 (`ca/total_payable`, "Total payable") is, for the take-home filer, line 143 plus
 #     line 147 (the federal and the Ontario income tax); the return summary reads it for the average
 #     income tax rate.
@@ -17,8 +16,10 @@
 #     they do not move the gate. The return counts the rate only where this is above zero.
 #   - Lines 45000, 45300 and 47900 (`ca/ei_overpayment_line_45000` "Employment insurance (EI)
 #     overpayment", `ca/cwb_line_45300` "Canada workers benefit (CWB)" and
-#     `ca/provincial_credits_line_47900` "Provincial or territorial credits") are the three parts
-#     of line 48200 the take-home filer has: the credits that arrive only when the return is filed.
+#     `ca/provincial_credits_line_47900` "Provincial or territorial credits") are three of the
+#     parts of line 48200 the take-home filer has: the credits that arrive only when the return is
+#     filed. Line 48200 and line 167 are in the form's second part (`ca/t1_refund_or_balance_owing`),
+#     which reads them, and the Federal Worksheet for line 45200, which reads line 33200 here.
 #     A caller lists lines 45300 and 47900 by title and line; line 45000 is not listed, as the take-home
 #     already counts the overpayment (it deducts the T2204 line 16 premium, not the premium withheld). Line 47900 is blank where no provincial form
 #     supplies it (Ontario, Alberta, Saskatchewan, Newfoundland and Labrador).
@@ -32,7 +33,6 @@ form:
   title: "T1 Income Tax and Benefit Return"
   required: true
   exports:
-    - ca/refund_or_balance_owing
     - ca/total_payable
     - ca/federal_bracket_column_rate_line_73
     - ca/federal_tax_after_credits

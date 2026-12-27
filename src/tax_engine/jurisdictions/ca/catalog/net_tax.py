@@ -199,8 +199,16 @@ TOTAL_PAYABLE = AmountKind.declare(CATALOG, "total_payable", non_negative=True)
 """Total payable, T1 line 148 (line 43500) "Add lines 143 to 147. Total payable", as built for the
 take-home return: the sum of two parts, line 143 (`net_federal_tax`, line 42000) and line 147
 (`provincial_tax_line_42800`, the provincial tax, entered on line 42800). Lines 144
-(42100), 145 (42120) and 146 (42200) are absent for the take-home filer and are left out.
+(42100), 145 (42120) and 146 (42200) are absent for the take-home filer and are left out. The second
+part of the T1 form reads it as line 149 of line 167.
 """
+
+TOTAL_PAYABLE_FROM_LINE_148_LINE_149 = AmountKind.declare(
+    CATALOG, "total_payable_from_line_148_line_149", non_negative=True
+)
+"""Line 148 (line 43500) as line 167 reads it: T1 line 167 "Line 149 minus line 166", line 149 being
+"Enter the amount from line 148 of the previous page"; the form's second part reads line 43500 of
+its first part as a record list."""
 
 PROVINCIAL_TAX_LINE_42800 = AmountKind.declare(
     CATALOG, "provincial_tax_line_42800", non_negative=True

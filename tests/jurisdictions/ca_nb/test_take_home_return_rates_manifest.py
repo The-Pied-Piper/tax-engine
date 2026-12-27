@@ -29,7 +29,7 @@ def test_the_return_still_totals_line_167_first() -> None:
     first = _steps()[0]
 
     assert first["name"] == "core/record_total"
-    assert first["consumes"] == {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"}
+    assert first["consumes"] == {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"}
     assert first["produces"] == {"output": "ca/refund_or_balance_owing"}
 
 
