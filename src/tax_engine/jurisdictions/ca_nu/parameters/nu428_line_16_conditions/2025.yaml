@@ -2,8 +2,12 @@
 # 5014-PC): the amount is claimed "if the rules are met for claiming the amount on line 30400 of your
 # return", and Schedule 5 line 30400 is claimed only if "you did not claim an amount on line 30300"
 # (the spouse amount, NU428 line 13, line 58120). The count is 0 when an amount is claimed on line 13
-# (position 1) and an amount is claimed on line 16 (position 2), the case the form rules out, else 1.
-# Both are the amounts of the lines, read as 0 where blank. The result is a count, not a
+# (position 1) and an amount is claimed on line 16 (position 2), or when the filer had a spouse or
+# common-law partner on December 31 (count 1 is 1), was living with, supporting or supported by them
+# (count 2 is 1) and an amount is claimed on line 16 (amount 2): the first condition of line 30400 is
+# "You did not have a spouse or common-law partner or, if you did, you were not living with them,
+# supporting them, or being supported by them". Otherwise 1. The amounts are the amounts of the
+# lines, read as 0 where blank. The result is a count, not a
 # dollars-and-cents box, so there is no rounding.
 family: ca-nu/nu428_line_16_conditions
 tax_year: 2025
@@ -17,5 +21,13 @@ conditions:
     parts:
       - tests:
           - {reads: amount, position: "1", relation: more_than, than: "0"}
+      - tests:
+          - {reads: amount, position: "2", relation: more_than, than: "0"}
+  - text: had a partner, lived with, supported or was supported by them, and claims line 16
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
       - tests:
           - {reads: amount, position: "2", relation: more_than, than: "0"}

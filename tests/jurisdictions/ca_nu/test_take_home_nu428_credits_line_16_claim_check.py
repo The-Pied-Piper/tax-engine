@@ -12,17 +12,51 @@ from __future__ import annotations
 from tests.jurisdictions.ca_nu.test_take_home_nu428_credits_line_18_chart import _part
 
 
-def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16() -> None:
+def test_the_part_is_the_five_steps_of_the_schedule_5_check_on_lines_13_and_16() -> None:
     part = _part("nu428_credits_line_16_claim_check.yaml")
 
     assert part["form"] == {"name": "ca-nu/nu428_credits"}
     assert part["capabilities"] == [
         {
+            "name": "core/first_record_count",
+            "title": "Spouse or common-law partner on December 31",
+            "consumes": {
+                "records": "ca/t1_lines_copied_by_provinces."
+                "spouse_or_common_law_partner_on_december_31_checked"
+            },
+            "produces": {"output": "ca-nu/nu428_line_16_spouse_or_common_law_partner"},
+        },
+        {
+            "name": "core/first_record_count",
+            "title": "Living with, supporting, or being supported by your spouse or "
+            "common-law partner",
+            "consumes": {"records": "ca/schedule_5.partner_lived_with_supported_or_supported_by"},
+            "blank": {"records": {"ca/partner_lived_with_supported_or_supported_by": "pass_on"}},
+            "produces": {
+                "output": "ca-nu/nu428_line_16_partner_lived_with_supported_or_supported_by"
+            },
+        },
+        {
+            "name": "ca/yes_or_no_count",
+            "title": "Living with, supporting, or being supported by your spouse or "
+            "common-law partner, checked",
+            "consumes": {
+                "count": "ca-nu/nu428_line_16_partner_lived_with_supported_or_supported_by"
+            },
+            "blank": {"count": "1"},
+            "produces": {
+                "output": "ca-nu/nu428_line_16_partner_lived_with_supported_or_supported_by_checked"
+            },
+        },
+        {
             "name": "ca/count_by_conditions",
             "title": "Whether line 16 may be claimed beside line 13",
             "params": {"conditions": "ca-nu/nu428_line_16_conditions"},
             "consumes": {
-                "counts": [],
+                "counts": [
+                    "ca-nu/nu428_line_16_spouse_or_common_law_partner",
+                    "ca-nu/nu428_line_16_partner_lived_with_supported_or_supported_by_checked",
+                ],
                 "amounts": [
                     "ca-nu/nu428_spouse_or_common_law_partner_amount_line_13",
                     "ca-nu/nu428_eligible_dependant_amount_copied_line_16",
