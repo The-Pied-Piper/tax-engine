@@ -134,6 +134,36 @@ def test_the_eligible_spouse_conditions_are_one_yes_or_no_check_each() -> None:
     ]
 
 
+DEPENDANT_CONDITIONS = (
+    "ca-qc/cwb_dependant_custody_and_control_child",
+    "ca-qc/cwb_dependant_kinship_child",
+    "ca-qc/cwb_dependant_eligible_for_cwb",
+    "ca-qc/cwb_dependant_died_after_june_30_not_living_with_you",
+    "ca-qc/cwb_dependant_not_living_with_you_on_december_31",
+    "ca-qc/cwb_dependant_died_on_or_before_june_30",
+    "ca-qc/cwb_dependant_19_or_older_on_december_31",
+    "ca-qc/cwb_dependant_partner_child",
+    "ca-qc/cwb_resided_with_child",
+)
+
+
+def test_the_eligible_dependant_conditions_are_one_yes_or_no_check_each() -> None:
+    steps = _steps("schedule_6_eligible_dependant_conditions.yaml") + _steps(
+        "schedule_6_resided_with_child.yaml"
+    )
+
+    assert steps == [
+        {
+            "name": "ca/yes_or_no_count",
+            "reference": None,
+            "params": None,
+            "consumes": {"count": condition},
+            "produces": {"output": f"{condition}_checked"},
+        }
+        for condition in DEPENDANT_CONDITIONS
+    ]
+
+
 def test_the_filer_conditions_met_counts_the_checked_answers() -> None:
     assert _steps("schedule_6_filer_conditions_met.yaml") == [
         {
