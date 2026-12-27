@@ -76,7 +76,9 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     # allowed (`ca/schedule_5_line_30400_claim_allowed_minimum`, a count with no unit) and the one
     # claim of NT428 line 16 (`ca-nt/nt428_line_16_claim_allowed_minimum`, likewise), the one
     # agreement of the situations and months of Quebec Schedule K Part B that is required
-    # (`ca-qc/schedule_k_months_and_situations_minimum`, a count with no unit), and the age
+    # (`ca-qc/schedule_k_months_and_situations_minimum`, a count with no unit), the one claim of
+    # NU428 line 16 that is allowed (`ca-nu/nu428_line_16_claim_allowed_minimum`, a count with
+    # no unit), and the age
     # under which a child counts for the amount for young children
     # (`ca/young_child_age_limit`, in `core/years`).
     counts = {
@@ -87,6 +89,7 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
         "schedule_5_line_30400_claim_allowed_minimum",
         "nt428_line_16_claim_allowed_minimum",
         "schedule_k_months_and_situations_minimum",
+        "nu428_line_16_claim_allowed_minimum",
         "solidarity_living_alone_or_with_spouse_maximum",
         "young_child_age_limit",
     }
