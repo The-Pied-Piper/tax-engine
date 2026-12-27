@@ -171,8 +171,7 @@ split income."""
 NET_FEDERAL_TAX = AmountKind.declare(CATALOG, "net_federal_tax", non_negative=True)
 """Net federal tax, T1 line 142 (line 42000) "Add lines 139 to 141. Net federal tax", as built for
 the take-home return: the sum of one part, line 139 (`federal_tax_less_credits`, line 41700). Lines
-140 (41500) and 141 (41800) are absent for the take-home filer and are left out. The second part of the T1 form reads it as
-line 149 of line 167.
+140 (41500) and 141 (41800) are absent for the take-home filer and are left out.
 """
 
 CPP_PAYABLE_ON_SELF_EMPLOYMENT = AmountKind.declare(
@@ -200,7 +199,8 @@ TOTAL_PAYABLE = AmountKind.declare(CATALOG, "total_payable", non_negative=True)
 """Total payable, T1 line 148 (line 43500) "Add lines 143 to 147. Total payable", as built for the
 take-home return: the sum of two parts, line 143 (`net_federal_tax`, line 42000) and line 147
 (`provincial_tax_line_42800`, the provincial tax, entered on line 42800). Lines 144
-(42100), 145 (42120) and 146 (42200) are absent for the take-home filer and are left out.
+(42100), 145 (42120) and 146 (42200) are absent for the take-home filer and are left out. The second
+part of the T1 form reads it as line 149 of line 167.
 """
 
 PROVINCIAL_TAX_LINE_42800 = AmountKind.declare(
