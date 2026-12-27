@@ -111,7 +111,7 @@ def test_line_23_is_blank_when_no_dependant_net_income_is_given(
     assert line_23(take_home_service, None) is None
 
 
-@pytest.mark.parametrize("partner", ["17000", "22322.99", "-100"])
+@pytest.mark.parametrize("partner", ["17000", "0", "-100"])
 def test_line_23_beside_a_line_20_amount_is_refused(
     take_home_service: TakeHomeService, partner: str
 ) -> None:
@@ -125,7 +125,12 @@ def test_line_23_of_nothing_beside_a_line_20_amount_is_allowed(
     assert line_23(take_home_service, "22323", partner="17000") == D("0.00")
 
 
+@pytest.mark.parametrize(("partner", "allowed"), [("22322.99", False), ("22323", True)])
 def test_the_partner_base_is_where_line_20_stops_blocking_line_23(
-    take_home_service: TakeHomeService,
+    take_home_service: TakeHomeService, partner: str, allowed: bool
 ) -> None:
-    assert line_23(take_home_service, "10000", partner="22323") == D("12323.00")
+    if allowed:
+        assert line_23(take_home_service, "10000", partner=partner) == D("12323.00")
+    else:
+        with pytest.raises(InputBelowBoundError):
+            line_23(take_home_service, "10000", partner=partner)
