@@ -32,6 +32,17 @@ CONDITIONS = (
     "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
     "ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31",
 )
+DEPENDANT_CONDITIONS = (
+    "ca-qc/cwb_dependant_custody_and_control_child",
+    "ca-qc/cwb_dependant_kinship_child",
+    "ca-qc/cwb_dependant_eligible_for_cwb",
+    "ca-qc/cwb_dependant_died_after_june_30_not_living_with_you",
+    "ca-qc/cwb_dependant_not_living_with_you_on_december_31",
+    "ca-qc/cwb_dependant_died_on_or_before_june_30",
+    "ca-qc/cwb_dependant_19_or_older_on_december_31",
+    "ca-qc/cwb_dependant_partner_child",
+    "ca-qc/cwb_resided_with_child",
+)
 FILER_CONDITIONS = (
     "ca-qc/cwb_filer_not_resident_throughout_year",
     "ca-qc/cwb_filer_full_time_student_more_than_13_weeks",
@@ -132,19 +143,6 @@ def test_the_eligible_spouse_conditions_are_one_yes_or_no_check_each() -> None:
         }
         for condition in CONDITIONS
     ]
-
-
-DEPENDANT_CONDITIONS = (
-    "ca-qc/cwb_dependant_custody_and_control_child",
-    "ca-qc/cwb_dependant_kinship_child",
-    "ca-qc/cwb_dependant_eligible_for_cwb",
-    "ca-qc/cwb_dependant_died_after_june_30_not_living_with_you",
-    "ca-qc/cwb_dependant_not_living_with_you_on_december_31",
-    "ca-qc/cwb_dependant_died_on_or_before_june_30",
-    "ca-qc/cwb_dependant_19_or_older_on_december_31",
-    "ca-qc/cwb_dependant_partner_child",
-    "ca-qc/cwb_resided_with_child",
-)
 
 
 def test_the_eligible_dependant_conditions_are_one_yes_or_no_check_each() -> None:

@@ -78,6 +78,7 @@ T1_PARTS = sorted(
 FORM_PART = "capabilities: []\n"
 FORM = "ca-qc/schedule_6"
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
+PARENT_OF_A_CHILD = "ca/parent_of_a_child"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse_line_38101"
 PARTNER_DIED = "ca-qc/cwb_partner_died_on_or_before_june_30"
@@ -122,7 +123,7 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
-        given.append(Artifact(quebec_kinds().kind("ca/parent_of_a_child"), dependant))
+        given.append(Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant))
     worksheets = take_home_service(
         HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))

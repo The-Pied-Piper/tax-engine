@@ -39,6 +39,7 @@ CONDITIONS = (
 STUDENT = CONDITIONS[2]
 DIED_ANSWER = "ca-qc/cwb_partner_died_on_or_before_june_30"
 DEPENDANT_ANSWER = "ca-qc/cwb_eligible_dependant_line_38100"
+PARENT_OF_A_CHILD = "ca/parent_of_a_child"
 HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
@@ -75,7 +76,7 @@ def _eligible_spouse(
         given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     if dependant_answer is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT_ANSWER), dependant_answer))
-        given.append(Artifact(quebec_kinds().kind("ca/parent_of_a_child"), dependant_answer))
+        given.append(Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant_answer))
     worksheets = take_home_service(
         HEADER,
         FORM_PART,
