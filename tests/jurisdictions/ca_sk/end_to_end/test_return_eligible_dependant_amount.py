@@ -117,16 +117,19 @@ PARTNER = "ca/spouse_net_income_line_4"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 
 
-def _both_claimed(partner: str, dependant: str) -> TaxCalculationResult:
+def _both_claimed(partner: str, dependant: str, lived_with: int | None = 0) -> TaxCalculationResult:
     kinds = artifact_kinds()
     given = [
         Artifact(EMPLOYMENT_INCOME, D("70000")),
         Artifact(kinds.kind(PARTNER), D(partner)),
         Artifact(kinds.kind(SPOUSE), 1),
-        # A filer who had a partner claims the dependant only if not living with them.
-        Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), 0),
         Artifact(kinds.kind(DEPENDANT), D(dependant)),
     ]
+    # A filer who had a partner claims the dependant only if not living with them.
+    if lived_with is not None:
+        given.append(
+            Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), lived_with)
+        )
     return build_tax_computation().compute(TaxCalculationRequest(SASKATCHEWAN, 2025, tuple(given)))
 
 
@@ -147,3 +150,15 @@ def test_the_dependant_amount_is_credited_when_the_partner_is_above_the_provinci
     assert credits.get(kinds.kind("ca-sk/sk428_eligible_dependant_amount_allowed")).value == D(
         "11440.00"
     )
+
+
+# Schedule 5 line 30400: "You did not have a spouse or common-law partner or, if you did, you were
+# not living with them, supporting them, or being supported by them". A partner above the
+# provincial base leaves line 13 at 0, and a dependant net income of 17,000 is above the federal
+# basic personal amount, so only the lived-with leg refuses the provincial amount.
+@pytest.mark.parametrize("lived_with", [1, None])
+def test_the_dependant_amount_is_refused_beside_a_partner_lived_with(
+    lived_with: int | None,
+) -> None:
+    with pytest.raises(InputBelowBoundError, match="ca-sk/sk428_eligible_dependant_claim_allowed"):
+        _both_claimed("25000", "17000", lived_with)
