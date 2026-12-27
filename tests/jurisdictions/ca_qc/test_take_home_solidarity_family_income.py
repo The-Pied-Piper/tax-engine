@@ -1,9 +1,8 @@
 """The solidarity credit's family income: TP-1 line 275, "Net income", plus the partner's.
 
-Source: Revenu Quebec "Calculation of the Credit" (a web page) and Schedule D: the credit for July
-2026 to June 2027 is reduced from "line 275 of your return plus, if you had a spouse, line 275 of
-your spouse's return". Line 275 is the export of the TP-1 net income form, which another form reads
-as a record list, so the first step is `core/record_total` over
+Source: the guide TP-1.G-V: the family income is "the amount on line 275 of your return plus, if you
+had a spouse on December 31, the amount on line 275 of your spouse's return".
+Line 275 is the export of the TP-1 net income form, which another form reads as a record list, so the first step is `core/record_total` over
 `ca-qc/tp1_net_income.tp1_net_income_line_275`. The partner's income is the spouse's line 275
 Schedule B owns (`ca-qc/schedule_b.spouse_line_275`, a blank
 read as 0). TP-1 line 275 is floored per
