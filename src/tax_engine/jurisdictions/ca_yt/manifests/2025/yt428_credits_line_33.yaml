@@ -1,0 +1,16 @@
+# Form YT428 (CRA 5011-C) line 33 and line 58640: "Line 33 and line 58640: Amounts transferred from your
+# spouse or common-law partner (attach Schedule YT(S2))". Schedule YT(S2) line 13 says to enter its
+# amount on line 58640 of Form YT428, so the one step is core/record_total over the schedule's line 13
+# export (same as yt428_credits_line_30.yaml). A caller with no spouse figures has line 13 of 0, so
+# line 33 is 0. Line 34 adds it.
+form:
+  name: ca-yt/yt428_credits
+capabilities:
+  - name: core/record_total
+    title: "Amounts transferred from your spouse or common-law partner"
+    reference: "33"
+    unit: ca/cad
+    consumes:
+      records: ca-yt/yt428_s2.yt428_s2_amounts_transferred_line_13
+    produces:
+      output: ca-yt/yt428_amounts_transferred_from_spouse_or_partner_line_33

@@ -713,6 +713,15 @@ def test_a_produced_negative_names_the_capability_the_kind_and_the_value() -> No
     assert str(raised.value) == "Link produced ex/h -4, which cannot be negative"
 
 
+def test_a_produced_negative_names_the_figure_title_when_it_has_one() -> None:
+    with pytest.raises(CapabilityContractError) as raised:
+        negative_output_composition().compute(
+            Artifact(A, D(1)), figure_titles={"h": "The h figure"}
+        )
+
+    assert str(raised.value) == 'Link produced ex/h -4, which cannot be negative ("The h figure")'
+
+
 def test_a_produced_negative_gives_the_value_as_it_was_produced() -> None:
     with pytest.raises(CapabilityContractError) as raised:
         negative_output_composition().compute(Artifact(A, D("1.00")))

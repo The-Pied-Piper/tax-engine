@@ -1,0 +1,15 @@
+# Schedule 6 (5005-S6, 2025): the answer of schedule_6_resided_with_child_inputs.yaml (a blank is read
+# as 0) checked by ca/yes_or_no_count, which refuses a count above 1. schedule_6_age_19_or_older.yaml
+# reads the checked answer ("you resided with your spouse or common-law partner or your child"). Not a
+# line of the form.
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Resided with your child answer"
+    consumes:
+      count: ca-qc/cwb_resided_with_child
+    blank:
+      count: "0"
+    produces:
+      output: ca-qc/cwb_resided_with_child_checked

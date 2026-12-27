@@ -33,7 +33,8 @@ IDENTIFIER = "ca-qc/solidarity_qst_component_amount"
         ({"alone": 1}, "535.00"),
         ({"alone": 1, "tenant": 1}, "535.00"),
         ({"spouse": 1}, "726.00"),
-        ({"alone": 1, "spouse": 1}, "898.00"),
+        # Line 40 typed without a spouse is ignored.
+        ({"spouse": 1, "had_spouse": 0}, "363.00"),
     ],
 )
 def test_qst_component_amount_is_the_printed_figure(

@@ -13,8 +13,8 @@ inputs:
     required: false
     default: null
     basis: 'Schedule 6 (5005-S6): "You were a resident of Canada throughout 2025"'
-  - name: ca-qc/cwb_filer_full_time_student_without_eligible_dependant
-    title: "You were enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year and had no eligible dependant at the end of the year (1 for yes, 0 for no)"
+  - name: ca-qc/cwb_filer_full_time_student_more_than_13_weeks
+    title: "You were enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year (1 for yes, 0 for no)"
     required: false
     default: null
     basis: 'Schedule 6 (5005-S6): "You were enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year, unless you had an eligible dependant at the end of the year"'

@@ -30,13 +30,16 @@ ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse"
 CONDITIONS = (
     "ca-qc/cwb_partner_separate_and_apart_90_days",
     "ca-qc/cwb_partner_not_resident_throughout_year",
-    "ca-qc/cwb_partner_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_partner_full_time_student_more_than_13_weeks",
     "ca-qc/cwb_partner_confined_90_days",
     "ca-qc/cwb_partner_exempt_from_income_tax",
     "ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",
     "ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31",
 )
+STUDENT = CONDITIONS[2]
 DIED_ANSWER = "ca-qc/cwb_partner_died_on_or_before_june_30"
+DEPENDANT_ANSWER = "ca-qc/cwb_eligible_dependant_line_38100"
+PARENT_OF_A_CHILD = "ca/parent_of_a_child"
 HEADER = dedent("""\
     jurisdiction: CA-QC
     version: 1
@@ -60,6 +63,7 @@ def _eligible_spouse(
     line_answer: int | None = None,
     died_answer: int | None = None,
     failed_condition: str | None = None,
+    dependant_answer: int | None = None,
 ) -> int:
     given: list[Artifact[Any]] = []
     if answer is not None:
@@ -70,6 +74,9 @@ def _eligible_spouse(
         given.append(Artifact(quebec_kinds().kind(DIED_ANSWER), died_answer))
     if failed_condition is not None:
         given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
+    if dependant_answer is not None:
+        given.append(Artifact(quebec_kinds().kind(DEPENDANT_ANSWER), dependant_answer))
+        given.append(Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant_answer))
     worksheets = take_home_service(
         HEADER,
         FORM_PART,
@@ -79,6 +86,11 @@ def _eligible_spouse(
         "schedule_6_partner_died_on_or_before_june_30.yaml",
         "schedule_6_eligible_spouse_conditions_inputs.yaml",
         "schedule_6_eligible_spouse_conditions.yaml",
+        "schedule_6_line_38100_inputs.yaml",
+        "schedule_6_line_38100.yaml",
+        "schedule_6_eligible_dependant_conditions_inputs.yaml",
+        "schedule_6_eligible_dependant_conditions.yaml",
+        "schedule_6_eligible_dependant.yaml",
         "schedule_6_eligible_spouse.yaml",
         *T1_BIRTH_YEAR_PARTS,
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -117,3 +129,17 @@ def test_a_spouse_who_fails_a_printed_condition_is_not_an_eligible_spouse(
     take_home_service: TakeHomeService, condition: str
 ) -> None:
     assert _eligible_spouse(take_home_service, 1, None, None, condition) == 0
+
+
+def test_a_student_spouse_with_an_eligible_dependant_is_an_eligible_spouse(
+    take_home_service: TakeHomeService,
+) -> None:
+    assert _eligible_spouse(take_home_service, 1, None, None, STUDENT, 1) == 1
+
+
+def test_an_eligible_dependant_does_not_excuse_another_failed_condition_of_the_spouse(
+    take_home_service: TakeHomeService,
+) -> None:
+    other = "ca-qc/cwb_partner_confined_90_days"
+
+    assert _eligible_spouse(take_home_service, 1, None, None, other, 1) == 0

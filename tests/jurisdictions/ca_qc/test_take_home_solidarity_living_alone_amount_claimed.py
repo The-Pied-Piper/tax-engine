@@ -56,7 +56,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
             "amount": "ca-qc/solidarity_living_alone_amount",
-            "count": "ca-qc/solidarity_lived_alone_checked_line_12",
+            "count": "ca-qc/solidarity_lived_alone_claimed_line_12",
         },
         "produces": {"output": IDENTIFIER},
     }
