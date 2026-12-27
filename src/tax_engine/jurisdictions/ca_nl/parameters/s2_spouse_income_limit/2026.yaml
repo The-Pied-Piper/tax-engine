@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2026) Table 8.1, the first Newfoundland and Labrador bracket; to be confirmed against the 2026 form text when CRA publishes the schedule.
+# Derivation: the 2025 schedule prints the first Newfoundland and Labrador bracket's upper bound ($44,192) and rate (8.7%) on line 6; the 2026 first bracket is 44,678 at 8.7% (ca-nl/brackets_lines_2_to_8 for 2026, T4127 (Jan 2026) Table 8.1), so the threshold is 44,678 and the rate is 8.7%.
+# The 2026 Schedule NL(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2026 Schedule NL(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule NL(S2) line 6, 2026: "Enter the amount from line 26000 of their return on line 6 if it is $44,192 or less ... Amount from line 8 or 15, whichever applies, of their Form NL428 divided by 8.7%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nl/s2_spouse_income_limit
+tax_year: 2026
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
+rounding: {increment: "0.01", mode: half_up}
+threshold: "44678"
+rate: "0.087"

@@ -31,7 +31,7 @@ LINE_PART = "schedule_6_filer_conditions.yaml"
 FORM = "ca-qc/schedule_6"
 CONDITIONS = (
     "ca-qc/cwb_filer_not_resident_throughout_year",
-    "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+    "ca-qc/cwb_filer_full_time_student_more_than_13_weeks",
     "ca-qc/cwb_filer_confined_90_days",
     "ca-qc/cwb_filer_exempt_from_income_tax",
     "ca-qc/cwb_filer_died_on_or_before_june_30",

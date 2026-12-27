@@ -2787,20 +2787,21 @@ CWB_PARTNER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer, refused
 above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6): a
-condition of an eligible spouse ("An eligible spouse is a person who meets all of the following
-conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
-0 for no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+spouse or common-law partner ("enrolled as a full-time student at a designated educational
+institution for a total of more than 13 weeks in the year, unless ... an eligible dependant at
+the end of the year"). 1 for yes, 0 for no, read as 0 when the caller gives none. The exclusion
+applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`).
+Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_PARTNER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_partner_confined_90_days", non_negative=True
@@ -3169,9 +3170,27 @@ $3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
 of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
-child"): Quebec's `ca/age_19_or_older` flag, worked out once from the year of birth, taken by
-`core/first_record_count`: 1 or 0, blank when the year is blank. Quebec's flag takes no spouse or
-child answers; not a line of the form."""
+child"): worked out in Schedule 6 from the checked year of birth (`ca-qc/cwb_birth_year`), residing
+with the partner (`ca-qc/cwb_resided_with_partner`) and the eligible dependant answer
+(`ca-qc/cwb_eligible_dependant_checked_line_38100`): 1 or 0, blank when the year is blank. A filer
+under 19 passes only by residing with a partner or having an eligible dependant. Not a line of the
+form."""
+
+CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
+"""The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
+by the Schedule 6 (5005-S6) age test. Not a line of the form."""
+
+CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
+"""Resided with your spouse or common-law partner, as Schedule 6 (5005-S6) reads it in its opening
+conditions ("you resided with your spouse or common-law partner"): 1 only with a spouse or
+common-law partner (`ca-qc/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
+apart for 90 days or more including December 31
+(`ca-qc/cwb_partner_separate_and_apart_90_days_checked`) and not a partner who died after June 30
+without the filer cohabiting on the date of death
+(`ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked`), else 0, never
+blank. Not a line of the form."""
 
 AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
 """Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
@@ -3303,20 +3322,20 @@ CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer,
 refused above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6):
-a condition on the filer's own claim ("You cannot claim the CWB if any of the following
-conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
-no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+filer ("enrolled as a full-time student at a designated educational institution for a total of
+more than 13 weeks in the year, unless ... an eligible dependant at the end of the year"). 1 for
+yes, 0 for no, read as 0 when the caller gives none. The exclusion applies only without an
+eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`). Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_FILER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_filer_confined_90_days", non_negative=True
@@ -4903,10 +4922,25 @@ your spouse received the Family Allowance", the children in shared custody, none
 `ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
 0 when the caller gives none."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_CHECKED_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_checked_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?", checked: the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0, refused above 1."""
+
 SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
-spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+spouse?": the checked answer times the filer having had a spouse on December 31
+(`ca-qc/solidarity_family_income_spouse`), 1 or 0, so an answer of yes without a spouse is
+ignored."""
+
+SOLIDARITY_LIVED_ALONE_CLAIMED_LINE_12 = CountKind.declare(
+    CATALOG, "solidarity_lived_alone_claimed_line_12", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 12, the one claimed: the checked answer, refused
+when line 40 is also yes (`ca-qc/solidarity_spouse`), since one who lives alone does not live with a
+spouse."""
 
 SOLIDARITY_FAMILY_INCOME_SPOUSE = CountKind.declare(
     CATALOG, "solidarity_family_income_spouse", non_negative=True
