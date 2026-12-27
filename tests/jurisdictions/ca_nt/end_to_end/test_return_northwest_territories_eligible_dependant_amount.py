@@ -122,6 +122,8 @@ def _both_claimed(partner: str, dependant: str) -> TaxCalculationResult:
         Artifact(EMPLOYMENT_INCOME, D("70000")),
         Artifact(kinds.kind(PARTNER), D(partner)),
         Artifact(kinds.kind(SPOUSE), 1),
+        # A filer who had a partner claims the dependant only if not living with them.
+        Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), 0),
         Artifact(kinds.kind(DEPENDANT), D(dependant)),
     ]
     return build_tax_computation().compute(

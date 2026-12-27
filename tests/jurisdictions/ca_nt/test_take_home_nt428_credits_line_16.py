@@ -75,6 +75,8 @@ def line_16(
         kinds = artifact_kinds()
         given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)))
         given.append(Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1))
+        # A filer who had a partner claims the dependant only if not living with them.
+        given.append(Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), 0))
     if dependant is not None:
         given.append(
             Artifact(artifact_kinds().kind("ca/eligible_dependant_net_income_line_4"), D(dependant))
