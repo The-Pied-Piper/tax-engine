@@ -21,6 +21,7 @@ from tests.jurisdictions.ca_mb.support import manitoba_kinds
 
 D = Decimal
 INPUT = "ca-mb/mb479_dependent_children_number_line_16"
+EXCLUSIONS = "ca-mb/mb479_basic_credit_exclusions_count_line_7"
 OUTPUT = "ca-mb/mb479_dependent_children_credit_line_16"
 
 
@@ -32,7 +33,7 @@ def test_line_16(tmp_path: Path, count: str, expected: str) -> None:
     value = compute_line(
         tmp_path,
         "mb479_line_16.yaml",
-        {INPUT: count},
+        {INPUT: count, EXCLUSIONS: "1"},
         OUTPUT,
         extra_parts=(
             MB_PARTS / "mb479_line_16_amount.yaml",
@@ -42,6 +43,22 @@ def test_line_16(tmp_path: Path, count: str, expected: str) -> None:
     )
 
     assert value == D(expected)
+
+
+def test_a_non_qualifying_condition_bars_the_line(tmp_path: Path) -> None:
+    value = compute_line(
+        tmp_path,
+        "mb479_line_16.yaml",
+        {INPUT: "2", EXCLUSIONS: "0"},
+        OUTPUT,
+        extra_parts=(
+            MB_PARTS / "mb479_line_16_amount.yaml",
+            MB_PARTS / "mb479_line_16_dependants_inputs.yaml",
+        ),
+        form_name="ca-mb/mb479",
+    )
+
+    assert value == D("0.00")
 
 
 def test_a_fraction_of_a_child_is_refused_and_a_whole_number_is_read() -> None:

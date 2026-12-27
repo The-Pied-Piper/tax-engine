@@ -40,9 +40,12 @@ TAKE_HOME = TakeHomeFolders()
 
 class TakeHomeService(Protocol):
     """Builds the engine over a temporary Yukon manifest made of a test header, a
-    form declaration and real part files of the take-home folder."""
+    form declaration and real part files of the take-home folder. `other_forms` are declarations of
+    forms a part reads apart from its own, such as Schedule YT(S2) for YT428 line 33."""
 
-    def __call__(self, header: str, form: str, *parts: str) -> TaxComputationService: ...
+    def __call__(
+        self, header: str, form: str, *parts: str, other_forms: tuple[str, ...] = ()
+    ) -> TaxComputationService: ...
 
 
 @pytest.fixture
@@ -57,11 +60,15 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
     registered engine.
     """
 
-    def build(header: str, form: str, *parts: str) -> TaxComputationService:
+    def build(
+        header: str, form: str, *parts: str, other_forms: tuple[str, ...] = ()
+    ) -> TaxComputationService:
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
         (folder / "01_form.yaml").write_text(form, encoding="utf-8")
+        for number, other in enumerate(other_forms):
+            (folder / f"01_other_form_{number}.yaml").write_text(other, encoding="utf-8")
         for number, part in enumerate(dict.fromkeys(parts), start=2):
             found = next(TAKE_HOME.rglob(part))
             (folder / f"{number:02d}_{part}").write_text(

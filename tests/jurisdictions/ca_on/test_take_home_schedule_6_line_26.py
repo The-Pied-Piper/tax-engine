@@ -35,6 +35,11 @@ PARTS = (
     "schedule_6_eligible_spouse_conditions_inputs.yaml",
     "schedule_6_eligible_spouse_conditions.yaml",
     "schedule_6_eligible_spouse.yaml",
+    "schedule_6_line_38100_inputs.yaml",
+    "schedule_6_line_38100.yaml",
+    "schedule_6_eligible_dependant_conditions_inputs.yaml",
+    "schedule_6_eligible_dependant_conditions.yaml",
+    "schedule_6_eligible_dependant.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
     "schedule_6_line_26.yaml",
 )

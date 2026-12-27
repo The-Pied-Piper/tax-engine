@@ -43,6 +43,7 @@ ALBERTA = JurisdictionCode("CA-AB")
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 PARTNER = "ca/spouse_net_income_line_4"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+LIVED_WITH = "ca/partner_lived_with_supported_or_supported_by"
 
 
 def _sheets(salary: str, dependant: str | None, partner: str | None = None) -> TaxCalculationResult:
@@ -53,6 +54,7 @@ def _sheets(salary: str, dependant: str | None, partner: str | None = None) -> T
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
         given.append(Artifact(kinds.kind(SPOUSE), 1))
+        given.append(Artifact(kinds.kind(LIVED_WITH), 0))
     return build_tax_computation().compute(TaxCalculationRequest(ALBERTA, 2025, tuple(given)))
 
 

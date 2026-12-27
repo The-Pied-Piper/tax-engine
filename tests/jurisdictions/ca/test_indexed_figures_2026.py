@@ -37,6 +37,9 @@ FIGURES: list[tuple[str, ParameterKind[Any], str]] = [
     ("spouse_return_age_amount_maximum", CREDIT, "9208"),
     ("spouse_return_disability_amount_maximum", CREDIT, "16373"),
     ("amt_basic_exemption", CREDIT, "181440.00"),
+    ("medical_supplement_threshold", CREDIT, "33960"),
+    ("medical_supplement_maximum", AMOUNT, "1534"),
+    ("medical_supplement_working_income_minimum", CREDIT, "4478"),
 ]
 
 

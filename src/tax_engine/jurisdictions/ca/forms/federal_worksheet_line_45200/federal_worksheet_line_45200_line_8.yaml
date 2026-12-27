@@ -1,0 +1,17 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 8. The form prints: "Line 8: Line 6 minus line 7 (if negative, enter "0")". One
+# core/subtract_not_below_zero step.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Line 6 minus line 7"
+    reference: "8"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/medical_supplement_line_6
+      less: ca/medical_supplement_income_threshold
+    produces:
+      output: ca/medical_supplement_line_8

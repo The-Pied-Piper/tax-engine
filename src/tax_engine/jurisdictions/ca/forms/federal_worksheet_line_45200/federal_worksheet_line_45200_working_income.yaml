@@ -1,0 +1,47 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E), "In addition, the total of the following two amounts must be $4,390 or more": your
+# employment income from lines 10100 and 10400 of your return. Both lines belong to the T1 employment
+# income form, which exports them; another form reads an export only as a record list, so each is
+# totalled by core/record_total and core/sum adds them. The working income is that employment income.
+# The deductions of lines 20700, 21200, 22900 and 23100, the amounts from a wage-loss replacement
+# plan, the net self-employment income and line 21500 are not built in the take-home return, so they
+# are not steps here; the sum of the working income therefore has one part, as Schedule 6 line 5 does.
+# Not lines of the form.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 10100 of the return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_employment_income.employment_income_line_10100
+    produces:
+      output: ca/medical_supplement_employment_income_line_10100
+  - name: core/record_total
+    title: "Amount from line 10400 of the return"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_employment_income.other_employment_income_line_10400
+    produces:
+      output: ca/medical_supplement_employment_income_line_10400
+  - name: core/sum
+    title: "Employment income from lines 10100 and 10400 of the return"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/medical_supplement_employment_income_line_10100
+        - ca/medical_supplement_employment_income_line_10400
+    produces:
+      output: ca/medical_supplement_employment_income
+  - name: core/sum
+    title: "Working income"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/medical_supplement_employment_income
+    produces:
+      output: ca/medical_supplement_working_income

@@ -1,0 +1,14 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E). This part names the form and its export; the form is one form, so its lines read each
+# other directly. Each line's capability goes in a part of its own with the same `form.name`. Export:
+# the supplement (`ca/refundable_medical_expense_supplement`), which line 16 says to enter on line
+# 45200 of the return and which the take-home lists as a benefit paid to the filer. It is not read by
+# T1 line 48200 (total credits): the worksheet reads the T1's medical claim (line 33200), so the T1
+# reading it back would be a cycle between the two forms.
+form:
+  name: ca/federal_worksheet_line_45200
+  title: "Federal Worksheet: Line 45200 Refundable medical expense supplement"
+  required: true
+  exports:
+    - ca/refundable_medical_expense_supplement
+capabilities: []

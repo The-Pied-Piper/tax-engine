@@ -36,7 +36,7 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import FEDERAL_FORMS, form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
-from tests.kinds import non_negative
+from tests.kinds import bundled_kinds, non_negative
 
 D = Decimal
 
@@ -49,7 +49,16 @@ PARTS = (
     "schedule_6_eligible_spouse_conditions_inputs.yaml",
     "schedule_6_eligible_spouse_conditions.yaml",
     "schedule_6_eligible_spouse.yaml",
+    "schedule_6_line_38100_inputs.yaml",
+    "schedule_6_line_38100.yaml",
+    "schedule_6_eligible_dependant_conditions_inputs.yaml",
+    "schedule_6_eligible_dependant_conditions.yaml",
+    "schedule_6_eligible_dependant.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
+    "schedule_6_resided_with_partner.yaml",
+    "schedule_6_resided_with_child_inputs.yaml",
+    "schedule_6_resided_with_child.yaml",
+    "schedule_6_age_19_or_older.yaml",
     "schedule_6_line_21.yaml",
 )
 
@@ -96,17 +105,49 @@ def test_line_21_is_zero_when_under_19_at_the_end_of_2025(
     assert value.as_tuple().exponent == -2
 
 
-def test_the_part_reads_the_flag_claims_both_figures_chooses_one_and_multiplies_by_the_flag() -> (
-    None
-):
+@pytest.mark.parametrize(
+    ("answers", "expected"),
+    [
+        ({"ca/cwb_resided_with_child": 1}, D("1633.00")),
+        ({"ca/cwb_resided_with_child": 0}, D("0.00")),
+        # A child eligible for the CWB is no eligible dependant, but the filer resided with them.
+        (
+            {"ca/parent_of_a_child": 1, "ca/cwb_dependant_eligible_for_cwb": 1},
+            D("0.00"),
+        ),
+        (
+            {
+                "ca/parent_of_a_child": 1,
+                "ca/cwb_dependant_eligible_for_cwb": 1,
+                "ca/cwb_eligible_dependant_line_38100": 0,
+                "ca/cwb_resided_with_child": 1,
+            },
+            D("1633.00"),
+        ),
+    ],
+)
+def test_line_21_passes_an_under_19_filer_who_resided_with_their_child(
+    take_home_service: TakeHomeService, answers: dict[str, int], expected: Decimal
+) -> None:
+    kinds = bundled_kinds()
+    given = (
+        Artifact(BIRTH_YEAR, 2008),
+        *(Artifact(kinds.kind(name), value) for name, value in answers.items()),
+    )
+    worksheets = take_home_service(HEADER, FORM, *PARTS).compute(
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, given)
+    )
+    (sheet,) = worksheets["ca/schedule_6"]
+
+    assert sheet.get(CWB_MAXIMUM).value == expected
+
+
+def test_the_part_claims_both_figures_chooses_one_and_multiplies_by_the_age_test() -> None:
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_line_21.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    flag, claim, family_claim, choice, line = part["capabilities"]
-    assert flag["name"] == "core/first_record_count"
-    assert flag["consumes"] == {"records": "ca/t1_lines_copied_by_provinces.age_19_or_older"}
-    assert flag["produces"] == {"output": "ca/cwb_age_19_or_older"}
+    claim, family_claim, choice, line = part["capabilities"]
     assert claim["name"] == "core/credit_amount"
     assert claim["params"] == {"amount": "ca/cwb_maximum"}
     assert claim["produces"] == {"output": "ca/cwb_maximum_claim"}

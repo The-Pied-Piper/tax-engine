@@ -408,6 +408,13 @@ SPOUSE_NET_INCOME_LINE_4_IF_SPOUSE = AmountKind.declare(
 without, which is no claim, as a blank input is. Signed, as the input is. The figure every form
 that asks for the partner's net income reads (`schedule_5_line_4.yaml`). Not a line of the form."""
 
+SPOUSE_NET_INCOME_LINE_4_IF_SPOUSE_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "spouse_net_income_line_4_if_spouse_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `spouse_net_income_line_4_if_spouse` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 SPOUSE_AMOUNT_LINE_3 = AmountKind.declare(CATALOG, "spouse_amount_line_3", non_negative=True)
 """Basis of the spouse or common-law partner amount, Schedule 5 line 30300, line 3 "Line 1 plus
 line 2". Line 2 (the Canada caregiver $2,687) is left blank, so the sum is line 1."""
@@ -443,6 +450,13 @@ line 23600 of their return": the amount as the filer gives it, an optional input
 because a dependant's net income can be a loss and the form prints no floor; a blank input is read
 as blank, which is no claim."""
 
+ELIGIBLE_DEPENDANT_NET_INCOME_LINE_4_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "eligible_dependant_net_income_line_4_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `eligible_dependant_net_income_line_4` with a negative figure taken as 0; blank where no
+figure is given, which is no claim. Not a line of the form."""
+
 ELIGIBLE_DEPENDANT_BIRTH_YEAR = CountKind.declare(
     CATALOG, "eligible_dependant_birth_year", non_negative=True
 )
@@ -470,6 +484,22 @@ ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
 """Amount for an eligible dependant claimed, Schedule 5 line 5 (line 30400) read as 0 where it is
 blank, which is no claim. A figure no form prints, which the claim check and the allowed amount
 read (`schedule_5_line_30400_line_5.yaml`)."""
+
+PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
+    CATALOG, "partner_lived_with_supported_or_supported_by", non_negative=True
+)
+"""Living with, supporting or supported by a partner, Schedule 5 line 30400 "You did not have a
+spouse or common-law partner or, if you did, you were not living with them, supporting them, or
+being supported by them": the caller's count, 1 when the filer had a spouse or common-law partner
+and was living with them, supporting them or being supported by them at any time in the year, and 0
+when not (only 0 or 1 is valid). Left blank it is read as 1."""
+
+PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG, "partner_lived_with_supported_or_supported_by_checked", non_negative=True
+)
+"""Living with, supporting or supported by a partner, Schedule 5 line 30400: the answer of
+`ca/partner_lived_with_supported_or_supported_by` after the check that it is 0 or 1
+(`ca/yes_or_no_count`), a blank read as 1. A count of 2 or more is refused, not capped."""
 
 ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "eligible_dependant_claim_allowed", non_negative=True

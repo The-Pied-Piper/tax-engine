@@ -1,0 +1,21 @@
+# Form SK428 (CRA 5008-C) line 18 and line 58210: "Amount for dependent children born in 2007 or
+# later (complete the chart on the last page) Number of children Line 58209 multiplied by $7,704 =".
+# One core/times_count: the printed amount for each child (sk428_credits_line_18_amount.yaml) times
+# the whole number in box A (`ca-sk/sk428_dependent_children_number_line_18`, a count, optional
+# input, 0 when left out by its own default; a fraction of a child is refused), rounded half-up to
+# the cent through the jurisdiction's cent_rounding. The step is box B, the line's output, which
+# line 20 adds. The form names the boxes nothing; "box A" and "box B" are the owner's naming.
+form:
+  name: ca-sk/sk428_credits
+capabilities:
+  - name: core/times_count
+    title: "Amount for dependent children born in 2007 or later"
+    reference: "18 box B"
+    unit: ca/cad
+    params:
+      rounding: ca-sk/cent_rounding
+    consumes:
+      amount: ca-sk/dependent_children_amount_line_18
+      count: ca-sk/sk428_dependent_children_number_line_18
+    produces:
+      output: ca-sk/sk428_dependent_children_amount_line_18
