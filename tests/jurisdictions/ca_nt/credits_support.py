@@ -40,6 +40,22 @@ FEDERAL_PARTS = (
 )
 
 
+# Schedule NT(S2), test-local, for a test that composes line 35 of the credits form without the
+# schedule: it takes line 12, which line 35 reads across the forms, as an input of 0.
+NT428_S2_FORM = (
+    "form:\n  name: ca-nt/nt428_s2\n  required: true\n  exports:\n"
+    "    - ca-nt/nt428_s2_amounts_transferred_line_12\n"
+    "inputs:\n"
+    "  - name: ca-nt/nt428_s2_amounts_transferred_line_12\n"
+    '    title: "Territorial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "12"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 12"\n'
+)
+
+
 def form(*exports: str) -> str:
     """The test-local declaration of the NT428 form, exporting the lines a test reads."""
     listed = "".join(f"    - {name}\n" for name in exports)

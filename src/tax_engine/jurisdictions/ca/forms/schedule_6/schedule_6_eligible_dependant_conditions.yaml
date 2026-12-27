@@ -1,0 +1,71 @@
+# Schedule 6 (5000-S6, 2025): each remaining eligible dependant condition answer
+# (schedule_6_eligible_dependant_conditions_inputs.yaml, a blank is read as 0) is checked by
+# ca/yes_or_no_count, which refuses a count above 1. schedule_6_eligible_dependant.yaml reads the checked
+# answers. Not lines of the form.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Child under custody and control answer"
+    consumes:
+      count: ca/cwb_dependant_custody_and_control_child
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_custody_and_control_child_checked
+  - name: ca/yes_or_no_count
+    title: "Kinship or close relationship program child answer"
+    consumes:
+      count: ca/cwb_dependant_kinship_child
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_kinship_child_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant eligible for the CWB answer"
+    consumes:
+      count: ca/cwb_dependant_eligible_for_cwb
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_eligible_for_cwb_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant died after June 30 and not living with you on the date of death answer"
+    consumes:
+      count: ca/cwb_dependant_died_after_june_30_not_living_with_you
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_died_after_june_30_not_living_with_you_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant not living with you on December 31 answer"
+    consumes:
+      count: ca/cwb_dependant_not_living_with_you_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_not_living_with_you_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant died on or before June 30 answer"
+    consumes:
+      count: ca/cwb_dependant_died_on_or_before_june_30
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_died_on_or_before_june_30_checked
+  - name: ca/yes_or_no_count
+    title: "Dependant 19 or older on December 31 answer"
+    consumes:
+      count: ca/cwb_dependant_19_or_older_on_december_31
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_19_or_older_on_december_31_checked
+  - name: ca/yes_or_no_count
+    title: "Child of your spouse or common-law partner answer"
+    consumes:
+      count: ca/cwb_dependant_partner_child
+    blank:
+      count: "0"
+    produces:
+      output: ca/cwb_dependant_partner_child_checked

@@ -22,6 +22,8 @@
 #     A caller lists lines 45300 and 47900 by title and line; line 45000 is not listed, as the take-home
 #     already counts the overpayment (it deducts the T2204 line 16 premium, not the premium withheld). Line 47900 is blank where no provincial form
 #     supplies it (Ontario, Alberta, Saskatchewan, Newfoundland and Labrador).
+#   - Line 33200 (`ca/medical_claim`, "Allowable amount of medical expenses") is read by line 10 of the
+#     Federal Worksheet for line 45200.
 # Line 76 (`ca/federal_tax_on_taxable_income_line_76`, "Line 74 plus line 75 Federal tax on
 # taxable income") is read inside the form by line 40400 only, and line 70 by line 76, so neither
 # is exported.
@@ -37,4 +39,5 @@ form:
     - ca/ei_overpayment_line_45000
     - ca/cwb_line_45300
     - ca/provincial_credits_line_47900
+    - ca/medical_claim
 capabilities: []

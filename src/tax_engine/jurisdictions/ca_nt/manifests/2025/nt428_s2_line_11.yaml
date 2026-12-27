@@ -1,0 +1,17 @@
+# Schedule NT(S2) (2025) line 11 and line 59120. Schedule NT(S2) (CRA 5012-s2-25e): "Line 11 and
+# line 59120: Line 6 minus line 10 (if negative, enter "0") =". One core/subtract_not_below_zero:
+# line 6 less line 10, to the cent, 0 when negative.
+form:
+  name: ca-nt/nt428_s2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's adjusted taxable income"
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt428_s2_spouse_income_line_6
+      less: ca-nt/nt428_s2_deductions_line_10
+    produces:
+      output: ca-nt/nt428_s2_adjusted_income_line_11

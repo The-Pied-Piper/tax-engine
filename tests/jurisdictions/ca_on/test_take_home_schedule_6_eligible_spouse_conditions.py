@@ -31,7 +31,7 @@ PARTS = (
 CONDITIONS = (
     "ca/cwb_partner_separate_and_apart_90_days",
     "ca/cwb_partner_not_resident_throughout_year",
-    "ca/cwb_partner_full_time_student_without_eligible_dependant",
+    "ca/cwb_partner_full_time_student_more_than_13_weeks",
     "ca/cwb_partner_confined_90_days",
     "ca/cwb_partner_exempt_from_income_tax",
     "ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death",

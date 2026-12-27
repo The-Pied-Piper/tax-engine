@@ -89,11 +89,11 @@ def test_a_filer_with_no_partner_net_income_claims_nothing_and_nothing_else_move
     assert t1.get(kinds.kind("ca/total_payable")).value == D("11497.09")
 
 
-def test_a_partner_net_income_that_is_a_loss_is_added_to_the_basic_personal_amount() -> None:
+def test_a_partner_net_income_that_is_a_loss_is_read_as_0() -> None:
     kinds = artifact_kinds()
     (schedule_5,) = _sheets("70000", "-500")["ca/schedule_5"]
 
-    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16629.00")
+    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16129.00")
 
 
 def _rates(salary: str, partner: str | None) -> tuple[Decimal, Decimal]:
