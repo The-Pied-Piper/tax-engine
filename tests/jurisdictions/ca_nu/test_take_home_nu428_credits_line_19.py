@@ -48,7 +48,7 @@ LINES = [
     "ca-nu/basic_personal_amount",
     "ca-nu/nu428_age_amount_line_10",
     "ca-nu/nu428_spouse_or_common_law_partner_amount_line_13",
-    "ca-nu/nu428_eligible_dependant_amount_copied_line_16",
+    "ca-nu/nu428_eligible_dependant_amount_allowed",
     "ca-nu/nu428_infirm_dependants_amount_line_17",
     "ca-nu/nu428_young_children_amount_line_18",
 ]
@@ -70,6 +70,7 @@ PARTS = (
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
     "nu428_credits_line_16_copy.yaml",
+    "nu428_credits_line_16_claim_check.yaml",
     "nu428_credits_line_17_input.yaml",
     *CHART_PARTS,
     PART_NAME,
