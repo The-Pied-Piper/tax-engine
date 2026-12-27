@@ -1,0 +1,17 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 1, column 1 "You". The form prints: "Line 1: Net income amount from line 23600 of
+# the return (or the amount you would have entered if the instructions on line 23600 said "if
+# negative, show in brackets")". The T1 form exports the net income before its floor
+# (`ca/net_income_signed`), read as a record list, so core/record_total totals the one amount, signed
+# as the form asks (as Schedule 6 line 7 does).
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/record_total
+    title: "Net income amount from line 23600 of the return (or the amount you would have entered if the instructions on line 23600 said \"if negative, show in brackets\")"
+    reference: "1"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income_signed
+    produces:
+      output: ca/medical_supplement_column_1_line_1

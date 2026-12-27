@@ -1,0 +1,10 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 33960 as published for 2026 on the CRA page, row "Family net income threshold" of "Refundable medical expense supplement" (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 33294; the 2026 form is not yet published.
+# Refundable medical expense supplement, 2026 tax year, as the 2025 file: the printed threshold on line 7, claimed whole, above which line 8 counts the adjusted family net income.
+family: ca/medical_supplement_threshold
+tax_year: 2026
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "33960"
