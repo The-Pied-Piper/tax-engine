@@ -35,6 +35,7 @@ IDENTIFIER = "ca-nu/nu428_credits_subtotal_line_19"
 PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT_NET_INCOME = "ca/eligible_dependant_net_income_line_4"
+LIVED_WITH = "ca/partner_lived_with_supported_or_supported_by"
 PARTS = (
     *FEDERAL_PARTS,
     "nu428_credits_line_9.yaml",
@@ -58,6 +59,10 @@ PARTS = (
 
 def _sheet(take_home_service: TakeHomeService, salary: str, given: dict[str, str]) -> Any:
     service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    if PARTNER_NET_INCOME in given and DEPENDANT_NET_INCOME in given:
+        # Schedule 5 refuses a dependant beside a partner lived with; these cases are the partner
+        # not lived with, so only the territorial check is under test.
+        given = {**given, LIVED_WITH: "0"}
     return compute(service, salary, given)
 
 
@@ -108,7 +113,7 @@ def test_a_partner_amount_and_a_dependant_amount_together_are_refused(
 ) -> None:
     given = {PARTNER_NET_INCOME: partner, SPOUSE: "1", DEPENDANT_NET_INCOME: "5000"}
 
-    with pytest.raises(InputBelowBoundError):
+    with pytest.raises(InputBelowBoundError, match="nu428_eligible_dependant_claim_allowed"):
         _sheet(take_home_service, "20000", given)
 
 
@@ -118,7 +123,7 @@ def test_a_dependant_net_income_in_the_band_with_a_partner_amount_is_refused(
 ) -> None:
     given = {PARTNER_NET_INCOME: "5000", SPOUSE: "1", DEPENDANT_NET_INCOME: dependant}
 
-    with pytest.raises(InputBelowBoundError):
+    with pytest.raises(InputBelowBoundError, match="nu428_eligible_dependant_claim_allowed"):
         _sheet(take_home_service, "20000", given)
 
 
