@@ -34,30 +34,11 @@ EI_OVERPAYMENT_FROM_LINE_45000_LINE_48200 = AmountKind.declare(
 """Line 45000 as line 48200 adds it (T1 line 48200 "Add lines 150 to 165. Total credits"): the
 form's second part reads line 45000 of its first part as a record list."""
 
-SUPPLEMENT_FROM_LINE_45200_LINE_48200 = AmountKind.declare(
-    CATALOG, "supplement_from_line_45200_line_48200", non_negative=True
-)
-"""Line 45200 as line 48200 adds it: the refundable medical expense supplement, the Federal
-Worksheet's export, read as a record list."""
-
 CWB_FROM_LINE_45300_LINE_48200 = AmountKind.declare(
     CATALOG, "cwb_from_line_45300_line_48200", non_negative=True
 )
 """Line 45300 as line 48200 adds it: the form's second part reads line 45300 of its first part as a
 record list."""
-
-PROVINCIAL_CREDITS_FROM_LINE_47900_LINE_48200 = AmountKind.declare(
-    CATALOG, "provincial_credits_from_line_47900_line_48200", non_negative=True
-)
-"""Line 47900 as line 48200 adds it: the form's second part reads line 47900 of its first part as a
-record list, blank where no provincial form supplies one."""
-
-TOTAL_PAYABLE_FROM_LINE_148_LINE_149 = AmountKind.declare(
-    CATALOG, "total_payable_from_line_148_line_149", non_negative=True
-)
-"""Line 148 (line 43500) as line 167 reads it: T1 line 167 "Line 149 minus line 166", line 149 being
-"Enter the amount from line 148 of the previous page"; the form's second part reads line 43500 of
-its first part as a record list."""
 
 
 FUEL_CHARGE_GROSS_FARMING_EXPENSES = AmountKind.declare(
