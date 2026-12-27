@@ -76,6 +76,13 @@ partner's net income from line 23600 of their return", which is also line 68 col
 Schedule 5 line 4, the one input for that figure. Signed because the form prints no floor; blank
 where no figure is given."""
 
+PE428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "pe428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `pe428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 PE428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "pe428_spouse_or_common_law_partner_amount_maximum", non_negative=True
 )
@@ -108,6 +115,13 @@ PE428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 """Eligible dependant's net income, PE428 line 15 "Your eligible dependant's net income from line
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
+
+PE428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "pe428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `pe428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
 
 PE428_ELIGIBLE_DEPENDANT_AMOUNT_MAXIMUM = AmountKind.declare(
     CATALOG, "pe428_eligible_dependant_amount_maximum", non_negative=True
@@ -441,9 +455,149 @@ PE428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_OR_PARTNER_LINE_38 = AmountKind.declare(
     CATALOG, "pe428_amounts_transferred_from_spouse_or_partner_line_38", non_negative=True
 )
 """Amounts transferred from your spouse or common-law partner, PE428 line 38 "Line 38 and line
-58640: Amounts transferred from your spouse or common-law partner (attach Schedule PE(S2))": the
-amount as the filer gives it, an optional input; a blank input is read as blank, and the sum
-that reads it reads it as 0."""
+58640: Amounts transferred from your spouse or common-law partner (attach Schedule PE(S2))": a
+record total of Schedule PE(S2) line 12, 0 when no spouse figures are given."""
+
+PE428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "pe428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule PE(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+PE428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "pe428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule PE(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form PE428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+PE428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "pe428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule PE(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form PE428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+PE428_S2_PENSION_INCOME_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "pe428_s2_pension_income_amount_line_2", non_negative=True
+)
+"""Schedule PE(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form PE428.
+(maximum $1,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 2 step checks it against the printed maximum."""
+
+PE428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_2 = AmountKind.declare(
+    CATALOG, "pe428_s2_pension_income_amount_maximum_line_2", non_negative=True
+)
+"""Schedule PE(S2) line 2 "(maximum $1,000)": the printed maximum, from the
+`ca-pe/s2_pension_income_amount_maximum` dataset; the bound line 2 cannot pass."""
+
+PE428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_2 = AmountKind.declare(
+    CATALOG, "pe428_s2_pension_income_amount_checked_line_2", non_negative=True
+)
+"""Schedule PE(S2) line 2 and line 59050 "Enter the amount from line 58360 of their Form PE428.
+(maximum $1,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+PE428_S2_DISABILITY_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "pe428_s2_disability_amount_line_3", non_negative=True
+)
+"""Schedule PE(S2) line 3 and line 59070 "Enter the amount from line 58440 of their Form PE428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+PE428_S2_TUITION_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "pe428_s2_tuition_amount_line_4", non_negative=True
+)
+"""Schedule PE(S2) line 4 and line 59090 "Enter the provincial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition and education amounts, an input read as 0 when left
+out."""
+
+PE428_S2_TRANSFERABLE_AMOUNTS_LINE_5 = AmountKind.declare(
+    CATALOG, "pe428_s2_transferable_amounts_line_5", non_negative=True
+)
+"""Schedule PE(S2) line 5 "Add lines 1 to 4.": the spouse's age amount, pension income amount (after
+its maximum check), disability amount and tuition and education amounts."""
+
+PE428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_5 = AmountKind.declare(
+    CATALOG, "pe428_s2_transferable_amounts_checked_line_5", non_negative=True
+)
+"""Schedule PE(S2) line 5, passed on unchanged once their line 26000 or their Form PE428 line 8 is
+given: line 5 above 0 with both left out is refused. Not a line of the form."""
+
+PE428_S2_SPOUSE_TAXABLE_INCOME_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "pe428_s2_spouse_taxable_income_line_6_input", non_negative=True
+)
+"""Schedule PE(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$33,328 or less": their taxable income, an input read as blank when left out."""
+
+PE428_S2_SPOUSE_TAX_LINE_6_INPUT = AmountKind.declare(
+    CATALOG, "pe428_s2_spouse_tax_line_6_input", non_negative=True
+)
+"""Schedule PE(S2) line 6 "Amount from line 8 of their Form PE428 divided by 9.5%": their line 8,
+an input read as blank when left out."""
+
+PE428_S2_SPOUSE_INCOME_LINE_6 = AmountKind.declare(
+    CATALOG, "pe428_s2_spouse_income_line_6", non_negative=True
+)
+"""Schedule PE(S2) line 6 "Enter the amount from line 26000 of their return on line 6 if it is
+$33,328 or less. If it is more than $33,328, enter the result of the following calculation: Amount
+from line 8 of their Form PE428 divided by 9.5%": their taxable income up to the threshold, above
+it their line 8 divided by the rate."""
+
+PE428_S2_LINE_7_INPUT = AmountKind.declare(CATALOG, "pe428_s2_line_7_input", non_negative=True)
+"""Schedule PE(S2) line 7 "Amount from line 58040 of their Form PE428": an input read as blank when
+left out."""
+
+PE428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "pe428_s2_line_8_input", non_negative=True)
+"""Schedule PE(S2) line 8 "Amount from line 24 of their Form PE428": an input read as blank when
+left out."""
+
+PE428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "pe428_s2_line_9_input", non_negative=True)
+"""Schedule PE(S2) line 9 "Amount from line 58560 of their Form PE428": an input read as blank when
+left out."""
+
+PE428_S2_LINE_7_CHECKED = AmountKind.declare(CATALOG, "pe428_s2_line_7_checked", non_negative=True)
+"""Schedule PE(S2) line 7, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+PE428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "pe428_s2_line_8_checked", non_negative=True)
+"""Schedule PE(S2) line 8, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+PE428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "pe428_s2_line_9_checked", non_negative=True)
+"""Schedule PE(S2) line 9, passed on unchanged once given: left blank while line 5 is above 0 it is
+refused, 0 when line 5 is 0. Not a line of the form."""
+
+PE428_S2_DEDUCTIONS_LINE_10 = AmountKind.declare(
+    CATALOG, "pe428_s2_deductions_line_10", non_negative=True
+)
+"""Schedule PE(S2) line 10 "Add lines 7 to 9.": the sum of lines 7, 8 and 9."""
+
+PE428_S2_ADJUSTED_INCOME_LINE_11 = AmountKind.declare(
+    CATALOG, "pe428_s2_adjusted_income_line_11", non_negative=True
+)
+"""Schedule PE(S2) line 11 and line 59120 "Line 6 minus line 10 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+PE428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "pe428_s2_unused_amounts", non_negative=True)
+"""Schedule PE(S2) line 12 "Line 5 minus line 11 (if negative, enter "0")": line 5 less line 11, not
+below zero, before the separation rule. Not a line of the form."""
+
+PE428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "pe428_s2_not_separated_90_days", non_negative=True
+)
+"""Schedule PE(S2) "You can claim these amounts if you are eligible to claim the equivalent federal
+amounts on your federal Schedule 2": the federal schedule's checked answer on separation for 90 days
+or more including December 31, 1 when not separated and 0 when separated, which line 12 is counted
+by. Not a line of the form."""
+
+PE428_S2_AMOUNTS_TRANSFERRED_LINE_12 = AmountKind.declare(
+    CATALOG, "pe428_s2_amounts_transferred_line_12", non_negative=True
+)
+"""Schedule PE(S2) line 12 "Line 5 minus line 11 (if negative, enter "0") Enter this amount on line
+58640 of your Form PE428": the amounts transferred from the spouse, not below zero; the form's
+export, read by PE428 line 38."""
 
 PE428_CREDITS_SUBTOTAL_LINE_39 = AmountKind.declare(
     CATALOG, "pe428_credits_subtotal_line_39", non_negative=True
@@ -451,7 +605,7 @@ PE428_CREDITS_SUBTOTAL_LINE_39 = AmountKind.declare(
 """Prince Edward Island credits subtotal, PE428 line 39 "Line 39: Add lines 34 to 38. = ^": line 34
 plus the student loan interest, the tuition and education amounts, the amounts transferred from
 a child or grandchild and the amounts transferred from a spouse or common-law partner, the
-optional lines read as 0 when blank."""
+optional lines 36 and 37 read as 0 when blank."""
 
 PE428_CREDITS_TOTAL_LINE_48 = AmountKind.declare(
     CATALOG, "pe428_credits_total_line_48", non_negative=True
@@ -665,28 +819,57 @@ PE428_AGE_REDUCTION_FOR_SELF_LINE_76 = AmountKind.declare(
 """Age reduction for self, PE428 line 76 and line 63380 "Age reduction for self (if you were born in
 1960 or earlier) Claim $250": $250.00 when born in 1960 or earlier, 0.00 otherwise."""
 
+PE428_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_reduction_for_spouse_or_common_law_partner_claim", non_negative=True
+)
+"""Reduction for spouse or common-law partner claim, PE428 line 77 "Claim $350": the printed
+figure, from the `ca-pe/reduction_for_spouse_or_common_law_partner` dataset."""
+
 PE428_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_77 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_spouse_or_common_law_partner_line_77", non_negative=True
 )
 """Reduction for spouse or common-law partner, PE428 line 77 and line 63390 "Reduction for spouse or
-common-law partner (if you had a spouse or common-law partner on December 31, 2025) Claim $350": the
-amount as the filer gives it, an optional input; a blank input is read as blank, and the sum that
-reads it reads it as 0."""
+common-law partner (if you had a spouse or common-law partner on December 31, 2025) Claim $350":
+$350.00 with a partner on December 31, 0.00 otherwise."""
+
+PE428_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "pe428_partner_age_65_or_older", non_negative=True
+)
+"""Whether the spouse or common-law partner was born in 1960 or earlier, PE428 line 78: 1 or 0, from
+`ca/partner_age_65_or_older` (worked out once on the T1 from their year of birth); a blank is read
+as 0."""
+
+PE428_AGE_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_age_reduction_for_spouse_or_common_law_partner_claim", non_negative=True
+)
+"""Age reduction for spouse or common-law partner claim, PE428 line 78 "Claim $250": the printed
+figure, from the `ca-pe/age_reduction_for_spouse_or_common_law_partner` dataset."""
 
 PE428_AGE_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_78 = AmountKind.declare(
     CATALOG, "pe428_age_reduction_for_spouse_or_common_law_partner_line_78", non_negative=True
 )
 """Age reduction for spouse or common-law partner, PE428 line 78 and line 63400 "Age reduction for
-spouse or common-law partner (if they were born in 1960 or earlier) Claim $250": the amount as the
-filer gives it, an optional input; a blank input is read as blank, and the sum that reads it reads
-it as 0."""
+spouse or common-law partner (if they were born in 1960 or earlier) Claim $250": $250.00 when they
+were born in 1960 or earlier, 0.00 otherwise."""
+
+PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_CLAIMED = CountKind.declare(
+    CATALOG, "pe428_reduction_for_eligible_dependant_claimed", non_negative=True
+)
+"""Whether the reduction for an eligible dependant may be claimed, PE428 line 79: 1 when line 16 is
+above 0 and line 77 is not claimed, else 0."""
+
+PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_CLAIM = AmountKind.declare(
+    CATALOG, "pe428_reduction_for_eligible_dependant_claim", non_negative=True
+)
+"""Reduction for an eligible dependant claim, PE428 line 79 "Claim $350": the printed figure, from
+the `ca-pe/reduction_for_eligible_dependant` dataset."""
 
 PE428_REDUCTION_FOR_ELIGIBLE_DEPENDANT_LINE_79 = AmountKind.declare(
     CATALOG, "pe428_reduction_for_eligible_dependant_line_79", non_negative=True
 )
 """Reduction for an eligible dependant, PE428 line 79 and line 63410 "Reduction for an eligible
-dependant claimed on line 58160 Claim $350": the amount as the filer gives it, an optional input; a
-blank input is read as blank, and the sum that reads it reads it as 0."""
+dependant claimed on line 58160 Claim $350": $350.00 when line 16 is claimed and line 77 is not,
+0.00 otherwise."""
 
 PE428_DEPENDENT_CHILDREN_NUMBER_LINE_80 = CountKind.declare(
     CATALOG, "pe428_dependent_children_number_line_80", non_negative=True

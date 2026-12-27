@@ -5,7 +5,10 @@
 # T1's checked answer to that question (never blank, as the answer reads as 0 when left out). Step 2,
 # core/amount_if_count, passes the input of schedule_5_line_4_inputs.yaml on for an answer of 1 and
 # leaves it blank for an answer of 0, which is no claim (an amount of 0 would claim the whole amount).
-# A blank input stays blank. Line 5 and every other form that asks for the figure read the result.
+# A blank input with an answer of 1 is refused, naming the input: the T1 asks for the partner's net
+# income "even if the amount is '0'", so a filer with a partner has a figure to give. With an answer
+# of 0 a blank is no claim and the output stays blank. Line 5 and every other form that asks for the
+# figure read the result.
 # Not modelled: a filer who separated during the year and was not back together on December 31 can
 # still claim by Schedule 5 Note 1 although the answer is no. Neither step is a line of the form.
 form:
@@ -24,6 +27,6 @@ capabilities:
       amount: ca/spouse_net_income_line_4
       count: ca/schedule_5_spouse_or_common_law_partner
     blank:
-      amount: pass_on
+      amount: compute
     produces:
       output: ca/spouse_net_income_line_4_if_spouse

@@ -52,8 +52,10 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_albert
         "ca/t1_taxable_income",
         "ca/t1_deductions_from_net_income",
         "ca/t1_tax_and_credits",
+        "ca/t1_refund_or_balance_owing",
         "ca/t1_lines_copied_by_provinces",
         "ca/t1_personal_amounts_copied_by_provinces",
+        "ca/schedule_2",
         "ca/schedule_5",
         {
             "form": "ca/schedule_6",
@@ -74,6 +76,7 @@ def test_the_federal_forms_are_imported_in_order_and_schedule_6_reads_the_albert
         "ca/schedule_9",
         "ca/schedule_9_allowable_donations",
         "ca/t2204",
+        "ca/federal_worksheet_line_45200",
         "ca/take_home_average_rate",
         "ca/t691",
         "ca/take_home_marginal_rates",

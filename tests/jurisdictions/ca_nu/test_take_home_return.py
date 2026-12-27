@@ -3,7 +3,8 @@
 Form text (T1 General for Nunavut residents, CRA 5014-R, line 167): "Line 167: Line 149 minus line
 166 ... Refund or balance owing". The Nunavut return's first output is that line, read from the T1
 tax and credits form: `return.yaml` mirrors the Saskatchewan part. Its first step is a
-core/record_total over the T1 form's export `ca/t1_tax_and_credits.refund_or_balance_owing`, a
+core/record_total over the T1 form's export
+`ca/t1_refund_or_balance_owing.refund_or_balance_owing`, a
 cross-form read (another form's export is read only as a record list), producing the return's own
 `ca/refund_or_balance_owing`. Positive is a balance owing, negative a refund. The step has no
 `form` key (the return is the default form) and no params. The steps after it read the figures of
@@ -123,14 +124,15 @@ HEADER = dedent("""\
       - ca-nu/marginal_tax_rate
     capabilities: []
     """)
-T1_FORM = dedent("""\
+REFUND_FORM = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
       required: true
       exports:
         - ca/refund_or_balance_owing
     capabilities: []
     """)
+
 NU428_FORM = dedent("""\
     form:
       name: ca-nu/nu428
@@ -151,7 +153,7 @@ NU428_CREDITS_FORM = dedent("""\
     """)
 CREDITS_INPUT = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     inputs:
       - name: ca/total_credits
         title: "Total credits"
@@ -166,20 +168,20 @@ CREDITS_INPUT = dedent("""\
 # The stand-in for the T1 line 167 step: the salary less the given credits, signed.
 T1_STEP = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     capabilities:
       - name: core/record_total
         unit: ca/cad
         consumes:
           records: ca/t1_employment_income.employment_income_line_10100
         produces:
-          output: ca/total_income
+          output: ca/total_payable_from_line_148_line_149
       - name: core/subtract
         unit: ca/cad
         params:
           rounding: ca/cent_rounding
         consumes:
-          amount: ca/total_income
+          amount: ca/total_payable_from_line_148_line_149
           less: ca/total_credits
         produces:
           output: ca/refund_or_balance_owing
@@ -246,7 +248,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder.mkdir(parents=True)
     texts = [
         ("00_header.yaml", HEADER),
-        ("01_t1_form.yaml", T1_FORM),
+        ("01a_refund_form.yaml", REFUND_FORM),
         ("02_credits_input.yaml", CREDITS_INPUT),
         ("03_t1_step.yaml", T1_STEP),
         ("03a_nu428_form.yaml", NU428_FORM),
@@ -321,7 +323,7 @@ def test_the_first_step_is_the_line_167_record_total() -> None:
     assert step["title"] == "Refund or balance owing"
     assert step["reference"] == "167"
     assert step["unit"] == "ca/cad"
-    assert step["consumes"] == {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"}
+    assert step["consumes"] == {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"}
     assert step["produces"] == {"output": "ca/refund_or_balance_owing"}
 
 

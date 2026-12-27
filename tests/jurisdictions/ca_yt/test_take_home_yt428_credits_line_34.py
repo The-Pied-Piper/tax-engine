@@ -1,6 +1,7 @@
 """YT428 (2025) line 34, from the salary alone, real parts.
 
-Form text (Form YT428, CRA 5011-c-25e.txt): "Line 34: Add lines 29 to 33. =". One core/sum over
+Form text (Form YT428, CRA 5011-c-25e.txt): "Line 34: Add lines 29 to 33. =". Line 33 is read from a
+Schedule YT(S2) declared apart whose line 13 is an input and an export (`S2`). One core/sum over
 `yt428_credits_subtotal_line_28`, `yt428_student_loan_interest_line_30`,
 `yt428_tuition_education_and_textbook_amounts_line_31`,
 `yt428_tuition_amount_transferred_from_child_or_grandchild_line_32`,
@@ -21,7 +22,14 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.trace import SumLine
 from tax_engine.jurisdictions.ca_yt.catalog import YT428_CREDITS_SUBTOTAL_LINE_34
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
-from tests.jurisdictions.ca_yt.credits_support import FEDERAL_PARTS, HEADER, compute, form, value
+from tests.jurisdictions.ca_yt.credits_support import (
+    FEDERAL_PARTS,
+    HEADER,
+    S2,
+    compute,
+    form,
+    value,
+)
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.kinds import non_negative
 
@@ -56,7 +64,7 @@ PARTS = (
     "yt428_credits_line_30.yaml",
     "yt428_credits_line_31_input.yaml",
     "yt428_credits_line_32_input.yaml",
-    "yt428_credits_line_33_input.yaml",
+    "yt428_credits_line_33.yaml",
     PART_NAME,
 )
 
@@ -64,7 +72,7 @@ PARTS = (
 def _sheet(
     take_home_service: TakeHomeService, salary: str, given: dict[str, str] | None = None
 ) -> Any:
-    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS)
+    service = take_home_service(HEADER, form(IDENTIFIER), *PARTS, other_forms=(S2,))
     return compute(service, salary, given)
 
 
@@ -91,7 +99,7 @@ def test_line_34_adds_the_parts_given_together(take_home_service: TakeHomeServic
     given: dict[str, str] = {
         "ca-yt/yt428_tuition_education_and_textbook_amounts_line_31": "1000.10",
         "ca-yt/yt428_tuition_amount_transferred_from_child_or_grandchild_line_32": "2000.20",
-        "ca-yt/yt428_amounts_transferred_from_spouse_or_partner_line_33": "3000.30",
+        "ca-yt/yt428_s2_amounts_transferred_line_13": "3000.30",
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -105,7 +113,7 @@ def test_the_trace_is_one_sum_of_the_parts_in_form_order_blanks_read_as_0(
     given: dict[str, str] = {
         "ca-yt/yt428_tuition_education_and_textbook_amounts_line_31": "1000.10",
         "ca-yt/yt428_tuition_amount_transferred_from_child_or_grandchild_line_32": "2000.20",
-        "ca-yt/yt428_amounts_transferred_from_spouse_or_partner_line_33": "3000.30",
+        "ca-yt/yt428_s2_amounts_transferred_line_13": "3000.30",
         "ca/student_loan_interest": "300.50",
     }
     sheet = _sheet(take_home_service, "20000", given)
@@ -142,7 +150,7 @@ def test_the_part_is_one_untitled_sum_step_over_the_parts() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-yt/cent_rounding"},
         "consumes": {"parts": LINES},
-        "blank": {LINES[2]: "0", LINES[3]: "0", LINES[4]: "0"},
+        "blank": {LINES[2]: "0", LINES[3]: "0"},
         "produces": {"output": IDENTIFIER},
     }
 

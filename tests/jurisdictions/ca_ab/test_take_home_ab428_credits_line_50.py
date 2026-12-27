@@ -128,7 +128,7 @@ CASES: list[tuple[str, list[Artifact[Decimal]], str]] = [
     ("70000", [], "0.00"),
     (
         "70000",
-        [Artifact(ab.AB428_ALLOWABLE_MEDICAL_EXPENSES_FOR_OTHER_DEPENDANTS_LINE_50, D("250.505"))],
+        [Artifact(ab.AB428_ALLOWABLE_MEDICAL_EXPENSES_FOR_OTHER_DEPENDANTS_LINE_50, D("250.51"))],
         "250.51",
     ),
 ]

@@ -4,7 +4,7 @@
 # as one optional input, as the form takes it. A request that leaves the line out is read as blank;
 # the step that reads line 96 reads that blank as 0.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 inputs:
   - name: ca-nb/nb428_small_business_investor_credit_line_96
     title: "Small business investor tax credit"

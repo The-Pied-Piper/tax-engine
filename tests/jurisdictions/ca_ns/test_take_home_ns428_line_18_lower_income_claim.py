@@ -110,9 +110,5 @@ def test_a_tie_claims_and_one_cent_decides_otherwise(
 
 
 def test_a_partner_without_a_net_income_is_refused(tmp_path: Path) -> None:
-    with pytest.raises(BlankNotAllowedError, match="was left blank and was the one chosen"):
+    with pytest.raises(BlankNotAllowedError, match="'spouse_net_income_line_4' was left blank"):
         s.line(tmp_path, "40000", s.LINE_18, {ANSWER: "1"}, BORN)
-
-
-def test_a_partner_without_a_net_income_is_not_needed_with_no_child(tmp_path: Path) -> None:
-    assert s.line(tmp_path, "40000", s.LINE_18, {ANSWER: "1"}) == D("0.00")

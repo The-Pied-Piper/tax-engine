@@ -25,9 +25,11 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_BENEFIT_LINE_28,
+    CWB_ELIGIBLE_DEPENDANT_LINE_38100,
     CWB_ELIGIBLE_SPOUSE_LINE_38101,
     CWB_MAXIMUM,
     CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30,
+    CWB_PARTNER_SEPARATE_AND_APART_90_DAYS,
     CWB_REDUCTION_LINE_27,
     CWB_REDUCTION_RATE_LINE_26,
     CWB_REDUCTION_THRESHOLD,
@@ -39,7 +41,10 @@ from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     PARENT_OF_A_CHILD,
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tests.kinds import bundled_kinds
 
 D = Decimal
@@ -73,6 +78,8 @@ def _sheet(
         artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(partner)))
     if spouse is not None:
         artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
+        if spouse and partner is None:
+            artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if parent is not None:
         artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
     if line_38101 is not None:
@@ -199,3 +206,101 @@ def test_a_partner_who_fails_a_printed_condition_takes_the_no_spouse_figures(
     assert sheet.get(CWB_MAXIMUM).value == line_21
     assert sheet.get(CWB_REDUCTION_THRESHOLD).value == line_24
     assert sheet.get(CWB_REDUCTION_RATE_LINE_26).value == line_26
+
+
+@pytest.mark.parametrize(
+    "condition",
+    ["ca/cwb_dependant_eligible_for_cwb", "ca/cwb_dependant_not_living_with_you_on_december_31"],
+)
+def test_a_dependant_who_fails_a_printed_condition_takes_the_no_dependant_figures(
+    condition: str,
+) -> None:
+    sheet = _sheet("CA-ON", 2025, "20000", 0, 1, None, None, None, condition)
+    line_21, line_24, line_26 = FIGURES[("CA-ON", 2025)][0]
+
+    assert sheet.get(CWB_MAXIMUM).value == line_21
+    assert sheet.get(CWB_REDUCTION_THRESHOLD).value == line_24
+    assert sheet.get(CWB_REDUCTION_RATE_LINE_26).value == line_26
+
+
+@pytest.mark.parametrize(
+    ("died_on_or_before_june_30", "separate_and_apart", "parent", "benefit"),
+    [
+        (None, None, None, True),
+        (1, None, None, False),
+        (None, 1, None, False),
+        (None, 1, 1, True),
+    ],
+)
+def test_a_filer_under_19_resides_with_a_partner_only_if_not_separate_or_deceased(
+    died_on_or_before_june_30: int | None,
+    separate_and_apart: int | None,
+    parent: int | None,
+    benefit: bool,
+) -> None:
+    # Schedule 6 opens "19 years of age or older, or you resided with your spouse or common-law
+    # partner or your child": a partner who died on or before June 30 or who was separate and apart
+    # for 90 days including December 31 is not one the filer resided with.
+    artifacts: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D("10000")),
+        Artifact(BIRTH_YEAR, 2009),
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
+    ]
+    if died_on_or_before_june_30 is not None:
+        artifacts.append(Artifact(CWB_PARTNER_DIED_ON_OR_BEFORE_JUNE_30, died_on_or_before_june_30))
+    if separate_and_apart is not None:
+        artifacts.append(Artifact(CWB_PARTNER_SEPARATE_AND_APART_90_DAYS, 1))
+    if parent is not None:
+        artifacts.append(Artifact(PARENT_OF_A_CHILD, parent))
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
+    )
+    (sheet,) = worksheets["ca/schedule_6"]
+
+    assert (sheet.get(CWB_BENEFIT_LINE_28).value > 0) is benefit
+
+
+def test_a_filer_under_19_whose_line_38100_answer_is_no_has_no_child_they_resided_with() -> None:
+    # A parent answer of yes does not pass an under-19 filer when line 38100 says they have no
+    # eligible dependant (a child under 19 who lived with them).
+    def benefit(line_38100: int | None) -> Decimal:
+        artifacts: list[Artifact[Any]] = [
+            Artifact(EMPLOYMENT_INCOME, D("10000")),
+            Artifact(BIRTH_YEAR, 2009),
+            Artifact(PARENT_OF_A_CHILD, 1),
+        ]
+        if line_38100 is not None:
+            artifacts.append(Artifact(CWB_ELIGIBLE_DEPENDANT_LINE_38100, line_38100))
+        worksheets = build_tax_computation().compute(
+            TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
+        )
+        (sheet,) = worksheets["ca/schedule_6"]
+        return sheet.get(CWB_BENEFIT_LINE_28).value
+
+    assert benefit(None) > 0
+    assert benefit(1) > 0
+    assert benefit(0) == 0
+
+
+def test_a_filer_under_19_whose_partner_died_after_june_30_without_cohabiting_gets_nothing() -> (
+    None
+):
+    artifacts: list[Artifact[Any]] = [
+        Artifact(EMPLOYMENT_INCOME, D("10000")),
+        Artifact(BIRTH_YEAR, 2009),
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
+        Artifact(
+            bundled_kinds().kind(
+                "ca/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death"
+            ),
+            1,
+        ),
+    ]
+    worksheets = build_tax_computation().compute(
+        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(artifacts))
+    )
+    (sheet,) = worksheets["ca/schedule_6"]
+
+    assert sheet.get(CWB_BENEFIT_LINE_28).value == 0

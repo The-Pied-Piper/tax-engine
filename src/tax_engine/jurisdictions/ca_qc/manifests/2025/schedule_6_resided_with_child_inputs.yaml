@@ -1,0 +1,12 @@
+# Schedule 6 (5005-S6, 2025) input: the opening condition's "resided with your ... child", a yes or no
+# answer, 1 for yes and 0 for no, and a caller who gives none gets 0. A child is not narrowed to an
+# eligible dependant here (a child who was eligible for the CWB themself is still one the filer resided
+# with), so it is asked on its own. Not a line of the form.
+form:
+  name: ca-qc/schedule_6
+inputs:
+  - name: ca-qc/cwb_resided_with_child
+    title: "You resided with your child at the end of the year (1 for yes, 0 for no)"
+    required: false
+    default: null
+    basis: 'Schedule 6 (5005-S6): "You were, at the end of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your child"'

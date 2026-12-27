@@ -124,8 +124,8 @@ def test_without_a_partner_the_credit_is_part_a_line_20() -> None:
     assert _line_90(sheets) == D("300.00")
 
 
-def test_a_partner_with_no_net_income_given_counts_as_no_income() -> None:
-    sheets = _sheets("30000", None)
+def test_a_partner_with_a_net_income_of_0_counts_as_no_income() -> None:
+    sheets = _sheets("30000", "0")
 
     assert _lines(sheets, LIFT_SPOUSE_ADJUSTED_NET_INCOME_LINE_28, LIFT_CREDIT) == [
         D("0.00"),
@@ -162,7 +162,7 @@ def test_the_filer_uccb_and_rdsp_lines_make_line_13_the_income_before_them() -> 
     # is the 5,000 of income, so line 13 is the 29,735.00 of the salary alone.
     sheets = _sheets(
         "30000",
-        None,
+        "0",
         more={
             "ca/uccb_income": "2000",
             "ca/rdsp_income": "3000",

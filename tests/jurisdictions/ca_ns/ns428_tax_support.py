@@ -117,6 +117,7 @@ LINE_75_INPUT = "ca-ns/ns428_dependent_children_number_line_75"
 LINE_75_AMOUNT = "ca-ns/dependent_children_amount_line_75"
 LINE_75 = "ca-ns/ns428_dependent_children_reduction_line_75"
 LINE_76 = "ca-ns/ns428_low_income_reduction_line_76"
+CLAIMABLE = "ca-ns/ns428_low_income_reduction_claimable"
 LINE_80 = "ca-ns/low_income_reduction_base_amount"
 LINE_81 = "ca-ns/ns428_line_81"
 LINE_83 = "ca-ns/ns428_line_83"
@@ -175,6 +176,7 @@ def service(tmp_path: Path, exports: tuple[str, ...]) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(base.HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(base.NS428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(
         _form(tuple(dict.fromkeys((*exports, LINE_99)))), encoding="utf-8"
     )

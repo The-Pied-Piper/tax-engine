@@ -1,0 +1,38 @@
+# Schedule NU(S2) (2025) line 6. Schedule NU(S2) (CRA 5014-s2-25e): "Line 6: Add lines 1 to 5." One
+# core/sum in line order: line 1 (young children amount), line 2 (age amount), line 3 (the pension
+# income amount after its maximum check), line 4 (disability amount) and line 5 (tuition, education,
+# and textbook amounts). Each input is read as 0 when left out, so the sum is too. The second step is
+# not a line of the form, so it has no reference: line 7 reads their line 26000 and their Form NU428
+# line 8, and with both left out reads 0, which would make the whole of line 6 transferable, so line 6
+# above 0 with both left out is refused (asking for their line 26000) and the sum passes on unchanged
+# otherwise. Line 13 reads the checked sum.
+form:
+  name: ca-nu/nu428_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 1 to 5"
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts:
+        - ca-nu/nu428_s2_young_children_amount_line_1
+        - ca-nu/nu428_s2_age_amount_line_2
+        - ca-nu/nu428_s2_pension_income_amount_line_3
+        - ca-nu/nu428_s2_disability_amount_line_4
+        - ca-nu/nu428_s2_tuition_amount_line_5
+    produces:
+      output: ca-nu/nu428_s2_transferable_amounts_line_6
+  - name: ca/amount_needing_a_figure
+    title: "Transferable amounts, with their income figures given"
+    unit: ca/cad
+    consumes:
+      amount: ca-nu/nu428_s2_transferable_amounts_line_6
+      first: ca-nu/nu428_s2_spouse_taxable_income_line_7_input
+      second: ca-nu/nu428_s2_spouse_tax_line_7_input
+    blank:
+      first: compute
+      second: compute
+    produces:
+      output: ca-nu/nu428_s2_transferable_amounts_checked_line_6

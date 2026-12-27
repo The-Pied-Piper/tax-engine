@@ -26,4 +26,5 @@ def test_a_request_that_leaves_out_line_42_is_read_as_blank() -> None:
     default = declaration.default_artifact(kinds.kind(identifier))
     assert not declaration.required
     assert declaration.basis == PRINTED_BASIS
+    assert declaration.whole_cents
     assert default is not None and default.is_blank

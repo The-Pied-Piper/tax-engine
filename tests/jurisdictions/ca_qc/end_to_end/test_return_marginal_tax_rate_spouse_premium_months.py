@@ -51,6 +51,7 @@ def _marginal_rate(salary: str, months: tuple[str, ...]) -> Decimal:
         Artifact(EMPLOYMENT_INCOME, D(salary)),
         Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
         Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(0)),
+        Artifact(kinds.kind("ca-qc/spouse_net_income_line_275"), D(0)),
         Artifact(kinds.kind("ca-qc/schedule_k_pays_spouse_premium"), 1),
         # The months are checked with the group plan situation (line 64); no months, no situation.
         *(

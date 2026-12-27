@@ -1,8 +1,9 @@
 """NS428 (2025) line 37, add lines 32 to 36.
 
 Form text (Form NS428, CRA 5003-C, confirmed 26 Nov 2026 from CRA's PDF): "Line 37: Add lines
-32 to 36." Lines 34, 35 and 36 (tuition and education amounts and the transfers) are blank claims
-outside the salary-only scope and are not built, so the one core/sum adds line 32 and line 33.
+32 to 36." Lines 34 and 35 (tuition and education amounts and the transfer from a child or
+grandchild) are not built, so the one core/sum adds line 32, line 33 and line 36 (the amounts
+transferred from a spouse, 0 here).
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ NEEDS = (
     "ns428_line_29.yaml",
     "ns428_line_32.yaml",
     "ns428_line_33.yaml",
+    "ns428_line_36.yaml",
     "ns428_line_37.yaml",
 )
 EXPORTS = (s.LINE_37,)
@@ -54,12 +56,17 @@ def _given(**amounts: str) -> list[Artifact[Any]]:
         kind = artifact_kinds().kind("ca/student_loan_interest")
         assert isinstance(kind, AmountKind)
         found.append(Artifact(kind, D(amounts["loan"])))
+    if "transferred" in amounts:
+        found.append(Artifact(s.kind(s.TRANSFERRED_LINE_12), D(amounts["transferred"])))
     if "pension" in amounts:
         found.append(Artifact(s.kind(s.PENSION), D(amounts["pension"])))
     return found
 
 
-SCENARIOS = [("70000", {"pension": "500", "loan": "1000"}, "17613.23")]
+SCENARIOS = [
+    ("70000", {"pension": "500", "loan": "1000"}, "17613.23"),
+    ("70000", {"transferred": "1234.50"}, "17347.73"),
+]
 
 
 @pytest.mark.parametrize(("salary", "amounts", "expected"), SCENARIOS)
@@ -108,6 +115,7 @@ def test_the_part_names_the_form_and_has_exactly_the_printed_steps() -> None:
                 "parts": [
                     "ca-ns/ns428_credits_subtotal_line_32",
                     "ca-ns/ns428_student_loan_interest_line_33",
+                    "ca-ns/ns428_amounts_transferred_from_spouse_line_36",
                 ]
             },
             "produces": {"output": "ca-ns/ns428_credits_subtotal_line_37"},

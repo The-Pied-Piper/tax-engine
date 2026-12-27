@@ -22,6 +22,7 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import S2
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.jurisdictions.ca_yt.tax_support import CHAIN_79, HEADER
 from tests.jurisdictions.ca_yt.yt428_support import DAYS
@@ -34,12 +35,14 @@ LINE_79 = "ca-yt/yt428_yukon_tax_line_79"
 T1_PARTS = (
     *form_part_names("schedule_9", "schedule_9_allowable_donations", "t691"),
     *form_part_names("t1_personal_amounts_copied_by_provinces"),
+    *form_part_names("schedule_2"),
     *form_part_names("schedule_5"),
     "t1_tax_and_credits_line_76.yaml",
     "t1_tax_and_credits_line_84.yaml",
     "t1_tax_and_credits_line_96.yaml",
     "t1_tax_and_credits_line_98.yaml",
     "t1_tax_and_credits_line_101.yaml",
+    "t1_tax_and_credits_line_105.yaml",
     "t1_tax_and_credits_line_106.yaml",
     "t1_tax_and_credits_line_107.yaml",
     "t1_tax_and_credits_line_108.yaml",
@@ -84,7 +87,9 @@ T1_FORM = dedent(f"""\
 def test_t1_line_42800_is_yt428_line_79(
     take_home_service: TakeHomeService, salary: str, line_79: str
 ) -> None:
-    service = take_home_service(HEADER, T1_FORM, "yt428.yaml", *CHAIN_79, *T1_PARTS)
+    service = take_home_service(
+        HEADER, T1_FORM, "yt428.yaml", *CHAIN_79, *T1_PARTS, other_forms=(S2,)
+    )
 
     worksheets = service.compute(
         TaxCalculationRequest(

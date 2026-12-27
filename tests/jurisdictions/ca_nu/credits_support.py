@@ -60,9 +60,34 @@ SALARY_PARTS = form_part_names("t1_employment_income")
 FEDERAL_PARTS = (
     *SALARY_PARTS,
     *form_part_names(
-        "schedule_5", "schedule_8", "t2204", "t1_lines_copied_by_provinces", "t1_taxable_income"
+        "schedule_2",
+        "schedule_5",
+        "schedule_8",
+        "t2204",
+        "t1_lines_copied_by_provinces",
+        "t1_taxable_income",
     ),
 )
+# The real parts of Schedule NU(S2), the form whose line 13 NU428 line 36 reads, and the answers
+# that give it a transfer of 3,000.30 (a disability amount, the spouse's other figures 0.00).
+NU428_S2_PARTS = (
+    "nu428_s2.yaml",
+    "nu428_s2_inputs.yaml",
+    "nu428_s2_line_2.yaml",
+    "nu428_s2_line_3.yaml",
+    "nu428_s2_line_6.yaml",
+    "nu428_s2_line_7.yaml",
+    "nu428_s2_line_11.yaml",
+    "nu428_s2_line_12.yaml",
+    "nu428_s2_line_13.yaml",
+)
+SPOUSE_TRANSFER_OF_3000_30 = {
+    "ca-nu/nu428_s2_disability_amount_line_4": "3000.30",
+    "ca-nu/nu428_s2_spouse_taxable_income_line_7_input": "0.00",
+    "ca-nu/nu428_s2_line_8_input": "0.00",
+    "ca-nu/nu428_s2_line_9_input": "0.00",
+    "ca-nu/nu428_s2_line_10_input": "0.00",
+}
 
 
 def form(*exports: str) -> str:

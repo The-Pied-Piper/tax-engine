@@ -1,0 +1,17 @@
+# Schedule 2 (2025) line 12 and line 36100. Schedule 2 (CRA 5000-s2-25e): "Spouse's or common-law
+# partner's adjusted taxable income: Line 12 and line 36100: Line 7 minus line 11 (if negative, enter
+# "0") =". One core/subtract_not_below_zero: line 7 less line 11, to the cent, 0 when negative.
+form:
+  name: ca/schedule_2
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's or common-law partner's adjusted taxable income"
+    reference: "12"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/spouse_income_for_transfer
+      less: ca/spouse_credits_used
+    produces:
+      output: ca/spouse_adjusted_taxable_income

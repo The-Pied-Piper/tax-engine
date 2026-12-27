@@ -1,0 +1,37 @@
+# Schedule PE(S2) (2025) line 5. Schedule PE(S2) (CRA 5002-s2-25e): "Line 5: Add lines 1 to 4." One
+# core/sum in line order: line 1 (age amount), line 2 (the pension income amount after its maximum
+# check), line 3 (disability amount) and line 4 (tuition and education amounts). Each input is read as
+# 0 when left out, so the sum is too. The second step is not a line of the form, so it has no
+# reference: line 6 reads their line 26000 and their Form PE428 line 8, and with both left out reads
+# 0, which would make the whole of line 5 transferable, so line 5 above 0 with both left out is
+# refused (asking for their line 26000) and the sum passes on unchanged otherwise. Line 12 reads the
+# checked sum.
+form:
+  name: ca-pe/pe428_s2
+capabilities:
+  - name: core/sum
+    title: "Add lines 1 to 4"
+    reference: "5"
+    unit: ca/cad
+    params:
+      rounding: ca-pe/cent_rounding
+    consumes:
+      parts:
+        - ca-pe/pe428_s2_age_amount_line_1
+        - ca-pe/pe428_s2_pension_income_amount_checked_line_2
+        - ca-pe/pe428_s2_disability_amount_line_3
+        - ca-pe/pe428_s2_tuition_amount_line_4
+    produces:
+      output: ca-pe/pe428_s2_transferable_amounts_line_5
+  - name: ca/amount_needing_a_figure
+    title: "Transferable amounts, with their income figures given"
+    unit: ca/cad
+    consumes:
+      amount: ca-pe/pe428_s2_transferable_amounts_line_5
+      first: ca-pe/pe428_s2_spouse_taxable_income_line_6_input
+      second: ca-pe/pe428_s2_spouse_tax_line_6_input
+    blank:
+      first: compute
+      second: compute
+    produces:
+      output: ca-pe/pe428_s2_transferable_amounts_checked_line_5

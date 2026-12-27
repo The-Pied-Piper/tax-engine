@@ -57,6 +57,7 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-ab/ab428_spouse_amount_line_20
+        - ca-ab/ab428_spouse_amount_claimed
     """)
 
 
@@ -82,7 +83,7 @@ def line_20(take_home_service: TakeHomeService, partner: str | None) -> Decimal 
         ("5000", "17323.00"),
         ("22323", "0.00"),
         ("30000", "0.00"),
-        ("-500", "22823.00"),
+        ("-500", "22323.00"),
     ],
 )
 def test_line_20_is_line_18_less_line_19_not_below_zero(

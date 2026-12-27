@@ -2711,8 +2711,8 @@ CWB_ELIGIBLE_DEPENDANT_LINE_38100 = CountKind.declare(
     CATALOG, "cwb_eligible_dependant_line_38100", non_negative=True
 )
 """Eligible dependant answer, Schedule 6 (5005-S6) line 38100 "Do you have an eligible dependant? 1
-Yes or 2 No": 1 for yes, 0 for no, read as 0 (no eligible dependant) when the caller gives no
-answer.
+Yes or 2 No": 1 for yes, 0 for no, read as 1 when the caller gives no answer, so that the answer
+follows the T1's parent answer.
 
 It is not the Schedule P designated child (line 50) nor the Schedule K dependent child count: the
 sets of children differ."""
@@ -2721,8 +2721,128 @@ CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
     CATALOG, "cwb_eligible_dependant_checked_line_38100", non_negative=True
 )
 """Eligible dependant answer, checked, Schedule 6 (5005-S6) line 38100 "Do you have an eligible
-dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
-19, 21 and 24 choose by it."""
+dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. The
+eligible dependant count reads it."""
+
+CWB_DEPENDANT_CUSTODY_AND_CONTROL_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_custody_and_control_child", non_negative=True
+)
+"""Child under the filer's custody and control, Schedule 6 (5005-S6): a child includes a person
+under your custody and control who was wholly dependent on you for support. 1 for yes, 0 for no,
+read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_CUSTODY_AND_CONTROL_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_custody_and_control_child_checked", non_negative=True
+)
+"""Child under the filer's custody and control, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_KINSHIP_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_kinship_child", non_negative=True
+)
+"""Kinship or close relationship program child, Schedule 6 (5005-S6): a child you lived with and
+cared for under a kinship or close relationship program can still be an eligible dependant. 1 for
+yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_KINSHIP_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_kinship_child_checked", non_negative=True
+)
+"""Kinship or close relationship program child, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_ELIGIBLE_FOR_CWB = CountKind.declare(
+    CATALOG, "cwb_dependant_eligible_for_cwb", non_negative=True
+)
+"""Dependant eligible for the CWB, Schedule 6 (5005-S6): an eligible dependant was not eligible for
+the CWB. 1 for yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_ELIGIBLE_FOR_CWB_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_eligible_for_cwb_checked", non_negative=True
+)
+"""Dependant eligible for the CWB, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
+that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_AFTER_JUNE_30_NOT_LIVING_WITH_YOU = CountKind.declare(
+    CATALOG, "cwb_dependant_died_after_june_30_not_living_with_you", non_negative=True
+)
+"""Dependant died after June 30 without living with the filer on the date of death, Schedule 6
+(5005-S6): an eligible dependant who died after June 30 lived with you on the date of death. 1 for
+yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_AFTER_JUNE_30_NOT_LIVING_WITH_YOU_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_died_after_june_30_not_living_with_you_checked", non_negative=True
+)
+"""Dependant died after June 30 without living with the filer on the date of death, checked,
+Schedule 6 (5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a
+line of the form."""
+
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31", non_negative=True
+)
+"""Your dependant did not live with you on December 31, and did not die after June 30, Schedule 6
+(5005-S6): a condition of an eligible dependant ("They were under 19 years of age and lived with
+you on December 31, 2025"). 1 for yes, which means the dependant is not an eligible dependant, 0
+for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant not living with you on December 31, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30", non_negative=True
+)
+"""Your dependant died on or before June 30, Schedule 6 (5005-S6): a condition of an eligible
+dependant ("or, if they died after June 30, 2025, they lived with you on the date of death"). 1
+for yes, which means the dependant is not an eligible dependant, 0 for no, read as 0 when the
+caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant died on or before June 30, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31", non_negative=True
+)
+"""Your dependant was 19 years of age or older on December 31, or, if they died after June 30,
+would have been, Schedule 6 (5005-S6): a condition of an eligible dependant ("They were under 19
+years of age and lived with you on December 31, 2025"). 1 for yes, which means the dependant is
+not an eligible dependant, 0 for no, read as 0 when the caller gives none. Not a line of the
+form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant 19 or older on December 31, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_PARTNER_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child", non_negative=True
+)
+"""Child of your spouse or common-law partner, Schedule 6 (5005-S6): "They were your or your
+spouse's or common-law partner's child". 1 for yes, which satisfies the child condition of an
+eligible dependant on its own, 0 for no, read as 0 when the caller gives none. Not a line of the
+form."""
+
+CWB_DEPENDANT_PARTNER_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child_checked", non_negative=True
+)
+"""Child of your spouse or common-law partner, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD = CountKind.declare(CATALOG, "cwb_resided_with_child", non_negative=True)
+"""Resided with your child, Schedule 6 (5005-S6): the opening condition "you resided with your
+spouse or common-law partner or your child". 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_resided_with_child_checked", non_negative=True
+)
+"""Resided with your child, checked, Schedule 6 (5005-S6): the answer, refused above 1 so that it
+cannot be answered twice. Not a line of the form."""
 
 CWB_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
     CATALOG, "cwb_spouse_or_common_law_partner", non_negative=True
@@ -2787,20 +2907,21 @@ CWB_PARTNER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer, refused
 above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6): a
-condition of an eligible spouse ("An eligible spouse is a person who meets all of the following
-conditions"). 1 for yes, which means the spouse or common-law partner is not an eligible spouse,
-0 for no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+spouse or common-law partner ("enrolled as a full-time student at a designated educational
+institution for a total of more than 13 weeks in the year, unless ... an eligible dependant at
+the end of the year"). 1 for yes, 0 for no, read as 0 when the caller gives none. The exclusion
+applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant`).
+Not a line of the form."""
 
-CWB_PARTNER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_partner_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_partner_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_PARTNER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_partner_confined_90_days", non_negative=True
@@ -3169,9 +3290,40 @@ $3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
 of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
-child"): Quebec's `ca/age_19_or_older` flag, worked out once from the year of birth, taken by
-`core/first_record_count`: 1 or 0, blank when the year is blank. Quebec's flag takes no spouse or
-child answers; not a line of the form."""
+child"): worked out in Schedule 6 from the checked year of birth (`ca-qc/cwb_birth_year`), residing
+with the partner (`ca-qc/cwb_resided_with_partner`) and the eligible dependant
+(`ca-qc/cwb_eligible_dependant`) or with their child (`ca-qc/cwb_resided_with_child_checked`): 1 or
+0, blank when the year is blank. A filer under 19 passes only by residing with a partner, an
+eligible dependant or their child. Not a line of the form."""
+
+CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
+"""The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
+`ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
+by the Schedule 6 (5005-S6) age test. Not a line of the form."""
+
+CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
+"""Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
+answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
+Read by the eligible dependant count. Not a line of the form."""
+
+CWB_ELIGIBLE_DEPENDANT = CountKind.declare(CATALOG, "cwb_eligible_dependant", non_negative=True)
+"""Had an eligible dependant as Schedule 6 (5005-S6) reads it ("An eligible dependant is a person
+who ... was under 19 years of age and lived with you on December 31"; line 38100 "Do you have an
+eligible dependant? 1 Yes or 2 No"): 1 only with a child (the parent answer
+`ca-qc/cwb_parent_of_a_child`, or a partner's, custody and control or kinship child answer), a yes
+on line 38100 (`ca-qc/cwb_eligible_dependant_checked_line_38100`) and none of the answers that rule
+the dependant out, else 0, never blank. Not a line of the form."""
+
+CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
+"""Resided with your spouse or common-law partner, as Schedule 6 (5005-S6) reads it in its opening
+conditions ("you resided with your spouse or common-law partner"): 1 only with a spouse or
+common-law partner (`ca-qc/cwb_spouse_or_common_law_partner`) who did not die on or before June 30
+(`ca-qc/cwb_partner_died_on_or_before_june_30_checked`) and from whom the filer was not separate and
+apart for 90 days or more including December 31
+(`ca-qc/cwb_partner_separate_and_apart_90_days_checked`) and not a partner who died after June 30
+without the filer cohabiting on the date of death
+(`ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked`), else 0, never
+blank. Not a line of the form."""
 
 AGE_18_OR_OLDER = CountKind.declare(CATALOG, "age_18_or_older", non_negative=True)
 """Aged 18 or older at the end of the year, or with a spouse or a child, worked out once from the
@@ -3303,20 +3455,20 @@ CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED = CountKind.declare(
 """Not a resident of Canada throughout the year, checked, Schedule 6 (5005-S6): the answer,
 refused above 1 so that it cannot be answered twice. Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, Schedule 6 (5005-S6):
-a condition on the filer's own claim ("You cannot claim the CWB if any of the following
-conditions apply to you"). 1 for yes, which means the filer cannot claim the benefit, 0 for
-no, read as 0 when the caller gives none. Not a line of the form."""
+"""Full-time student for more than 13 weeks, Schedule 6 (5005-S6): the printed condition on the
+filer ("enrolled as a full-time student at a designated educational institution for a total of
+more than 13 weeks in the year, unless ... an eligible dependant at the end of the year"). 1 for
+yes, 0 for no, read as 0 when the caller gives none. The exclusion applies only without an
+eligible dependant (`ca-qc/cwb_eligible_dependant`). Not a line of the form."""
 
-CWB_FILER_FULL_TIME_STUDENT_WITHOUT_ELIGIBLE_DEPENDANT_CHECKED = CountKind.declare(
-    CATALOG, "cwb_filer_full_time_student_without_eligible_dependant_checked", non_negative=True
+CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
+    CATALOG, "cwb_filer_full_time_student_more_than_13_weeks_checked", non_negative=True
 )
-"""Full-time student for more than 13 weeks without an eligible dependant, checked, Schedule 6
-(5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a line of the
-form."""
+"""Full-time student for more than 13 weeks, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
 
 CWB_FILER_CONFINED_90_DAYS = CountKind.declare(
     CATALOG, "cwb_filer_confined_90_days", non_negative=True
@@ -3491,20 +3643,26 @@ SCHEDULE_P_SPOUSE_NET_INCOME_ENTERED_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_entered_line_53"
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)",
-as the caller gives it: the partner's net income Schedule 5 line 4 asks for
-(`ca/schedule_5.spouse_net_income_line_4`), the same figure, read as 0 when left out. Signed, as a
-loss is allowed. Not a line of the form."""
+before the spouse answer is counted: the spouse's line 275 Schedule B owns
+(`ca-qc/spouse_line_275`), signed as typed (the next step reads a negative figure as 0). Not a line
+of the form."""
+
+SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_p_spouse_net_income_line_53_not_below_zero", non_negative=True
+)
+"""The entered figure of line 53 (`schedule_p_spouse_net_income_entered_line_53`) with a negative
+one taken as 0, as line 275 of TP-1 never prints below zero. Not a line of the form."""
 
 SCHEDULE_P_SPOUSE_NET_INCOME_LINE_53 = AmountKind.declare(
     CATALOG, "schedule_p_spouse_net_income_line_53"
 )
 """Schedule P line 53, "Amount from line 275 of your spouse's return (spouse on December 31, 2025)":
 the partner's net income for a filer who had a spouse on December 31, 0 for one without, rounded
-half-up to the cent. Signed."""
+half-up to the cent, from the partner's figure with a loss read as 0."""
 
 SCHEDULE_P_FAMILY_INCOME_LINE_54 = AmountKind.declare(CATALOG, "schedule_p_family_income_line_54")
 """Schedule P Part C line 54, "Add lines 52 and 53", "Family income", rounded half-up to the cent.
-Signed, as the partner's net income may be a loss."""
+Line 53 reads a partner's loss as 0."""
 
 SCHEDULE_P_WITH_SPOUSE_LINE_64 = AmountKind.declare(CATALOG, "schedule_p_with_spouse_line_64")
 """Schedule P Part E, section 1 "Individual with a spouse on December 31, 2025", column 1 "Work
@@ -3787,18 +3945,45 @@ SCHEDULE_B_LINE_10 = AmountKind.declare(CATALOG, "schedule_b_line_10", non_negat
 the TP-1 net income form, read from its export. Produced by one core/record_total
 (`schedule_b_line_10.yaml`)."""
 
+SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(CATALOG, "spouse_net_income_line_275")
+"""Line 275 of the spouse's TP-1, "Net income" (lines 256 and 260 added, 0 if negative): an optional
+input, signed like the partner's line 4 (each form reads a negative figure as 0), a figure of the
+spouse's return, which is not this return. It is the figure Schedule B line 12, Schedule K line
+37, Schedule P line 53 and the solidarity credit's family income ask for, and not Schedule 5 line
+4's, which is line 23600 of the spouse's federal return. A filer who had a spouse must give
+it: the engine does not work it out from other figures."""
+
+SPOUSE_LINE_275 = AmountKind.declare(CATALOG, "spouse_line_275")
+"""The spouse's line 275 (`ca-qc/spouse_net_income_line_275`) for a filer who had a spouse on
+December 31, blank for one without. The forms of this return that ask for it read this figure. Not
+a line of the form."""
+
+SCHEDULE_B_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "schedule_b_spouse_on_december_31", non_negative=True
+)
+"""Had a spouse on December 31, as Schedule B Part A line 12 reads it: the T1 identification form's
+checked answer to the spouse or common-law partner on December 31 question
+(`ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked`), taken by
+core/first_record_count."""
+
 SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
     CATALOG, "schedule_b_spouse_net_income_line_12", non_negative=False
 )
 """Schedule B Part A line 12, "Amount from line 275 of your spouse's return (spouse on December 31,
-2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's own artifact
-(`schedule_b_line_12.yaml`). Signed, as a partner's net income can be a loss; 0 where none is
-given."""
+2025)": the spouse's line 275 (`ca-qc/spouse_line_275`) for a filer who had a spouse on December 31,
+0 for one without (`schedule_b_line_12.yaml`). Signed, as the form prints no floor."""
+
+SCHEDULE_B_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_b_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Line 12 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_b_spouse_net_income_line_12` with a negative figure taken as 0, which line 14 adds. Not a
+line of the form."""
 
 SCHEDULE_B_LINE_14 = AmountKind.declare(CATALOG, "schedule_b_line_14", non_negative=False)
 """Schedule B Part A line 14, "Add lines 10 and 12. Family income": line 275 of the filer's return
-plus the partner's (line 12 is 0 where none is given). Signed, as a partner's loss can bring it
-below 0. Produced by one core/sum (`schedule_b_line_14.yaml`)."""
+plus the partner's (line 12 is 0 where none is given, and a loss reads as 0).
+Produced by one core/sum (`schedule_b_line_14.yaml`)."""
 
 SCHEDULE_B_THRESHOLD_LINE_16 = AmountKind.declare(
     CATALOG, "schedule_b_threshold_line_16", non_negative=True
@@ -4006,16 +4191,22 @@ SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37 = AmountKind.declare(
     CATALOG, "schedule_k_spouse_net_income_line_37", non_negative=False
 )
 """Spouse's net income, Schedule K line 37 "Amount from line 275 of your spouse's return (spouse on
-December 31, 2025)": the partner's net income, Schedule 5's line 4 input totalled into this form's
-own artifact (`tp1_schedule_k_line_37.yaml`). Signed, as a partner's net income can be a loss; 0
-where none is given."""
+December 31, 2025)": the spouse's line 275, Schedule B line 12's figure totalled into this form's
+own artifact (`tp1_schedule_k_line_37.yaml`); 0 where the filer had no spouse."""
+
+SCHEDULE_K_SPOUSE_NET_INCOME_LINE_37_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_net_income_line_37_not_below_zero", non_negative=True
+)
+"""Line 37 as line 275 of the spouse's return prints it ("if negative, enter 0" on TP-1):
+`schedule_k_spouse_net_income_line_37` with a negative figure taken as 0, which line 40 adds. Not a
+line of the form."""
 
 SCHEDULE_K_TOTAL_LINE_40 = AmountKind.declare(
     CATALOG, "schedule_k_total_line_40", non_negative=False
 )
 """Total, Schedule K line 40 "Add lines 36 and 37": line 36 and line 37 added, rounded half-up to
-the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Signed, as line 37 can be a loss; line
-48 then enters 0."""
+the cent, by one core/sum (`tp1_schedule_k_line_40.yaml`). Line 37 reads a loss as
+0."""
 
 SCHEDULE_K_LINE_41_AMOUNT_WITHOUT_SPOUSE = AmountKind.declare(
     CATALOG, "schedule_k_line_41_amount_without_spouse", non_negative=True
@@ -4847,8 +5038,8 @@ SOLIDARITY_SPOUSE_NET_INCOME = AmountKind.declare(
     CATALOG, "solidarity_spouse_net_income", non_negative=False
 )
 """Solidarity tax credit, family income, the partner's part: Schedule D "line 275 of your spouse's
-return" (if you had a spouse), the figure Schedule 5 line 4 asks for, read as 0 when the caller
-gives none. Signed here; the next step floors it at 0."""
+return" (if you had a spouse): the spouse's line 275 Schedule B owns (`ca-qc/spouse_line_275`).
+The input is signed as typed, so the next step reads a negative figure as 0."""
 
 SOLIDARITY_SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(
     CATALOG, "solidarity_spouse_net_income_line_275", non_negative=True
@@ -4883,10 +5074,25 @@ your spouse received the Family Allowance", the children in shared custody, none
 `ca-qc/solidarity_children`: the form prints no line for it, so the answer has no reference; read as
 0 when the caller gives none."""
 
+SOLIDARITY_LIVED_WITH_SPOUSE_CHECKED_LINE_40 = CountKind.declare(
+    CATALOG, "solidarity_lived_with_spouse_checked_line_40", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
+spouse?", checked: the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
+`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0, refused above 1."""
+
 SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
-spouse?": the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0."""
+spouse?": the checked answer times the filer having had a spouse on December 31
+(`ca-qc/solidarity_family_income_spouse`), 1 or 0, so an answer of yes without a spouse is
+ignored."""
+
+SOLIDARITY_LIVED_ALONE_CLAIMED_LINE_12 = CountKind.declare(
+    CATALOG, "solidarity_lived_alone_claimed_line_12", non_negative=True
+)
+"""Solidarity tax credit answer, Schedule D line 12, the one claimed: the checked answer, refused
+when line 40 is also yes (`ca-qc/solidarity_spouse`), since one who lives alone does not live with a
+spouse."""
 
 SOLIDARITY_FAMILY_INCOME_SPOUSE = CountKind.declare(
     CATALOG, "solidarity_family_income_spouse", non_negative=True

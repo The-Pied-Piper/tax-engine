@@ -20,6 +20,7 @@ import yaml
 from tax_engine.domain.kinds import AmountKind
 from tests.jurisdictions.ca_yt import yt428_support as s
 from tests.jurisdictions.ca_yt.conftest import TakeHomeService
+from tests.jurisdictions.ca_yt.credits_support import S2
 from tests.jurisdictions.ca_yt.support import yukon_kinds
 from tests.jurisdictions.ca_yt.tax_support import CHAIN_79, HEADER, compute, value
 from tests.kinds import non_negative
@@ -80,7 +81,9 @@ def test_each_export_is_a_registered_non_negative_amount_kind(identifier: str) -
 def test_the_real_form_part_and_line_parts_compose_to_lines_8_and_79(
     take_home_service: TakeHomeService, salary: str, line_8: str, line_79: str
 ) -> None:
-    service = take_home_service(HEADER, PART.read_text(encoding="utf-8"), *CHAIN_79)
+    service = take_home_service(
+        HEADER, PART.read_text(encoding="utf-8"), *CHAIN_79, other_forms=(S2,)
+    )
     sheet = compute(service, salary)
 
     assert value(sheet, s.LINE_8) == D(line_8)

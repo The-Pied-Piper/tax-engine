@@ -33,6 +33,7 @@ NEEDS = (
     "ns428_line_29.yaml",
     "ns428_line_32.yaml",
     "ns428_line_33.yaml",
+    "ns428_line_36.yaml",
     "ns428_line_37.yaml",
     "ns428_line_38.yaml",
     "ns428_line_39.yaml",

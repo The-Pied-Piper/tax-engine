@@ -1,10 +1,11 @@
 """NL428 (2025) line 47, add lines 42 to 46, from the salary alone, real parts.
 
 Form text (Form NL428, CRA 5001-c-25e.txt, line 147): "Line 47: Add lines 42 to 46. = ^". Line 42
-is the credits subtotal and lines 43 to 46 are optional inputs (the student loan interest, the
-tuition and education amounts, the amounts transferred from a child or grandchild and the amounts
-transferred from a spouse or common-law partner); they are blank for a salary-only filer and read
-as 0. So line 47 is one core/sum over lines 42, 43, 44, 45 and 46 in line order.
+is the credits subtotal and lines 43 to 45 are optional (the student loan interest, the tuition and
+education amounts and the amounts transferred from a child or grandchild) and read as 0 when blank;
+line 46 is a record total of Schedule NL(S2) line 12, which is never blank (0 with no partner
+figures; the test takes that line as a test-local input). So line 47 is one core/sum over lines 42,
+43, 44, 45 and 46 in line order.
 
 The test composes the real parts behind lines 42 to 46 (the federal parts Worksheet NL428 needs, the
 worksheet parts, lines 16 to 46, Schedule 8, T2204) and the new `nl428_credits_line_47.yaml`, and
@@ -41,6 +42,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca_nl.catalog import NL428_DISABILITY_AMOUNT_SELF_CLAIMED_LINE_40
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_nl.support import (
+    NL428_S2_FORM,
     newfoundland_capabilities,
     newfoundland_kinds,
     newfoundland_packages,
@@ -59,6 +61,7 @@ T1_LINE_31900 = "ca/student_loan_interest"
 LINE_44 = "ca-nl/nl428_tuition_and_education_amounts_line_44"
 LINE_45 = "ca-nl/nl428_tuition_and_education_amounts_transferred_from_a_child_or_grandchild_line_45"
 LINE_46 = "ca-nl/nl428_amounts_transferred_from_your_spouse_or_common_law_partner_line_46"
+S2_LINE_12 = "ca-nl/nl428_s2_amounts_transferred_line_12"
 LINE_40 = "ca-nl/nl428_disability_amount_self_line_40"
 FORM_NAME = "ca-nl/nl428_credits"
 FEDERAL_PARTS = form_part_names(
@@ -104,7 +107,7 @@ NL_PART_NAMES = (
     "nl428_credits_line_43.yaml",
     "nl428_credits_line_44_input.yaml",
     "nl428_credits_line_45_input.yaml",
-    "nl428_credits_line_46_input.yaml",
+    "nl428_credits_line_46.yaml",
     "nl428_credits_line_47.yaml",
 )
 
@@ -133,7 +136,7 @@ FORMS = dedent("""\
     capabilities: []
     """)
 
-# salary, line 47: line 42 (line 39 of line 26, 11,067.00, plus line 35), lines 43 to 46 blank.
+# salary, line 47: line 42 (line 39 of line 26, 11,067.00, plus line 35), lines 43 to 46 blank or 0.
 CASES = [
     ("20000", "12211.75"),
     ("200000", "15500.58"),
@@ -156,6 +159,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_form_0_s2.yaml").write_text(NL428_S2_FORM, encoding="utf-8")
     forms = FORMS.split("---\n")
     for number, text in enumerate(forms, start=1):
         (folder / f"01_form_{number}.yaml").write_text(text, encoding="utf-8")
@@ -213,7 +217,7 @@ def test_line_47_is_line_42_when_lines_43_to_46_are_blank(
         (T1_LINE_31900, "100.10", "12311.85"),
         (LINE_44, "2000.20", "14211.95"),
         (LINE_45, "300.30", "12512.05"),
-        (LINE_46, "4000.40", "16212.15"),
+        (S2_LINE_12, "4000.40", "16212.15"),
     ],
 )
 def test_line_47_adds_each_of_lines_43_to_46(
@@ -230,7 +234,7 @@ def test_line_47_adds_line_42_to_lines_43_to_46(tmp_path: Path) -> None:
     sheet = _sheet(
         tmp_path,
         "20000",
-        {T1_LINE_31900: "100.10", LINE_44: "2000.20", LINE_45: "300.30", LINE_46: "4000.40"},
+        {T1_LINE_31900: "100.10", LINE_44: "2000.20", LINE_45: "300.30", S2_LINE_12: "4000.40"},
     )
 
     assert _value(sheet, IDENTIFIER) == D("18612.75")
@@ -264,7 +268,7 @@ def test_the_part_names_the_form_and_has_one_sum_step_over_lines_42_to_46() -> N
         "unit": "ca/cad",
         "params": {"rounding": "ca-nl/cent_rounding"},
         "consumes": {"parts": [LINE_42, LINE_43, LINE_44, LINE_45, LINE_46]},
-        "blank": {LINE_44: "0", LINE_45: "0", LINE_46: "0"},
+        "blank": {LINE_44: "0", LINE_45: "0"},
         "produces": {"output": IDENTIFIER},
     }
 

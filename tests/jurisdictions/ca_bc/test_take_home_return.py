@@ -3,7 +3,7 @@
 Form text (T1 General 5006-R, line 167): "Line 167: Line 149 minus line 166 ... Refund or balance
 owing". The British Columbia return's first output is that line, read from the T1 tax and credits
 form: `return.yaml` mirrors the Alberta and Ontario parts. Its first step is a core/record_total
-over the T1 form's export `ca/t1_tax_and_credits.refund_or_balance_owing`, a cross-form read
+over the T1 form's export `ca/t1_refund_or_balance_owing.refund_or_balance_owing`, a cross-form read
 (another form's export is read only as a record list), producing the return's own
 `ca/refund_or_balance_owing`. Positive is a balance owing, negative a refund. The step has no `form`
 key (the return is the default form) and no params. The steps after it read the figures of the two
@@ -67,10 +67,18 @@ T1_FORM = dedent("""\
       name: ca/t1_tax_and_credits
       required: true
       exports:
-        - ca/refund_or_balance_owing
         - ca/total_payable
     capabilities: []
     """)
+REFUND_FORM = dedent("""\
+    form:
+      name: ca/t1_refund_or_balance_owing
+      required: true
+      exports:
+        - ca/refund_or_balance_owing
+    capabilities: []
+    """)
+
 BC428_FORM = dedent("""\
     form:
       name: ca-bc/bc428
@@ -87,7 +95,7 @@ BC428_FORM = dedent("""\
     """)
 CREDITS_INPUT = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     inputs:
       - name: ca/total_credits
         title: "Total credits"
@@ -112,7 +120,7 @@ capabilities:
 # The stand-in for the T1 line 167 step: the salary less the given credits, signed.
 T1_STEP = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     capabilities:
       - name: core/subtract
         unit: ca/cad
@@ -196,11 +204,13 @@ def _service(tmp_path: Path) -> TaxComputationService:
     texts = [
         ("00_header.yaml", HEADER),
         ("01_t1_form.yaml", T1_FORM),
+        ("01a_refund_form.yaml", REFUND_FORM),
         *(
             (f"04_{part.name}", part.read_text(encoding="utf-8"))
             for part in form_parts("t1_employment_income")
         ),
         ("01b_salary_copy_t1.yaml", SALARY_COPY.format(form="ca/t1_tax_and_credits")),
+        ("01b2_salary_copy_refund.yaml", SALARY_COPY.format(form="ca/t1_refund_or_balance_owing")),
         ("01c_salary_copy_bc428.yaml", SALARY_COPY.format(form="ca-bc/bc428")),
         ("02_credits_input.yaml", CREDITS_INPUT),
         ("03_t1_step.yaml", T1_STEP),
@@ -267,7 +277,7 @@ def test_the_first_step_is_the_line_167_record_total_and_the_part_has_no_form_ke
     assert step["title"] == "Refund or balance owing"
     assert step["reference"] == "167"
     assert step["unit"] == "ca/cad"
-    assert step["consumes"] == {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"}
+    assert step["consumes"] == {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"}
     assert step["produces"] == {"output": "ca/refund_or_balance_owing"}
 
 

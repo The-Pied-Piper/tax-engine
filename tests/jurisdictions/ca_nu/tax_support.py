@@ -17,7 +17,12 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.federal_forms import form_part_names
-from tests.jurisdictions.ca_nu.credits_support import CHART_PARTS, FEDERAL_PARTS, HEADER
+from tests.jurisdictions.ca_nu.credits_support import (
+    CHART_PARTS,
+    FEDERAL_PARTS,
+    HEADER,
+    NU428_S2_PARTS,
+)
 from tests.jurisdictions.ca_nu.support import nunavut_kinds
 
 D = Decimal
@@ -70,6 +75,7 @@ CREDIT_PARTS = (
     "nu428_credits_line_15.yaml",
     "nu428_credits_line_16.yaml",
     "nu428_credits_line_16_copy.yaml",
+    "nu428_credits_line_16_claim_check.yaml",
     "nu428_credits_line_17_input.yaml",
     *CHART_PARTS,
     "nu428_credits_line_19.yaml",
@@ -90,7 +96,8 @@ CREDIT_PARTS = (
     "nu428_credits_line_33.yaml",
     "nu428_credits_line_34_input.yaml",
     "nu428_credits_line_35_input.yaml",
-    "nu428_credits_line_36_input.yaml",
+    "nu428_credits_line_36.yaml",
+    *NU428_S2_PARTS,
     "nu428_credits_line_37.yaml",
     "nu428_credits_line_38.yaml",
     "nu428_credits_line_39.yaml",

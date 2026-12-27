@@ -1,12 +1,12 @@
 # Solidarity tax credit, the family income: TP-1 line 275, "Net income", plus the partner's.
-# Schedule D reduces the credit from "line 275 of your return plus, if you had a spouse, line 275
-# of your spouse's return" (Revenu Quebec "Calculation of the Credit"). Line 275 is the export of
+# The guide (TP-1.G-V) defines the family income as "the amount on line 275 of your return plus ...
+# the amount on line 275 of your spouse's return". Line 275 is the export of
 # the TP-1 net income form, which another form reads only as a record list
 # (`ca-qc/tp1_net_income.tp1_net_income_line_275`), so core/record_total totals it, as Schedule P
-# line 10 reads line 101. The partner's net income is the figure Schedule 5 line 4 asks for
-# (`ca/schedule_5.spouse_net_income_line_4`), totalled the way Schedule B line 12 reads it, a
-# blank read as 0; it is signed. TP-1 line 275 is floored per person on its own return, so the
-# partner's figure is floored at 0 alone (a loss adds 0). The partner's income counts when the
+# line 10 reads line 101. The spouse's line 275 is the figure Schedule B owns
+# (`ca-qc/schedule_b.spouse_line_275`), totalled the way Schedule B line 12 is read, a blank read
+# as 0. TP-1 line 275 is floored per person on its own return, so the partner's figure is floored at 0
+# alone (the input is signed as typed, so a negative figure is read as 0 here). The partner's income counts when the
 # filer "had a spouse" on December 31, 2025 (Schedule D Part B: "Complete this part only if, on
 # December 31, 2025, you had a spouse"; the definition of a spouse does not require living together,
 # and a spouse who did not live with the filer completes a separate Schedule D), not only when
@@ -20,12 +20,6 @@
 form:
   name: ca-qc/solidarity_credit
 capabilities:
-  - name: core/first_record_count
-    title: Had a spouse on December 31
-    consumes:
-      records: ca-qc/t1_birth_year.spouse_or_common_law_partner_on_december_31_checked
-    produces:
-      output: ca-qc/solidarity_family_income_spouse
   - name: core/record_total
     unit: ca/cad
     consumes:
@@ -35,10 +29,10 @@ capabilities:
   - name: core/record_total
     unit: ca/cad
     consumes:
-      records: ca/schedule_5.spouse_net_income_line_4
+      records: ca-qc/schedule_b.spouse_line_275
     blank:
       records:
-        ca/spouse_net_income_line_4: "0"
+        ca-qc/spouse_line_275: "0"
     produces:
       output: ca-qc/solidarity_spouse_net_income
   - name: core/sum_not_below_zero

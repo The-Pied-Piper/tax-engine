@@ -78,6 +78,7 @@ T1_PARTS = sorted(
 FORM_PART = "capabilities: []\n"
 FORM = "ca-qc/schedule_6"
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
+PARENT_OF_A_CHILD = "ca/parent_of_a_child"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 ELIGIBLE_SPOUSE = "ca-qc/cwb_eligible_spouse_line_38101"
 PARTNER_DIED = "ca-qc/cwb_partner_died_on_or_before_june_30"
@@ -112,6 +113,8 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(partner)))
     if spouse is not None:
         given.append(Artifact(quebec_kinds().kind(SPOUSE), spouse))
+        if spouse and partner is None:
+            given.append(Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D(0)))
     if line_38101 is not None:
         given.append(Artifact(quebec_kinds().kind(ELIGIBLE_SPOUSE), line_38101))
     if partner_died is not None:
@@ -120,6 +123,7 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
+        given.append(Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant))
     worksheets = take_home_service(
         HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -237,7 +241,7 @@ def test_line_28_matches_the_printed_form(
 def test_lines_17_19_21_and_24_print_the_no_dependant_figures(
     take_home_service: TakeHomeService, answer: int | None
 ) -> None:
-    # No answer to line 38100 is read as no eligible dependant.
+    # A filer who is not a parent has no eligible dependant, whatever line 38100 says.
     sheet = schedule_6(take_home_service, "20000", answer)
 
     assert {line: figure(sheet, line) for line in ("17", "19", "21", "24")} == {
@@ -462,7 +466,7 @@ def test_a_partner_who_fails_a_printed_condition_decides_the_base_amount(
     "condition",
     [
         "ca-qc/cwb_filer_not_resident_throughout_year",
-        "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+        "ca-qc/cwb_filer_full_time_student_more_than_13_weeks",
         "ca-qc/cwb_filer_confined_90_days",
         "ca-qc/cwb_filer_exempt_from_income_tax",
         "ca-qc/cwb_filer_died_on_or_before_june_30",
@@ -473,5 +477,48 @@ def test_a_filer_who_fails_a_printed_condition_has_no_benefit(
 ) -> None:
     # Without the answer a $20,000 salary gives a benefit (see the line 28 test above).
     sheet = schedule_6(take_home_service, "20000", failed_condition=condition)
+
+    assert figure(sheet, "28") == D("0.00")
+
+
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "ca-qc/cwb_dependant_eligible_for_cwb",
+        "ca-qc/cwb_dependant_not_living_with_you_on_december_31",
+    ],
+)
+def test_a_dependant_who_fails_a_printed_condition_takes_the_no_dependant_figures(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    sheet = schedule_6(take_home_service, "20000", 1, failed_condition=condition)
+
+    assert {line: figure(sheet, line) for line in ("19", "21", "24")} == {
+        "19": D("0.373"),
+        "21": D("3812.06"),
+        "24": D("14170.05"),
+    }
+
+
+@pytest.mark.parametrize(("dependant", "has_benefit"), [(None, False), (1, True)])
+def test_a_full_time_student_has_the_benefit_only_with_an_eligible_dependant(
+    take_home_service: TakeHomeService, dependant: int | None, has_benefit: bool
+) -> None:
+    student = "ca-qc/cwb_filer_full_time_student_more_than_13_weeks"
+
+    sheet = schedule_6(take_home_service, "20000", dependant=dependant, failed_condition=student)
+
+    assert (figure(sheet, "28") > D("0.00")) is has_benefit
+
+
+def test_an_eligible_dependant_does_not_excuse_another_failed_condition(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = schedule_6(
+        take_home_service,
+        "20000",
+        dependant=1,
+        failed_condition="ca-qc/cwb_filer_confined_90_days",
+    )
 
     assert figure(sheet, "28") == D("0.00")

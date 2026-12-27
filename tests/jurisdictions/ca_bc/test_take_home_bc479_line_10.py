@@ -28,6 +28,7 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tax_engine.jurisdictions.ca_bc.catalog import BC479_SPOUSE_CREDIT_LINE_10
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_bc.support import (
@@ -107,7 +108,10 @@ def _line_10(tmp_path: Path, partner: int | None) -> Decimal:
         *(
             ()
             if partner is None
-            else (Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),)
+            else (
+                Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, partner),
+                Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)),
+            )
         ),
     )
     worksheets = service.compute(TaxCalculationRequest(JurisdictionCode("CA-BC"), 2025, given))

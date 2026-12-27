@@ -2,10 +2,12 @@
 # (CRA 5006-R-25E). Line 101 is `ca/credit_amounts_subtotal`.
 # Line 102 (line 31900, interest paid on your student loans) is a pure copy of line 31900, so it is a
 # core/record_total over the record list the T1 lines copied by provinces form exports (the form that
-# owns line 31900 as an input and reads it as 0 when blank). Lines 103 to 105 (tuition, tuition
-# transferred, amounts transferred from a spouse) are not built and are left out. The sum is built
-# in line order: core/sum adds lines 101 and 102 and rounds the total once, half-up to the cent,
-# through the shared `ca/cent_rounding` dataset, producing `ca/credit_amounts_line_106`.
+# owns line 31900 as an input and reads it as 0 when blank). Lines 103 and 104 (tuition, tuition
+# transferred) are not built and are left out. Line 105 (line 32600, amounts transferred from a
+# spouse or common-law partner) is `ca/amounts_transferred_from_spouse`
+# (t1_tax_and_credits_line_105.yaml). The sum is built in line order: core/sum adds lines 101, 102 and
+# 105 and rounds the total once, half-up to the cent, through the shared `ca/cent_rounding` dataset,
+# producing `ca/credit_amounts_line_106`.
 form:
   name: ca/t1_tax_and_credits
 capabilities:
@@ -26,5 +28,6 @@ capabilities:
       parts:
         - ca/credit_amounts_subtotal
         - ca/student_loan_interest_line_102
+        - ca/amounts_transferred_from_spouse
     produces:
       output: ca/credit_amounts_line_106

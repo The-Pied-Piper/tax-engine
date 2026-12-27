@@ -14,7 +14,8 @@ Renters tax credit"; "Line 40: Line 29 plus line 39 =".
 Lines 30 and 37 are inputs (0 when not given). Line 31, 34 and the 47.91 are core/credit_amount
 datasets; line 32 is core/apply_rate, the printed maximum and core/lesser_of; line 33 core/subtract;
 line 35 is three steps (the 65 flag, core/divide to the cent, core/times_count by the flag);
-line 36 core/greater_of; line 38 core/multiply; line 39 is three steps (the 16 flag, core/lesser_of,
+line 36 core/greater_of; line 38 is two steps (core/at_most, a refusal of months above the 12 of
+line 34, then core/multiply); line 39 is three steps (the 16 flag, core/lesser_of,
 core/times_count by the flag: 0.00 for a filer under 16); line 40 core/sum of line 28
 (line 29 copies it) and line 39. The figures are hand-computed from the printed form, not a CRA
 example. The spouse or common-law partner's age is not modelled. Line 53 is not wired here.
@@ -36,6 +37,7 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
@@ -68,11 +70,13 @@ LINE_33 = "ca-mb/mb479_renters_base_less_reduction_line_33"
 LINE_34 = "ca-mb/mb479_renters_months_in_year_line_34"
 AGE_65 = "ca-mb/mb479_renters_age_65_or_older"
 AGE_16 = "ca-mb/mb479_renters_age_16_or_older"
+CONDITIONS_39 = "ca-mb/mb479_renters_credit_conditions_count_line_39"
 CREDIT_BEFORE_AGE = "ca-mb/mb479_renters_credit_before_age_check"
 BEFORE_AGE = "ca-mb/mb479_renters_monthly_amount_before_age_check"
 LINE_35 = "ca-mb/mb479_renters_monthly_amount_line_35"
 MINIMUM = "ca-mb/mb479_renters_monthly_minimum"
 LINE_36 = "ca-mb/mb479_renters_monthly_credit_line_36"
+MONTHS_CHECKED = "ca-mb/mb479_months_rented_checked_line_37"
 LINE_38 = "ca-mb/mb479_renters_credit_by_months_line_38"
 LINE_39 = "ca-mb/mb479_renters_credit_line_39"
 LINE_40 = "ca-mb/mb479_homeowners_and_renters_credits_line_40"
@@ -107,6 +111,9 @@ READ_PARTS = (
     "mb479_line_25.yaml",
     "mb479_line_26.yaml",
     "mb479_line_28.yaml",
+    # Lines 28 and 39 read line 7's checked "not a resident" answer, so line 7 is real too.
+    "mb479_line_7_inputs.yaml",
+    "mb479_line_7.yaml",
 )
 CENT = "ca-mb/cent_rounding"
 FEDERAL_FORM_NAMES = (
@@ -129,6 +136,7 @@ FORM = dedent(f"""\
       required: true
       exports:
         - {LINE_6}
+        - ca-mb/mb479_basic_credit_line_7
         - {LINE_28}
         - {LINE_32}
         - {LINE_35}
@@ -211,6 +219,11 @@ def test_lines_36_38_39_and_40_for_a_filer_under_65(
     assert _value(sheet, LINE_39) == D(line_39)
     assert _figure(sheet, LINE_40) == line_40
     assert _value(sheet, LINE_35) == D("0.00")
+
+
+def test_a_month_above_the_months_of_the_year_is_refused_not_capped(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        _sheet(tmp_path, rent="99999", months="13")
 
 
 def test_nothing_given_makes_the_renters_credit_0_00(tmp_path: Path) -> None:
@@ -400,14 +413,21 @@ EXPECTED_PARTS = {
         ),
     ],
     "mb479_line_38.yaml": [
+        {
+            "name": "core/at_most",
+            "title": "Months rented, at most the months in the year",
+            "unit": "core/months",
+            "consumes": {"amount": MONTHS, "bound": LINE_34},
+            "produces": {"output": MONTHS_CHECKED},
+        },
         _step(
             "core/multiply",
             "38",
             unit="ca/cad",
             params={"rounding": CENT},
-            consumes={"multiplicand": LINE_36, "multiplier": MONTHS},
+            consumes={"multiplicand": LINE_36, "multiplier": MONTHS_CHECKED},
             produces={"output": LINE_38},
-        )
+        ),
     ],
     "mb479_line_39.yaml": [
         {
@@ -425,13 +445,23 @@ EXPECTED_PARTS = {
             "produces": {"output": CREDIT_BEFORE_AGE},
         },
         {
+            "name": "ca/count_by_conditions",
+            "title": "Can claim the renters affordability tax credit",
+            "params": {"conditions": "ca-mb/homeowners_and_renters_credits_conditions"},
+            "consumes": {
+                "counts": [AGE_16, "ca-mb/mb479_not_resident_line_7_checked"],
+                "amounts": [],
+            },
+            "blank": {"counts": "1"},
+            "produces": {"output": CONDITIONS_39},
+        },
+        {
             "name": "core/times_count",
             "title": "Renters tax credit",
             "reference": "39",
             "unit": "ca/cad",
             "params": {"rounding": CENT},
-            "consumes": {"amount": CREDIT_BEFORE_AGE, "count": AGE_16},
-            "blank": {"count": "1"},
+            "consumes": {"amount": CREDIT_BEFORE_AGE, "count": CONDITIONS_39},
             "produces": {"output": LINE_39},
         },
     ],
@@ -461,6 +491,7 @@ def test_each_new_kind_is_a_registered_non_negative_kind() -> None:
     amounts = (
         RENT,
         MONTHS,
+        MONTHS_CHECKED,
         LINE_31,
         RATE_PRODUCT,
         MAXIMUM,

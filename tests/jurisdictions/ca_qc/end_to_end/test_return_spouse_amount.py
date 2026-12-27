@@ -56,6 +56,7 @@ from tax_engine.registrations import artifact_kinds
 D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 PARTNER = "ca/spouse_net_income_line_4"
+LINE_275 = "ca-qc/spouse_net_income_line_275"
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 DEPENDANT = "ca/eligible_dependant_net_income_line_4"
 
@@ -70,6 +71,7 @@ def _sheets(
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind(LINE_275), max(D(partner), D(0))))
         given.append(Artifact(kinds.kind(SPOUSE), 1))
     if dependant is not None:
         given.append(Artifact(kinds.kind(DEPENDANT), D(dependant)))
@@ -99,11 +101,11 @@ def test_the_partner_amount_reaches_5005_r_line_85_and_the_federal_total_payable
     assert t1.get(kinds.kind("ca-qc/total_payable_line_151")).value == D(total_payable)
 
 
-def test_a_partner_net_income_that_is_a_loss_is_added_to_the_basic_personal_amount() -> None:
+def test_a_partner_net_income_that_is_a_loss_is_read_as_0() -> None:
     kinds = artifact_kinds()
     (schedule_5,) = _sheets("70000", "-500")["ca/schedule_5"]
 
-    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16629.00")
+    assert schedule_5.get(kinds.kind("ca/spouse_amount_line_30300")).value == D("16129.00")
 
 
 @pytest.mark.parametrize(
@@ -154,7 +156,9 @@ def test_an_amount_claimed_on_line_30300_and_line_30400_is_refused() -> None:
 
 
 def _marginal_rate(salary: str, partner: str | None) -> Decimal:
-    inputs: dict[str, Decimal | int] = {} if partner is None else {PARTNER: D(partner), SPOUSE: 1}
+    inputs: dict[str, Decimal | int] = (
+        {} if partner is None else {PARTNER: D(partner), LINE_275: max(D(partner), D(0)), SPOUSE: 1}
+    )
     answer = build_take_home().compute(
         TakeHomeRequest(QUEBEC, 2025, D(salary), include_rates=True, inputs=inputs)
     )
