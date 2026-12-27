@@ -2914,7 +2914,7 @@ CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
 spouse or common-law partner ("enrolled as a full-time student at a designated educational
 institution for a total of more than 13 weeks in the year, unless ... an eligible dependant at
 the end of the year"). 1 for yes, 0 for no, read as 0 when the caller gives none. The exclusion
-applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`).
+applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant`).
 Not a line of the form."""
 
 CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
@@ -3287,19 +3287,6 @@ eligible dependant, enter $5,943.38. If you had an eligible dependant but did no
 spouse, enter $2,044.00. If you had both an eligible spouse and an eligible dependant, enter
 $3,808.23.": the printed $2,044.00, claimed whole, a dataset figure."""
 
-CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
-"""Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
-answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
-Read by the eligible dependant count. Not a line of the form."""
-
-CWB_ELIGIBLE_DEPENDANT = CountKind.declare(CATALOG, "cwb_eligible_dependant", non_negative=True)
-"""Had an eligible dependant as Schedule 6 (5005-S6) reads it ("An eligible dependant is a person
-who ... was under 19 years of age and lived with you on December 31"; line 38100 "Do you have an
-eligible dependant? 1 Yes or 2 No"): 1 only with a child (the parent answer
-`ca-qc/cwb_parent_of_a_child`, or a partner's, custody and control or kinship child answer), a yes
-on line 38100 (`ca-qc/cwb_eligible_dependant_checked_line_38100`) and none of the answers that rule
-the dependant out, else 0, never blank. Not a line of the form."""
-
 CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_negative=True)
 """Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
 of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
@@ -3313,6 +3300,19 @@ CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
 """The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
 `ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
 by the Schedule 6 (5005-S6) age test. Not a line of the form."""
+
+CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
+"""Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
+answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
+Read by the eligible dependant count. Not a line of the form."""
+
+CWB_ELIGIBLE_DEPENDANT = CountKind.declare(CATALOG, "cwb_eligible_dependant", non_negative=True)
+"""Had an eligible dependant as Schedule 6 (5005-S6) reads it ("An eligible dependant is a person
+who ... was under 19 years of age and lived with you on December 31"; line 38100 "Do you have an
+eligible dependant? 1 Yes or 2 No"): 1 only with a child (the parent answer
+`ca-qc/cwb_parent_of_a_child`, or a partner's, custody and control or kinship child answer), a yes
+on line 38100 (`ca-qc/cwb_eligible_dependant_checked_line_38100`) and none of the answers that rule
+the dependant out, else 0, never blank. Not a line of the form."""
 
 CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
 """Resided with your spouse or common-law partner, as Schedule 6 (5005-S6) reads it in its opening
@@ -3462,7 +3462,7 @@ CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
 filer ("enrolled as a full-time student at a designated educational institution for a total of
 more than 13 weeks in the year, unless ... an eligible dependant at the end of the year"). 1 for
 yes, 0 for no, read as 0 when the caller gives none. The exclusion applies only without an
-eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`). Not a line of the form."""
+eligible dependant (`ca-qc/cwb_eligible_dependant`). Not a line of the form."""
 
 CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
     CATALOG, "cwb_filer_full_time_student_more_than_13_weeks_checked", non_negative=True

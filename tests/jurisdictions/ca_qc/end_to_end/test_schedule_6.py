@@ -480,6 +480,25 @@ def test_a_filer_who_fails_a_printed_condition_has_no_benefit(
     assert figure(sheet, "28") == D("0.00")
 
 
+@pytest.mark.parametrize(
+    "condition",
+    [
+        "ca-qc/cwb_dependant_eligible_for_cwb",
+        "ca-qc/cwb_dependant_not_living_with_you_on_december_31",
+    ],
+)
+def test_a_dependant_who_fails_a_printed_condition_takes_the_no_dependant_figures(
+    take_home_service: TakeHomeService, condition: str
+) -> None:
+    sheet = schedule_6(take_home_service, "20000", 1, failed_condition=condition)
+
+    assert {line: figure(sheet, line) for line in ("19", "21", "24")} == {
+        "19": D("0.373"),
+        "21": D("3812.06"),
+        "24": D("14170.05"),
+    }
+
+
 @pytest.mark.parametrize(("dependant", "has_benefit"), [(None, False), (1, True)])
 def test_a_full_time_student_has_the_benefit_only_with_an_eligible_dependant(
     take_home_service: TakeHomeService, dependant: int | None, has_benefit: bool
