@@ -38,7 +38,7 @@ def test_the_part_declares_the_claim_check() -> None:
         {
             "name": "core/count_at_least_figure",
             "title": "Line 16 may be claimed beside line 13",
-            "params": {"minimum": "ca/schedule_5_line_30400_claim_allowed_minimum"},
+            "params": {"minimum": "ca-sk/eligible_dependant_claim_allowed_minimum"},
             "consumes": {"count": "ca-sk/sk428_eligible_dependant_claim_allowed"},
             "produces": {"output": "ca-sk/sk428_eligible_dependant_claim_allowed_checked"},
         },

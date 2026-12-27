@@ -7,9 +7,10 @@
 # basic personal amount and line 11, so this form applies that rule to its own two. These are
 # Schedule 5's claim check (`ca/schedule_5_line_30400_claim_check`) steps over lines 13 and 16, each
 # read as 0 where blank, using its own condition dataset
-# (`ca-sk/eligible_dependant_claim_conditions`) and its minimum (`ca/schedule_5_line_30400_claim_allowed_minimum`):
-# a count of 0 when an amount is claimed on both lines, a refusal of that count, then line 16 times
-# the checked count of 1 (a blank line 16 stays blank). Line 20 reads that amount. None of these steps is a line of the form.
+# (`ca-sk/eligible_dependant_claim_conditions`) and its minimum
+# (`ca-sk/eligible_dependant_claim_allowed_minimum`): a count of 0 when an amount is claimed on
+# both lines, a refusal of that count, then line 16 times the checked count of 1 (a blank line 16
+# stays blank). Line 20 reads that amount. None of these steps is a line of the form.
 form:
   name: ca-sk/sk428_credits
 capabilities:
@@ -29,7 +30,7 @@ capabilities:
   - name: core/count_at_least_figure
     title: "Line 16 may be claimed beside line 13"
     params:
-      minimum: ca/schedule_5_line_30400_claim_allowed_minimum
+      minimum: ca-sk/eligible_dependant_claim_allowed_minimum
     consumes:
       count: ca-sk/sk428_eligible_dependant_claim_allowed
     produces:
