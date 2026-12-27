@@ -9,7 +9,7 @@
 # gives no line 38101 answer gets that T1 answer. A partner who died on or before June 30 is not
 # an eligible spouse (schedule_6_partner_died_on_or_before_june_30.yaml), and so is a partner who fails one of the
 # remaining printed conditions (schedule_6_eligible_spouse_conditions.yaml); the student answer fails the
-# partner only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`). None is ever blank.
+# partner only without an eligible dependant (`ca-qc/cwb_eligible_dependant`). None is ever blank.
 # Column 2 (the spouse's figures) counts only when this is 1. Not a line of the form.
 form:
   name: ca-qc/schedule_6
@@ -36,7 +36,7 @@ capabilities:
         - ca-qc/cwb_partner_exempt_from_income_tax_checked
         - ca-qc/cwb_partner_died_after_june_30_not_cohabiting_on_date_of_death_checked
         - ca-qc/cwb_partner_died_after_june_30_other_partner_on_december_31_checked
-        - ca-qc/cwb_eligible_dependant_checked_line_38100
+        - ca-qc/cwb_eligible_dependant
       amounts: []
     produces:
       output: ca-qc/cwb_eligible_spouse

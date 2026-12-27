@@ -2,7 +2,8 @@
 # spouse, enter 20%. If you had both an eligible spouse and an eligible dependant, enter 23.9%. If
 # not, enter 37.3%." Each printed rate is a dataset figure read as a rate by core/rate_figure. A
 # filer with an eligible spouse and no eligible dependant is "not" in the first two cases, so takes the
-# 37.3%. Two core/choose_by_count steps choose by the checked answer of line 38100, one for a filer with
+# 37.3%. Two core/choose_by_count steps choose by the eligible dependant (`ca-qc/cwb_eligible_dependant`, from
+# schedule_6_eligible_dependant.yaml), one for a filer with
 # no eligible spouse (20% or 37.3%) and one for a filer with an eligible spouse (23.9% or 37.3%), and the
 # third, by the eligible spouse (`ca-qc/cwb_eligible_spouse`, from schedule_6_eligible_spouse.yaml),
 # is line 19. Line 20 multiplies by the chosen rate.
@@ -34,7 +35,7 @@ capabilities:
     title: "Rate with no eligible spouse"
     unit: core/percent
     consumes:
-      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      count: ca-qc/cwb_eligible_dependant
       when_none: ca-qc/cwb_rate
       when_any: ca-qc/cwb_rate_with_eligible_dependant
     produces:
@@ -43,7 +44,7 @@ capabilities:
     title: "Rate with an eligible spouse"
     unit: core/percent
     consumes:
-      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      count: ca-qc/cwb_eligible_dependant
       when_none: ca-qc/cwb_rate
       when_any: ca-qc/cwb_rate_with_eligible_spouse_and_dependant
     produces:

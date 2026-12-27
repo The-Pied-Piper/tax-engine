@@ -64,6 +64,7 @@ def _benefit(
         answers.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if dependant is not None:
         answers.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
+        answers.append(Artifact(quebec_kinds().kind("ca/parent_of_a_child"), dependant))
     for name, value in (partner_answers or {}).items():
         answers.append(Artifact(quebec_kinds().kind(name), value))
     worksheets = take_home_service(
@@ -105,6 +106,30 @@ def test_a_filer_under_19_with_a_spouse_is_paid_the_eligible_spouse_figures(
     # Line 22 is line 21's $5,943.38 (line 20 is 37.3% of $16,400, over it); line 25 is below the
     # eligible spouse threshold of $21,787.19, so nothing is reduced.
     assert _benefit(take_home_service, 2007, spouse, dependant) == D("5943.38")
+
+
+@pytest.mark.parametrize(
+    ("answers", "expected"),
+    [
+        ({"ca-qc/cwb_resided_with_child": 1}, "2679.07"),
+        ({"ca-qc/cwb_resided_with_child": 0}, "0.00"),
+        # A child eligible for the CWB is no eligible dependant, and no child resided with either.
+        ({"ca/parent_of_a_child": 1, "ca-qc/cwb_dependant_eligible_for_cwb": 1}, "0.00"),
+        (
+            {
+                "ca/parent_of_a_child": 1,
+                "ca-qc/cwb_dependant_eligible_for_cwb": 1,
+                "ca-qc/cwb_eligible_dependant_line_38100": 0,
+                "ca-qc/cwb_resided_with_child": 1,
+            },
+            "2679.07",
+        ),
+    ],
+)
+def test_a_filer_under_19_is_paid_when_they_resided_with_their_child(
+    take_home_service: TakeHomeService, answers: dict[str, int], expected: str
+) -> None:
+    assert _benefit(take_home_service, 2007, partner_answers=answers) == D(expected)
 
 
 def test_a_filer_under_19_with_a_spouse_and_an_eligible_dependant_is_paid_the_both_figures(

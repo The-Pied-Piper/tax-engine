@@ -141,6 +141,7 @@ def test_the_solidarity_credit_is_the_returns_own_output(salary: str, expected: 
 
 
 DEPENDANT = "ca-qc/cwb_eligible_dependant_line_38100"
+PARENT_OF_A_CHILD = "ca/parent_of_a_child"
 DESIGNATED_CHILD = "ca-qc/schedule_p_designated_child_line_50"
 
 
@@ -149,6 +150,7 @@ def _parent_sheets(salary: str, dependant: int, child: int) -> dict[str, Workshe
     """The one sheet of each form for a salary and the two parent answers (each 0 or 1)."""
     answers = (
         Artifact(quebec_kinds().kind(DEPENDANT), dependant),
+        Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant),
         Artifact(quebec_kinds().kind(DESIGNATED_CHILD), child),
     )
     worksheets = build_tax_computation().compute(

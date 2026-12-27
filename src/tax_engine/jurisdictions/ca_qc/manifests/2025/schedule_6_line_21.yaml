@@ -3,7 +3,8 @@
 # enter $5,943.38. If you had an eligible dependant but did not have an eligible spouse, enter
 # $2,044.00. If you had both an eligible spouse and an eligible dependant, enter $3,808.23." The
 # four printed figures are dataset figures, each claimed whole by core/credit_amount. Two
-# core/choose_by_count steps choose by the checked answer of line 38100, one for a filer with no
+# core/choose_by_count steps choose by the eligible dependant (`ca-qc/cwb_eligible_dependant`, from
+# schedule_6_eligible_dependant.yaml), one for a filer with no
 # eligible spouse ($2,044.00 or $3,812.06) and one for a filer with an eligible spouse ($3,808.23 or
 # $5,943.38), and a third chooses between them by the eligible spouse (`ca-qc/cwb_eligible_spouse`,
 # from schedule_6_eligible_spouse.yaml). No salary reaches that choice.
@@ -49,7 +50,7 @@ capabilities:
     title: "Maximum benefit claim"
     unit: ca/cad
     consumes:
-      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      count: ca-qc/cwb_eligible_dependant
       when_none: ca-qc/cwb_maximum
       when_any: ca-qc/cwb_maximum_with_eligible_dependant
     produces:
@@ -58,7 +59,7 @@ capabilities:
     title: "Maximum benefit claim with an eligible spouse"
     unit: ca/cad
     consumes:
-      count: ca-qc/cwb_eligible_dependant_checked_line_38100
+      count: ca-qc/cwb_eligible_dependant
       when_none: ca-qc/cwb_maximum_with_eligible_spouse
       when_any: ca-qc/cwb_maximum_with_eligible_spouse_and_dependant
     produces:

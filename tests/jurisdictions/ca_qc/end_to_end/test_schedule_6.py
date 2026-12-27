@@ -122,6 +122,7 @@ def schedule_6(
         given.append(Artifact(quebec_kinds().kind(failed_condition), 1))
     if dependant is not None:
         given.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
+        given.append(Artifact(quebec_kinds().kind("ca/parent_of_a_child"), dependant))
     worksheets = take_home_service(
         HEADER, FORM_PART, *schedule_6_parts(), *schedule_8_parts(), *T1_PARTS, *T1_BIRTH_YEAR_PARTS
     ).compute(TaxCalculationRequest(JurisdictionCode("CA-QC"), 2025, tuple(given)))
@@ -239,7 +240,7 @@ def test_line_28_matches_the_printed_form(
 def test_lines_17_19_21_and_24_print_the_no_dependant_figures(
     take_home_service: TakeHomeService, answer: int | None
 ) -> None:
-    # No answer to line 38100 is read as no eligible dependant.
+    # A filer who is not a parent has no eligible dependant, whatever line 38100 says.
     sheet = schedule_6(take_home_service, "20000", answer)
 
     assert {line: figure(sheet, line) for line in ("17", "19", "21", "24")} == {

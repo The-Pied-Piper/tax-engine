@@ -1,7 +1,7 @@
 # Whether the filer meets the conditions Schedule 6 (5005-S6, 2025) prints for claiming the Canada
 # workers benefit: 1 when none of the five failed-condition answers is yes, else 0
 # (`ca-qc/cwb_filer_conditions` dataset, schedule_6_filer_conditions.yaml checks the answers). The student
-# answer fails the filer only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`,
+# answer fails the filer only without an eligible dependant (`ca-qc/cwb_eligible_dependant`,
 # the form's "unless you had an eligible dependant at the end of the year"). Line 28 reads it. Never
 # blank. Not a line of the form.
 form:
@@ -18,7 +18,7 @@ capabilities:
         - ca-qc/cwb_filer_confined_90_days_checked
         - ca-qc/cwb_filer_exempt_from_income_tax_checked
         - ca-qc/cwb_filer_died_on_or_before_june_30_checked
-        - ca-qc/cwb_eligible_dependant_checked_line_38100
+        - ca-qc/cwb_eligible_dependant
       amounts: []
     produces:
       output: ca-qc/cwb_filer_meets_conditions

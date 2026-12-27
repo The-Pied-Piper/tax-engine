@@ -2,7 +2,7 @@
 and the parts that differ from the shared federal `ca/schedule_6`.
 
 Quebec prints the form with four columns, so lines 19, 21 and 24 are two `core/choose_by_count`
-steps over the checked answer of line 38100 (one for a filer with no eligible spouse, one for a
+steps over the eligible dependant (one for a filer with no eligible spouse, one for a
 filer with one) and a third over the eligible spouse (each figure read through its own dataset:
 `core/rate_figure` for the rate, `core/credit_amount` for the amounts); line 17 chooses by the
 eligible spouse alone, and line 20 multiplies by the chosen rate (`core/multiply_by_rate`, rounded
@@ -21,7 +21,7 @@ import yaml
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS
 
 FORM = "ca-qc/schedule_6"
-CHECKED = "ca-qc/cwb_eligible_dependant_checked_line_38100"
+ELIGIBLE_DEPENDANT = "ca-qc/cwb_eligible_dependant"
 SPOUSE = "ca-qc/cwb_eligible_spouse"
 CONDITIONS = (
     "ca-qc/cwb_partner_separate_and_apart_90_days",
@@ -143,7 +143,7 @@ def test_the_filer_conditions_met_counts_the_checked_answers() -> None:
             "consumes": {
                 "counts": [
                     *(f"{condition}_checked" for condition in FILER_CONDITIONS),
-                    "ca-qc/cwb_eligible_dependant_checked_line_38100",
+                    "ca-qc/cwb_eligible_dependant",
                 ],
                 "amounts": [],
             },
@@ -198,7 +198,7 @@ def test_the_eligible_spouse_needs_the_t1_spouse_answer_and_line_38101() -> None
                     "ca-qc/cwb_eligible_spouse_checked_line_38101",
                     "ca-qc/cwb_partner_died_on_or_before_june_30_checked",
                     *(f"{condition}_checked" for condition in CONDITIONS),
-                    "ca-qc/cwb_eligible_dependant_checked_line_38100",
+                    "ca-qc/cwb_eligible_dependant",
                 ],
                 "amounts": [],
             },
@@ -227,13 +227,13 @@ def test_line_19_chooses_among_the_three_printed_rates() -> None:
         _rate("cwb_rate_with_eligible_dependant"),
         _rate("cwb_rate_with_eligible_spouse_and_dependant"),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_rate",
             "ca-qc/cwb_rate_with_eligible_dependant",
             "ca-qc/cwb_rate_without_eligible_spouse",
         ),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_rate",
             "ca-qc/cwb_rate_with_eligible_spouse_and_dependant",
             "ca-qc/cwb_rate_with_eligible_spouse",
@@ -270,13 +270,13 @@ def test_line_24_chooses_among_the_four_printed_thresholds() -> None:
         _figure("cwb_reduction_threshold_with_eligible_spouse"),
         _figure("cwb_reduction_threshold_with_eligible_spouse_and_dependant"),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_reduction_threshold",
             "ca-qc/cwb_reduction_threshold_with_eligible_dependant",
             "ca-qc/cwb_reduction_threshold_without_eligible_spouse",
         ),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_reduction_threshold_with_eligible_spouse",
             "ca-qc/cwb_reduction_threshold_with_eligible_spouse_and_dependant",
             "ca-qc/cwb_reduction_threshold_for_eligible_spouse",
@@ -298,13 +298,13 @@ def test_line_21_chooses_the_printed_maximum_then_applies_the_age_19_test() -> N
         _figure("cwb_maximum_with_eligible_spouse"),
         _figure("cwb_maximum_with_eligible_spouse_and_dependant"),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_maximum",
             "ca-qc/cwb_maximum_with_eligible_dependant",
             "ca-qc/cwb_maximum_claim",
         ),
         _choice(
-            CHECKED,
+            ELIGIBLE_DEPENDANT,
             "ca-qc/cwb_maximum_with_eligible_spouse",
             "ca-qc/cwb_maximum_with_eligible_spouse_and_dependant",
             "ca-qc/cwb_maximum_claim_with_eligible_spouse",
