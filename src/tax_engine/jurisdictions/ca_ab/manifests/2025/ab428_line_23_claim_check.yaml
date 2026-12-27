@@ -6,21 +6,50 @@
 # return and ...". AB428 line 20 (spouse or common-law partner) and line 23 (eligible dependant) are those
 # two amounts at the Alberta base, which can both be above 0 when the partner's net income is between
 # the federal basic personal amount and the Alberta base (22,323.00), where Schedule 5 compares only
-# the federal amounts, both 0. Step 1 counts whether the claim is allowed: 0 when an amount is claimed
+# the federal amounts, both 0. Step 4 counts whether the claim is allowed: 0 when an amount is claimed
 # on line 20 and on line 23, each read as 0 where blank (`ab428_line_20.yaml`, `ab428_line_23.yaml`),
-# else 1 (`ca-ab/ab428_line_23_conditions`). Step 2 refuses a count below the printed one
+# else 1 (`ca-ab/ab428_line_23_conditions`). Step 5 refuses a count below the printed one
 # (`ca-ab/ab428_line_23_claim_allowed_minimum`), so the two amounts are never credited together, not
-# capped. Step 3 multiplies the amount claimed by that count of 1, which line 25 adds.
-# None of these steps is a line of the form; they mirror Schedule 5's claim check.
+# capped. Step 6 multiplies the amount claimed by that count of 1, which line 25 adds.
+# The guide's rules for line 30400 also include "You did not have a spouse or common-law partner or,
+# if you did, you were not living with them, supporting them, or being supported by them", so steps
+# 1 to 3 read the T1's partner answer and Schedule 5's lived-with answer, checked as 0 or 1 with a
+# blank read as 1, as Schedule 5 does, and the count is 0 as well when there was a partner, lived
+# with, and an amount is claimed on line 23. None of these steps is a line of the form; they mirror Schedule 5's claim check.
 form:
   name: ca-ab/ab428_credits
 capabilities:
+  - name: core/first_record_count
+    title: "Spouse or common-law partner on December 31"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca-ab/ab428_line_23_spouse_or_common_law_partner
+  - name: core/first_record_count
+    title: "Living with, supporting, or being supported by your spouse or common-law partner"
+    consumes:
+      records: ca/schedule_5.partner_lived_with_supported_or_supported_by
+    blank:
+      records:
+        ca/partner_lived_with_supported_or_supported_by: pass_on
+    produces:
+      output: ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by
+  - name: ca/yes_or_no_count
+    title: "Living with, supporting, or being supported by your spouse or common-law partner, checked"
+    consumes:
+      count: ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by
+    blank:
+      count: "1"
+    produces:
+      output: ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by_checked
   - name: ca/count_by_conditions
     title: "Whether line 23 may be claimed beside line 20"
     params:
       conditions: ca-ab/ab428_line_23_conditions
     consumes:
-      counts: []
+      counts:
+        - ca-ab/ab428_line_23_spouse_or_common_law_partner
+        - ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by_checked
       amounts:
         - ca-ab/ab428_spouse_amount_claimed
         - ca-ab/ab428_eligible_dependant_amount_claimed

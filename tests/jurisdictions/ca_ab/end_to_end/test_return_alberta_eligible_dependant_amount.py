@@ -46,7 +46,9 @@ SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 LIVED_WITH = "ca/partner_lived_with_supported_or_supported_by"
 
 
-def _sheets(salary: str, dependant: str | None, partner: str | None = None) -> TaxCalculationResult:
+def _sheets(
+    salary: str, dependant: str | None, partner: str | None = None, lived_with: int = 0
+) -> TaxCalculationResult:
     kinds = artifact_kinds()
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if dependant is not None:
@@ -54,7 +56,7 @@ def _sheets(salary: str, dependant: str | None, partner: str | None = None) -> T
     if partner is not None:
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
         given.append(Artifact(kinds.kind(SPOUSE), 1))
-        given.append(Artifact(kinds.kind(LIVED_WITH), 0))
+        given.append(Artifact(kinds.kind(LIVED_WITH), lived_with))
     return build_tax_computation().compute(TaxCalculationRequest(ALBERTA, 2025, tuple(given)))
 
 
@@ -104,6 +106,20 @@ def test_a_filer_with_no_dependant_net_income_claims_nothing_and_nothing_else_mo
 def test_an_amount_claimed_on_line_20_and_line_23_is_refused(dependant: str, partner: str) -> None:
     with pytest.raises(InputBelowBoundError, match="ca-ab/ab428_eligible_dependant_claim_allowed"):
         _sheets("80000", dependant, partner)
+
+
+def test_a_partner_lived_with_refuses_the_dependant_amount_even_beside_a_partner_of_30000() -> None:
+    with pytest.raises(InputBelowBoundError, match="ca-ab/ab428_eligible_dependant_claim_allowed"):
+        _sheets("80000", "17000", "30000", lived_with=1)
+
+
+def test_a_partner_not_lived_with_leaves_the_dependant_amount_allowed() -> None:
+    kinds = artifact_kinds()
+    (credits,) = _sheets("80000", "17000", "30000")["ca-ab/ab428_credits"]
+
+    assert credits.get(kinds.kind("ca-ab/ab428_eligible_dependant_amount_allowed")).value == D(
+        "5323.00"
+    )
 
 
 @pytest.mark.parametrize(("dependant", "partner"), [("0", "22323"), ("0", "30000")])

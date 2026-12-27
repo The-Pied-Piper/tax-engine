@@ -95,6 +95,27 @@ AB428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
 claim. A figure no form prints, which the claim check and the allowed amount read
 (`ab428_line_23.yaml`)."""
 
+AB428_LINE_23_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "ab428_line_23_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the rules of Schedule 5 line 30400
+that AB428 line 23 follows: 1 or 0."""
+
+AB428_LINE_23_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
+    CATALOG, "ab428_line_23_partner_lived_with_supported_or_supported_by", non_negative=True
+)
+"""Living with, supporting or being supported by a partner, read from Schedule 5's answer
+(`ca/partner_lived_with_supported_or_supported_by`) for AB428 line 23; blank when not given."""
+
+AB428_LINE_23_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG,
+    "ab428_line_23_partner_lived_with_supported_or_supported_by_checked",
+    non_negative=True,
+)
+"""The answer of `ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by` after the check
+that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1, as Schedule 5 reads it."""
+
 AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "ab428_eligible_dependant_claim_allowed", non_negative=True
 )
