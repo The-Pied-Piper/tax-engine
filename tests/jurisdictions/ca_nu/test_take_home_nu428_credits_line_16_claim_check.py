@@ -107,7 +107,8 @@ def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16(
     ]
 
 
-@pytest.mark.parametrize("partner", ["17000", "19273.99", "0"])
+# The partner's net income is above the federal base (no federal spouse amount) and below 19,274.
+@pytest.mark.parametrize("partner", ["17000", "19273.99"])
 def test_a_partner_amount_and_a_dependant_amount_together_are_refused(
     take_home_service: TakeHomeService, partner: str
 ) -> None:
@@ -121,7 +122,7 @@ def test_a_partner_amount_and_a_dependant_amount_together_are_refused(
 def test_a_dependant_net_income_in_the_band_with_a_partner_amount_is_refused(
     take_home_service: TakeHomeService, dependant: str
 ) -> None:
-    given = {PARTNER_NET_INCOME: "5000", SPOUSE: "1", DEPENDANT_NET_INCOME: dependant}
+    given = {PARTNER_NET_INCOME: "17000", SPOUSE: "1", DEPENDANT_NET_INCOME: dependant}
 
     with pytest.raises(InputBelowBoundError, match="nu428_eligible_dependant_claim_allowed"):
         _sheet(take_home_service, "20000", given)
