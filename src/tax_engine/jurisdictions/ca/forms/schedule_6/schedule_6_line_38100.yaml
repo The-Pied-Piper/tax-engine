@@ -1,0 +1,15 @@
+# Schedule 6 line 38100: "Do you have an eligible dependant? 1 Yes or 2 No". The optional answer
+# (schedule_6_line_38100_inputs.yaml, a blank is read as 1 so that the answer follows the T1's parent
+# answer) is checked by ca/yes_or_no_count, which refuses a count above 1.
+# schedule_6_eligible_dependant.yaml reads the checked answer.
+form:
+  name: ca/schedule_6
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Eligible dependant answer"
+    consumes:
+      count: ca/cwb_eligible_dependant_line_38100
+    blank:
+      count: "1"
+    produces:
+      output: ca/cwb_eligible_dependant_checked_line_38100

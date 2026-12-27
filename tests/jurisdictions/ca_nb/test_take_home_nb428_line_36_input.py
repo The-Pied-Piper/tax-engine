@@ -99,7 +99,7 @@ def test_a_figure_with_a_fraction_of_a_cent_is_refused(tmp_path: Path, figure: s
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER)
     (folder / "01_form.yaml").write_text(
-        f"form:\n  name: ca-nb/nb428\n  required: true\n  exports:\n    - {IDENTIFIER}\n"
+        f"form:\n  name: ca-nb/nb428_tax\n  required: true\n  exports:\n    - {IDENTIFIER}\n"
         "capabilities: []\n"
     )
     shutil.copy(PART, folder / f"02_{PART.name}")
@@ -136,7 +136,7 @@ def test_the_part_declares_the_input_with_its_unit_reference_and_title() -> None
     part = _part()
 
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     assert part["inputs"] == [
         {
             "name": IDENTIFIER,

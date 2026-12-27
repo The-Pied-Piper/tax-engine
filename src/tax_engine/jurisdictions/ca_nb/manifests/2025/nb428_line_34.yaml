@@ -5,7 +5,7 @@
 # ca-ns/ns428 line 33 does (ns428_line_33.yaml). A caller with no such amount has a total of 0.
 # Line 38 adds it.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
     title: "Interest paid on your student loans (amount from line 31900 of your return)"

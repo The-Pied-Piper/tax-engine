@@ -4,7 +4,7 @@
 # export. A caller with no spouse figures has line 12 of 0, so line 37 is
 # 0. Line 38 adds it.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/record_total
     title: "Amounts transferred from your spouse or common-law partner"

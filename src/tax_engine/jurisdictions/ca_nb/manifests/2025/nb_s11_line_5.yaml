@@ -1,0 +1,13 @@
+# Schedule NB(S11) (CRA 5004-s11-25e) line 5: "Line 5: Enter the amount from line 33 of your Form NB428."
+# Line 33 is on the first part of Form NB428 (`ca-nb/nb428`), an export, so the step is a record total over it.
+form:
+  name: ca-nb/nb_s11
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 33 of your Form NB428"
+    reference: "5"
+    unit: ca/cad
+    consumes:
+      records: ca-nb/nb428.nb428_credits_subtotal_line_33
+    produces:
+      output: ca-nb/nb_s11_credits_line_5

@@ -17,8 +17,8 @@ inputs:
     required: false
     default: null
     basis: 'Schedule 6 (5005-S6): "They were a resident of Canada throughout 2025"'
-  - name: ca-qc/cwb_partner_full_time_student_without_eligible_dependant
-    title: "Your spouse or common-law partner was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year and had no eligible dependant at the end of the year (1 for yes, 0 for no)"
+  - name: ca-qc/cwb_partner_full_time_student_more_than_13_weeks
+    title: "Your spouse or common-law partner was enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year (1 for yes, 0 for no)"
     required: false
     default: null
     basis: 'Schedule 6 (5005-S6): "They were not enrolled as a full-time student at a designated educational institution for a total of more than 13 weeks in the year unless they had an eligible dependant at the end of the year"'

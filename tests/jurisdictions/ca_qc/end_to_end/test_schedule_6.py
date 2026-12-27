@@ -464,7 +464,7 @@ def test_a_partner_who_fails_a_printed_condition_decides_the_base_amount(
     "condition",
     [
         "ca-qc/cwb_filer_not_resident_throughout_year",
-        "ca-qc/cwb_filer_full_time_student_without_eligible_dependant",
+        "ca-qc/cwb_filer_full_time_student_more_than_13_weeks",
         "ca-qc/cwb_filer_confined_90_days",
         "ca-qc/cwb_filer_exempt_from_income_tax",
         "ca-qc/cwb_filer_died_on_or_before_june_30",
@@ -475,5 +475,29 @@ def test_a_filer_who_fails_a_printed_condition_has_no_benefit(
 ) -> None:
     # Without the answer a $20,000 salary gives a benefit (see the line 28 test above).
     sheet = schedule_6(take_home_service, "20000", failed_condition=condition)
+
+    assert figure(sheet, "28") == D("0.00")
+
+
+@pytest.mark.parametrize(("dependant", "has_benefit"), [(None, False), (1, True)])
+def test_a_full_time_student_has_the_benefit_only_with_an_eligible_dependant(
+    take_home_service: TakeHomeService, dependant: int | None, has_benefit: bool
+) -> None:
+    student = "ca-qc/cwb_filer_full_time_student_more_than_13_weeks"
+
+    sheet = schedule_6(take_home_service, "20000", dependant=dependant, failed_condition=student)
+
+    assert (figure(sheet, "28") > D("0.00")) is has_benefit
+
+
+def test_an_eligible_dependant_does_not_excuse_another_failed_condition(
+    take_home_service: TakeHomeService,
+) -> None:
+    sheet = schedule_6(
+        take_home_service,
+        "20000",
+        dependant=1,
+        failed_condition="ca-qc/cwb_filer_confined_90_days",
+    )
 
     assert figure(sheet, "28") == D("0.00")
