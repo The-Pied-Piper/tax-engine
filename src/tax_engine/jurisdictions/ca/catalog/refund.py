@@ -23,16 +23,16 @@ whichever is less: amount from line 9 or line 14. If this amount is more than $1
 45000 of your return." The amount is line 15 when it is more than $1, else 0. The second part of the
 T1 form reads it for line 48200."""
 
-CWB_LINE_45300 = AmountKind.declare(CATALOG, "cwb_line_45300", non_negative=True)
-"""T1 line 45300 "Canada workers benefit (CWB)", read from Schedule 6 line 28: "If you are not
-completing Step 3, enter this amount on line 45300 of your return." The amount is Schedule 6 line
-28 (`ca/cwb_benefit_line_28`). The second part of the T1 form reads it for line 48200."""
-
 EI_OVERPAYMENT_FROM_LINE_45000_LINE_48200 = AmountKind.declare(
     CATALOG, "ei_overpayment_from_line_45000_line_48200", non_negative=True
 )
 """Line 45000 as line 48200 adds it (T1 line 48200 "Add lines 150 to 165. Total credits"): the
 form's second part reads line 45000 of its first part as a record list."""
+
+CWB_LINE_45300 = AmountKind.declare(CATALOG, "cwb_line_45300", non_negative=True)
+"""T1 line 45300 "Canada workers benefit (CWB)", read from Schedule 6 line 28: "If you are not
+completing Step 3, enter this amount on line 45300 of your return." The amount is Schedule 6 line
+28 (`ca/cwb_benefit_line_28`). The second part of the T1 form reads it for line 48200."""
 
 CWB_FROM_LINE_45300_LINE_48200 = AmountKind.declare(
     CATALOG, "cwb_from_line_45300_line_48200", non_negative=True
