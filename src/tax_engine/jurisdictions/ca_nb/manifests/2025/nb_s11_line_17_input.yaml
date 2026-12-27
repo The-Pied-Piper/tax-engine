@@ -14,3 +14,13 @@ inputs:
     whole_cents: true
     default: "0"
     basis: 'Line 17 and line 59200: Enter the provincial amount you are transferring to a designated individual as shown on your Tuition and Enrolment Certificate (cannot be more than the amount at line 16).'
+  - name: ca-nb/nb_s11_transfer_to_parent_or_grandparent_line_17
+    title: "Transferring to your (or your spouse's or common-law partner's) parent or grandparent, 1 for yes and 0 for no"
+    required: false
+    default: null
+    basis: 'If your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, you cannot transfer your unused provincial tuition amount to your (or your spouse''s or common-law partner''s) parent or grandparent.'
+  - name: ca-nb/nb_s11_spouse_claims_you_line_17
+    title: "Your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, 1 for yes and 0 for no"
+    required: false
+    default: null
+    basis: 'If your spouse or common-law partner is claiming an amount for you on line 58120 or line 58640 of their Form NB428, you cannot transfer your unused provincial tuition amount to your (or your spouse''s or common-law partner''s) parent or grandparent.'
