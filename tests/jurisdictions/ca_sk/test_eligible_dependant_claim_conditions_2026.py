@@ -2,7 +2,8 @@
 (lines 58160 and 58120).
 
 The dataset is one condition, read on line 13 (amount 1) and line 16 (amount 2), each the amount
-claimed. The count is 0 when both are above 0, else 1; nothing is rounded.
+claimed, and on a partner lived with (counts 1 and 2). The count is 0 when both amounts are above
+0, or when there was a partner lived with and line 16 is claimed, else 1; nothing is rounded.
 """
 
 from __future__ import annotations
@@ -41,6 +42,8 @@ SOURCES = (
 # Made up for this test and not registered: the two amounts and the count they give.
 SPOUSE = AmountKind("ex/spouse_amount")
 DEPENDANT = AmountKind("ex/dependant_amount")
+PARTNER = CountKind("ex/partner")
+LIVED_WITH = CountKind("ex/lived_with")
 CLAIM = CountKind("ex/claim")
 
 
@@ -54,6 +57,14 @@ def test_2026_the_condition_is_an_amount_on_both_lines() -> None:
                 "an amount is claimed on line 13 and on line 16",
                 (
                     ConditionPart((ConditionTest("amount", 1, "more_than", D("0"), None),)),
+                    ConditionPart((ConditionTest("amount", 2, "more_than", D("0"), None),)),
+                ),
+            ),
+            Condition(
+                "had a partner, lived with, supported or was supported by them, and claims line 16",
+                (
+                    ConditionPart((ConditionTest("count", 1, "equal_to", D("1"), None),)),
+                    ConditionPart((ConditionTest("count", 2, "equal_to", D("1"), None),)),
                     ConditionPart((ConditionTest("amount", 2, "more_than", D("0"), None),)),
                 ),
             ),
@@ -72,10 +83,17 @@ def test_2026_the_count_is_0_only_when_both_amounts_are_claimed(
     spouse: str, dependant: str, count: int
 ) -> None:
     capability = CountByConditions(
-        SOURCE.get(FAMILY, 2026, CONDITIONS), (), (SPOUSE, DEPENDANT), CLAIM
+        SOURCE.get(FAMILY, 2026, CONDITIONS), (PARTNER, LIVED_WITH), (SPOUSE, DEPENDANT), CLAIM
     )
 
-    result = capability.compute((Artifact(SPOUSE, D(spouse)), Artifact(DEPENDANT, D(dependant))))
+    result = capability.compute(
+        (
+            Artifact(PARTNER, 0),
+            Artifact(LIVED_WITH, 0),
+            Artifact(SPOUSE, D(spouse)),
+            Artifact(DEPENDANT, D(dependant)),
+        )
+    )
 
     assert result.outputs == (Artifact(CLAIM, count),)
 

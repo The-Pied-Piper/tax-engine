@@ -6,6 +6,9 @@
 # ("if negative, enter 0"), so the first step reads a negative figure as 0
 # (core/sum_not_below_zero, blank passed on) and the subtraction takes that. The figure itself
 # stays signed for the lines that print a negative one in brackets.
+# Also the amount claimed (`ca-ab/ab428_spouse_amount_claimed`): line 20 read as 0 where it is
+# blank, a figure no form prints, for the claim check (`ab428_line_23_claim_check.yaml`), as
+# Schedule 5 line 5 does.
 form:
   name: ca-ab/ab428_credits
 capabilities:
@@ -32,3 +35,15 @@ capabilities:
       less: pass_on
     produces:
       output: ca-ab/ab428_spouse_amount_line_20
+  - name: core/sum
+    title: "Spouse or common-law partner amount"
+    unit: ca/cad
+    params:
+      rounding: ca-ab/cent_rounding
+    consumes:
+      parts:
+        - ca-ab/ab428_spouse_amount_line_20
+    blank:
+      ca-ab/ab428_spouse_amount_line_20: "0"
+    produces:
+      output: ca-ab/ab428_spouse_amount_claimed

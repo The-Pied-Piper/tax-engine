@@ -60,6 +60,8 @@ def _sheet(tmp_path: Path, dependant: str | None, partner: str | None = None) ->
         given += (
             Artifact(kinds.kind("ca/spouse_net_income_line_4"), D(partner)),
             Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+            # Line 30400 allows the dependant amount only if not living with the partner.
+            Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), 0),
         )
     return s.sheet(tmp_path, "70000", LINES, EXPORTS, given)
 

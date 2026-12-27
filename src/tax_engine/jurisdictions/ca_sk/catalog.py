@@ -335,11 +335,34 @@ SK428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
 blank where no dependant net income is given, which is no claim. A part of line 20."""
 
+SK428_LINE_16_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "sk428_line_16_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the rules of Schedule 5 line 30400
+that SK428 line 16 follows: 1 or 0."""
+
+SK428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
+    CATALOG, "sk428_line_16_partner_lived_with_supported_or_supported_by", non_negative=True
+)
+"""Living with, supporting or being supported by a partner, read from Schedule 5's answer
+(`ca/partner_lived_with_supported_or_supported_by`) for SK428 line 16; blank when not given."""
+
+SK428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG,
+    "sk428_line_16_partner_lived_with_supported_or_supported_by_checked",
+    non_negative=True,
+)
+"""The answer of `ca-sk/sk428_line_16_partner_lived_with_supported_or_supported_by` after the check
+that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1, as Schedule 5 reads it."""
+
 SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "sk428_eligible_dependant_claim_allowed", non_negative=True
 )
 """Whether SK428 line 16 may be claimed beside line 13, as federal Schedule 5 line 30400 does for
-line 30300: 0 when an amount is claimed on both lines, else 1, a starting count (see
+line 30300, and its first condition on a partner lived with: 0 when an amount is claimed on both
+lines, or when there was a partner, lived with, supported or supported by, and an amount is claimed
+on line 16, else 1, a starting count (see
 `ca-sk/sk428_eligible_dependant_claim_allowed_checked`)."""
 
 SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
