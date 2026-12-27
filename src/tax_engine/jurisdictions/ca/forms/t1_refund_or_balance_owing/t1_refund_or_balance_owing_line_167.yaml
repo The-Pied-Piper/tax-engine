@@ -1,0 +1,29 @@
+# T1 General 2025 (form 5006-R), line 167 "Refund or balance owing" (CRA 5006-R-25E): "Line 167: Line 149 minus line 166. If the amount is negative,
+# enter it on line 48400 below. If the amount is positive, enter it on line 48500 below." Line 149 is
+# a copy of line 148 / 43500 (`ca/total_payable`, the first part's export, read as a record list) and
+# line 166 is line 48200 (`ca/total_credits`), so the step reads those two lines. The form prints no
+# floor: core/subtract gives a negative figure (a refund) as is and a positive one (a balance owing)
+# as is, rounded to the cent through the shared ca/cent_rounding dataset, producing the signed
+# `ca/refund_or_balance_owing`. The 48400 / 48500 split only routes the sign and is left out.
+form:
+  name: ca/t1_refund_or_balance_owing
+capabilities:
+  - name: core/record_total
+    title: "Amount from line 148"
+    reference: "149"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.total_payable
+    produces:
+      output: ca/total_payable_line_167
+  - name: core/subtract
+    title: "Refund or balance owing"
+    reference: "167"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/total_payable_line_167
+      less: ca/total_credits
+    produces:
+      output: ca/refund_or_balance_owing

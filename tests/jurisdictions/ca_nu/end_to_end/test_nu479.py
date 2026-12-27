@@ -52,6 +52,7 @@ D = Decimal
 NUNAVUT = JurisdictionCode("CA-NU")
 NU479 = "ca-nu/nu479"
 T1 = "ca/t1_tax_and_credits"
+REFUND = "ca/t1_refund_or_balance_owing"
 RETURN = "ca-nu/return"
 LINE_14 = "ca-nu/nu479_total_cost_of_living_credit_line_14"
 LINE_47900 = "ca/provincial_credits_line_47900"
@@ -137,7 +138,7 @@ def test_the_credit_is_on_t1_lines_47900_and_167_and_the_take_home_is_unchanged(
     assert _figure(nu479, LINE_14) == D(credit)
     assert _figure(t1, LINE_47900) == D(credit)
     assert _figure(t1, LINE_148) == D(payable)
-    assert _figure(t1, LINE_166) == D(line_166)
+    assert _figure(worksheets[REFUND][0], LINE_166) == D(line_166)
     assert _figure(summary, LINE_167) == D(line_167)
     assert D(line_167) == D(payable) - D(line_166)
     assert D(salary) - D(payable) - D(cpp) - D(cpp2) - D(ei) == D(take_home)

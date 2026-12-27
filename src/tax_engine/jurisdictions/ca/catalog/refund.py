@@ -10,8 +10,9 @@ from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 TOTAL_CREDITS = AmountKind.declare(CATALOG, "total_credits")
 """Total credits, T1 line 48200 (line 166) "Add lines 150 to 165. Total credits", as built for the
-take-home return: the sum of line 45000 (the EI overpayment, `ca/ei_overpayment_line_45000`) and
-line 45300 (the Canada workers benefit, `ca/cwb_line_45300`). Signed, as the line prints no floor.
+take-home return: the sum of line 45000 (the EI overpayment), line 45200 (the refundable medical
+expense supplement), line 45300 (the Canada workers benefit) and line 47900 (the provincial or
+territorial credits). Signed, as the line prints no floor.
 """
 
 EI_OVERPAYMENT_LINE_45000 = AmountKind.declare(
@@ -25,6 +26,35 @@ CWB_LINE_45300 = AmountKind.declare(CATALOG, "cwb_line_45300", non_negative=True
 """T1 line 45300 "Canada workers benefit (CWB)", read from Schedule 6 line 28: "If you are not
 completing Step 3, enter this amount on line 45300 of your return." The amount is Schedule 6 line
 28 (`ca/cwb_benefit_line_28`)."""
+
+TOTAL_CREDITS_EI_OVERPAYMENT_LINE_45000 = AmountKind.declare(
+    CATALOG, "total_credits_ei_overpayment_line_45000", non_negative=True
+)
+"""Line 45000 as line 48200 adds it (T1 line 48200 "Add lines 150 to 165. Total credits"): the
+form's second part reads line 45000 of its first part as a record list."""
+
+TOTAL_CREDITS_SUPPLEMENT_LINE_45200 = AmountKind.declare(
+    CATALOG, "total_credits_supplement_line_45200", non_negative=True
+)
+"""Line 45200 as line 48200 adds it: the refundable medical expense supplement, the Federal
+Worksheet's export, read as a record list."""
+
+TOTAL_CREDITS_CWB_LINE_45300 = AmountKind.declare(
+    CATALOG, "total_credits_cwb_line_45300", non_negative=True
+)
+"""Line 45300 as line 48200 adds it: the form's second part reads line 45300 of its first part as a
+record list."""
+
+TOTAL_CREDITS_PROVINCIAL_CREDITS_LINE_47900 = AmountKind.declare(
+    CATALOG, "total_credits_provincial_credits_line_47900", non_negative=True
+)
+"""Line 47900 as line 48200 adds it: the form's second part reads line 47900 of its first part as a
+record list, blank where no provincial form supplies one."""
+
+TOTAL_PAYABLE_LINE_167 = AmountKind.declare(CATALOG, "total_payable_line_167", non_negative=True)
+"""Line 148 (line 43500) as line 167 reads it: T1 line 167 "Line 149 minus line 166", line 149 being
+"Enter the amount from line 148 of the previous page"; the form's second part reads line 43500 of
+its first part as a record list."""
 
 
 FUEL_CHARGE_GROSS_FARMING_EXPENSES = AmountKind.declare(

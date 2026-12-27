@@ -412,11 +412,19 @@ def sheet(worksheets: dict[str, tuple[Worksheet, ...]], form: str) -> Worksheet:
 # Lines the T1 copies from the T1 personal amounts copied by provinces form, which works them out.
 MOVED_LINES = {"30000", "31260 income", "31260"}
 PERSONAL_AMOUNTS = "ca/t1_personal_amounts_copied_by_provinces"
+# Lines the T1's second part works out (it reads the Federal Worksheet for line 45200, so it follows
+# the first part's line 33200).
+REFUND_OR_BALANCE_OWING_FORM = "ca/t1_refund_or_balance_owing"
+SECOND_PART_LINES = {"48200", "167"}
 
 
 def line_value(worksheets: dict[str, tuple[Worksheet, ...]], line: str) -> Decimal:
     """The value of T1 line `line`, from the form that works it out."""
-    form = PERSONAL_AMOUNTS if line in MOVED_LINES else "ca/t1_tax_and_credits"
+    form = "ca/t1_tax_and_credits"
+    if line in MOVED_LINES:
+        form = PERSONAL_AMOUNTS
+    elif line in SECOND_PART_LINES:
+        form = REFUND_OR_BALANCE_OWING_FORM
     return sheet(worksheets, form).get(T1_AT_70000[line][0]).value
 
 
@@ -496,7 +504,9 @@ def test_the_optional_inputs_route_through_the_chain(
         assert t1.get(FEDERAL_TAX_LESS_FOREIGN_TAX_CREDIT).value == D(line_130)
     if line_40600 is not None:
         assert t1.get(FEDERAL_TAX).value == D(line_40600)
-    assert t1.get(REFUND_OR_BALANCE_OWING).value == D(line_167)
+    assert sheet(worksheets, REFUND_OR_BALANCE_OWING_FORM).get(REFUND_OR_BALANCE_OWING).value == D(
+        line_167
+    )
 
 
 def assert_the_return_and_its_payroll_figures(
@@ -569,7 +579,7 @@ def test_line_167_adds_the_ontario_tax_once_and_never_the_health_premium_again(
     t1 = sheet(worksheets, "ca/t1_tax_and_credits")
 
     assert sheet(worksheets, "ca-on/on428_tax").get(ON428_ONTARIO_TAX_LINE_90).value == D("3911.45")
-    assert t1.get(REFUND_OR_BALANCE_OWING).value == (
+    assert sheet(worksheets, REFUND_OR_BALANCE_OWING_FORM).get(REFUND_OR_BALANCE_OWING).value == (
         t1.get(FEDERAL_TAX_AFTER_CREDITS).value + t1.get(PROVINCIAL_TAX_LINE_42800).value
     )
 
@@ -652,7 +662,8 @@ def test_the_two_thousand_dollar_refund_is_the_ei_overpayment(
     # is under 3,000).
     worksheets = run(take_home_service, "2010")
     t1 = sheet(worksheets, "ca/t1_tax_and_credits")
+    refund = sheet(worksheets, REFUND_OR_BALANCE_OWING_FORM)
 
     assert t1.get(EI_OVERPAYMENT_LINE_45000).value == D("22.96")
     assert t1.get(CWB_LINE_45300).value == D("0.00")
-    assert t1.get(REFUND_OR_BALANCE_OWING).value == D("-22.96")
+    assert refund.get(REFUND_OR_BALANCE_OWING).value == D("-22.96")

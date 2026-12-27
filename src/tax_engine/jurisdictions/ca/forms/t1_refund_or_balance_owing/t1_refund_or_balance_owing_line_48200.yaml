@@ -1,0 +1,80 @@
+# T1 General 2025 (form 5006-R), line 48200 "Total credits" (CRA 5006-R-25E): "Line 166 and line 48200: Add lines 150 to 165. Total
+# credits". Lines 150 to 165 are summed; the take-home filer has four of them. Each is another
+# part's or form's export, which this part reads as a record list, so each is a core/record_total
+# step into a kind of its own (a kind has one producer):
+#   - Line 45000 "Employment insurance (EI) overpayment", the first part's
+#     `ca/t1_tax_and_credits.ei_overpayment_line_45000` (T2204 line 15).
+#   - Line 45200 "Refundable medical expense supplement", the Federal Worksheet's
+#     `ca/federal_worksheet_line_45200.refundable_medical_expense_supplement` ("Enter this amount on
+#     line 45200 of your return"). The worksheet reads line 33200 of the first part, which is why the
+#     lines from 48200 on are a part of their own.
+#   - Line 45300 "Canada workers benefit (CWB)", the first part's `ca/t1_tax_and_credits.cwb_line_45300`
+#     (Schedule 6 line 28).
+#   - Line 47900 "Provincial or territorial credits" (line 165), the first part's
+#     `ca/t1_tax_and_credits.provincial_credits_line_47900`: BC479 line 45 on a British Columbia
+#     return, blank where no provincial form supplies it (Ontario, Alberta). The sum takes that blank
+#     as 0. The copy step carries no line number: a numbered copy with a blank rule of its own
+#     names the figure by its internal label, as the printed-names test refuses.
+#
+# The sum is rounded once, half-up to the cent, through the shared ca/cent_rounding dataset, in line
+# order. The result is signed, as the line prints no floor.
+#
+# Lines left out, for the take-home filer (single, salary only, no T4, basic credits only):
+#   - 150 (43700, tax deducted) is always 0 with no T4 slip.
+#   - 151 (44000, the Quebec abatement) applies to Quebec only.
+#   - 152 (44800, the CPP overpayment) is 0 because CPP is computed from salary, not overpaid.
+#   - The other lines (153 to 164 other than 45000, 45200 and 45300) need slips, receipts or expenses
+#     the filer does not have.
+form:
+  name: ca/t1_refund_or_balance_owing
+capabilities:
+  - name: core/record_total
+    title: "Employment insurance (EI) overpayment"
+    reference: "45000"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.ei_overpayment_line_45000
+    produces:
+      output: ca/total_credits_ei_overpayment_line_45000
+  - name: core/record_total
+    title: "Refundable medical expense supplement (use Federal Worksheet)"
+    reference: "45200"
+    unit: ca/cad
+    consumes:
+      records: ca/federal_worksheet_line_45200.refundable_medical_expense_supplement
+    produces:
+      output: ca/total_credits_supplement_line_45200
+  - name: core/record_total
+    title: "Canada workers benefit (CWB)"
+    reference: "45300"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.cwb_line_45300
+    produces:
+      output: ca/total_credits_cwb_line_45300
+  - name: core/record_total
+    title: "Provincial or territorial credits"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_tax_and_credits.provincial_credits_line_47900
+    blank:
+      records:
+        ca/provincial_credits_line_47900: pass_on
+    produces:
+      output: ca/total_credits_provincial_credits_line_47900
+  - name: core/sum
+    title: "Total credits"
+    reference: "48200"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/total_credits_ei_overpayment_line_45000
+        - ca/total_credits_supplement_line_45200
+        - ca/total_credits_cwb_line_45300
+        - ca/total_credits_provincial_credits_line_47900
+    blank:
+      ca/total_credits_provincial_credits_line_47900: "0"
+    produces:
+      output: ca/total_credits

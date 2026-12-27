@@ -162,6 +162,7 @@ def test_the_federal_forms_are_imported_in_the_order_the_manifest_lists_them() -
         "ca/t1_taxable_income",
         "ca/t1_deductions_from_net_income",
         "ca/t1_tax_and_credits",
+        "ca/t1_refund_or_balance_owing",
         "ca/t1_lines_copied_by_provinces",
         "ca/t1_personal_amounts_copied_by_provinces",
         "ca/schedule_2",
@@ -330,6 +331,6 @@ def test_the_return_still_totals_line_167() -> None:
     assert (
         "core/record_total",
         {},
-        {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"},
+        {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"},
         {"output": "ca/refund_or_balance_owing"},
     ) in _return_steps()

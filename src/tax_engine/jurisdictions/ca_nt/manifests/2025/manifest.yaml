@@ -66,6 +66,7 @@ imports:
   - ca/t2204
   - ca/federal_worksheet_line_45200
   - ca/t1_tax_and_credits
+  - ca/t1_refund_or_balance_owing
   - ca/take_home_average_rate
   - ca/t691
   - ca/take_home_marginal_rates
