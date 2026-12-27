@@ -47,6 +47,7 @@ from tax_engine.jurisdictions.ca.catalog.canada_workers_benefit import (
     CWB_EMPLOYMENT_INCOME,
     CWB_FAMILY_NET_INCOME_LINE_13,
     CWB_FAMILY_WORKING_INCOME,
+    CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED,
     CWB_MAXIMUM,
     CWB_NET_INCOME_LESS_UCCB_RDSP_LINE_12,
     CWB_NET_INCOME_LINE_7,
@@ -161,7 +162,8 @@ def test_the_form_exports_line_28_and_the_partner_uccb_and_rdsp_inputs(
     take_home_service: TakeHomeService,
 ) -> None:
     # Every earlier line is read only inside the form, so the form exports line 28, and the two
-    # partner inputs that BC479 lines 2 and 4 of column 2 read as record lists.
+    # partner inputs that BC479 lines 2 and 4 of column 2 read as record lists, and the not-resident
+    # answer that the Federal Worksheet for line 45200 reads.
     service = take_home_service(HEADER, FORM, *PARTS)
     code = JurisdictionCode("CA-ON")
     (form,) = (f for f in service.compose(code, 2025).forms if f.name == "ca/schedule_6")
@@ -169,6 +171,7 @@ def test_the_form_exports_line_28_and_the_partner_uccb_and_rdsp_inputs(
         CWB_BENEFIT_LINE_28,
         CWB_SPOUSE_UCCB_AND_RDSP_REPAYMENT_LINE_9,
         CWB_SPOUSE_UCCB_AND_RDSP_INCOME_LINE_11,
+        CWB_FILER_NOT_RESIDENT_THROUGHOUT_YEAR_CHECKED,
     )
 
     worksheets = service.compute(

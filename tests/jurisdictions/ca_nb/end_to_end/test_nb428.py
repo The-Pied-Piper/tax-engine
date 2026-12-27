@@ -22,6 +22,7 @@ $71,300 to $81,200). The figures are not a CRA example.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
@@ -34,10 +35,10 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
+from tests.jurisdictions.ca_nb.support import nb428_figure
 
 D = Decimal
 NEW_BRUNSWICK = JurisdictionCode("CA-NB")
-NB428 = "ca-nb/nb428"
 LINE_1 = "ca-nb/nb428_taxable_income_line_1"
 LINE_6 = "ca-nb/nb428_tax_on_excess_line_6"
 LINE_67 = "ca-nb/nb428_tax_line_67"
@@ -54,10 +55,10 @@ SALARIES = [
 ]
 
 
-def _figure(sheet: Worksheet, name: str) -> Decimal:
+def _figure(worksheets: Mapping[str, tuple[Worksheet, ...]], name: str) -> Decimal:
     kind = artifact_kinds().kind(name)
     assert isinstance(kind, AmountKind)
-    return sheet.get(kind).value
+    return nb428_figure(worksheets, kind).value
 
 
 def _cents(amount: Decimal) -> Decimal:
@@ -72,13 +73,13 @@ def _worksheets(salary: str) -> dict[str, tuple[Worksheet, ...]]:
 
 @pytest.mark.parametrize(("salary", "new_brunswick_tax"), SALARIES)
 def test_line_97_is_the_new_brunswick_tax(salary: str, new_brunswick_tax: str) -> None:
-    (nb428,) = _worksheets(salary)[NB428]
+    nb428 = _worksheets(salary)
 
     assert _figure(nb428, LINE_97) == D(new_brunswick_tax)
 
 
 def test_line_97_at_20000_follows_from_the_printed_figures() -> None:
-    (nb428,) = _worksheets("20000")[NB428]
+    nb428 = _worksheets("20000")
     taxable_income = D("20000") - _cents((D("20000") - D("3500")) * D("0.01"))
     # Column 1 (line 1 of $51,306 or less): rate 9.4%, constant 0.00.
     tax_on_excess = _cents(taxable_income * D("0.094"))
@@ -106,7 +107,7 @@ def test_line_97_at_20000_follows_from_the_printed_figures() -> None:
 
 
 def test_line_97_at_30000_follows_from_the_printed_figures() -> None:
-    (nb428,) = _worksheets("30000")[NB428]
+    nb428 = _worksheets("30000")
     taxable_income = D("30000") - _cents((D("30000") - D("3500")) * D("0.01"))
     tax_on_excess = _cents(taxable_income * D("0.094"))
     cpp = (D("30000") - D("3500")) * D("0.0495")
@@ -137,7 +138,7 @@ def test_line_97_at_30000_follows_from_the_printed_figures() -> None:
 
 
 def test_line_97_at_70000_follows_from_the_printed_figures() -> None:
-    (nb428,) = _worksheets("70000")[NB428]
+    nb428 = _worksheets("70000")
     taxable_income = D("70000") - _cents((D("70000") - D("3500")) * D("0.01"))
     # Column 2 (line 1 more than $51,306 but not more than $102,614): 14%, constant 4,822.76.
     tax_on_excess = _cents((taxable_income - D("51306")) * D("0.14"))
@@ -165,7 +166,7 @@ def test_line_97_at_70000_follows_from_the_printed_figures() -> None:
 
 
 def test_line_97_at_200000_follows_from_the_printed_figures() -> None:
-    (nb428,) = _worksheets("200000")[NB428]
+    nb428 = _worksheets("200000")
     # The CPP enhanced contribution is 1% of 71,300 less 3,500 and 4% of 81,200 less 71,300.
     enhanced = _cents(D("67800") * D("0.01")) + _cents(D("9900") * D("0.04"))
     taxable_income = D("200000") - enhanced

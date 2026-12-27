@@ -1,0 +1,21 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 16. The form prints: "Line 16: Line 14 minus line 15 (if negative, enter "0")
+# Enter this amount on line 45200 of your return." The conditions the worksheet states above the table
+# apply after it (see federal_worksheet_line_45200_conditions.yaml), so the line is the figure before
+# them. "Your adjusted family net income is less than $63,374" has no step: at $63,374 line 15 is 5%
+# of 30,080, which is $1,504, so line 16 is already 0 there. "You entered an amount on line 21500 or
+# line 33200" has none either: with neither, line 11 is 0 and so is line 16.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Line 14 minus line 15"
+    reference: "16"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/medical_supplement_line_14
+      less: ca/medical_supplement_line_15
+    produces:
+      output: ca/medical_supplement_line_16

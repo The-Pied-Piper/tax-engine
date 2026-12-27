@@ -8,7 +8,7 @@
 # form either, so it has a plain-words title and no reference. Step 3 is core/times_count: that
 # amount by the answer, so line 78 is $802 with a partner and 0.00 without.
 form:
-  name: ca-nb/nb428
+  name: ca-nb/nb428_tax
 capabilities:
   - name: core/first_record_count
     title: "Spouse or common-law partner on December 31"

@@ -1,0 +1,9 @@
+# Refundable medical expense supplement, 2025 tax year (Federal Worksheet 5000-D1, "Line 45200 - Refundable medical expense supplement"), "In addition, the total of the following two amounts must be $4,390 or more":
+# the printed minimum working income, claimed whole. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/medical_supplement_working_income_minimum
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "4390"

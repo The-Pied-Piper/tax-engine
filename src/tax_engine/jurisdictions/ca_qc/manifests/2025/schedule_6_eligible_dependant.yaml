@@ -1,0 +1,40 @@
+# Whether the filer "had an eligible dependant", the dependant side of Schedule 6's (5005-S6, 2025)
+# "eligible spouse or an eligible dependant" (lines 21, 24 and 26). The form asks it as line 38100
+# ("Do you have an eligible dependant? 1 Yes or 2 No", the optional input of
+# schedule_6_line_38100_inputs.yaml, checked in schedule_6_line_38100.yaml). An eligible dependant is a
+# child of the filer or their partner who was under 19 and lived with them on December 31, so the
+# answer counts only with a child: the T1's parent answer
+# (`ca/t1_lines_copied_by_provinces.parent_of_a_child_checked`, the optional yes or no answer the T1
+# form takes), or a partner's, custody and control or kinship child
+# (schedule_6_eligible_dependant_conditions_inputs.yaml). A caller who gives no line 38100 answer gets
+# a yes there. A dependant who fails one of the other printed conditions (the same inputs file) is not
+# an eligible dependant. Never blank. Not a line of the form. The "your child" of the opening condition
+# is its own answer (schedule_6_resided_with_child.yaml).
+form:
+  name: ca-qc/schedule_6
+capabilities:
+  - name: core/first_record_count
+    title: Was a parent of a child
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.parent_of_a_child_checked
+    produces:
+      output: ca-qc/cwb_parent_of_a_child
+  - name: ca/count_by_conditions
+    title: Had an eligible dependant
+    params:
+      conditions: ca-qc/cwb_eligible_dependant_conditions
+    consumes:
+      counts:
+        - ca-qc/cwb_parent_of_a_child
+        - ca-qc/cwb_eligible_dependant_checked_line_38100
+        - ca-qc/cwb_dependant_custody_and_control_child_checked
+        - ca-qc/cwb_dependant_kinship_child_checked
+        - ca-qc/cwb_dependant_eligible_for_cwb_checked
+        - ca-qc/cwb_dependant_died_after_june_30_not_living_with_you_checked
+        - ca-qc/cwb_dependant_not_living_with_you_on_december_31_checked
+        - ca-qc/cwb_dependant_died_on_or_before_june_30_checked
+        - ca-qc/cwb_dependant_19_or_older_on_december_31_checked
+        - ca-qc/cwb_dependant_partner_child_checked
+      amounts: []
+    produces:
+      output: ca-qc/cwb_eligible_dependant

@@ -1,0 +1,9 @@
+# Refundable medical expense supplement, 2025 tax year (Federal Worksheet 5000-D1, "Line 45200 - Refundable medical expense supplement"), line 7 "Income threshold 33,294.00":
+# the printed threshold on line 7, claimed whole, above which line 8 counts the adjusted family net income. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/medical_supplement_threshold
+tax_year: 2025
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "33294"

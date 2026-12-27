@@ -6,7 +6,7 @@ and journalism credits, instalments and the refundable medical expense supplemen
 
 from __future__ import annotations
 
-from tax_engine.domain.kinds import AmountKind, RecordListKind
+from tax_engine.domain.kinds import AmountKind, CountKind, RecordListKind
 from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 PROVINCIAL_CREDITS = AmountKind.declare(CATALOG, "provincial_credits", non_negative=True)
@@ -317,3 +317,124 @@ $4,390 or more, "You were resident in Canada throughout 2025" and "You were 18 y
 at the end of 2025" (each a caller's count of 0 or 1). "You entered an amount on line 21500 or line
 33200 of your return" and "Your adjusted family net income is less than $63,374" take no step, as
 lines 11 and 16 are already 0 there."""
+
+MEDICAL_SUPPLEMENT_EMPLOYMENT_INCOME_LINE_10100 = AmountKind.declare(
+    CATALOG, "medical_supplement_employment_income_line_10100", non_negative=True
+)
+"""Employment income, Federal Worksheet "Line 45200 - Refundable medical expense supplement" "your
+employment income from lines 10100 and 10400 of your return": the amount of line 10100."""
+
+MEDICAL_SUPPLEMENT_EMPLOYMENT_INCOME_LINE_10400 = AmountKind.declare(
+    CATALOG, "medical_supplement_employment_income_line_10400", non_negative=True
+)
+"""Other employment income, Federal Worksheet "Line 45200 - Refundable medical expense supplement"
+"your employment income from lines 10100 and 10400 of your return": the amount of line 10400."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_LINE_1 = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_line_1", non_negative=False
+)
+"""Your column, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line 1 "Net
+income amount from line 23600 of the return (or the amount you would have entered if the
+instructions on line 23600 said "if negative, show in brackets")": signed, as the form asks."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_UCCB_REPAYMENT = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_uccb_repayment", non_negative=True
+)
+"""Your UCCB repayment, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line
+2 "Total of the universal child care benefit (UCCB) repayment (line 21300 of the return)": line
+21300 of the return."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_RDSP_REPAYMENT = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_rdsp_repayment", non_negative=True
+)
+"""Your RDSP income repayment, Federal Worksheet "Line 45200 - Refundable medical expense
+supplement" line 2 "the registered disability savings plan (RDSP) income repayment (included in the
+amount on line 23200 of the return)": the amount of line 23200 that is that repayment."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_LINE_2 = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_line_2", non_negative=True
+)
+"""Your column, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line 2: the
+total of the UCCB repayment and the RDSP income repayment."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_UCCB_INCOME = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_uccb_income", non_negative=True
+)
+"""Your UCCB income, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line 4
+"Total of the UCCB income (line 11700 of the return)": line 11700 of the return."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_RDSP_INCOME = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_rdsp_income", non_negative=True
+)
+"""Your RDSP income, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line 4
+"the RDSP income (line 12500 of the return)": line 12500 of the return."""
+
+MEDICAL_SUPPLEMENT_COLUMN_1_LINE_4 = AmountKind.declare(
+    CATALOG, "medical_supplement_column_1_line_4", non_negative=True
+)
+"""Your column, Federal Worksheet "Line 45200 - Refundable medical expense supplement" line 4: the
+total of the UCCB income and the RDSP income."""
+
+MEDICAL_SUPPLEMENT_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "medical_supplement_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner, Federal Worksheet "Line 45200 - Refundable medical expense
+supplement" column 2 "Your spouse or common-law partner": the T1's checked answer, 1 or 0, never
+blank. It gates the partner's column. Not a line of the form."""
+
+MEDICAL_SUPPLEMENT_COLUMN_2_LINE_1 = AmountKind.declare(
+    CATALOG, "medical_supplement_column_2_line_1", non_negative=False
+)
+"""Your spouse or common-law partner's column, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement" line 1 "Net income amount from line 23600 of the return (or the amount you
+would have entered if the instructions on line 23600 said "if negative, show in brackets")":
+signed, 0 when there is no partner."""
+
+MEDICAL_SUPPLEMENT_COLUMN_2_LINE_2_ENTERED = AmountKind.declare(
+    CATALOG, "medical_supplement_column_2_line_2_entered", non_negative=True
+)
+"""Your spouse or common-law partner's column, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement" line 2, the figure the caller gave for the partner (0 when left out), before it
+is counted for a filer who had a partner. Not a line of the form."""
+
+MEDICAL_SUPPLEMENT_COLUMN_2_LINE_4_ENTERED = AmountKind.declare(
+    CATALOG, "medical_supplement_column_2_line_4_entered", non_negative=True
+)
+"""Your spouse or common-law partner's column, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement" line 4, the figure the caller gave for the partner (0 when left out), before it
+is counted for a filer who had a partner. Not a line of the form."""
+
+MEDICAL_SUPPLEMENT_LINE_10 = AmountKind.declare(
+    CATALOG, "medical_supplement_line_10", non_negative=True
+)
+"""Amount from line 33200, Federal Worksheet "Line 45200 - Refundable medical expense supplement"
+line 10 "Amount from line 33200 of your return": the medical claim of the T1."""
+
+MEDICAL_SUPPLEMENT_MINIMUM_WORKING_INCOME = AmountKind.declare(
+    CATALOG, "medical_supplement_minimum_working_income", non_negative=True
+)
+"""Minimum working income, Federal Worksheet "Line 45200 - Refundable medical expense supplement"
+"the total of the following two amounts must be $4,390 or more": the printed $4,390, claimed whole.
+Not a line of the form."""
+
+MEDICAL_SUPPLEMENT_AGE_18_OR_OLDER = CountKind.declare(
+    CATALOG, "medical_supplement_age_18_or_older", non_negative=True
+)
+"""Aged 18 or older at the end of the year, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement" "You were 18 years of age or older at the end of 2025": the T1's
+`ca/age_18_or_older`, 1 or 0, blank when the year of birth is blank."""
+
+MEDICAL_SUPPLEMENT_NOT_RESIDENT_THROUGHOUT_YEAR = CountKind.declare(
+    CATALOG, "medical_supplement_not_resident_throughout_year", non_negative=True
+)
+"""Not resident in Canada throughout the year, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement" "You were resident in Canada throughout 2025": the checked answer Schedule 6
+already asks (`ca/cwb_filer_not_resident_throughout_year_checked`), 1 when the filer was not
+resident, else 0."""
+
+MEDICAL_SUPPLEMENT_CONDITIONS_COUNT = CountKind.declare(
+    CATALOG, "medical_supplement_conditions_count", non_negative=True
+)
+"""Whether the worksheet's conditions hold, Federal Worksheet "Line 45200 - Refundable medical
+expense supplement": 0 when the filer was under 18, was not resident throughout the year, or has
+working income below the printed minimum, else 1. Not a line of the form."""

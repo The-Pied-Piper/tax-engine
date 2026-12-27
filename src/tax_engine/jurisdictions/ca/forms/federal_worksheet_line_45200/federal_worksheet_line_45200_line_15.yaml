@@ -1,0 +1,17 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 15. The form prints: "Line 15: Amount from line 8 multiplied by 5%". The 5% is the
+# printed rate, held in the `ca/medical_supplement_reduction_rate` dataset, applied by core/apply_rate
+# and rounded half-up to the cent by the dataset's rule.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/apply_rate
+    title: "Amount from line 8 multiplied by 5%"
+    reference: "15"
+    unit: ca/cad
+    params:
+      rate: ca/medical_supplement_reduction_rate
+    consumes:
+      base: ca/medical_supplement_line_8
+    produces:
+      output: ca/medical_supplement_line_15
