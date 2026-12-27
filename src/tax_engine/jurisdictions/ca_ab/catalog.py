@@ -82,6 +82,61 @@ AB428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_23 = AmountKind.declare(
 enter "0")": line 21 less line 22, not below zero; blank where no dependant net income is given,
 which is no claim. A part of line 25."""
 
+AB428_SPOUSE_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "ab428_spouse_amount_claimed", non_negative=True
+)
+"""Spouse or common-law partner amount claimed, AB428 line 20 read as 0 where it is blank, which is
+no claim. A figure no form prints, which the claim check reads (`ab428_line_20.yaml`)."""
+
+AB428_ELIGIBLE_DEPENDANT_AMOUNT_CLAIMED = AmountKind.declare(
+    CATALOG, "ab428_eligible_dependant_amount_claimed", non_negative=True
+)
+"""Amount for an eligible dependant claimed, AB428 line 23 read as 0 where it is blank, which is no
+claim. A figure no form prints, which the claim check and the allowed amount read
+(`ab428_line_23.yaml`)."""
+
+AB428_LINE_23_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "ab428_line_23_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the rules of Schedule 5 line 30400
+that AB428 line 23 follows: 1 or 0."""
+
+AB428_LINE_23_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
+    CATALOG, "ab428_line_23_partner_lived_with_supported_or_supported_by", non_negative=True
+)
+"""Living with, supporting or being supported by a partner, read from Schedule 5's answer
+(`ca/partner_lived_with_supported_or_supported_by`) for AB428 line 23; blank when not given."""
+
+AB428_LINE_23_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG,
+    "ab428_line_23_partner_lived_with_supported_or_supported_by_checked",
+    non_negative=True,
+)
+"""The answer of `ca-ab/ab428_line_23_partner_lived_with_supported_or_supported_by` after the check
+that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1, as Schedule 5 reads it."""
+
+AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "ab428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether AB428 line 23 may be claimed beside line 20, from Schedule 5 line 30400 "If you did not
+claim an amount on line 30300 of your return, you may be able to claim the amount for one eligible
+dependant": 0 when an amount is claimed on line 20 and on line 23, else 1, a starting count (see
+`ca-ab/ab428_eligible_dependant_claim_allowed_checked`)."""
+
+AB428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "ab428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""Whether AB428 line 23 may be claimed beside line 20, checked: the count of
+`ca-ab/ab428_eligible_dependant_claim_allowed` when it is 1, the only value produced. A count of 0
+is an input error, not capped, so the amounts of line 20 and line 23 are never credited together."""
+
+AB428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "ab428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Amount for an eligible dependant claimed once the claim is checked: line 23 read as 0 where it
+is blank, times the checked count of 1. A figure no form prints, which line 25 adds."""
+
 AB428_CREDITS_SUBTOTAL_LINE_25 = AmountKind.declare(
     CATALOG, "ab428_credits_subtotal_line_25", non_negative=True
 )

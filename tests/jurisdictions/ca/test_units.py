@@ -74,7 +74,8 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
     # year
     # (`ca/t2222_days_in_year`, in `core/days`), and the one claim of Schedule 5 line 30400 that is
     # allowed (`ca/schedule_5_line_30400_claim_allowed_minimum`, a count with no unit) and the one
-    # claim of NT428 line 16 (`ca-nt/nt428_line_16_claim_allowed_minimum`, likewise), the one
+    # claim of NT428 line 16 (`ca-nt/nt428_line_16_claim_allowed_minimum`, likewise) and of AB428
+    # line 23 (`ca-ab/ab428_line_23_claim_allowed_minimum`, likewise), the one
     # agreement of the situations and months of Quebec Schedule K Part B that is required
     # (`ca-qc/schedule_k_months_and_situations_minimum`, a count with no unit), the one claim of
     # NU428 line 16 that is allowed (`ca-nu/nu428_line_16_claim_allowed_minimum`, a count with
@@ -88,6 +89,7 @@ def test_every_bundled_amount_dataset_is_measured_in_the_canadian_dollar() -> No
         "earliest_birth_year",
         "t2222_days_in_year",
         "schedule_5_line_30400_claim_allowed_minimum",
+        "ab428_line_23_claim_allowed_minimum",
         "nt428_line_16_claim_allowed_minimum",
         "schedule_k_months_and_situations_minimum",
         "nu428_line_16_claim_allowed_minimum",
