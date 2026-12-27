@@ -4,15 +4,18 @@
 # income (line 6) is less than $63,500 Otherwise, enter "0" on line 52 and continue at line 53.";
 # "Line 51: Amount from line 24 of page 2"; "Line 52: Line 50 multiplied by line 51 Seniors school
 # tax rebate =". Line 51 is a pure copy of line 24, so it is not a step and line 24 is read
-# directly. Built as line 28 is, helper steps and the final step carries the reference. Six steps:
+# directly. Built as line 28 is, helper steps and the final step carries the reference. Seven steps:
 # 1. core/credit_amount: the printed family income limit 63,500 (not a line of the form).
 # 2. core/subtract_not_below_zero: that limit less line 6, not below 0.
 # 3. core/amount_by_band: a gate, 0 where that is 0.00 and 1 from one cent, so 1 exactly when
 #    family income is less than the limit; built as MB428 line 10 builds its income gate.
 # 4. core/multiply: line 50 times line 24 (line 51), rounded half-up to the cent.
 # 5. core/multiply: that figure times the income gate.
-# 6. core/times_count: that figure times the T1's "aged 65 or older" flag (read by line 8 as
-#    `ca-mb/mb479_age_65_or_older`, blank read as 0), which is line 52. The homeowner condition is
+# 6. ca/count_by_conditions: 0 when the T1's "aged 65 or older" flag (read by line 8 as
+#    `ca-mb/mb479_age_65_or_older`, blank read as 0) is 0 or when line 7's answer says the filer was not a resident of
+#    Manitoba at the end of the year, else 1; the `ca-mb/seniors_school_tax_rebate_conditions` dataset (not a line of
+#    the form).
+# 7. core/times_count: that figure times the count of step 6, which is line 52. The homeowner condition is
 #    met by the figures given: school taxes on line 20 or the advance on line 21, which a property
 #    tax statement shows only to a homeowner; with neither, line 44 is 0 by the form's own
 #    arithmetic. A spouse's age is not asked.
@@ -65,6 +68,19 @@ capabilities:
       multiplier: ca-mb/mb479_seniors_rebate_income_gate
     produces:
       output: ca-mb/mb479_seniors_rebate_after_income_condition
+  - name: ca/count_by_conditions
+    title: "Can claim the seniors school tax rebate"
+    params:
+      conditions: ca-mb/seniors_school_tax_rebate_conditions
+    consumes:
+      counts:
+        - ca-mb/mb479_age_65_or_older
+        - ca-mb/mb479_not_resident_line_7_checked
+      amounts: []
+    blank:
+      counts: "0"
+    produces:
+      output: ca-mb/mb479_seniors_school_tax_rebate_conditions_count_line_52
   - name: core/times_count
     title: "Seniors school tax rebate"
     reference: "52"
@@ -73,8 +89,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_seniors_rebate_after_income_condition
-      count: ca-mb/mb479_age_65_or_older
-    blank:
-      count: "0"
+      count: ca-mb/mb479_seniors_school_tax_rebate_conditions_count_line_52
     produces:
       output: ca-mb/mb479_seniors_school_tax_rebate_line_52

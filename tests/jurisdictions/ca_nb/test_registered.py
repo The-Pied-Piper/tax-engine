@@ -63,7 +63,7 @@ def test_the_started_engine_computes_nb428_line_97(salary: str, expected: str) -
         TaxCalculationRequest(NEW_BRUNSWICK, 2025, (Artifact(EMPLOYMENT_INCOME, D(salary)),))
     )
 
-    (sheet,) = worksheets["ca-nb/nb428"]
+    (sheet,) = worksheets["ca-nb/nb428_tax"]
     line_97 = kinds.kind(LINE_97)
     assert isinstance(line_97, AmountKind)
     assert sheet.get(line_97).value == D(expected)

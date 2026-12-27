@@ -1,0 +1,12 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 1534 as published for 2026 on the CRA page, row "Maximum supplement" of "Refundable medical expense supplement" (page dated 2026-11-26, fetched 9 Dec 2026), replacing the 2025 figure 1504; the 2026 form is not yet published.
+# Refundable medical expense supplement, 2026 tax year, as the 2025 file: the printed maximum of line 14, the cap on the lesser of line 13 and the maximum.
+family: ca/medical_supplement_maximum
+tax_year: 2026
+kind: amount
+title: "maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "1534"

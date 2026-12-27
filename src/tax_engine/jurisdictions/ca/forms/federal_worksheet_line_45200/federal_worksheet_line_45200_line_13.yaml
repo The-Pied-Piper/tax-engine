@@ -1,0 +1,18 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) lines 12 and 13. The form prints: "Line 12: Applicable rate 25%" and "Line 13: Line 11
+# multiplied by the percentage from line 12". The 25% is the printed rate, held in the
+# `ca/medical_supplement_rate` dataset, so line 12 has no step; core/apply_rate applies it, rounded
+# half-up to the cent by the dataset's rule.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/apply_rate
+    title: "Line 11 multiplied by the percentage from line 12"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rate: ca/medical_supplement_rate
+    consumes:
+      base: ca/medical_supplement_line_11
+    produces:
+      output: ca/medical_supplement_line_13

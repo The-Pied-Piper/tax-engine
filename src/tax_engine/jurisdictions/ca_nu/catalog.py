@@ -254,6 +254,13 @@ NU428_SPOUSE_NET_INCOME_LINE_12 = AmountKind.declare(
 partner's net income from line 23600 of their return": a copy of Schedule 5 line 4, the one input
 for that figure. Signed because the form prints no floor; blank where no figure is given."""
 
+NU428_SPOUSE_NET_INCOME_LINE_12_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nu428_spouse_net_income_line_12_not_below_zero", non_negative=True
+)
+"""Net income of the spouse or common-law partner as line 23600 of their return prints it ("if
+negative, enter 0"): `nu428_spouse_net_income_line_12` with a negative figure taken as 0; blank
+where no figure is given, which is no claim. Not a line of the form."""
+
 NU428_SPOUSE_OR_COMMON_LAW_PARTNER_AMOUNT_LINE_13 = AmountKind.declare(
     CATALOG, "nu428_spouse_or_common_law_partner_amount_line_13", non_negative=True
 )
@@ -274,6 +281,13 @@ NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15 = AmountKind.declare(
 23600 of their return": a copy of Schedule 5 line 30400 line 4, the one input for that figure.
 Signed because the form prints no floor; blank where no figure is given."""
 
+NU428_ELIGIBLE_DEPENDANT_NET_INCOME_LINE_15_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_net_income_line_15_not_below_zero", non_negative=True
+)
+"""Net income of the eligible dependant as line 23600 of their return prints it ("if negative, enter
+0"): `nu428_eligible_dependant_net_income_line_15` with a negative figure taken as 0; blank where
+no figure is given, which is no claim. Not a line of the form."""
+
 NU428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
     CATALOG, "nu428_eligible_dependant_amount_line_16", non_negative=True
 )
@@ -286,7 +300,28 @@ NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16 = AmountKind.declare(
 )
 """Amount for an eligible dependant, NU428 line 16 (line 58160) as the credits of
 `ca-nu/nu428_credits` read it: the figure of the form `ca-nu/nu428_eligible_dependant`, copied as a
-record list; blank where no dependant net income is given, which is no claim. A part of line 19."""
+record list; blank where no dependant net income is given, which is no claim. Checked against
+line 13 (`nu428_credits_line_16_claim_check.yaml`), then read by line 19 as
+`nu428_eligible_dependant_amount_allowed`."""
+
+NU428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "nu428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether the amount for an eligible dependant (NU428 line 16) may be claimed beside the spouse
+amount (line 13): 0 when an amount is claimed on both, else 1."""
+
+NU428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "nu428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""The count of `ca-nu/nu428_eligible_dependant_claim_allowed` once it has passed the printed
+minimum of 1; a 0 is refused before this is produced."""
+
+NU428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "nu428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Amount for an eligible dependant, NU428 line 16 (line 58160), once it has passed the check that
+the spouse amount (line 13) is not claimed with it; blank where no dependant net income is given,
+which is no claim. A part of line 19."""
 
 NU428_INFIRM_DEPENDANTS_AMOUNT_LINE_17 = AmountKind.declare(
     CATALOG, "nu428_infirm_dependants_amount_line_17", non_negative=True

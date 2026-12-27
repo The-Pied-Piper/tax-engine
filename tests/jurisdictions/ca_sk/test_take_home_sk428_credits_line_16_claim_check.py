@@ -24,7 +24,7 @@ def test_the_part_declares_the_claim_check() -> None:
         {
             "name": "ca/count_by_conditions",
             "title": "Whether line 16 may be claimed beside line 13",
-            "params": {"conditions": "ca/schedule_5_line_30400_conditions"},
+            "params": {"conditions": "ca-sk/eligible_dependant_claim_conditions"},
             "consumes": {
                 "counts": [],
                 "amounts": [

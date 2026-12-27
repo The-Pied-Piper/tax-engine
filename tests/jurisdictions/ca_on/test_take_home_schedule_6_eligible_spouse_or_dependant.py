@@ -38,6 +38,11 @@ PARTS = (
     "schedule_6_eligible_spouse_conditions_inputs.yaml",
     "schedule_6_eligible_spouse_conditions.yaml",
     "schedule_6_eligible_spouse.yaml",
+    "schedule_6_line_38100_inputs.yaml",
+    "schedule_6_line_38100.yaml",
+    "schedule_6_eligible_dependant_conditions_inputs.yaml",
+    "schedule_6_eligible_dependant_conditions.yaml",
+    "schedule_6_eligible_dependant.yaml",
     "schedule_6_eligible_spouse_or_dependant.yaml",
 )
 HEADER = dedent("""\
@@ -61,6 +66,7 @@ def flag(
     spouse: int | None,
     parent: int | None,
     line_38101: int | None = None,
+    line_38100: int | None = None,
 ) -> int:
     given = [
         Artifact(kind, value)
@@ -68,6 +74,7 @@ def flag(
             (SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse),
             (PARENT_OF_A_CHILD, parent),
             (bundled_kinds().kind("ca/cwb_eligible_spouse_line_38101"), line_38101),
+            (bundled_kinds().kind("ca/cwb_eligible_dependant_line_38100"), line_38100),
         )
         if value is not None
     ]
@@ -102,21 +109,23 @@ def test_the_flag_is_1_with_an_eligible_spouse_or_a_parent_answer(
     assert flag(take_home_service, spouse, parent, line_38101) == expected
 
 
+@pytest.mark.parametrize(("spouse", "expected"), [(0, 0), (1, 1)])
+def test_a_parent_who_answers_no_on_line_38100_has_no_eligible_dependant(
+    take_home_service: TakeHomeService, spouse: int, expected: int
+) -> None:
+    assert flag(take_home_service, spouse, 1, line_38100=0) == expected
+
+
 def test_the_part_reads_the_eligible_spouse_and_the_parent_answer() -> None:
     path = FEDERAL_FORMS / "schedule_6" / "schedule_6_eligible_spouse_or_dependant.yaml"
     part = yaml.safe_load(path.read_text(encoding="utf-8"))
 
     assert part["form"] == {"name": "ca/schedule_6"}
-    parent, flag_step = part["capabilities"]
-    assert parent["name"] == "core/first_record_count"
-    assert parent["consumes"] == {
-        "records": "ca/t1_lines_copied_by_provinces.parent_of_a_child_checked"
-    }
-    assert parent["produces"] == {"output": "ca/cwb_parent_of_a_child"}
+    (flag_step,) = part["capabilities"]
     assert flag_step["name"] == "ca/count_by_conditions"
     assert flag_step["params"] == {"conditions": "ca/cwb_eligible_spouse_or_dependant_conditions"}
     assert flag_step["consumes"] == {
-        "counts": ["ca/cwb_eligible_spouse", "ca/cwb_parent_of_a_child"],
+        "counts": ["ca/cwb_eligible_spouse", "ca/cwb_eligible_dependant"],
         "amounts": [],
     }
     assert flag_step["produces"] == {"output": "ca/cwb_eligible_spouse_or_dependant"}

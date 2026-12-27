@@ -7,7 +7,7 @@ Amounts are `Decimal`, non-negative unless the form prints no floor. Federal kin
 from __future__ import annotations
 
 from tax_engine.domain.artifact import ArtifactCatalog
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.jurisdictions.ca_yt import NAMESPACE
 
@@ -254,8 +254,158 @@ YT428_AMOUNTS_TRANSFERRED_FROM_SPOUSE_OR_PARTNER_LINE_33 = AmountKind.declare(
     CATALOG, "yt428_amounts_transferred_from_spouse_or_partner_line_33", non_negative=True
 )
 """Amounts transferred from your spouse or common-law partner, YT428 line 33 and line 58640
-"(attach Schedule YT(S2))": the amount as the filer gives it, an optional input; a blank input
-is read as blank."""
+"(attach Schedule YT(S2))": a record total of Schedule YT(S2) line 13, 0 when no spouse figures
+are given."""
+
+YT428_S2_PARTNER_AGE_65_OR_OLDER = CountKind.declare(
+    CATALOG, "yt428_s2_partner_age_65_or_older", non_negative=True
+)
+"""The spouse or common-law partner aged 65 or older at the end of the year, read from the T1's
+`ca/partner_age_65_or_older` (worked out once there from their year of birth) for Schedule YT(S2)
+line 1, "Age amount (if your spouse or common-law partner was born in 1960 or earlier)": 1 or 0,
+blank when their year is blank."""
+
+YT428_S2_AGE_AMOUNT_LINE_1_INPUT = AmountKind.declare(
+    CATALOG, "yt428_s2_age_amount_line_1_input", non_negative=True
+)
+"""Schedule YT(S2) line 1 and line 59020 "Enter the amount from line 58080 of their Form YT428": the
+spouse's age amount as entered, an input read as 0 when left out; line 1 counts it only when they
+were born in 1960 or earlier."""
+
+YT428_S2_AGE_AMOUNT_LINE_1 = AmountKind.declare(
+    CATALOG, "yt428_s2_age_amount_line_1", non_negative=True
+)
+"""Schedule YT(S2) line 1 and line 59020 "Age amount (if your spouse or common-law partner was born
+in 1960 or earlier): Enter the amount from line 58080 of their Form YT428": the entered amount when
+their year of birth shows 65 or older, 0 otherwise."""
+
+YT428_S2_INFIRM_CHILDREN_AMOUNT_LINE_2 = AmountKind.declare(
+    CATALOG, "yt428_s2_infirm_children_amount_line_2", non_negative=True
+)
+"""Schedule YT(S2) line 2 and line 59040 "Caregiver amount for infirm children under 18 years of
+age: Enter the amount from line 58189 of their Form YT428": the spouse's amount, an input read as 0
+when left out."""
+
+YT428_S2_PENSION_INCOME_AMOUNT_LINE_3 = AmountKind.declare(
+    CATALOG, "yt428_s2_pension_income_amount_line_3", non_negative=True
+)
+"""Schedule YT(S2) line 3 and line 59050 "Enter the amount from line 58360 of their Form YT428.
+(maximum $2,000)": the spouse's pension income amount as entered, an input read as 0 when left out;
+the line 3 step checks it against the printed maximum."""
+
+YT428_S2_PENSION_INCOME_AMOUNT_MAXIMUM_LINE_3 = AmountKind.declare(
+    CATALOG, "yt428_s2_pension_income_amount_maximum_line_3", non_negative=True
+)
+"""Schedule YT(S2) line 3 "(maximum $2,000)": the printed maximum, from the
+`ca-yt/s2_pension_income_amount_maximum` dataset; the bound line 3 cannot pass."""
+
+YT428_S2_PENSION_INCOME_AMOUNT_CHECKED_LINE_3 = AmountKind.declare(
+    CATALOG, "yt428_s2_pension_income_amount_checked_line_3", non_negative=True
+)
+"""Schedule YT(S2) line 3 and line 59050 "Enter the amount from line 58360 of their Form YT428.
+(maximum $2,000)": the entered amount, passed on unchanged when it is at most the printed maximum, 0
+when left out; above the maximum it is refused, not capped."""
+
+YT428_S2_DISABILITY_AMOUNT_LINE_4 = AmountKind.declare(
+    CATALOG, "yt428_s2_disability_amount_line_4", non_negative=True
+)
+"""Schedule YT(S2) line 4 and line 59070 "Enter the amount from line 58440 of their Form YT428": the
+spouse's disability amount, an input read as 0 when left out."""
+
+YT428_S2_TUITION_AMOUNT_LINE_5 = AmountKind.declare(
+    CATALOG, "yt428_s2_tuition_amount_line_5", non_negative=True
+)
+"""Schedule YT(S2) line 5 and line 59090 "Enter the territorial amount designated to you from their
+forms T2202, TL11A, or TL11C": the tuition amount, an input read as 0 when left out."""
+
+YT428_S2_TRANSFERABLE_AMOUNTS_LINE_6 = AmountKind.declare(
+    CATALOG, "yt428_s2_transferable_amounts_line_6", non_negative=True
+)
+"""Schedule YT(S2) line 6 "Add lines 1 to 5.": the spouse's age amount, infirm children amount,
+pension income amount (after its maximum check), disability amount and tuition amount."""
+
+YT428_S2_TRANSFERABLE_AMOUNTS_CHECKED_LINE_6 = AmountKind.declare(
+    CATALOG, "yt428_s2_transferable_amounts_checked_line_6", non_negative=True
+)
+"""Schedule YT(S2) line 6, passed on unchanged once their line 26000 or their Form YT428 line 8 is
+given: line 6 above 0 with both left out is refused. Not a line of the form."""
+
+YT428_S2_SPOUSE_TAXABLE_INCOME_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "yt428_s2_spouse_taxable_income_line_7_input", non_negative=True
+)
+"""Schedule YT(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$57,375 or less": their taxable income, an input read as blank when left out."""
+
+YT428_S2_SPOUSE_TAX_LINE_7_INPUT = AmountKind.declare(
+    CATALOG, "yt428_s2_spouse_tax_line_7_input", non_negative=True
+)
+"""Schedule YT(S2) line 7 "Amount from line 8 of their Form YT428 divided by 6.4%": their line 8, an
+input read as blank when left out."""
+
+YT428_S2_SPOUSE_INCOME_LINE_7 = AmountKind.declare(
+    CATALOG, "yt428_s2_spouse_income_line_7", non_negative=True
+)
+"""Schedule YT(S2) line 7 "Enter the amount from line 26000 of their return on line 7 if it is
+$57,375 or less. If it is more than $57,375, enter the result of the following calculation: Amount
+from line 8 of their Form YT428 divided by 6.4%": their taxable income up to the threshold, above it
+their line 8 divided by the rate."""
+
+YT428_S2_LINE_8_INPUT = AmountKind.declare(CATALOG, "yt428_s2_line_8_input", non_negative=True)
+"""Schedule YT(S2) line 8 "Amount from line 58040 of their Form YT428": an input read as blank when
+left out."""
+
+YT428_S2_LINE_9_INPUT = AmountKind.declare(CATALOG, "yt428_s2_line_9_input", non_negative=True)
+"""Schedule YT(S2) line 9 "Amount from line 24 of their Form YT428": an input read as blank when
+left out."""
+
+YT428_S2_LINE_10_INPUT = AmountKind.declare(CATALOG, "yt428_s2_line_10_input", non_negative=True)
+"""Schedule YT(S2) line 10 "Amount from line 58560 of their Form YT428": an input read as blank when
+left out."""
+
+YT428_S2_LINE_8_CHECKED = AmountKind.declare(CATALOG, "yt428_s2_line_8_checked", non_negative=True)
+"""Schedule YT(S2) line 8, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+YT428_S2_LINE_9_CHECKED = AmountKind.declare(CATALOG, "yt428_s2_line_9_checked", non_negative=True)
+"""Schedule YT(S2) line 9, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+YT428_S2_LINE_10_CHECKED = AmountKind.declare(
+    CATALOG, "yt428_s2_line_10_checked", non_negative=True
+)
+"""Schedule YT(S2) line 10, passed on unchanged once given: left blank while line 6 is above 0 it is
+refused, 0 when line 6 is 0. Not a line of the form."""
+
+YT428_S2_DEDUCTIONS_LINE_11 = AmountKind.declare(
+    CATALOG, "yt428_s2_deductions_line_11", non_negative=True
+)
+"""Schedule YT(S2) line 11 "Add lines 8 to 10.": the sum of lines 8, 9 and 10."""
+
+YT428_S2_ADJUSTED_INCOME_LINE_12 = AmountKind.declare(
+    CATALOG, "yt428_s2_adjusted_income_line_12", non_negative=True
+)
+"""Schedule YT(S2) line 12 and line 59120 "Line 7 minus line 11 (if negative, enter "0")": the
+spouse's adjusted taxable income, not below zero."""
+
+YT428_S2_UNUSED_AMOUNTS = AmountKind.declare(CATALOG, "yt428_s2_unused_amounts", non_negative=True)
+"""Schedule YT(S2) line 6 less line 12, not below zero, before the form's sentence on a filer
+separated for 90 days or more. Not a line of the form."""
+
+YT428_S2_NOT_SEPARATED_90_DAYS = CountKind.declare(
+    CATALOG, "yt428_s2_not_separated_90_days", non_negative=True
+)
+"""Not separated for 90 days or more including December 31, read from federal Schedule 2's checked
+answer (`ca/spouse_not_separated_90_days_checked`) for the form's sentence "You can claim these
+amounts if you are eligible to claim the equivalent federal amounts on your federal Schedule 2": 1
+or 0. Not a line of the form."""
+
+YT428_S2_AMOUNTS_TRANSFERRED_LINE_13 = AmountKind.declare(
+    CATALOG, "yt428_s2_amounts_transferred_line_13", non_negative=True
+)
+"""Schedule YT(S2) line 13 "Line 6 minus line 12 (if negative, enter "0") Enter this amount on line
+58640 of your Form YT428. Territorial amounts transferred from your spouse or common-law partner":
+the amounts transferred from the spouse, not below zero, and 0 for a filer separated for 90 days or
+more; the form's export, read by YT428 line 33."""
 
 YT428_CREDITS_SUBTOTAL_LINE_34 = AmountKind.declare(
     CATALOG, "yt428_credits_subtotal_line_34", non_negative=True

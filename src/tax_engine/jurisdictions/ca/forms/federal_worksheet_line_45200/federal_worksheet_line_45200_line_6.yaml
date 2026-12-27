@@ -1,0 +1,18 @@
+# Federal Worksheet "Line 45200 - Refundable medical expense supplement" (5000-D1, 2025, CRA
+# 5000-D1-25E) line 6. The form prints: "Line 6: Add the amounts from line 5 of columns 1 and 2.
+# Adjusted family net income". One core/sum step over line 5 of the two columns.
+form:
+  name: ca/federal_worksheet_line_45200
+capabilities:
+  - name: core/sum
+    title: "Adjusted family net income"
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/medical_supplement_column_1_line_5
+        - ca/medical_supplement_column_2_line_5
+    produces:
+      output: ca/medical_supplement_line_6

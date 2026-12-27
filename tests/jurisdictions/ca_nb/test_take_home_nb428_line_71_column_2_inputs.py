@@ -37,7 +37,7 @@ def test_the_part_declares_only_the_two_optional_column_2_inputs() -> None:
     part = _part()
 
     assert list(part) == ["form", "inputs"]
-    assert part["form"] == {"name": "ca-nb/nb428"}
+    assert part["form"] == {"name": "ca-nb/nb428_tax"}
     assert part["inputs"] == [
         {
             "name": LINE_A,

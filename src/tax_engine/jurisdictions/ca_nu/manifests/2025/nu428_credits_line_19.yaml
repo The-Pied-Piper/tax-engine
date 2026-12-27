@@ -4,7 +4,8 @@
 # given, line 17 is an optional input a salary-only caller leaves blank, and line 18 (the amount for
 # young children, 0.00 with no child listed) is read as 0 should it be blank, so the sum reads each
 # blank as 0, as ca-nl/nl428_credits line 25 (nl428_credits_line_25.yaml) does. The form prints no
-# label for line 19, so the step has no title.
+# label for line 19, so the step has no title. Line 16 is read as the claim check allows it
+# (nu428_credits_line_16_claim_check.yaml).
 form:
   name: ca-nu/nu428_credits
 capabilities:
@@ -18,12 +19,12 @@ capabilities:
         - ca-nu/basic_personal_amount
         - ca-nu/nu428_age_amount_line_10
         - ca-nu/nu428_spouse_or_common_law_partner_amount_line_13
-        - ca-nu/nu428_eligible_dependant_amount_copied_line_16
+        - ca-nu/nu428_eligible_dependant_amount_allowed
         - ca-nu/nu428_infirm_dependants_amount_line_17
         - ca-nu/nu428_young_children_amount_line_18
     blank:
       ca-nu/nu428_spouse_or_common_law_partner_amount_line_13: "0"
-      ca-nu/nu428_eligible_dependant_amount_copied_line_16: "0"
+      ca-nu/nu428_eligible_dependant_amount_allowed: "0"
       ca-nu/nu428_infirm_dependants_amount_line_17: "0"
       ca-nu/nu428_young_children_amount_line_18: "0"
     produces:

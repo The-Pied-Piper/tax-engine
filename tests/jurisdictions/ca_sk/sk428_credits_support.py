@@ -12,6 +12,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 import tax_engine.jurisdictions.ca_sk
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
@@ -110,3 +112,10 @@ def value(worksheet: Worksheet, identifier: str) -> Decimal:
     found = saskatchewan_kinds().kind(identifier)
     assert isinstance(found, AmountKind)
     return D(worksheet.get(found).value)
+
+
+def part(name: str) -> dict[str, Any]:
+    """The real part file `name` as YAML, for tests that pin its shape."""
+    loaded = yaml.safe_load((SK_PARTS / name).read_text(encoding="utf-8"))
+    assert isinstance(loaded, dict)
+    return loaded
