@@ -38,6 +38,7 @@ D = Decimal
 NORTHWEST_TERRITORIES = JurisdictionCode("CA-NT")
 RETURN = "ca-nt/return"
 T1 = "ca/t1_tax_and_credits"
+REFUND = "ca/t1_refund_or_balance_owing"
 NT428 = "ca-nt/nt428"
 LINE_167 = "ca/refund_or_balance_owing"
 LINE_66 = "ca-nt/nt428_northwest_territories_tax_line_66"
@@ -94,7 +95,7 @@ def test_line_167_is_line_149_minus_line_166(salary: str) -> None:
     line_166 = _figure(t1, LINE_45000) + _figure(t1, LINE_45300) + _figure(t1, LINE_47900)
 
     assert line_148 == line_143 + line_147
-    assert _figure(t1, LINE_166) == line_166
+    assert _figure(worksheets[REFUND][0], LINE_166) == line_166
     assert _figure(summary, LINE_167) == line_148 - line_166
 
 

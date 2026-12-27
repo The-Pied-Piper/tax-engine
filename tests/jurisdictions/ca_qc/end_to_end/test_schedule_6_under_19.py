@@ -32,7 +32,13 @@ from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
     SPOUSE_NET_INCOME_LINE_4,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.end_to_end.test_schedule_6 import DEPENDANT, FORM, FORM_PART, HEADER
+from tests.jurisdictions.ca_qc.end_to_end.test_schedule_6 import (
+    DEPENDANT,
+    FORM,
+    FORM_PART,
+    HEADER,
+    PARENT_OF_A_CHILD,
+)
 from tests.jurisdictions.ca_qc.support import (
     T1_BIRTH_YEAR_PARTS,
     quebec_kinds,
@@ -64,6 +70,7 @@ def _benefit(
         answers.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
     if dependant is not None:
         answers.append(Artifact(quebec_kinds().kind(DEPENDANT), dependant))
+        answers.append(Artifact(quebec_kinds().kind(PARENT_OF_A_CHILD), dependant))
     for name, value in (partner_answers or {}).items():
         answers.append(Artifact(quebec_kinds().kind(name), value))
     worksheets = take_home_service(
@@ -105,6 +112,30 @@ def test_a_filer_under_19_with_a_spouse_is_paid_the_eligible_spouse_figures(
     # Line 22 is line 21's $5,943.38 (line 20 is 37.3% of $16,400, over it); line 25 is below the
     # eligible spouse threshold of $21,787.19, so nothing is reduced.
     assert _benefit(take_home_service, 2007, spouse, dependant) == D("5943.38")
+
+
+@pytest.mark.parametrize(
+    ("answers", "expected"),
+    [
+        ({"ca-qc/cwb_resided_with_child": 1}, "2679.07"),
+        ({"ca-qc/cwb_resided_with_child": 0}, "0.00"),
+        # A child eligible for the CWB is no eligible dependant, and no child resided with either.
+        ({PARENT_OF_A_CHILD: 1, "ca-qc/cwb_dependant_eligible_for_cwb": 1}, "0.00"),
+        (
+            {
+                PARENT_OF_A_CHILD: 1,
+                "ca-qc/cwb_dependant_eligible_for_cwb": 1,
+                "ca-qc/cwb_eligible_dependant_line_38100": 0,
+                "ca-qc/cwb_resided_with_child": 1,
+            },
+            "2679.07",
+        ),
+    ],
+)
+def test_a_filer_under_19_is_paid_when_they_resided_with_their_child(
+    take_home_service: TakeHomeService, answers: dict[str, int], expected: str
+) -> None:
+    assert _benefit(take_home_service, 2007, partner_answers=answers) == D(expected)
 
 
 def test_a_filer_under_19_with_a_spouse_and_an_eligible_dependant_is_paid_the_both_figures(

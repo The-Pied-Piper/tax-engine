@@ -335,6 +335,49 @@ SK428_ELIGIBLE_DEPENDANT_AMOUNT_LINE_16 = AmountKind.declare(
 negative, enter "0") (maximum $19,491)": the lesser of that difference and the printed maximum;
 blank where no dependant net income is given, which is no claim. A part of line 20."""
 
+SK428_LINE_16_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "sk428_line_16_spouse_or_common_law_partner", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer
+(`ca/spouse_or_common_law_partner_on_december_31_checked`) for the rules of Schedule 5 line 30400
+that SK428 line 16 follows: 1 or 0."""
+
+SK428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY = CountKind.declare(
+    CATALOG, "sk428_line_16_partner_lived_with_supported_or_supported_by", non_negative=True
+)
+"""Living with, supporting or being supported by a partner, read from Schedule 5's answer
+(`ca/partner_lived_with_supported_or_supported_by`) for SK428 line 16; blank when not given."""
+
+SK428_LINE_16_PARTNER_LIVED_WITH_SUPPORTED_OR_SUPPORTED_BY_CHECKED = CountKind.declare(
+    CATALOG,
+    "sk428_line_16_partner_lived_with_supported_or_supported_by_checked",
+    non_negative=True,
+)
+"""The answer of `ca-sk/sk428_line_16_partner_lived_with_supported_or_supported_by` after the check
+that it is 0 or 1 (`ca/yes_or_no_count`), a blank read as 1, as Schedule 5 reads it."""
+
+SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
+    CATALOG, "sk428_eligible_dependant_claim_allowed", non_negative=True
+)
+"""Whether SK428 line 16 may be claimed beside line 13, as federal Schedule 5 line 30400 does for
+line 30300, and its first condition on a partner lived with: 0 when an amount is claimed on both
+lines, or when there was a partner, lived with, supported or supported by, and an amount is claimed
+on line 16, else 1, a starting count (see
+`ca-sk/sk428_eligible_dependant_claim_allowed_checked`)."""
+
+SK428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED_CHECKED = CountKind.declare(
+    CATALOG, "sk428_eligible_dependant_claim_allowed_checked", non_negative=True
+)
+"""The count of `ca-sk/sk428_eligible_dependant_claim_allowed` when it is 1, the only value
+produced; a count of 0 is an input error, not capped, so lines 13 and 16 are never credited
+together."""
+
+SK428_ELIGIBLE_DEPENDANT_AMOUNT_ALLOWED = AmountKind.declare(
+    CATALOG, "sk428_eligible_dependant_amount_allowed", non_negative=True
+)
+"""Line 16 once the claim is checked: line 16 times the checked count of 1, blank where line 16 is
+blank. A figure no form prints, which line 20 adds."""
+
 SK428_CREDITS_SUBTOTAL_LINE_20 = AmountKind.declare(
     CATALOG, "sk428_credits_subtotal_line_20", non_negative=True
 )
@@ -390,6 +433,25 @@ SK428_AGE_AMOUNT_LINE_10 = AmountKind.declare(
 )
 """SK428 line 10 "Age amount (if you were born in 1960 or earlier) (use Worksheet SK428)
 (maximum $5,785)": worksheet line 7 when born in 1960 or earlier, 0.00 otherwise."""
+
+SK428_DEPENDENT_CHILDREN_NUMBER_LINE_18 = CountKind.declare(
+    CATALOG, "sk428_dependent_children_number_line_18", non_negative=True
+)
+"""Number of children, SK428 line 18 box A "Number of children Line 58209": the number as the filer
+gives it, an optional input; left out, it is 0."""
+
+SK428_DEPENDENT_CHILDREN_AMOUNT_PER_CHILD_LINE_18 = AmountKind.declare(
+    CATALOG, "dependent_children_amount_line_18", non_negative=True
+)
+"""Amount for each dependent child, SK428 line 18 "multiplied by $7,704 =": the printed $7,704, from
+the `ca-sk/dependent_children_amount_line_18` dataset. Not a line of the form."""
+
+SK428_DEPENDENT_CHILDREN_AMOUNT_LINE_18 = AmountKind.declare(
+    CATALOG, "sk428_dependent_children_amount_line_18", non_negative=True
+)
+"""SK428 line 18 box B "Amount for dependent children born in 2007 or later Number of children
+Line 58209 multiplied by $7,704 =": the number in box A times $7,704, rounded to the cent; line 20
+adds it."""
 
 SK428_SENIOR_SUPPLEMENTARY_CLAIM = AmountKind.declare(
     CATALOG, "sk428_senior_supplementary_claim", non_negative=True

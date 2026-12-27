@@ -32,6 +32,7 @@ from tax_engine.application.models.calculation_request import TaxCalculationRequ
 from tax_engine.application.models.calculation_result import TaxCalculationResult
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.errors import InputBelowBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
@@ -106,3 +107,58 @@ def test_the_marginal_rate_with_a_dependant_is_what_a_hundred_dollar_raise_takes
 
     # The tax is in whole cents, so a $100 raise can differ from the rate by one in 10,000.
     assert abs((high.income_tax - low.income_tax) / 100 - D(with_dependant)) <= D("0.0001")
+
+
+# The guide allows line 58160 only when the rules for line 30400 are met, and Schedule 5 allows
+# line 30400 only with no amount on line 30300. A partner net income between the federal basic
+# personal amount and the provincial base of 21,440 makes line 13 above 0 while the federal spouse
+# amount is 0, so Schedule 5 alone does not catch the pair.
+PARTNER = "ca/spouse_net_income_line_4"
+SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
+
+
+def _both_claimed(partner: str, dependant: str, lived_with: int | None = 0) -> TaxCalculationResult:
+    kinds = artifact_kinds()
+    given = [
+        Artifact(EMPLOYMENT_INCOME, D("70000")),
+        Artifact(kinds.kind(PARTNER), D(partner)),
+        Artifact(kinds.kind(SPOUSE), 1),
+        Artifact(kinds.kind(DEPENDANT), D(dependant)),
+    ]
+    # A filer who had a partner claims the dependant only if not living with them.
+    if lived_with is not None:
+        given.append(
+            Artifact(kinds.kind("ca/partner_lived_with_supported_or_supported_by"), lived_with)
+        )
+    return build_tax_computation().compute(TaxCalculationRequest(SASKATCHEWAN, 2025, tuple(given)))
+
+
+@pytest.mark.parametrize(
+    ("partner", "dependant"), [("17000", "17000"), ("21439.99", "17000"), ("17000", "-100")]
+)
+def test_the_dependant_amount_is_refused_when_the_provincial_spouse_amount_is_claimed(
+    partner: str, dependant: str
+) -> None:
+    with pytest.raises(InputBelowBoundError, match="ca-sk/sk428_eligible_dependant_claim_allowed"):
+        _both_claimed(partner, dependant)
+
+
+def test_the_dependant_amount_is_credited_when_the_partner_is_above_the_provincial_base() -> None:
+    kinds = artifact_kinds()
+    (credits,) = _both_claimed("25000", "10000")["ca-sk/sk428_credits"]
+
+    assert credits.get(kinds.kind("ca-sk/sk428_eligible_dependant_amount_allowed")).value == D(
+        "11440.00"
+    )
+
+
+# Schedule 5 line 30400: "You did not have a spouse or common-law partner or, if you did, you were
+# not living with them, supporting them, or being supported by them". A partner above the
+# provincial base leaves line 13 at 0, and a dependant net income of 17,000 is above the federal
+# basic personal amount, so only the lived-with leg refuses the provincial amount.
+@pytest.mark.parametrize("lived_with", [1, None])
+def test_the_dependant_amount_is_refused_beside_a_partner_lived_with(
+    lived_with: int | None,
+) -> None:
+    with pytest.raises(InputBelowBoundError, match="ca-sk/sk428_eligible_dependant_claim_allowed"):
+        _both_claimed("25000", "17000", lived_with)

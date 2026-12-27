@@ -48,6 +48,7 @@ D = Decimal
 NORTHWEST_TERRITORIES = JurisdictionCode("CA-NT")
 NT479 = "ca-nt/nt479"
 T1 = "ca/t1_tax_and_credits"
+REFUND = "ca/t1_refund_or_balance_owing"
 RETURN = "ca-nt/return"
 LINE_13 = "ca-nt/nt479_basic_credit_line_13"
 LINE_20 = "ca-nt/nt479_cost_of_living_supplement_line_20"
@@ -106,7 +107,7 @@ def test_the_credit_is_on_t1_lines_47900_and_167_and_the_take_home_is_unchanged(
     assert _figure(nt479, LINE_21) == D(line_21)
     assert _figure(t1, LINE_47900) == D(line_21)
     assert _figure(t1, LINE_148) == D(payable)
-    assert _figure(t1, LINE_166) == D(line_166)
+    assert _figure(worksheets[REFUND][0], LINE_166) == D(line_166)
     assert _figure(summary, LINE_167) == D(line_167)
     assert D(line_167) == D(payable) - D(line_166)
 

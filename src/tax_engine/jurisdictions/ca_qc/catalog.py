@@ -2711,8 +2711,8 @@ CWB_ELIGIBLE_DEPENDANT_LINE_38100 = CountKind.declare(
     CATALOG, "cwb_eligible_dependant_line_38100", non_negative=True
 )
 """Eligible dependant answer, Schedule 6 (5005-S6) line 38100 "Do you have an eligible dependant? 1
-Yes or 2 No": 1 for yes, 0 for no, read as 0 (no eligible dependant) when the caller gives no
-answer.
+Yes or 2 No": 1 for yes, 0 for no, read as 1 when the caller gives no answer, so that the answer
+follows the T1's parent answer.
 
 It is not the Schedule P designated child (line 50) nor the Schedule K dependent child count: the
 sets of children differ."""
@@ -2721,8 +2721,128 @@ CWB_ELIGIBLE_DEPENDANT_CHECKED_LINE_38100 = CountKind.declare(
     CATALOG, "cwb_eligible_dependant_checked_line_38100", non_negative=True
 )
 """Eligible dependant answer, checked, Schedule 6 (5005-S6) line 38100 "Do you have an eligible
-dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. Lines
-19, 21 and 24 choose by it."""
+dependant? 1 Yes or 2 No": the answer, refused above 1 so that it cannot be answered twice. The
+eligible dependant count reads it."""
+
+CWB_DEPENDANT_CUSTODY_AND_CONTROL_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_custody_and_control_child", non_negative=True
+)
+"""Child under the filer's custody and control, Schedule 6 (5005-S6): a child includes a person
+under your custody and control who was wholly dependent on you for support. 1 for yes, 0 for no,
+read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_CUSTODY_AND_CONTROL_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_custody_and_control_child_checked", non_negative=True
+)
+"""Child under the filer's custody and control, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_KINSHIP_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_kinship_child", non_negative=True
+)
+"""Kinship or close relationship program child, Schedule 6 (5005-S6): a child you lived with and
+cared for under a kinship or close relationship program can still be an eligible dependant. 1 for
+yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_KINSHIP_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_kinship_child_checked", non_negative=True
+)
+"""Kinship or close relationship program child, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_ELIGIBLE_FOR_CWB = CountKind.declare(
+    CATALOG, "cwb_dependant_eligible_for_cwb", non_negative=True
+)
+"""Dependant eligible for the CWB, Schedule 6 (5005-S6): an eligible dependant was not eligible for
+the CWB. 1 for yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_ELIGIBLE_FOR_CWB_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_eligible_for_cwb_checked", non_negative=True
+)
+"""Dependant eligible for the CWB, checked, Schedule 6 (5005-S6): the answer, refused above 1 so
+that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_AFTER_JUNE_30_NOT_LIVING_WITH_YOU = CountKind.declare(
+    CATALOG, "cwb_dependant_died_after_june_30_not_living_with_you", non_negative=True
+)
+"""Dependant died after June 30 without living with the filer on the date of death, Schedule 6
+(5005-S6): an eligible dependant who died after June 30 lived with you on the date of death. 1 for
+yes, 0 for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_AFTER_JUNE_30_NOT_LIVING_WITH_YOU_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_died_after_june_30_not_living_with_you_checked", non_negative=True
+)
+"""Dependant died after June 30 without living with the filer on the date of death, checked,
+Schedule 6 (5005-S6): the answer, refused above 1 so that it cannot be answered twice. Not a
+line of the form."""
+
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31", non_negative=True
+)
+"""Your dependant did not live with you on December 31, and did not die after June 30, Schedule 6
+(5005-S6): a condition of an eligible dependant ("They were under 19 years of age and lived with
+you on December 31, 2025"). 1 for yes, which means the dependant is not an eligible dependant, 0
+for no, read as 0 when the caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_NOT_LIVING_WITH_YOU_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_not_living_with_you_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant not living with you on December 31, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30 = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30", non_negative=True
+)
+"""Your dependant died on or before June 30, Schedule 6 (5005-S6): a condition of an eligible
+dependant ("or, if they died after June 30, 2025, they lived with you on the date of death"). 1
+for yes, which means the dependant is not an eligible dependant, 0 for no, read as 0 when the
+caller gives none. Not a line of the form."""
+
+CWB_DEPENDANT_DIED_ON_OR_BEFORE_JUNE_30_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_died_on_or_before_june_30_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant died on or before June 30, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31", non_negative=True
+)
+"""Your dependant was 19 years of age or older on December 31, or, if they died after June 30,
+would have been, Schedule 6 (5005-S6): a condition of an eligible dependant ("They were under 19
+years of age and lived with you on December 31, 2025"). 1 for yes, which means the dependant is
+not an eligible dependant, 0 for no, read as 0 when the caller gives none. Not a line of the
+form."""
+
+CWB_DEPENDANT_19_OR_OLDER_ON_DECEMBER_31_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_19_or_older_on_december_31_checked", non_negative=True
+)
+"""Schedule 6 (5005-S6) dependant 19 or older on December 31, checked: the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_DEPENDANT_PARTNER_CHILD = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child", non_negative=True
+)
+"""Child of your spouse or common-law partner, Schedule 6 (5005-S6): "They were your or your
+spouse's or common-law partner's child". 1 for yes, which satisfies the child condition of an
+eligible dependant on its own, 0 for no, read as 0 when the caller gives none. Not a line of the
+form."""
+
+CWB_DEPENDANT_PARTNER_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_dependant_partner_child_checked", non_negative=True
+)
+"""Child of your spouse or common-law partner, checked, Schedule 6 (5005-S6): the answer, refused
+above 1 so that it cannot be answered twice. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD = CountKind.declare(CATALOG, "cwb_resided_with_child", non_negative=True)
+"""Resided with your child, Schedule 6 (5005-S6): the opening condition "you resided with your
+spouse or common-law partner or your child". 1 for yes, 0 for no, read as 0 when the caller
+gives none. Not a line of the form."""
+
+CWB_RESIDED_WITH_CHILD_CHECKED = CountKind.declare(
+    CATALOG, "cwb_resided_with_child_checked", non_negative=True
+)
+"""Resided with your child, checked, Schedule 6 (5005-S6): the answer, refused above 1 so that it
+cannot be answered twice. Not a line of the form."""
 
 CWB_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
     CATALOG, "cwb_spouse_or_common_law_partner", non_negative=True
@@ -2794,7 +2914,7 @@ CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
 spouse or common-law partner ("enrolled as a full-time student at a designated educational
 institution for a total of more than 13 weeks in the year, unless ... an eligible dependant at
 the end of the year"). 1 for yes, 0 for no, read as 0 when the caller gives none. The exclusion
-applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`).
+applies only without an eligible dependant (`ca-qc/cwb_eligible_dependant`).
 Not a line of the form."""
 
 CWB_PARTNER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
@@ -3171,15 +3291,28 @@ CWB_AGE_19_OR_OLDER = CountKind.declare(CATALOG, "cwb_age_19_or_older", non_nega
 """Aged 19 or older at the end of the year as Schedule 6 (5005-S6) reads it ("You were, at the end
 of the year, 19 years of age or older, or you resided with your spouse or common-law partner or your
 child"): worked out in Schedule 6 from the checked year of birth (`ca-qc/cwb_birth_year`), residing
-with the partner (`ca-qc/cwb_resided_with_partner`) and the eligible dependant answer
-(`ca-qc/cwb_eligible_dependant_checked_line_38100`): 1 or 0, blank when the year is blank. A filer
-under 19 passes only by residing with a partner or having an eligible dependant. Not a line of the
-form."""
+with the partner (`ca-qc/cwb_resided_with_partner`) and the eligible dependant
+(`ca-qc/cwb_eligible_dependant`) or with their child (`ca-qc/cwb_resided_with_child_checked`): 1 or
+0, blank when the year is blank. A filer under 19 passes only by residing with a partner, an
+eligible dependant or their child. Not a line of the form."""
 
 CWB_BIRTH_YEAR = CountKind.declare(CATALOG, "cwb_birth_year", non_negative=True)
 """The T1's checked year of birth (`ca/birth_year_checked`) taken from the export of
 `ca/t1_lines_copied_by_provinces` by `core/first_record_count`, blank when the year is blank. Read
 by the Schedule 6 (5005-S6) age test. Not a line of the form."""
+
+CWB_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "cwb_parent_of_a_child", non_negative=True)
+"""Was a parent of a child, as Schedule 6 reads it for "an eligible dependant": the T1's parent
+answer (`ca/parent_of_a_child_checked`) taken by `core/first_record_count`, 1 or 0, never blank.
+Read by the eligible dependant count. Not a line of the form."""
+
+CWB_ELIGIBLE_DEPENDANT = CountKind.declare(CATALOG, "cwb_eligible_dependant", non_negative=True)
+"""Had an eligible dependant as Schedule 6 (5005-S6) reads it ("An eligible dependant is a person
+who ... was under 19 years of age and lived with you on December 31"; line 38100 "Do you have an
+eligible dependant? 1 Yes or 2 No"): 1 only with a child (the parent answer
+`ca-qc/cwb_parent_of_a_child`, or a partner's, custody and control or kinship child answer), a yes
+on line 38100 (`ca-qc/cwb_eligible_dependant_checked_line_38100`) and none of the answers that rule
+the dependant out, else 0, never blank. Not a line of the form."""
 
 CWB_RESIDED_WITH_PARTNER = CountKind.declare(CATALOG, "cwb_resided_with_partner", non_negative=True)
 """Resided with your spouse or common-law partner, as Schedule 6 (5005-S6) reads it in its opening
@@ -3329,7 +3462,7 @@ CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS = CountKind.declare(
 filer ("enrolled as a full-time student at a designated educational institution for a total of
 more than 13 weeks in the year, unless ... an eligible dependant at the end of the year"). 1 for
 yes, 0 for no, read as 0 when the caller gives none. The exclusion applies only without an
-eligible dependant (`ca-qc/cwb_eligible_dependant_checked_line_38100`). Not a line of the form."""
+eligible dependant (`ca-qc/cwb_eligible_dependant`). Not a line of the form."""
 
 CWB_FILER_FULL_TIME_STUDENT_MORE_THAN_13_WEEKS_CHECKED = CountKind.declare(
     CATALOG, "cwb_filer_full_time_student_more_than_13_weeks_checked", non_negative=True

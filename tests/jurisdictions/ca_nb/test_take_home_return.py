@@ -5,7 +5,8 @@ negative, enter it on line 48400 below. If the amount is positive, enter it on l
 The line is titled "Refund or balance owing". The return's first output is that line, read from
 the T1 tax and credits form: `return.yaml` mirrors the Newfoundland and Labrador and Saskatchewan
 parts. Its step is
-a core/record_total over the T1 form's export `ca/t1_tax_and_credits.refund_or_balance_owing`, a
+a core/record_total over the export
+`ca/t1_refund_or_balance_owing.refund_or_balance_owing` of the T1 form's second part, a
 cross-form read (another form's export is read only as a record list), producing the return's own
 `ca/refund_or_balance_owing`. Positive is a balance owing, negative a refund. The step has no `form`
 key (the return is the default form) and no params. The average rate step is pinned in
@@ -78,12 +79,20 @@ T1_FORM = dedent("""\
       name: ca/t1_tax_and_credits
       required: true
       exports:
-        - ca/refund_or_balance_owing
         - ca/total_payable
         - ca/federal_bracket_column_rate_line_73
         - ca/federal_tax_after_credits
     capabilities: []
     """)
+REFUND_FORM = dedent("""\
+    form:
+      name: ca/t1_refund_or_balance_owing
+      required: true
+      exports:
+        - ca/refund_or_balance_owing
+    capabilities: []
+    """)
+
 NB428_FORM = dedent("""\
     form:
       name: ca-nb/nb428
@@ -106,7 +115,7 @@ NB428_TAX_FORM = dedent("""\
     """)
 CREDITS_INPUT = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     inputs:
       - name: ca/total_credits
         title: "Total credits"
@@ -117,7 +126,7 @@ CREDITS_INPUT = dedent("""\
 # The stand-in for the T1 line 167 step: the salary less the given credits, signed.
 T1_STEP = dedent("""\
     form:
-      name: ca/t1_tax_and_credits
+      name: ca/t1_refund_or_balance_owing
     capabilities:
       - name: core/subtract
         unit: ca/cad
@@ -206,6 +215,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     texts = [
         ("00_header.yaml", HEADER),
         ("01_t1_form.yaml", T1_FORM),
+        ("01a_refund_form.yaml", REFUND_FORM),
         ("02_credits_input.yaml", CREDITS_INPUT),
         ("03_t1_step.yaml", T1_STEP),
         ("03a_nb428_form.yaml", NB428_FORM),
@@ -213,7 +223,12 @@ def _service(tmp_path: Path) -> TaxComputationService:
         *[
             (f"03b_{number}_salary.yaml", _salary_total(form))
             for number, form in enumerate(
-                ("ca/t1_tax_and_credits", "ca-nb/nb428", "ca-nb/nb428_tax")
+                (
+                    "ca/t1_tax_and_credits",
+                    "ca/t1_refund_or_balance_owing",
+                    "ca-nb/nb428",
+                    "ca-nb/nb428_tax",
+                )
             )
         ],
         *[
@@ -290,7 +305,7 @@ def test_the_first_step_is_the_line_167_record_total() -> None:
     assert step["title"] == "Refund or balance owing"
     assert step["reference"] == "167"
     assert step["unit"] == "ca/cad"
-    assert step["consumes"] == {"records": "ca/t1_tax_and_credits.refund_or_balance_owing"}
+    assert step["consumes"] == {"records": "ca/t1_refund_or_balance_owing.refund_or_balance_owing"}
     assert step["produces"] == {"output": "ca/refund_or_balance_owing"}
 
 

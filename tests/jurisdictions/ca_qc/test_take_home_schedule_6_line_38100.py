@@ -70,7 +70,7 @@ def _checked(take_home_service: TakeHomeService, answer: int | None = None) -> i
     return value
 
 
-def test_the_input_part_declares_the_optional_answer_with_the_default_0() -> None:
+def test_the_input_part_declares_the_optional_answer_with_no_default() -> None:
     part = _part(INPUT_PART)
 
     assert list(part) == ["form", "inputs"]
@@ -80,7 +80,7 @@ def test_the_input_part_declares_the_optional_answer_with_the_default_0() -> Non
         "name": ANSWER,
         "reference": "38100",
         "required": False,
-        "default": "0",
+        "default": None,
     }
     assert declaration["basis"] == ("Line 38100: Do you have an eligible dependant? 1 Yes or 2 No")
 
@@ -105,8 +105,8 @@ def test_the_kinds_are_registered_non_negative_counts(identifier: str) -> None:
     assert non_negative(kind)
 
 
-def test_a_request_that_gives_no_answer_is_read_as_0(take_home_service: TakeHomeService) -> None:
-    assert _checked(take_home_service) == 0
+def test_a_request_that_gives_no_answer_is_read_as_1(take_home_service: TakeHomeService) -> None:
+    assert _checked(take_home_service) == 1
 
 
 def test_an_answer_above_1_is_refused(take_home_service: TakeHomeService) -> None:

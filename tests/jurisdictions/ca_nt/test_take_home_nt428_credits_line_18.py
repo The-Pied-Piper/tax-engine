@@ -41,7 +41,7 @@ LINES = [
     "ca-nt/basic_personal_amount",
     "ca-nt/nt428_age_amount_line_10",
     "ca-nt/nt428_spouse_or_common_law_partner_amount_line_13",
-    "ca-nt/nt428_eligible_dependant_amount_line_16",
+    "ca-nt/nt428_eligible_dependant_amount_allowed",
     "ca-nt/nt428_infirm_dependants_amount_line_17",
 ]
 OPTIONAL_LINES = LINES[4:]
@@ -60,6 +60,7 @@ PARTS = (
     "nt428_credits_line_14.yaml",
     "nt428_credits_line_15.yaml",
     "nt428_credits_line_16.yaml",
+    "nt428_credits_line_16_claim_check.yaml",
     "nt428_credits_line_17_input.yaml",
     PART_NAME,
 )
@@ -114,10 +115,9 @@ def test_line_18_adds_every_line_together(take_home_service: TakeHomeService) ->
         OPTIONAL_LINES[0]: "3000.30",
         PARTNER_NET_INCOME: "17000",
         SPOUSE: "1",
-        DEPENDANT_NET_INCOME: "17000",
     }
 
-    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("22526.30")
+    assert value(_sheet(take_home_service, "20000", given), IDENTIFIER) == D("21684.30")
 
 
 def test_line_18_adds_the_age_amount_for_a_filer_born_in_1950(

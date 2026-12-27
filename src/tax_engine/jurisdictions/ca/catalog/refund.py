@@ -10,8 +10,9 @@ from tax_engine.jurisdictions.ca.catalog.base import CATALOG
 
 TOTAL_CREDITS = AmountKind.declare(CATALOG, "total_credits")
 """Total credits, T1 line 48200 (line 166) "Add lines 150 to 165. Total credits", as built for the
-take-home return: the sum of line 45000 (the EI overpayment, `ca/ei_overpayment_line_45000`) and
-line 45300 (the Canada workers benefit, `ca/cwb_line_45300`). Signed, as the line prints no floor.
+take-home return: the sum of line 45000 (the EI overpayment), line 45200 (the refundable medical
+expense supplement), line 45300 (the Canada workers benefit) and line 47900 (the provincial or
+territorial credits). Signed, as the line prints no floor.
 """
 
 EI_OVERPAYMENT_LINE_45000 = AmountKind.declare(
@@ -19,12 +20,25 @@ EI_OVERPAYMENT_LINE_45000 = AmountKind.declare(
 )
 """T1 line 45000 "Employment insurance (EI) overpayment", read from Form T2204 line 15: "Enter
 whichever is less: amount from line 9 or line 14. If this amount is more than $1, enter it on line
-45000 of your return." The amount is line 15 when it is more than $1, else 0."""
+45000 of your return." The amount is line 15 when it is more than $1, else 0. The second part of the
+T1 form reads it for line 48200."""
+
+EI_OVERPAYMENT_FROM_LINE_45000_LINE_48200 = AmountKind.declare(
+    CATALOG, "ei_overpayment_from_line_45000_line_48200", non_negative=True
+)
+"""Line 45000 as line 48200 adds it (T1 line 48200 "Add lines 150 to 165. Total credits"): the
+form's second part reads line 45000 of its first part as a record list."""
 
 CWB_LINE_45300 = AmountKind.declare(CATALOG, "cwb_line_45300", non_negative=True)
 """T1 line 45300 "Canada workers benefit (CWB)", read from Schedule 6 line 28: "If you are not
 completing Step 3, enter this amount on line 45300 of your return." The amount is Schedule 6 line
-28 (`ca/cwb_benefit_line_28`)."""
+28 (`ca/cwb_benefit_line_28`). The second part of the T1 form reads it for line 48200."""
+
+CWB_FROM_LINE_45300_LINE_48200 = AmountKind.declare(
+    CATALOG, "cwb_from_line_45300_line_48200", non_negative=True
+)
+"""Line 45300 as line 48200 adds it: the form's second part reads line 45300 of its first part as a
+record list."""
 
 
 FUEL_CHARGE_GROSS_FARMING_EXPENSES = AmountKind.declare(
