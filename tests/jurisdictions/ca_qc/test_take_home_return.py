@@ -236,6 +236,7 @@ def test_living_alone_and_living_with_a_spouse_together_are_refused(
             "20000",
             Artifact(quebec_kinds().kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
             Artifact(quebec_kinds().kind("ca/spouse_net_income_line_4"), D("0")),
+            Artifact(quebec_kinds().kind("ca-qc/spouse_net_income_line_275"), D("0")),
             Artifact(SOLIDARITY_LIVED_ALONE_LINE_12, 1),
             Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, 1),
         )

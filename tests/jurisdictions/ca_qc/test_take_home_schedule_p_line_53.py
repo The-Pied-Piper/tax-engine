@@ -43,6 +43,7 @@ def test_line_53_reads_a_partner_loss_as_zero(
         PARTS,
         "70000",
         (_kind("ca/spouse_net_income_line_4"), partner),
+        (_kind("ca-qc/spouse_net_income_line_275"), partner),
         (_kind("ca/spouse_or_common_law_partner_on_december_31"), "1"),
     )
 

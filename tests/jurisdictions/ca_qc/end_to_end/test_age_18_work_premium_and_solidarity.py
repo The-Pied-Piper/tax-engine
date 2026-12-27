@@ -35,6 +35,7 @@ from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SOLIDARITY_CREDIT,
     SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40,
+    SPOUSE_NET_INCOME_LINE_275,
     TP1_WORK_PREMIUM_TAX_CREDITS_LINE_456,
 )
 
@@ -54,6 +55,7 @@ def _paid(
     if spouse is not None:
         given.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, spouse))
         given.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(0)))
+        given.append(Artifact(SPOUSE_NET_INCOME_LINE_275, D(0)))
         # Schedule D line 40 is its own question: the T1 answer no longer drives the credit.
         given.append(Artifact(SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40, spouse))
     if parent is not None:

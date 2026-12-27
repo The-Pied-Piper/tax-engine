@@ -74,12 +74,15 @@ def schedule_p(**given: str | int) -> Worksheet:
         "line_33": LINE_33,
         "line_42": LINE_42,
         "net": NET_INCOME,
+        "line_275": "ca-qc/spouse_net_income_line_275",
         "child": CHILD,
         "line_86": LINE_86,
     }
     starting: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("20000"))]
     if given.get("spouse") == 1 and "net" not in given:
         given = {**given, "net": "0"}
+    if given.get("spouse") == 1:
+        given = {**given, "line_275": str(max(D(str(given["net"])), D(0)))}
     for name, value in given.items():
         kind = kinds.kind(answers[name])
         starting.append(Artifact(kind, value if isinstance(value, int) else D(value)))

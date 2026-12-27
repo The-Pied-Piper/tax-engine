@@ -28,6 +28,7 @@ PARTS = ("tp1_schedule_k_line_36.yaml", "tp1_schedule_k_line_37.yaml", PART)
         # Line 275 is 67,915.00 at $70,000 and 18,635.00 at $20,000.
         ("70000", (), "67915.00"),
         ("70000", partner("1", "5000.25"), "72915.25"),
+        # A partner's loss gives a line 275 of 0, so line 37 adds nothing.
         ("20000", partner("1", "-30000"), "18635.00"),
     ],
 )

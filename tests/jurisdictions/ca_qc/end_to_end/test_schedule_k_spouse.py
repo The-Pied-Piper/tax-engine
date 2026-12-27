@@ -99,6 +99,7 @@ D = Decimal
 QUEBEC = JurisdictionCode("CA-QC")
 SPOUSE = "ca/spouse_or_common_law_partner_on_december_31"
 PARTNER = "ca/spouse_net_income_line_4"
+LINE_275 = "ca-qc/spouse_net_income_line_275"
 PAYS = "ca-qc/schedule_k_pays_spouse_premium"
 LINE_64 = "ca-qc/schedule_k_spouse_group_plan_covered_line_64"
 LINES = {
@@ -140,6 +141,7 @@ def _given(
     if spouse is not None:
         given.append(Artifact(kinds.kind(SPOUSE), spouse))
         given.append(Artifact(kinds.kind(PARTNER), D(partner)))
+        given.append(Artifact(kinds.kind(LINE_275), D(partner)))
     if children is not None:
         given.append(Artifact(SCHEDULE_K_DEPENDENT_CHILDREN_LINE_44, children))
     if pays is not None:
@@ -275,7 +277,7 @@ def test_the_spouse_premium_reaches_tp1_line_447_the_take_home_and_both_rates() 
             2025,
             D("30000"),
             include_rates=True,
-            inputs={PARTNER: D("5000"), SPOUSE: 1, PAYS: 1},
+            inputs={PARTNER: D("5000"), LINE_275: D("5000"), SPOUSE: 1, PAYS: 1},
         )
     )
 
@@ -307,7 +309,7 @@ def test_the_premium_reaches_tp1_line_447_the_take_home_and_both_rates(
             2025,
             D(salary),
             include_rates=True,
-            inputs={PARTNER: D(partner), SPOUSE: 1},
+            inputs={PARTNER: D(partner), LINE_275: D(partner), SPOUSE: 1},
         )
     )
 
