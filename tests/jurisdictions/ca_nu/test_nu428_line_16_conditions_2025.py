@@ -4,7 +4,7 @@ checked against CRA's guide 5014-PC text (line 58160).
 Guide line 58160: the amount is claimed if the rules for line 30400 are met, which allows it only
 when no amount was claimed on line 30300 (here line 13, line 58120). The dataset is one condition
 read on line 13 (amount 1) and line 16 (amount 2). The count is 0 when both are above 0, else 1;
-nothing is rounded. The minimum of 1 refuses a count of 0.
+nothing is rounded.
 """
 
 from __future__ import annotations
@@ -15,7 +15,6 @@ import pytest
 
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.kinds import AmountKind, CountKind
-from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.conditions import (
     CONDITIONS,
     Condition,
@@ -37,7 +36,7 @@ ALLOWED = CountKind("ex/allowed")
 
 
 def test_2025_the_condition_is_an_amount_on_both_lines() -> None:
-    data = parameter_source().get("ca-nu/eligible_dependant_claim_conditions", 2025, CONDITIONS)
+    data = parameter_source().get("ca-nu/nu428_line_16_conditions", 2025, CONDITIONS)
 
     assert data.values == ConditionList(
         0,
@@ -63,16 +62,9 @@ def test_2025_the_condition_is_an_amount_on_both_lines() -> None:
 def test_2025_the_count_is_0_only_when_both_amounts_are_above_0(
     spouse: str, dependant: str, count: int
 ) -> None:
-    data = parameter_source().get("ca-nu/eligible_dependant_claim_conditions", 2025, CONDITIONS)
+    data = parameter_source().get("ca-nu/nu428_line_16_conditions", 2025, CONDITIONS)
     capability = CountByConditions(data, (), (SPOUSE, DEPENDANT), ALLOWED)
 
     result = capability.compute((Artifact(SPOUSE, D(spouse)), Artifact(DEPENDANT, D(dependant))))
 
     assert result.outputs == (Artifact(ALLOWED, count),)
-
-
-def test_2025_the_minimum_is_the_one_claim_allowed() -> None:
-    data = parameter_source().get("ca-nu/eligible_dependant_claim_allowed_minimum", 2025, AMOUNT)
-
-    assert data.values == Amount(D("1"))
-    assert data.sources == (GUIDE,)

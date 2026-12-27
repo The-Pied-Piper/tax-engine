@@ -300,7 +300,9 @@ NU428_ELIGIBLE_DEPENDANT_AMOUNT_COPIED_LINE_16 = AmountKind.declare(
 )
 """Amount for an eligible dependant, NU428 line 16 (line 58160) as the credits of
 `ca-nu/nu428_credits` read it: the figure of the form `ca-nu/nu428_eligible_dependant`, copied as a
-record list; blank where no dependant net income is given, which is no claim. A part of line 19."""
+record list; blank where no dependant net income is given, which is no claim. Checked against
+line 13 (`nu428_credits_line_16_claim_check.yaml`), then read by line 19 as
+`nu428_eligible_dependant_amount_allowed`."""
 
 NU428_ELIGIBLE_DEPENDANT_CLAIM_ALLOWED = CountKind.declare(
     CATALOG, "nu428_eligible_dependant_claim_allowed", non_negative=True

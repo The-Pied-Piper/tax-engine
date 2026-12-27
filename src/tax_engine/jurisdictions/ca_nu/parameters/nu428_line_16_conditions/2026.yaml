@@ -7,7 +7,7 @@
 # (position 1) and an amount is claimed on line 16 (position 2), the case the form rules out, else 1.
 # Both are the amounts of the lines, read as 0 where blank. The result is a count, not a
 # dollars-and-cents box, so there is no rounding.
-family: ca-nu/eligible_dependant_claim_conditions
+family: ca-nu/nu428_line_16_conditions
 tax_year: 2026
 kind: conditions
 sources:

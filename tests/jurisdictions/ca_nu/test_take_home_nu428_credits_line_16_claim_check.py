@@ -74,7 +74,7 @@ def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16(
         {
             "name": "ca/count_by_conditions",
             "title": "Whether line 16 may be claimed beside line 13",
-            "params": {"conditions": "ca-nu/eligible_dependant_claim_conditions"},
+            "params": {"conditions": "ca-nu/nu428_line_16_conditions"},
             "consumes": {
                 "counts": [],
                 "amounts": [
@@ -88,7 +88,7 @@ def test_the_part_is_the_three_steps_of_the_schedule_5_check_on_lines_13_and_16(
         {
             "name": "core/count_at_least_figure",
             "title": "Line 16 may be claimed beside line 13",
-            "params": {"minimum": "ca-nu/eligible_dependant_claim_allowed_minimum"},
+            "params": {"minimum": "ca-nu/nu428_line_16_claim_allowed_minimum"},
             "consumes": {"count": "ca-nu/nu428_eligible_dependant_claim_allowed"},
             "produces": {"output": "ca-nu/nu428_eligible_dependant_claim_allowed_checked"},
         },

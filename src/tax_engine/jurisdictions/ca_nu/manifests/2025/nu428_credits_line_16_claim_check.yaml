@@ -3,8 +3,8 @@
 # was claimed on line 30300, the spouse amount of this form's line 13 (line 58120). Built as
 # Schedule 5 line 30400 is (`ca/schedule_5_line_30400_claim_check`), on this form's own lines.
 # Step 1 counts whether the claim is allowed: 0 when an amount is claimed on line 13 and on line 16
-# (each read as 0 where blank), else 1 (`ca-nu/eligible_dependant_claim_conditions`). Step 2 refuses
-# a count below the printed one (`ca-nu/eligible_dependant_claim_allowed_minimum`), so the two
+# (each read as 0 where blank), else 1 (`ca-nu/nu428_line_16_conditions`). Step 2 refuses
+# a count below the printed one (`ca-nu/nu428_line_16_claim_allowed_minimum`), so the two
 # amounts are never credited together, not capped. Step 3 multiplies line 16 by that count of 1,
 # which line 19 reads. None of these steps is a line of the form.
 form:
@@ -13,7 +13,7 @@ capabilities:
   - name: ca/count_by_conditions
     title: "Whether line 16 may be claimed beside line 13"
     params:
-      conditions: ca-nu/eligible_dependant_claim_conditions
+      conditions: ca-nu/nu428_line_16_conditions
     consumes:
       counts: []
       amounts:
@@ -26,7 +26,7 @@ capabilities:
   - name: core/count_at_least_figure
     title: "Line 16 may be claimed beside line 13"
     params:
-      minimum: ca-nu/eligible_dependant_claim_allowed_minimum
+      minimum: ca-nu/nu428_line_16_claim_allowed_minimum
     consumes:
       count: ca-nu/nu428_eligible_dependant_claim_allowed
     produces:
