@@ -3816,8 +3816,8 @@ SPOUSE_NET_INCOME_LINE_275 = AmountKind.declare(CATALOG, "spouse_net_income_line
 input, signed like the partner's line 4 (each form reads a negative figure as 0), a figure of the
 spouse's return, which is not this return. It is the figure Schedule B line 12, Schedule K line
 37, Schedule P line 53 and the solidarity credit's family income ask for, and not Schedule 5 line
-4's, which is line 23600 of the spouse's federal return. A filer who had a spouse must give it: the engine does not work it out from
-other figures."""
+4's, which is line 23600 of the spouse's federal return. A filer who had a spouse must give
+it: the engine does not work it out from other figures."""
 
 SPOUSE_LINE_275 = AmountKind.declare(CATALOG, "spouse_line_275")
 """The spouse's line 275 (`ca-qc/spouse_net_income_line_275`) for a filer who had a spouse on
