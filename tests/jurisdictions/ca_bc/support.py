@@ -63,3 +63,19 @@ def british_columbia_parameter_parsers() -> ParameterParserRegistry:
     registry = ParameterParserRegistry()
     british_columbia_packages().register_parameter_parsers(registry)
     return registry
+
+
+# Schedule BC(S2), test-local, for a test that composes line 44 of BC428 without the schedule: it
+# takes line 12, which line 44 reads across the forms, as an input of 0.
+BC428_S2_FORM = (
+    "form:\n  name: ca-bc/bc428_s2\n  required: true\n  exports:\n"
+    "    - ca-bc/bc428_s2_amounts_transferred_line_12\n"
+    "inputs:\n"
+    "  - name: ca-bc/bc428_s2_amounts_transferred_line_12\n"
+    '    title: "Provincial amounts transferred from your spouse or common-law partner"\n'
+    '    reference: "12"\n'
+    "    unit: ca/cad\n"
+    "    required: false\n"
+    '    default: "0"\n'
+    '    basis: "Line 12"\n'
+)

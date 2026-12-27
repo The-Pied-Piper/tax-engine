@@ -1,6 +1,8 @@
 # Form BC428 (CRA 5010-C) line 45: "Line 45: Add lines 40 to 44. = ^". It sums the subtotal (line 40,
 # `ca-bc/bc428_subtotal_line_40`) and the student loan interest (line 41,
-# `ca-bc/bc428_student_loan_interest_line_41`). Lines 42 to 44 (tuition and transfers) are not built.
+# `ca-bc/bc428_student_loan_interest_line_41`). Lines 42 and 43 (tuition, and tuition transferred from a child or
+# grandchild) are not built; line 44 (the amounts transferred from a spouse,
+# `bc428_line_44.yaml`) is added.
 # Line 41 is a record total, so this step has no blank rule.
 form:
   name: ca-bc/bc428
@@ -14,5 +16,6 @@ capabilities:
       parts:
         - ca-bc/bc428_subtotal_line_40
         - ca-bc/bc428_student_loan_interest_line_41
+        - ca-bc/bc428_amounts_transferred_from_spouse_line_44
     produces:
       output: ca-bc/bc428_subtotal_line_45

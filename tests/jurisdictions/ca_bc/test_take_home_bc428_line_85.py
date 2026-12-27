@@ -56,6 +56,7 @@ from tax_engine.jurisdictions.core.capabilities.subtract_not_below_zero import (
 )
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_bc.support import (
+    BC428_S2_FORM,
     british_columbia_capabilities,
     british_columbia_kinds,
     british_columbia_packages,
@@ -117,6 +118,7 @@ BC_LINE_PARTS = (
     "bc428_line_37.yaml",
     "bc428_line_40.yaml",
     "bc428_line_41.yaml",
+    "bc428_line_44.yaml",
     "bc428_line_45.yaml",
     "bc428_line_46.yaml",
     "bc428_line_47.yaml",
@@ -244,6 +246,7 @@ def _service(tmp_path: Path) -> TaxComputationService:
     folder = tmp_path / "manifests" / "2025"
     folder.mkdir(parents=True)
     (folder / "00_header.yaml").write_text(HEADER, encoding="utf-8")
+    (folder / "01_s2_form.yaml").write_text(BC428_S2_FORM, encoding="utf-8")
     (folder / "01_form.yaml").write_text(FORM, encoding="utf-8")
     for number, found in enumerate(dict.fromkeys(_part_files()), start=2):
         text = found.read_text(encoding="utf-8")
