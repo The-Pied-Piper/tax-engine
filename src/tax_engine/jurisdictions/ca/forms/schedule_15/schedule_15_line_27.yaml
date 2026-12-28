@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 27: "Net RRSP-to-FHSA transfer amount for 2024 and prior years: Line 25 minus line 26 =". Lines 25 and 26 are "Amount from
+# line 17" and "Amount from line 20", those artifacts themselves. The line prints no floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "27"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_rrsp_transfers_in_2024_and_prior_years
+      less: ca/fhsa_designated_transfers_in_2024_and_prior_years
+    produces:
+      output: ca/fhsa_net_rrsp_transfer_amount_for_2024_and_prior_years

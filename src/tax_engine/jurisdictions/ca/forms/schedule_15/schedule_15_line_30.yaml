@@ -1,0 +1,12 @@
+# Schedule 15 (5000-S15, 2025) line 30: "8,000.00". The same dataset figure as line 14 (`ca/fhsa_annual_amount`), taken as printed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/credit_amount
+    title: "Annual FHSA amount for 2024"
+    reference: "30"
+    unit: ca/cad
+    params:
+      amount: ca/fhsa_annual_amount
+    produces:
+      output: ca/fhsa_annual_amount_for_2024

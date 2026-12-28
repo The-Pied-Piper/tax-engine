@@ -1,0 +1,31 @@
+# Schedule 15 (5000-S15, 2025) Step 2: "If your maximum participation period (MPP) ended in a prior year, do not complete this step. Your 2025 annual
+# FHSA limit is "0". Enter "0" on line 40 and continue at Step 3." The first capability checks the answer (a blank read as
+# 0, a count above 1 refused; not a line of the form). The second supplies the printed "0" (the
+# `ca/fhsa_annual_limit_after_maximum_participation_period` dataset, a dataset figure taken as printed). The third is line 40: the printed 0 for
+# an answer of 1, else the lesser of line 13 and line 39 (the part for line 40). It is the annual FHSA limit that line 41 of Step 3 reads.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Maximum participation period ended in a prior year"
+    consumes:
+      count: ca/fhsa_maximum_participation_period_ended
+    produces:
+      output: ca/fhsa_maximum_participation_period_ended_checked
+  - name: core/credit_amount
+    title: "Annual FHSA limit when the maximum participation period ended"
+    unit: ca/cad
+    params:
+      amount: ca/fhsa_annual_limit_after_maximum_participation_period
+    produces:
+      output: ca/fhsa_annual_limit_after_maximum_participation_period
+  - name: core/choose_by_count
+    title: "Annual FHSA limit for 2025"
+    reference: "40"
+    unit: ca/cad
+    consumes:
+      count: ca/fhsa_maximum_participation_period_ended_checked
+      when_none: ca/fhsa_annual_limit_from_step_2
+      when_any: ca/fhsa_annual_limit_after_maximum_participation_period
+    produces:
+      output: ca/fhsa_annual_limit

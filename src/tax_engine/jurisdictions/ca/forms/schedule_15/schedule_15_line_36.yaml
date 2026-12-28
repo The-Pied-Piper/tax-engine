@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 36: "Line 24 minus line 35 =". Line 24 is "Amount from line 23 of the previous page". The line prints no floor, so the
+# result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "36"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_net_rrsp_transfer_amount
+      less: ca/fhsa_transfer_amount_plus_variable_f_amount
+    produces:
+      output: ca/fhsa_net_transfer_amount_after_prior_years

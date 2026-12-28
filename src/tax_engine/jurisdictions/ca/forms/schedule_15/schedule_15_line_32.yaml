@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 32: "Line 30 plus line 31 =".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "32"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_annual_amount_for_2024
+        - ca/fhsa_carryforward_for_2024
+    produces:
+      output: ca/fhsa_annual_amount_for_2024_with_carryforward
