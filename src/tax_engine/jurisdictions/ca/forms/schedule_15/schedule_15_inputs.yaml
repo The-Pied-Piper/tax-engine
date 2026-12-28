@@ -144,6 +144,14 @@ inputs:
     default: "0"
     whole_cents: true
     basis: 'Line 52: Your unused FHSA contributions available to deduct in future years (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_contributions_deducted
+    title: "FHSA contributions you are deducting"
+    reference: "57"
+    unit: ca/cad
+    required: false
+    default: null
+    whole_cents: true
+    basis: 'Line 57: Enter the FHSA contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous page)'
   - name: ca/fhsa_maximum_participation_period_ended
     title: "Maximum participation period of your FHSAs ended in a prior year"
     required: false

@@ -929,6 +929,7 @@ REGISTERED = frozenset(
         "ca/fhsa_unused_contributions_brought_forward",
         "ca/fhsa_unused_contributions_plus_contributions",
         "ca/fhsa_contributions_available",
+        "ca/fhsa_contributions_deducted",
         "ca/fhsa_contributions_available_up_to_maximum",
         "ca/fhsa_deduction",
         "ca/fhsa_first_opened_in_year",

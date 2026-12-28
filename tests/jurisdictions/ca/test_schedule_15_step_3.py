@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from tax_engine.domain.errors import CapabilityContractError, InputAboveBoundError
 from tests.schedule_15_support import line, schedule_15
 
 D = Decimal
@@ -29,18 +30,6 @@ CASES: list[tuple[int, dict[str, str], str]] = [
             "contributions_in_2025": "8000",
             "annual_limits_for_2024_and_prior_years": "40000",
             "deductions_for_2024_and_prior_years": "40000",
-        },
-        "0.00",
-    ),
-    # Withdrawals of 5,000 with nothing contributed: line 56 is negative, so the deduction is 0.
-    (2025, {"designated_withdrawals_in_2025": "5000"}, "0.00"),
-    # 50,000 of earlier deductions against 4,000 of earlier limits: line 51 is negative, so 0.
-    (
-        2025,
-        {
-            "contributions_in_2025": "8000",
-            "annual_limits_for_2024_and_prior_years": "4000",
-            "deductions_for_2024_and_prior_years": "50000",
         },
         "0.00",
     ),
@@ -64,8 +53,6 @@ IDS = [
     "contributions",
     "none",
     "lifetime-exhausted",
-    "withdrawals-exceed",
-    "negative-maximum",
     "rrsp-transfer",
     "unused-brought-forward",
 ]
@@ -105,3 +92,50 @@ def test_the_lines_between_are_the_printed_sums_and_differences(tmp_path: Path) 
     assert line(sheet, "unused_contributions_plus_contributions") == D("8200.00")
     assert line(sheet, "contributions_available") == D("7700.00")
     assert line(sheet, "deduction") == D("6000.00")
+
+
+def test_a_deduction_the_filer_gives_is_line_57_and_may_be_less_than_the_maximum(
+    tmp_path: Path,
+) -> None:
+    sheet = schedule_15(tmp_path, 2025, contributions_in_2025="8000", contributions_deducted="5000")
+
+    assert line(sheet, "maximum_deduction") == D("8000.00")
+    assert line(sheet, "deduction") == D("5000.00")
+
+
+def test_a_deduction_above_line_51_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(InputAboveBoundError):
+        schedule_15(tmp_path, 2025, contributions_in_2025="8000", contributions_deducted="8000.01")
+
+
+def test_a_deduction_above_the_contributions_available_is_refused(tmp_path: Path) -> None:
+    # Line 56 is 3,000 while line 51 is 12,000 (4,000 of earlier room is unused).
+    with pytest.raises(InputAboveBoundError):
+        schedule_15(
+            tmp_path,
+            2025,
+            contributions_in_2025="3000",
+            carryforward_for_2025="4000",
+            annual_limits_for_2024_and_prior_years="4000",
+            contributions_deducted="3000.01",
+        )
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        {"designated_withdrawals_in_2025": "5000"},
+        {
+            "contributions_in_2025": "8000",
+            "annual_limits_for_2024_and_prior_years": "4000",
+            "deductions_for_2024_and_prior_years": "50000",
+        },
+    ],
+    ids=["line-56-negative", "line-51-negative"],
+)
+def test_a_blank_deduction_is_refused_when_nothing_is_allowed(
+    tmp_path: Path, given: dict[str, str]
+) -> None:
+    # Figures that contradict each other leave no deduction to take, so the return is refused.
+    with pytest.raises(CapabilityContractError):
+        schedule_15(tmp_path, 2025, **given)

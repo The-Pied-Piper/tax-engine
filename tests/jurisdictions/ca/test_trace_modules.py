@@ -30,6 +30,7 @@ HOMES: dict[str, tuple[str, ...]] = {
     "contribution_tier_rate": ("ContributionTierRateLine",),
     "figure_needed_for_amount": ("FigureNeededForAmountLine",),
     "given_amount": ("GivenAmountLine",),
+    "maximum_taken": ("MaximumTakenLine",),
     "months_from_birth_month": ("MonthsFromBirthMonthLine",),
     "months_under_age": ("MonthsUnderAgeLine",),
     "tapered_amount": ("TaperedAmountLine",),
