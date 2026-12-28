@@ -2,7 +2,7 @@
 
 Of equal amounts the first listed is produced, keeping its scale. A `pass_on` blank blanks the
 output. A blank given the `compute` rule is left out of the comparison, so the amounts that are
-filled in decide; when every amount is blank there is nothing to compare and reading it is a
+filled in decide; when every amount is blank there is nothing to compare, and it is refused with a
 BlankNotAllowedError.
 """
 
