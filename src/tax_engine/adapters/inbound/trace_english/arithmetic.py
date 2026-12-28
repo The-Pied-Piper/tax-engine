@@ -281,9 +281,13 @@ class LesserOfRenderer:
         """The English sentence for `line`."""
         terms = EnglishFigures.listing([names.figure(kind, amount) for kind, amount in line.parts])
         word = "Lesser" if len(line.parts) == 2 else "Least"
+        left = ""
+        if line.left_blank:
+            blanks = EnglishFigures.listing([names.of(kind) for kind in line.left_blank])
+            left = f" ({blanks} left blank, not compared)"
         if len(line.parts) == 1:
-            return f"{terms} gives {names.shown(line.label, line.result)}"
-        return f"{word} of {terms} gives {names.shown(line.label, line.result)}"
+            return f"{terms} gives {names.shown(line.label, line.result)}{left}"
+        return f"{word} of {terms} gives {names.shown(line.label, line.result)}{left}"
 
 
 @english_renderer
