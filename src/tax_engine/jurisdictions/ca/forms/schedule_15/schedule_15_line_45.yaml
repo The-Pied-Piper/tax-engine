@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 45: "Line 43 minus line 44 =". The line prints no floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "45"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_total_annual_limits
+      less: ca/fhsa_deductions_for_2024_and_prior_years
+    produces:
+      output: ca/fhsa_annual_limits_less_deductions

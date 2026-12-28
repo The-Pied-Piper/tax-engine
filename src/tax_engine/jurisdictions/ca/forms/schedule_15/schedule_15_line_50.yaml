@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 50: "Line 48 minus line 49 (if negative, enter "0") =". Line 49 is "Net RRSP-to-FHSA transfer amount from line 24", the artifact of line 23 itself.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "50"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_lifetime_limit_less_deductions
+      less: ca/fhsa_net_rrsp_transfer_amount
+    produces:
+      output: ca/fhsa_lifetime_limit_less_deductions_and_transfers

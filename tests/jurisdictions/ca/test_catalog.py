@@ -82,12 +82,12 @@ from tax_engine.jurisdictions.ca.catalog import (
     FHSA_ANNUAL_LIMITS_LESS_DEDUCTIONS,
     FHSA_CONTRIBUTIONS_AFTER_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_AVAILABLE,
+    FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM,
     FHSA_CONTRIBUTIONS_IN_2024_AFTER_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_LIMIT,
     FHSA_CONTRIBUTIONS_PLUS_VARIABLE_B_AMOUNT,
     FHSA_DEDUCTION,
-    FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
     FHSA_EXCESS_DESIGNATED_WITHDRAWALS,
     FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS,
     FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS_AND_TRANSFERS,
@@ -316,9 +316,9 @@ def test_the_net_income_before_adjustments_is_signed(registry: ArtifactRegistry)
 
 
 def test_the_schedule_15_lines_that_print_no_floor_are_signed(registry: ArtifactRegistry) -> None:
-    # Schedule 15 (FHSA) Steps 2 and 3: lines 3, 5, 9, 11, 23, 27, 36, 45, 48, 51, 54, 56 and 58
-    # subtract (or add a line that subtracts, or take the lesser of such a line) with no "(if
-    # negative, enter "0")".
+    # Schedule 15 (FHSA) Steps 2 and 3: lines 3, 5, 9, 11, 23, 27, 36, 45, 48, 51, 54, 56, 57
+    # (before its floor) and 58 subtract (or add a line that subtracts, or take the lesser of such
+    # a line) with no "(if negative, enter "0")".
     for kind in (
         FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL,
         FHSA_CONTRIBUTIONS_PLUS_VARIABLE_B_AMOUNT,
@@ -332,6 +332,7 @@ def test_the_schedule_15_lines_that_print_no_floor_are_signed(registry: Artifact
         FHSA_MAXIMUM_DEDUCTION,
         FHSA_UNUSED_CONTRIBUTIONS_PLUS_CONTRIBUTIONS,
         FHSA_CONTRIBUTIONS_AVAILABLE,
+        FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM,
         FHSA_UNUSED_CONTRIBUTIONS_CARRIED_FORWARD,
     ):
         assert non_negative(kind) is False, kind.identifier
@@ -360,8 +361,6 @@ def test_the_schedule_15_lines_that_print_a_floor_or_add_non_negative_figures_ar
         FHSA_TOTAL_ANNUAL_LIMITS,
         FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS_AND_TRANSFERS,
         FHSA_DEDUCTION,
-        # Line 44 checked against line 42: it is at most a non-negative whole.
-        FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
     ):
         assert non_negative(kind) is True, kind.identifier
         assert non_negative(registry.kind(kind.identifier)) is True, kind.identifier

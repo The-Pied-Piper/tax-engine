@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 54: "Line 52 plus line 53 =". Line 53 is "Amount from line 3 of page 2", the artifact of line 3 itself.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "54"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_unused_contributions_brought_forward
+        - ca/fhsa_contributions_in_2025_before_first_qualifying_withdrawal
+    produces:
+      output: ca/fhsa_unused_contributions_plus_contributions
