@@ -359,8 +359,7 @@ def test_the_schedule_15_lines_that_print_a_floor_or_add_non_negative_figures_ar
         FHSA_TOTAL_ANNUAL_LIMITS,
         FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS_AND_TRANSFERS,
         FHSA_DEDUCTION,
-        # Line 44 checked against line 42: it is at most a non-negative whole.
-        ):
+    ):
         assert non_negative(kind) is True, kind.identifier
         assert non_negative(registry.kind(kind.identifier)) is True, kind.identifier
 
