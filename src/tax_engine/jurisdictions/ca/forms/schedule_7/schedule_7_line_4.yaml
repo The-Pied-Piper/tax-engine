@@ -1,0 +1,20 @@
+# Schedule 7 (5000-S7, 2025) line 4 and line 24500: "Line 2 plus line 3 =". A line the filer leaves
+# blank is read as 0.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Line 2 plus line 3"
+    reference: "4"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_contributions_march_to_december
+        - ca/rrsp_contributions_january_to_march
+    blank:
+      ca/rrsp_contributions_march_to_december: "0"
+      ca/rrsp_contributions_january_to_march: "0"
+    produces:
+      output: ca/rrsp_contributions

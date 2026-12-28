@@ -1,0 +1,15 @@
+# Schedule 7 (5000-S7, 2025) line 20: "Enter whichever is less: amount from line 10 or line 19. Enter
+# this amount on line 20800 of your return. RRSP deduction".
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/lesser_of
+    title: "RRSP deduction"
+    reference: "20"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca/rrsp_contributions_available
+        - ca/rrsp_transfers_and_amount_deducted
+    produces:
+      output: ca/rrsp_deduction

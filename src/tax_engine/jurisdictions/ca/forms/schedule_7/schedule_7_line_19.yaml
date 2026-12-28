@@ -1,0 +1,18 @@
+# Schedule 7 (5000-S7, 2025) line 19: "Line 15 plus line 18 =". A blank line 15 is read as 0.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Line 15 plus line 18"
+    reference: "19"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_transfers
+        - ca/rrsp_amount_deducted
+    blank:
+      ca/rrsp_transfers: "0"
+    produces:
+      output: ca/rrsp_transfers_and_amount_deducted

@@ -1,0 +1,21 @@
+# Schedule 7 (5000-S7, 2025) line 9: "Line 7 plus line 8 Total repayments under the HBP and the LLP
+# =". A line the filer leaves blank is read as 0 (the form says to enter "0" on line 9 when no
+# repayment is required).
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Line 7 plus line 8"
+    reference: "9"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_hbp_repayment
+        - ca/rrsp_llp_repayment
+    blank:
+      ca/rrsp_hbp_repayment: "0"
+      ca/rrsp_llp_repayment: "0"
+    produces:
+      output: ca/rrsp_hbp_llp_repayments

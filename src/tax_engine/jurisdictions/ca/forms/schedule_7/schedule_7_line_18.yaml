@@ -1,0 +1,18 @@
+# Schedule 7 (5000-S7, 2025) line 18: "Enter your RRSP, PRPP, or SPP contributions you are deducting for
+# 2025 (cannot be more than the amount on line 17)." The engine deducts what the filer contributed up
+# to the most the form allows, so the line is the whole of line 17 (Umar, 28 Dec 2026), and never
+# below zero.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum_not_below_zero
+    title: "Contributions you are deducting for 2025"
+    reference: "18"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_deduction_maximum
+    produces:
+      output: ca/rrsp_amount_deducted

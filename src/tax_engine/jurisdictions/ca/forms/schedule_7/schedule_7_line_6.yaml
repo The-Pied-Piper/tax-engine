@@ -1,0 +1,16 @@
+# Schedule 7 (5000-S7, 2025) line 6: "Total contributions from line 5 of the previous page", a copy of
+# line 5.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Total contributions from line 5 of the previous page"
+    reference: "6"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_total_contributions
+    produces:
+      output: ca/rrsp_total_contributions_line_6

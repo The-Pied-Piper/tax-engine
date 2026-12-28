@@ -1,0 +1,18 @@
+# Schedule 7 (5000-S7, 2025) line 17: "Enter whichever is less: amount from line 13 or line 16." A blank
+# line 13 (no deduction limit given) is left out, so line 17 is line 16: the contributions are read as
+# fitting the limit (Umar, 28 Dec 2026).
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/lesser_of
+    title: "Whichever is less: amount from line 13 or line 16"
+    reference: "17"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca/rrsp_deduction_limit_after_prpp
+        - ca/rrsp_contributions_after_transfers
+    blank:
+      amounts: compute
+    produces:
+      output: ca/rrsp_deduction_maximum

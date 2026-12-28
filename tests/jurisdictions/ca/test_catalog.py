@@ -381,7 +381,7 @@ def test_the_income_tax_deducted_is_non_negative() -> None:
 
 def test_the_rrsp_amount_deducted_is_non_negative() -> None:
     # Schedule 7 line 18 "Enter your RRSP, PRPP, or SPP contributions you are deducting for 2025
-    # (cannot be more than the amount on line 17).": an amount the filer states.
+    # (cannot be more than the amount on line 17).": the whole of line 17, never below zero.
     assert non_negative(RRSP_AMOUNT_DEDUCTED) is True
 
 
