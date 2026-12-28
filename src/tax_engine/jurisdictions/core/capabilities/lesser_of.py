@@ -1,7 +1,9 @@
 """LesserOf: the least of a list of money artifacts, exactly.
 
 Of equal amounts the first listed is produced, keeping its scale. A `pass_on` blank blanks the
-output.
+output. A blank given the `compute` rule is left out of the comparison, so the amounts that are
+filled in decide; when every amount is blank there is nothing to compare and reading it is a
+BlankValueError.
 """
 
 from __future__ import annotations
@@ -12,7 +14,7 @@ from typing import Any, ClassVar
 
 from tax_engine.domain.artifact import Artifact, Money
 from tax_engine.domain.capability import Capability, CapabilityResult, capability
-from tax_engine.domain.errors import InvalidCapabilityError
+from tax_engine.domain.errors import BlankValueError, InvalidCapabilityError
 from tax_engine.domain.trace import LesserOfLine
 
 
@@ -39,7 +41,13 @@ class LesserOf(Capability):
         self._output = output
 
     def compute(self, inputs: tuple[Artifact[Any], ...]) -> CapabilityResult:
-        parts = tuple((kind, self._input(inputs, kind).value) for kind in self._amounts)
+        given = tuple((kind, self._input(inputs, kind)) for kind in self._amounts)
+        # A blank reaches here only under the `compute` rule, which leaves it out.
+        parts = tuple((kind, artifact.value) for kind, artifact in given if not artifact.is_blank)
+        if not parts:
+            raise BlankValueError(
+                f"{type(self).__name__}: every amount was left blank, so there is no lesser"
+            )
         # `min` keeps the first of equal values, so the first listed wins a tie.
         _kind, lesser = min(parts, key=lambda part: part[1])
         return CapabilityResult(

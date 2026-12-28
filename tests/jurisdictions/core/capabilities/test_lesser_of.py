@@ -21,9 +21,10 @@ from typing import Any, assert_type, cast
 import pytest
 
 from tax_engine.domain.artifact import Artifact, ArtifactKind
-from tax_engine.domain.blank import BLANK, PASS_ON
+from tax_engine.domain.blank import BLANK, COMPUTE, PASS_ON
 from tax_engine.domain.errors import (
     BlankNotAllowedError,
+    BlankValueError,
     InvalidCapabilityError,
     MissingArtifactError,
 )
@@ -399,3 +400,27 @@ def test_a_fallback_stands_in_for_a_blank_amount_before_the_least_is_found() -> 
 def test_a_rule_for_a_slot_that_is_not_consumed_is_refused() -> None:
     with pytest.raises(InvalidCapabilityError, match="'output'"):
         capability().with_blank_rules({"output": PASS_ON})
+
+
+def test_compute_leaves_a_blank_amount_out_so_the_other_decides() -> None:
+    computing = capability().with_blank_rules({"amounts": COMPUTE})
+
+    result = computing.run((blank_input(PART_ONE), Artifact(PART_TWO, D(7))))
+
+    assert result.outputs == (Artifact(LESSER_AMOUNT, D(7)),)
+    assert result.trace == (LesserOfLine(LESSER_AMOUNT, ((PART_TWO, D(7)),), D(7)),)
+
+
+def test_compute_with_every_amount_filled_is_the_plain_lesser() -> None:
+    computing = capability().with_blank_rules({"amounts": COMPUTE})
+
+    result = computing.run((Artifact(PART_ONE, D(5)), Artifact(PART_TWO, D(7))))
+
+    assert result.outputs == (Artifact(LESSER_AMOUNT, D(5)),)
+
+
+def test_compute_with_every_amount_blank_is_refused() -> None:
+    computing = capability().with_blank_rules({"amounts": COMPUTE})
+
+    with pytest.raises(BlankValueError, match="every amount was left blank"):
+        computing.run((blank_input(PART_ONE), blank_input(PART_TWO)))
