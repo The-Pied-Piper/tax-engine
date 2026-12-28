@@ -15,7 +15,7 @@ inputs:
     default: null
     basis: "Line 1: Enter your unused RRSP contributions previously reported and available to deduct for 2025 as shown on your latest notice of assessment or reassessment, or Form T1028 for 2025"
   - name: ca/rrsp_contributions_march_to_december
-    title: "Contributions made from March 4, 2025, to December 31, 2025"
+    title: "Contributions made from March 4 to December 31"
     reference: "2"
     unit: ca/cad
     required: false
@@ -23,7 +23,7 @@ inputs:
     default: null
     basis: "Line 2: Enter contributions made to your RRSP, SPP or PRPP, or to your spouse's or common-law partner's RRSP or SPP from March 4, 2025, to December 31, 2025 (attach all receipts)."
   - name: ca/rrsp_contributions_january_to_march
-    title: "Contributions made from January 1, 2026, to March 2, 2026"
+    title: "Contributions made from January 1 to March 2"
     reference: "3"
     unit: ca/cad
     required: false
@@ -47,7 +47,7 @@ inputs:
     default: null
     basis: "Line 8 and line 24620: Contribution designated as a repayment under the LLP (included at line 24500 of Part A)"
   - name: ca/rrsp_deduction_limit
-    title: "RRSP deduction limit for 2025"
+    title: "RRSP deduction limit"
     reference: "11"
     unit: ca/cad
     required: false
@@ -55,7 +55,7 @@ inputs:
     default: null
     basis: "Line 11: Enter your RRSP deduction limit for 2025 as shown on your latest notice of assessment or reassessment, or Form T1028 for 2025."
   - name: ca/rrsp_employer_prpp_contributions
-    title: "2025 employer PRPP contributions"
+    title: "Employer PRPP contributions"
     reference: "12"
     unit: ca/cad
     required: false
