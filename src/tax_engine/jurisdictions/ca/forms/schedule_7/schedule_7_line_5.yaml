@@ -1,0 +1,19 @@
+# Schedule 7 (5000-S7, 2025) line 5: "Line 1 plus line 4 ... Total contributions =". A blank line 1 is
+# read as 0.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Line 1 plus line 4"
+    reference: "5"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/unused_rrsp_contributions
+        - ca/rrsp_contributions
+    blank:
+      ca/unused_rrsp_contributions: "0"
+    produces:
+      output: ca/rrsp_total_contributions

@@ -1,0 +1,21 @@
+# Schedule 7 (5000-S7, 2025) line 13: "Line 11 minus line 12 =". A blank line 12 is read as 0. A blank
+# line 11 (the deduction limit, which only the notice of assessment gives) is passed on, so line 13
+# is blank, and line 17 then leaves it out: the contributions are read as fitting the limit (Umar, 28
+# Dec 2026).
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/subtract
+    title: "Line 11 minus line 12"
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/rrsp_deduction_limit
+      less: ca/rrsp_employer_prpp_contributions
+    blank:
+      amount: pass_on
+      less: "0"
+    produces:
+      output: ca/rrsp_deduction_limit_after_prpp

@@ -29,54 +29,108 @@ reported and available to deduct for 2025 as shown on your latest notice of asse
 reassessment, or Form T1028 for 2025": the contributions previously reported and not yet
 deducted, a starting amount."""
 
+RRSP_CONTRIBUTIONS_MARCH_TO_DECEMBER = AmountKind.declare(
+    CATALOG, "rrsp_contributions_march_to_december", non_negative=True
+)
+"""RRSP contributions from March 4 to December 31, Schedule 7 line 2 "Enter contributions made to
+your RRSP, SPP or PRPP, or to your spouse's or common-law partner's RRSP or SPP from March 4, 2025,
+to December 31, 2025 (attach all receipts).": a starting amount."""
+
+RRSP_CONTRIBUTIONS_JANUARY_TO_MARCH = AmountKind.declare(
+    CATALOG, "rrsp_contributions_january_to_march", non_negative=True
+)
+"""RRSP contributions from January 1 to March 2, Schedule 7 line 3 "Enter contributions made to
+your RRSP, SPP or PRPP, or to your spouse's or common-law partner's RRSP or SPP from January 1,
+2026, to March 2, 2026 (attach all receipts).": a starting amount."""
+
 RRSP_CONTRIBUTIONS = AmountKind.declare(CATALOG, "rrsp_contributions", non_negative=True)
 """RRSP contributions, Schedule 7 line 4 (line 24500) "Line 2 plus line 3": the contributions made
-from March 4, 2025, to March 2, 2026, a starting amount.
+from March 4, 2025, to March 2, 2026."""
 
-Line 2 is "Enter contributions made to your RRSP, SPP or PRPP, or to your spouse's or common-law
-partner's RRSP or SPP from March 4, 2025, to December 31, 2025 (attach all receipts)."; line 3 is
-the same contributions "from January 1, 2026, to March 2, 2026".
-"""
+RRSP_TOTAL_CONTRIBUTIONS = AmountKind.declare(
+    CATALOG, "rrsp_total_contributions", non_negative=True
+)
+"""Total RRSP contributions, Schedule 7 line 5 "Line 1 plus line 4 Total contributions": the unused
+contributions plus the contributions made from March 4, 2025, to March 2, 2026."""
+
+RRSP_TOTAL_CONTRIBUTIONS_LINE_6 = AmountKind.declare(
+    CATALOG, "rrsp_total_contributions_line_6", non_negative=True
+)
+"""Total RRSP contributions, Schedule 7 line 6 "Total contributions from line 5 of the previous
+page": a copy of line 5."""
+
+RRSP_HBP_REPAYMENT = AmountKind.declare(CATALOG, "rrsp_hbp_repayment", non_negative=True)
+"""Contribution designated as a Home Buyers' Plan repayment, Schedule 7 line 7 and line 24600
+"Contribution designated as a repayment under the HBP (included at line 24500 of Part A)": a
+starting amount."""
+
+RRSP_LLP_REPAYMENT = AmountKind.declare(CATALOG, "rrsp_llp_repayment", non_negative=True)
+"""Contribution designated as a Lifelong Learning Plan repayment, Schedule 7 line 8 and line 24620
+"Contribution designated as a repayment under the LLP (included at line 24500 of Part A)": a
+starting amount."""
+
+RRSP_HBP_LLP_REPAYMENTS = AmountKind.declare(CATALOG, "rrsp_hbp_llp_repayments", non_negative=True)
+"""Total repayments under the HBP and the LLP, Schedule 7 line 9 "Line 7 plus line 8 Total
+repayments under the HBP and the LLP"."""
 
 RRSP_CONTRIBUTIONS_AVAILABLE = AmountKind.declare(
     CATALOG, "rrsp_contributions_available", non_negative=True
 )
 """RRSP contributions available to deduct, Schedule 7 line 10 "Line 6 minus line 9 Contributions
-available to deduct": the unused contributions plus the contributions.
-
-Line 5 is "Line 1 plus line 4 ... Total contributions"; line 6 "Total contributions from line 5".
-With line 9 at 0, line 10 is line 5. Not triggered by the returns modelled: HBP and LLP repayments
-(lines 7 to 9).
-"""
+available to deduct": the total contributions less the repayments designated under the HBP and the
+LLP. A repayment designated above the total contributions would make it negative, which the kind
+refuses."""
 
 RRSP_DEDUCTION_LIMIT = AmountKind.declare(CATALOG, "rrsp_deduction_limit", non_negative=True)
 """RRSP deduction limit, Schedule 7 line 11 "Enter your RRSP deduction limit for 2025 as shown on
-your latest notice of assessment or reassessment, or Form T1028 for 2025.": a starting amount."""
+your latest notice of assessment or reassessment, or Form T1028 for 2025.": a starting amount. Left
+blank, it is read as "the contributions fit": line 13 is blank and line 17 is line 16."""
 
-RRSP_DEDUCTION_MAXIMUM = AmountKind.declare(CATALOG, "rrsp_deduction_maximum", non_negative=True)
+RRSP_EMPLOYER_PRPP_CONTRIBUTIONS = AmountKind.declare(
+    CATALOG, "rrsp_employer_prpp_contributions", non_negative=True
+)
+"""Employer PRPP contributions, Schedule 7 line 12 "Enter your 2025 employer PRPP contributions
+from line 20810 of your return.": a starting amount, since the T1 does not build line 20810."""
+
+RRSP_DEDUCTION_LIMIT_AFTER_PRPP = AmountKind.declare(CATALOG, "rrsp_deduction_limit_after_prpp")
+"""RRSP deduction limit after employer PRPP contributions, Schedule 7 line 13 "Line 11 minus line
+12". The line prints no floor, so the kind is signed. Blank when line 11 is."""
+
+RRSP_CONTRIBUTIONS_AVAILABLE_LINE_14 = AmountKind.declare(
+    CATALOG, "rrsp_contributions_available_line_14", non_negative=True
+)
+"""RRSP contributions available to deduct, Schedule 7 line 14 "Contributions available to deduct
+from line 10 above": a copy of line 10."""
+
+RRSP_TRANSFERS = AmountKind.declare(CATALOG, "rrsp_transfers", non_negative=True)
+"""RRSP transfers, Schedule 7 line 15 and line 24640 "Transfers (Note 1)": a starting amount."""
+
+RRSP_CONTRIBUTIONS_AFTER_TRANSFERS = AmountKind.declare(
+    CATALOG, "rrsp_contributions_after_transfers"
+)
+"""RRSP contributions after transfers, Schedule 7 line 16 "Line 14 minus line 15". The line prints
+no floor, so the kind is signed."""
+
+RRSP_DEDUCTION_MAXIMUM = AmountKind.declare(CATALOG, "rrsp_deduction_maximum")
 """RRSP deduction maximum, Schedule 7 line 17 "Enter whichever is less: amount from line 13 or line
-16.": the lesser of the contributions available to deduct and the deduction limit, the most that
-may be deducted.
-
-Line 13 is "Line 11 minus line 12"; line 16 "Line 14 minus line 15". With lines 12 and 15 at 0,
-line 13 is the limit and line 16 the contributions available to deduct. Not triggered by the
-returns modelled: employer PRPP contributions (line 12) and transfers (line 15).
-"""
+16.": the lesser of the limit after employer PRPP contributions and the contributions after
+transfers, the most that may be deducted. A blank line 13 is left out, so line 17 is line 16. The
+line prints no floor, so the kind is signed."""
 
 RRSP_AMOUNT_DEDUCTED = AmountKind.declare(CATALOG, "rrsp_amount_deducted", non_negative=True)
 """RRSP amount deducted, Schedule 7 line 18 "Enter your RRSP, PRPP, or SPP contributions you are
-deducting for 2025 (cannot be more than the amount on line 17).": the amount the filer chooses to
-deduct, a starting amount, refused when above line 17."""
+deducting for 2025 (cannot be more than the amount on line 17).": the whole of line 17, the most
+the form allows (Umar, 28 Dec 2026), and never below zero."""
+
+RRSP_TRANSFERS_AND_AMOUNT_DEDUCTED = AmountKind.declare(
+    CATALOG, "rrsp_transfers_and_amount_deducted", non_negative=True
+)
+"""Transfers plus the amount deducted, Schedule 7 line 19 "Line 15 plus line 18"."""
 
 RRSP_DEDUCTION = AmountKind.declare(CATALOG, "rrsp_deduction", non_negative=True)
 """RRSP deduction, Schedule 7 line 20 "Enter whichever is less: amount from line 10 or line 19.
 Enter this amount on line 20800 of your return. RRSP deduction": the amount deducted, at most the
-deduction maximum, the T1 line 20800 deduction from total income.
-
-Line 19 is "Line 15 plus line 18". With line 15 at 0, line 19 is line 18, at most line 17 and so
-at most line 10, and line 20 is line 18 itself. Not triggered by the returns modelled: transfers
-(line 15).
-"""
+contributions available to deduct, the T1 line 20800 deduction from total income."""
 
 UNUSED_RRSP_CONTRIBUTIONS_CARRIED_FORWARD = AmountKind.declare(
     CATALOG, "unused_rrsp_contributions_carried_forward", non_negative=True

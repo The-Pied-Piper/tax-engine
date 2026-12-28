@@ -1,0 +1,16 @@
+# Schedule 7 (5000-S7, 2025) line 14: "Contributions available to deduct from line 10 above", a copy of
+# line 10.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Contributions available to deduct from line 10 above"
+    reference: "14"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_contributions_available
+    produces:
+      output: ca/rrsp_contributions_available_line_14
