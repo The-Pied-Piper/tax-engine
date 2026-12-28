@@ -1,5 +1,5 @@
 # Schedule 7 (5000-S7, 2025) inputs. Lines 1, 2, 3, 7, 8, 11, 12 and 15 are figures the filer keys in
-# (notice of assessment, receipts, T1028); a salary-only caller has none, so a request that leaves
+# (notice of assessment, receipts, T1028); a request that leaves
 # one out is read as blank, and the step that first reads it says what a blank means. Line 12 is
 # "from line 20810 of your return", a T1 line the engine does not build, so it is an input here. The
 # figures are dollars and cents from receipts: a fraction of a cent is refused (`whole_cents`).

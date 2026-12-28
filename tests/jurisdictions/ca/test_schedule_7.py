@@ -100,7 +100,8 @@ def _lines(tmp_path: Path, answers: dict[str, str]) -> dict[str, Decimal | None]
     return {line: None if each.is_blank else D(each.value) for line, each in found.items()}
 
 
-# answers, then lines 13, 16, 17 and 20 as strings (None is a blank line).
+# answers, then lines 13, 16, 17 and 20 as strings (None is a blank line). Line 18 is line 17, or 0
+# when that is negative.
 CASES: list[tuple[dict[str, str], str | None, str, str, str]] = [
     # The limit is above the contributions: all 8,500 are deducted.
     (BASE, "20000.00", "8500.00", "8500.00", "8500.00"),
@@ -116,6 +117,12 @@ CASES: list[tuple[dict[str, str], str | None, str, str, str]] = [
     ({**BASE, LIMIT: "7000", PRPP: "3000"}, "4000.00", "8500.00", "4000.00", "4000.00"),
     # Transfers of 2,500: line 16 is 6,000, line 19 is 2,500 + 6,000, and line 20 is line 10.
     ({**BASE, TRANSFERS: "2500"}, "20000.00", "6000.00", "6000.00", "8500.00"),
+    # Transfers above line 14 make line 16 negative (-500.00); line 18 floors it at 0, line 19 is
+    # the 9,000 of transfers, and line 20 is line 10.
+    ({**BASE, TRANSFERS: "9000"}, "20000.00", "-500.00", "-500.00", "8500.00"),
+    # A limit of 1,000 less PRPP of 3,000 is -2,000 on line 13, so line 17 is negative and nothing
+    # is deducted: line 18 is 0, line 19 is 0 and line 20 is 0.
+    ({**BASE, LIMIT: "1000", PRPP: "3000"}, "-2000.00", "8500.00", "-2000.00", "0.00"),
     # Nothing keyed in: every line is 0, and a blank limit leaves line 17 at line 16.
     ({}, None, "0.00", "0.00", "0.00"),
 ]
@@ -132,7 +139,9 @@ def test_the_rrsp_deduction(
 ) -> None:
     lines = _lines(tmp_path, answers)
 
-    expected = {"13": line_13, "16": line_16, "17": line_17, "18": line_17, "20": line_20}
+    line_18 = None if line_17.startswith("-") else line_17
+    expected = {"13": line_13, "16": line_16, "17": line_17, "20": line_20}
+    assert lines["18"] == (D(line_18) if line_18 else D("0.00"))
     assert {line: lines[line] for line in expected} == {
         line: None if figure is None else D(figure) for line, figure in expected.items()
     }
