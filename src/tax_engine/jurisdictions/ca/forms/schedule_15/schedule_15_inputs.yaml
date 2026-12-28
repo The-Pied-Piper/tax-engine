@@ -1,7 +1,7 @@
 # Schedule 15 (5000-S15, 2025) Step 2 and Step 3 inputs. Every figure is taken from the filer's 2025 T4FHSA slips or
 # 2025 FHSA participation room statement, so the engine cannot work it out and each is an input, taken as
 # the form takes it. A filer with no FHSA, or who does not give a figure, has none to report, so a request
-# that leaves one out is read as 0, not blank. Each is a dollars-and-cents box, so a figure with a fraction of
+# that leaves one out is read as 0, not blank (line 57 is the one exception, below). Each is a dollars-and-cents box, so a figure with a fraction of
 # a cent is refused (`whole_cents`). The schedule's other starting figure, whether the maximum participation
 # period ended in a prior year ("If your maximum participation period (MPP) ended in a prior year, do not
 # complete this step"), is the last input: 1 for yes, 0 or left out for no.
@@ -144,6 +144,8 @@ inputs:
     default: "0"
     whole_cents: true
     basis: 'Line 52: Your unused FHSA contributions available to deduct in future years (from your 2025 FHSA participation room statement)'
+  # Line 57 is the amount the filer chooses to deduct. A request that leaves it out is read as blank, and the line 57
+  # part takes as much as the form allows (the lesser of line 56 and line 51).
   - name: ca/fhsa_contributions_deducted
     title: "FHSA contributions you are deducting"
     reference: "57"

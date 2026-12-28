@@ -402,9 +402,9 @@ the most line 57 may be. Signed, as both are."""
 FHSA_DEDUCTION = AmountKind.declare(CATALOG, "fhsa_deduction", non_negative=True)
 """FHSA deduction, T1 line 37 and line 20805, Schedule 15 Step 3 line 57 "Enter the FHSA
 contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous
-page). Enter this amount on line 20805 of your return. FHSA deduction for 2025": the lesser of the
-contributions you give, at most the lesser of the contributions available on line 56 and the maximum
-on line 51, or that lesser figure when none is given; a deduction from total income."""
+page). Enter this amount on line 20805 of your return. FHSA deduction for 2025": the amount the
+filer gives, or when none is given the most the form allows (the lesser of lines 56 and 51); a
+deduction from total income."""
 
 FHSA_UNUSED_CONTRIBUTIONS_CARRIED_FORWARD = AmountKind.declare(
     CATALOG, "fhsa_unused_contributions_carried_forward"
