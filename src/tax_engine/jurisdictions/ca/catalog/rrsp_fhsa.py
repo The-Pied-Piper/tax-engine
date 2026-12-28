@@ -392,17 +392,6 @@ FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS = AmountKind.declare(
 """Your total FHSA deductions for 2024 and prior years, Schedule 15 Step 3 line 44 (from your
 2025 FHSA participation room statement): a starting amount; line 47 is this same artifact."""
 
-FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED = AmountKind.declare(
-    CATALOG, "fhsa_deductions_for_2024_and_prior_years_checked", non_negative=True
-)
-"""Your total FHSA deductions for 2024 and prior years, checked, Schedule 15 line 44 "Your total
-FHSA deductions for 2024 and prior years": the amount of
-`ca/fhsa_deductions_for_2024_and_prior_years` after the check that it is not more than line 42,
-`ca/fhsa_annual_limits_for_2024_and_prior_years` (`core/at_most`). The form prints no number for
-that bound: the deductions are made against the limits of those years, the reading the form
-implies, so the refusal above line 42 is that reading, not a form figure. Lines 45 and 48 read this
-amount."""
-
 FHSA_ANNUAL_LIMITS_LESS_DEDUCTIONS = AmountKind.declare(
     CATALOG, "fhsa_annual_limits_less_deductions"
 )
@@ -453,14 +442,23 @@ no floor, so the kind is signed."""
 FHSA_CONTRIBUTIONS_DEDUCTED = AmountKind.declare(
     CATALOG, "fhsa_contributions_deducted", non_negative=True
 )
-"""FHSA contributions you are deducting for 2025, Schedule 15 Step 3 line 57: the amount the
-filer chooses to deduct, a starting amount, refused when above line 51 (as Schedule 7 line 18 is
-refused above line 17)."""
+"""FHSA contributions you are deducting for 2025, Schedule 15 Step 3 line 57 "Enter the FHSA
+contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous
+page)": the amount the filer chooses to deduct, blank when not given, and line 57 is then the
+maximum the form allows."""
+
+FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM = AmountKind.declare(
+    CATALOG, "fhsa_contributions_available_up_to_maximum"
+)
+"""FHSA contributions available, up to the maximum deduction: the lesser of line 56 and line 51,
+the most line 57 may be. Signed, as both are."""
 
 FHSA_DEDUCTION = AmountKind.declare(CATALOG, "fhsa_deduction", non_negative=True)
-"""FHSA deduction, T1 line 37 and line 20805, Schedule 15 Step 3 line 57 "Enter this amount on
-line 20805 of your return. FHSA deduction for 2025": the contributions deducted, at most line
-51, a deduction from total income."""
+"""FHSA deduction, T1 line 37 and line 20805, Schedule 15 Step 3 line 57 "Enter the FHSA
+contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous
+page). Enter this amount on line 20805 of your return. FHSA deduction for 2025": the amount the
+filer gives, or when none is given the most the form allows (the lesser of lines 56 and 51); a
+deduction from total income."""
 
 FHSA_UNUSED_CONTRIBUTIONS_CARRIED_FORWARD = AmountKind.declare(
     CATALOG, "fhsa_unused_contributions_carried_forward"

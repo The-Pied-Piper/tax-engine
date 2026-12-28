@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 48: "Line 46 minus line 47 =". Line 47 is "Your FHSA deduction from line 44", that artifact itself. The line prints no floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "48"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_lifetime_limit
+      less: ca/fhsa_deductions_for_2024_and_prior_years
+    produces:
+      output: ca/fhsa_lifetime_limit_less_deductions

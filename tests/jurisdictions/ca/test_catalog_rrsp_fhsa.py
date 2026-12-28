@@ -8,7 +8,6 @@ import pytest
 
 from tax_engine.domain.artifact import ArtifactKind, ArtifactRegistry
 from tax_engine.jurisdictions.ca.catalog import (
-    FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
     FHSA_FIRST_OPENED_IN_YEAR,
     FHSA_HOME_ADDRESS_SAME,
     FHSA_MAXIMUM_PARTICIPATION_PERIOD_ENDED,
@@ -88,20 +87,6 @@ def test_the_pension_adjustment_and_qualifying_withdrawals_are_non_negative_mone
 def test_the_fhsa_ticks_are_non_negative_int_counts() -> None:
     for kind in (FHSA_FIRST_OPENED_IN_YEAR, FHSA_HOME_ADDRESS_SAME):
         assert kind.value_type is int, kind.identifier
-        assert non_negative(kind) is True, kind.identifier
-
-
-# Schedule 15 line 44 is checked against line 42 by `core/at_most`: the checked amount is that
-# step's output, which lines 45 and 48 read in place of the input. It is registered with the inputs.
-def test_the_fhsa_checked_amounts_are_the_registered_non_negative_money(
-    registry: ArtifactRegistry,
-) -> None:
-    assert (
-        registry.kind("ca/fhsa_deductions_for_2024_and_prior_years_checked")
-        is FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED
-    )
-    for kind in (FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,):
-        assert kind.value_type is Decimal, kind.identifier
         assert non_negative(kind) is True, kind.identifier
 
 

@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 43: "Line 41 plus line 42 =". Line 41 is "Annual FHSA limit from line 40", that artifact itself.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "43"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_annual_limit
+        - ca/fhsa_annual_limits_for_2024_and_prior_years
+    produces:
+      output: ca/fhsa_total_annual_limits

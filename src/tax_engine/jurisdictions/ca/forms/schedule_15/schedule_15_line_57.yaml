@@ -1,0 +1,22 @@
+# Schedule 15 (5000-S15, 2025) line 57: "Enter the FHSA contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous page). Enter this amount on line 20805 of your return. FHSA deduction for 2025".
+# The amount is an input, as the form takes it (`ca/fhsa_contributions_deducted`), refused above what the form allows. The form allows no more than the contributions available (line 56, since line 58 is "Line 56 minus line 57", the unused contributions) and no more than line 51: the first capability, not a line of the form, is the lesser of the two. A request that leaves the input out takes as much as is allowed, the most common case, so the second capability (`rule compute`) is line 57 itself.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/lesser_of
+    title: "FHSA contributions available, up to the maximum deduction"
+    unit: ca/cad
+    consumes:
+      amounts: [ca/fhsa_contributions_available, ca/fhsa_maximum_deduction]
+    produces:
+      output: ca/fhsa_contributions_available_up_to_maximum
+  - name: ca/given_or_maximum
+    reference: "57"
+    unit: ca/cad
+    consumes:
+      given: ca/fhsa_contributions_deducted
+      maximum: ca/fhsa_contributions_available_up_to_maximum
+    blank:
+      given: compute
+    produces:
+      output: ca/fhsa_deduction
