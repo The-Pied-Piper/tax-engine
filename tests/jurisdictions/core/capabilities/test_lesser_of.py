@@ -4,7 +4,7 @@ Its slots: one consumed list slot `amounts` (a tuple of money kinds, at least on
 no lesser of nothing), one produced slot `output`, no parameter slots. The output is the minimum
 of the amounts' values, exact, with no rounding (it has no dataset); when two amounts are equal
 the first listed is produced, keeping its scale. It records one `LesserOfLine` holding each
-amount in the order it was wired.
+amount in the order it was wired (a blank left out under the `compute` rule is named apart).
 
 The `amounts` slot may be blank (`BLANK_ALLOWED`); the rules the manifest gives decide what a
 blank does there.
@@ -402,16 +402,16 @@ def test_a_rule_for_a_slot_that_is_not_consumed_is_refused() -> None:
         capability().with_blank_rules({"output": PASS_ON})
 
 
-def test_compute_leaves_a_blank_amount_out_so_the_other_decides() -> None:
+def test_under_a_compute_rule_a_blank_amount_is_left_out_and_the_other_decides() -> None:
     computing = capability().with_blank_rules({"amounts": COMPUTE})
 
     result = computing.run((blank_input(PART_ONE), Artifact(PART_TWO, D(7))))
 
     assert result.outputs == (Artifact(LESSER_AMOUNT, D(7)),)
-    assert result.trace == (LesserOfLine(LESSER_AMOUNT, ((PART_TWO, D(7)),), D(7)),)
+    assert result.trace == (LesserOfLine(LESSER_AMOUNT, ((PART_TWO, D(7)),), D(7), (PART_ONE,)),)
 
 
-def test_compute_with_every_amount_filled_is_the_plain_lesser() -> None:
+def test_under_a_compute_rule_filled_amounts_give_the_plain_lesser() -> None:
     computing = capability().with_blank_rules({"amounts": COMPUTE})
 
     result = computing.run((Artifact(PART_ONE, D(5)), Artifact(PART_TWO, D(7))))
@@ -419,8 +419,8 @@ def test_compute_with_every_amount_filled_is_the_plain_lesser() -> None:
     assert result.outputs == (Artifact(LESSER_AMOUNT, D(5)),)
 
 
-def test_compute_with_every_amount_blank_is_refused() -> None:
+def test_under_a_compute_rule_every_blank_amount_is_refused() -> None:
     computing = capability().with_blank_rules({"amounts": COMPUTE})
 
-    with pytest.raises(BlankValueError, match="every amount was left blank"):
+    with pytest.raises(BlankValueError, match="every amount was left blank.*part_one.*part_two"):
         computing.run((blank_input(PART_ONE), blank_input(PART_TWO)))

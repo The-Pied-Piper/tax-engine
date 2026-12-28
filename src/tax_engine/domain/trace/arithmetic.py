@@ -352,11 +352,15 @@ class CappedAmountLine(TraceLine):
 
 @dataclass(frozen=True)
 class LesserOfLine(TraceLine):
-    """The `result` produced as `output`: the least of `parts`, each a kind and its value."""
+    """The `result` produced as `output`: the least of `parts`, each a kind and its value.
+
+    `left_blank` lists the amounts left out of the comparison because they were blank.
+    """
 
     output: Money
     parts: tuple[tuple[Money, Decimal], ...]
     result: Decimal
+    left_blank: tuple[Money, ...] = ()
 
     @property
     def amount(self) -> Decimal:

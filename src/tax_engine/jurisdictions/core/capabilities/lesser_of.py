@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from decimal import Decimal
 from typing import Any, ClassVar
 
-from tax_engine.domain.artifact import Artifact, Money
+from tax_engine.domain.artifact import Artifact, ArtifactKind, Money
 from tax_engine.domain.capability import Capability, CapabilityResult, capability
 from tax_engine.domain.errors import BlankValueError, InvalidCapabilityError
 from tax_engine.domain.trace import LesserOfLine
@@ -46,11 +46,13 @@ class LesserOf(Capability):
         parts = tuple((kind, artifact.value) for kind, artifact in given if not artifact.is_blank)
         if not parts:
             raise BlankValueError(
-                f"{type(self).__name__}: every amount was left blank, so there is no lesser"
+                f"{type(self).__name__}: every amount was left blank "
+                f"({ArtifactKind.labels(self._amounts)}), so there is no lesser"
             )
+        left_blank = tuple(kind for kind, artifact in given if artifact.is_blank)
         # `min` keeps the first of equal values, so the first listed wins a tie.
         _kind, lesser = min(parts, key=lambda part: part[1])
         return CapabilityResult(
             outputs=(Artifact(self._output, lesser),),
-            trace=(LesserOfLine(self._output, parts, lesser),),
+            trace=(LesserOfLine(self._output, parts, lesser, left_blank),),
         )
