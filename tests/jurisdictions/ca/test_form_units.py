@@ -186,10 +186,10 @@ EXCEPTIONS: dict[str, str | None] = {
 }
 
 
-# Form T2222 and the northern residents marginal rate form are imported by no return yet (the
-# territory returns import them), so no manifest declares their figures; their own tests pin their
-# units.
-NOT_YET_IMPORTED = ("t2222", "take_home_marginal_rates_northern_residents")
+# Form T2222, the northern residents marginal rate form and Schedule 15 are imported by no return
+# yet (the territory returns and the T1 line 37 ticket import them), so no manifest declares their
+# figures; their own tests pin their units.
+NOT_YET_IMPORTED = ("t2222", "take_home_marginal_rates_northern_residents", "schedule_15")
 
 
 def declared() -> dict[str, str | None]:

@@ -1,0 +1,14 @@
+# Schedule 15 (FHSA Contributions, Transfers and Activities, form 5000-S15) 2025, Step 2 "Calculate your
+# annual FHSA limit for 2025", lines 1 to 40 (CRA 5000-S15-25E). Step 3 (lines 41 to 58) is built in its own
+# part files later; Step 1's tick box (line 68930) and Step 4 (lines 59, 68965) feed nothing the engine uses and
+# are not built. Each line's capability goes in a part of its own with the same `form.name`; the lines that
+# say "Amount from line N" (10, 24 to 26, 37, 38) are the artifact they name, not steps.
+# Export: the annual FHSA limit for 2025 (`ca/fhsa_annual_limit`), line 40 and, as line 41 prints it, the
+# figure Step 3 starts from.
+form:
+  name: ca/schedule_15
+  title: "Schedule 15: FHSA Contributions, Transfers and Activities"
+  required: true
+  exports:
+    - ca/fhsa_annual_limit
+capabilities: []

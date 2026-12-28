@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 11: "Line 9 plus line 10 =". Line 10 is "Amount from line 2", the checked line 2 itself, so no step of its own.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "11"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_contributions_in_2024_after_first_qualifying_withdrawal
+        - ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal_checked
+    produces:
+      output: ca/fhsa_contributions_after_first_qualifying_withdrawal

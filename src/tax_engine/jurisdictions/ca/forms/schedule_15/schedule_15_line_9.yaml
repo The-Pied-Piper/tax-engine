@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 9: "Line 7 minus line 8 =". The line prints no floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "9"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_contributions_in_2024
+      less: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal_checked
+    produces:
+      output: ca/fhsa_contributions_in_2024_after_first_qualifying_withdrawal

@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 2 and line 68940: "Total contributions made to your FHSAs in 2025 after your first qualifying withdrawal". The
+# contributions after the first qualifying withdrawal are part of line 1, so an amount above line 1 is refused, not
+# capped. Line 3 and line 11 ("Amount from line 10 is line 2") read the checked amount; the typed
+# figure is the input of schedule_15_inputs.yaml.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/at_most
+    reference: "2"
+    unit: ca/cad
+    consumes:
+      amount: ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal
+      bound: ca/fhsa_contributions_in_2025
+    produces:
+      output: ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal_checked

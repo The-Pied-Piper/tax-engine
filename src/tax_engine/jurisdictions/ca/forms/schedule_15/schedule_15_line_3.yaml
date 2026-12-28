@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 3: "Line 1 minus line 2 =". The contributions less those after the first qualifying withdrawal. The line prints no
+# floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "3"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_contributions_in_2025
+      less: ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal_checked
+    produces:
+      output: ca/fhsa_contributions_in_2025_before_first_qualifying_withdrawal

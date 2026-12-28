@@ -1,0 +1,127 @@
+# Schedule 15 (5000-S15, 2025) Step 2 inputs. Every figure is taken from the filer's 2025 T4FHSA slips or
+# 2025 FHSA participation room statement, so the engine cannot work it out and each is an input, taken as
+# the form takes it. A filer with no FHSA, or who does not give a figure, has none to report, so a request
+# that leaves one out is read as 0, not blank. Each is a dollars-and-cents box, so a figure with a fraction of
+# a cent is refused (`whole_cents`). The schedule's other starting figure, whether the maximum participation
+# period ended in a prior year ("If your maximum participation period (MPP) ended in a prior year, do not
+# complete this step"), is the last input: 1 for yes, 0 or left out for no.
+form:
+  name: ca/schedule_15
+inputs:
+  - name: ca/fhsa_contributions_in_2025
+    title: "Total contributions made to your FHSAs in 2025 (box 18 of your 2025 T4FHSA slips)"
+    reference: "1"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 1 and line 68935: Total contributions made to your FHSAs in 2025 (box 18 of your 2025 T4FHSA slips)'
+  - name: ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal
+    title: "Total contributions made to your FHSAs in 2025 after your first qualifying withdrawal"
+    reference: "2"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 2 and line 68940: Total contributions made to your FHSAs in 2025 after your first qualifying withdrawal'
+  - name: ca/fhsa_variable_b_amount
+    title: "Variable \"B\" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)"
+    reference: "4"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 4: Variable "B" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_designated_withdrawals_in_2025
+    title: "Total designated withdrawals from your FHSAs in 2025 (box 38 of your 2025 T4FHSA slips)"
+    reference: "6"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 6 and line 68945: Total designated withdrawals from your FHSAs in 2025 (box 38 of your 2025 T4FHSA slips)'
+  - name: ca/fhsa_contributions_in_2024
+    title: "Total contributions made to your FHSAs in 2024 (from your 2025 FHSA participation room statement)"
+    reference: "7"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 7: Total contributions made to your FHSAs in 2024 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal
+    title: "Contributions to your FHSAs in 2024 before your first qualifying withdrawal (from your 2025 FHSA participation room statement)"
+    reference: "8"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 8: Contributions to your FHSAs in 2024 before your first qualifying withdrawal (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_carryforward_for_2025
+    title: "Your FHSA carryforward for 2025 (from your 2025 FHSA participation room statement)"
+    reference: "15"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 15: Your FHSA carryforward for 2025 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_rrsp_transfers_in_2024_and_prior_years
+    title: "Total transfers from your RRSPs to your FHSAs in 2024 and prior years (from your 2025 FHSA participation room statement)"
+    reference: "17"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 17: Total transfers from your RRSPs to your FHSAs in 2024 and prior years (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_rrsp_transfers_in_2025
+    title: "Total transfers from your RRSPs to your FHSAs in 2025 (boxes 32 and 34 of your 2025 T4FHSA slips)"
+    reference: "18"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 18 and line 68950: Total transfers from your RRSPs to your FHSAs in 2025 (boxes 32 and 34 of your 2025 T4FHSA slips)'
+  - name: ca/fhsa_designated_transfers_in_2024_and_prior_years
+    title: "Total designated transfers from your FHSAs to your RRSPs or RRIFs in 2024 and prior years (from your 2025 FHSA participation room statement)"
+    reference: "20"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 20: Total designated transfers from your FHSAs to your RRSPs or RRIFs in 2024 and prior years (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_designated_transfers_in_2025
+    title: "Total designated transfers from your FHSAs to your RRSPs or RRIFs in 2025 (box 36 of your 2025 T4FHSA slips)"
+    reference: "21"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 21 and line 68955: Total designated transfers from your FHSAs to your RRSPs or RRIFs in 2025 (box 36 of your 2025 T4FHSA slips)'
+  - name: ca/fhsa_variable_h_amount
+    title: "Variable \"H\" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)"
+    reference: "28"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 28: Variable "H" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_carryforward_for_2024
+    title: "Your FHSA carryforward for 2024 (from your 2024 FHSA participation room statement)"
+    reference: "31"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 31: Your FHSA carryforward for 2024 (from your 2024 FHSA participation room statement)'
+  - name: ca/fhsa_variable_f_amount
+    title: "Variable \"F\" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)"
+    reference: "34"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 34: Variable "F" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_maximum_participation_period_ended
+    title: "Maximum participation period of your FHSAs ended in a prior year"
+    required: false
+    default: "0"
+    basis: 'Step 2: If your maximum participation period (MPP) ended in a prior year, do not complete this step. Your 2025 annual FHSA limit is "0".'

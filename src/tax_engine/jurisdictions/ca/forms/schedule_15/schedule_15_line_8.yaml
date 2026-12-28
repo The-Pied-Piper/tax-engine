@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 8: "Contributions to your FHSAs in 2024 before your first qualifying withdrawal (from your 2025 FHSA participation
+# room statement)". They are part of line 7, so an amount above line 7 is refused, not capped. Line 9 reads the
+# checked amount.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/at_most
+    reference: "8"
+    unit: ca/cad
+    consumes:
+      amount: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal
+      bound: ca/fhsa_contributions_in_2024
+    produces:
+      output: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal_checked

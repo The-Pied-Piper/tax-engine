@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 13: "Line 5 minus line 12 (if negative, enter "0") =".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "13"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_contributions_plus_variable_b_amount
+      less: ca/fhsa_excess_designated_withdrawals
+    produces:
+      output: ca/fhsa_contributions_limit
