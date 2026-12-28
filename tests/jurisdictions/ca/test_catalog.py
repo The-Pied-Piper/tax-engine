@@ -82,6 +82,7 @@ from tax_engine.jurisdictions.ca.catalog import (
     FHSA_ANNUAL_LIMITS_LESS_DEDUCTIONS,
     FHSA_CONTRIBUTIONS_AFTER_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_AVAILABLE,
+    FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM,
     FHSA_CONTRIBUTIONS_IN_2024_AFTER_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL,
     FHSA_CONTRIBUTIONS_LIMIT,
@@ -315,8 +316,8 @@ def test_the_net_income_before_adjustments_is_signed(registry: ArtifactRegistry)
 
 
 def test_the_schedule_15_lines_that_print_no_floor_are_signed(registry: ArtifactRegistry) -> None:
-    # Schedule 15 (FHSA) Steps 2 and 3: lines 3, 5, 9, 11, 23, 27, 36, 45, 48, 51, 54, 56 and 58
-    # subtract (or add a line that subtracts, or take the lesser of such a line) with no "(if
+    # Schedule 15 (FHSA) Steps 2 and 3: lines 3, 5, 9, 11, 23, 27, 36, 45, 48, 51, 54, 56, 57
+    # (before its floor) and 58 subtract (or add a line that subtracts, or take the lesser of such a line) with no "(if
     # negative, enter "0")".
     for kind in (
         FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL,
@@ -331,6 +332,7 @@ def test_the_schedule_15_lines_that_print_no_floor_are_signed(registry: Artifact
         FHSA_MAXIMUM_DEDUCTION,
         FHSA_UNUSED_CONTRIBUTIONS_PLUS_CONTRIBUTIONS,
         FHSA_CONTRIBUTIONS_AVAILABLE,
+        FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM,
         FHSA_UNUSED_CONTRIBUTIONS_CARRIED_FORWARD,
     ):
         assert non_negative(kind) is False, kind.identifier

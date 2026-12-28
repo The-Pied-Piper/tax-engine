@@ -135,7 +135,7 @@ inputs:
     required: false
     default: "0"
     whole_cents: true
-    basis: 'Line 44: Your total FHSA deductions for 2024 and prior years'
+    basis: 'Line 44: Your total FHSA deductions for 2024 and prior years (from your 2025 FHSA participation room statement)'
   - name: ca/fhsa_unused_contributions_brought_forward
     title: "Your unused FHSA contributions available to deduct in future years (from your FHSA participation room statement)"
     reference: "52"

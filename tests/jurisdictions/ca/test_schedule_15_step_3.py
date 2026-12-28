@@ -34,6 +34,16 @@ CASES: list[tuple[int, dict[str, str], str]] = [
     ),
     # Withdrawals of 5,000 with nothing contributed: line 56 is negative, so the deduction is 0.
     (2025, {"designated_withdrawals_in_2025": "5000"}, "0.00"),
+    # 50,000 of earlier deductions against 4,000 of earlier limits: line 51 is negative, so 0.
+    (
+        2025,
+        {
+            "contributions_in_2025": "8000",
+            "annual_limits_for_2024_and_prior_years": "4000",
+            "deductions_for_2024_and_prior_years": "50000",
+        },
+        "0.00",
+    ),
     # A 3,000 transfer from an RRSP: line 50 is 40,000 less 3,000, but line 45 is 5,000, so the
     # 8,000 contributed is held to line 51 of 5,000.
     (2025, {"contributions_in_2025": "8000", "rrsp_transfers_in_2025": "3000"}, "5000.00"),
@@ -55,6 +65,7 @@ IDS = [
     "none",
     "lifetime-exhausted",
     "withdrawals-exceed",
+    "negative-maximum",
     "rrsp-transfer",
     "unused-brought-forward",
 ]
