@@ -1,0 +1,12 @@
+# Schedule 15 (5000-S15, 2025) line 57: "Enter the FHSA contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous page). Enter this amount on line 20805 of your return. FHSA deduction for 2025".
+# The form leaves the amount to the filer; with no separate question for it (Umar, 28 Dec 2026) it is the contributions available on line 56, up to the maximum on line 51: the lesser of the two.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/lesser_of
+    reference: "57"
+    unit: ca/cad
+    consumes:
+      amounts: [ca/fhsa_contributions_available, ca/fhsa_maximum_deduction]
+    produces:
+      output: ca/fhsa_deduction

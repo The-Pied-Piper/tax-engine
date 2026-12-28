@@ -1,4 +1,4 @@
-# Schedule 15 (5000-S15, 2025) Step 2 inputs. Every figure is taken from the filer's 2025 T4FHSA slips or
+# Schedule 15 (5000-S15, 2025) Step 2 and Step 3 inputs. Every figure is taken from the filer's 2025 T4FHSA slips or
 # 2025 FHSA participation room statement, so the engine cannot work it out and each is an input, taken as
 # the form takes it. A filer with no FHSA, or who does not give a figure, has none to report, so a request
 # that leaves one out is read as 0, not blank. Each is a dollars-and-cents box, so a figure with a fraction of
@@ -120,6 +120,30 @@ inputs:
     default: "0"
     whole_cents: true
     basis: 'Line 34: Variable "F" amount of your annual FHSA limit for 2024 (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_annual_limits_for_2024_and_prior_years
+    title: "Your total annual FHSA limits for the prior year and earlier (from your FHSA participation room statement)"
+    reference: "42"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 42: Your total annual FHSA limits for 2024 and prior years (from your 2025 FHSA participation room statement)'
+  - name: ca/fhsa_deductions_for_2024_and_prior_years
+    title: "Your total FHSA deductions for the prior year and earlier (from your FHSA participation room statement)"
+    reference: "44"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 44: Your total FHSA deductions for 2024 and prior years'
+  - name: ca/fhsa_unused_contributions_brought_forward
+    title: "Your unused FHSA contributions available to deduct in future years (from your FHSA participation room statement)"
+    reference: "52"
+    unit: ca/cad
+    required: false
+    default: "0"
+    whole_cents: true
+    basis: 'Line 52: Your unused FHSA contributions available to deduct in future years (from your 2025 FHSA participation room statement)'
   - name: ca/fhsa_maximum_participation_period_ended
     title: "Maximum participation period of your FHSAs ended in a prior year"
     required: false

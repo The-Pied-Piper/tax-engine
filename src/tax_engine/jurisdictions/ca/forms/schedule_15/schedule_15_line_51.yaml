@@ -1,0 +1,11 @@
+# Schedule 15 (5000-S15, 2025) line 51: "Enter whichever is less: amount from line 45 or line 50. Maximum FHSA deduction available for 2025".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/lesser_of
+    reference: "51"
+    unit: ca/cad
+    consumes:
+      amounts: [ca/fhsa_annual_limits_less_deductions, ca/fhsa_lifetime_limit_less_deductions_and_transfers]
+    produces:
+      output: ca/fhsa_maximum_deduction

@@ -1,0 +1,12 @@
+# Schedule 15 (5000-S15, 2025) line 46: "Lifetime FHSA limit 40,000.00". The printed amount is a dataset figure (`ca/fhsa_lifetime_limit`) taken as printed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/credit_amount
+    title: "Lifetime FHSA limit"
+    reference: "46"
+    unit: ca/cad
+    params:
+      amount: ca/fhsa_lifetime_limit
+    produces:
+      output: ca/fhsa_lifetime_limit

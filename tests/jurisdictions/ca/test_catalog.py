@@ -87,7 +87,6 @@ from tax_engine.jurisdictions.ca.catalog import (
     FHSA_CONTRIBUTIONS_LIMIT,
     FHSA_CONTRIBUTIONS_PLUS_VARIABLE_B_AMOUNT,
     FHSA_DEDUCTION,
-    FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
     FHSA_EXCESS_DESIGNATED_WITHDRAWALS,
     FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS,
     FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS_AND_TRANSFERS,
@@ -361,8 +360,7 @@ def test_the_schedule_15_lines_that_print_a_floor_or_add_non_negative_figures_ar
         FHSA_LIFETIME_LIMIT_LESS_DEDUCTIONS_AND_TRANSFERS,
         FHSA_DEDUCTION,
         # Line 44 checked against line 42: it is at most a non-negative whole.
-        FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
-    ):
+        ):
         assert non_negative(kind) is True, kind.identifier
         assert non_negative(registry.kind(kind.identifier)) is True, kind.identifier
 

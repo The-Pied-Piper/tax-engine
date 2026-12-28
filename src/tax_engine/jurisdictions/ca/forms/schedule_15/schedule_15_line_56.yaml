@@ -1,0 +1,14 @@
+# Schedule 15 (5000-S15, 2025) line 56: "Line 54 minus line 55 =". Line 55 is "Amount from line 12 of page 2", the artifact of line 12 itself. The line prints no floor, so the result is signed.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract
+    reference: "56"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_unused_contributions_plus_contributions
+      less: ca/fhsa_excess_designated_withdrawals
+    produces:
+      output: ca/fhsa_contributions_available
