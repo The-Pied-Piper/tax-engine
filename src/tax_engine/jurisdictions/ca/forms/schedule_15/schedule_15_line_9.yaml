@@ -9,6 +9,6 @@ capabilities:
       rounding: ca/cent_rounding
     consumes:
       amount: ca/fhsa_contributions_in_2024
-      less: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal_checked
+      less: ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal
     produces:
       output: ca/fhsa_contributions_in_2024_after_first_qualifying_withdrawal

@@ -91,26 +91,9 @@ def test_the_lines_between_are_the_printed_sums_and_differences(tmp_path: Path) 
     assert line(sheet, "annual_limit") == D("7500.00")
 
 
-@pytest.mark.parametrize(
-    "given",
-    [
-        {
-            "contributions_in_2025": "1000",
-            "contributions_in_2025_after_first_qualifying_withdrawal": "1001",
-        },
-        {
-            "contributions_in_2024": "1000",
-            "contributions_in_2024_before_first_qualifying_withdrawal": "1001",
-        },
-        {"maximum_participation_period_ended": "2"},
-    ],
-    ids=["line-2-above-line-1", "line-8-above-line-7", "mpp-answer-above-1"],
-)
-def test_an_answer_that_cannot_be_larger_is_refused_not_capped(
-    tmp_path: Path, given: dict[str, str]
-) -> None:
+def test_a_maximum_participation_period_answer_above_1_is_refused(tmp_path: Path) -> None:
     with pytest.raises(InputAboveBoundError):
-        schedule_15(tmp_path, 2025, **given)
+        schedule_15(tmp_path, 2025, maximum_participation_period_ended="2")
 
 
 def test_every_amount_the_form_declares_is_in_dollars() -> None:

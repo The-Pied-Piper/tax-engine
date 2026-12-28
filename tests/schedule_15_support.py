@@ -1,6 +1,6 @@
 """Test support: an engine composed of the federal form Schedule 15 alone.
 
-No province manifest imports `ca/schedule_15` yet (the T1 line 37 ticket does), so a test of the
+No province manifest imports `ca/schedule_15` yet (a later return does), so a test of the
 form composes its own manifest: a test-only header that imports `ca/schedule_15`. The header is
 written to a temporary folder that stands in for the Ontario package's manifests, as the T2222
 tests do; every other root, and every dataset, is the real one.

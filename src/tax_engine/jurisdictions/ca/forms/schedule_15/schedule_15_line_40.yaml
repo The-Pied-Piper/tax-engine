@@ -1,7 +1,7 @@
 # Schedule 15 (5000-S15, 2025) line 40: "Enter whichever is less: amount from line 13 of the previous page or line 39. Annual FHSA limit for 2025".
 # The lesser of line 13 and line 39. When the maximum participation period ended in a prior year the schedule says "do not complete
-# this step ... Enter "0" on line 40": the three steps of schedule_15_line_40_maximum_participation_period.yaml choose
-# between this amount and the printed 0.
+# this step ... Enter "0" on line 40": the last three capabilities of this form's line 40 (the part for the maximum
+# participation period) choose between this amount and the printed 0.
 form:
   name: ca/schedule_15
 capabilities:
