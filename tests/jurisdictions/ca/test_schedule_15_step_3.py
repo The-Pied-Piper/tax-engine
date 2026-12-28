@@ -109,7 +109,7 @@ def test_a_deduction_above_line_51_is_refused(tmp_path: Path) -> None:
 
 
 def test_a_deduction_above_the_contributions_available_is_refused(tmp_path: Path) -> None:
-    # Line 56 is 3,000 while line 51 is 12,000 (4,000 of earlier room is unused).
+    # Line 56 is 3,000 while line 51 is 7,000 (the 4,000 of earlier room is still available).
     with pytest.raises(InputAboveBoundError):
         schedule_15(
             tmp_path,

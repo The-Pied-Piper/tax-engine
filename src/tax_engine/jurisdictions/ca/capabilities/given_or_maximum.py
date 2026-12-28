@@ -59,7 +59,8 @@ class GivenOrMaximum(Capability):
                 f"{self._maximum.identifier} {maximum}"
             )
         return CapabilityResult(
-            outputs=(Artifact(self._output, given.value),),
+            # Adding 0 turns a given "-0" into 0, as the repo never produces a negative zero.
+            outputs=(Artifact(self._output, given.value + Decimal(0)),),
             trace=(
                 AtMostLine(
                     output=self._output,

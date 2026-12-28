@@ -59,6 +59,17 @@ def test_a_given_figure_at_most_the_maximum_is_the_output_unchanged(given: str) 
     assert result.trace == (AtMostLine(OUTPUT, GIVEN, D(given), MAXIMUM, D("8000")),)
 
 
+def test_a_given_negative_zero_is_produced_as_zero() -> None:
+    (output,) = GivenOrMaximum(GIVEN, MAXIMUM, OUTPUT).compute(pair("-0", "8000")).outputs
+
+    assert output.value.is_signed() is False
+
+
+def test_a_given_zero_above_a_negative_maximum_is_refused() -> None:
+    with pytest.raises(InputAboveBoundError):
+        GivenOrMaximum(GIVEN, MAXIMUM, OUTPUT).compute(pair("0", "-1"))
+
+
 def test_a_given_figure_above_the_maximum_is_refused() -> None:
     with pytest.raises(InputAboveBoundError):
         GivenOrMaximum(GIVEN, MAXIMUM, OUTPUT).compute(pair("8000.01", "8000"))
