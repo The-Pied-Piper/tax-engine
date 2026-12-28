@@ -24,7 +24,6 @@ from tax_engine.domain.artifact import Artifact, ArtifactKind
 from tax_engine.domain.blank import BLANK, COMPUTE, PASS_ON
 from tax_engine.domain.errors import (
     BlankNotAllowedError,
-    BlankValueError,
     InvalidCapabilityError,
     MissingArtifactError,
 )
@@ -422,5 +421,7 @@ def test_under_a_compute_rule_filled_amounts_give_the_plain_lesser() -> None:
 def test_under_a_compute_rule_every_blank_amount_is_refused() -> None:
     computing = capability().with_blank_rules({"amounts": COMPUTE})
 
-    with pytest.raises(BlankValueError, match="every amount was left blank.*part_one.*part_two"):
+    with pytest.raises(
+        BlankNotAllowedError, match="every amount was left blank.*part_one.*part_two"
+    ):
         computing.run((blank_input(PART_ONE), blank_input(PART_TWO)))
