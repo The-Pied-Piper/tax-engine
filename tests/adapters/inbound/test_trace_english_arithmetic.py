@@ -124,6 +124,12 @@ def test_the_lesser_of_two_and_the_least_of_more() -> None:
     assert render(three) == "Least of wages (10.00), bonus (4.50) and extra (7.00) gives 4.50."
 
 
+def test_the_least_of_figures_names_a_blank_left_out() -> None:
+    line = LesserOfLine(OUT, ((WAGES, D("10")),), D("10"), (BONUS,))
+
+    assert render(line) == "Wages (10.00) gives 10.00 (bonus left blank, not compared)."
+
+
 def test_the_rate_of_the_least_of_figures() -> None:
     parts = ((WAGES, D("10"), D("1")), (BONUS, D("4.5"), D("0.0164")))
     line = LesserOfRateLine(OUT, parts, D("0.0164"))
