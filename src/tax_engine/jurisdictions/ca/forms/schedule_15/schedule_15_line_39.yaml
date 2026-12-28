@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 39: "Line 37 minus line 38 (if negative, enter "0") =". Lines 37 and 38 are "Amount from line 16 of the previous page" and
+# "Amount from line 36", those artifacts themselves.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/subtract_not_below_zero
+    reference: "39"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      amount: ca/fhsa_annual_amount_with_carryforward
+      less: ca/fhsa_net_transfer_amount_after_prior_years
+    produces:
+      output: ca/fhsa_annual_amount_after_transfers

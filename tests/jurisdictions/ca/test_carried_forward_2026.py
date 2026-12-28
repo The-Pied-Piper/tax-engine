@@ -1,4 +1,4 @@
-"""The twenty-seven 2026 datasets carried forward unchanged from 2025 (structure or a rule, not an
+"""The thirty 2026 datasets carried forward unchanged from 2025 (structure or a rule, not an
 indexed dollar amount): each equals its 2025 file apart from the year, and its 2026 file opens
 with the provisional and derivation header lines.
 """
@@ -61,6 +61,9 @@ FAMILIES: list[tuple[str, ParameterKind[Any]]] = [
     ("ca/medical_supplement_rate", RATE),
     ("ca/medical_supplement_reduction_rate", RATE),
     ("ca/medical_supplement_conditions", CONDITIONS),
+    ("ca/fhsa_annual_amount", CREDIT),
+    ("ca/fhsa_lifetime_limit", CREDIT),
+    ("ca/fhsa_annual_limit_after_maximum_participation_period", CREDIT),
 ]
 
 

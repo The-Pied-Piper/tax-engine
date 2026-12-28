@@ -1,0 +1,13 @@
+# Schedule 15 (5000-S15, 2025) line 14: "8,000.00". The printed amount is a dataset figure (`ca/fhsa_annual_amount`) taken as printed, claimed whole through
+# core/credit_amount. Line 30 prints the same figure.
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/credit_amount
+    title: "Annual FHSA amount"
+    reference: "14"
+    unit: ca/cad
+    params:
+      amount: ca/fhsa_annual_amount
+    produces:
+      output: ca/fhsa_annual_amount

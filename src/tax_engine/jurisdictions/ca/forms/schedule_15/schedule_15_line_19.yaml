@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 19: "Line 17 plus line 18 =".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "19"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_rrsp_transfers_in_2024_and_prior_years
+        - ca/fhsa_rrsp_transfers_in_2025
+    produces:
+      output: ca/fhsa_total_rrsp_transfers

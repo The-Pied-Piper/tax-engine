@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 35: "Line 33 plus line 34 =".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "35"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_transfer_amount_at_most_limit
+        - ca/fhsa_variable_f_amount
+    produces:
+      output: ca/fhsa_transfer_amount_plus_variable_f_amount

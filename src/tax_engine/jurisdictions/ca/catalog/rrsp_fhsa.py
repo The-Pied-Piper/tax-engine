@@ -103,18 +103,6 @@ FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL = AmountKind.declar
 Schedule 15 Step 2 line 2 and line 68940: a starting amount; line 10 "Amount from line 2" is
 this same artifact."""
 
-FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL_CHECKED = AmountKind.declare(
-    CATALOG,
-    "fhsa_contributions_in_2025_after_first_qualifying_withdrawal_checked",
-    non_negative=True,
-)
-"""Total contributions made to your FHSAs in 2025 after your first qualifying withdrawal, checked,
-Schedule 15 line 2 "Total contributions made to your FHSAs in 2025 after your first qualifying
-withdrawal": the amount of `ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal` after
-the check that it is not more than line 1, `ca/fhsa_contributions_in_2025` (`core/at_most`). It is
-the part of line 1 made after the first qualifying withdrawal, so a larger amount is refused, not
-capped. Line 3 and line 11 read this amount."""
-
 FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL = AmountKind.declare(
     CATALOG, "fhsa_contributions_in_2025_before_first_qualifying_withdrawal"
 )
@@ -149,18 +137,6 @@ FHSA_CONTRIBUTIONS_IN_2024_BEFORE_FIRST_QUALIFYING_WITHDRAWAL = AmountKind.decla
 )
 """Contributions to your FHSAs in 2024 before your first qualifying withdrawal, Schedule 15 Step
 2 line 8 (from your 2025 FHSA participation room statement): a starting amount."""
-
-FHSA_CONTRIBUTIONS_IN_2024_BEFORE_FIRST_QUALIFYING_WITHDRAWAL_CHECKED = AmountKind.declare(
-    CATALOG,
-    "fhsa_contributions_in_2024_before_first_qualifying_withdrawal_checked",
-    non_negative=True,
-)
-"""Contributions to your FHSAs in 2024 before your first qualifying withdrawal, checked, Schedule
-15 line 8 "Contributions to your FHSAs in 2024 before your first qualifying withdrawal": the amount
-of `ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal` after the check that it is not
-more than line 7, `ca/fhsa_contributions_in_2024` (`core/at_most`). It is the part of line 7 made
-before the first qualifying withdrawal, so a larger amount is refused, not capped. Line 9 reads this
-amount."""
 
 FHSA_CONTRIBUTIONS_IN_2024_AFTER_FIRST_QUALIFYING_WITHDRAWAL = AmountKind.declare(
     CATALOG, "fhsa_contributions_in_2024_after_first_qualifying_withdrawal"

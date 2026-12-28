@@ -1,0 +1,15 @@
+# Schedule 15 (5000-S15, 2025) line 5: "Line 3 plus line 4 =".
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/sum
+    reference: "5"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/fhsa_contributions_in_2025_before_first_qualifying_withdrawal
+        - ca/fhsa_variable_b_amount
+    produces:
+      output: ca/fhsa_contributions_plus_variable_b_amount

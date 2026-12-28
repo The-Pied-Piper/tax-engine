@@ -1,0 +1,11 @@
+# Schedule 15 (5000-S15, 2025) line 33: "Enter whichever is less: amount from line 29 or line 32."
+form:
+  name: ca/schedule_15
+capabilities:
+  - name: core/lesser_of
+    reference: "33"
+    unit: ca/cad
+    consumes:
+      amounts: [ca/fhsa_net_transfer_amount_less_variable_h_amount, ca/fhsa_annual_amount_for_2024_with_carryforward]
+    produces:
+      output: ca/fhsa_transfer_amount_at_most_limit

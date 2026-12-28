@@ -8,9 +8,6 @@ import pytest
 
 from tax_engine.domain.artifact import ArtifactKind, ArtifactRegistry
 from tax_engine.jurisdictions.ca.catalog import (
-    FHSA_CONTRIBUTIONS_IN_2024_BEFORE_FIRST_QUALIFYING_WITHDRAWAL_CHECKED,
-    FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL,
-    FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL_CHECKED,
     FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
     FHSA_FIRST_OPENED_IN_YEAR,
     FHSA_HOME_ADDRESS_SAME,
@@ -68,36 +65,18 @@ def test_the_fhsa_ticks_are_non_negative_int_counts() -> None:
         assert non_negative(kind) is True, kind.identifier
 
 
-# Schedule 15 line 2 is checked against line 1, line 8 against line 7 and line 44 against line 42,
-# each by `core/at_most`: the checked amount is that step's output, which line 3, line 9, and
-# lines 45 and 48 read in place of the input. The checked amounts are registered beside the inputs.
+# Schedule 15 line 44 is checked against line 42 by `core/at_most`: the checked amount is that
+# step's output, which lines 45 and 48 read in place of the input. It is registered with the inputs.
 def test_the_fhsa_checked_amounts_are_the_registered_non_negative_money(
     registry: ArtifactRegistry,
 ) -> None:
     assert (
-        registry.kind("ca/fhsa_contributions_in_2025_after_first_qualifying_withdrawal_checked")
-        is FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL_CHECKED
-    )
-    assert (
-        registry.kind("ca/fhsa_contributions_in_2024_before_first_qualifying_withdrawal_checked")
-        is FHSA_CONTRIBUTIONS_IN_2024_BEFORE_FIRST_QUALIFYING_WITHDRAWAL_CHECKED
-    )
-    assert (
         registry.kind("ca/fhsa_deductions_for_2024_and_prior_years_checked")
         is FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED
     )
-    for kind in (
-        FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL_CHECKED,
-        FHSA_CONTRIBUTIONS_IN_2024_BEFORE_FIRST_QUALIFYING_WITHDRAWAL_CHECKED,
-        FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,
-    ):
+    for kind in (FHSA_DEDUCTIONS_FOR_2024_AND_PRIOR_YEARS_CHECKED,):
         assert kind.value_type is Decimal, kind.identifier
         assert non_negative(kind) is True, kind.identifier
-    # The checked amounts are not the inputs they check.
-    assert (
-        FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL_CHECKED
-        is not FHSA_CONTRIBUTIONS_IN_2025_AFTER_FIRST_QUALIFYING_WITHDRAWAL
-    )
 
 
 YES_OR_NO_CHECKED = (
