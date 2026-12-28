@@ -317,8 +317,8 @@ def test_the_net_income_before_adjustments_is_signed(registry: ArtifactRegistry)
 
 def test_the_schedule_15_lines_that_print_no_floor_are_signed(registry: ArtifactRegistry) -> None:
     # Schedule 15 (FHSA) Steps 2 and 3: lines 3, 5, 9, 11, 23, 27, 36, 45, 48, 51, 54, 56, 57
-    # (before its floor) and 58 subtract (or add a line that subtracts, or take the lesser of such a line) with no "(if
-    # negative, enter "0")".
+    # (before its floor) and 58 subtract (or add a line that subtracts, or take the lesser of such
+    # a line) with no "(if negative, enter "0")".
     for kind in (
         FHSA_CONTRIBUTIONS_IN_2025_BEFORE_FIRST_QUALIFYING_WITHDRAWAL,
         FHSA_CONTRIBUTIONS_PLUS_VARIABLE_B_AMOUNT,
