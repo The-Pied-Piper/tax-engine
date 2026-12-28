@@ -385,11 +385,18 @@ FHSA_CONTRIBUTIONS_AVAILABLE = AmountKind.declare(CATALOG, "fhsa_contributions_a
 line 54 less line 55 "Amount from line 12 of page 2", the same artifact as line 12. The line prints
 no floor, so the kind is signed."""
 
+FHSA_CONTRIBUTIONS_AVAILABLE_UP_TO_MAXIMUM = AmountKind.declare(
+    CATALOG, "fhsa_contributions_available_up_to_maximum"
+)
+"""FHSA contributions available, up to the maximum deduction: the lesser of line 56 and line 51,
+which line 57 takes not below zero. Signed, as both are."""
+
 FHSA_DEDUCTION = AmountKind.declare(CATALOG, "fhsa_deduction", non_negative=True)
 """FHSA deduction, T1 line 37 and line 20805, Schedule 15 Step 3 line 57 "Enter the FHSA
 contributions you are deducting for 2025 (cannot be more than the amount on line 51 of the previous
 page). Enter this amount on line 20805 of your return. FHSA deduction for 2025": the lesser of the
-contributions available on line 56 and the maximum on line 51, a deduction from total income."""
+contributions available on line 56 and the maximum on line 51, not below zero, a deduction from
+total income."""
 
 FHSA_UNUSED_CONTRIBUTIONS_CARRIED_FORWARD = AmountKind.declare(
     CATALOG, "fhsa_unused_contributions_carried_forward"
