@@ -2,8 +2,7 @@
 # (5005-R page 4). The figure is Schedule 15 line 57, which the shared form exports as a record list of
 # one amount (`ca/schedule_15.fhsa_deduction`), so the step is one core/record_total over it, as the
 # federal T1's line 20805 is. Schedule 15 reads every one of its own figures as 0 when blank, so a
-# filer with no FHSA figures has 0 here. Line 23300 adds it in form line order, and TP-1 line 215
-# reads it.
+# filer with no FHSA figures has 0 here. Line 23300 adds it in form line order.
 form:
   name: ca-qc/t1_taxable_income
 capabilities:

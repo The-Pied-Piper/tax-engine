@@ -2056,10 +2056,16 @@ TP1_NET_INCOME_RRSP_TRANSFERS_LINE_15 = AmountKind.declare(
 )
 """Schedule 7 line 15, the transfers, as TP-1 line 214 takes them off line 20800."""
 
+TP1_NET_INCOME_TRANSFERS_IN_LINE_20800 = AmountKind.declare(
+    CATALOG, "tp1_net_income_transfers_in_line_20800"
+)
+"""The transfers that line 20800 includes, as TP-1 line 214 takes them off: the lesser of Schedule 7
+line 15 and line 20."""
+
 TP1_LINE_215 = AmountKind.declare(CATALOG, "tp1_line_215")
 """TP-1 line 215, FHSA deduction, one of the lines that line 254 adds ("Add lines 201 through 207,
-214 through 231, and 234 through 252"): Schedule 15 line 57 (line 20805 of the federal
-return) (`tp1_net_income_line_215.yaml`)."""
+214 through 231, and 234 through 252"): Schedule 15 line 57, which is line 20805 of the federal
+return (`tp1_net_income_line_215.yaml`)."""
 
 TP1_LINE_225 = AmountKind.declare(CATALOG, "tp1_line_225", non_negative=True)
 """TP-1 line 225, one of the lines that line 254 adds ("Add lines 201 through 207, 214 through 231,
