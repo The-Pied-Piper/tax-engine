@@ -67,6 +67,29 @@ def _with_schedule_5(header: str, form: str, parts: tuple[str, ...]) -> tuple[st
     return header, (*parts, *(part for part in needed if part not in parts))
 
 
+# The parts that read Schedule 7 or Schedule 15 (T1 lines 20800 and 20805 and the TP-1 lines 214
+# and 215 that equal them), and the shared form each needs, imported as the Quebec manifest has it.
+FEDERAL_SCHEDULE_READERS = {
+    "t1_taxable_income_line_20800.yaml": "ca/schedule_7",
+    "tp1_net_income_line_214.yaml": "ca/schedule_7",
+    "t1_taxable_income_line_20805.yaml": "ca/schedule_15",
+    "tp1_net_income_line_215.yaml": "ca/schedule_15",
+}
+
+
+def _with_schedules(header: str, parts: tuple[str, ...]) -> str:
+    """The header with the real import of each shared schedule that a composed part reads."""
+    from tests.jurisdictions.ca_qc.support import real_import
+
+    for form in dict.fromkeys(
+        FEDERAL_SCHEDULE_READERS[part] for part in parts if part in FEDERAL_SCHEDULE_READERS
+    ):
+        if form not in header:
+            entry = real_import(form)
+            header = header + entry if "imports:" in header else header + "imports:\n" + entry
+    return header
+
+
 SPOUSE_LINE_275_READERS = (
     "schedule_b_line_12.yaml",
     "tp1_schedule_k_line_37.yaml",
@@ -139,6 +162,7 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
             or "schedule_6_line_7_column_2.yaml" in parts
         ):
             header, parts = _with_schedule_5(header, form, parts)
+        header = _with_schedules(header, parts)
         extra_forms: tuple[str, ...] = ()
         if any(part in SPOUSE_LINE_275_READERS for part in parts):
             extra_forms, parts = _with_spouse_line_275(form, parts)

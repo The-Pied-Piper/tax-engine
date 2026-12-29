@@ -1,0 +1,16 @@
+# 5005-R (2025) line 36 and line 20800: "RRSP deduction (complete Schedule 7 and attach receipts)"
+# (5005-R page 4). The figure is Schedule 7 line 20, which the shared form exports as a record list of
+# one amount (`ca/schedule_7.rrsp_deduction`), so the step is one core/record_total over it, as the
+# federal T1's line 20800 is. Schedule 7 reads every one of its own figures as 0 when blank, so a filer
+# with no RRSP figures has 0 here. Line 23300 adds it in form line order, and TP-1 line 214 reads it.
+form:
+  name: ca-qc/t1_taxable_income
+capabilities:
+  - name: core/record_total
+    title: "RRSP deduction"
+    reference: "20800"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_7.rrsp_deduction
+    produces:
+      output: ca/rrsp_deduction_line_20800

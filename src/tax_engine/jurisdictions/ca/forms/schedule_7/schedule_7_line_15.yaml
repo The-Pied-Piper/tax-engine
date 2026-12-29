@@ -1,0 +1,20 @@
+# Schedule 7 (5000-S7, 2025) line 15: "Transfers (Note 1)", the amount the filer keys in from line 24640
+# of the return. The figure is the optional input, which this step reads as 0 when blank, so a form that
+# prints the line again (Quebec's TP-1 line 214 takes it off line 20800) reads a figure and never a
+# blank. Lines 16 and 19 read the input and apply their own blank rule.
+form:
+  name: ca/schedule_7
+capabilities:
+  - name: core/sum
+    title: "Transfers"
+    reference: "15"
+    unit: ca/cad
+    params:
+      rounding: ca/cent_rounding
+    consumes:
+      parts:
+        - ca/rrsp_transfers
+    blank:
+      ca/rrsp_transfers: "0"
+    produces:
+      output: ca/rrsp_transfers_line_15

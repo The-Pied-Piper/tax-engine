@@ -88,8 +88,6 @@ TITLES = {
     "ca-qc/tp1_line_164": ("Net business income"),
     "ca-qc/tp1_line_205": ("Registered pension plan (RPP) deduction, RL-1 slip, box D"),
     "ca-qc/tp1_line_207": ("Employment expenses and deductions"),
-    "ca-qc/tp1_line_214": ("RRSP or PRPP/VRSP deduction, HBP or LLP"),
-    "ca-qc/tp1_line_215": ("FHSA deduction"),
     "ca-qc/tp1_line_225": ("Support payments made (deductible amount)"),
     "ca-qc/tp1_line_228": ("Moving expenses"),
     "ca-qc/tp1_line_231": ("Carrying charges and interest expenses"),

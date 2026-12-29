@@ -1,8 +1,8 @@
-"""TP-1 (2025) lines 205, 207, 214, 215, 225, 228, 231, 234, 236, 241, 245, 246, 250 and 252: the
-lines that line 254 adds besides lines 201 and 248. The take-home gives none of them, so each is an
-optional input; a blank is read as 0 by line 254. Lines 225, 231, 234 and 245 are printed as
-deductions the filer enters as positive amounts, so a negative is refused at entry; the other ten
-lines print no sign rule and stay signed.
+"""TP-1 (2025) lines 205, 207, 225, 228, 231, 234, 236, 241, 245, 246, 250 and 252: the
+lines that line 254 adds besides lines 201, 214, 215 and 248. The take-home gives none of them, so
+each is an optional input; a blank is read as 0 by line 254. Lines 225, 231, 234 and 245 are
+printed as deductions the filer enters as positive amounts, so a negative is refused at entry; the
+other eight lines print no sign rule and stay signed.
 
 The real part is loaded under a test-local header and form declaration over the Quebec package list
 of `support.py`."""
@@ -27,8 +27,6 @@ PART = "tp1_net_income_line_254_inputs.yaml"
 LINES = (
     "205",
     "207",
-    "214",
-    "215",
     "225",
     "228",
     "231",
@@ -69,7 +67,7 @@ def _manifest(take_home_service: TakeHomeService, tmp_path: Path) -> Manifest:
     )
 
 
-def test_the_part_declares_exactly_the_fourteen_lines(
+def test_the_part_declares_exactly_the_twelve_lines(
     take_home_service: TakeHomeService, tmp_path: Path
 ) -> None:
     inputs = inputs_of(_manifest(take_home_service, tmp_path))
