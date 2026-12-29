@@ -46,6 +46,7 @@ REGISTERED = frozenset(
         "ca/rdsp_income",
         "ca/rdsp_income_line_12500",
         "ca/rrsp_deduction_line_20800",
+        "ca/fhsa_deduction_line_20805",
         "ca/uccb_repayment",
         "ca/uccb_repayment_line_21300",
         "ca/rdsp_income_repayment",

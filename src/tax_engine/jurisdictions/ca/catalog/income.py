@@ -98,6 +98,12 @@ RRSP_DEDUCTION_LINE_20800 = AmountKind.declare(
 """RRSP deduction as T1 line 20800 prints it (`t1_taxable_income_line_20800.yaml`): Schedule 7
 line 20 (`ca/rrsp_deduction`), added into line 23300."""
 
+FHSA_DEDUCTION_LINE_20805 = AmountKind.declare(
+    CATALOG, "fhsa_deduction_line_20805", non_negative=True
+)
+"""FHSA deduction as T1 line 20805 prints it (`t1_taxable_income_line_20805.yaml`): Schedule 15
+line 57 (`ca/fhsa_deduction`), added into line 23300."""
+
 UCCB_REPAYMENT = AmountKind.declare(CATALOG, "uccb_repayment", non_negative=True)
 """Universal child care benefit (UCCB) repayment, T1 line 40 and line 21300 "Universal child care
 benefit (UCCB) repayment (box 12 of all RC62 slips)": the optional input
