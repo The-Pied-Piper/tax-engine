@@ -24,6 +24,8 @@ PARTS = (
     "tp1_net_income_line_248.yaml",
     "tp1_net_income_line_254_inputs.yaml",
     "tp1_net_income_line_254.yaml",
+    "tp1_net_income_line_214.yaml",
+    "tp1_net_income_line_215.yaml",
     "tp1_net_income_line_256.yaml",
 )
 

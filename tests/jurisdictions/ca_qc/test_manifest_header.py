@@ -50,6 +50,8 @@ def test_the_return_declares_no_capabilities_and_its_outputs() -> None:
 def test_the_federal_forms_are_imported_in_order_and_read_the_quebec_datasets() -> None:
     assert _header()["imports"] == [
         "ca/schedule_5",
+        "ca/schedule_7",
+        "ca/schedule_15",
         {"form": "ca/t2204", "datasets": {"ca/ei_premium": "ca-qc/ei_premium"}},
         {
             "form": "ca/take_home_marginal_rates",

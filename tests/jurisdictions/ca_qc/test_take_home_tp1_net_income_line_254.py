@@ -1,7 +1,8 @@
 """Revenu Quebec TP-1 (2025) line 254, "Add lines 201 through 207, 214 through 231, and 234 through
 252. Total deductions", as the Quebec take-home manifest part wires it: line 201, line 248 and the
-other printed lines. Each of lines 205, 207, 214, 215, 225, 228, 231, 234, 236, 241, 245, 246,
-250 and 252 is its own optional input, read as 0 when the caller leaves it out. The sum is
+other printed lines. Lines 214 and 215 are steps (the RRSP and FHSA deductions); each of
+lines 205, 207, 225, 228, 231, 234, 236, 241, 245, 246, 250 and 252 is its own optional input,
+read as 0 when the caller leaves it out. The sum is
 `core/sum`, rounded half-up to the cent by `ca-qc/cent_rounding`. The expected figures are
 hand-computed from the printed lines, not an official example.
 """
@@ -27,6 +28,8 @@ PARTS = (
     "tp1_net_income_line_248.yaml",
     "tp1_net_income_line_254_inputs.yaml",
     "tp1_net_income_line_254.yaml",
+    "tp1_net_income_line_214.yaml",
+    "tp1_net_income_line_215.yaml",
 )
 
 

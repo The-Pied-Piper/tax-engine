@@ -2,12 +2,14 @@
 # 5000-S7, 2025). This part names the form and its export; each line's capability goes in a part of
 # its own with the same `form.name`. Parts A, B and C (lines 1 to 20) are built: Part D (the carry
 # forward), Part E (HBP and LLP withdrawals) and Part F (amateur athlete trust) feed nothing the
-# engine uses. Export: line 20, the RRSP deduction (`ca/rrsp_deduction`), which the form says to
-# enter on line 20800 of the return.
+# engine uses. Exports: line 20, the RRSP deduction (`ca/rrsp_deduction`), which the form says to
+# enter on line 20800 of the return, and line 15, the transfers (`ca/rrsp_transfers_line_15`), which
+# Quebec's TP-1 line 214 takes off line 20800.
 form:
   name: ca/schedule_7
   title: "Schedule 7: RRSP, PRPP, and SPP Contributions and Transfers, and HBP and LLP Activities"
   required: true
   exports:
     - ca/rrsp_deduction
+    - ca/rrsp_transfers_line_15
 capabilities: []

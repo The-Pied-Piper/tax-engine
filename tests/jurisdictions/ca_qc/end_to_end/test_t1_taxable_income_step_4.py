@@ -44,6 +44,8 @@ PARTS = (
     "t1_taxable_income_line_32.yaml",
     "t1_taxable_income_line_15000.yaml",
     "t1_taxable_income_line_22215.yaml",
+    "t1_taxable_income_line_20800.yaml",
+    "t1_taxable_income_line_20805.yaml",
     "t1_taxable_income_line_23300.yaml",
     "t1_taxable_income_line_23400.yaml",
     "t1_taxable_income_line_23500_inputs.yaml",

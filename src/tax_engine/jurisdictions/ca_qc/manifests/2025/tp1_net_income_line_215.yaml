@@ -1,0 +1,15 @@
+# TP-1 (2025) line 215: "FHSA deduction ... corresponds to the amount deducted on line 20805 of your
+# 2025 federal income tax return" (TP-1.G). Line 20805 is Schedule 15 line 57, which the form says to
+# enter there, the shared form's export read as a record list of one amount, so the one step is
+# core/record_total.
+form:
+  name: ca-qc/tp1_net_income
+capabilities:
+  - name: core/record_total
+    title: "FHSA deduction"
+    reference: "215"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_15.fhsa_deduction
+    produces:
+      output: ca-qc/tp1_line_215

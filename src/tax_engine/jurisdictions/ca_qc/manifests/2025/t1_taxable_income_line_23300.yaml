@@ -1,7 +1,8 @@
 # 5005-R (2025) line 54 and line 23300. The form prints: "Line 54 and line 23300: Add lines 35 to 53. ="
-# (page 4). A take-home filer can have three of its lines, added in form line order: line 40 (line 21300,
+# (page 4). A take-home filer can have five of its lines, added in form line order: line 36 (line 20800, the RRSP
+# deduction), line 37 (line 20805, the FHSA deduction), line 40 (line 21300,
 # the UCCB repayment), line 48 (line 22215, `ca-qc/t1_line_48`) and line 53 (line 23200, the RDSP income repayment included there).
-# Lines 40 and 53 are steps of this form, each read as 0 when blank; the others are blank and not built.
+# Lines 36, 37, 40 and 53 are steps of this form, each read as 0 when blank; the others are blank and not built.
 # One step: core/sum, as the federal line 84 and line 98 steps are built even with one part.
 form:
   name: ca-qc/t1_taxable_income
@@ -13,6 +14,8 @@ capabilities:
       rounding: ca-qc/cent_rounding
     consumes:
       parts:
+        - ca/rrsp_deduction_line_20800
+        - ca/fhsa_deduction_line_20805
         - ca/uccb_repayment_line_21300
         - ca-qc/t1_line_48
         - ca/rdsp_income_repayment_line_23200

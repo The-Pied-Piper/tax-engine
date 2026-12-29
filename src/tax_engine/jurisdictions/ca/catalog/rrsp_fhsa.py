@@ -105,6 +105,10 @@ from line 10 above": a copy of line 10."""
 RRSP_TRANSFERS = AmountKind.declare(CATALOG, "rrsp_transfers", non_negative=True)
 """RRSP transfers, Schedule 7 line 15 and line 24640 "Transfers (Note 1)": a starting amount."""
 
+RRSP_TRANSFERS_LINE_15 = AmountKind.declare(CATALOG, "rrsp_transfers_line_15", non_negative=True)
+"""Schedule 7 line 15 as the form prints it (`schedule_7_line_15.yaml`): the transfers input, read
+as 0 when blank, exported for the forms that read the line (Quebec's TP-1 line 214)."""
+
 RRSP_CONTRIBUTIONS_AFTER_TRANSFERS = AmountKind.declare(
     CATALOG, "rrsp_contributions_after_transfers"
 )

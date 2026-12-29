@@ -888,6 +888,7 @@ REGISTERED = frozenset(
         "ca/rrsp_deduction_limit_after_prpp",
         "ca/rrsp_contributions_available_line_14",
         "ca/rrsp_transfers",
+        "ca/rrsp_transfers_line_15",
         "ca/rrsp_contributions_after_transfers",
         "ca/rrsp_deduction_maximum",
         "ca/rrsp_amount_deducted",
