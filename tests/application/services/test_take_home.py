@@ -560,6 +560,18 @@ BC_MONTHS = "ca-bc/bc479_renters_months_line_37"
 MB_MONTHS = "ca-mb/mb479_months_rented_line_37"
 MB_DAYS = "ca-mb/mb479_days_at_address_line_24"
 ALL_CODES = ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]
+RRSP_DEC = "ca/rrsp_contributions_march_to_december"
+RRSP_MAR = "ca/rrsp_contributions_january_to_march"
+RRSP_LIMIT = "ca/rrsp_deduction_limit"
+FHSA_2025 = "ca/fhsa_contributions_in_2025"
+RRSP_TITLES = {
+    RRSP_DEC: "Contributions made from March 4 to December 31",
+    RRSP_MAR: "Contributions made from January 1 to March 2",
+    RRSP_LIMIT: "RRSP deduction limit",
+    FHSA_2025: (
+        "Total contributions made to your FHSAs in the tax year (box 18 of your T4FHSA slips)"
+    ),
+}
 
 
 def _inputs_of(service: TakeHomeService, code: str, year: int = 2025) -> dict[str, TakeHomeInput]:
@@ -696,22 +708,6 @@ def test_an_under_19_filer_with_a_spouse_or_a_child_is_paid_the_canada_workers_b
     if answer == "ca/spouse_or_common_law_partner_on_december_31":
         given["ca/spouse_net_income_line_4"] = Decimal(0)
     assert paid({BIRTH: 2007, **given}) == paid(given)
-
-
-RRSP_DEC = "ca/rrsp_contributions_march_to_december"
-RRSP_MAR = "ca/rrsp_contributions_january_to_march"
-RRSP_LIMIT = "ca/rrsp_deduction_limit"
-FHSA_2025 = "ca/fhsa_contributions_in_2025"
-
-
-RRSP_TITLES = {
-    RRSP_DEC: "Contributions made from March 4 to December 31",
-    RRSP_MAR: "Contributions made from January 1 to March 2",
-    RRSP_LIMIT: "RRSP deduction limit",
-    FHSA_2025: (
-        "Total contributions made to your FHSAs in the tax year (box 18 of your T4FHSA slips)"
-    ),
-}
 
 
 @pytest.mark.parametrize("code", ["ON", "QC"])
