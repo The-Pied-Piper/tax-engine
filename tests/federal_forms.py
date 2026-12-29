@@ -18,10 +18,10 @@ FEDERAL_FORMS = Path(tax_engine.jurisdictions.ca.__file__).parent / "forms"
 # A form that reads another form's export is composed with it: Schedule 8 line A reads the T1's year
 # of birth, which `t1_lines_copied_by_provinces` holds. The T1's net income part is followed by the
 # part with the deductions from net income and taxable income (lines 25700 and 26000), which reads
-# it, and by Schedule 7, whose line 20 is the T1's line 20800.
+# it, and by Schedules 7 and 15, whose lines 20 and 57 are the T1's lines 20800 and 20805.
 READS_FORMS = {
     "schedule_8": ("t1_lines_copied_by_provinces",),
-    "t1_taxable_income": ("t1_deductions_from_net_income", "schedule_7"),
+    "t1_taxable_income": ("t1_deductions_from_net_income", "schedule_7", "schedule_15"),
     "schedule_9_allowable_donations": ("schedule_9",),
     "schedule_5": ("t1_personal_amounts_copied_by_provinces",),
     "schedule_6": ("schedule_5",),

@@ -6,6 +6,7 @@ form:
   name: ca/schedule_15
 capabilities:
   - name: core/lesser_of
+    title: "Annual FHSA limit before the maximum participation period check"
     unit: ca/cad
     consumes:
       amounts: [ca/fhsa_contributions_limit, ca/fhsa_annual_amount_after_transfers]

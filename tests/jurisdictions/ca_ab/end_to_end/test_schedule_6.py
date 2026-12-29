@@ -63,6 +63,7 @@ HEADER_TEMPLATE = dedent("""\
       - ca/t1_personal_amounts_copied_by_provinces
       - ca/schedule_5
       - ca/schedule_7
+      - ca/schedule_15
       - ca/schedule_8
     """)
 SWAPPED = (
