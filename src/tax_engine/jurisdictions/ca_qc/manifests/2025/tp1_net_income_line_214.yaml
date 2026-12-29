@@ -7,8 +7,8 @@
 # reference, as line 256 reads line 199). Line 20800 includes only the transfers that fit inside
 # Schedule 7 line 20 (the lesser of its lines 10 and 19), so the third step, core/lesser_of, takes the
 # lesser of line 15 and line 20; the fourth is core/subtract of that from line 20800, rounded half-up
-# to the cent through `ca-qc/cent_rounding`, so line 214 is never below 0. Line 250 stays an input,
-# where the filer enters the transfers.
+# to the cent through `ca-qc/cent_rounding`, so line 214 is never below 0. Line 250 adds those
+# transfers (`tp1_net_income_line_250.yaml`).
 form:
   name: ca-qc/tp1_net_income
 capabilities:

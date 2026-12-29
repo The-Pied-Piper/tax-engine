@@ -2112,6 +2112,10 @@ TP1_LINE_250 = AmountKind.declare(CATALOG, "tp1_line_250")
 and 234 through 252"): an optional input, read as 0 when blank
 (`tp1_net_income_line_254_inputs.yaml`)."""
 
+TP1_OTHER_DEDUCTIONS_LINE_250 = AmountKind.declare(CATALOG, "tp1_other_deductions_line_250")
+"""Other deductions, TP-1 line 250: the filer's optional line 250 amount plus the RRSP transfers
+line 214 leaves out of line 20800 (`tp1_net_income_line_250.yaml`), rounded half-up to the cent."""
+
 TP1_LINE_252 = AmountKind.declare(CATALOG, "tp1_line_252")
 """TP-1 line 252, one of the lines that line 254 adds ("Add lines 201 through 207, 214 through 231,
 and 234 through 252"): an optional input, read as 0 when blank
