@@ -168,6 +168,7 @@ def test_the_federal_forms_are_imported_in_the_order_the_manifest_lists_them() -
         "ca/schedule_2",
         "ca/schedule_5",
         "ca/schedule_6",
+        "ca/schedule_7",
         "ca/schedule_8",
         "ca/schedule_9",
         "ca/schedule_9_allowable_donations",

@@ -1,16 +1,17 @@
 """T1 (2025) line 23300, total deductions from total income, from the real part files.
 
 T1 line 23300: "Line 53 and line 23300: Add lines 35 to 52." (5006-R, page 4). The take-home filer
-can have three of its lines, added in form line order: line 40 (line 21300, the UCCB repayment),
+can have four of its lines, added in form line order: line 36 (line 20800, the RRSP deduction that
+Schedule 7 line 20 exports), line 40 (line 21300, the UCCB repayment),
 line 48 (line 22215, the CPP enhanced contributions deduction that Schedule 8 line 28 exports, its
 own part `ca/t1_line_22215`) and line 52 (line 23200, the RDSP income repayment). The two
 repayments are the form's own steps, each read as 0 when the caller gives none. The output is
 `ca/deductions_from_total_income`.
 
-The real Schedule 8 parts are composed beside the salary and the line 23300 part, so the figure
-comes from the salary alone through the real engine. The T1 form declaration is test-local: it
-exports line 23300, the only T1 line composed here, because the real one exports lines whose parts
-are not.
+The real Schedule 7 and Schedule 8 parts are composed beside the salary and the line 23300 part, so
+the figure comes from the salary alone through the real engine. The T1 form declaration is
+test-local: it exports line 23300, the only T1 line composed here, because the real one exports
+lines whose parts are not.
 """
 
 from __future__ import annotations
@@ -28,14 +29,17 @@ from tax_engine.jurisdictions.ca.catalog.income import (
     RDSP_INCOME_REPAYMENT,
     UCCB_REPAYMENT,
 )
+from tax_engine.jurisdictions.ca.catalog.rrsp_fhsa import RRSP_CONTRIBUTIONS_MARCH_TO_DECEMBER
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_on.conftest import TakeHomeService
 
 D = Decimal
 ONTARIO = JurisdictionCode("CA-ON")
 PARTS = (
+    *form_part_names("schedule_7"),
     *form_part_names("schedule_8"),
     *form_part_names("t1_employment_income"),
+    "t1_taxable_income_line_20800.yaml",
     "t1_taxable_income_line_21300_inputs.yaml",
     "t1_taxable_income_line_21300.yaml",
     "t1_taxable_income_line_23200_inputs.yaml",
@@ -65,12 +69,14 @@ def line_23300(
     salary: str,
     uccb_repayment: str | None = None,
     rdsp_repayment: str | None = None,
+    rrsp_contributions: str | None = None,
 ) -> Decimal:
     given = [
         Artifact(kind, D(amount))
         for kind, amount in (
             (UCCB_REPAYMENT, uccb_repayment),
             (RDSP_INCOME_REPAYMENT, rdsp_repayment),
+            (RRSP_CONTRIBUTIONS_MARCH_TO_DECEMBER, rrsp_contributions),
         )
         if amount is not None
     ]
@@ -115,3 +121,11 @@ def test_line_23300_reads_a_blank_uccb_repayment_as_zero(
     take_home_service: TakeHomeService,
 ) -> None:
     assert line_23300(take_home_service, "70000", rdsp_repayment="9.90") == D("674.90")
+
+
+def test_line_23300_adds_the_rrsp_deduction_first_to_the_schedule_8_deduction(
+    take_home_service: TakeHomeService,
+) -> None:
+    # Schedule 7 line 20 is the 5,000.00 contributed (a blank limit lets them all fit), so line
+    # 23300 is 5,000.00 plus the 665.00 Schedule 8 deduction.
+    assert line_23300(take_home_service, "70000", rrsp_contributions="5000") == D("5665.00")

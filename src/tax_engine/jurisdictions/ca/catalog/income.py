@@ -92,6 +92,12 @@ RDSP_INCOME_LINE_12500 = AmountKind.declare(CATALOG, "rdsp_income_line_12500", n
 """RDSP income as T1 line 12500 prints it (`t1_taxable_income_line_12500.yaml`): the optional input
 (`ca/rdsp_income`), read as 0 when blank, exported by the T1 taxable income form."""
 
+RRSP_DEDUCTION_LINE_20800 = AmountKind.declare(
+    CATALOG, "rrsp_deduction_line_20800", non_negative=True
+)
+"""RRSP deduction as T1 line 20800 prints it (`t1_taxable_income_line_20800.yaml`): Schedule 7
+line 20 (`ca/rrsp_deduction`), added into line 23300."""
+
 UCCB_REPAYMENT = AmountKind.declare(CATALOG, "uccb_repayment", non_negative=True)
 """Universal child care benefit (UCCB) repayment, T1 line 40 and line 21300 "Universal child care
 benefit (UCCB) repayment (box 12 of all RC62 slips)": the optional input

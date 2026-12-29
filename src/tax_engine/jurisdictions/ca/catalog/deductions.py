@@ -122,7 +122,8 @@ printed figure, as an artifact of the same name."""
 DEDUCTIONS_FROM_TOTAL_INCOME = AmountKind.declare(
     CATALOG, "deductions_from_total_income", non_negative=True
 )
-"""Total deductions, T1 line 23300 "Add lines 35 to 52": in the take-home, the sum of the UCCB
+"""Total deductions, T1 line 23300 "Add lines 35 to 52": in the take-home, the sum of the RRSP
+deduction (line 20800, Schedule 7's export `ca/schedule_7.rrsp_deduction`), the UCCB
 repayment (line 21300), the enhanced CPP contributions (line 22215, Schedule 8's export
 `ca/schedule_8.schedule_8_cpp_enhanced_contributions_on_return`) and the RDSP income repayment
 (included on line 23200), the lines a take-home filer can have
