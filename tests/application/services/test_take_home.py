@@ -704,18 +704,33 @@ RRSP_LIMIT = "ca/rrsp_deduction_limit"
 FHSA_2025 = "ca/fhsa_contributions_in_2025"
 
 
-@pytest.mark.parametrize("name", [RRSP_DEC, RRSP_MAR, RRSP_LIMIT, FHSA_2025])
-def test_the_rrsp_and_fhsa_questions_are_listed_as_optional_inputs(
-    service: TakeHomeService, name: str
+RRSP_TITLES = {
+    RRSP_DEC: "Contributions made from March 4 to December 31",
+    RRSP_MAR: "Contributions made from January 1 to March 2",
+    RRSP_LIMIT: "RRSP deduction limit",
+    FHSA_2025: (
+        "Total contributions made to your FHSAs in the tax year (box 18 of your T4FHSA slips)"
+    ),
+}
+
+
+@pytest.mark.parametrize("code", ["ON", "QC"])
+def test_the_rrsp_and_fhsa_questions_are_listed_as_optional_inputs_with_the_form_titles(
+    service: TakeHomeService, code: str
 ) -> None:
-    assert _inputs_of(service, "ON")[name].optional
+    listed = _inputs_of(service, code)
+    for name, title in RRSP_TITLES.items():
+        assert (listed[name].title, listed[name].optional) == (title, True)
 
 
+@pytest.mark.parametrize("code", ["ON", "QC"])
 def test_rrsp_and_fhsa_contributions_are_deducted_without_any_other_answer(
-    service: TakeHomeService,
+    service: TakeHomeService, code: str
 ) -> None:
     def take_home(inputs: dict[str, int | Decimal]) -> Decimal:
-        request = TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000), inputs=inputs)
+        request = TakeHomeRequest(
+            JurisdictionCode(f"CA-{code}"), 2025, Decimal(70000), inputs=inputs
+        )
         return service.compute(request).take_home
 
     base = take_home({})
