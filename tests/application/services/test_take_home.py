@@ -696,3 +696,34 @@ def test_an_under_19_filer_with_a_spouse_or_a_child_is_paid_the_canada_workers_b
     if answer == "ca/spouse_or_common_law_partner_on_december_31":
         given["ca/spouse_net_income_line_4"] = Decimal(0)
     assert paid({BIRTH: 2007, **given}) == paid(given)
+
+
+RRSP_DEC = "ca/rrsp_contributions_march_to_december"
+RRSP_MAR = "ca/rrsp_contributions_january_to_march"
+RRSP_LIMIT = "ca/rrsp_deduction_limit"
+FHSA_2025 = "ca/fhsa_contributions_in_2025"
+
+
+@pytest.mark.parametrize("name", [RRSP_DEC, RRSP_MAR, RRSP_LIMIT, FHSA_2025])
+def test_the_rrsp_and_fhsa_questions_are_listed_as_optional_inputs(
+    service: TakeHomeService, name: str
+) -> None:
+    assert _inputs_of(service, "ON")[name].optional
+
+
+def test_rrsp_and_fhsa_contributions_are_deducted_without_any_other_answer(
+    service: TakeHomeService,
+) -> None:
+    def take_home(inputs: dict[str, int | Decimal]) -> Decimal:
+        request = TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000), inputs=inputs)
+        return service.compute(request).take_home
+
+    base = take_home({})
+    rrsp = take_home({RRSP_DEC: Decimal(3000), RRSP_MAR: Decimal(2000)})
+    assert rrsp == take_home({RRSP_DEC: Decimal(5000)}) > base
+    # A limit below the contributions caps the deduction; a blank limit lets them all through.
+    assert base < take_home({RRSP_DEC: Decimal(5000), RRSP_LIMIT: Decimal(1000)}) < rrsp
+    # The FHSA deduction stops at the $8,000 annual amount.
+    fhsa = take_home({FHSA_2025: Decimal(8000)})
+    assert fhsa > rrsp
+    assert take_home({FHSA_2025: Decimal(9000)}) == fhsa
