@@ -16,41 +16,51 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+import pytest
+
 from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
+from tax_engine.application.models.calculation_result import TaxCalculationResult
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import artifact_kinds
 
 D = Decimal
+ONTARIO = JurisdictionCode("CA-ON")
+CONTRIBUTIONS = "ca/rrsp_contributions_march_to_december"
 
 
-def _return(contributions: str | None) -> tuple[Decimal, Decimal, Decimal, Decimal]:
+def _sheets(contributions: str | None) -> TaxCalculationResult:
     kinds = artifact_kinds()
     given: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D("70000"))]
     if contributions is not None:
-        given.append(
-            Artifact(kinds.kind("ca/rrsp_contributions_march_to_december"), D(contributions))
-        )
-    sheets = build_tax_computation().compute(
-        TaxCalculationRequest(JurisdictionCode("CA-ON"), 2025, tuple(given))
-    )
+        given.append(Artifact(kinds.kind(CONTRIBUTIONS), D(contributions)))
+    return build_tax_computation().compute(TaxCalculationRequest(ONTARIO, 2025, tuple(given)))
+
+
+@pytest.mark.parametrize(
+    ("contributions", "line_20", "line_23300", "net_income", "total_payable"),
+    [
+        ("5000", "5000.00", "5665.00", "64335.00", "10014.59"),
+        (None, "0.00", "665.00", "69335.00", "11497.09"),
+    ],
+)
+def test_the_deduction_reaches_line_23300_net_income_and_the_total_payable(
+    contributions: str | None,
+    line_20: str,
+    line_23300: str,
+    net_income: str,
+    total_payable: str,
+) -> None:
+    kinds = artifact_kinds()
+    sheets = _sheets(contributions)
+    (schedule_7,) = sheets["ca/schedule_7"]
     (t1_income,) = sheets["ca/t1_taxable_income"]
     (t1_tax,) = sheets["ca/t1_tax_and_credits"]
-    figures = (
-        t1_income.get(kinds.kind("ca/rrsp_deduction_line_20800")).value,
-        t1_income.get(kinds.kind("ca/deductions_from_total_income")).value,
-        t1_income.get(kinds.kind("ca/net_income")).value,
-        t1_tax.get(kinds.kind("ca/total_payable")).value,
-    )
-    assert all(isinstance(figure, Decimal) for figure in figures)
-    return figures
 
-
-def test_the_contributions_are_deducted_and_lower_net_income_and_tax() -> None:
-    assert _return("5000") == (D("5000.00"), D("5665.00"), D("64335.00"), D("10014.59"))
-
-
-def test_a_filer_with_no_rrsp_contributions_is_unchanged() -> None:
-    assert _return(None) == (D("0.00"), D("665.00"), D("69335.00"), D("11497.09"))
+    assert schedule_7.get(kinds.kind("ca/rrsp_deduction")).value == D(line_20)
+    assert t1_income.get(kinds.kind("ca/rrsp_deduction_line_20800")).value == D(line_20)
+    assert t1_income.get(kinds.kind("ca/deductions_from_total_income")).value == D(line_23300)
+    assert t1_income.get(kinds.kind("ca/net_income")).value == D(net_income)
+    assert t1_tax.get(kinds.kind("ca/total_payable")).value == D(total_payable)
