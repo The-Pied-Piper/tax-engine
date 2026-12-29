@@ -1,0 +1,24 @@
+# TP-1 (2025) line 250, "Other deductions": "If you are claiming more than one deduction, enter the
+# total deduction on line 250" (TP-1.G). Point 04 is the amounts transferred to an RRSP, which line 214
+# sends here ("If the amount on line 20800 ... includes amounts deducted as transfers, do not take them
+# into account on line 214. Enter them on line 250 instead"). The transfers are the ones line 214 took
+# out of line 20800 (`tp1_net_income_line_214.yaml`); the other deductions the filer enters stay the
+# optional input, read as 0 when blank. One core/sum of the two, rounded half-up to the cent
+# (`ca-qc/cent_rounding`) as line 254 is.
+form:
+  name: ca-qc/tp1_net_income
+capabilities:
+  - name: core/sum
+    title: "Other deductions"
+    reference: "250"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/tp1_line_250
+        - ca-qc/tp1_net_income_transfers_in_line_20800
+    blank:
+      ca-qc/tp1_line_250: "0"
+    produces:
+      output: ca-qc/tp1_other_deductions_line_250

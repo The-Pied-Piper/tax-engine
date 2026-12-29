@@ -28,7 +28,7 @@ capabilities:
         - ca-qc/tp1_line_245
         - ca-qc/tp1_line_246
         - ca-qc/tp1_qpp_deduction_line_248
-        - ca-qc/tp1_line_250
+        - ca-qc/tp1_other_deductions_line_250
         - ca-qc/tp1_line_252
     blank:
       ca-qc/tp1_line_205: "0"
@@ -41,7 +41,6 @@ capabilities:
       ca-qc/tp1_line_241: "0"
       ca-qc/tp1_line_245: "0"
       ca-qc/tp1_line_246: "0"
-      ca-qc/tp1_line_250: "0"
       ca-qc/tp1_line_252: "0"
     produces:
       output: ca-qc/tp1_total_deductions_line_254
