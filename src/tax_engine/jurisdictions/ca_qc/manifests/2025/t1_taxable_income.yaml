@@ -14,6 +14,8 @@
 #   - Lines 11700, 12500, 21300 and 23200 (UCCB income, RDSP income, UCCB repayment, RDSP income repayment)
 #     are the same lines as the federal T1's, with the same inputs. Quebec's Schedule 6 line 11 reads them
 #     through the neutral names below. Lines 11700 and 12500 are added into line 21 (so line 33), lines 21300 and 23200 into line 54.
+#   - Lines 20800 and 20805 (RRSP and FHSA deductions, lines 36 and 37) are the same lines as the federal
+#     T1's, from the shared Schedules 7 and 15. They are added into line 54.
 # Lines 33 (line 15000), 48 (line 22215), 54 (line 23300) and 55 (line 23400) are read inside the
 # form and are not exported.
 form:

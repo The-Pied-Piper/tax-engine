@@ -2041,14 +2041,31 @@ and 234 through 252"): an optional input, read as 0 when blank
 (`tp1_net_income_line_254_inputs.yaml`)."""
 
 TP1_LINE_214 = AmountKind.declare(CATALOG, "tp1_line_214")
-"""TP-1 line 214, one of the lines that line 254 adds ("Add lines 201 through 207, 214 through 231,
-and 234 through 252"): an optional input, read as 0 when blank
-(`tp1_net_income_line_254_inputs.yaml`)."""
+"""TP-1 line 214, RRSP or PRPP/VRSP deduction, one of the lines that line 254 adds ("Add lines 201
+through 207, 214 through 231, and 234 through 252"): Schedule 7 line 20 (line 20800 of the federal
+return) less the transfers (Schedule 7 line 15), which the form has the filer enter on line 250
+instead (`tp1_net_income_line_214.yaml`)."""
+
+TP1_NET_INCOME_RRSP_DEDUCTION_LINE_20800 = AmountKind.declare(
+    CATALOG, "tp1_net_income_rrsp_deduction_line_20800"
+)
+"""Schedule 7 line 20 (line 20800 of the federal return), as TP-1 line 214 reads it."""
+
+TP1_NET_INCOME_RRSP_TRANSFERS_LINE_15 = AmountKind.declare(
+    CATALOG, "tp1_net_income_rrsp_transfers_line_15"
+)
+"""Schedule 7 line 15, the transfers, as TP-1 line 214 takes them off line 20800."""
+
+TP1_NET_INCOME_TRANSFERS_IN_LINE_20800 = AmountKind.declare(
+    CATALOG, "tp1_net_income_transfers_in_line_20800"
+)
+"""The transfers that line 20800 includes, as TP-1 line 214 takes them off: the lesser of Schedule 7
+line 15 and line 20."""
 
 TP1_LINE_215 = AmountKind.declare(CATALOG, "tp1_line_215")
-"""TP-1 line 215, one of the lines that line 254 adds ("Add lines 201 through 207, 214 through 231,
-and 234 through 252"): an optional input, read as 0 when blank
-(`tp1_net_income_line_254_inputs.yaml`)."""
+"""TP-1 line 215, FHSA deduction, one of the lines that line 254 adds ("Add lines 201 through 207,
+214 through 231, and 234 through 252"): Schedule 15 line 57, which is line 20805 of the federal
+return (`tp1_net_income_line_215.yaml`)."""
 
 TP1_LINE_225 = AmountKind.declare(CATALOG, "tp1_line_225", non_negative=True)
 """TP-1 line 225, one of the lines that line 254 adds ("Add lines 201 through 207, 214 through 231,

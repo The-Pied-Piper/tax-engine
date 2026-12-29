@@ -59,6 +59,7 @@ LINES = {
     "9": "ca/rrsp_hbp_llp_repayments",
     "10": "ca/rrsp_contributions_available",
     "13": "ca/rrsp_deduction_limit_after_prpp",
+    "15": "ca/rrsp_transfers_line_15",
     "16": "ca/rrsp_contributions_after_transfers",
     "17": "ca/rrsp_deduction_maximum",
     "18": "ca/rrsp_amount_deducted",
@@ -154,12 +155,17 @@ def test_the_lines_from_the_first_case(tmp_path: Path) -> None:
         "9": D("0.00"),
         "10": D("8500.00"),
         "13": D("20000.00"),
+        "15": D("0.00"),
         "16": D("8500.00"),
         "17": D("8500.00"),
         "18": D("8500.00"),
         "19": D("8500.00"),
         "20": D("8500.00"),
     }
+
+
+def test_line_15_is_the_transfers_keyed_in(tmp_path: Path) -> None:
+    assert _lines(tmp_path, {**BASE, TRANSFERS: "2500"})["15"] == D("2500.00")
 
 
 def test_a_fraction_of_a_cent_is_refused(tmp_path: Path) -> None:

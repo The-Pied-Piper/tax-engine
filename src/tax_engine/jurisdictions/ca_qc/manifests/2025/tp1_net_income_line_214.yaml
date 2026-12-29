@@ -1,0 +1,48 @@
+# TP-1 (2025) line 214: "RRSP or PRPP/VRSP deduction ... corresponds to the RRSP or PRPP deduction
+# entered on line 20800 of your federal income tax return for 2025 ... If the amount on line 20800 of
+# your federal income tax return includes amounts deducted as transfers, do not take them into account
+# on line 214. Enter them on line 250 instead" (TP-1.G). Line 20800 is Schedule 7 line 20, which the
+# form says to enter there, and the transfers are Schedule 7 line 15, each the shared form's export
+# read as a record list of one amount, so the first two steps are core/record_total (engine-internal, no
+# reference, as line 256 reads line 199). Line 20800 includes only the transfers that fit inside
+# Schedule 7 line 20 (the lesser of its lines 10 and 19), so the third step, core/lesser_of, takes the
+# lesser of line 15 and line 20; the fourth is core/subtract of that from line 20800, rounded half-up
+# to the cent through `ca-qc/cent_rounding`, so line 214 is never below 0. Line 250 stays an input,
+# where the filer enters the transfers.
+form:
+  name: ca-qc/tp1_net_income
+capabilities:
+  - name: core/record_total
+    title: "RRSP deduction (Schedule 7 line 20, line 20800 of the federal return)"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_7.rrsp_deduction
+    produces:
+      output: ca-qc/tp1_net_income_rrsp_deduction_line_20800
+  - name: core/record_total
+    title: "Transfers (Schedule 7 line 15)"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_7.rrsp_transfers_line_15
+    produces:
+      output: ca-qc/tp1_net_income_rrsp_transfers_line_15
+  - name: core/lesser_of
+    title: "Transfers included in line 20800"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-qc/tp1_net_income_rrsp_transfers_line_15
+        - ca-qc/tp1_net_income_rrsp_deduction_line_20800
+    produces:
+      output: ca-qc/tp1_net_income_transfers_in_line_20800
+  - name: core/subtract
+    title: "RRSP or PRPP/VRSP deduction"
+    reference: "214"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/tp1_net_income_rrsp_deduction_line_20800
+      less: ca-qc/tp1_net_income_transfers_in_line_20800
+    produces:
+      output: ca-qc/tp1_line_214
