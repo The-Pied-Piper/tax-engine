@@ -654,12 +654,18 @@ class YamlJurisdictionSource:
     @staticmethod
     def _take_home(node: YamlNode) -> TakeHomeFigures:
         """The take-home declaration: the salary kind, the income tax, the other deductions by
-        name, the two rates and the two benefit lists, each figure as the form that exports it
-        and its kind."""
+        name, the two rates, the two benefit lists and the savings, each figure as the form that
+        exports it and its kind."""
         node.require_mapping(
             frozenset({"salary", "income_tax", "deductions"}),
             optional=frozenset(
-                {"average_tax_rate", "marginal_tax_rate", "return_benefits", "other_benefits"}
+                {
+                    "average_tax_rate",
+                    "marginal_tax_rate",
+                    "return_benefits",
+                    "other_benefits",
+                    "savings",
+                }
             ),
         )
 
@@ -688,6 +694,7 @@ class YamlJurisdictionSource:
             marginal_tax_rate=optional_reference("marginal_tax_rate"),
             return_benefits=optional_references("return_benefits"),
             other_benefits=optional_references("other_benefits"),
+            savings=optional_references("savings"),
         )
 
     def _units_named(self, forms: Iterable[Form]) -> dict[str, Unit]:
