@@ -16,7 +16,6 @@ from tax_engine.application.models.take_home import (
     DeductionFigure,
     FormTrace,
     Rate,
-    Saving,
     TakeHomeResult,
     TraceEntry,
 )
@@ -68,8 +67,8 @@ class TakeHomeService:
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no take-home
         figures, the engine's own errors for an `inputs` name that is not an input of the return or
         a value of the wrong type, and InvalidManifestError when a declared figure is not a decimal,
-        its form has not one worksheet, a rate has no unit or the figures taken off do not share one
-        unit.
+        its form has not one worksheet, a rate has no unit or the figures taken off and the
+        savings do not share one unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
         manifest, declared = self._declared(request.jurisdiction, request.tax_year)
@@ -95,7 +94,7 @@ class TakeHomeService:
             total_deductions=totals.total_deductions,
             income_tax=totals.income_tax,
             savings=tuple(
-                Saving(value.title, value.reference, value.amount, self._text.unit(value.unit))
+                Benefit(value.title, value.reference, value.amount, self._text.unit(value.unit))
                 for value in saved
             ),
             total_savings=totals.total_savings,

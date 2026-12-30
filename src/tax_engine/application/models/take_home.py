@@ -40,17 +40,11 @@ class DeductionFigure:
 
 @dataclass(frozen=True, slots=True)
 class Benefit:
-    """One money part paid to the person: the form's title and line, its amount and its unit."""
+    """One listed money part: the form's title and line, its amount and its unit.
 
-    title: str
-    reference: str | None
-    amount: Decimal
-    unit: UnitDescription
-
-
-@dataclass(frozen=True, slots=True)
-class Saving:
-    """One money part the person puts aside: the form's title and line, its amount and its unit."""
+    A part paid to the person in `return_benefits` and `other_benefits`, a part the person puts
+    aside in `savings`.
+    """
 
     title: str
     reference: str | None
@@ -98,7 +92,7 @@ class TakeHomeResult:
     figures: tuple[DeductionFigure, ...]
     total_deductions: Decimal
     income_tax: Decimal
-    savings: tuple[Saving, ...]
+    savings: tuple[Benefit, ...]
     total_savings: Decimal
     take_home: Decimal
     unit: UnitDescription
