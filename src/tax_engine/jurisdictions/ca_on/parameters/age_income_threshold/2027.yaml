@@ -1,0 +1,10 @@
+# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Age amount income threshold, 2027 (Worksheet ON428, CRA 5006-D): "Line 58080 - Age amount", line 3 of the 2025 form "Income threshold 46,330.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/age_income_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "47210.00"

@@ -1,0 +1,12 @@
+# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Form ON428 line 27: pension income amount, maximum, 2027. The 2025 form prints "Pension income amount
+# (maximum $1,762)", a figure with no cents, so the amount rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+family: ca-on/pension_income_amount_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "1796"

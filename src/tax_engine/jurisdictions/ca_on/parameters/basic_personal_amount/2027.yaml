@@ -1,0 +1,12 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.2, row ON, prints the 2027 basic amount 13,261 (index rate 0.021), which replaces the 2026 figure 12,989.
+# Ontario basic personal amount, 2027 tax year (Form ON428 line 58040): T4127 Table 8.2, row ON,
+# basic amount 13,261. Not income-tested. The credit rate is its own dataset, ca-on/credit_rate.
+# Rounds half-up to the cent, the project's choice, as a dollars-and-cents box.
+family: ca-on/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "13261"

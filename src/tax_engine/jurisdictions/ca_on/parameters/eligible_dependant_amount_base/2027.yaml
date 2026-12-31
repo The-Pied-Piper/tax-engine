@@ -1,0 +1,10 @@
+# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Amount for an eligible dependant, base, 2027 (Form ON428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/eligible_dependant_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "12132.00"
