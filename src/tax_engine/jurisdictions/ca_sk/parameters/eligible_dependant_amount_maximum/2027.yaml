@@ -1,0 +1,11 @@
+# Provisional: taken from T4127 (Jan 2027) and the Saskatchewan news release of 29 December 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2027 spousal/equivalent amount is the 2027 basic personal amount, 21,411 (T4127 (Jan 2027) Table 8.2), as the government page prints the two as the same figure for 2026 (20,381); the news release confirms the Affordability Act's $500 rise for the spousal amount. Replaces the 2026 figure.
+# Amount for an eligible dependant, maximum, 2027 (Form SK428 line 16): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/eligible_dependant_amount_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.saskatchewan.ca/government/news-and-media/2026/december/29/affordability-measures-saving-saskatchewan-families-more-money-in-2027
+rounding: {increment: "0.01", mode: half_up}
+amount: "21411"

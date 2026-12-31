@@ -1,0 +1,10 @@
+# Provisional: derived from T4127 (Jan 2027) Table 8.2; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: no government page prints the 2027 base amount yet. The base is 110% of the basic personal amount in both 2025 (19,491 x 1.1 = 21,440.1, printed 21,440) and 2026 (20,381 x 1.1 = 22,419.1, printed 22,419); 2027 is 21,411 x 1.1 = 23,552.1, rounded to the nearest dollar, to 23,552; unconfirmed until the 2027 SK428 prints it.
+# Amount for an eligible dependant, base, 2027 (Form SK428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/eligible_dependant_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "23552.00"

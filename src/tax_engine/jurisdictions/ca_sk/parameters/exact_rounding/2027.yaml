@@ -1,0 +1,16 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published and the amount is not indexed.
+# Saskatchewan exact rounding, 2027 tax year: the rule for a Saskatchewan figure that is not a
+# dollars-and-cents box, the Saskatchewan rates on the return summary (the SK428 line 5 rate times
+# the net income rate, the credit rate times the contribution rate, a gate times the rate after the
+# credits, core/multiply_by_rate, their difference, core/subtract, and the sum of the federal,
+# Saskatchewan and contribution marginal rates, core/sum). They are exact and the forms print no
+# rounding rule for them (the project's
+# choice is no rounding); the form is cited for lines 5 and 67 only. The cent rule of
+# `ca-sk/cent_rounding` does not apply.
+family: ca-sk/exact_rounding
+tax_year: 2027
+kind: rounding_only
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-25e.txt
+rounding: none

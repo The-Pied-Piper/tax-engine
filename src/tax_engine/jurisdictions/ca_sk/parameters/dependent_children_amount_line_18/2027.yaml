@@ -1,0 +1,12 @@
+# Provisional: taken from T4127 (Jan 2027) and the Saskatchewan news release of 29 December 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 amount 8358 x 1.026 (Saskatchewan's 2027 index rate, 2.6%, T4127 (Jan 2027) Table 8.2 and the Saskatchewan news release of 29 December 2026) = 8575.31, rounded to the nearest dollar, a half going up, plus 500 (the Saskatchewan Affordability Act's yearly $500 addition, confirmed for 2027 by the news release), to 9075; unconfirmed, as the 2027 SK428 is not yet published and the Saskatchewan statute was not checked.
+# The 2026 government page's criteria for the child (18 or younger on 31 December of the year, lived with the filer, not claimed as an equivalent-to-spouse) are the filer's answer to the count and are not modelled.
+# Form SK428 line 18 and line 58210 (CRA 5008-C), the amount for each dependent child, 2027 tax year: claimed whole, so it takes the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/dependent_children_amount_line_18
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.saskatchewan.ca/government/news-and-media/2026/december/29/affordability-measures-saving-saskatchewan-families-more-money-in-2027
+rounding: {increment: "0.01", mode: half_up}
+amount: "9075"

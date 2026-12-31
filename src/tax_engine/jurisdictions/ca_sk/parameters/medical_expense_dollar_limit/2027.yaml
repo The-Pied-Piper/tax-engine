@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027) and the Saskatchewan news release of 29 December 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 amount 2735 x 1.026 (Saskatchewan's 2027 index rate, 2.6%, T4127 (Jan 2027) Table 8.2 and the Saskatchewan news release of 29 December 2026) = 2806.11, rounded to the nearest dollar, a half going up, to 2806; unconfirmed, as the 2027 SK428 is not yet published and the Saskatchewan statute was not checked.
+# Saskatchewan medical expenses dollar limit, 2027 tax year (Form SK428 line 47).
+family: ca-sk/medical_expense_dollar_limit
+tax_year: 2027
+kind: amount
+title: "medical expense dollar limit"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.saskatchewan.ca/government/news-and-media/2026/december/29/affordability-measures-saving-saskatchewan-families-more-money-in-2027
+rounding: {increment: "0.01", mode: half_up}
+amount: "2806"

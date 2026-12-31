@@ -1,0 +1,11 @@
+# Provisional: taken from T4127 (Jan 2027) and the Saskatchewan news release of 29 December 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 amount 5901 x 1.026 (Saskatchewan's 2027 index rate, 2.6%, T4127 (Jan 2027) Table 8.2 and the Saskatchewan news release of 29 December 2026) = 6054.43, rounded to the nearest dollar, a half going up, to 6054; unconfirmed, as the 2027 SK428 is not yet published and the Saskatchewan statute was not checked.
+# Age amount, maximum, 2027 (Worksheet SK428, CRA 5008-D): "Line 58080 - Age amount", line 1 "Maximum amount 5,785.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-sk/age_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.saskatchewan.ca/government/news-and-media/2026/december/29/affordability-measures-saving-saskatchewan-families-more-money-in-2027
+rounding: {increment: "0.01", mode: half_up}
+amount: "6054.00"

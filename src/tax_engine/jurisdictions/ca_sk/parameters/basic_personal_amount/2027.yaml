@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.2, Saskatchewan row (21,411; reproduced by 2026 amount 20,381 x 1.026 = 20,910.91, rounded to 20,911, plus the Saskatchewan Affordability Act's $500 = 21,411); no rounding applied here.
+# Saskatchewan basic personal amount, 2027 tax year (Form SK428 line 9 and line 58040). Not
+# income-tested. The credit rate that turns it into tax relief is its own dataset.
+# Line 58040 is a dollars-and-cents box, so the amount rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+# The 2027 SK428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-sk/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "21411"

@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Saskatchewan labour-sponsored venture capital credit (LCP maximum $875 for the whole year), unchanged from 2026; no rounding applied here.
+# Form SK428 line 77: labour-sponsored venture capital tax credit, maximum, 2027 (CRA 5008-c).
+# Line 77 prints "Line 77 and line 63557: Line 75 plus line 76 (maximum $875)", a figure with no
+# cents, so the amount rounds half-up to the cent, the project's choice, as the form states no
+# rounding rule.
+# The 2027 SK428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-sk/labour_sponsored_credit_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "875"
