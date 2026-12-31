@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the upper bound is the 2027 maximum insurable earnings 70,800 (T4127 (Jan 2027) Table 8.7); `maximum` is 70,800 less the $2,000 exemption.
+# Marginal ei line 7 tier, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/marginal_ei_line_7_tier
+tax_year: 2027
+kind: contribution_tier
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2204/t2204-25e.pdf
+rounding: none
+rate: "1"
+lower: "2000"
+upper: "70800"
+maximum: "68800"

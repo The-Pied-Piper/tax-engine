@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 265203.00 is the start of the 33% bracket in T4127 (Jan 2027) Table 8.1 (the 2026 file's 258,482.00 is the same bracket start).
+# Donation high income threshold, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/donation_high_income_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "265203.00"

@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.6 prints the second additional rate 0.0400, the pensionable earnings subject to it, 10,700.00, and the maximum 428.00; the CRA CPP2 page prints the same maximum 428.
+# Cpp line 22 second additional contribution, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/cpp_line_22_second_additional_contribution
+tax_year: 2027
+kind: contribution_tier
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.04"
+lower: "0"
+upper: "10700"
+maximum: "428.00"

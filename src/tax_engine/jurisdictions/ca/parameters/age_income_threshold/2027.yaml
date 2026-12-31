@@ -1,0 +1,10 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 47639.00 as published for 2027 on the CRA page, row "Net income threshold for age amount" (fetched 31 Dec 2026), replacing the 2026 figure 46432.00; the 2027 form is not yet published.
+# Age amount, income threshold, 2027 tax year (Federal Worksheet, form 5000-D1): "Line 30100 - Age amount", line 3 "Income threshold", from which line 4 takes line 2 "Amount from line 23600 of your return". It borrows the credit kind because it is a printed amount taken whole. Rounds half-up to the cent, the project's choice.
+family: ca/age_income_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "47639.00"

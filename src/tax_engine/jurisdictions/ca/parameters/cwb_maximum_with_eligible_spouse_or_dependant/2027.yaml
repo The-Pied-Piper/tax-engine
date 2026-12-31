@@ -1,0 +1,12 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2943 as published for 2027 on the CRA page, row "Maximum benefit for families" (fetched 31 Dec 2026), replacing the 2026 figure 2869; the 2027 form is not yet published.
+# Maximum benefit of the basic Canada workers benefit for a filer with an eligible spouse or an eligible dependant, 2027 tax year (Schedule 6, form 5000-S6),
+# line 21: "If you had an eligible spouse or an eligible dependant, enter $2,813. If not, enter $1,633." The $2,943 is the figure for a filer with an eligible spouse or dependant,
+# claimed whole through core/credit_amount; line 21 chooses it when the answer is yes. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/cwb_maximum_with_eligible_spouse_or_dependant
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "2943"
