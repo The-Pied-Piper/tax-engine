@@ -1,0 +1,27 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds 60,044 / 120,088 / 186,157 / 500,000 and rates 6.4% / 9% / 10.9% / 12.8% / 15% as printed in T4127 (Jan 2027) Table 8.1 for Yukon (the first three thresholds equal the federal ones, 2026 thresholds 58,523 / 117,045 / 181,440 indexed; 500,000 is unchanged); tax_at_start calculated as the cumulative tax on the earlier brackets, exact, then rounded half-up to the cent, the way the 2025 printed constants come out (60,044 x 6.4% = 3,842.816, 3,842.82; plus 60,044 x 9% = 5,403.96, total 9,246.776, 9,246.78; plus 66,069 x 10.9% = 7,201.521, total 16,448.297, 16,448.30; plus 313,843 x 12.8% = 40,171.904, total 56,620.201, 56,620.20), because the 2027 line 7 constants are not yet published.
+# Yukon 2027 brackets, Form YT428 (CRA 5011-C) Part A, lines 2 to 8, columns 1 to 5, laid out as the
+# 2025 form does (column 1: line 1 is the first threshold or less; columns 2 to 4: more than one
+# threshold but not more than the next; column 5: more than $500,000). In every column: line 3 the
+# column's lower bound (0.00, 60,044.00, 120,088.00, 186,157.00, 500,000.00); line 5 the rate;
+# line 7 the constant (0.00, 3,842.82, 9,246.78, 16,448.30, 56,620.20), derived in the Derivation
+# line. The 2027 form is not published, so none of these is a printed YT428 figure; lines 2, 4, 6
+# and 8 are computed.
+# Each bracket's `tax_at_start` is the line 7 constant of its column: once the 2027 form prints
+# them they are taken as printed, not recomputed from the rates.
+# This dataset has no rounding rule, as the form states none. The take-home build rounds line 6
+# half-up to the cent in its own part (ca-yt/cent_rounding).
+# There is no `up_to`: column 5 is unbounded ("more than $500,000"), so every line 1 falls in a column.
+# The 2027 YT428 text is not yet published, so the figures are not yet confirmed against it.
+family: ca-yt/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.064", tax_at_start: "0.00"}
+  - {from: "60044.00", rate: "0.09", tax_at_start: "3842.82"}
+  - {from: "120088.00", rate: "0.109", tax_at_start: "9246.78"}
+  - {from: "186157.00", rate: "0.128", tax_at_start: "16448.30"}
+  - {from: "500000.00", rate: "0.15", tax_at_start: "56620.20"}
