@@ -5,6 +5,7 @@ family: ca-qc/tp752_pc_line_37
 tax_year: 2027
 kind: credit
 sources:
+  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
   - Revenu Quebec TP-752.PC-V (2026-10)
 rounding: {increment: "0.01", mode: half_up}
 amount: "59475"

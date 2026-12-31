@@ -1,12 +1,15 @@
 # Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
-# Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
-# Quebec solidarity tax credit, reduction threshold, for the payment period July 2027 to June 2028 (the credit of the 2026 return), the latest published figure (Table 4 of the Quebec Finance parameters for 2027); the period of a 2027 return, July 2028 to June 2029, is not yet published. Claimed whole. A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, which changes nothing.
+# Derivation: carried forward unchanged from the 2026 file, the July 2026 to June 2027 figure. Table 4 of the Quebec Finance parameters for 2027 prints the July 2027 to June 2028 figure (the credit paid on the 2026 return), which the 2026 file has not yet taken (a ticket updates it); the July 2028 to June 2029 figure, which a 2027 return receives, is not published.
+# Quebec solidarity tax credit, reduction threshold, for the payment period July 2026 to June 2027
+# (the credit of the 2025 return): "Seuil de réduction 43 195", Table C.9 of the Quebec Ministry of
+# Finance fiche 110201 (Dépenses fiscales 2025), a web page, so the figure is a listed check until a
+# printed source is found. Claimed whole. A dollars-and-cents figure, so it rounds half-up to the
+# cent, the project's choice, which changes nothing.
 # The 2027 form is not yet published, so the figure is not yet confirmed against it.
 family: ca-qc/solidarity_reduction_threshold
 tax_year: 2027
 kind: credit
 sources:
-  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 4, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
   - https://www.revenuquebec.ca/en/citizens/tax-credits/solidarity-tax-credit/calculation-of-the-credit/
 rounding: {increment: "0.01", mode: half_up}
 amount: "43195"
