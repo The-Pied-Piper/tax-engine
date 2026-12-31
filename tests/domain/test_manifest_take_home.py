@@ -71,9 +71,15 @@ def test_the_ontario_declaration_lists_its_return_benefits_and_no_other_benefits
     assert DECLARED.other_benefits == ()
 
 
+def test_the_ontario_declaration_lists_the_rrsp_and_fhsa_savings() -> None:
+    assert [reference.kind for reference in DECLARED.savings] == [
+        "ca/rrsp_contributions",
+        "ca/fhsa_contributions_in_2025",
+    ]
+
+
 def test_a_declaration_without_savings_has_an_empty_list() -> None:
-    assert DECLARED.savings == ()
-    assert DECLARED.references == _with(savings=()).references
+    assert _with(savings=()).savings == ()
 
 
 @pytest.mark.parametrize("key", ["return_benefits", "other_benefits", "savings"])
