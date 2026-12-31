@@ -1,5 +1,5 @@
 # Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: figure as printed in T4127 (Jan 2027) Table 8.1, Manitoba row (lowest rate 0.1080); the lowest bracket rate is the credit rate.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.1, Manitoba row (lowest rate 0.1080); the lowest bracket rate is the credit rate. The Manitoba page that would confirm no indexing was not reachable on 31 Dec 2026 (gov.mb.ca returned 404), so this rests on T4127 alone and is open.
 # Manitoba non-refundable tax credit rate, 2027 tax year (Form MB428 line 52): 10.8%. The line 53
 # product is a dollars-and-cents box, so it rounds half-up to the cent, the project's choice, as the
 # form states no rounding rule.

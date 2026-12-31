@@ -1,5 +1,5 @@
 # Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: thresholds 47,000 and 100,000 and rates 10.80%, 12.75%, 17.40% as printed in T4127 (Jan 2027) Table 8.1 (no indexing applies to Manitoba); tax_at_start carried from the 2026 file, which these thresholds and rates still reproduce.
+# Derivation: thresholds 47,000 and 100,000 and rates 10.80%, 12.75%, 17.40% as printed in T4127 (Jan 2027) Table 8.1 (no indexing applies to Manitoba); tax_at_start carried from the 2026 file, which these thresholds and rates still reproduce. The Manitoba page that would confirm no indexing was not reachable on 31 Dec 2026 (gov.mb.ca returned 404), so this rests on T4127 alone and is open.
 # Manitoba 2027 brackets, Form MB428 (CRA 5007-C) Part A, lines 2 to 8, columns 1 to 3. Column
 # headings: "Column 1: Line 1 is $47,000 or less"; "Column 2: Line 1 is more than $47,000 but not
 # more than $100,000"; "Column 3: Line 1 is more than $100,000". In every column: line 3 the

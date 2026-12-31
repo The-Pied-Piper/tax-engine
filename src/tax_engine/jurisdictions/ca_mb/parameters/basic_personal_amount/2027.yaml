@@ -1,5 +1,5 @@
 # Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: figure as printed in T4127 (Jan 2027) Manitoba Basic Personal Amount formula (BPAMB 15,780; no indexing applies to Manitoba); no rounding applied here.
+# Derivation: figure as printed in T4127 (Jan 2027) Manitoba Basic Personal Amount formula (BPAMB 15,780; no indexing applies to Manitoba); no rounding applied here. The Manitoba page that would confirm no indexing was not reachable on 31 Dec 2026 (gov.mb.ca returned 404), so this rests on T4127 alone and is open.
 # Worksheet MB428 lines 1 and 7: basic personal amount base, 2027 (CRA 5007-D). Lines 1 and 7
 # print the figure with cents (15,780.00), so the amount rounds half-up to the cent, the project's
 # choice, as the form states no rounding rule.
