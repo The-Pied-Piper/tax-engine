@@ -41,7 +41,7 @@ def test_the_return_exports_line_167_and_the_two_rates_and_has_no_capabilities_o
     assert header["capabilities"] == []
 
 
-def test_the_take_home_block_reads_t1_line_43500_cpp_ei_the_return_rates_and_the_savings() -> None:
+def test_the_take_home_block_reads_line_43500_cpp_cpp2_ei_the_rates_and_the_savings() -> None:
     assert _header()["take_home"] == {
         "salary": "ca/employment_income",
         "income_tax": {"form": "ca/t1_tax_and_credits", "kind": "ca/total_payable"},
