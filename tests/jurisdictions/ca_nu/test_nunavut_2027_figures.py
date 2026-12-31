@@ -36,6 +36,18 @@ def test_2027_basic_amounts_are_the_t4127_table_8_2_basic_personal_amount(family
     assert T4127 in data.sources
 
 
+@pytest.mark.parametrize(
+    ("family", "figure"), [("age_maximum", "12876"), ("age_income_threshold", "47639")]
+)
+def test_2027_age_amounts_are_the_2026_figure_indexed_by_the_t4127_factor(
+    family: str, figure: str
+) -> None:
+    data = SOURCE.get(f"ca-nu/{family}", 2027, CREDIT)
+
+    assert data.values == Credit(amount=D(figure))
+    assert T4127 in data.sources
+
+
 def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() -> None:
     data = SOURCE.get("ca-nu/brackets", 2027, BRACKETS)
 
@@ -61,6 +73,8 @@ CHANGED = {
     "spouse_amount_base",
     "brackets",
     "s2_spouse_income_limit",
+    "age_maximum",
+    "age_income_threshold",
 }
 
 

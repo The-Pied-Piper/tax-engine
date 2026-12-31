@@ -1,11 +1,10 @@
-# Provisional: carried from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; T4127 (Jan 2027) and the CRA indexation page do not print this Nunavut figure and no 2027 form is published, so it is unconfirmed. Not indexed by guesswork.
+# Provisional: indexed by the T4127 (Jan 2027) factor; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: indexed by T4127 factor: the 2026 figure (46432) x the 2027 Nunavut index 0.026 printed in T4127 (Jan 2027) Table 8.2 (46,432 x 1.026 = 47,639.23), nearest dollar half up, as the 2026 file rounded.
 # Age amount income threshold, 2027 (2025 Worksheet NU428 text, CRA 5014-D): "Line 58080 - Age amount", line 3 "Income threshold 45,522.00". Claimed whole: the credit kind.
 family: ca-nu/age_income_threshold
 tax_year: 2027
 kind: credit
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-d/5014-d-25e.txt
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nu/td1nu-26e.pdf
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
 rounding: {increment: "0.01", mode: half_up}
-amount: "46432.00"
+amount: "47639.00"
