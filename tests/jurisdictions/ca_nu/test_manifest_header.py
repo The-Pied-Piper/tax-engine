@@ -41,7 +41,7 @@ def test_the_return_exports_line_167_and_the_two_rates_and_has_no_capabilities_o
     assert header["capabilities"] == []
 
 
-def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rates() -> None:
+def test_the_take_home_block_reads_line_43500_cpp_cpp2_ei_the_rates_and_the_savings() -> None:
     assert _header()["take_home"] == {
         "salary": "ca/employment_income",
         "income_tax": {"form": "ca/t1_tax_and_credits", "kind": "ca/total_payable"},
@@ -63,6 +63,10 @@ def test_the_take_home_block_reads_t1_line_43500_cpp_cpp2_ei_and_the_return_rate
                 "kind": "ca/refundable_medical_expense_supplement",
             },
             {"form": "ca/t1_tax_and_credits", "kind": "ca/provincial_credits_line_47900"},
+        ],
+        "savings": [
+            {"form": "ca/schedule_7", "kind": "ca/rrsp_contributions"},
+            {"form": "ca/schedule_15", "kind": "ca/fhsa_contributions_in_2025"},
         ],
     }
 

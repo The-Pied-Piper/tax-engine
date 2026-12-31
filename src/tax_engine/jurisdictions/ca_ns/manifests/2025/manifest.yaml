@@ -42,7 +42,7 @@ capabilities: []
 # Where the take-home answer reads its figures (the caller gives the salary and nothing else): the
 # income tax is T1 line 43500, CPP and EI come from their own forms, and the rates are this return's.
 # The money paid to the person (`return_benefits`, `other_benefits`) is listed apart and never
-# counts toward the take-home.
+# counts toward the take-home. The money put aside (`savings`) is listed apart too, and is taken off it.
 take_home:
   salary: ca/employment_income
   income_tax: {form: ca/t1_tax_and_credits, kind: ca/total_payable}
@@ -57,6 +57,9 @@ take_home:
     - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
     - {form: ca/federal_worksheet_line_45200, kind: ca/refundable_medical_expense_supplement}
     - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
+  savings:
+    - {form: ca/schedule_7, kind: ca/rrsp_contributions}
+    - {form: ca/schedule_15, kind: ca/fhsa_contributions_in_2025}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income
