@@ -1,0 +1,10 @@
+# Provisional: indexed from the 2026 dataset and T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 amount 6,158 x 1.026 (New Brunswick's 2027 indexation factor, 2.6%, printed in T4127 (Jan 2027) Table 8.2 New Brunswick row) = 6,318.11, rounded to the nearest dollar, halves up, = 6,318.
+# Age amount, maximum, 2027 (Worksheet NB428 line 58080, line 1).
+family: ca-nb/age_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "6318.00"
