@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds and rates as printed in T4127 (Jan 2027) Table 8.1, Nunavut row (57,252 / 114,503 / 186,156; 4% / 7% / 9% / 11.5%); tax_at_start calculated as the cumulative tax on the earlier brackets, rounded half-up to the cent (reproduces the 2025 printed constants): column 2 = 57,252 x 4% = 2,290.08; column 3 = 2,290.08 + 57,251 x 7% (4,007.57) = 6,297.65; column 4 = 6,297.65 + 71,653 x 9% (6,448.77) = 12,746.42. T4127 prints the constants KP 1,718 / 4,008 / 8,662, each equal to the threshold x rate difference minus the constant above, to the dollar.
+# Nunavut 2027 brackets, Form NU428 Part A lines 2 to 8, columns 1 to 4. No rounding rule and no up_to, as in the 2025 file.
+family: ca-nu/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.04", tax_at_start: "0.00"}
+  - {from: "57252.00", rate: "0.07", tax_at_start: "2290.08"}
+  - {from: "114503.00", rate: "0.09", tax_at_start: "6297.65"}
+  - {from: "186156.00", rate: "0.115", tax_at_start: "12746.42"}
