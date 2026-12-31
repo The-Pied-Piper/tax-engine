@@ -1,0 +1,12 @@
+# Provisional: taken from Quebec Finance, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Derivation: figure as printed in the Quebec Finance parameters for 2027: maximum eligible work income 13,155 (Table 3, career extension tax credit), replacing the 2026 figure 12,755; no rounding applied here.
+# TP-752.PC-V (2026-10), line 16 "Subtract $7,655 from line 14 (maximum $12,755)." prints the 2026 maximum; the 2027 figure is the one in Table 3 of the Quebec Finance parameters, the cap of core/capped_amount; the capped amount is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-qc/tp752_pc_line_16_maximum
+tax_year: 2027
+kind: amount
+title: "maximum"
+unit: ca/cad
+sources:
+  - Revenu Quebec TP-752.PC-V (2026-10)
+rounding: {increment: "0.01", mode: half_up}
+amount: "13155"

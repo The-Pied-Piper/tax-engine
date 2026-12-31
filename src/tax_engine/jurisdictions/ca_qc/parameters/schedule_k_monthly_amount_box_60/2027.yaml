@@ -1,0 +1,14 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Derivation: 789 / 12 = 65.75, the 2025 form's own method (766 / 12 = 63.83 for July to December 2025); RAMQ's maximum annual premium from 1 July 2026 is 789 (RAMQ release of 30 June 2026); the premium from 1 July 2027 is not published, so 789 is carried for the whole of 2027.
+# Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C, line 88: "Number of months entered in box
+# 60 x $62.00". The 2025 form prints 62.00, the amount for each month of box 60. Half-up to the
+# cent changes nothing.
+# The 2027 form is not yet published, so the figure is not yet confirmed against it.
+family: ca-qc/schedule_k_monthly_amount_box_60
+tax_year: 2027
+kind: credit
+sources:
+  - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C
+  - Regie de l'assurance maladie du Quebec, release of 30 June 2026 (annual premium maximums 766 and 789)
+rounding: {increment: "0.01", mode: half_up}
+amount: "65.75"
