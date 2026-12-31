@@ -8,7 +8,7 @@
 # 25.75%); line 7 the printed amount (0.00, 7,455.70, 17,571.30, 23,114.10). Lines 3, 5 and 7 are the
 # printed figures; lines 1, 2, 4, 6 and 8 are computed or copied.
 # Each bracket's `tax_at_start` is the line 7 amount of its column, taken as printed: the amounts
-# are not recomputed from the rates, and not rounded.
+# are calculated from the rates for 2027 (cumulative tax), not printed, and not rounded.
 # This dataset has no rounding rule, as the form states none. The take-home build rounds lines 4, 6
 # and 8 half-up to the cent in its own parts (ca-qc/cent_rounding).
 # There is no upper end: column D is "more than $129,590". A line 1 at a bound is in the lower

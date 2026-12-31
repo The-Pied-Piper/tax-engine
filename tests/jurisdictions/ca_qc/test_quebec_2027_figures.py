@@ -170,6 +170,8 @@ def test_2027_schedule_b_line_20_limit_is_the_sum_of_the_2027_amounts_over_18_75
 
 # Each carries its 2026 figure unchanged: nothing is published, or the figure is not indexed.
 CARRIED: list[tuple[str, ParameterKind[Any]]] = [
+    ("schedule_k_monthly_amount_box_61", CREDIT),
+    ("schedule_k_monthly_amount_box_75", CREDIT),
     ("cent_rounding", ROUNDING_ONLY),
     ("cwb_base_amount", CREDIT),
     ("cwb_base_amount_with_eligible_spouse", CREDIT),
