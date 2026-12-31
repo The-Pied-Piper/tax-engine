@@ -44,6 +44,13 @@ def dataset_years(roots: Iterable[Path]) -> set[int]:
     }
 
 
+def own_roots(roots: Mapping[Namespace, Path]) -> list[Path]:
+    """The roots a province or territory owns: every root but the federal `ca` one, so a year only
+    the federal datasets name yet is not asked of a province until that province has a dataset
+    for it."""
+    return [root for namespace, root in roots.items() if namespace != Namespace("ca")]
+
+
 def resolvable_years(roots: Iterable[Path], jurisdiction: Jurisdiction) -> list[int]:
     """Each year from the earliest manifest start to the greatest dataset or manifest start."""
     starts = [manifest.valid_from_tax_year for manifest in jurisdiction.manifests]
@@ -95,7 +102,7 @@ def test_every_resolvable_tax_year_of_a_listed_jurisdiction_composes(
     service = factory.build_tax_computation()
     jurisdiction = YamlJurisdictionSource(roots, artifact_kinds(), units()).get_jurisdiction(code)
 
-    years = resolvable_years(roots.values(), jurisdiction)
+    years = resolvable_years(own_roots(roots), jurisdiction)
 
     require_supported_years(code, years)
     require_every_year_composes(service, code, years)

@@ -27,7 +27,7 @@ from tax_engine.domain.trace import SubtractedNotBelowZeroLine, TraceLine
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.registrations import JURISDICTIONS, artifact_kinds, units
-from tests.application.services.test_every_resolvable_year import resolvable_years
+from tests.application.services.test_every_resolvable_year import own_roots, resolvable_years
 
 MAXIMUM_WORDS = 40
 SALARIES = ("20000", "70000", "150000", "275000")
@@ -77,7 +77,7 @@ def test_numbered_lines_never_name_a_figure_by_its_internal_label(
     jurisdiction = YamlJurisdictionSource(roots, artifact_kinds(), units()).get_jurisdiction(code)
     engine = build_tax_computation()
     failures: list[str] = []
-    for year, salary in product(resolvable_years(roots.values(), jurisdiction), SALARIES):
+    for year, salary in product(resolvable_years(own_roots(roots), jurisdiction), SALARIES):
         sheets = engine.compute(
             TaxCalculationRequest(code, year, (Artifact(EMPLOYMENT_INCOME, Decimal(salary)),))
         )
