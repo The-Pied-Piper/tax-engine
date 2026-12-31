@@ -47,6 +47,9 @@ take_home:
     - {form: ca/t1_tax_and_credits, kind: ca/cwb_line_45300}
     - {form: ca/federal_worksheet_line_45200, kind: ca/refundable_medical_expense_supplement}
     - {form: ca/t1_tax_and_credits, kind: ca/provincial_credits_line_47900}
+  savings:
+    - {form: ca/schedule_7, kind: ca/rrsp_contributions}
+    - {form: ca/schedule_15, kind: ca/fhsa_contributions_in_2025}
 imports:
   - ca/t1_employment_income
   - ca/t1_taxable_income

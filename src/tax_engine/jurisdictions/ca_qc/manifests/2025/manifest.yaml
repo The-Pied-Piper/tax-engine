@@ -52,6 +52,9 @@ take_home:
     - {form: ca-qc/tp1_totals, kind: ca-qc/tp1_work_premium_tax_credits_line_456}
   other_benefits:
     - {form: ca-qc/return, kind: ca-qc/solidarity_credit}
+  savings:
+    - {form: ca/schedule_7, kind: ca/rrsp_contributions}
+    - {form: ca/schedule_15, kind: ca/fhsa_contributions_in_2025}
 imports:
   # Schedule 5 (5000-S5) is the same form on the Quebec return: the shared federal form, whose line 1
   # reads the basic personal amount through the neutral name the Quebec T1 supplies.
