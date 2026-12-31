@@ -1,0 +1,10 @@
+# Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" and "B.C. Provincial budget tax changes" and T4127 (Jan 2027) Provincial and Territorial Changes (all fetched 31 Dec 2026); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: Budget 2026 pauses indexation of the personal income tax brackets and non-refundable tax credits at their 2026 levels for the 2027 to 2030 tax years, so the figure is carried forward unchanged from the 2026 file.
+# Amount for an eligible dependant, base, 2026 (Form BC428 line 21): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/eligible_dependant_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+rounding: {increment: "0.01", mode: half_up}
+amount: "12449.00"

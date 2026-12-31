@@ -1,0 +1,15 @@
+# Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" and "B.C. Provincial budget tax changes" and T4127 (Jan 2027) Provincial and Territorial Changes (all fetched 31 Dec 2026); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: Budget 2026 pauses indexation of the personal income tax brackets and non-refundable tax credits at their 2026 levels for the 2027 to 2030 tax years, so the figure is carried forward unchanged from the 2026 file.
+# The comment below describes the earlier source the 2025 figure came from.
+# British Columbia basic personal amount, 2026 tax year (Form BC428 line 58040; CRA 5010-c): T4127
+# Table 8.2, row BC, basic amount 13,216, indexed at BC's own 2.2% (12,932 x 1.022 = 13,216.50).
+# Not income-tested.
+# Line 58040 is a dollars-and-cents box, so the amount rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+family: ca-bc/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+rounding: {increment: "0.01", mode: half_up}
+amount: "13216"

@@ -1,0 +1,13 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published, and the BC indexation pause (Budget 2026) leaves the 2026 level in place for 2027.
+# The comment below describes the earlier source the 2025 figure came from.
+# British Columbia tax reduction rate, 2026 tax year (Form BC428 line 77): 3.56%.
+# Line 78 applies it to line 76. The product is a dollars-and-cents box, so it rounds half-up to
+# the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/tax_reduction_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.0356"

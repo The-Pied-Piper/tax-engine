@@ -1,0 +1,12 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file. T4127 (Jan 2027) says the 2027 to 2030 indexation pause excepts the renter's tax credit, so this figure may be indexed for 2027, but no government page prints a 2027 amount; revisit when BC publishes it.
+# BC479 line 40: renter's tax credit income threshold, 2026
+# Line 40: "Income threshold 64,764.00".
+# A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-bc/renters_credit_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-tc/5010-tc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "64764"
