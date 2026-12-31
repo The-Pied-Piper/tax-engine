@@ -40,7 +40,11 @@ class DeductionFigure:
 
 @dataclass(frozen=True, slots=True)
 class Benefit:
-    """One money part paid to the person: the form's title and line, its amount and its unit."""
+    """One listed money part: the form's title and line, its amount and its unit.
+
+    A part paid to the person in `return_benefits` and `other_benefits`, a part the person puts
+    aside in `savings`.
+    """
 
     title: str
     reference: str | None
@@ -75,7 +79,10 @@ class TakeHomeResult:
     the take-home plain sums of the figures.
 
     `figures` holds the income tax then each deduction, as computed; `income_tax` is the first of
-    them. `return_benefits` and `other_benefits` are the jurisdiction's own lists, every declared
+    them. `savings` is the jurisdiction's own list of money put aside, every declared part listed
+    (zeros included), and `total_savings` their sum: the take-home is the salary less
+    `total_deductions` and less `total_savings`, and the savings are not part of `total_deductions`.
+    `return_benefits` and `other_benefits` are the jurisdiction's own lists, every declared
     part listed (zeros included) and none counted in the take-home; both are empty where the
     jurisdiction declares none. A rate is `None` where the jurisdiction declares none; `trace` is
     `None` unless it was asked for.
@@ -85,6 +92,8 @@ class TakeHomeResult:
     figures: tuple[DeductionFigure, ...]
     total_deductions: Decimal
     income_tax: Decimal
+    savings: tuple[Benefit, ...]
+    total_savings: Decimal
     take_home: Decimal
     unit: UnitDescription
     average_tax_rate: Rate | None

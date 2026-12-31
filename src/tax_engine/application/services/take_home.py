@@ -31,6 +31,7 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.manifest import Manifest
 from tax_engine.domain.take_home import (
     FigureReference,
+    FigureValue,
     InputValue,
     TakeHomeFigures,
     Totals,
@@ -66,8 +67,8 @@ class TakeHomeService:
         Raises NotFoundError when the jurisdiction's manifest for the tax year declares no take-home
         figures, the engine's own errors for an `inputs` name that is not an input of the return or
         a value of the wrong type, and InvalidManifestError when a declared figure is not a decimal,
-        its form has not one worksheet, a rate has no unit or the figures taken off do not share one
-        unit.
+        its form has not one worksheet, a rate has no unit or the figures taken off and the
+        savings do not share one unit.
         """
         who = f"{request.jurisdiction} {request.tax_year}"
         manifest, declared = self._declared(request.jurisdiction, request.tax_year)
@@ -78,13 +79,25 @@ class TakeHomeService:
             TaxCalculationRequest(request.jurisdiction, request.tax_year, (salary, *answers))
         )
         read = [(name, reference.read(sheets, kinds)) for name, reference in declared.figures]
-        unit = shared_unit(who, (value for _, value in read))
-        totals = Totals.of(request.salary, ((name, value.amount) for name, value in read))
+        saved = [reference.read_benefit(sheets, kinds) for reference in declared.savings]
+        unit = shared_unit(
+            who, (*(value for _, value in read), *(FigureValue(v.amount, v.unit) for v in saved))
+        )
+        totals = Totals.of(
+            request.salary,
+            ((name, value.amount) for name, value in read),
+            (value.amount for value in saved),
+        )
         return TakeHomeResult(
             salary=totals.salary,
             figures=tuple(DeductionFigure(name, value.amount) for name, value in read),
             total_deductions=totals.total_deductions,
             income_tax=totals.income_tax,
+            savings=tuple(
+                Benefit(value.title, value.reference, value.amount, self._text.unit(value.unit))
+                for value in saved
+            ),
+            total_savings=totals.total_savings,
             take_home=totals.take_home,
             unit=self._text.unit(unit),
             average_tax_rate=(

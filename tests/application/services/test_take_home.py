@@ -36,6 +36,8 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.errors import NotFoundError
 from tax_engine.domain.jurisdiction import Jurisdiction
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
+from tax_engine.domain.manifest import Manifest
+from tax_engine.domain.take_home import FigureReference, TakeHomeFigures
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.registrations import JURISDICTIONS, artifact_kinds, units
 from tests.manifest_support import real_manifest
@@ -223,6 +225,53 @@ def test_quebec_lists_its_own_return_and_other_benefits(service: TakeHomeService
     at_seventy = service.compute(TakeHomeRequest(JurisdictionCode("CA-QC"), 2025, Decimal(70000)))
     assert [str(b.amount) for b in at_seventy.return_benefits] == ["0.00"] * 3
     assert [str(b.amount) for b in at_seventy.other_benefits] == ["0.00"]
+
+
+class _WithSavings:
+    """The real jurisdictions, each manifest declaring RRSP and FHSA contributions as savings."""
+
+    def __init__(self, source: JurisdictionSource) -> None:
+        self._source = source
+
+    def get_jurisdiction(self, code: JurisdictionCode) -> Jurisdiction:
+        found = self._source.get_jurisdiction(code)
+        return Jurisdiction(
+            found.code, tuple(replace(m, take_home=_saving(m)) for m in found.manifests)
+        )
+
+
+def _saving(manifest: Manifest) -> TakeHomeFigures:
+    assert manifest.take_home is not None
+    return replace(
+        manifest.take_home,
+        savings=(
+            FigureReference("ca/schedule_7", "ca/rrsp_contributions"),
+            FigureReference("ca/schedule_15", "ca/fhsa_contributions_in_2025"),
+        ),
+    )
+
+
+def test_savings_come_off_the_take_home_and_are_listed(service: TakeHomeService) -> None:
+    source = YamlJurisdictionSource(JURISDICTIONS.roots(), artifact_kinds(), units())
+    saving = TakeHomeService(_WithSavings(source), build_tax_computation(), EnglishTakeHomeText())
+    answers = {
+        "ca/rrsp_contributions_march_to_december": Decimal("3000"),
+        "ca/rrsp_contributions_january_to_march": Decimal("2000"),
+    }
+    request = TakeHomeRequest(JurisdictionCode("CA-ON"), 2025, Decimal(70000), inputs=answers)
+    plain = service.compute(request)
+    got = saving.compute(request)
+    assert [(s.reference, s.amount) for s in got.savings] == [
+        ("4", Decimal("5000")),
+        ("1", Decimal(0)),
+    ]
+    assert all(s.unit.name == "ca/cad" for s in got.savings)
+    assert got.total_savings == Decimal("5000.00")
+    assert got.total_deductions == plain.total_deductions
+    assert got.income_tax == plain.income_tax
+    assert got.take_home == plain.take_home - Decimal("5000.00")
+    assert plain.savings == ()
+    assert plain.total_savings == Decimal(0)
 
 
 class _WithoutTakeHome:

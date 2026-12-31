@@ -35,8 +35,21 @@ def test_totals_are_plain_sums() -> None:
         salary=D("70000.00"),
         income_tax=D("11497.09"),
         total_deductions=D("12574.57"),
+        total_savings=D("0"),
         take_home=D("57425.43"),
     )
+
+
+def test_savings_come_off_the_take_home_and_not_off_the_total_deductions() -> None:
+    got = Totals.of(
+        D("70000"),
+        [("income_tax", D("11497.09")), ("ei", D("1077.48"))],
+        [D("5000.00"), D("0.00"), D("8000.00")],
+    )
+    assert got.total_deductions == D("12574.57")
+    assert got.income_tax == D("11497.09")
+    assert got.total_savings == D("13000.00")
+    assert got.take_home == D("44425.43")
 
 
 def test_totals_with_no_income_tax_figure_have_none() -> None:

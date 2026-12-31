@@ -132,6 +132,11 @@ class TakeHomeFigures:
     person (parts of the return's refundable credits, and benefits paid outside the return), each
     entry listed with its title and line. Nothing in them is taken off the salary or counts toward
     the take-home.
+
+    `savings` is the jurisdiction's own list of money the person puts aside (for example into a
+    registered savings plan). Each is listed with its title and line, at 0.00 when blank. The
+    take-home is the salary less the total taken off, less the sum of the savings; the savings are
+    not part of the total taken off.
     """
 
     salary: str
@@ -141,6 +146,7 @@ class TakeHomeFigures:
     marginal_tax_rate: FigureReference | None = None
     return_benefits: tuple[FigureReference, ...] = ()
     other_benefits: tuple[FigureReference, ...] = ()
+    savings: tuple[FigureReference, ...] = ()
 
     INCOME_TAX = "income_tax"
 
@@ -148,6 +154,7 @@ class TakeHomeFigures:
         object.__setattr__(self, "deductions", tuple(self.deductions))
         object.__setattr__(self, "return_benefits", tuple(self.return_benefits))
         object.__setattr__(self, "other_benefits", tuple(self.other_benefits))
+        object.__setattr__(self, "savings", tuple(self.savings))
         names = [name for name, _ in self.deductions]
         for name in names:
             if names.count(name) > 1 or name == self.INCOME_TAX:
@@ -160,13 +167,14 @@ class TakeHomeFigures:
 
     @property
     def references(self) -> tuple[FigureReference, ...]:
-        """Every figure that is read, the rates and the benefits included."""
+        """Every figure that is read, the rates, the benefits and the savings included."""
         rates = (self.average_tax_rate, self.marginal_tax_rate)
         return (
             *(reference for _, reference in self.figures),
             *(rate for rate in rates if rate is not None),
             *self.return_benefits,
             *self.other_benefits,
+            *self.savings,
         )
 
 
@@ -208,20 +216,30 @@ def answer_type(kind: ArtifactKind[Any]) -> AnswerType:
 
 @dataclass(frozen=True, slots=True)
 class Totals:
-    """The salary less the figures taken off it: plain sums of printed cent lines.
+    """The salary less the figures taken off it and less the savings: plain sums of printed cent
+    lines.
 
     The salary is written to the cent (a salary is refused below a cent, so nothing is rounded).
+    `total_deductions` is the figures taken off and nothing else; `total_savings` is the savings.
     """
 
     salary: Decimal
     income_tax: Decimal
     total_deductions: Decimal
+    total_savings: Decimal
     take_home: Decimal
 
     @classmethod
-    def of(cls, salary: Decimal, figures: Iterable[tuple[str, Decimal]]) -> Totals:
-        """Take-home is the salary less the sum of the figures; only the salary is set to cents."""
+    def of(
+        cls,
+        salary: Decimal,
+        figures: Iterable[tuple[str, Decimal]],
+        savings: Iterable[Decimal] = (),
+    ) -> Totals:
+        """Take-home is the salary less the sum of the figures and the savings; only the salary is
+        set to cents."""
         kept = tuple(figures)
+        saved = sum(savings, Decimal(0))
         total = sum((amount for _, amount in kept), Decimal(0))
         income_tax = sum(
             (amount for name, amount in kept if name == TakeHomeFigures.INCOME_TAX), Decimal(0)
@@ -230,5 +248,6 @@ class Totals:
             salary=salary.quantize(CENTS),
             income_tax=income_tax,
             total_deductions=total,
-            take_home=salary - total,
+            total_savings=saved,
+            take_home=salary - total - saved,
         )
