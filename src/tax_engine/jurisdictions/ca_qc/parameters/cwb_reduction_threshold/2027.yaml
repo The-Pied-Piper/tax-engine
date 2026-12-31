@@ -1,11 +1,11 @@
-# Provisional: derived from the 2025 form text named in sources with the federal indexation factors for 2026 (2.0%) and 2027 (2.6%, CRA indexation page); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: 2025 amount 14170.05 x 1.02 (the federal 2026 factor) x 1.026 (the federal 2027 factor, CRA indexation page) = 14829.2407, rounded to the nearest dollar, halves up, to 14,829; the 2026 figure was 14,453. The same chain reproduces the federal 2027 page figures (1,633 -> 1,709; 26,855 -> 28,104).
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
 # Quebec Schedule 6 (5005-S6, 2025 edition) line 24: Line 24: If you did not have an eligible spouse or an eligible dependant, enter $14,170.05. If you had an eligible spouse but did not have an eligible dependant, enter $21,787.19. ...
 # The filer without an eligible dependant (answer no to line 38100) takes this figure: the printed $14,170.05 for a filer with no eligible spouse and no eligible dependant, claimed whole through core/credit_amount, so no salary reaches it; line
 # 24 chooses it by the answer to line 38100; line 25 subtracts it from line 23. It is the figure of Quebec's own Schedule 6 (`ca-qc/schedule_6`). The cent rounding of the file changes nothing on a whole-dollar figure.
 # The 2027 form is not yet published, so the figure is not yet confirmed against it.
 # The 19 Nov nearest-dollar ruling rounds to the whole dollar although the form prints cents.
-# Doubt: it is not confirmed that the federal factors (2.0% for 2026, 2.6% for 2027) are the ones Quebec Schedule 6 uses; Quebec's own indexation rates are 2.05% (2026) and 3.15% (2027, Quebec Finance parameters for 2027), and Quebec's work premium thresholds are revalued by their own formula. The figure is derived, not published.
+# Doubt: the 2026 figure was derived with the federal 2.0% factor, which is not confirmed to be the one Quebec Schedule 6 uses (Quebec's own indexation is 2.05% for 2026 and 3.15% for 2027, and Quebec has a CWB reconfiguration agreement); no 2027 Quebec Schedule 6 figure is published, so the 2026 figure is carried unchanged.
 # MUST BE REPLACED from the printed figure when CRA posts the 2027 Quebec Schedule 6.
 family: ca-qc/cwb_reduction_threshold
 tax_year: 2027
@@ -13,4 +13,4 @@ kind: credit
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
 rounding: {increment: "0.01", mode: half_up}
-amount: "14829"
+amount: "14453"

@@ -1,4 +1,4 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Provisional: taken from RAMQ's release of 30 June 2026 (maximum annual premium 789 from 1 July 2026); to be confirmed against the 2027 form text when Revenu Quebec publishes it.
 # Derivation: (789 + 789) / 2 = 789, the same averaging that gives the printed 2025 figure 755 = (744 + 766) / 2; the same figure as `schedule_k_line_87_maximum` for 2027, the form printing the same maximum on lines 87 and 94; RAMQ's maximum annual premium from 1 July 2026 is 789 (RAMQ release of 30 June 2026); the premium from 1 July 2027 is not published, so 789 is carried for the whole of 2027.
 # The 2025 form prints line 94 as "Maximum premium for 2025 ... 94 755 00" (Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C). The 2027 form is not yet published, so the figure is not yet confirmed against it.
 family: ca-qc/schedule_k_line_94_maximum

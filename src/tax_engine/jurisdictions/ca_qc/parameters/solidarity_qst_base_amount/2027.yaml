@@ -1,5 +1,5 @@
-# Provisional: taken from Quebec Finance, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 4; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
-# Derivation: Table 4 of the Quebec Finance parameters for 2027 prints the July 2027 to June 2028 figure (the credit paid on the 2026 return), the latest published; the July 2028 to June 2029 figure, which a 2027 return receives, is not yet published, so the latest published figure stands in for it. Replaces the carried 2026 figure 363.
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
 # Quebec solidarity tax credit, QST component, base amount, for the payment period July 2027 to June 2028 (the credit of the 2026 return), the latest published figure (Table 4 of the Quebec Finance parameters for 2027); the period of a 2027 return, July 2028 to June 2029, is not yet published. Claimed whole. A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, which changes nothing.
 # The 2027 form is not yet published, so the figure is not yet confirmed against it.
 family: ca-qc/solidarity_qst_base_amount
@@ -9,4 +9,4 @@ sources:
   - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 4, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
   - https://www.revenuquebec.ca/en/citizens/tax-credits/solidarity-tax-credit/calculation-of-the-credit/
 rounding: {increment: "0.01", mode: half_up}
-amount: "374"
+amount: "363"

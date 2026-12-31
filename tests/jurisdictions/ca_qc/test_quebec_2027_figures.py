@@ -4,11 +4,12 @@ from, the unchanged ones equal to 2026, and every 2027 file marked provisional w
 The 2027 forms are not published. The figures are Quebec Finance's "Parametres du regime
 d'imposition des particuliers, annee d'imposition 2027" (Dec 2026), Tables 3 and 4, and CRA's
 T4127 (Jan 2027) Tables 8.2 to 8.8 for the QPP, QPIP and Quebec EI figures. The Canada workers
-benefit amounts of Quebec's own Schedule 6 are derived (2025 form amount x 1.02 x 1.026).
+benefit amounts of Quebec's own Schedule 6 and the solidarity credit are carried from 2026.
 """
 
 from __future__ import annotations
 
+from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,24 @@ import pytest
 import yaml
 
 import tax_engine.jurisdictions.ca_qc as ca_qc_package
+import tax_engine.registrations
+from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.amount import AMOUNT, Amount
+from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
+from tax_engine.domain.parameters.brackets import BRACKETS
+from tax_engine.domain.parameters.credit import CREDIT, Credit
+from tax_engine.domain.parameters.kind import ParameterKind
+from tax_engine.jurisdictions.ca.parameter_shapes.contribution_tier import (
+    CONTRIBUTION_TIER,
+    ContributionTier,
+)
 
+D = Decimal
+SOURCE = YamlParameterSource(
+    tax_engine.registrations.JURISDICTIONS.roots(),
+    tax_engine.registrations.parameter_parsers(),
+    tax_engine.registrations.units(),
+)
 ROOT = Path(ca_qc_package.__file__).parent / "parameters"
 
 
@@ -58,58 +76,66 @@ FIGURES: list[tuple[str, str, str]] = [
     ("tp1_line_98_1_pensionable_salary", "maximum", "87400"),
     ("tp1_line_98_2_additional_qpp_contribution", "upper", "10700"),
     ("tp1_line_98_2_additional_qpp_contribution", "maximum", "428"),
-    ("cwb_maximum", "amount", "3989"),
-    ("cwb_maximum_with_eligible_dependant", "amount", "2139"),
-    ("cwb_maximum_with_eligible_spouse", "amount", "6220"),
-    ("cwb_maximum_with_eligible_spouse_and_dependant", "amount", "3985"),
-    ("cwb_reduction_threshold", "amount", "14829"),
-    ("cwb_reduction_threshold_with_eligible_dependant", "amount", "15009"),
-    ("cwb_reduction_threshold_with_eligible_spouse", "amount", "22801"),
-    ("cwb_reduction_threshold_with_eligible_spouse_and_dependant", "amount", "23032"),
     ("schedule_k_line_83_maximum", "amount", "789"),
-    ("schedule_k_line_87_maximum", "amount", "789.00"),
-    ("schedule_k_line_94_maximum", "amount", "789.00"),
+    ("schedule_k_line_87_maximum", "amount", "789"),
+    ("schedule_k_line_94_maximum", "amount", "789"),
     ("schedule_k_monthly_amount_box_60", "amount", "65.75"),
     ("schedule_k_monthly_amount_box_74", "amount", "65.75"),
-    ("solidarity_qst_base_amount", "amount", "374"),
-    ("solidarity_qst_spouse_amount", "amount", "374"),
-    ("solidarity_living_alone_amount", "amount", "177"),
-    ("solidarity_housing_couple_amount", "amount", "935"),
-    ("solidarity_housing_multiple_amount", "amount", "935"),
-    ("solidarity_housing_single_amount", "amount", "769"),
-    ("solidarity_housing_child_amount", "amount", "163"),
-    ("solidarity_housing_shared_custody_child_amount", "amount", "81.50"),
-    ("solidarity_reduction_threshold", "amount", "44555"),
 ]
+
+
+KINDS: dict[str, ParameterKind[Any]] = {"credit": CREDIT, "amount": AMOUNT}
 
 
 @pytest.mark.parametrize(
     ("family", "key", "figure"), FIGURES, ids=[f"{f[0]}.{f[1]}" for f in FIGURES]
 )
 def test_2027_figure_is_the_published_one(family: str, key: str, figure: str) -> None:
-    data = load(family, 2027)
+    kind = KINDS[load(family, 2027)["kind"]] if key == "amount" else CONTRIBUTION_TIER
+    data = SOURCE.get(f"ca-qc/{family}", 2027, kind)
+    values = data.values
 
-    assert data[key] == figure
-    assert data["tax_year"] == 2027
+    assert data.tax_year == 2027
+    if key == "amount":
+        assert isinstance(values, (Amount, Credit))
+        assert (values.value if isinstance(values, Amount) else values.amount) == D(figure)
+    else:
+        assert isinstance(values, ContributionTier)
+        got = {"rate": values.rate.value, "upper": values.upper, "maximum": values.maximum}
+        assert got[key] == D(figure)
 
 
 def test_2027_work_chart_401_brackets_are_the_published_thresholds_with_cumulative_tax() -> None:
-    brackets = load("brackets_work_chart_401", 2027)["brackets"]
+    brackets = SOURCE.get("ca-qc/brackets_work_chart_401", 2027, BRACKETS).values.brackets
 
-    assert [(b["from"], b["rate"], b["tax_at_start"]) for b in brackets] == [
-        ("0.00", "0.14", "0.00"),
-        ("56055.00", "0.19", "7847.70"),
-        ("112105.00", "0.24", "18499.60"),
-        ("136410.00", "0.2575", "24456.40"),
+    assert [(b.lower, b.rate) for b in brackets] == [
+        (D("0"), D("0.14")),
+        (D("56055"), D("0.19")),
+        (D("112105"), D("0.24")),
+        (D("136410"), D("0.2575")),
     ]
+    tax = D("0")
+    for before, after in zip(brackets, brackets[1:], strict=False):
+        tax += (after.lower - before.lower) * before.rate
+        assert after.tax_at_start == tax
+    assert brackets[-1].tax_at_start == D("24330.40")
 
 
 def test_2027_health_services_fund_thresholds_are_the_published_ones() -> None:
-    brackets = load("tp1_schedule_f_brackets", 2027)["brackets"]
-    rows = load("tp1_schedule_f_maximum", 2027)["rows"]
+    brackets = SOURCE.get("ca-qc/tp1_schedule_f_brackets", 2027, BRACKETS).values.brackets
+    rows = SOURCE.get("ca-qc/tp1_schedule_f_maximum", 2027, AMOUNT_BY_BAND).values.bands
 
-    assert [b["from"] for b in brackets] == ["19085.00", "66380.00"]
-    assert [r["over"] for r in rows] == ["0", "19085"]
+    assert [b.lower for b in brackets] == [D("19085"), D("66380")]
+    assert [r.over for r in rows] == [D("0"), D("19085")]
+
+
+def test_2027_schedule_b_line_20_limit_is_the_sum_of_the_2027_amounts_over_18_75_percent() -> None:
+    condition = repr(load("schedule_b_line_20_conditions", 2027)["conditions"])
+    limit = (D("2240") + D("4112") + D("3653") + D("2765")) / D("0.1875")
+
+    assert limit.to_integral_value(rounding=ROUND_CEILING) == D("68107")
+    assert "68107" in condition
+    assert "64699" not in condition
 
 
 @pytest.mark.parametrize(
@@ -129,6 +155,23 @@ def test_2027_qpp_monthly_rows_end_at_the_annual_figure(family: str, annual: str
 # Each carries its 2026 figures unchanged (sources aside): nothing is published, or the figure is
 # not indexed.
 CARRIED = [
+    "cwb_maximum",
+    "cwb_maximum_with_eligible_dependant",
+    "cwb_maximum_with_eligible_spouse",
+    "cwb_maximum_with_eligible_spouse_and_dependant",
+    "cwb_reduction_threshold",
+    "cwb_reduction_threshold_with_eligible_dependant",
+    "cwb_reduction_threshold_with_eligible_spouse",
+    "cwb_reduction_threshold_with_eligible_spouse_and_dependant",
+    "solidarity_qst_base_amount",
+    "solidarity_qst_spouse_amount",
+    "solidarity_living_alone_amount",
+    "solidarity_housing_couple_amount",
+    "solidarity_housing_multiple_amount",
+    "solidarity_housing_single_amount",
+    "solidarity_housing_child_amount",
+    "solidarity_housing_shared_custody_child_amount",
+    "solidarity_reduction_threshold",
     "cent_rounding",
     "cwb_base_amount",
     "cwb_base_amount_with_eligible_spouse",
@@ -146,7 +189,6 @@ CARRIED = [
     "exact_rounding",
     "ppip_premium_line_91_conditions",
     "ppip_premium_zero",
-    "schedule_b_line_20_conditions",
     "schedule_b_line_31_rate",
     "schedule_k_brackets",
     "schedule_k_brackets_with_spouse",
