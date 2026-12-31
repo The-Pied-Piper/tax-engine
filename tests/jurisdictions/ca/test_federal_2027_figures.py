@@ -8,6 +8,7 @@ adjustment for personal income tax and benefit amounts" and T4127 (Jan 2027) Tab
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -38,6 +39,7 @@ SOURCE = YamlParameterSource(
 )
 CRA_PAGE = "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html"
 T4127 = "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+PROVISIONAL_PREFIX = "# Provisional: "
 ROOT = tax_engine.registrations.JURISDICTIONS.roots()[Namespace("ca")] / "parameters"
 
 # (family, kind, 2027 figure, source): the indexation page rows and T4127 Table 8.x amounts.
@@ -205,6 +207,11 @@ def test_2027_equals_2026_where_nothing_is_published(family: str, kind: Paramete
         ("age_16_or_older_conditions", 2010, 2011),
         ("cpp_not_70_or_older_all_year_conditions", 1955, 1956),
         ("cwb_age_19_or_older_conditions", 2007, 2008),
+        ("age_18_or_older_conditions", 2008, 2009),
+        ("age_19_or_older_conditions", 2007, 2008),
+        ("cpp_not_under_18_all_year_conditions", 2008, 2009),
+        ("cpp_turned_18_in_year_conditions", 2008, 2009),
+        ("cpp_turned_70_in_year_conditions", 1956, 1957),
     ],
 )
 def test_2027_birth_year_cutoff_moves_on_one_year(
@@ -216,6 +223,13 @@ def test_2027_birth_year_cutoff_moves_on_one_year(
     assert repr(old).replace(str(year_in_2026), str(year_in_2027)) == repr(new)
 
 
+def test_2027_birth_year_bounds_move_on_one_year() -> None:
+    earliest = SOURCE.get("ca/earliest_birth_year", 2027, AMOUNT).values
+    latest = SOURCE.get("ca/latest_birth_year", 2027, AMOUNT).values
+
+    assert (earliest.value, latest.value) == (D("1907"), D("2027"))
+
+
 def test_2027_oas_repayment_limit_is_the_published_threshold() -> None:
     values = SOURCE.get("ca/other_payments_line_9_over_limit_conditions", 2027, CONDITIONS).values
 
@@ -223,11 +237,15 @@ def test_2027_oas_repayment_limit_is_the_published_threshold() -> None:
     assert "95323" not in repr(values)
 
 
-def test_every_2027_file_opens_with_the_provisional_and_derivation_lines() -> None:
-    files = sorted(ROOT.glob("*/2027.yaml"))
+@pytest.mark.parametrize("path", sorted(ROOT.glob("*/2027.yaml")), ids=lambda p: p.parent.name)
+def test_2027_file_opens_with_the_provisional_and_derivation_lines(path: Path) -> None:
+    lines = path.read_text().splitlines()
 
-    assert len(files) == len(list(ROOT.glob("*/2026.yaml")))
-    for path in files:
-        lines = path.read_text().splitlines()
-        assert lines[0].startswith("# Provisional: "), path
-        assert lines[1].startswith("# Derivation: "), path
+    assert lines[0].startswith(PROVISIONAL_PREFIX)
+    assert lines[1].startswith("# Derivation: ")
+
+
+def test_every_2026_family_has_a_2027_file() -> None:
+    assert sorted(p.parent.name for p in ROOT.glob("*/2027.yaml")) == sorted(
+        p.parent.name for p in ROOT.glob("*/2026.yaml")
+    )
