@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Federal Basic Personal Amount (BPAF) formula, and the CRA indexation page: maximum 16,879, minimum 15,214, so the supplement is 1,665; the thresholds are the starts of the 29% bracket (186,157) and the 33% bracket (265,203), range 79,046.
+# Basic personal amount, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/basic_personal_amount
+tax_year: 2027
+kind: taper
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+base: "15214"
+supplement: "1665"
+threshold: "186157"
+range: "79046"

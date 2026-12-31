@@ -1,0 +1,24 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: calculated: annual figure x n/12, rounded half-up to the cent; reproduces the 2026 rows. T4127 (Jan 2027) Table 8.6 prints the pensionable earnings subject to the second additional contribution, 10,700.00.
+# Second additional earnings band, 2027 tax year; one row for each number of months from 1 to 12, the annual figure 10700 times n/12 (the Schedule 8 "Monthly proration" column). Same role as the 2026 file. The "0" row is 0 of 12 months of the printed amount, added for a filer whose line A is 0 (not a printed figure).
+# The figures are in dollars and cents, so each rounds half-up to the cent, which changes none of them.
+family: ca/cpp_second_additional_earnings_maximum
+tax_year: 2027
+kind: amount_by_count
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amounts:
+  "0": "0.00"
+  "1": "891.67"
+  "2": "1783.33"
+  "3": "2675.00"
+  "4": "3566.67"
+  "5": "4458.33"
+  "6": "5350.00"
+  "7": "6241.67"
+  "8": "7133.33"
+  "9": "8025.00"
+  "10": "8916.67"
+  "11": "9808.33"
+  "12": "10700.00"

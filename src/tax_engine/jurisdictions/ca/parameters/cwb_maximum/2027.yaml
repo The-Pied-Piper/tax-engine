@@ -1,0 +1,13 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 1709 as published for 2027 on the CRA page, row "Maximum benefit for single individuals with no children" (fetched 31 Dec 2026), replacing the 2026 figure 1665; the 2027 form is not yet published. Budget 2026 proposes a Build Canada Workers Benefit for 2027 (maximums 1,859 and 3,143, phase-in threshold 500, phase-out thresholds 27,104 and 30,731, disability supplement phase-in 200); it is not enacted, so the indexed figures are used.
+# Maximum basic Canada workers benefit, 2027 tax year (line 21 of Schedule 6 in the 2025
+# edition), single filer with no eligible spouse or dependant: $1,709, claimed whole. The family maximum, $2,943, is
+# `ca/cwb_maximum_with_eligible_spouse_or_dependant`.
+# A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
+family: ca/cwb_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "1709"

@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.4 prints the base CPP rate 0.0475 and maximum 3,477.00; Table 8.3 prints the YMCE 73,200.00 (73,200 x 4.75% is exactly 3,477.00). The CRA CPP page prints the 2027 total rate 5.75% (4.75% base plus the 1.00% first additional, T4127 Table 8.5), so the two agree.
+# Cpp line 11 base contribution, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/cpp_line_11_base_contribution
+tax_year: 2027
+kind: contribution_tier
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.0475"
+lower: "0"
+upper: "73200"
+maximum: "3477.00"

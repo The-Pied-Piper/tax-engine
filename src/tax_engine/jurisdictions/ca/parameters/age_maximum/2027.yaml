@@ -1,0 +1,10 @@
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 9448.00 as published for 2027 on the CRA page, row "Age amount" (fetched 31 Dec 2026), replacing the 2026 figure 9208.00; the 2027 form is not yet published.
+# Age amount, maximum, 2027 tax year (Federal Worksheet, form 5000-D1): "Line 30100 - Age amount", line 1 "Maximum amount". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca/age_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "9448.00"

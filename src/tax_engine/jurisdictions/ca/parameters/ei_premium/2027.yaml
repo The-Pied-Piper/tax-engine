@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.7, row "Canada except QC": maximum insurable earnings 70,800.00, employee rate 0.0164, maximum premium 1,161.12 (70,800 x 1.64% is exactly 1,161.12).
+# Ei premium, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/ei_premium
+tax_year: 2027
+kind: contribution_tier
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.0164"
+lower: "0"
+upper: "70800"
+maximum: "1161.12"

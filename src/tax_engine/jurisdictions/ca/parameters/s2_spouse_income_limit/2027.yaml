@@ -1,0 +1,11 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 60044 is the first federal bracket threshold printed in T4127 (Jan 2027) Table 8.1; the rate is the lowest rate, 14%.
+# S2 spouse income limit, 2027 tax year: same role as the 2026 file, with the 2027 figures.
+family: ca/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "60044"
+rate: "0.14"

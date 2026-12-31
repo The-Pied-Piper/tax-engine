@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the supplement 1,665 and the range 79,046 as printed in T4127 (Jan 2027), Federal Basic Personal Amount (BPAF) Formula; the rounding is the project's choice.
+# Take-home marginal rate rounding, 2027 tax year: the rule for a rate of a further dollar that is a
+# quotient and not a finite decimal, the federal basic personal amount's fall (Federal Worksheet,
+# T4127 (Jan 2027) Federal Basic Personal Amount formula: the supplement 1,665 over the range 79,046 of a dollar for each dollar of net income
+# over the threshold). A marginal rate is not a dollars-and-cents box and no form prints a precision
+# for it, so the quotient rounds once, half-up to 0.0000001 (seven places), the project's choice.
+family: ca/marginal_rate_rounding
+tax_year: 2027
+kind: rounding_only
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.0000001", mode: half_up}
