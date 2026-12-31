@@ -1,0 +1,14 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 file 33,427 x the federal 2027 index factor 1.026 (T4127 Jan 2027 Table 8.2, Federal row; the 2026 Schedule 6 ruling indexes Alberta's moving figures by the federal factor), rounded down as in 2025 and as CRA prints the federal CWB figures: 33,427 x 1.026 = 34,296.1, so 34,296 (2025 amount 32,772 x 1.02 x 1.026 = 34,296.5 gives the same).
+# Alberta Schedule 6, 2027 tax year, line 24: "If you had an eligible spouse or an eligible
+# dependant, enter $32,772. If not, enter $26,159." (2025 text.) The figure for a filer with an eligible spouse or dependant, claimed whole through core/credit_amount. It replaces
+# `ca/cwb_reduction_threshold_with_eligible_spouse_or_dependant` in the Alberta manifest's import of Schedule 6. Rounds half-up to the cent, which changes nothing.
+# The 2027 Alberta Schedule 6 is not yet published; the figure is not confirmed against it.
+family: ca-ab/cwb_reduction_threshold_with_eligible_spouse_or_dependant
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s6/5009-s6-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "34296"
