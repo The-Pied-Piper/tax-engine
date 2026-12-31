@@ -1,5 +1,5 @@
-# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Provisional: indexed from the 2026 file by the T4127 (Jan 2027) Ontario index rate; to be confirmed against the 2027 form text when Ontario and CRA publish it.
+# Derivation: the 2026 figure 8813 indexed by 1.021 (the 2.1% Ontario index rate T4127 (Jan 2027) Table 8.2 prints) is 8998, rounded to the nearest dollar, half up; Ontario has not yet published its 2027 amount.
 # Ontario medical expense adapted van maximum, 2027 tax year (CRA 5006-PC "Ontario tax information for 2025", section "Line 58689": "The maximum Ontario claim for the cost of a van adapted for transporting a patient who requires the use of a wheelchair is
 # $8,813". It is a plain cap, not a credit.
 # The figure feeds an unprinted working step, so the dataset carries no rounding (exact); the cent
@@ -11,5 +11,6 @@ title: "medical expense adapted van maximum"
 unit: ca/cad
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5006-pc/5006-pc-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
 rounding: none
-amount: "8813"
+amount: "8998"

@@ -1,5 +1,5 @@
-# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Provisional: indexed from the 2026 file by the T4127 (Jan 2027) Ontario index rate; to be confirmed against the 2027 form text when Ontario and CRA publish it.
+# Derivation: the 2026 figure 1796 indexed by 1.021 (the 2.1% Ontario index rate T4127 (Jan 2027) Table 8.2 prints) is 1834, rounded to the nearest dollar, half up; Ontario has not yet published its 2027 amount.
 # Form ON428 line 27: pension income amount, maximum, 2027. The 2025 form prints "Pension income amount
 # (maximum $1,762)", a figure with no cents, so the amount rounds half-up to the cent, the
 # project's choice, as the form states no rounding rule.
@@ -8,5 +8,6 @@ tax_year: 2027
 kind: credit
 sources:
   - https://budget.ontario.ca/2026/fallstatement/provisions.html
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
 rounding: {increment: "0.01", mode: half_up}
-amount: "1796"
+amount: "1834"

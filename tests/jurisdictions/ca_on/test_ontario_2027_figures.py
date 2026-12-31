@@ -6,7 +6,7 @@ The 2027 forms are not published. The printed figures are CRA's T4127 (Jan 2027)
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +14,7 @@ import pytest
 
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
-from tax_engine.domain.parameters.amount import AMOUNT, Amount
+from tax_engine.domain.parameters.amount import AMOUNT
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.conditions import CONDITIONS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
@@ -81,16 +81,49 @@ def test_2027_first_bracket_limit_follows_the_brackets(family: str) -> None:
     assert (values.threshold, values.rate.value) == (D("55023"), D("0.0505"))
 
 
-# Each carries its 2026 figure unchanged: Ontario has published no 2027 amount for it.
+# Indexed by T4127 (Jan 2027) Table 8.2's Ontario rate, 0.021, to the nearest dollar, half up.
+INDEXED = [
+    ("age_income_threshold", "47210", "48201"),
+    ("age_maximum", "6342", "6475"),
+    ("eligible_dependant_amount_maximum", "11029", "11261"),
+    ("eligible_dependant_amount_base", "12132", "12387"),
+    ("spouse_amount_maximum", "11029", "11261"),
+    ("spouse_amount_base", "12132", "12387"),
+    ("pension_income_amount_maximum", "1796", "1834"),
+    ("s2_pension_income_amount_maximum", "1796", "1834"),
+    ("medical_expense_dollar_limit", "2940", "3002"),
+    ("medical_expense_adapted_van_maximum", "8813", "8998"),
+    ("medical_expense_attendant_care_maximum", "17627", "17997"),
+    ("medical_expense_attendant_care_death_maximum", "35253", "35993"),
+    ("medical_expense_patient_move_maximum", "3525", "3599"),
+]
+
+
+@pytest.mark.parametrize(("family", "old", "new"), INDEXED, ids=[i[0] for i in INDEXED])
+def test_2027_indexed_amount_is_the_2026_one_times_1_021_to_the_nearest_dollar(
+    family: str, old: str, new: str
+) -> None:
+    values = SOURCE.get(f"ca-on/{family}", 2027, CREDIT).values if family not in AMOUNTS else None
+    got = (
+        values.amount
+        if values is not None
+        else SOURCE.get(f"ca-on/{family}", 2027, AMOUNT).values.value
+    )
+    assert got == D(new)
+    assert (D(old) * D("1.021")).quantize(D("1"), rounding=ROUND_HALF_UP) == D(new)
+
+
+AMOUNTS = {
+    "medical_expense_dollar_limit",
+    "medical_expense_adapted_van_maximum",
+    "medical_expense_attendant_care_maximum",
+    "medical_expense_attendant_care_death_maximum",
+    "medical_expense_patient_move_maximum",
+}
+
+# Each carries its 2026 figure unchanged: it is a rate, rule or constant Ontario does not index.
 CARRIED: list[tuple[str, ParameterKind[Any]]] = [
-    ("age_income_threshold", CREDIT),
-    ("age_maximum", CREDIT),
-    ("eligible_dependant_amount_maximum", CREDIT),
-    ("spouse_amount_maximum", CREDIT),
-    ("pension_income_amount_maximum", CREDIT),
-    ("medical_expense_dollar_limit", AMOUNT),
-    ("medical_expense_adapted_van_maximum", AMOUNT),
-    ("credit_rate", RATE),
+    ("age_rate", RATE),
     ("lift_maximum", AMOUNT),
     ("on428_line_80_conditions", CONDITIONS),
 ]
@@ -103,8 +136,6 @@ def test_2027_equals_2026_where_nothing_is_published(family: str, kind: Paramete
 
     assert new.values == old.values
     assert new.rounding == old.rounding
-    if isinstance(new.values, Amount):
-        assert new.values.value == old.values.value
 
 
 @pytest.mark.parametrize("path", sorted(ROOT.glob("*/2027.yaml")), ids=lambda p: p.parent.name)

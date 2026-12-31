@@ -1,5 +1,5 @@
-# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Provisional: indexed from the 2026 file by the T4127 (Jan 2027) Ontario index rate; to be confirmed against the 2027 form text when Ontario and CRA publish it.
+# Derivation: the 2026 figure 17627 indexed by 1.021 (the 2.1% Ontario index rate T4127 (Jan 2027) Table 8.2 prints) is 17997, rounded to the nearest dollar, half up; Ontario has not yet published its 2027 amount.
 # Ontario medical expense attendant care maximum, 2027 tax year (CRA 5006-PC "Ontario tax information for 2025", section "Line 58689": "If the amount you claimed for medical expenses on your return includes an amount for attendant care
 # expenses that was limited to $10,000 ($20,000 in the year of death), the maximum Ontario claim for attendant care
 # expenses is $17,627 ($35,253 in the year of death)." This is the figure for a filer who did not die in the year; it is a plain cap, not a credit.
@@ -12,5 +12,6 @@ title: "medical expense attendant care maximum"
 unit: ca/cad
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5006-pc/5006-pc-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
 rounding: none
-amount: "17627"
+amount: "17997"
