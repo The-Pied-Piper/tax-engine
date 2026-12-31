@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds and rates as printed in T4127 (Jan 2027) Table 8.1, Northwest Territories row (54,381 / 108,765 / 176,827; 5.9% / 8.6% / 12.2% / 14.05%); tax_at_start calculated as the cumulative tax on the earlier brackets, rounded half-up to the cent, because the 2027 line 7 constants are not yet published: column 2 = 54,381 x 5.9% = 3,208.479 -> 3,208.48; column 3 = 3,208.479 + 54,384 x 8.6% = 7,885.503 -> 7,885.50; column 4 = 7,885.503 + 68,062 x 12.2% = 16,189.067 -> 16,189.07. UNCONFIRMED: re-check each against the 2027 form when it is out.
+# Northwest Territories 2027 brackets, Form NT428 Part A lines 2 to 8, columns 1 to 4. No rounding rule and no up_to, as in the 2025 file.
+family: ca-nt/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.059", tax_at_start: "0.00"}
+  - {from: "54381.00", rate: "0.086", tax_at_start: "3208.48"}
+  - {from: "108765.00", rate: "0.122", tax_at_start: "7885.50"}
+  - {from: "176827.00", rate: "0.1405", tax_at_start: "16189.07"}
