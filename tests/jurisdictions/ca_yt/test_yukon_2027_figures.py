@@ -92,7 +92,6 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("donations_credit_rate_line_47", RATE),
     ("exact_rounding", ROUNDING_ONLY),
     ("medical_expense_rate", RATE),
-    ("minimum_tax_carryover_rate", RATE),
     ("pension_income_amount_maximum", CREDIT),
     ("political_contribution_tax_credit_maximum", CREDIT),
     ("s2_pension_income_amount_maximum", CREDIT),
