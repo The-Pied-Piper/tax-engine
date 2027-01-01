@@ -503,3 +503,42 @@ def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> Payr
         s = max(Decimal(0), min(t4 + v1, 2 * _d(f.ontario_reduction) - (t4 + v1)))
     t2 = max(Decimal(0), t4 + v1 + v2 - s)
     return PayrollDeductions(cpp=cpp, cpp2=cpp2, ei=ei, federal_tax=t1, provincial_tax=t2)
+
+
+def salaries_to_check(year: int, province: str) -> tuple[Decimal, ...]:
+    """Salaries that cover `province` in `year`: every $2,500 up to $150,000, every $20,000 up to
+    $300,000 and a few above, then each edge T4127's formulas have: the federal and provincial
+    bracket thresholds (as annual taxable income A, so the salary that reaches them), the CPP, CPP2
+    and EI ceilings, the phase-outs of the basic personal amounts and the steps of the Ontario
+    health premium and the British Columbia reduction, each one dollar below, at and above."""
+    f = FIGURES[year]
+    edges: set[Decimal] = {Decimal(3500), _d(f.ympe), _d(f.yampe)}
+    edges.add(_d(f.ei_maximum) / _d(f.ei_rate))
+    edges.update(_d(t) for t in f.federal_phase_out)
+    if province == "MB":
+        edges.update((Decimal(200_000), Decimal(400_000)))
+    if province == "ON":
+        edges.update(Decimal(t) for t in (20_000, 36_000, 48_000, 72_000, 200_000))
+    if province == "BC":
+        edges.update(_d(t) for t in f.british_columbia_reduction[1:])
+    for threshold in (*f.tables["CA"].thresholds[1:], *f.tables[province].thresholds[1:]):
+        a = _d(threshold)
+        edges.add(a)
+        # The salary whose taxable income is `a`: add back the enhanced CPP it pays, and for a
+        # territory the zone deduction (at most 20% of net income).
+        salary = a
+        for _ in range(3):
+            cpp = annual_payroll_deductions(year, province, salary)
+            enhanced = cpp.cpp * (_d(f.cpp_rate) - _d(f.cpp_base_rate)) / _d(f.cpp_rate) + cpp.cpp2
+            net = a + enhanced
+            if province in NORTHERN:
+                zone = NORTHERN_RESIDENTS_DEDUCTION_PER_DAY * NORTHERN_RESIDENTS_DAYS
+                net = min(a + zone, a / (1 - NORTHERN_RESIDENTS_SHARE_OF_NET_INCOME)) + enhanced
+            salary = net
+        edges.add(salary)
+    grid = {Decimal(s) for s in range(5_000, 150_001, 2_500)}
+    grid.update(Decimal(s) for s in range(160_000, 300_001, 20_000))
+    grid.update(Decimal(s) for s in (400_000, 500_000, 750_000, 1_000_000))
+    for edge in edges:
+        grid.update(edge.to_integral_value(ROUND_HALF_UP) + step for step in (-1, 0, 1))
+    return tuple(sorted(s for s in grid if s > 0))

@@ -32,28 +32,13 @@ from tax_engine import build_take_home
 from tax_engine.application.models.take_home_request import TakeHomeRequest
 from tax_engine.application.services.take_home import TakeHomeService
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tests.t4127_payroll_support import JURISDICTIONS, YEARS, annual_payroll_deductions
-
-SALARIES = tuple(
-    Decimal(s)
-    for s in (
-        15_000,
-        20_000,
-        25_000,
-        35_000,
-        45_000,
-        55_000,
-        60_000,
-        80_000,
-        100_000,
-        120_000,
-        150_000,
-        200_000,
-        250_000,
-        300_000,
-        500_000,
-    )
+from tests.t4127_payroll_support import (
+    JURISDICTIONS,
+    YEARS,
+    annual_payroll_deductions,
+    salaries_to_check,
 )
+
 ROUNDING = Decimal("1.25")
 
 
@@ -87,9 +72,15 @@ def _engine(
     return {figure.name: figure.amount for figure in result.figures}
 
 
-@pytest.mark.parametrize("salary", SALARIES, ids=str)
-@pytest.mark.parametrize("province", JURISDICTIONS)
-@pytest.mark.parametrize("year", YEARS)
+CASES = [
+    pytest.param(year, province, salary, id=f"{year}-{province}-{salary}")
+    for year in YEARS
+    for province in JURISDICTIONS
+    for salary in salaries_to_check(year, province)
+]
+
+
+@pytest.mark.parametrize(("year", "province", "salary"), CASES)
 def test_salary_only_return_matches_payroll_formulas(
     service: TakeHomeService, year: int, province: str, salary: Decimal
 ) -> None:
@@ -117,7 +108,7 @@ def test_each_credit_outside_payroll_lowers_the_engine_tax(
     gaps = [
         annual_payroll_deductions(year, province, salary).income_tax
         - _engine(service, year, province, salary)["income_tax"]
-        for salary in SALARIES
+        for salary in salaries_to_check(year, province)
         if salary < credit.ceiling
     ]
 
