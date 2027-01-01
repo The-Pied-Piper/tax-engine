@@ -18,18 +18,19 @@ SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parse
 FAMILY = "ca-nu/volunteer_firefighters_and_search_and_rescue_credit"
 SOURCES = (
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",
-    "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
     "https://prod.gov.nu.ca/sites/default/files/documents/2021-10/income_tax_act-eng.pdf",
 )
 PROVISIONAL_HEADER = (
-    "# Provisional: derived from the 2025 form text by indexing under the Act; to be conf"
-    "irmed against the 2026 form text when CRA publishes it."
+    "# Provisional: derived from the 2025 form text by indexing under the Act; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: UNCONFIRMED. Nunavut Income Tax Act s. 2.13 indexes s. 6.2(1); 722"
-    " x 1.020 (T4127 Jan 2026 index 0.020) = 736 to the nearest dollar, half up (s. 2"
-    ".13(3)), replacing the 2025 figure carried forward. No government page prints th"
-    "e 2026 figure."
+    " x 1.020 (the 2026 index: the T4127 Jan 2026 Nunavut basic personal amount rises"
+    " 19,274 to 19,659, x 1.020) = 736.44, 736 to the nearest dollar, half up (s. 2.1"
+    "3(3)), replacing the 2025 figure carried forward. No government page prints the "
+    "2026 figure."
 )
 
 
