@@ -26,8 +26,17 @@ SOURCES = (
     "https://www.assembly.nl.ca/legislation/sr/statutes/i01-1.htm",
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
 )
-PROVISIONAL_HEADER = "# Provisional: derived from the Income Tax Act, 2000 (Newfoundland and Labrador) and T4127; to be confirmed against the 2026 form text when CRA publishes it."
-DERIVATION_HEADER = "# Derivation: Income Tax Act, 2000 s. 2 (f) defines the provincial percentage as the appropriate percentage (the lowest provincial rate, 8.7%) divided by the federal appropriate percentage (the lowest federal rate, 14%), expressed as a percentage rounded to the nearest one tenth: 8.7 / 14 = 62.14...%, so 62.1%. It replaces the 2025 figure 60% (8.7 / 14.5)."
+PROVISIONAL_HEADER = (
+    "# Provisional: derived from the Income Tax Act, 2000 (Newfoundland and Labrador) "
+    "and T4127; to be confirmed against the 2026 form text when CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: Income Tax Act, 2000 s. 2 (f) defines the provincial percentage as "
+    "the appropriate percentage (the lowest provincial rate, 8.7%) divided by the "
+    "federal appropriate percentage (the lowest federal rate, 14%), expressed as a "
+    "percentage rounded to the nearest one tenth: 8.7 / 14 = 62.14...%, so 62.1%. It "
+    "replaces the 2025 figure 60% (8.7 / 14.5)."
+)
 
 
 def test_2026_minimum_tax_rate_value() -> None:

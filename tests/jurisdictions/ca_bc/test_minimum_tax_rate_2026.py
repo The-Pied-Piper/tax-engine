@@ -24,8 +24,18 @@ SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
 FAMILY = "ca-bc/minimum_tax_rate"
-PROVISIONAL_HEADER = "# Provisional: derived from the British Columbia Income Tax Act (current to December 15, 2026) and T4127; to be confirmed against the 2026 form text when CRA publishes it."
-DERIVATION_HEADER = "# Derivation: Income Tax Act (British Columbia) s. 4.68 multiplies the federal minimum tax carryover by the appropriate percentage (the lowest rate in s. 4.1 (1), 5.6%) divided by the federal appropriate percentage (the lowest federal rate, 14%), the quotient rounded to the nearest one-thousandth (s. 4.68 (2)): 5.6 / 14 = 0.400. It replaces the 2025 figure 0.349 (5.06 / 14.5)."
+PROVISIONAL_HEADER = (
+    "# Provisional: derived from the British Columbia Income Tax Act (current to "
+    "December 15, 2026) and T4127; to be confirmed against the 2026 form text when "
+    "CRA publishes it."
+)
+DERIVATION_HEADER = (
+    "# Derivation: Income Tax Act (British Columbia) s. 4.68 multiplies the federal "
+    "minimum tax carryover by the appropriate percentage (the lowest rate in s. 4.1 "
+    "(1), 5.6%) divided by the federal appropriate percentage (the lowest federal "
+    "rate, 14%), the quotient rounded to the nearest one-thousandth (s. 4.68 (2)): "
+    "5.6 / 14 = 0.400. It replaces the 2025 figure 0.349 (5.06 / 14.5)."
+)
 
 
 def test_2026_minimum_tax_rate_is_the_lowest_bc_rate_over_the_lowest_federal_rate() -> None:
