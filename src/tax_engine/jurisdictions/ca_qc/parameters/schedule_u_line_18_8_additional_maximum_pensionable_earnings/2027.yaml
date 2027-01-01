@@ -1,0 +1,29 @@
+# Provisional: taken from CRA T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: calculated: annual figure 87,400 (T4127 (Jan 2027) Table 8.6) x n/12, rounded half-up to the cent; reproduces the 2025 rows.
+# Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B, line 18.8. The instructions say to find the
+# months to consider (column C of Table 1) in Table 2 "Monthly proportions" and enter the amount of column D
+# (Additional maximum pensionable earnings); with none of the Table 1 situations that is the 12-month row, $81,200.
+# The rows are the table's, one for each number of months from 1 to 12. The table prints no row for 0 months; the "0" row
+# is 0 of 12 months of the printed amount, added for a filer whose months are 0 (not a printed figure).
+# The description above is of the 2025 form line; the figures of this file are 2027, not yet confirmed against the 2027 form.
+family: ca-qc/schedule_u_line_18_8_additional_maximum_pensionable_earnings
+tax_year: 2027
+kind: amount_by_count
+sources:
+  - Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B and Table 2
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amounts:
+  "0": "0.00"
+  "1": "7283.33"
+  "2": "14566.67"
+  "3": "21850.00"
+  "4": "29133.33"
+  "5": "36416.67"
+  "6": "43700.00"
+  "7": "50983.33"
+  "8": "58266.67"
+  "9": "65550.00"
+  "10": "72833.33"
+  "11": "80116.67"
+  "12": "87400.00"
