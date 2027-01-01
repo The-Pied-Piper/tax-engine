@@ -1,0 +1,15 @@
+# Provisional: taken from Quebec Finance, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Derivation: figure as printed in the Quebec Finance parameters for 2027: reduction threshold of the credit for a person living alone 44,310 (Table 3); no rounding applied here.
+# the figures of this file replace its 2025 figures.
+# Revenu Quebec TP-1.D.B-V (2025-12), Schedule B, Part A, line 16: the printed figure is 42,090.00,
+# subtracted from the family income of line 15. Taken as printed and claimed whole; half-up to the
+# cent changes nothing.
+# The description above is of the 2025 form line; the figures of this file are 2027. The 2027 form is not yet published, so they are not yet confirmed against it.
+family: ca-qc/schedule_b_threshold_line_16
+tax_year: 2027
+kind: credit
+sources:
+  - Revenu Quebec TP-1.D.B-V (2025-12), Schedule B, Part A
+  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
+rounding: {increment: "0.01", mode: half_up}
+amount: "44310"

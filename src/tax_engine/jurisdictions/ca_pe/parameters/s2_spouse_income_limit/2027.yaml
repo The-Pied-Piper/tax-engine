@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the first Prince Edward Island bracket in T4127 (Jan 2027) Table 8.1 is 33,928 at 9.5%, the same as 2026 (ca-pe/brackets for 2027), so the threshold is 33,928 and the rate is 9.5%.
+# The 2027 Schedule PE(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2027 Schedule PE(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule PE(S2) line 6, 2027: "Enter the amount from line 26000 of their return on line 6 if it is $33,328 or less ... Amount from line 8 of their Form PE428 divided by 9.5%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-pe/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "33928"
+rate: "0.095"

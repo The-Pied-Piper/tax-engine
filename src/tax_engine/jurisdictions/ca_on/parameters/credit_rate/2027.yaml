@@ -1,0 +1,12 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.1, row ON, prints the lowest rate V as 5.05%, the same as 2026.
+# Ontario non-refundable tax credit rate, 2027 tax year (Form ON428 line 45): 5.05%, the lowest
+# rate V in T4127 Table 8.1 (Ontario). Applied once, to the sum of the credit amounts on the form.
+# The product is a dollars-and-cents box, so it rounds half-up to the cent, the project's choice.
+family: ca-on/credit_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.0505"

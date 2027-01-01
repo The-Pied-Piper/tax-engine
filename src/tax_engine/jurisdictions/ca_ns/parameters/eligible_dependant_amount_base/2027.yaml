@@ -1,0 +1,11 @@
+# Provisional: derived from the Nova Scotia page "Personal income tax rates and indexation" (2027) and the 2025 form text; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2025 line 14 base amount (12,618.00) is the 2025 line 16 maximum (11,744) plus the 2025 line 15 floor (874). The page prints the 2027 amount, 12,350 (row "Amount for an Eligible Dependent"), and no 2027 floor; the floor is carried forward unchanged from 2026 (874), so the 2027 base is 12,350 plus 874 = 13,224.
+# Nova Scotia amount for an eligible dependant, base, 2027 (Form NS428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/eligible_dependant_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "13224"

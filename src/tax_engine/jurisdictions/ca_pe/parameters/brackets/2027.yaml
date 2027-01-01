@@ -1,0 +1,28 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds 33,928 / 65,820 / 106,890 / 142,520 / 200,000 and rates 9.5% / 13.47% / 16.6% / 17.62% / 19% / 20% as printed in T4127 (Jan 2027) Table 8.1, identical to 2026 (T4127 (Jan 2027): "No indexing applies to British Columbia, Manitoba and Prince Edward Island"); tax_at_start carried forward unchanged from the 2026 file (the cumulative tax on the earlier brackets, exact, rounded half-up to the cent), because the 2027 line 7 constants are not yet published.
+# Prince Edward Island 2027 brackets, Form PE428 (CRA 5002-C) Part A, lines 2 to 8, columns 1 to 6,
+# laid out as the 2025 form does (column 1: line 1 is the first threshold or less; columns 2 to 5:
+# more than one threshold but not more than the next; column 6: more than $200,000). In every
+# column: line 3 the column's lower bound (0.00, 33,928.00, 65,820.00, 106,890.00, 142,520.00,
+# 200,000.00); line 5 the rate; line 7 the constant (0.00, 3,223.16, 7,519.01, 14,336.63, 20,614.64,
+# 31,535.84), derived in the Derivation line. The 2027 form is not published, so none of these is
+# a printed PE428 figure; lines 2, 4, 6 and 8 are computed.
+# Each bracket's `tax_at_start` is the line 7 constant of its column: once the 2027 form prints
+# them they are taken as printed, not recomputed from the rates.
+# This dataset has no rounding rule, as the form states none. The take-home build rounds line 6
+# half-up to the cent in its own part (ca-pe/cent_rounding).
+# There is no `up_to`: column 6 is unbounded ("more than $200,000"), so every line 1 falls in a column.
+# The 2027 PE428 text is not yet published, so the figures are not yet confirmed against it.
+family: ca-pe/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.095", tax_at_start: "0.00"}
+  - {from: "33928.00", rate: "0.1347", tax_at_start: "3223.16"}
+  - {from: "65820.00", rate: "0.166", tax_at_start: "7519.01"}
+  - {from: "106890.00", rate: "0.1762", tax_at_start: "14336.63"}
+  - {from: "142520.00", rate: "0.19", tax_at_start: "20614.64"}
+  - {from: "200000.00", rate: "0.2", tax_at_start: "31535.84"}

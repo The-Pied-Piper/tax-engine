@@ -1,0 +1,13 @@
+# Provisional: taken from the Manitoba Income Tax Act as amended by S.M. 2026, c. 44 (in force from January 1, 2027) and Manitoba Budget 2026 (Tax Measures, pages 144 to 145), fetched 31 Dec 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: S.M. 2026, c. 44, ss. 5(3)(b) and 62(6) replace the seniors top-up maximum of $357.14 with $385.71 from January 1, 2027; the budget states up to $385.71 for the 2027 tax year.
+# Form MB479 line 32: maximum of the family income amount, 2027 (CRA 5007-TC). The 2025 form prints "(maximum
+# $328.57)" on line 32, so the figure is held as printed and rounds half-up to the cent, the project's
+# choice, as the form states no rounding rule.
+family: ca-mb/renters_credit_income_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf
+  - https://web2.gov.mb.ca/laws/statutes/2026/pdf/c04426.pdf
+rounding: {increment: "0.01", mode: half_up}
+amount: "385.71"
