@@ -10,26 +10,55 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
 
+from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.amount import AMOUNT, Amount
+from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
+from tax_engine.domain.parameters.brackets import BRACKETS
+from tax_engine.domain.parameters.conditions import CONDITIONS
+from tax_engine.domain.parameters.credit import CREDIT, Credit
+from tax_engine.domain.parameters.kind import ParameterKind
+from tax_engine.domain.parameters.rate import RATE
+from tax_engine.domain.parameters.rounding_only import ROUNDING_ONLY
+from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
-from tests.jurisdictions.ca_nb.support import new_brunswick_packages
+from tests.jurisdictions.ca_nb.support import (
+    new_brunswick_packages,
+    new_brunswick_parameter_parsers,
+    new_brunswick_units,
+)
 
 D = Decimal
+SOURCE = YamlParameterSource(
+    new_brunswick_packages().roots(), new_brunswick_parameter_parsers(), new_brunswick_units()
+)
 ROOT = new_brunswick_packages().roots()[Namespace("ca-nb")] / "parameters"
 FACTOR = D("1.026")
+KINDS: dict[str, ParameterKind[Any]] = {
+    kind.name: kind
+    for kind in (AMOUNT, AMOUNT_BY_BAND, BRACKETS, CONDITIONS, CREDIT, RATE, ROUNDING_ONLY)
+}
+KINDS[THRESHOLD_RATE.name] = THRESHOLD_RATE
 
 
-def _load(family: str, year: int) -> dict[str, object]:
-    loaded = yaml.safe_load((ROOT / family / f"{year}.yaml").read_text())
-    assert isinstance(loaded, dict)
-    return loaded
+def _get(family: str, year: int) -> Any:
+    """The dataset parsed as the kind its own file names."""
+    raw = yaml.safe_load((ROOT / family / f"{year}.yaml").read_text())
+    return SOURCE.get(f"ca-nb/{family}", year, KINDS[raw["kind"]])
 
 
-def _index(figure: object) -> Decimal:
-    return (D(str(figure)) * FACTOR).quantize(D("1"), rounding=ROUND_HALF_UP)
+def _amount(family: str, year: int) -> Decimal:
+    values = _get(family, year).values
+    assert isinstance(values, (Amount, Credit))
+    return values.value if isinstance(values, Amount) else values.amount
+
+
+def _index(figure: Decimal) -> Decimal:
+    return (figure * FACTOR).quantize(D("1"), rounding=ROUND_HALF_UP)
 
 
 # (family, 2027 figure): the 2026 amount indexed, nearest dollar, halves up.
@@ -46,12 +75,6 @@ INDEXED = [
 ]
 
 
-@pytest.mark.parametrize(("family", "figure"), INDEXED, ids=[i[0] for i in INDEXED])
-def test_2027_amount_is_the_2026_amount_indexed_by_2_6_percent(family: str, figure: str) -> None:
-    assert D(str(_load(family, 2027)["amount"])) == D(figure)
-    assert _index(_load(family, 2026)["amount"]) == D(figure)
-
-
 T4127 = "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
 T4127_FAMILIES = [
     "basic_personal_amount",
@@ -64,56 +87,67 @@ T4127_FAMILIES = [
 ]
 
 
+@pytest.mark.parametrize(("family", "figure"), INDEXED, ids=[i[0] for i in INDEXED])
+def test_2027_amount_is_the_2026_amount_indexed_by_2_6_percent(family: str, figure: str) -> None:
+    assert _amount(family, 2027) == D(figure)
+    assert _index(_amount(family, 2026)) == D(figure)
+
+
 @pytest.mark.parametrize("family", T4127_FAMILIES)
 def test_2027_file_cites_t4127(family: str) -> None:
-    assert T4127 in _load(family, 2027)["sources"]  # type: ignore[operator]
-
-
-def test_2027_credit_rate_and_labour_sponsored_maximum_are_the_t4127_figures() -> None:
-    assert _load("credit_rate", 2027)["rate"] == "0.094"
-    assert _load("labour_sponsored_credit_maximum", 2027)["amount"] == "2000"
+    assert T4127 in _get(family, 2027).sources
 
 
 def test_2027_basic_personal_amount_is_the_t4127_table_8_2_figure() -> None:
-    assert _load("basic_personal_amount", 2027)["amount"] == "14019"
-    assert _index(_load("basic_personal_amount", 2026)["amount"]) == D("14019")
+    assert _amount("basic_personal_amount", 2027) == D("14019")
+    assert _index(_amount("basic_personal_amount", 2026)) == D("14019")
+
+
+def test_2027_credit_rate_and_labour_sponsored_maximum_are_the_t4127_figures() -> None:
+    assert _get("credit_rate", 2027).values.value == D("0.094")
+    assert _amount("labour_sponsored_credit_maximum", 2027) == D("2000")
 
 
 def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() -> None:
-    brackets = _load("brackets", 2027)["brackets"]
+    got = [(b.lower, b.rate, b.tax_at_start) for b in _get("brackets", 2027).values.brackets]
 
-    assert brackets == [
-        {"from": "0.00", "rate": "0.094", "tax_at_start": "0.00"},
-        {"from": "53693.00", "rate": "0.14", "tax_at_start": "5047.14"},
-        {"from": "107388.00", "rate": "0.16", "tax_at_start": "12564.44"},
-        {"from": "198902.00", "rate": "0.195", "tax_at_start": "27206.68"},
+    assert got == [
+        (D("0"), D("0.094"), D("0.00")),
+        (D("53693"), D("0.14"), D("5047.14")),
+        (D("107388"), D("0.16"), D("12564.44")),
+        (D("198902"), D("0.195"), D("27206.68")),
     ]
 
 
 @pytest.mark.parametrize("family", ["s2_spouse_income_limit", "unused_tuition_income_limit"])
 def test_2027_first_bracket_limit_follows_the_first_bracket(family: str) -> None:
-    data = _load(family, 2027)
+    values = _get(family, 2027).values
 
-    assert (data["threshold"], data["rate"]) == ("53693", "0.094")
+    assert (values.threshold, values.rate.value) == (D("53693"), D("0.094"))
 
 
 def test_2027_low_income_reduction_limits_follow_the_indexed_amounts() -> None:
-    base = D(str(_load("low_income_reduction_base_amount", 2027)["amount"]))
-    basic = D(str(_load("low_income_reduction_basic", 2027)["amount"]))
-    maximum = D(str(_load("low_income_reduction_maximum", 2027)["amount"]))
-    single = D(str(_load("low_income_reduction_single_income_limit", 2027)["amount"]))
-    family = D(str(_load("low_income_reduction_family_income_limit", 2027)["amount"]))
+    base = _amount("low_income_reduction_base_amount", 2027)
+    basic = _amount("low_income_reduction_basic", 2027)
+    maximum = _amount("low_income_reduction_maximum", 2027)
     rate = D("0.03")
 
     assert maximum == 2 * basic
-    assert single == (base + basic / rate).quantize(D("1"), rounding=ROUND_HALF_UP)
-    assert family == (base + maximum / rate).quantize(D("1"), rounding=ROUND_HALF_UP)
+    assert _amount("low_income_reduction_single_income_limit", 2027) == (
+        (base + basic / rate).quantize(D("1"), rounding=ROUND_HALF_UP)
+    )
+    assert _amount("low_income_reduction_family_income_limit", 2027) == (
+        (base + maximum / rate).quantize(D("1"), rounding=ROUND_HALF_UP)
+    )
 
 
 def test_2027_dependant_gate_pays_the_indexed_basic_reduction() -> None:
-    rows = _load("low_income_reduction_dependant_gate", 2027)["rows"]
+    bands = _get("low_income_reduction_dependant_gate", 2027).values.bands
 
-    assert rows == [{"over": "0", "amount": "0"}, {"over": "0.005", "amount": "839"}]
+    assert [(band.over, band.amount) for band in bands] == [
+        (D("0"), D("0")),
+        (D("0.005"), D("839")),
+    ]
 
 
 # Nothing is published for these, or they are a rule or a rate that is not indexed.
@@ -137,10 +171,11 @@ CARRIED = [
 
 @pytest.mark.parametrize("family", CARRIED)
 def test_2027_equals_2026_where_nothing_is_published(family: str) -> None:
-    old = _load(family, 2026)
-    new = _load(family, 2027)
+    old = _get(family, 2026)
+    new = _get(family, 2027)
 
-    assert {**new, "tax_year": 2026, "sources": None} == {**old, "sources": None}
+    assert new.values == old.values
+    assert new.rounding == old.rounding
 
 
 @pytest.mark.parametrize("path", sorted(ROOT.glob("*/2027.yaml")), ids=lambda p: p.parent.name)
