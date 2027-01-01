@@ -1,0 +1,11 @@
+# Provisional: taken from T4127 (Jan 2027) Table 8.1, the first New Brunswick bracket; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the first New Brunswick 2027 bracket is 53,693 at 9.4% (ca-nb/brackets for 2027, T4127 (Jan 2027) Table 8.1), so the threshold is 53,693 and the rate is 9.4%.
+# S2 spouse income limit, 2027: first bracket threshold and rate. MUST BE REPLACED from the printed figures when CRA posts the 2027 form.
+family: ca-nb/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "53693"
+rate: "0.094"

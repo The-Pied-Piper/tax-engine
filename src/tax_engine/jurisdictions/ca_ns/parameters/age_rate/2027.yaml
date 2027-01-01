@@ -1,0 +1,10 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; no government has published a 2027 figure (the Nova Scotia page lists no such amount and T4127 (Jan 2027) does not print it), so it is unconfirmed.
+# Age amount reduction rate, 2027 (Worksheet NS428, CRA 5003-D): "Line 58080 - Age amount", line 5 "Applicable rate 15%". The 2025 worksheet's "$69,055 or more, enter 0" follows from the arithmetic (5,734 less 15% of (69,055 - 30,828) is below zero), so it is not a dataset; with the 2027 maximum of 6,030 the zero point moves to 71,028 (30,828 + 6,030 / 0.15), and the engine takes it from the arithmetic. Line 6 is a dollars-and-cents box, so the product rounds half-up to the cent, the project's choice.
+family: ca-ns/age_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-d/5003-d-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.15"

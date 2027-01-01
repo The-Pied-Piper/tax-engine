@@ -1,0 +1,20 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds and rates as printed in T4127 (Jan 2027) Table 8.1; tax_at_start calculated as the cumulative tax on the earlier brackets, rounded half-up to the cent (reproduces the 2025 printed constants).
+# Ontario income tax brackets, 2027 tax year, from T4127 (Jan 2027), Table 8.1.
+# T4127 Table 8.1 also prints different whole-dollar K/KP constants; those are not the
+# ON428 line 7 constants, which are not yet published.
+# The 2027 ON428 is not yet published, so these figures are not yet confirmed against it.
+# Each bracket's `tax_at_start` is the cumulative tax on the earlier brackets, rounded
+# half-up to the cent.
+family: ca-on/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.0505", tax_at_start: "0.00"}
+  - {from: "55023.00", rate: "0.0915", tax_at_start: "2778.66"}
+  - {from: "110049.00", rate: "0.1116", tax_at_start: "7813.54"}
+  - {from: "150000.00", rate: "0.1216", tax_at_start: "12272.07"}
+  - {from: "220000.00", rate: "0.1316", tax_at_start: "20784.07"}

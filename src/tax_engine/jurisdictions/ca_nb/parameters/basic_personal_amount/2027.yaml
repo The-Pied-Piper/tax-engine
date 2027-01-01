@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.2, New Brunswick row (basic personal amount 14,019); no rounding applied here.
+# New Brunswick basic personal amount, 2027 tax year (Form NB428 line 9 and line 58040). Not income-tested.
+family: ca-nb/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "14019"

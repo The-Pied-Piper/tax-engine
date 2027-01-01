@@ -1,0 +1,49 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published.
+# ca-bc/sales_tax_credit_exclusions, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
+family: ca-bc/sales_tax_credit_exclusions
+tax_year: 2027
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Confined to a prison or similar institution at the end of the year and for more than six months in total for the year
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: Return of a person who died in 2025
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+  - text: Pre-bankruptcy return or in-bankruptcy return
+    parts:
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "1"}
+  - text: Not a resident of British Columbia on December 31
+    parts:
+      - tests:
+          - {reads: count, position: "4", relation: equal_to, than: "1"}
+  - text: Exempt from income tax at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "5", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner is claiming the sales tax credit for both of you
+    parts:
+      - tests:
+          - {reads: count, position: "6", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner confined to a prison or similar institution at the end of the year and for more than six months in total for the year
+    parts:
+      - tests:
+          - {reads: count, position: "7", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}
+  - text: Spouse or common-law partner exempt from income tax at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "8", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "9", relation: equal_to, than: "1"}

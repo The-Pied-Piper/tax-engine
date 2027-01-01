@@ -1,0 +1,10 @@
+# Provisional: indexed from the 2026 dataset and T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the indexed base amount 22,939 plus the indexed basic reduction 839 divided by the 3% rate (27,966.67) = 50,905.67, rounded to the nearest dollar, a half going up, = 50,906 (the 2026 limit 49,625 is derived the same way from its own 2026 figures).
+# New Brunswick low-income reduction, single income limit, 2027 (Form NB428, eligibility test above line 70): 50,906 expected, not printed.
+family: ca-nb/low_income_reduction_single_income_limit
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "50906"

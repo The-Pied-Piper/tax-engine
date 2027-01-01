@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.2, Nova Scotia row (LCP rate 0.200, LCP amount 2,000), the same as 2026; T4127 is a payroll publication and does not name the NS428 line, and the 2027 form is not yet published; no rounding applied here.
+# Form NS428 line 90: labour-sponsored venture capital tax credit, maximum, 2027. The line
+# prints a maximum with no cents, so the amount rounds half-up to the cent, the project's choice,
+# as the form states no rounding rule.
+# The 2027 NS428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-ns/labour_sponsored_credit_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "2000"
