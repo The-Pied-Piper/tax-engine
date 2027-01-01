@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.1, Nova Scotia row (highest rate 0.2100), the same as 2026; T4127 is a payroll publication and does not name the NS428 line, and the 2027 form is not yet published; no rounding applied here.
+# Nova Scotia donations and gifts credit rate, 2027 tax year (Form NS428 line 50): the amount
+# from line 14 of the federal Schedule 9 multiplied by 21%. The product is a dollars-and-cents
+# box, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+# The 2027 NS428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-ns/donations_credit_rate_line_50
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.21"
