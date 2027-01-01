@@ -82,9 +82,18 @@ def _families() -> list[Path]:
     return sorted(p for p in ROOT.iterdir() if p.is_dir())
 
 
+def test_every_2026_family_has_a_2027_file() -> None:
+    assert sorted(p.parent.name for p in ROOT.glob("*/2027.yaml")) == sorted(
+        p.parent.name for p in ROOT.glob("*/2026.yaml")
+    )
+
+
 def _figures(lines: list[str]) -> list[str]:
-    """The lines after the two header lines that are not comments, the year left out."""
-    return [x for x in lines[2:] if not x.startswith("#") and not x.startswith("tax_year:")]
+    """The lines after the two header lines that are not comments, the year and the source links
+    left out (a 2027 file may cite the 2027 page where 2026 cited the 2026 one)."""
+    return [
+        x for x in lines[2:] if not x.startswith(("#", "tax_year:", "  - https://", "sources:"))
+    ]
 
 
 @pytest.mark.parametrize("family", _families(), ids=lambda p: p.name)
