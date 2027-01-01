@@ -16,22 +16,26 @@ from tests.jurisdictions.ca_nu.support import nunavut_packages, nunavut_paramete
 D = Decimal
 SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
 FAMILY = "ca-nu/disability_amount_self"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nu/td1nu-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
-    " against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the CRA 2026 TD1NU named in sources; to be confirmed a"
+    "gainst the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 (Jan"
-    " and Jul 2026) nor an indexation page prints this figure and the 2026 form is "
-    "not yet published, so it is unconfirmed. Not indexed by guesswork."
+    '# Derivation: 16,733 as printed on the CRA 2026 TD1NU (item 5, "enter $16,733"),'
+    " replacing the 2025 figure 16,405 carried forward; it is 16,405 x 1.020 (Nunavut"
+    " Income Tax Act s. 2.13 indexes s. 2.24; T4127 Jan 2026 index 0.020). The 2026 f"
+    "orm is not yet published."
 )
 
 
 def test_2026_disability_amount_self_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.values == Credit(amount=D("16405"))
+    assert data.values == Credit(amount=D("16733"))
 
 
 def test_2026_disability_amount_self_rounding() -> None:
@@ -61,17 +65,16 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, CREDIT)
+def test_2026_differs_from_2025() -> None:
+    indexed = SOURCE.get(FAMILY, 2026, CREDIT)
     original = SOURCE.get(FAMILY, 2025, CREDIT)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert indexed.values != original.values
+    assert indexed.rounding == original.rounding
 
 
 def test_2025_disability_amount_self_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, CREDIT)
 
     assert data.values == Credit(amount=D("16405"))
-    assert data.sources == SOURCES
+    assert data.sources == SOURCES[:1]

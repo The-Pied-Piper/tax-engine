@@ -24,22 +24,28 @@ SOURCE = YamlParameterSource(
     nunavut_units(),
 )
 FAMILY = "ca-nu/medical_expenses_maximum"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+    "https://prod.gov.nu.ca/sites/default/files/documents/2021-10/income_tax_act-eng.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
-    " against the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the CRA indexation page named in sources; to be confir"
+    "med against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 (Jan"
-    " and Jul 2026) nor an indexation page prints this figure and the 2026 form is "
-    "not yet published, so it is unconfirmed. Not indexed by guesswork."
+    '# Derivation: 2890 as published for 2026 on the CRA indexation page (row "Medica'
+    'l expense tax credit (3% of net income ceiling)"), replacing the 2025 figure 283'
+    "4 carried forward. Nunavut Income Tax Act s. 2.23 applies federal s. 118.2 with "
+    "the federal s. 117.1 adjustments, so the limit is the federal ceiling. The 2026 "
+    "form is not yet published."
 )
 
 
 def test_2026_medical_expenses_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
-    assert data.values == Amount(D("2834"))
+    assert data.values == Amount(D("2890"))
 
 
 def test_2026_medical_expenses_maximum_rounding() -> None:
@@ -69,17 +75,16 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, AMOUNT)
+def test_2026_differs_from_2025() -> None:
+    indexed = SOURCE.get(FAMILY, 2026, AMOUNT)
     original = SOURCE.get(FAMILY, 2025, AMOUNT)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert indexed.values != original.values
+    assert indexed.rounding == original.rounding
 
 
 def test_2025_medical_expenses_maximum_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, AMOUNT)
 
     assert data.values == Amount(D("2834"))
-    assert data.sources == SOURCES
+    assert data.sources == SOURCES[:1]
