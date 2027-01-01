@@ -1,11 +1,12 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 form (line 55, "multiplied by 44.14%"); no 2026 source for it has been seen and the 2026 form is not yet published, so it is unconfirmed.
+# Provisional: derived from the Yukon Income Tax Act s. 6 (38) as amended by SY 2025 c. 6 (transition rule s. 6 (1)) and T4127; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: for minimum tax from years ending before 2025, Yukon Income Tax Act s. 6 (38) "A" is Yukon's lowest rate (6.4%) divided by the federal lowest rate (14%): 6.4 / 14 = 45.71...%, expressed here as 45.7%. It replaces the 2025 figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 onward ("C", 9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or later is overstated by about 1.8 points until the 2026 YT428 shows how line 55 splits.
 # Yukon minimum tax carryover rate, 2026 tax year (Form YT428 line 55): the amount from line 40427
-# of the return multiplied by 44.14%.
+# of the return multiplied by 45.7%.
 family: ca-yt/minimum_tax_carryover_rate
 tax_year: 2026
 kind: rate
 sources:
+  - https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.4414"
+rate: "0.457"

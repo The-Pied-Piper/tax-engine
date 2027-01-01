@@ -18,7 +18,7 @@ from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.kind import ParameterKind
-from tax_engine.domain.parameters.rate import RATE
+from tax_engine.domain.parameters.rate import RATE, Rate
 from tax_engine.domain.parameters.rounding_only import ROUNDING_ONLY
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
@@ -120,3 +120,10 @@ def test_every_2026_family_has_a_2027_file() -> None:
     assert sorted(p.parent.name for p in ROOT.glob("*/2027.yaml")) == sorted(
         p.parent.name for p in ROOT.glob("*/2026.yaml")
     )
+
+
+def test_2027_minimum_tax_carryover_rate_is_the_act_quotient() -> None:
+    # Yukon Income Tax Act s. 6 (38) "A": 6.4 / 14 = 45.71...%, held as 45.7%.
+    data = SOURCE.get("ca-yt/minimum_tax_carryover_rate", 2027, RATE)
+
+    assert data.values == Rate(D("0.457"))

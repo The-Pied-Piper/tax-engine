@@ -1,6 +1,7 @@
 """The 2026 `ca-yt/minimum_tax_carryover_rate` dataset, provisional.
 
-Pins the 2026 figure, rounding, sources, tax year and the two header comment lines of the file.
+Yukon Income Tax Act s. 6 (38) "A" is Yukon's lowest rate (6.4%) over the federal one (14%):
+6.4 / 14 = 45.71...%, held as 45.7%. The 2025 figure 44.14% was 6.4 / 14.5.
 """
 
 from __future__ import annotations
@@ -19,22 +20,22 @@ from tests.jurisdictions.ca_yt.support import (
 D = Decimal
 SOURCE = YamlParameterSource(yukon_packages().roots(), yukon_parameter_parsers())
 FAMILY = "ca-yt/minimum_tax_carryover_rate"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt",)
-PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+SOURCES = (
+    "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt",
 )
-DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 form (line 55, "
-    '"multiplied by 44.14%"); no 2026 source for it has been seen and the 2026 '
-    "form is not yet published, so it is unconfirmed."
+PROVISIONAL_HEADER = (
+    "# Provisional: derived from the Yukon Income Tax Act s. 6 (38) as amended by SY 2025 c. 6 "
+    "(transition rule s. 6 (1)) and T4127; to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 
 
 def test_2026_minimum_tax_carryover_rate_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(D("0.4414"))
+    assert data.values == Rate(D("0.457"))
+    assert (D("0.064") / D("0.14")).quantize(D("0.001")) == data.values.value
 
 
 def test_2026_minimum_tax_carryover_rate_rounding() -> None:
@@ -61,13 +62,8 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     lines = path.read_text().splitlines()
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1] == DERIVATION_HEADER
+    assert lines[1].startswith("# Derivation: ")
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+def test_2025_minimum_tax_carryover_rate_is_unchanged() -> None:
+    assert SOURCE.get(FAMILY, 2025, RATE).values == Rate(D("0.4414"))
