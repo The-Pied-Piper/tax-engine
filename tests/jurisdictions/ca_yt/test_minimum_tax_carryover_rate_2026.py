@@ -1,7 +1,8 @@
 """The 2026 `ca-yt/minimum_tax_carryover_rate` dataset, provisional.
 
 Yukon Income Tax Act s. 6 (38) "A" is Yukon's lowest rate (6.4%) over the federal one (14%):
-6.4 / 14 = 45.71...%, held as 45.7%. The 2025 figure 44.14% was 6.4 / 14.5.
+6.4 / 14 = 45.714...%, held as 45.71% like the 2025 form's 44.14%.
+The 2025 figure 44.14% was 6.4 / 14.5.
 """
 
 from __future__ import annotations
@@ -33,20 +34,19 @@ PROVISIONAL_HEADER = (
 DERIVATION_HEADER = (
     "# Derivation: for minimum tax from years ending before 2025, Yukon Income Tax "
     'Act s. 6 (38) "A" is Yukon\'s lowest rate (6.4%) divided by the federal lowest '
-    "rate (14%): 6.4 / 14 = 45.71...%, expressed here as 45.7% (a tenth of a "
-    "percent, as NL; the Act's own rounding rule has not been read). It replaces "
-    "the 2025 figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 "
-    'onward ("C", 9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or '
-    "later is overstated by about 1.8 points until the 2026 YT428 shows how line "
-    "55 splits."
+    "rate (14%): 6.4 / 14 = 45.714...%, expressed here as 45.71% (0.4571), to the "
+    "hundredth of a percent as the 2025 form prints 44.14%. It replaces the 2025 "
+    'figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 onward ("C", '
+    "9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or later is "
+    "overstated by about 1.8 points until the 2026 YT428 shows how line 55 splits."
 )
 
 
 def test_2026_minimum_tax_carryover_rate_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(D("0.457"))
-    assert (D("0.064") / D("0.14")).quantize(D("0.001")) == data.values.value
+    assert data.values == Rate(D("0.4571"))
+    assert (D("0.064") / D("0.14")).quantize(D("0.0001")) == data.values.value
 
 
 def test_2026_minimum_tax_carryover_rate_rounding() -> None:

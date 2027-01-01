@@ -123,7 +123,7 @@ def test_every_2026_family_has_a_2027_file() -> None:
 
 
 def test_2027_minimum_tax_carryover_rate_is_the_act_quotient() -> None:
-    # Yukon Income Tax Act s. 6 (38) "A": 6.4 / 14 = 45.71...%, held as 45.7%.
+    # Yukon Income Tax Act s. 6 (38) "A": 6.4 / 14 = 45.714...%, held as 45.71%.
     data = SOURCE.get("ca-yt/minimum_tax_carryover_rate", 2027, RATE)
 
-    assert data.values == Rate(D("0.457"))
+    assert data.values == Rate(D("0.4571"))
