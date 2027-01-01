@@ -10,8 +10,9 @@ enter the result on line 44."
 
 Rent paid for 5 months gives 0.00; 6 months gives the credit. The salary of $17,000 is below the
 $64,764 threshold (400.00); at $70,000 the net income of line 6 is 69,335.00, so line 41 is 4,571.00
-and line 43 is 91.42, giving 308.58. The 2026 figures follow the provisional 2026 datasets, carried
-from 2025. The figures were computed by hand from the printed lines, not an official example.
+and line 43 is 91.42, giving 308.58. For 2026 the threshold is the BC government's 66,189, so
+line 41 is 3,146.00 and line 43 is 62.92, giving 337.08. The figures were computed by hand from
+the printed lines, not an official example.
 """
 
 from __future__ import annotations
@@ -51,8 +52,15 @@ def _line_44(year: int, salary: str, months: int) -> Decimal:
     return bc479.get(kind).value
 
 
-@pytest.mark.parametrize("year", [2025, 2026])
-@pytest.mark.parametrize(("salary", "credit"), [("17000", "400.00"), ("70000", "308.58")])
+@pytest.mark.parametrize(
+    ("year", "salary", "credit"),
+    [
+        (2025, "17000", "400.00"),
+        (2025, "70000", "308.58"),
+        (2026, "17000", "400.00"),
+        (2026, "70000", "337.08"),
+    ],
+)
 def test_line_44_is_zero_for_five_months_and_the_credit_for_six(
     year: int, salary: str, credit: str
 ) -> None:
