@@ -13,11 +13,16 @@ from pathlib import Path
 import pytest
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.amount import AMOUNT, Amount
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
-from tests.jurisdictions.ca_nu.support import nunavut_packages, nunavut_parameter_parsers
+from tests.jurisdictions.ca_nu.support import (
+    nunavut_packages,
+    nunavut_parameter_parsers,
+    nunavut_units,
+)
 
 D = Decimal
 SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
@@ -48,6 +53,22 @@ def test_2027_age_amounts_are_the_2026_figure_indexed_by_the_t4127_factor(
     assert T4127 in data.sources
 
 
+def test_2027_disability_amount_is_the_indexed_2026_figure() -> None:
+    disability = SOURCE.get("ca-nu/disability_amount_self", 2027, CREDIT)
+
+    assert disability.values == Credit(amount=D("17168"))
+    assert T4127 in disability.sources
+
+
+def test_2027_medical_expenses_maximum_is_the_federal_ceiling() -> None:
+    source = YamlParameterSource(
+        nunavut_packages().roots(), nunavut_parameter_parsers(), nunavut_units()
+    )
+    data = source.get("ca-nu/medical_expenses_maximum", 2027, AMOUNT)
+
+    assert data.values == Amount(D("2966"))
+
+
 def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() -> None:
     data = SOURCE.get("ca-nu/brackets", 2027, BRACKETS)
 
@@ -75,6 +96,8 @@ CHANGED = {
     "s2_spouse_income_limit",
     "age_maximum",
     "age_income_threshold",
+    "disability_amount_self",
+    "medical_expenses_maximum",
 }
 
 
