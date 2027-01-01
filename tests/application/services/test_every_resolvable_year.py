@@ -44,11 +44,11 @@ def dataset_years(roots: Iterable[Path]) -> set[int]:
     }
 
 
-def own_roots(roots: Mapping[Namespace, Path]) -> list[Path]:
-    """The roots a province or territory owns: every root but the federal `ca` one, so a year only
-    the federal datasets name yet is not asked of a province until that province has a dataset
-    for it."""
-    return [root for namespace, root in roots.items() if namespace != Namespace("ca")]
+def own_roots(roots: Mapping[Namespace, Path], code: JurisdictionCode) -> list[Path]:
+    """The root a province or territory owns, the one named for its code (`CA-PE` owns `ca-pe`),
+    so a year only the federal datasets or another province name yet is not asked of it until it
+    has a dataset for that year."""
+    return [root for namespace, root in roots.items() if namespace == Namespace(str(code).lower())]
 
 
 def resolvable_years(roots: Iterable[Path], jurisdiction: Jurisdiction) -> list[int]:
@@ -102,7 +102,7 @@ def test_every_resolvable_tax_year_of_a_listed_jurisdiction_composes(
     service = factory.build_tax_computation()
     jurisdiction = YamlJurisdictionSource(roots, artifact_kinds(), units()).get_jurisdiction(code)
 
-    years = resolvable_years(own_roots(roots), jurisdiction)
+    years = resolvable_years(own_roots(roots, code), jurisdiction)
 
     require_supported_years(code, years)
     require_every_year_composes(service, code, years)
