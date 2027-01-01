@@ -1,5 +1,5 @@
 """The 2026 `ca-ns/eligible_dependant_amount_base` dataset, Form NS428 (5003-c-25e.txt), Line 14,
-the 2026 maximum 11,932 plus the carried floor 874: claimed whole (the `credit` kind). Rounds
+the 2026 base B 12,618 indexed under s.22A of the Act: claimed whole (the `credit` kind). Rounds
 half-up to the cent, the project's choice, as the form states no rounding rule. Provisional.
 """
 
@@ -23,16 +23,16 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-ns/eligible_dependant_amount_base"
 SOURCES = (
-    "https://notices.novascotia.ca/files/ftb-taxation/ftb-tn-personal-income-tax-indexation-update-2025-12-31.pdf",
-    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt",
+    "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf",
+    "https://www.novascotia.ca/personal-income-tax-rates-and-indexation",
 )
 YEAR = 2026
 
 
-def test_2026_eligible_dependant_amount_base_is_12806_00() -> None:
+def test_2026_eligible_dependant_amount_base_is_12820() -> None:
     data = SOURCE.get(FAMILY, YEAR, CREDIT)
 
-    assert data.values == Credit(amount=D("12806.00"))
+    assert data.values == Credit(amount=D("12820"))
 
 
 def test_2026_eligible_dependant_amount_base_rounds_half_up_to_the_cent() -> None:

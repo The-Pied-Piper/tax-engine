@@ -36,14 +36,16 @@ ROOT = Path(__file__).parents[3] / "src/tax_engine/jurisdictions/ca_ns/parameter
 NS_PAGE = "https://www.novascotia.ca/personal-income-tax-rates-and-indexation"
 
 # (family, 2027 figure): the page's "Non-refundable tax credits indexed" rows, and the base
-# amounts that are the published maximum plus the carried 874 floor.
+# amounts that are the Act's indexed B (s.22A(2) on s.10C/10D, $12,618).
 CREDITS = [
     ("basic_personal_amount", "12350"),
     ("age_maximum", "6030"),
     ("spouse_amount_maximum", "12350"),
     ("eligible_dependant_amount_maximum", "12350"),
-    ("spouse_amount_base", "13224"),
-    ("eligible_dependant_amount_base", "13224"),
+    ("spouse_amount_base", "13269"),
+    ("eligible_dependant_amount_base", "13269"),
+    ("spouse_amount_income_floor", "919"),
+    ("eligible_dependant_amount_income_floor", "919"),
 ]
 
 
@@ -87,8 +89,6 @@ SAME_AS_2026: list[tuple[str, ParameterKind[Any]]] = [
     ("s2_pension_income_amount_maximum", CREDIT),
     ("medical_expense_dollar_limit", AMOUNT),
     ("dependent_children_amount_line_75", CREDIT),
-    ("spouse_amount_income_floor", CREDIT),
-    ("eligible_dependant_amount_income_floor", CREDIT),
     ("low_income_reduction_conditions", CONDITIONS),
 ]
 
