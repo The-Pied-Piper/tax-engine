@@ -1,0 +1,11 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2025 schedule prints the first Ontario bracket limit and rate (5.05%); the 2027 threshold is the first bracket limit of `ca-on/brackets` 2027 (55,023, T4127 Table 8.1) and the rate is unchanged.
+# Line 2 is a dollars-and-cents box, so the result rounds half-up to the cent, the project's choice.
+family: ca-on/unused_tuition_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "55023"
+rate: "0.0505"

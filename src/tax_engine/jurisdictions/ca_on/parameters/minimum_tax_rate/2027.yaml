@@ -1,0 +1,14 @@
+# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Ontario minimum tax rate, 2027 tax year (Form ON428 line 59): 24.63%.
+# Line 59 applies it to the amount from line 40427 of the return, and Worksheet ON428 line 1 (ON428
+# line 72) to the amount from line 11 of Part 5 of Form T691. The product is a
+# dollars-and-cents box, so it rounds half-up to the cent, the project's choice, as the form
+# states no rounding rule.
+family: ca-on/minimum_tax_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.2463"
