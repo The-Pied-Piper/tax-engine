@@ -1,5 +1,5 @@
 # Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2027); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: 2966 as published for 2027 on the CRA page, row "Medical expense tax credit (3% of net income ceiling)" (fetched 31 Dec 2026), replacing the 2026 figure 2891 (2,834 x 1.02, rounded to the nearest dollar, half up); Yukon follows the federal ceiling (2,891 x 1.026 = 2,966.17, 2,966); the 2027 form is not yet published, so it is unconfirmed.
+# Derivation: 2966 as published for 2027 on the CRA page, row "Medical expense tax credit (3% of net income ceiling)" (fetched 31 Dec 2026); Yukon follows the federal ceiling, as it does for the basic and age amounts; the 2027 form is not yet published, so it is unconfirmed.
 # Yukon medical expenses dollar limit, 2027 tax year (Form YT428 line 39): "Enter whichever is less: $2,834
 # or the amount on line 38" in 2025. A plain cap, not a credit. Dollars-and-cents line, so it rounds
 # half-up to the cent, the project's choice, as the form states no rounding rule.
