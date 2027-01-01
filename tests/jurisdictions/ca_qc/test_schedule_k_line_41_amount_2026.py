@@ -17,11 +17,19 @@ FAMILY = "ca-qc/schedule_k_line_41_amount"
 PATH = (
     Path(ca_qc_package.__file__).parent / "parameters" / "schedule_k_line_41_amount" / "2026.yaml"
 )
-PROVISIONAL_PREFIX = (
-    "# Provisional: taken from Ministere des Finances du Quebec, "
-    "Bulletin d'information 2026-9 (10 December 2026)"
+PROVISIONAL_HEADER = (
+    "# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information "
+    "2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47, not printed "
+    "on a 2026 form; to be confirmed against the 2026 form text when Revenu Quebec "
+    "publishes it."
 )
-DERIVATION_PREFIX = "# Derivation: "
+DERIVATION_HEADER = (
+    "# Derivation: the 2025 printed figure 19890 is replaced by 20360, the printed 20,360 "
+    "for 1 adult, no child. Table 1 prints the 2026 exemptions: 1 adult no child 20,360; "
+    "1 adult 1 child 33,010; 1 adult 2 or more children 37,315; 2 adults no child 33,010; "
+    "2 adults 1 child 37,315; 2 adults 2 or more children 41,295. The 2026 form is not "
+    "yet published."
+)
 EXPECTED: dict[str, Any] = {
     "family": "ca-qc/schedule_k_line_41_amount",
     "tax_year": 2026,
@@ -50,5 +58,5 @@ def test_the_2026_file_is_for_tax_year_2026_of_this_family() -> None:
 def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     lines = PATH.read_text().splitlines()
 
-    assert lines[0].startswith(PROVISIONAL_PREFIX)
-    assert lines[1].startswith(DERIVATION_PREFIX)
+    assert lines[0] == PROVISIONAL_HEADER
+    assert lines[1] == DERIVATION_HEADER

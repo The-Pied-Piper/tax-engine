@@ -2,7 +2,7 @@
 # Derivation: the 2025 printed figure 19890 is replaced by 20360, the printed 20,360 for 1 adult, no child. Table 1 prints the 2026 exemptions: 1 adult no child 20,360; 1 adult 1 child 33,010; 1 adult 2 or more children 37,315; 2 adults no child 33,010; 2 adults 1 child 37,315; 2 adults 2 or more children 41,295. The 2026 form is not yet published.
 # Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 41: "If you had a spouse on December 31,
 # 2025, enter $32,240; otherwise, enter $19,890." For a filer without a spouse the figure
-# is the printed $19,890, taken as printed and claimed whole; the $32,240 of a filer with a spouse is
+# is, for 2025, the printed figure and, for 2026 and 2027, the bulletin figure (see Derivation), taken as printed and claimed whole; the $32,240 of a filer with a spouse is
 # `ca-qc/schedule_k_line_41_with_spouse_amount`. Half-up to the cent changes nothing.
 # The 2026 form is not yet published, so the figure is not yet confirmed against it.
 family: ca-qc/schedule_k_line_41_amount

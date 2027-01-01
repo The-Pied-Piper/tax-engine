@@ -2,7 +2,7 @@
 # Derivation: the 2025 printed figure 8120 is replaced by 8285, 41,295 (2 adults, 2 or more children) minus 33,010 (2 adults, no child) = 8,285, the same split the 2025 form prints (32,240 + 8,120 = 40,360). Table 1 prints the 2026 exemptions: 1 adult no child 20,360; 1 adult 1 child 33,010; 1 adult 2 or more children 37,315; 2 adults no child 33,010; 2 adults 1 child 37,315; 2 adults 2 or more children 41,295. The 2026 form is not yet published.
 # Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 42: "If you had a spouse on December 31,
 # 2025, and you had a dependent child (see line 447 in the guide for the definition), enter $4,220. If
-# you had more than one dependent child, enter $8,120." The figure for you had more than one dependent child is the printed $8,120, taken as
+# you had more than one dependent child, enter $8,120." The figure for you had more than one dependent child is, for 2025, the printed figure and, for 2026 and 2027, the bulletin figure (see Derivation), taken as
 # printed and claimed whole. Half-up to the cent changes nothing.
 # The 2026 form is not yet published, so the figure is not yet confirmed against it.
 family: ca-qc/schedule_k_line_42_more_than_one_child_amount

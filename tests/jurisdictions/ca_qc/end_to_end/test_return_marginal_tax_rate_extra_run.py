@@ -137,7 +137,7 @@ BREAK_STEPS: dict[tuple[int, int], int] = {
     (2025, 132_000): 50,  # TP-1 taxable income reaches the $129,590 Quebec column
     (2026, 19_250): 20,  # the federal tax starts (T1 line 42900 above 0)
     (2026, 20_250): 20,  # the Quebec tax starts (TP-1 line 432 above 0)
-    (2026, 27_000): 40,  # Schedule K line 48 reaches $5,000 (column A ends)
+    (2026, 27_000): 40,  # Schedule K line 48 reaches $5,000 a little above $27,040
     (2026, 56_250): 20,  # taxable income reaches the Quebec second column
     (2026, 59_000): 20,  # taxable income reaches the 5005-R second column
     (2026, 111_250): 5,  # a break a few dollars above (the Quebec third column); the step is wide
