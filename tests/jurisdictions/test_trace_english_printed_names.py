@@ -77,7 +77,7 @@ def test_numbered_lines_never_name_a_figure_by_its_internal_label(
     jurisdiction = YamlJurisdictionSource(roots, artifact_kinds(), units()).get_jurisdiction(code)
     engine = build_tax_computation()
     failures: list[str] = []
-    for year, salary in product(resolvable_years(own_roots(roots), jurisdiction), SALARIES):
+    for year, salary in product(resolvable_years(own_roots(roots, code), jurisdiction), SALARIES):
         sheets = engine.compute(
             TaxCalculationRequest(code, year, (Artifact(EMPLOYMENT_INCOME, Decimal(salary)),))
         )
