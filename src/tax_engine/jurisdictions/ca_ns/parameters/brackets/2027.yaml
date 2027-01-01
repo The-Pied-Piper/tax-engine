@@ -1,0 +1,28 @@
+# Provisional: taken from the Nova Scotia page "Personal income tax rates and indexation" and T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds 32,080 / 64,160 / 100,827 / 162,624 and rates 8.79% / 14.95% / 16.67% / 17.5% / 21% as published for 2027 on the Nova Scotia page (indexation 3.5%, OIC 2026-341) and as printed in T4127 (Jan 2027) Table 8.1, Nova Scotia row; tax_at_start calculated as the cumulative tax on the earlier brackets, exact, then rounded half-up to the cent, the way the 2025 printed constants come out (32,080 x 8.79% = 2,819.832, 2,819.83; plus 32,080 x 14.95% = 4,795.96, cumulative 7,615.792, 7,615.79; plus 36,667 x 16.67% = 6,112.3889, cumulative 13,728.1809, 13,728.18; plus 61,797 x 17.5% = 10,814.475, cumulative 24,542.6559, 24,542.66), because the 2027 line 7 constants are not yet published. T4127 prints the payroll constants KP 0 / 1,976 / 3,080 / 3,917 / 9,608, which are a different quantity and are not used here.
+# Nova Scotia 2027 brackets, Form NS428 (CRA 5003-C) Part A, lines 2 to 8, columns 1 to 5, laid
+# out as the 2025 form does (column 1: line 1 is the first threshold or less; columns 2 to 4:
+# more than one threshold but not more than the next; column 5: more than $162,624). In every
+# column: line 3 the column's lower bound (0.00, 32,080.00, 64,160.00, 100,827.00, 162,624.00);
+# line 5 the rate; line 7 the constant (0.00, 2,819.83, 7,615.79, 13,728.18, 24,542.66), derived
+# in the Derivation line. The 2027 form is not published, so none of these is a printed NS428
+# figure; lines 2, 4, 6 and 8 are computed.
+# Each bracket's `tax_at_start` is the line 7 constant of its column: once the 2027 form prints
+# them they are taken as printed, not recomputed from the rates.
+# This dataset has no rounding rule, as the form states none. The take-home build rounds line 6
+# half-up to the cent in its own part (ca-ns/cent_rounding).
+# There is no `up_to`: column 5 is unbounded, so every line 1 falls in a column.
+# The 2027 NS428 text is not yet published, so the figures are not yet confirmed against it.
+family: ca-ns/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.0879", tax_at_start: "0.00"}
+  - {from: "32080.00", rate: "0.1495", tax_at_start: "2819.83"}
+  - {from: "64160.00", rate: "0.1667", tax_at_start: "7615.79"}
+  - {from: "100827.00", rate: "0.175", tax_at_start: "13728.18"}
+  - {from: "162624.00", rate: "0.21", tax_at_start: "24542.66"}

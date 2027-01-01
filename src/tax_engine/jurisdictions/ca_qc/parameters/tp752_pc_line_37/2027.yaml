@@ -1,0 +1,11 @@
+# Provisional: taken from Quebec Finance, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Derivation: figure as printed in the Quebec Finance parameters for 2027: reduction threshold of the career extension credit 59,475 (Table 3, career extension tax credit), replacing the 2026 figure 57,660; no rounding applied here.
+# TP-752.PC-V (2026-10), line 37 "- 37 57,660 00" prints the 2026 figure; the 2027 figure is the one in Table 3 of the Quebec Finance parameters, taken as printed and claimed whole; half-up to the cent changes nothing.
+family: ca-qc/tp752_pc_line_37
+tax_year: 2027
+kind: credit
+sources:
+  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
+  - Revenu Quebec TP-752.PC-V (2026-10)
+rounding: {increment: "0.01", mode: half_up}
+amount: "59475"

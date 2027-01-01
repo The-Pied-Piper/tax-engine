@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2027 base is taken as the 2027 basic personal amount, T4127 (Jan 2027) Table 8.2, Alberta row (23,225), as the 2026 file does; no rounding applied here.
+# Alberta spouse or common-law partner amount, base, 2027 (Form AB428 line 18): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ab/spouse_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "23225.00"

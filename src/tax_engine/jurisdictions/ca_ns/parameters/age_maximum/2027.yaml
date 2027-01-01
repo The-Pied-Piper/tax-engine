@@ -1,0 +1,10 @@
+# Provisional: taken from the Nova Scotia page "Personal income tax rates and indexation" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 6030 as published for 2027 on the Nova Scotia page, row "Age Amount" (indexation 3.5%, OIC 2026-341; fetched 31 Dec 2026), replacing the 2026 figure 5826; the 2027 form is not yet published.
+# Age amount, maximum, 2027 (Worksheet NS428, CRA 5003-D): "Line 58080 - Age amount", line 1 "Maximum amount 5,734.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/age_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+rounding: {increment: "0.01", mode: half_up}
+amount: "6030"
