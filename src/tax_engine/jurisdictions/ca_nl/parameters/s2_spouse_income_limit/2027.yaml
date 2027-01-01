@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027) Table 8.1, the first Newfoundland and Labrador bracket; to be confirmed against the 2027 form text when CRA publishes the schedule.
+# Derivation: the 2027 first Newfoundland and Labrador bracket is 46,152 at 8.7% (ca-nl/brackets_lines_2_to_8 for 2027, T4127 (Jan 2027) Table 8.1), so the threshold is 46,152 and the rate is 8.7%.
+# The 2027 Schedule NL(S2) is not yet published; the figures are not confirmed against it.
+# Income threshold and rate for the spouse's taxable income on Schedule NL(S2) line 6, 2027: "Enter the amount from line 26000 of their return on line 6 if it is $44,192 or less ... Amount from line 8 or 15, whichever applies, of their Form NL428 divided by 8.7%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nl/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "46152"
+rate: "0.087"
