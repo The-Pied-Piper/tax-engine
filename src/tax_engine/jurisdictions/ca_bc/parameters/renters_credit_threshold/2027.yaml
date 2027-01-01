@@ -1,10 +1,10 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file. T4127 (Jan 2027) says the 2027 to 2030 indexation pause excepts the renter's tax credit, so this figure may be indexed for 2027, but no government page prints a 2027 amount; revisit when BC publishes it.
+# Derivation: carried forward unchanged from the 2026 file (66,189, from the BC page "Renter's tax credit", which prints no 2027 amount, fetched 1 Jan 2027). T4127 (Jan 2027) says the 2027 to 2030 indexation pause excepts the renter's tax credit, so this figure may be indexed for 2027, but no government page prints a 2027 amount; revisit when BC publishes it.
 # ca-bc/renters_credit_threshold, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/renters_credit_threshold
 tax_year: 2027
 kind: credit
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-tc/5010-tc-25e.txt
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/renters-tax-credit
 rounding: {increment: "0.01", mode: half_up}
-amount: "64764"
+amount: "66189"

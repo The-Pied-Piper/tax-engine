@@ -1,6 +1,6 @@
 """The 2026 `ca-bc/renters_credit_threshold` dataset
 (Form BC479 line 40),
-carried from 2025 (provisional)."""
+from the BC government page (provisional)."""
 
 from __future__ import annotations
 
@@ -20,13 +20,15 @@ SOURCE = YamlParameterSource(
     british_columbia_packages().roots(), british_columbia_parameter_parsers()
 )
 FAMILY = "ca-bc/renters_credit_threshold"
-CRA_FORM_TEXT = "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-tc/5010-tc-25e.txt"
+BC_PAGE = (
+    "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/renters-tax-credit"
+)
 
 
-def test_2026_renters_credit_threshold_is_the_printed_figure() -> None:
+def test_2026_renters_credit_threshold_is_the_bc_published_figure() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.values == Credit(amount=Decimal("64764"))
+    assert data.values == Credit(amount=Decimal("66189"))
 
 
 def test_2026_renters_credit_threshold_rounds_half_up_to_the_cent() -> None:
@@ -35,10 +37,10 @@ def test_2026_renters_credit_threshold_rounds_half_up_to_the_cent() -> None:
     assert data.rounding == RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_renters_credit_threshold_cites_the_bc479_text() -> None:
+def test_2026_renters_credit_threshold_cites_the_bc_page() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.sources == (CRA_FORM_TEXT,)
+    assert data.sources == (BC_PAGE,)
 
 
 def test_2026_renters_credit_threshold_says_in_its_header_that_it_is_provisional() -> None:
@@ -49,5 +51,5 @@ def test_2026_renters_credit_threshold_says_in_its_header_that_it_is_provisional
         / "2026.yaml"
     ).read_text(encoding="utf-8")
 
-    assert text.startswith("# Provisional: taken from the 2025 form text")
-    assert "# Derivation: carried forward unchanged from the 2025 file" in text
+    assert text.startswith("# Provisional: taken from the Government of British Columbia page")
+    assert "$66,189" in text
