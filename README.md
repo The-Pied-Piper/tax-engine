@@ -9,7 +9,7 @@
 
 Tax rules live as data taken as printed from the tax authority's own forms. Each form line is one small, tested step. You can follow any figure back to the form line it came from. It powers the live take-home calculator at [aftertaxlens.com](https://aftertaxlens.com).
 
-Supported today: Canada (federal), Ontario, Alberta, British Columbia, Manitoba, New Brunswick, Saskatchewan, Newfoundland and Labrador, Nova Scotia, the Northwest Territories, Prince Edward Island, Nunavut, Quebec and Yukon, tax years 2025 and 2026 (2026 is provisional). More forms, lines, years and jurisdictions are added over time (see [Coverage](#coverage)).
+Supported today: Canada (federal), Ontario, Alberta, British Columbia, Manitoba, New Brunswick, Saskatchewan, Newfoundland and Labrador, Nova Scotia, the Northwest Territories, Prince Edward Island, Nunavut, Quebec and Yukon, tax years 2025, 2026 and 2027 (2026 and 2027 are provisional). More forms, lines, years and jurisdictions are added over time (see [Coverage](#coverage)).
 
 ## Example: a $70,000 salary (tax year 2025)
 
@@ -37,7 +37,7 @@ line 90: Line 88 (CA$3311.45) plus line 89 (CA$600.00) gives CA$3911.45 (rounded
 - **Rules are data.** Rates, thresholds and limits are datasets copied as printed, never recomputed in code.
 - **Follows the published forms.** The engine follows the CRA's published T1 return forms and schedules, and the provincial and territorial forms, line by line. Where CRA has not yet published a year's forms, a figure may come from CRA's payroll deductions formulas (T4127) and is marked provisional until the forms are out. Tests run T4127's formulas, annualized, against the engine's results for a salary-only return. It is an independent estimation tool and has not been reviewed or approved by the CRA.
 - **Exact arithmetic.** `Decimal` everywhere, never `float`. Rounding happens only where a dataset says to round, as the form does.
-- **Checked over a range of salaries.** We check the engine's results over more than a hundred salaries per province and year, covering every bracket edge and the CPP and EI ceilings.
+- **Checked against CRA's payroll formulas.** For a salary-only return, the engine's CPP, EI and income tax are compared with T4127's formulas for every province and territory T4127 covers (all but Quebec), for 2025, 2026 and 2027, at 15 salaries from $15,000 to $500,000. CPP and EI agree to the cent and income tax within $1.25, except where the return claims a low-income credit that payroll leaves out.
 - **Jurisdiction-agnostic core.** Jurisdictions are plugins that add forms, datasets and capabilities; adding one does not change the core.
 
 ## Quick start
@@ -124,20 +124,20 @@ A jurisdiction's manifest lists the forms that make up a return. Each form is bu
 
 | Jurisdiction | Year | Forms and lines built |
 | --- | --- | --- |
-| Canada (federal) | 2025, 2026 (provisional) | T1 General tax lines, Schedule 8 (CPP), T2204 (EI), Schedule 6 (Canada workers benefit), taxable income |
-| Ontario | 2025, 2026 (provisional) | ON428 (Ontario tax), ON428-A (LIFT credit) |
-| Alberta | 2025, 2026 (provisional) | AB428 (Alberta tax), Worksheet AB428 (Alberta supplemental tax credit) |
-| British Columbia | 2025, 2026 (provisional) | BC428 (British Columbia tax), BC479 (BC refundable tax credits) |
-| Manitoba | 2025, 2026 (provisional) | MB428 (Manitoba tax), Worksheet MB428 (basic personal amount), MB428-A (family tax benefit), MB479 (Manitoba credits) |
-| New Brunswick | 2025, 2026 (provisional) | NB428 (New Brunswick tax) |
-| Saskatchewan | 2025, 2026 (provisional) | SK428 (Saskatchewan tax) |
-| Newfoundland and Labrador | 2025, 2026 (provisional) | NL428 (Newfoundland and Labrador tax), Worksheet NL428 (age amount and disability amount for self) |
-| Nova Scotia | 2025, 2026 (provisional) | NS428 (Nova Scotia tax) |
-| Northwest Territories | 2025, 2026 (provisional) | NT428 (Northwest Territories tax), Worksheet NT428 (age amount), T2222 (northern residents deductions) |
-| Prince Edward Island | 2025, 2026 (provisional) | PE428 (Prince Edward Island tax) |
-| Nunavut | 2025, 2026 (provisional) | NU428 (Nunavut tax), Nunavut Schedule 6 (Canada workers benefit) |
-| Quebec | 2025, 2026 (provisional) | CRA 5005-R (T1 for Quebec residents) with Schedules 6, 8 and T2204, and Revenu Quebec TP-1 with Work Charts 201 and 401 and Schedules B, F, K, P and U, plus the solidarity tax credit |
-| Yukon | 2025, 2026 (provisional) | YT428 (Yukon tax), T2222 (northern residents deductions) |
+| Canada (federal) | 2025, 2026, 2027 (2026 and 2027 provisional) | T1 General tax lines, Schedule 8 (CPP), T2204 (EI), Schedule 6 (Canada workers benefit), taxable income |
+| Ontario | 2025, 2026, 2027 (2026 and 2027 provisional) | ON428 (Ontario tax), ON428-A (LIFT credit) |
+| Alberta | 2025, 2026, 2027 (2026 and 2027 provisional) | AB428 (Alberta tax), Worksheet AB428 (Alberta supplemental tax credit) |
+| British Columbia | 2025, 2026, 2027 (2026 and 2027 provisional) | BC428 (British Columbia tax), BC479 (BC refundable tax credits) |
+| Manitoba | 2025, 2026, 2027 (2026 and 2027 provisional) | MB428 (Manitoba tax), Worksheet MB428 (basic personal amount), MB428-A (family tax benefit), MB479 (Manitoba credits) |
+| New Brunswick | 2025, 2026, 2027 (2026 and 2027 provisional) | NB428 (New Brunswick tax) |
+| Saskatchewan | 2025, 2026, 2027 (2026 and 2027 provisional) | SK428 (Saskatchewan tax) |
+| Newfoundland and Labrador | 2025, 2026, 2027 (2026 and 2027 provisional) | NL428 (Newfoundland and Labrador tax), Worksheet NL428 (age amount and disability amount for self) |
+| Nova Scotia | 2025, 2026, 2027 (2026 and 2027 provisional) | NS428 (Nova Scotia tax) |
+| Northwest Territories | 2025, 2026, 2027 (2026 and 2027 provisional) | NT428 (Northwest Territories tax), Worksheet NT428 (age amount), T2222 (northern residents deductions) |
+| Prince Edward Island | 2025, 2026, 2027 (2026 and 2027 provisional) | PE428 (Prince Edward Island tax) |
+| Nunavut | 2025, 2026, 2027 (2026 and 2027 provisional) | NU428 (Nunavut tax), Nunavut Schedule 6 (Canada workers benefit) |
+| Quebec | 2025, 2026, 2027 (2026 and 2027 provisional) | CRA 5005-R (T1 for Quebec residents) with Schedules 6, 8 and T2204, and Revenu Quebec TP-1 with Work Charts 201 and 401 and Schedules B, F, K, P and U, plus the solidarity tax credit |
+| Yukon | 2025, 2026, 2027 (2026 and 2027 provisional) | YT428 (Yukon tax), T2222 (northern residents deductions) |
 
 Roadmap: more forms and lines, and the other provinces and territories. Forms are added one at a time, each built line by line from the CRA's own text.
 
@@ -145,7 +145,7 @@ Roadmap: more forms and lines, and the other provinces and territories. Forms ar
 
 tax-engine is not tax advice and is not an official CRA or Revenu Quebec product. It comes with no warranty, as the Apache-2.0 license says.
 
-It covers tax years 2025 and 2026 (2026 is provisional), Canada (federal), Ontario, Alberta, British Columbia, Manitoba, New Brunswick, Saskatchewan, Newfoundland and Labrador, Nova Scotia, the Northwest Territories, Prince Edward Island, Nunavut, Quebec and Yukon only, and only the forms and lines listed under Coverage. A return with items the engine does not model will not come out right. The take-home example assumes a single filer with salary as the only income.
+It covers tax years 2025, 2026 and 2027 (2026 and 2027 are provisional), Canada (federal), Ontario, Alberta, British Columbia, Manitoba, New Brunswick, Saskatchewan, Newfoundland and Labrador, Nova Scotia, the Northwest Territories, Prince Edward Island, Nunavut, Quebec and Yukon only, and only the forms and lines listed under Coverage. A return with items the engine does not model will not come out right. The take-home example assumes a single filer with salary as the only income.
 
 Check any result against the CRA's own forms (and Revenu Quebec's for Quebec) or with a professional before relying on it.
 
