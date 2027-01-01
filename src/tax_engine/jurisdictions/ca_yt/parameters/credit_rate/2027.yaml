@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.1 (6.40%, the Yukon lowest bracket rate), unchanged from 2026; no rounding applied here.
+# Yukon non-refundable tax credit rate, 2027 tax year (Form YT428 line 44): 6.4%.
+# The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice,
+# as the form states no rounding rule.
+# The 2027 YT428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-yt/credit_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.064"
