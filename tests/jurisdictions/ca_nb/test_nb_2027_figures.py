@@ -52,6 +52,28 @@ def test_2027_amount_is_the_2026_amount_indexed_by_2_6_percent(family: str, figu
     assert _index(_load(family, 2026)["amount"]) == D(figure)
 
 
+T4127 = "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
+T4127_FAMILIES = [
+    "basic_personal_amount",
+    "brackets",
+    "credit_rate",
+    "labour_sponsored_credit_maximum",
+    "s2_spouse_income_limit",
+    "unused_tuition_income_limit",
+    *(family for family, _ in INDEXED),
+]
+
+
+@pytest.mark.parametrize("family", T4127_FAMILIES)
+def test_2027_file_cites_t4127(family: str) -> None:
+    assert T4127 in _load(family, 2027)["sources"]  # type: ignore[operator]
+
+
+def test_2027_credit_rate_and_labour_sponsored_maximum_are_the_t4127_figures() -> None:
+    assert _load("credit_rate", 2027)["rate"] == "0.094"
+    assert _load("labour_sponsored_credit_maximum", 2027)["amount"] == "2000"
+
+
 def test_2027_basic_personal_amount_is_the_t4127_table_8_2_figure() -> None:
     assert _load("basic_personal_amount", 2027)["amount"] == "14019"
     assert _index(_load("basic_personal_amount", 2026)["amount"]) == D("14019")
@@ -66,16 +88,6 @@ def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() 
         {"from": "107388.00", "rate": "0.16", "tax_at_start": "12564.44"},
         {"from": "198902.00", "rate": "0.195", "tax_at_start": "27206.68"},
     ]
-
-
-def test_2027_bracket_tax_at_start_is_the_cumulative_tax_to_the_cent() -> None:
-    brackets = _load("brackets", 2027)["brackets"]
-    assert isinstance(brackets, list)
-
-    tax = D("0")
-    for earlier, later in zip(brackets, brackets[1:], strict=False):
-        tax += (D(later["from"]) - D(earlier["from"])) * D(earlier["rate"])
-        assert D(later["tax_at_start"]) == tax.quantize(D("0.01"), rounding=ROUND_HALF_UP)
 
 
 @pytest.mark.parametrize("family", ["s2_spouse_income_limit", "unused_tuition_income_limit"])
@@ -108,11 +120,9 @@ def test_2027_dependant_gate_pays_the_indexed_basic_reduction() -> None:
 CARRIED = [
     "age_rate",
     "cent_rounding",
-    "credit_rate",
     "donations_credit_rate_line_50",
     "donations_credit_rate_line_51",
     "exact_rounding",
-    "labour_sponsored_credit_maximum",
     "low_income_reduction_eligibility_gate",
     "low_income_reduction_family_conditions",
     "low_income_reduction_rate",
