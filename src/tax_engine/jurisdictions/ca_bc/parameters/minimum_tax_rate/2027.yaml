@@ -1,10 +1,14 @@
-# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published.
-# ca-bc/minimum_tax_rate, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
+# Provisional: derived from the British Columbia Income Tax Act (current to December 15, 2026) and T4127; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: Income Tax Act (British Columbia) s. 4.68 multiplies the federal minimum tax carryover by the appropriate percentage (the lowest rate in s. 4.1 (1), 5.6%) divided by the federal appropriate percentage (the lowest federal rate, 14%), the quotient rounded to the nearest one-thousandth (s. 4.68 (2)): 5.6 / 14 = 0.400. It replaces the 2025 figure 0.349 (5.06 / 14.5).
+# British Columbia minimum tax rate, 2027 tax year (Form BC428 lines 66 and 69): 40.0%.
+# Line 66 applies it to the amount from line 40427 of the return, and line 69 to the Form T691
+# amount. Each product is a dollars-and-cents box, so it rounds half-up to the cent,
+# the project's choice, as the form states no rounding rule.
 family: ca-bc/minimum_tax_rate
 tax_year: 2027
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.txt
+  - https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.349"
+rate: "0.400"

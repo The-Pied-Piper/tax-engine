@@ -1,11 +1,16 @@
-"""The 2026 `ca-nl/minimum_tax_rate` dataset, provisional.
+"""The 2026 and 2027 `ca-nl/minimum_tax_rate` datasets, provisional.
 
-Pins the 2026 figures, rounding, sources, tax year and the two header comment lines of the file.
+Income Tax Act, 2000 s. 2 (f) defines the provincial percentage as the appropriate percentage
+(the lowest provincial rate, 8.7%) divided by the federal one (14%), as a percentage rounded to
+the nearest one tenth: 8.7 / 14 = 62.14...%, so 62.1%. The 2025 figure 60% was 8.7 / 14.5. The
+2026 NL428 is not yet published, so both files are provisional.
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
+
+import pytest
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.rate import RATE, Rate
@@ -19,58 +24,42 @@ from tests.jurisdictions.ca_nl.support import (
 D = Decimal
 SOURCE = YamlParameterSource(newfoundland_packages().roots(), newfoundland_parameter_parsers())
 FAMILY = "ca-nl/minimum_tax_rate"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-25e.txt",)
-PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed "
-    "against the 2026 form text when CRA publishes it."
-)
-DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026)"
-    " does not print this figure and the 2026 form is not yet published, so it is "
-    "unconfirmed."
+SOURCES = (
+    "https://www.assembly.nl.ca/legislation/sr/statutes/i01-1.htm",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
 )
 
 
-def test_2026_minimum_tax_rate_value() -> None:
-    data = SOURCE.get(FAMILY, 2026, RATE)
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_minimum_tax_rate_is_the_act_quotient_rounded_to_a_tenth_of_a_percent(year: int) -> None:
+    data = SOURCE.get(FAMILY, year, RATE)
 
-    assert data.values == Rate(D("0.60"))
+    assert data.values == Rate(D("0.621"))
+    assert (D("0.087") / D("0.14")).quantize(D("0.001")) == data.values.value
 
 
-def test_2026_minimum_tax_rate_rounding() -> None:
-    data = SOURCE.get(FAMILY, 2026, RATE)
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_minimum_tax_rate_rounding(year: int) -> None:
+    data = SOURCE.get(FAMILY, year, RATE)
 
     assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_minimum_tax_rate_sources() -> None:
-    data = SOURCE.get(FAMILY, 2026, RATE)
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_minimum_tax_rate_sources(year: int) -> None:
+    data = SOURCE.get(FAMILY, year, RATE)
 
     assert data.sources == SOURCES
+    assert data.tax_year == year
 
 
-def test_2026_minimum_tax_rate_is_for_tax_year_2026() -> None:
-    data = SOURCE.get(FAMILY, 2026, RATE)
-
-    assert data.tax_year == 2026
-
-
-def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_the_file_is_provisional_and_states_its_derivation(year: int) -> None:
     root = newfoundland_packages().roots()[Namespace("ca-nl")]
-    path = root / "parameters" / "minimum_tax_rate" / "2026.yaml"
-    lines = path.read_text().splitlines()
+    lines = (root / "parameters" / "minimum_tax_rate" / f"{year}.yaml").read_text().splitlines()
 
-    assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert lines[0].startswith("# Provisional: ")
+    assert lines[1].startswith("# Derivation: ")
 
 
 def test_2025_minimum_tax_rate_is_unchanged() -> None:

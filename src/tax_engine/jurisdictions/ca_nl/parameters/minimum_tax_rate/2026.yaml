@@ -1,10 +1,14 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026) does not print this figure and the 2026 form is not yet published, so it is unconfirmed.
-# Newfoundland and Labrador minimum tax rate, 2026 tax year (Form NL428 lines 68 and 71).
+# Provisional: derived from the Income Tax Act, 2000 (Newfoundland and Labrador) and T4127; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: Income Tax Act, 2000 s. 2 (f) defines the provincial percentage as the appropriate percentage (the lowest provincial rate, 8.7%) divided by the federal appropriate percentage (the lowest federal rate, 14%), expressed as a percentage rounded to the nearest one tenth: 8.7 / 14 = 62.14...%, so 62.1%. It replaces the 2025 figure 60% (8.7 / 14.5).
+# Newfoundland and Labrador minimum tax rate, 2026 tax year (Form NL428 lines 68 and 71): 62.1%.
+# Line 68 applies it to the amount from line 40427 of the return, and line 71 to the Form T691
+# Part 7 line 14 amount. Each product is a dollars-and-cents line, so it rounds half-up to the cent,
+# the project's choice, as the form states no rounding rule.
 family: ca-nl/minimum_tax_rate
 tax_year: 2026
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-25e.txt
+  - https://www.assembly.nl.ca/legislation/sr/statutes/i01-1.htm
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.60"
+rate: "0.621"
