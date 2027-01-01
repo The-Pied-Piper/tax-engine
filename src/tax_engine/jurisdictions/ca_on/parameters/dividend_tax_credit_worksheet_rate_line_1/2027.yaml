@@ -1,13 +1,14 @@
-# Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
+# Provisional: taken from the Ontario Budget 2026 annex and the Plan to Protect Ontario Act (Budget Measures), 2026, S.O. 2026, c. 2, Schedule 15; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the annex says the non-eligible dividend tax credit rate "would be reduced from 2.9863 per cent to 1.9863 per cent, effective January 1, 2027"; Schedule 15 amends Taxation Act, 2007 section 19.1 for taxation years ending after December 31, 2026. It replaces the 2026 figure 2.9863%.
 # Ontario dividend tax credit worksheet rate for line 1, 2027 tax year (Worksheet ON428, 5006-D, "Line 61520 - Ontario dividend tax credit"):
-# 2.9863%. Line 1 is "Amount from line 12010 of your return Line B multiplied by 2.9863% =".
+# 1.9863%. Line 1 is "Amount from line 12010 of your return Line B multiplied by 2.9863% =" on the 2025 form.
 # The product is a dollars-and-cents figure, so it rounds half-up to the cent, the project's choice,
 # as the form states no rounding rule.
 family: ca-on/dividend_tax_credit_worksheet_rate_line_1
 tax_year: 2027
 kind: rate
 sources:
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.txt
+  - https://budget.ontario.ca/2026/annex.html
+  - https://www.ontario.ca/laws/statute/s26002
 rounding: {increment: "0.01", mode: half_up}
-rate: "0.029863"
+rate: "0.019863"

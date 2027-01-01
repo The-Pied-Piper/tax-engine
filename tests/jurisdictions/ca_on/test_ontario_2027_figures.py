@@ -20,7 +20,7 @@ from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.conditions import CONDITIONS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.kind import ParameterKind
-from tax_engine.domain.parameters.rate import RATE
+from tax_engine.domain.parameters.rate import RATE, Rate
 from tax_engine.domain.parameters.surcharge_tiers import SURCHARGE_TIERS
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
@@ -80,6 +80,13 @@ def test_2027_first_bracket_limit_follows_the_brackets(family: str) -> None:
     values = SOURCE.get(f"ca-on/{family}", 2027, THRESHOLD_RATE).values
 
     assert (values.threshold, values.rate.value) == (D("55023"), D("0.0505"))
+
+
+def test_2027_non_eligible_dividend_credit_rate_is_the_one_ontario_published() -> None:
+    # Ontario Budget 2026 annex: reduced from 2.9863 to 1.9863 per cent effective January 1, 2027.
+    data = SOURCE.get("ca-on/dividend_tax_credit_worksheet_rate_line_1", 2027, RATE)
+
+    assert data.values == Rate(D("0.019863"))
 
 
 # Indexed by T4127 (Jan 2027) Table 8.2's Ontario rate, 0.021, to the nearest dollar, half up.
