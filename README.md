@@ -37,7 +37,6 @@ line 90: Line 88 (CA$3311.45) plus line 89 (CA$600.00) gives CA$3911.45 (rounded
 - **Rules are data.** Rates, thresholds and limits are datasets copied as printed, never recomputed in code.
 - **Follows the published forms.** The engine follows the CRA's published T1 return forms and schedules, and the provincial and territorial forms, line by line. Where CRA has not yet published a year's forms, a figure may come from CRA's payroll deductions formulas (T4127) and is marked provisional until the forms are out. It is an independent estimation tool and has not been reviewed or approved by the CRA.
 - **Exact arithmetic.** `Decimal` everywhere, never `float`. Rounding happens only where a dataset says to round, as the form does.
-- **Checked against CRA's payroll formulas.** For a salary-only return, the engine's CPP, EI and income tax are compared with T4127's formulas for every province and territory T4127 covers (all but Quebec), for 2025, 2026 and 2027, at 15 salaries from $15,000 to $500,000. CPP and EI agree to the cent and income tax within $1.25, except where the return claims an income-tested credit that payroll leaves out.
 - **Jurisdiction-agnostic core.** Jurisdictions are plugins that add forms, datasets and capabilities; adding one does not change the core.
 
 ## Quick start
