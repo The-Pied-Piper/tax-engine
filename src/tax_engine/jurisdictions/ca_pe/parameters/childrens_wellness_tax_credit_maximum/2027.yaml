@@ -1,0 +1,13 @@
+# Provisional: carried forward from the 2026 file, which carried the 2025 guide's "up to $1,000 per child" (5002-PC page 5) because the Government of Prince Edward Island page conflicts with itself on the credit; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; nothing is published for 2027 (the page could not be fetched, captcha, and T4127 (Jan 2027) does not print this figure).
+# Per-child maximum of PE428 line 28 (line 58365), a plain cap on each child's fees paid: the amount kind, as in 2025.
+family: ca-pe/childrens_wellness_tax_credit_maximum
+tax_year: 2027
+kind: amount
+title: "children's wellness tax credit maximum"
+unit: ca/cad
+sources:
+  - https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "1000"

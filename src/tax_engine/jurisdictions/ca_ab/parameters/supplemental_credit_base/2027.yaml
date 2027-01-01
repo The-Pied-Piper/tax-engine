@@ -1,0 +1,12 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) prints the Alberta supplemental credit constant as $4,993.92 in the K5P formula (4,800 x 1.02 x 1.02 = 4,993.92); the 2027 Worksheet AB428 (CRA 5009-D) is not yet published.
+# Worksheet AB428 line 6: base amount for the Alberta supplemental tax credit, 2027 (CRA 5009-D).
+# Line 6 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's choice.
+family: ca-ab/supplemental_credit_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-d/5009-d-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "4993.92"

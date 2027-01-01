@@ -1,0 +1,10 @@
+# Provisional: taken from the Nova Scotia page "Personal income tax rates and indexation" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 12350 as published for 2027 on the Nova Scotia page, row "Amount for an Eligible Dependent" (indexation 3.5%, OIC 2026-341; fetched 31 Dec 2026), replacing the 2026 figure 11932; the 2027 form is not yet published.
+# Nova Scotia amount for an eligible dependant, maximum, 2027 (Form NS428 line 16): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/eligible_dependant_amount_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+rounding: {increment: "0.01", mode: half_up}
+amount: "12350"

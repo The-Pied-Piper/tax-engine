@@ -1,0 +1,13 @@
+# Provisional: taken from the Manitoba Income Tax Act as amended by S.M. 2026, c. 44 (in force from January 1, 2027) and Manitoba Budget 2026 (Tax Measures, pages 144 to 145), fetched 31 Dec 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: S.M. 2026, c. 44, ss. 5(3)(b) and 62(6) replace "$357.14 and 0.8929%" with "$385.71 and 0.9643%" in the description of A in subsection 5.6.1(4) from January 1, 2027.
+# Form MB479 line 32: the rate of the family income, 2027 (CRA 5007-TC). The form prints "Line 32: Amount
+# from line 6 multiplied by 0.8214% (maximum $328.57) =" for 2025, a dollars-and-cents line, so the product
+# rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-mb/renters_credit_income_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf
+  - https://web2.gov.mb.ca/laws/statutes/2026/pdf/c04426.pdf
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.009643"

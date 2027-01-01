@@ -1,0 +1,11 @@
+# Provisional: carried forward from the 2026 file, whose figure is taken from the Government of Prince Edward Island page "Provincial personal income tax" (fetched 9 Dec 2026); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; the Government of Prince Edward Island page could not be fetched for 2027 (captcha) and T4127 (Jan 2027) does not print this figure, so no 2027 figure is published.
+# Prince Edward Island age amount maximum, 2027 tax year (Form PE428 line 10). The line prints a
+# maximum that the claim cannot pass and is claimed whole, so it is a credit dataset, as in 2025.
+family: ca-pe/age_amount_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax
+rounding: {increment: "0.01", mode: half_up}
+amount: "6510"

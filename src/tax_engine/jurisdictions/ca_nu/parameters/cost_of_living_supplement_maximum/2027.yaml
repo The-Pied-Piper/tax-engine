@@ -1,0 +1,13 @@
+# Provisional: carried from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; T4127 (Jan 2027) and the CRA indexation page do not print this Nunavut figure and no 2027 form is published, so it is unconfirmed. Not indexed by guesswork.
+# Nunavut cost of living tax credit supplement for single parents, maximum, 2027 tax year (Form NU479 line 13): "Cost of living supplement (maximum $255.12)" in 2025.
+# A ceiling on the computed supplement, not a refusal. A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nu/cost_of_living_supplement_maximum
+tax_year: 2027
+kind: amount
+title: "cost of living supplement maximum"
+unit: ca/cad
+sources:
+  - https://www.gov.nu.ca/en/taxation-and-insurance/income-tax
+rounding: {increment: "0.01", mode: half_up}
+amount: "300"

@@ -1,0 +1,11 @@
+# Provisional: indexed from the 2026 file by the T4127 (Jan 2027) Ontario index rate; to be confirmed against the 2027 form text when Ontario and CRA publish it.
+# Derivation: the 2026 base 12132.00 is its maximum plus the 1,103 income threshold; indexed by 1.021 (the 2.1% Ontario index rate T4127 (Jan 2027) Table 8.2 prints): 1,103 x 1.021 = 1,126.1, rounded to 1,126, added to the 2027 maximum 11,261 (as the 2026 base is 11,029 + 1,103) = 12387.00; Ontario has not yet published its 2027 amount.
+# Amount for an eligible dependant, base, 2027 (Form ON428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/eligible_dependant_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "12387.00"

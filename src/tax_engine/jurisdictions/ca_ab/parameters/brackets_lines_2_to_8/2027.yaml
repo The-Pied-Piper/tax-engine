@@ -1,0 +1,20 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds and rates as printed in T4127 (Jan 2027) Table 8.1; tax_at_start calculated as the cumulative tax on the earlier brackets, rounded half-up to the cent (reproduces the 2025 printed constants; 8% on 62,424 = 4,993.92 matches the printed supplemental constant).
+# Alberta income tax brackets, 2027 tax year, Form AB428 (CRA 5009-c) Part A, lines 2 to 8, from T4127 (Jan 2027), Table 8.1.
+# The 2027 AB428 is not yet published, so these figures are not yet confirmed against it.
+# Each bracket's `tax_at_start` is the cumulative tax on the earlier brackets. Every value is already
+# exact to the cent, so rounding half-up to the cent changes none (kept with `rounding: none`).
+# `up_to`: the table covers line 1 of 188,813.00 or less. Above it lines 9 to 15 apply and this
+# line is blank. The split between the two files moves from 185,111 (2026) to 188,813, which is
+# this file's `up_to` and the first lower bound of the lines 9 to 15 file.
+family: ca-ab/brackets_lines_2_to_8
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+up_to: "188813.00"
+brackets:
+  - {from: "0.00", rate: "0.08", tax_at_start: "0.00"}
+  - {from: "62424.00", rate: "0.10", tax_at_start: "4993.92"}
+  - {from: "157344.00", rate: "0.12", tax_at_start: "14485.92"}

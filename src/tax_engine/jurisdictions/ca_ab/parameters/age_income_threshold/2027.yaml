@@ -1,0 +1,11 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2025 threshold 46,308 x 1.02 x 1.02 = 48,179.2, rounded to the nearest dollar, halves up, = 48,179 (T4127 (Jan 2027) Table 8.2 gives Alberta's index rate as 0.020 (the lower of the CPI and 2.0%, the Alberta escalator), the same 2% as 2026); the 2026 file's 47,234 x 1.02 = 48,178.68 gives the same dollar.
+# Age amount income threshold, 2027 (Worksheet AB428, CRA 5009-D): "Line 58080 - Age amount", line 3 "Income threshold 46,308.00" (2025 text). Claimed whole: the credit kind.
+family: ca-ab/age_income_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-d/5009-d-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "48179.00"

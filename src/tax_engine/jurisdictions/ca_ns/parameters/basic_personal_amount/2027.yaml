@@ -1,0 +1,15 @@
+# Provisional: taken from the Nova Scotia page "Personal income tax rates and indexation" (2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 12350 as published for 2027 on the Nova Scotia page, row "Basic Personal Amount" (indexation 3.5%, OIC 2026-341; fetched 31 Dec 2026), replacing the 2026 figure 11932; the 2027 form is not yet published. T4127 (Jan 2027) Table 8.2 and Table 8.15 (claim code 1) print the same 12,350.
+# Nova Scotia basic personal amount, 2027 tax year (Form NS428 line 9 and line 58040). Not
+# income-tested. The credit rate that turns it into tax relief is its own dataset.
+# Line 58040 is a dollars-and-cents box, so the amount rounds half-up to the cent, the
+# project's choice, as the form states no rounding rule.
+# The 2027 NS428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-ns/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "12350"

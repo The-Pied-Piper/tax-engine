@@ -1,0 +1,12 @@
+# Provisional: taken from the Manitoba Income Tax Act as amended by S.M. 2026, c. 44 (in force from January 1, 2027) and Manitoba Budget 2026 (Tax Measures, pages 144 to 145), fetched 31 Dec 2026; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 675 + 385.71 = 1,060.71. S.M. 2026, c. 44, ss. 5(2), 5(3)(a) and 62(6) replace $625 with $675 and $982.14 with $1,060.71 from January 1, 2027, the base the budget table gives as the 2027 renters credit 675 plus the 385.71 seniors top-up.
+# Form MB479 line 31: base amount of the renters affordability tax credit, 2027 (CRA 5007-TC).
+# The 2025 form prints "Line 31: Base amount 903.57"; the amount rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-mb/renters_credit_base_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.gov.mb.ca/asset_library/en/budget2026/budget2026.pdf
+  - https://web2.gov.mb.ca/laws/statutes/2026/pdf/c04426.pdf
+rounding: {increment: "0.01", mode: half_up}
+amount: "1060.71"
