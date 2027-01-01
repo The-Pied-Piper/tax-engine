@@ -21,21 +21,29 @@ SOURCE = YamlParameterSource(
     prince_edward_island_packages().roots(), prince_edward_island_parameter_parsers()
 )
 FAMILY = "ca-pe/donations_credit_rate_line_52"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-25e.txt",)
+SOURCES = (
+    "https://www.princeedwardisland.ca/sites/default/files/legislation/i-01-income_tax_act.pdf",
+    "https://www.princeedwardisland.ca/en/information/finance-and-affordability/provincial-personal-income-tax",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jul/t4127-jul-26e.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed against "
-    "the 2026 form text when CRA publishes it."
+    "# Provisional: taken from the PEI Income Tax Act section 10 and the PEI government personal "
+    "income tax page named in sources; to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; T4127 (Jan and Jul 2026) does"
-    " not print this figure and the 2026 form is not yet published, so it is unconfirmed."
+    "# Derivation: the top provincial rate is 20% over $200,000 from 2026 (T4127 (Jul 2026): "
+    '"For 2026 and subsequent years, taxable income above $200,000 is subject to a 20% tax rate"; '
+    "the PEI government page lists the same), and the PEI Income Tax Act gives the credit on gifts "
+    "above $200 at the highest provincial rate; the 2025 printed 19% was the 2025 top rate in "
+    "ca-pe/brackets."
 )
 
 
 def test_2026_donations_credit_rate_line_52_value() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(D("0.19"))
+    assert data.values == Rate(D("0.20"))
 
 
 def test_2026_donations_credit_rate_line_52_rounding() -> None:
