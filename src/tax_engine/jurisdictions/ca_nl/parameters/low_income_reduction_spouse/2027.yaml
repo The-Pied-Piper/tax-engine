@@ -1,0 +1,11 @@
+# Provisional: carried forward from the 2026 file; the regulation named in sources covers the 2025 and 2026 taxation years only, so no 2027 figure is published.
+# Derivation: carried forward unchanged from 2026 (Newfoundland and Labrador Regulation 18/26, Low Income Tax Reduction Regulations for the 2025 and 2026 Taxation Years, s.3(b)(ii): $563); not indexed; unconfirmed for 2027, as no 2027 regulation or NL428 is published.
+# Newfoundland and Labrador spouse or common-law partner reduction, low income, 2027 tax year.
+family: ca-nl/low_income_reduction_spouse
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.assembly.nl.ca/Legislation/sr/regulations/rc260018.htm
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "563"

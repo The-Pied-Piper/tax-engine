@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.2 and its Newfoundland and Labrador change notice: the basic personal amount is 15,000 plus indexation for 2027, 15,495; no rounding applied here.
+# Newfoundland and Labrador basic personal amount, 2027 tax year.
+family: ca-nl/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "15495"
