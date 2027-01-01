@@ -18,6 +18,7 @@ import pytest
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.amount import AMOUNT, Amount
+from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.conditions import CONDITIONS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
@@ -37,6 +38,7 @@ PACKAGES = alberta_packages()
 SOURCE = YamlParameterSource(PACKAGES.roots(), alberta_parameter_parsers(), alberta_units())
 ROOT = PACKAGES.roots()[Namespace("ca-ab")] / "parameters"
 PROVISIONAL_PREFIX = "# Provisional: "
+T4127 = "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
 
 # (family, kind, 2027 figure)
 SINGLE: list[tuple[str, ParameterKind[Any], str]] = [
@@ -64,6 +66,7 @@ def test_2027_single_figure(family: str, kind: ParameterKind[Any], figure: str) 
     assert isinstance(values, (Amount, Credit))
     assert (values.value if isinstance(values, Amount) else values.amount) == D(figure)
     assert data.tax_year == 2027
+    assert T4127 in data.sources
 
 
 def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() -> None:
@@ -104,6 +107,7 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("supplemental_credit_rate", RATE),
     ("ab428_line_23_claim_allowed_minimum", AMOUNT),
     ("ab428_line_23_conditions", CONDITIONS),
+    ("marginal_rate_gate", AMOUNT_BY_BAND),
     ("cent_rounding", ROUNDING_ONLY),
     ("exact_rounding", ROUNDING_ONLY),
 ]

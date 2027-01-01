@@ -6,7 +6,6 @@
 # `ca/cwb_reduction_threshold` in the Alberta manifest's import of Schedule 6. Rounds half-up to
 # the cent, which changes nothing.
 # The 2027 Alberta Schedule 6 is not yet published; the figure is not confirmed against it.
-# as 26,683, which changes the credit by at most 15 cents.
 family: ca-ab/cwb_reduction_threshold
 tax_year: 2027
 kind: credit
