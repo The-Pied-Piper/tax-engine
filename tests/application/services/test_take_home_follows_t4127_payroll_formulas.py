@@ -5,19 +5,20 @@ period a year, are an independent route to the same year's CPP, EI and income ta
 they check the engine's whole chain for a salary-only return in every province and territory T4127
 covers, for each year. The formulas are in `tests/t4127_payroll_support.py`.
 
-Expected gaps, each one a credit the return claims and the payroll formulas leave out (T4127 has
-the basic personal amount and the CPP, EI and Canada employment credits only):
+Expected gaps, each a credit the return claims and T4127's formulas leave out (T4127 has the basic
+personal amount and the CPP, EI and Canada employment credits, with Alberta's K5P, British
+Columbia's S and Ontario's V1, V2 and S):
 - Manitoba: the family tax benefit, MB428 line 41.
 - New Brunswick: the low-income tax reduction, NB428 line 86.
-- Newfoundland and Labrador: the low-income tax reduction, NL428 line 95.
-- Nova Scotia: the low-income tax reduction, NS428 line 71.
-- Ontario: the low-income individuals and families tax (LIFT) credit, ON428-A line 85.
-- Prince Edward Island: the low-income tax reduction, PE428 line 75.
+- Newfoundland and Labrador: the low-income tax reduction, NL428 line 104.
+- Nova Scotia: the low-income tax reduction, NS428 line 84.
+- Ontario: the low-income individuals and families tax (LIFT) credit, ON428 line 85, from ON428-A.
+- Prince Edward Island: the low-income tax reduction, PE428 line 87.
 Each is a non-refundable credit that ends by a salary, so below `ceiling` the engine's tax is less
 than the payroll tax and at or above it the two agree.
 
-Any other difference is rounding: the return rounds each line to the cent, the payroll formulas do
-not.
+Any other difference is under the rounding allowance: T4127 prints K and KP to whole dollars and
+the return rounds each line to the cent.
 """
 
 from __future__ import annotations
@@ -41,11 +42,14 @@ SALARIES = tuple(
         25_000,
         35_000,
         45_000,
+        55_000,
         60_000,
         80_000,
+        100_000,
         120_000,
         150_000,
         200_000,
+        250_000,
         300_000,
         500_000,
     )
@@ -62,12 +66,12 @@ class CreditOutsidePayroll:
 
 
 CREDITS_OUTSIDE_PAYROLL = {
-    "MB": CreditOutsidePayroll(Decimal(25_000), "MB428 line 41, the family tax benefit"),
-    "NB": CreditOutsidePayroll(Decimal(55_000), "NB428 line 86, the low-income tax reduction"),
-    "NL": CreditOutsidePayroll(Decimal(35_000), "NL428 line 95, the low-income tax reduction"),
-    "NS": CreditOutsidePayroll(Decimal(25_000), "NS428 line 71, the low-income tax reduction"),
-    "ON": CreditOutsidePayroll(Decimal(55_000), "ON428-A line 85, the LIFT credit"),
-    "PE": CreditOutsidePayroll(Decimal(35_000), "PE428 line 75, the low-income tax reduction"),
+    "MB": CreditOutsidePayroll(Decimal(24_000), "MB428 line 41, the family tax benefit"),
+    "NB": CreditOutsidePayroll(Decimal(52_000), "NB428 line 86, the low-income tax reduction"),
+    "NL": CreditOutsidePayroll(Decimal(31_000), "NL428 line 104, the low-income tax reduction"),
+    "NS": CreditOutsidePayroll(Decimal(22_000), "NS428 line 84, the low-income tax reduction"),
+    "ON": CreditOutsidePayroll(Decimal(51_000), "ON428 line 85, the LIFT credit"),
+    "PE": CreditOutsidePayroll(Decimal(30_500), "PE428 line 87, the low-income tax reduction"),
 }
 
 

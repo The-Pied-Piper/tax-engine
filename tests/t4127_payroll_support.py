@@ -6,7 +6,9 @@ federal tax (T1) and provincial or territorial tax (T2), and the CPP and EI cont
 salary alone. Quebec is left out: T4127 has no Quebec provincial formulas and Quebec has its own
 pension plan.
 
-The figures are the year's full-year law, as T4127 prints them:
+At one pay period a year, the formulas are those of an employee who gave no TD1 (the basic personal
+amounts), plus, for the territories, the prescribed zone deduction of a full-year resident. The
+figures are the year's full-year law, as T4127 prints them:
 - 2025: the 121st edition (effective July 1, 2025): its Option 2 tables and formulas, which are not
   prorated for the mid-year changes, for the federal rate (14.5% for the year), Alberta and
   Manitoba, and its Table 8.1 for the others. The 120th edition (effective January 1, 2025) has
@@ -87,8 +89,6 @@ class Figures:
     tables: dict[str, Brackets]
 
 
-# The personal amount for a territory or province that T4127 does not print as a fixed amount:
-# Manitoba's (BPAMB) and Yukon's (BPAYT) are formulas, applied in `_personal_amount`.
 def _table(thresholds: str, rates: str, constants: str) -> Brackets:
     return Brackets(tuple(thresholds.split()), tuple(rates.split()), tuple(constants.split()))
 
@@ -369,9 +369,10 @@ FIGURES: dict[int, Figures] = {
     ),
 }
 
-# The prescribed zone deduction (HD) the territories' employees claim on the TD1: $11 a day for
-# living in a prescribed northern zone and $11 a day for the housing of a person living alone in
-# their own dwelling, for every day of the year, at most 20% of net income.
+# The prescribed zone deduction (HD). T4127 takes it only as the amount the employee claims on the
+# TD1, so these tests assume the claim of an employee who lived in a prescribed northern zone all
+# year, alone in their own dwelling: $11 a day for the zone and $11 a day for the housing, for
+# every day of the year, at most 20% of net income (Form T2222).
 NORTHERN_RESIDENTS_DEDUCTION_PER_DAY = Decimal("22")
 NORTHERN_RESIDENTS_DAYS = Decimal("365")
 NORTHERN_RESIDENTS_SHARE_OF_NET_INCOME = Decimal("0.20")
@@ -406,6 +407,8 @@ def _personal_amount(figures: Figures, province: str, net_income: Decimal) -> De
         numerator, denominator = (_d(t) for t in figures.federal_phase_out_reduction)
         return _cents(maximum - (net_income - start) * numerator / denominator)
     if province == "MB":
+        # 2025 prints the phase-out with 15,969 (January edition) and 15,591 (July edition); the
+        # year's 15,780 is their average, and the July edition's Option 2 prints it as TCP.
         maximum = _d(figures.personal_amounts["MB"])
         if net_income <= 200000:
             return maximum
