@@ -1,0 +1,15 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds and rates as printed in T4127 (Jan 2027) Table 8.1, Newfoundland and Labrador row; tax_at_start calculated as the cumulative tax on the earlier brackets, rounded half-up to the cent (reproduces the 2025 printed constants), because the 2027 line 7 and line 14 constants are not yet published.
+# Newfoundland and Labrador 2027 brackets, Form NL428 Part A lines 2 to 8. The rounding rule is as in the 2025 file.
+family: ca-nl/brackets_lines_2_to_8
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+up_to: "230710.00"
+brackets:
+  - {from: "0.00", rate: "0.087", tax_at_start: "0.00"}
+  - {from: "46152.00", rate: "0.145", tax_at_start: "4015.22"}
+  - {from: "92303.00", rate: "0.158", tax_at_start: "10707.12"}
+  - {from: "164792.00", rate: "0.178", tax_at_start: "22160.38"}
