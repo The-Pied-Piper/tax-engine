@@ -35,9 +35,9 @@ line 90: Line 88 (CA$3311.45) plus line 89 (CA$600.00) gives CA$3911.45 (rounded
 - **Explains itself.** A trace for every line: inputs, operation, result, rounding. A renderer turns it into text in any language; English is built today.
 - **Mirrors the forms.** One form line is one capability, so engine steps read like the form itself.
 - **Rules are data.** Rates, thresholds and limits are datasets copied as printed, never recomputed in code.
-- **Follows the published forms.** The engine follows the CRA's published T1 return forms and schedules, and the provincial and territorial forms, line by line. Where CRA has not yet published a year's forms, a figure may come from CRA's payroll deductions formulas (T4127) and is marked provisional until the forms are out. Tests run T4127's formulas, annualized, against the engine's results for a salary-only return. It is an independent estimation tool and has not been reviewed or approved by the CRA.
+- **Follows the published forms.** The engine follows the CRA's published T1 return forms and schedules, and the provincial and territorial forms, line by line. Where CRA has not yet published a year's forms, a figure may come from CRA's payroll deductions formulas (T4127) and is marked provisional until the forms are out. It is an independent estimation tool and has not been reviewed or approved by the CRA.
 - **Exact arithmetic.** `Decimal` everywhere, never `float`. Rounding happens only where a dataset says to round, as the form does.
-- **Checked against CRA's payroll formulas.** For a salary-only return, the engine's CPP, EI and income tax are compared with T4127's formulas for every province and territory T4127 covers (all but Quebec), for 2025, 2026 and 2027, at 15 salaries from $15,000 to $500,000. CPP and EI agree to the cent and income tax within $1.25, except where the return claims a low-income credit that payroll leaves out.
+- **Checked against CRA's payroll formulas.** For a salary-only return, the engine's CPP, EI and income tax are compared with T4127's formulas for every province and territory T4127 covers (all but Quebec), for 2025, 2026 and 2027, at 15 salaries from $15,000 to $500,000. CPP and EI agree to the cent and income tax within $1.25, except where the return claims an income-tested credit that payroll leaves out.
 - **Jurisdiction-agnostic core.** Jurisdictions are plugins that add forms, datasets and capabilities; adding one does not change the core.
 
 ## Quick start
@@ -93,7 +93,7 @@ for form, form_sheets in sheets.items():
             print(sentence if line.label is None else f"{names.of_label(line.label)}: {sentence}")
 ```
 
-The example uses Ontario (`CA-ON`) and tax year 2025. Change `CA-ON` to `CA-AB` for Alberta, `CA-BC` for British Columbia, `CA-MB` for Manitoba, `CA-NB` for New Brunswick, `CA-SK` for Saskatchewan, `CA-NL` for Newfoundland and Labrador, `CA-NS` for Nova Scotia, `CA-NT` for the Northwest Territories, `CA-PE` for Prince Edward Island, `CA-NU` for Nunavut, `CA-QC` for Quebec or `CA-YT` for Yukon, and `2025` to `2026` for the provisional 2026 year.
+The example uses Ontario (`CA-ON`) and tax year 2025. Change `CA-ON` to `CA-AB` for Alberta, `CA-BC` for British Columbia, `CA-MB` for Manitoba, `CA-NB` for New Brunswick, `CA-SK` for Saskatchewan, `CA-NL` for Newfoundland and Labrador, `CA-NS` for Nova Scotia, `CA-NT` for the Northwest Territories, `CA-PE` for Prince Edward Island, `CA-NU` for Nunavut, `CA-QC` for Quebec or `CA-YT` for Yukon, and `2025` to `2026` or `2027` for a provisional year.
 
 ### Take-home pay
 
