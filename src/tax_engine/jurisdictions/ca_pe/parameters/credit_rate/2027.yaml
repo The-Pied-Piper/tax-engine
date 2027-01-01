@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.1 prints the lowest Prince Edward Island rate 0.0950 for 2027 and Table 8.19 prints K1P 1,425.00 on TCP 15,000.00 (0.095 x 15,000), the same as 2026; no rounding applied here.
+# Prince Edward Island non-refundable tax credit rate, 2027 tax year (Form PE428 line 49): 9.5%.
+# The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice,
+# as the form states no rounding rule.
+# The 2027 PE428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-pe/credit_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.095"
