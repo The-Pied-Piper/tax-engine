@@ -9,25 +9,35 @@ could not be fetched, so every other figure is carried forward from 2026.
 
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
+from tax_engine.domain.parameters.amount import AMOUNT
+from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
 from tax_engine.domain.parameters.brackets import BRACKETS
+from tax_engine.domain.parameters.conditions import CONDITIONS
 from tax_engine.domain.parameters.credit import CREDIT
+from tax_engine.domain.parameters.kind import ParameterKind
 from tax_engine.domain.parameters.rate import RATE
+from tax_engine.domain.parameters.rounding_only import ROUNDING_ONLY
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_pe.support import (
     prince_edward_island_packages,
     prince_edward_island_parameter_parsers,
+    prince_edward_island_units,
 )
 
 D = Decimal
 PACKAGES = prince_edward_island_packages()
-SOURCE = YamlParameterSource(PACKAGES.roots(), prince_edward_island_parameter_parsers())
+SOURCE = YamlParameterSource(
+    PACKAGES.roots(), prince_edward_island_parameter_parsers(), prince_edward_island_units()
+)
 ROOT = PACKAGES.roots()[Namespace("ca-pe")] / "parameters"
 T4127 = "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html"
 PROVISIONAL_PREFIX = "# Provisional: "
@@ -69,20 +79,35 @@ def test_2027_s2_spouse_limit_is_the_first_bracket_threshold() -> None:
     assert data.sources == (T4127,)
 
 
-def _figures(lines: list[str]) -> list[str]:
-    return [line for line in lines if not line.startswith("#") and "tax_year" not in line]
-
-
 SOURCED = {"brackets", "basic_personal_amount", "credit_rate", "s2_spouse_income_limit"}
-CARRIED = sorted(p.parent.name for p in ROOT.glob("*/2026.yaml") if p.parent.name not in SOURCED)
+KINDS: dict[str, ParameterKind[Any]] = {
+    "amount": AMOUNT,
+    "amount_by_band": AMOUNT_BY_BAND,
+    "conditions": CONDITIONS,
+    "credit": CREDIT,
+    "rate": RATE,
+    "rounding_only": ROUNDING_ONLY,
+}
 
 
-@pytest.mark.parametrize("family", CARRIED)
-def test_2027_equals_2026_where_nothing_is_published(family: str) -> None:
-    old = (ROOT / family / "2026.yaml").read_text().splitlines()
-    new = (ROOT / family / "2027.yaml").read_text().splitlines()
+def _kind_of(path: Path) -> ParameterKind[Any]:
+    found = re.search(r"^kind: (\w+)$", path.read_text(), re.MULTILINE)
+    assert found is not None
+    return KINDS[found.group(1)]
 
-    assert _figures(new) == _figures(old)
+
+CARRIED = sorted(
+    (p.parent.name, _kind_of(p)) for p in ROOT.glob("*/2026.yaml") if p.parent.name not in SOURCED
+)
+
+
+@pytest.mark.parametrize(("family", "kind"), CARRIED, ids=[c[0] for c in CARRIED])
+def test_2027_equals_2026_where_nothing_is_published(family: str, kind: ParameterKind[Any]) -> None:
+    old = SOURCE.get(f"ca-pe/{family}", 2026, kind)
+    new = SOURCE.get(f"ca-pe/{family}", 2027, kind)
+
+    assert new.values == old.values
+    assert new.rounding == old.rounding
 
 
 @pytest.mark.parametrize("path", sorted(ROOT.glob("*/2027.yaml")), ids=lambda p: p.parent.name)

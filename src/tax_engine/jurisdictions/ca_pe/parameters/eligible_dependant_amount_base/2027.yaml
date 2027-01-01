@@ -1,5 +1,5 @@
-# Provisional: carried forward from the 2026 file, whose figure is taken from the Government of Prince Edward Island page "Provincial personal income tax" (fetched 9 Dec 2026); to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the Government of Prince Edward Island page could not be fetched for 2027 (captcha) and T4127 (Jan 2027) does not print this figure, so no 2027 figure is published.
+# Provisional: carried forward from the 2026 file, whose figure is an estimate (the Government of Prince Edward Island page "Provincial personal income tax" prints the 2026 maximum, $12,740, but not this base amount); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file, where it was derived as the 12,740 maximum plus 10% (1,274); nothing is published for 2027 (the page could not be fetched, captcha, and T4127 (Jan 2027) does not print this figure).
 # Prince Edward Island amount for an eligible dependant, base, 2027 (Form PE428 line 14): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-pe/eligible_dependant_amount_base
 tax_year: 2027
