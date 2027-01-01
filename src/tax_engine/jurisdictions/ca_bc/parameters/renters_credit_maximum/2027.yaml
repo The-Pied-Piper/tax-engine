@@ -1,8 +1,6 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2026 file. T4127 (Jan 2027) says the 2027 to 2030 indexation pause excepts the renter's tax credit, so this figure may be indexed for 2027, but no government page prints a 2027 amount; revisit when BC publishes it.
-# BC479 line 38: renter's tax credit maximum amount, 2026
-# Line 38: "Renter's tax credit maximum amount 400.00".
-# A dollars-and-cents figure, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+# ca-bc/renters_credit_maximum, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/renters_credit_maximum
 tax_year: 2027
 kind: credit

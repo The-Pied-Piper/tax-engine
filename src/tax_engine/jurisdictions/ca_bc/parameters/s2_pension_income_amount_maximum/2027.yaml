@@ -1,7 +1,6 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published, and the BC indexation pause (Budget 2026) leaves the 2026 level in place for 2027.
-# Schedule BC(S2) line 2: spouse's pension income amount, maximum, 2026. The 2025 schedule prints "Enter the amount from line 58360 of their Form BC428. (maximum $1,000)", a figure with no cents, claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
-# The 2026 Schedule BC(S2) is not yet published, so the figure is not yet confirmed against it.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published.
+# ca-bc/s2_pension_income_amount_maximum, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/s2_pension_income_amount_maximum
 tax_year: 2027
 kind: credit

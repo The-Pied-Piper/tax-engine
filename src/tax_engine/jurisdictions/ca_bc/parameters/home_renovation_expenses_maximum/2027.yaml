@@ -1,7 +1,6 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published, and the BC indexation pause (Budget 2026) leaves the 2026 level in place for 2027.
-# Form BC479 line 14: home renovation expenses, maximum, 2026 tax year (CRA 5010-TC). Line 14 prints
-# "(maximum $10,000)", carried forward from 2025; rounds half-up to the cent like 2025.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published.
+# ca-bc/home_renovation_expenses_maximum, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/home_renovation_expenses_maximum
 tax_year: 2027
 kind: credit

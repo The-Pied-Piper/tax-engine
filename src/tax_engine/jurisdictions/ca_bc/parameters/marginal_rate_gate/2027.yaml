@@ -1,13 +1,6 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published, and the BC indexation pause (Budget 2026) leaves the 2026 level in place for 2027.
-# Marginal rate gate, 2026 tax year. Not a CRA figure and not printed on any form: the rows are a
-# switch the British Columbia return summary uses so that a rate counts only where its own tax is
-# above zero. A base of 0.00 gives the rate 0 and a base of one cent or more gives the rate 1; the
-# summary reads BC428 line 80 "Line 72 minus line 79" and BC428
-# line 79 (the British Columbia tax reduction) through it. The form is listed as a source only
-# because the gated figures, BC428 lines 79 and 80, are on it; the rows are not from it.
-# A base exactly at a row's `over` is in the lower band, so the second row starts above 0.005: no
-# cent amount is in the first band but 0.00, and 0.01 is in the second.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published.
+# ca-bc/marginal_rate_gate, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/marginal_rate_gate
 tax_year: 2027
 kind: amount_by_band

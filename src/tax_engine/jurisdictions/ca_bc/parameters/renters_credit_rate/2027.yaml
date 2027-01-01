@@ -1,8 +1,6 @@
 # Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not indexed, or no 2027 figure is published, and the BC indexation pause (Budget 2026) leaves the 2026 level in place for 2027.
-# BC479 line 42: renter's tax credit applicable rate, 2026
-# Line 42: "Applicable rate 2%"; line 43 applies it to line 41.
-# Line 43 applies it to line 41. The product is a dollars-and-cents box, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not an indexed dollar amount, and no 2027 figure is published.
+# ca-bc/renters_credit_rate, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
 family: ca-bc/renters_credit_rate
 tax_year: 2027
 kind: rate
