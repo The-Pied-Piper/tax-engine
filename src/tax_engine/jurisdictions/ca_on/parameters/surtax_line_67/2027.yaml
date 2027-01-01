@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: T4127 (Jan 2027) Table 8.2, row ON, prints the 2027 surtax threshold 7,603 at rate 0.36, which replaces the 2026 figure 7,446.
+# Ontario surtax tier, 2027 tax year (Form ON428 line 67): T4127 Table 8.2, row ON, surtax
+# threshold 7,603 at rate 0.36. Rounds half-up to the cent, the project's choice, as a dollars-and-cents box.
+# Worksheet ON428 (ON428 line 72) prints the same threshold and rate and reads it too.
+family: ca-on/surtax_line_67
+tax_year: 2027
+kind: surcharge_tiers
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+tiers:
+  - {threshold: "7603", rate: "0.36"}

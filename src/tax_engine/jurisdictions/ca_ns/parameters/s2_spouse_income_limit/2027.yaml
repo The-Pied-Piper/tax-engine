@@ -1,0 +1,14 @@
+# Provisional: taken from the Nova Scotia page "Personal income tax rates and indexation" and T4127 (Jan 2027) Table 8.1, the first Nova Scotia bracket; to be confirmed against the 2027 form text when CRA publishes the schedule.
+# Derivation: the 2025 schedule prints the first Nova Scotia bracket's upper bound ($30,507) and rate (8.79%) on line 6; the 2027 first bracket is 32,080 at 8.79% (ca-ns/brackets for 2027), so the threshold is 32,080 and the rate is 8.79%.
+# The 2027 Schedule NS(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2027 Schedule NS(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule NS(S2) line 6, 2027: "Enter the amount from line 26000 of their return on line 6 if it is $30,507 or less ... Amount from line 8 of their Form NS428 divided by 8.79%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-ns/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "32080"
+rate: "0.0879"

@@ -1,0 +1,11 @@
+# Provisional: indexed from the 2026 file by the T4127 (Jan 2027) Ontario index rate; to be confirmed against the 2027 form text when Ontario and CRA publish it.
+# Derivation: the 2026 figure 6342 indexed by 1.021 (the 2.1% Ontario index rate T4127 (Jan 2027) Table 8.2 prints) is 6475.00, rounded to the nearest dollar, half up; Ontario has not yet published its 2027 amount.
+# Age amount, maximum, 2027 (Worksheet ON428, CRA 5006-D): "Line 58080 - Age amount", line 1 of the 2025 form "Maximum amount 6,223.00". Claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-on/age_maximum
+tax_year: 2027
+kind: credit
+sources:
+  - https://budget.ontario.ca/2026/fallstatement/provisions.html
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "6475.00"

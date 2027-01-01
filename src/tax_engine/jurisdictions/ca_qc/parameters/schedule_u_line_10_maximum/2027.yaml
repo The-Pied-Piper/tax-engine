@@ -1,0 +1,15 @@
+# Provisional: taken from CRA T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.3: QPP: rate 6.30% from 3,500 to 76,700, maximum 4,611.60; no rounding applied here.
+# Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B, line 10. The printed
+# "(maximum $4,339.20)" cap of the line, taken as printed; half-up to the cent changes nothing.
+# The description above is of the 2025 form line; the figures of this file are 2027. The 2027 form is not yet published, so they are not yet confirmed against it.
+family: ca-qc/schedule_u_line_10_maximum
+tax_year: 2027
+kind: amount
+title: "maximum"
+unit: ca/cad
+sources:
+  - Revenu Quebec TP-1.D-V (2025-12), Schedule U (TP-1.D.U-V), Part B
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "4611.60"

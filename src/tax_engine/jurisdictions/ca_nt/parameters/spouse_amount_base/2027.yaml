@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2027 base is taken as the 2027 basic personal amount, T4127 (Jan 2027) Table 8.2, Northwest Territories row (18,672, as printed), no rounding applied here, as for 2026 (the 2025 line 11 base is the 2025 basic personal amount).
+# Northwest Territories spouse or common-law partner amount, base, 2027 (Form NT428 line 11): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nt/spouse_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "18672.00"

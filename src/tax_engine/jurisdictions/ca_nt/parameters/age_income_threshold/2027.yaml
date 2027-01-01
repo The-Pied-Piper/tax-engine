@@ -1,0 +1,11 @@
+# Provisional: indexed from the 2026 figure by the T4127 (Jan 2027) Northwest Territories index rate; UNCONFIRMED, to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the 2026 figure 46,432 x 1.026 (T4127 (Jan 2027) Table 8.2, Northwest Territories index rate 0.026) = 47,639.23, nearest dollar half up = 47,639; the 2027 form is not yet published.
+# Age amount income threshold, 2027 (2025 Worksheet NT428 text, CRA 5012-D): "Line 58080 - Age amount", line 3 "Income threshold 45,522.00". Claimed whole: the credit kind.
+family: ca-nt/age_income_threshold
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+amount: "47639.00"
