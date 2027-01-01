@@ -1,0 +1,13 @@
+# Provisional: taken from T4127 (Jan 2027) Table 8.1, the first Nunavut bracket; to be confirmed against the 2027 form text when CRA publishes the schedule.
+# Derivation: the first Nunavut bracket for 2027 is 57,252 at 4% (ca-nu/brackets 2027), as the 2026 file took the 2026 first bracket.
+# The 2027 Schedule NU(S2) is not yet published; the figures are not confirmed against it.
+# MUST BE REPLACED from the printed figures when CRA posts the 2027 Schedule NU(S2) (expected January or February).
+# Income threshold and rate for the spouse's taxable income on Schedule NU(S2) line 7, 2027: "Enter the amount from line 26000 of their return on line 7 if it is $54,707 or less ... Amount from line 8 of their Form NU428 divided by 4%" in the 2025 schedule. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
+family: ca-nu/s2_spouse_income_limit
+tax_year: 2027
+kind: threshold_rate
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+threshold: "57252"
+rate: "0.04"

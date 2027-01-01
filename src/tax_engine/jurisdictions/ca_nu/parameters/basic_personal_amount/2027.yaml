@@ -1,0 +1,10 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: figure as printed in T4127 (Jan 2027) Table 8.2, Nunavut row (basic personal amount 20,170; index 0.026; 19,659 x 1.026 = 20,170.13, nearest dollar half up); no rounding applied here.
+# Nunavut basic personal amount, 2027 tax year (Form NU428 line 9).
+family: ca-nu/basic_personal_amount
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "20170"

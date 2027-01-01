@@ -1,0 +1,11 @@
+# Provisional: carried from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; T4127 (Jan 2027) and the CRA indexation page do not print this Nunavut figure and no 2027 form is published, so it is unconfirmed. Not indexed by guesswork.
+# Nunavut minimum tax carryover rate, 2027 tax year (Form NU428 line 58): the amount from line 40427
+# of the return multiplied by 45%.
+family: ca-nu/minimum_tax_carryover_rate
+tax_year: 2027
+kind: rate
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt
+rounding: {increment: "0.01", mode: half_up}
+rate: "0.45"

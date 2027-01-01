@@ -1,0 +1,14 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: the basic reduction is printed in T4127 (Jan 2027) Table 8.2, row ON, as 306.00 for 2027, which replaces the 2026 figure 300.00.
+# Ontario tax reduction, basic reduction, 2027 tax year (Form ON428, form 5006-C): line 74. It is the
+# figure carried in the form's line 74 "Basic reduction", the first part of line 77 "Add lines 74 to 76.".
+# It borrows the credit kind because it is claimed whole, as the basic personal amount is.
+# Line 74 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's choice, as
+# the form states no rounding rule.
+family: ca-on/tax_reduction_basic
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "306.00"

@@ -1,0 +1,15 @@
+# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2025 amount 2,884 x 1.02 x 1.02 = 3,000.51, rounded to the nearest dollar, halves up, = 3,001 (T4127 (Jan 2027) Table 8.2 gives Alberta's index rate as 0.020 (the lower of the CPI and 2.0%, the Alberta escalator), the same 2% as 2026); the 2026 file's 2,942 x 1.02 = 3,000.84 gives the same dollar. Unconfirmed: no source states Alberta's 2027 medical expenses dollar limit.
+# The 2027 AB428 is not yet published; the figure is not confirmed against it.
+# Alberta medical expenses dollar limit, 2027 tax year (Form AB428 line 48). Rounds half-up to the cent
+# like 2025.
+family: ca-ab/medical_expense_dollar_limit
+tax_year: 2027
+kind: amount
+title: "medical expense dollar limit"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-c/5009-c-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "3001"
