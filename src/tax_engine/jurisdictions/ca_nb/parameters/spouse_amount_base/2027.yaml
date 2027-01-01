@@ -1,0 +1,10 @@
+# Provisional: indexed from the 2026 dataset and T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2026 amount 11,781 x 1.026 (New Brunswick's 2027 indexation factor, 2.6%, printed in T4127 (Jan 2027) Table 8.2 New Brunswick row) = 12,087.31, rounded to the nearest dollar, halves up, = 12,087.
+# Spouse or common-law partner amount, base, 2027 (Form NB428 line 11).
+family: ca-nb/spouse_amount_base
+tax_year: 2027
+kind: credit
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "12087.00"

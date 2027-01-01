@@ -1,0 +1,12 @@
+# Provisional: indexed from the 2026 dataset and T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 2 x the indexed basic reduction 839 (every year 2016 to 2026 is 2 x the basic reduction) = 1,678.
+# New Brunswick low-income reduction, maximum, 2027 (Form NB428 line 80 in 2025): 1,678 expected, not printed.
+family: ca-nb/low_income_reduction_maximum
+tax_year: 2027
+kind: amount
+title: "low-income reduction maximum"
+unit: ca/cad
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: {increment: "0.01", mode: half_up}
+amount: "1678"
