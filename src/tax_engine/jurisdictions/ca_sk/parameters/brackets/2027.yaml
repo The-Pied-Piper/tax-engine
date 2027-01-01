@@ -1,0 +1,25 @@
+# Provisional: taken from T4127 (Jan 2027); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: thresholds 55,950 and 159,856 and rates 10.5%, 12.5%, 14.5% as printed in T4127 (Jan 2027) Table 8.1; tax_at_start derived as the 2026 file does (55,950 x 10.5% = 5,874.75; plus (159,856 - 55,950) x 12.5% = 12,988.25, giving 18,863.00) because the 2027 line 7 constants are not yet published.
+# Saskatchewan 2027 brackets, Form SK428 (CRA 5008-C) Part A, lines 2 to 8, columns 1 to 3. Column
+# headings: "Column 1: Line 1 is $55,950 or less"; "Column 2: Line 1 is more than $55,950 but not
+# more than $159,856"; "Column 3: Line 1 is more than $159,856". In every column: line 3 the
+# column's lower bound (0.00, 55,950.00, 159,856.00); line 5 the rate (10.5%, 12.5%, 14.5%); line 7
+# the constant (0.00, 5,874.75, 18,863.00), derived in the Derivation line because the 2027 form is
+# not published. Lines 3, 5 and 7 are the form's figures; lines 2, 4, 6 and 8 are computed.
+# Each bracket's `tax_at_start` is the line 7 constant of its column: once the 2027 form prints
+# them they are taken as printed, not recomputed from the rates.
+# This dataset has no rounding rule, as the form states none. The take-home build rounds line 6
+# half-up to the cent in its own part (ca-sk/cent_rounding).
+# There is no `up_to`: column 3 is unbounded ("more than $159,856"), and the form prints one set
+# of three columns, so every line 1 falls in a column.
+# The 2027 SK428 text is not yet published, so the figure is not yet confirmed against it.
+family: ca-sk/brackets
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+rounding: none
+brackets:
+  - {from: "0.00", rate: "0.105", tax_at_start: "0.00"}
+  - {from: "55950.00", rate: "0.125", tax_at_start: "5874.75"}
+  - {from: "159856.00", rate: "0.145", tax_at_start: "18863.00"}
