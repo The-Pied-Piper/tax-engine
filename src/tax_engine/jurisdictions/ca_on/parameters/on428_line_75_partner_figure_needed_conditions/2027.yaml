@@ -1,7 +1,7 @@
 # Provisional: carried forward from the 2026 file; no government has published a 2027 figure; to be confirmed against the 2027 form text when CRA publishes it.
 # Derivation: carried forward unchanged from the 2026 file; Ontario has not published a 2027 amount for it.
 # Partner's net income needed for the reduction for dependent children, Form ON428 (CRA 5006-C) line
-# 75, 2027 tax year: the higher net income claims, so the partner's net income is read only where
+# 75, 2027 tax year (the wording is the 2025 form's, carried): the higher net income claims, so the partner's net income is read only where
 # there is a claim to test. The count is 1 when the filer had a spouse or common-law partner on
 # December 31 (count 1 is 1) and gives a number of dependent children above 0 (count 2), else 0. The
 # result is a count, not a dollars-and-cents box, so there is no rounding.

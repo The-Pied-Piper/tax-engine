@@ -15,6 +15,7 @@ import pytest
 import tax_engine.registrations
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.amount import AMOUNT
+from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.conditions import CONDITIONS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
@@ -99,6 +100,15 @@ INDEXED = [
 ]
 
 
+AMOUNTS = {
+    "medical_expense_dollar_limit",
+    "medical_expense_adapted_van_maximum",
+    "medical_expense_attendant_care_maximum",
+    "medical_expense_attendant_care_death_maximum",
+    "medical_expense_patient_move_maximum",
+}
+
+
 @pytest.mark.parametrize(("family", "old", "new"), INDEXED, ids=[i[0] for i in INDEXED])
 def test_2027_indexed_amount_is_the_2026_one_times_1_021_to_the_nearest_dollar(
     family: str, old: str, new: str
@@ -113,19 +123,13 @@ def test_2027_indexed_amount_is_the_2026_one_times_1_021_to_the_nearest_dollar(
     assert (D(old) * D("1.021")).quantize(D("1"), rounding=ROUND_HALF_UP) == D(new)
 
 
-AMOUNTS = {
-    "medical_expense_dollar_limit",
-    "medical_expense_adapted_van_maximum",
-    "medical_expense_attendant_care_maximum",
-    "medical_expense_attendant_care_death_maximum",
-    "medical_expense_patient_move_maximum",
-}
-
 # Each carries its 2026 figure unchanged: it is a rate, rule or constant Ontario does not index.
 CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("age_rate", RATE),
     ("lift_maximum", AMOUNT),
     ("on428_line_80_conditions", CONDITIONS),
+    ("health_premium_rows", AMOUNT_BY_BAND),
+    ("minimum_tax_rate", RATE),
 ]
 
 
