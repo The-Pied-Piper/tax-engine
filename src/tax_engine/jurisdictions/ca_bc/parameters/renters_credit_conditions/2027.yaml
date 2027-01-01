@@ -1,0 +1,15 @@
+# Provisional: carried forward from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: carried forward unchanged from the 2026 file; the figure is a rate, rule or constant that is not an indexed dollar amount, and no 2027 figure is published.
+# ca-bc/renters_credit_conditions, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
+family: ca-bc/renters_credit_conditions
+tax_year: 2027
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: Rented and occupied a rental unit for at least six months
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: more_than, than: "5"}

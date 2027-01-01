@@ -1,0 +1,18 @@
+# Provisional: taken from the Government of British Columbia page "B.C. basic personal income tax credits" and "B.C. Provincial budget tax changes" and T4127 (Jan 2027) Provincial and Territorial Changes (all fetched 31 Dec 2026); to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: Budget 2026 pauses indexation of the personal income tax brackets and non-refundable tax credits at their 2026 levels for the 2027 to 2030 tax years, so the figure is carried forward unchanged from the 2026 file.
+# ca-bc/brackets_lines_2_to_8, 2027 tax year: the 2026 figure carried forward unchanged; the Derivation line above says why. The line and rule it serves are described in the 2026 file.
+family: ca-bc/brackets_lines_2_to_8
+tax_year: 2027
+kind: brackets
+sources:
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/basic
+  - https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes
+  - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates
+rounding: none
+up_to: "140430.00"
+brackets:
+  - {from: "0.00", rate: "0.056", tax_at_start: "0.00"}
+  - {from: "50363.00", rate: "0.077", tax_at_start: "2820.33"}
+  - {from: "100728.00", rate: "0.105", tax_at_start: "6698.43"}
+  - {from: "115648.00", rate: "0.1229", tax_at_start: "8265.03"}
