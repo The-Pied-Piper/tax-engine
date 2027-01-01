@@ -22,13 +22,15 @@ SOURCE = YamlParameterSource(yukon_packages().roots(), yukon_parameter_parsers()
 FAMILY = "ca-yt/minimum_tax_carryover_rate"
 SOURCES = (
     "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf",
-    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
 )
 PROVISIONAL_HEADER = (
     "# Provisional: derived from the Yukon Income Tax Act s. 6 (38) as amended by SY 2025 c. 6 "
     "(transition rule s. 6 (1)) and T4127; to be confirmed against the 2026 form text when CRA "
     "publishes it."
 )
+
+DERIVATION_HEADER = '# Derivation: for minimum tax from years ending before 2025, Yukon Income Tax Act s. 6 (38) "A" is Yukon\'s lowest rate (6.4%) divided by the federal lowest rate (14%): 6.4 / 14 = 45.71...%, expressed here as 45.7% (a tenth of a percent, as NL; the Act\'s own rounding rule has not been read). It replaces the 2025 figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 onward ("C", 9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or later is overstated by about 1.8 points until the 2026 YT428 shows how line 55 splits.'
 
 
 def test_2026_minimum_tax_carryover_rate_value() -> None:
@@ -62,7 +64,7 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     lines = path.read_text().splitlines()
 
     assert lines[0] == PROVISIONAL_HEADER
-    assert lines[1].startswith("# Derivation: ")
+    assert lines[1] == DERIVATION_HEADER
 
 
 def test_2025_minimum_tax_carryover_rate_is_unchanged() -> None:
