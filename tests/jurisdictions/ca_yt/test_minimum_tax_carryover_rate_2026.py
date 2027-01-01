@@ -30,7 +30,16 @@ PROVISIONAL_HEADER = (
     "publishes it."
 )
 
-DERIVATION_HEADER = '# Derivation: for minimum tax from years ending before 2025, Yukon Income Tax Act s. 6 (38) "A" is Yukon\'s lowest rate (6.4%) divided by the federal lowest rate (14%): 6.4 / 14 = 45.71...%, expressed here as 45.7% (a tenth of a percent, as NL; the Act\'s own rounding rule has not been read). It replaces the 2025 figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 onward ("C", 9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or later is overstated by about 1.8 points until the 2026 YT428 shows how line 55 splits.'
+DERIVATION_HEADER = (
+    "# Derivation: for minimum tax from years ending before 2025, Yukon Income Tax "
+    'Act s. 6 (38) "A" is Yukon\'s lowest rate (6.4%) divided by the federal lowest '
+    "rate (14%): 6.4 / 14 = 45.71...%, expressed here as 45.7% (a tenth of a "
+    "percent, as NL; the Act's own rounding rule has not been read). It replaces "
+    "the 2025 figure 44.14% (6.4 / 14.5). The part for minimum tax from 2025 "
+    'onward ("C", 9.00 / 20.5 = 43.9%) is not modelled: carryover from 2025 or '
+    "later is overstated by about 1.8 points until the 2026 YT428 shows how line "
+    "55 splits."
+)
 
 
 def test_2026_minimum_tax_carryover_rate_value() -> None:
