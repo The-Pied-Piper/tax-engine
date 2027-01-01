@@ -32,9 +32,11 @@ PROVISIONAL_HEADER = (
     "publishes it."
 )
 DERIVATION_HEADER = (
-    '# Derivation: section 10 applies "the highest percentage" to gifts above $200, and that is '
-    "the top provincial rate, 20% over $200,000 from 2026 (PEI government page; T4127 (Jul 2026) "
-    "prints the same 20% for the year); the 2025 printed 19% was the 2025 top rate."
+    "# Derivation: the top provincial rate is 20% over $200,000 from 2026 (T4127 (Jul 2026): "
+    '"For 2026 and subsequent years, taxable income above $200,000 is subject to a 20% tax rate"; '
+    "the PEI government page lists the same), and the PEI Income Tax Act gives the credit on gifts "
+    "above $200 at the highest provincial rate; the 2025 printed 19% was the 2025 top rate in "
+    "ca-pe/brackets."
 )
 
 
