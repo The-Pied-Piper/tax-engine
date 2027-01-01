@@ -1,5 +1,6 @@
 """The `ca-qc` Schedule K datasets for a filer with a spouse, 2025 as printed and 2026 as shipped
-(provisional, carried forward unchanged; `test_every_family_has_2026.py` pins the header lines).
+(provisional, from Quebec Finance bulletin 2026-9; the 2026 header lines are pinned in
+`test_schedule_k_brackets_2026.py`).
 
 Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A: "If you had a spouse on December 31, 2025,
 enter $32,240; otherwise, enter $19,890." (line 41); "If you had a spouse on December 31, 2025, and
@@ -43,38 +44,48 @@ D = Decimal
 SOURCE = YamlParameterSource(quebec_packages().roots(), quebec_parameter_parsers())
 PART_A = "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A"
 PART_C = "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C"
+BULLETIN = (
+    "Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), "
+    "section 1.3.2, Table 1 and notes 46 and 47"
+)
 CREDITS = [
-    ("schedule_k_line_41_with_spouse_amount", "32240"),
-    ("schedule_k_line_42_one_child_amount", "4220"),
-    ("schedule_k_line_42_more_than_one_child_amount", "8120"),
+    ("schedule_k_line_41_with_spouse_amount", "32240", "33010"),
+    ("schedule_k_line_42_one_child_amount", "4220", "4305"),
+    ("schedule_k_line_42_more_than_one_child_amount", "8120", "8285"),
 ]
 # Made up for this test and not registered: the spouse answer and the count it gives.
 SPOUSE = CountKind("ex/spouse")
 APPLIES = CountKind("ex/applies")
 
 
-@pytest.mark.parametrize(("family", "printed"), CREDITS)
-def test_the_credit_figures(family: str, printed: str) -> None:
-    for year in (2025, 2026):
+@pytest.mark.parametrize(("family", "printed", "bulletin"), CREDITS)
+def test_the_credit_figures(family: str, printed: str, bulletin: str) -> None:
+    for year, figure, sources in (
+        (2025, printed, (PART_A,)),
+        (2026, bulletin, (PART_A, BULLETIN)),
+    ):
         data = SOURCE.get(f"ca-qc/{family}", year, CREDIT)
 
-        assert data.values == Credit(amount=D(printed))
+        assert data.values == Credit(amount=D(figure))
         assert data.rounding == RoundTo(D("0.01"), RoundingMode.HALF_UP)
-        assert data.sources == (PART_A,)
+        assert data.sources == sources
 
 
 def test_the_brackets_with_a_spouse_are_the_two_columns_as_printed() -> None:
-    for year in (2025, 2026):
+    for year, rates, constant, sources in (
+        (2025, ("0.0393", "0.0589"), "196.50", (PART_C,)),
+        (2026, ("0.0405", "0.0606"), "202.50", (PART_C, BULLETIN)),
+    ):
         data = SOURCE.get("ca-qc/schedule_k_brackets_with_spouse", year, BRACKETS)
 
         assert [(b.lower, b.rate, b.tax_at_start) for b in data.values.brackets] == [
-            (D("0"), D("0.0393"), D("0.00")),
-            (D("5000"), D("0.0589"), D("196.50")),
+            (D("0"), D(rates[0]), D("0.00")),
+            (D("5000"), D(rates[1]), D(constant)),
         ]
         assert data.values.up_to is None
         assert data.rounding == NO_ROUNDING
         assert data.values.tax_at_start_rounding == NO_ROUNDING
-        assert data.sources == (PART_C,)
+        assert data.sources == sources
 
 
 def test_the_no_spouse_condition_is_a_spouse_answer_equal_to_0() -> None:

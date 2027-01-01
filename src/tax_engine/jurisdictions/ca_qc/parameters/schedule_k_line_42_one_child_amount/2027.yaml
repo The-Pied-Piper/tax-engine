@@ -1,4 +1,4 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47 (2026 figures), not printed on a 2027 form; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
 # Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
 # Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 42: "If you had a spouse on December 31,
 # 2025, and you had a dependent child (see line 447 in the guide for the definition), enter $4,220. If
@@ -10,5 +10,6 @@ tax_year: 2027
 kind: credit
 sources:
   - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A
+  - Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47
 rounding: {increment: "0.01", mode: half_up}
-amount: "4220"
+amount: "4305"

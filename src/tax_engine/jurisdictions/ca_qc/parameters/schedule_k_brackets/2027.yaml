@@ -1,23 +1,24 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
+# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47 (2026 figures), not printed on a 2027 form; to be confirmed against the 2027 form text when Revenu Quebec publishes it.
 # Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
 # Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C, "Premium payable under the Quebec
 # prescription drug insurance plan", table "Individual without a spouse on December 31": the two
 # columns the form prints side by side, A for a line 48 of $5,000 or less and B for a line 48 above
 # $5,000. In each column: line 78 the printed lower bound (0.00 and 5,000.00); line 80 the rate
-# (7.84% and 11.76%); line 82 the printed constant (0.00 and 392.00). Each bracket's `tax_at_start`
+# (8.07% and 12.11%); line 82 the constant (0.00 and 403.50; printed 2025 figures 392.00 and 196.50 replaced, see Derivation). Each bracket's `tax_at_start`
 # is the line 82 figure of its column, taken as printed: not recomputed from the rates, and not
 # rounded. The table "Individual with a spouse on December 31" is `ca-qc/schedule_k_brackets_with_spouse`.
 # This dataset has no rounding rule, as the form states none. The take-home build rounds lines 79,
 # 81 and 83 half-up to the cent in its own parts (ca-qc/cent_rounding).
 # Column B has no upper end: the form's "more than $14,669, enter $766 on line 84" is the printed
 # maximum of line 83, applied by `ca-qc/schedule_k_line_83_maximum`, not a third column.
-# The 2027 form is not yet published, so the figure is not yet confirmed against it.
+# The 2027 form is not yet published, so the figures are not yet confirmed against it.
 family: ca-qc/schedule_k_brackets
 tax_year: 2027
 kind: brackets
 sources:
   - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C
+  - Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47
 rounding: none
 brackets:
-  - {from: "0.00", rate: "0.0784", tax_at_start: "0.00"}
-  - {from: "5000.00", rate: "0.1176", tax_at_start: "392.00"}
+  - {from: "0.00", rate: "0.0807", tax_at_start: "0.00"}
+  - {from: "5000.00", rate: "0.1211", tax_at_start: "403.50"}

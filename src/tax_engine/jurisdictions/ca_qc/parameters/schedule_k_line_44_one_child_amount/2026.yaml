@@ -1,5 +1,5 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when Revenu Quebec publishes it.
-# Derivation: carried forward unchanged from the 2025 file; the 2026 form is not yet published.
+# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47, not printed on a 2026 form; to be confirmed against the 2026 form text when Revenu Quebec publishes it.
+# Derivation: the 2025 printed figure 12350 is replaced by 12650, 33,010 (1 adult, 1 child) minus 20,360 (1 adult, no child) = 12,650, the same split the 2025 form prints (19,890 + 12,350 = 32,240). Table 1 prints the 2026 exemptions: 1 adult no child 20,360; 1 adult 1 child 33,010; 1 adult 2 or more children 37,315; 2 adults no child 33,010; 2 adults 1 child 37,315; 2 adults 2 or more children 41,295. The 2026 form is not yet published.
 # Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 44: "If you did not have a spouse on
 # December 31, 2025, but you had a dependent child (see line 447 in the guide for the definition),
 # enter $12,350. If you had more than one dependent child, enter $16,570." The take-home is a single
@@ -11,5 +11,6 @@ tax_year: 2026
 kind: credit
 sources:
   - Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A
+  - Ministere des Finances du Quebec, Bulletin d'information 2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47
 rounding: {increment: "0.01", mode: half_up}
-amount: "12350"
+amount: "12650"
