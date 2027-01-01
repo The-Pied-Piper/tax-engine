@@ -35,7 +35,7 @@ line 90: Line 88 (CA$3311.45) plus line 89 (CA$600.00) gives CA$3911.45 (rounded
 - **Explains itself.** A trace for every line: inputs, operation, result, rounding. A renderer turns it into text in any language; English is built today.
 - **Mirrors the forms.** One form line is one capability, so engine steps read like the form itself.
 - **Rules are data.** Rates, thresholds and limits are datasets copied as printed, never recomputed in code.
-- **Follows the published forms.** The engine follows the CRA's published forms and formulas, including the T4127 payroll guide, line by line. It is an independent estimation tool and has not been reviewed or approved by the CRA.
+- **Follows the published forms.** The engine follows the CRA's published T1 return forms and schedules, and the provincial and territorial forms, line by line. Where CRA has not yet published a year's forms, a figure may come from CRA's payroll deductions formulas (T4127) and is marked provisional until the forms are out. Tests run T4127's formulas, annualized, against the engine's results for a salary-only return. It is an independent estimation tool and has not been reviewed or approved by the CRA.
 - **Exact arithmetic.** `Decimal` everywhere, never `float`. Rounding happens only where a dataset says to round, as the form does.
 - **Checked over a range of salaries.** We check the engine's results over more than a hundred salaries per province and year, covering every bracket edge and the CPP and EI ceilings.
 - **Jurisdiction-agnostic core.** Jurisdictions are plugins that add forms, datasets and capabilities; adding one does not change the core.
