@@ -16,22 +16,28 @@ from tests.jurisdictions.ca_nu.support import nunavut_packages, nunavut_paramete
 D = Decimal
 SOURCE = YamlParameterSource(nunavut_packages().roots(), nunavut_parameter_parsers())
 FAMILY = "ca-nu/volunteer_firefighters_and_search_and_rescue_credit"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",)
+SOURCES = (
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt",
+    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
+    "https://prod.gov.nu.ca/sites/default/files/documents/2021-10/income_tax_act-eng.pdf",
+)
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed"
-    " against the 2026 form text when CRA publishes it."
+    "# Provisional: derived from the 2025 form text by indexing under the Act; to be "
+    "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; neither T4127 (Jan"
-    " and Jul 2026) nor an indexation page prints this figure and the 2026 form is "
-    "not yet published, so it is unconfirmed. Not indexed by guesswork."
+    "# Derivation: UNCONFIRMED. Nunavut Income Tax Act s. 2.13 indexes s. 6.2(1); 722"
+    " x 1.020 (the 2026 index: the T4127 Jan 2026 Nunavut basic personal amount rises"
+    " 19,274 to 19,659, x 1.020) = 736.44, 736 to the nearest dollar, half up (s. 2.1"
+    "3(3)), replacing the 2025 figure carried forward. No government page prints the "
+    "2026 figure."
 )
 
 
 def test_2026_volunteer_firefighters_and_search_and_rescue_credit_value() -> None:
     data = SOURCE.get(FAMILY, 2026, CREDIT)
 
-    assert data.values == Credit(amount=D("722"))
+    assert data.values == Credit(amount=D("736"))
 
 
 def test_2026_volunteer_firefighters_and_search_and_rescue_credit_rounding() -> None:
@@ -61,17 +67,16 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, CREDIT)
+def test_2026_differs_from_2025() -> None:
+    indexed = SOURCE.get(FAMILY, 2026, CREDIT)
     original = SOURCE.get(FAMILY, 2025, CREDIT)
 
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
-    assert carried.sources == original.sources
+    assert indexed.values != original.values
+    assert indexed.rounding == original.rounding
 
 
 def test_2025_volunteer_firefighters_and_search_and_rescue_credit_is_unchanged() -> None:
     data = SOURCE.get(FAMILY, 2025, CREDIT)
 
     assert data.values == Credit(amount=D("722"))
-    assert data.sources == SOURCES
+    assert data.sources == SOURCES[:1]
