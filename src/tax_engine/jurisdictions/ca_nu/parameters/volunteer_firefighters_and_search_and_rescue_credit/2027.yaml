@@ -1,5 +1,6 @@
-# Provisional: derived from the 2025 form text by indexing under the Act; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: UNCONFIRMED. Nunavut Income Tax Act s. 2.13 indexes s. 6.2(1). The printed forms show the chain is not rounded year by year: 632 (2022) x 1.063 would print 672 but the 2023 form prints 671, so each year multiplies the unrounded figure. The unrounded 2025 figure is about 721.9 (it reproduces 671, 703, 722 with the federal factors 0.063, 0.047, 0.027); x 1.020 x 1.026 (T4127 Jan 2026 and Jan 2027 Nunavut indexes) = about 755.5, so 756 to the nearest dollar, half up (s. 2.13(3)). Stepwise rounding (736 x 1.026 = 755.1) would give 755; the printed history rules it out. No government page prints the figure.
+# Provisional: carried from the 2026 file; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: UNCONFIRMED, carried forward unchanged from the 2026 file (736). The Act indexes s. 6.2(1) (s. 2.13), so the true 2027 figure is higher, but the printed 2022 to 2025 forms fix the unrounded chain only to 755.4 to 755.6 after the 2026 and 2027 indexes, which straddles the half dollar (755 or 756); no government page prints it, so it is not guessed.
+# The comment below describes the 2025 form the 2025 figure came from.
 # Nunavut tax credit for volunteer firefighters and search and rescue volunteers, 2027 tax year (Form NU428 line 65
 # and line 62290): "Claim $722". It is the amount claimed whole by a qualifying filer, so it takes the credit kind.
 # Line 62290 is a dollars-and-cents box, so the amount rounds half-up to the cent, the project's choice, as the form
@@ -13,4 +14,4 @@ sources:
   - https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
   - https://prod.gov.nu.ca/sites/default/files/documents/2021-10/income_tax_act-eng.pdf
 rounding: {increment: "0.01", mode: half_up}
-amount: "756"
+amount: "736"

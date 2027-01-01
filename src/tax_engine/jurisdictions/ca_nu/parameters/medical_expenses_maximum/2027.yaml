@@ -1,5 +1,6 @@
 # Provisional: taken from the CRA indexation page named in sources; to be confirmed against the 2027 form text when CRA publishes it.
 # Derivation: 2966 as published for 2027 on the CRA indexation page (row "Medical expense tax credit (3% of net income ceiling)"), replacing the 2026 figure 2890. Nunavut Income Tax Act s. 2.23 applies federal s. 118.2 with the federal s. 117.1 adjustments, so the limit is the federal ceiling. The 2027 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
 # Nunavut medical expenses dollar limit, 2027 tax year (Form NU428 line 42): "Enter whichever is less: $2,834 or the amount on line 41." A plain cap, not a credit.
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-nu/medical_expenses_maximum

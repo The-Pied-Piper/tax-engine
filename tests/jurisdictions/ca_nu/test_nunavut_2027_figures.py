@@ -53,16 +53,11 @@ def test_2027_age_amounts_are_the_2026_figure_indexed_by_the_t4127_factor(
     assert T4127 in data.sources
 
 
-def test_2027_disability_and_volunteer_amounts_are_the_indexed_2026_figures() -> None:
+def test_2027_disability_amount_is_the_indexed_2026_figure() -> None:
     disability = SOURCE.get("ca-nu/disability_amount_self", 2027, CREDIT)
-    volunteer = SOURCE.get(
-        "ca-nu/volunteer_firefighters_and_search_and_rescue_credit", 2027, CREDIT
-    )
 
     assert disability.values == Credit(amount=D("17168"))
-    assert volunteer.values == Credit(amount=D("756"))
     assert T4127 in disability.sources
-    assert T4127 in volunteer.sources
 
 
 def test_2027_medical_expenses_maximum_is_the_federal_ceiling() -> None:
@@ -103,7 +98,6 @@ CHANGED = {
     "age_income_threshold",
     "disability_amount_self",
     "medical_expenses_maximum",
-    "volunteer_firefighters_and_search_and_rescue_credit",
 }
 
 
