@@ -65,7 +65,10 @@ income tax after the abatement is 1,364.16 before the premium and the contributi
 265.00 + 393.00 + 148.20 = 2,237.20; at $20,000 they are 128.01 and 891.00 + 165.00 + 262.00 + 98.80
 = 1,416.80. Deductions A: 1,364.16 + 2,237.20 = 3,601.36, take-home 26,398.64, average rate 3,601.36
 / 30,000 = 0.12005, so 0.1200. B: the premium 42.25 makes it 3,643.61, take-home 26,356.39, 0.12145,
-so 0.1215. C: 128.01 + 573.17 + 1,416.80 = 2,117.98, take-home 17,882.02, 0.105899, so 0.1059. The
+so 0.1215. C: the federal medical claim (5005-R line 111) counts the own premium and the spouse's
+payable, 573.17 + 573.17 = 1,146.34, less line 113 595.05 is 551.29, at 14.5% 79.94, and 66.75 after
+the 16.5% abatement, so the income tax is 128.01 - 66.75 = 61.26; 61.26 + 573.17 + 1,416.80 =
+2,051.23, take-home 17,948.77, 0.102562, so 0.1026. The
 marginal rate adds the premium row (the line 80 rate times the 0.99 of a salary dollar left in the
 taxable income at $30,000, 0.93 at $20,000) to the rest, which the engine gives as 0.22064 at
 $30,000 (Quebec 14% x 0.99 = 0.1386 and contributions 0.08204; no federal tax with a spouse) and
@@ -294,7 +297,7 @@ def test_the_spouse_premium_reaches_tp1_line_447_the_take_home_and_both_rates() 
     [
         ("30000", "0", "0.00", "26398.64", "0.1200", "0.2206"),
         ("30000", "5000", "42.25", "26356.39", "0.1215", "0.2595"),
-        ("20000", "25000", "573.17", "17882.02", "0.1059", "0.3782"),
+        ("20000", "25000", "573.17", "17948.77", "0.1026", "0.3782"),
     ],
     ids=["A", "B", "C"],
 )

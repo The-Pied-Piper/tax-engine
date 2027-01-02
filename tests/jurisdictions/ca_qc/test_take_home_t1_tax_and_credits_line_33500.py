@@ -53,14 +53,14 @@ def test_line_117_is_line_85_plus_line_100(take_home_service: TakeHomeService, s
 def test_the_medical_expenses_of_line_116_are_added(take_home_service: TakeHomeService) -> None:
     _, sheet = sheets(take_home_service, "70000", (MEDICAL_EXPENSES_LINE_111, "3000"))
 
-    assert sheet.get(CREDIT_AMOUNTS_LINE_117).value == D("23317.42")
+    assert sheet.get(CREDIT_AMOUNTS_LINE_117).value == D("24072.42")
 
 
 def test_the_trace_adds_line_116_to_line_110(take_home_service: TakeHomeService) -> None:
     _, sheet = sheets(take_home_service, "70000", (MEDICAL_EXPENSES_LINE_111, "3000"))
 
     assert (
-        "Line 110 (CA$22397.47) plus line 33200 (CA$919.95) gives CA$23317.42 "
+        "Line 110 (CA$22397.47) plus line 33200 (CA$1674.95) gives CA$24072.42 "
         "(rounded to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 

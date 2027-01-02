@@ -5,7 +5,7 @@ Form text (CRA 5005-R page 6, https://www.canada.ca/content/dam/cra-arc/formspub
 threshold and line 115 (line 33199, allowable medical expenses for other dependants) is an optional
 input, left blank by a salary-only filer and read as 0, so the line is 0.00 from the salary alone.
 One core/sum, rounded half-up to the cent. With medical expenses of 3,000.00 at 70,000 line 114 is
-919.95 (hand-computed from the printed forms, not a CRA example).
+1,674.95, the 755.00 premium included (hand-computed from the printed forms, not a CRA example).
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def test_lines_114_and_115_are_added_in_one_sum(take_home_service: TakeHomeServi
         (MEDICAL_EXPENSES_OTHER_DEPENDANTS_LINE_115, "100.10"),
     )
 
-    assert sheet.get(MEDICAL_EXPENSES_LINE_116).value == D("1020.05")
+    assert sheet.get(MEDICAL_EXPENSES_LINE_116).value == D("1775.05")
 
 
 def test_the_trace_adds_line_115_to_line_114(take_home_service: TakeHomeService) -> None:
@@ -62,7 +62,7 @@ def test_the_trace_adds_line_115_to_line_114(take_home_service: TakeHomeService)
     )
 
     assert (
-        "Line 114 (CA$919.95) plus line 33199 (CA$100.10) gives CA$1020.05 (rounded "
+        "Line 114 (CA$1674.95) plus line 33199 (CA$100.10) gives CA$1775.05 (rounded "
         "to the nearest cent)."
     ) in EnglishTraceRenderer().render_all(sheet.trace, sheet)
 

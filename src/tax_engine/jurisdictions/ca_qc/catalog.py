@@ -2480,14 +2480,41 @@ MEDICAL_EXPENSES_LINE_111 = AmountKind.declare(
     CATALOG, "medical_expenses_line_111", non_negative=True
 )
 """Medical expenses for self, spouse or common-law partner and your dependent children under 18
-years of age, 5005-R line 111 and line 33099: an optional input a salary-only caller does not
-give; the line that reads it takes a blank as 0 (`t1_tax_and_credits_line_33099_inputs.yaml`)."""
+years of age, 5005-R line 111 and line 33099, the filer's other medical expenses: an optional input
+that excludes the prescription drug insurance premium, which line 111 adds itself from Schedule K.
+Read as 0 when blank (`t1_tax_and_credits_line_33099_inputs.yaml`)."""
+
+MEDICAL_EXPENSES_OWN_PREMIUM_LINE_111 = AmountKind.declare(
+    CATALOG, "medical_expenses_own_premium_line_111", non_negative=True
+)
+"""Medical expenses, 5005-R line 111 "Medical expenses for self, spouse or common-law partner and
+your dependent children under 18 years of age", the filer's own premium: the Schedule K line 90
+figure, read through one core/record_total (`t1_tax_and_credits_line_111.yaml`); not a line of the
+form."""
+
+MEDICAL_EXPENSES_SPOUSE_PREMIUM_LINE_111 = AmountKind.declare(
+    CATALOG, "medical_expenses_spouse_premium_line_111", non_negative=True
+)
+"""Medical expenses, 5005-R line 111 "Medical expenses for self, spouse or common-law partner and
+your dependent children under 18 years of age", the spouse's premium: the Schedule K spouse's
+premium payable, read through one core/record_total (`t1_tax_and_credits_line_111.yaml`); not a
+line of the form.
+
+Not triggered without a spouse on December 31: the figure is 0."""
+
+MEDICAL_EXPENSES_CLAIMED_LINE_111 = AmountKind.declare(
+    CATALOG, "medical_expenses_claimed_line_111", non_negative=True
+)
+"""Medical expenses, 5005-R line 111 and line 33099 "Medical expenses for self, spouse or common-law
+partner and your dependent children under 18 years of age": the typed expenses plus the filer's own
+premium and the spouse's premium, rounded half-up to the cent. One core/sum
+(`t1_tax_and_credits_line_111.yaml`); line 114 takes line 113 off it."""
 
 MEDICAL_EXPENSES_OVER_THRESHOLD_LINE_114 = AmountKind.declare(
     CATALOG, "medical_expenses_over_threshold_line_114", non_negative=True
 )
 """Medical expenses over the threshold, 5005-R line 114 "Line 114: Line 111 minus line 113 (if
-negative, enter "0") =": the medical expenses of line 111 (a blank read as 0) less the threshold
+negative, enter "0") =": the medical expenses of line 111 less the threshold
 of line 113, not below zero, from one core/subtract_not_below_zero
 (`t1_tax_and_credits_line_114.yaml`); line 116 adds line 115 to it."""
 
@@ -4925,7 +4952,8 @@ SCHEDULE_K_SPOUSE_PREMIUM_PAYABLE = AmountKind.declare(
 """Spouse's premium payable, Schedule K line 97 "Enter the amount from line 93 or line 96, whichever
 is less", counted by the spouse on December 31 alone: the entered figure when the filer had a spouse
 on December 31, 0 otherwise, whether or not the filer chose to pay it. One core/times_count
-(`tp1_schedule_k_line_97.yaml`); not a line of the form. Schedule B Part C line 36 reads it.
+(`tp1_schedule_k_line_97.yaml`); not a line of the form. Schedule B Part C line 36 and 5005-R line
+111 read it.
 
 Not triggered without a spouse on December 31: the figure is 0."""
 

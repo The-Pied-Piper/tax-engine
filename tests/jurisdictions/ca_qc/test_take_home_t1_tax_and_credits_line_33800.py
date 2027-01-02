@@ -6,7 +6,8 @@ multiplied by the percentage from line 118 =". Line 118 is a printed rate held i
 `ca/credit_rate` dataset, so it has no step; one core/apply_rate, rounded half-up to the cent. The
 figures of the ticket at 20,000, 70,000 and 200,000 are 18,851.80, 22,397.47 and 22,162.72 times
 14.5%: 2,733.51, 3,247.63 and 3,213.59 (hand-computed from the printed forms, not a CRA example).
-With medical expenses of 3,000.00 at 70,000, line 117 is 23,317.42 and line 119 is 3,381.03.
+With medical expenses of 3,000.00 at 70,000, line 117 is 24,072.42 (the 755.00
+premium included) and line 119 is 3,490.50.
 """
 
 from __future__ import annotations
@@ -42,7 +43,7 @@ def test_line_119_is_line_117_at_14_5_percent(
 def test_the_medical_expenses_are_in_the_credit(take_home_service: TakeHomeService) -> None:
     _, sheet = sheets(take_home_service, "70000", (MEDICAL_EXPENSES_LINE_111, "3000"))
 
-    assert sheet.get(CREDITS_AT_CREDIT_RATE_LINE_119).value == D("3381.03")
+    assert sheet.get(CREDITS_AT_CREDIT_RATE_LINE_119).value == D("3490.50")
 
 
 def test_the_trace_names_the_rate(take_home_service: TakeHomeService) -> None:

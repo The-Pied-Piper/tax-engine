@@ -20,7 +20,7 @@
 # for the return summary's marginal rate, which scales the spouse's premium rate by the months not
 # checked. Line 90 (`ca-qc/schedule_k_premium_line_90`, the filer's own premium) and the spouse's
 # premium payable (`ca-qc/schedule_k_spouse_premium_payable`, line 97's figure without the answer to
-# pay it) are exported for Schedule B Part C line 36.
+# pay it) are exported for Schedule B Part C line 36 and 5005-R line 111.
 form:
   name: ca-qc/tp1_schedule_k
   title: "Schedule K: Premium Payable Under the Québec Prescription Drug Insurance Plan"

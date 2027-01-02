@@ -1,6 +1,9 @@
 # 5005-R (2025) line 111 input a salary-only caller does not give.
-# Line 111 and line 33099: "Medical expenses for self, spouse or common-law partner and your dependent children under 18 years of age" (page 6). A salary-only filer has no such amount, so it is an
-# optional input left blank; the sum or difference that reads it takes a blank as 0.
+# Line 111 and line 33099: "Medical expenses for self, spouse or common-law partner and your dependent children under 18 years of age" (page 6). The filer's other medical expenses, an optional
+# input. Guide 5000-G (2025), line 33099, lists the premium paid under the Québec prescription drug
+# insurance plan among the eligible expenses; the engine adds that premium itself from Schedule K
+# (`t1_tax_and_credits_line_111.yaml`), so this input EXCLUDES it. A request that omits it is read as
+# blank, and the line 111 sum reads the blank as 0.
 form:
   name: ca-qc/t1_tax_and_credits
 inputs:

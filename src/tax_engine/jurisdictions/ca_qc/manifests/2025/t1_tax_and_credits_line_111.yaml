@@ -1,0 +1,42 @@
+# 5005-R (2025) line 111 and line 33099: "Medical expenses for self, spouse or common-law partner and your dependent children under 18 years of age"
+# (page 6). Guide 5000-G (2025), line 33099, lists among the eligible expenses "premiums paid under a
+# provincial or territorial prescription drug plan, such as the Quebec Public Prescription Drug
+# Insurance Plan". Steps 1 and 2 read the filer's own premium (Schedule K line 90) and the spouse's
+# premium payable (Schedule K, 0 with no spouse on December 31, whether or not the filer chooses to
+# pay it on line 97), each through core/record_total because another form's export is read only as a
+# record list. Step 3 is one core/sum over the typed expenses (an optional input that excludes the
+# premium, a blank is read as 0) and the two premiums, rounded half-up to the cent through
+# ca-qc/cent_rounding. Steps 1 and 2 carry the engine's own titles (the form prints none for them);
+# only the last step prints the line's reference and title.
+form:
+  name: ca-qc/t1_tax_and_credits
+capabilities:
+  - name: core/record_total
+    title: "Your premium under the Québec prescription drug insurance plan"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_premium_line_90
+    produces:
+      output: ca-qc/medical_expenses_own_premium_line_111
+  - name: core/record_total
+    title: "Your spouse's premium under the Québec prescription drug insurance plan"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_premium_payable
+    produces:
+      output: ca-qc/medical_expenses_spouse_premium_line_111
+  - name: core/sum
+    title: "Medical expenses for self, spouse or common-law partner and your dependent children under 18 years of age"
+    reference: "33099"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/medical_expenses_line_111
+        - ca-qc/medical_expenses_own_premium_line_111
+        - ca-qc/medical_expenses_spouse_premium_line_111
+    blank:
+      ca-qc/medical_expenses_line_111: "0"
+    produces:
+      output: ca-qc/medical_expenses_claimed_line_111

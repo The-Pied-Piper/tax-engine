@@ -17,7 +17,9 @@ from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_part_names
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
+from tests.jurisdictions.ca_qc.schedule_b_part_c_support import SCHEDULE_K_PARTS
 from tests.jurisdictions.ca_qc.support import real_import, schedule_6_parts, schedule_8_parts
+from tests.jurisdictions.ca_qc.tp1_credits_support import CHAIN_PARTS as SCHEDULE_B_CHAIN_PARTS
 
 D = Decimal
 T1_FORM = "ca-qc/t1_taxable_income"
@@ -97,6 +99,7 @@ LINES_101_TO_122_PARTS: tuple[str, ...] = (
     "t1_tax_and_credits_line_112.yaml",
     "t1_tax_and_credits_line_113.yaml",
     "t1_tax_and_credits_line_33099_inputs.yaml",
+    "t1_tax_and_credits_line_111.yaml",
     "t1_tax_and_credits_line_114.yaml",
     "t1_tax_and_credits_line_33199_inputs.yaml",
     "t1_tax_and_credits_line_33200.yaml",
@@ -186,8 +189,12 @@ STEP_4_PARTS = (
     "t1_taxable_income_line_23200.yaml",
     "t1_taxable_income_line_26000.yaml",
 )
+# Line 111 adds the prescription drug insurance premiums of Schedule K, so its real chain (the TP-1
+# net income, Schedule B and Schedule K parts) is composed too.
+SCHEDULE_K_CHAIN_PARTS = (*SCHEDULE_B_CHAIN_PARTS, *SCHEDULE_K_PARTS)
 PARTS = (
     *PPIP_PARTS,
+    *SCHEDULE_K_CHAIN_PARTS,
     *schedule_6_parts(),
     "t1_taxable_income.yaml",
     *STEP_3_PARTS,
