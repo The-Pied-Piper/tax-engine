@@ -25,6 +25,8 @@ from typing import Any
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.kinds import AmountKind
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_B_LINE_36
 from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_b_part_c_support import (
@@ -34,6 +36,7 @@ from tests.jurisdictions.ca_qc.schedule_b_part_c_support import (
     LINE_36_TYPED,
     SPOUSE_PREMIUM,
 )
+from tests.jurisdictions.ca_qc.schedule_k_part_b_support import group_plan_all_year
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_credits_support import chain_sheet
 
@@ -88,6 +91,26 @@ def test_line_36_adds_typed_expenses_and_both_spouses_premiums_without_a_choice_
     assert _line_36(take_home_service, "70000", *given) == "4510.50"
 
 
+def test_line_36_counts_the_spouse_premium_once_when_the_filer_chooses_to_pay_it(
+    take_home_service: TakeHomeService,
+) -> None:
+    # The answer "If you wish to pay your spouse's premium" is yes: line 97 is 755.00 as well, but
+    # line 36 adds the spouse's premium payable once, the same 4,510.50 as without the choice.
+    pays = Artifact(quebec_kinds().kind("ca-qc/schedule_k_pays_spouse_premium"), 1)
+    given = (_typed("3000.50"), *_partner("10000"), pays)
+
+    assert _line_36(take_home_service, "70000", *given) == "4510.50"
+
+
+def test_line_36_is_the_spouse_premium_alone_when_the_filer_has_a_group_plan_all_year(
+    take_home_service: TakeHomeService,
+) -> None:
+    # Own group plan for 12 months: line 90 is 0.00; the spouse's premium payable is still 755.00.
+    given = (*_partner("10000"), *group_plan_all_year())
+
+    assert _line_36(take_home_service, "70000", *given) == "755.00"
+
+
 def _part() -> dict[str, Any]:
     part = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
     assert isinstance(part, dict)
@@ -127,3 +150,11 @@ def test_the_part_is_two_record_totals_and_one_sum_with_the_typed_blank_read_as_
             "produces": {"output": LINE_36},
         },
     ]
+
+
+def test_the_output_kind_is_a_registered_non_negative_amount() -> None:
+    kind = quebec_kinds().kind(LINE_36)
+
+    assert kind is SCHEDULE_B_LINE_36
+    assert isinstance(kind, AmountKind)
+    assert kind.non_negative

@@ -16,6 +16,8 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.kinds import AmountKind
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_B_LINE_37
 from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_b_part_c_support import FORM, LINE_37, LINE_37_PARTS
@@ -71,3 +73,11 @@ def test_the_real_schedule_b_declaration_exports_line_14() -> None:
     )
 
     assert "ca-qc/schedule_b_line_14" in declaration["form"]["exports"]
+
+
+def test_the_output_kind_is_a_registered_signed_amount() -> None:
+    kind = quebec_kinds().kind(LINE_37)
+
+    assert kind is SCHEDULE_B_LINE_37
+    assert isinstance(kind, AmountKind)
+    assert not kind.non_negative

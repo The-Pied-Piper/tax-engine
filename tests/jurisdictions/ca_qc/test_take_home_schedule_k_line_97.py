@@ -27,6 +27,7 @@ import pytest
 import yaml
 
 from tax_engine.domain.kinds import AmountKind, CountKind
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_K_SPOUSE_PREMIUM_PAYABLE
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_k_part_d_support import (
     PART_D,
@@ -43,7 +44,7 @@ PARTS = (PART_D[0], *PART_D[11:23])
 FILE = "tp1_schedule_k_line_97.yaml"
 PAYS_SPOUSE_PREMIUM_CHECKED = "ca-qc/schedule_k_pays_spouse_premium_checked"
 REMOVED_INPUT_PART = "tp1_schedule_k_line_97_input.yaml"
-PAYABLE = "ca-qc/schedule_k_spouse_premium_payable"
+PAYABLE = SCHEDULE_K_SPOUSE_PREMIUM_PAYABLE.identifier
 
 
 @pytest.mark.parametrize("key", list(SPOUSE_COLUMNS))
@@ -120,6 +121,7 @@ def test_the_part_is_the_lesser_of_the_conditions_count_and_the_gated_line() -> 
         },
         {
             "name": "core/times_count",
+            "title": "Premium payable by the spouse",
             "unit": "ca/cad",
             "params": {"rounding": "ca-qc/cent_rounding"},
             "consumes": {
@@ -147,6 +149,7 @@ def test_no_part_declares_line_97_as_an_input_any_more() -> None:
     ("identifier", "kind_type"),
     [
         (LINE, AmountKind),
+        (PAYABLE, AmountKind),
         ("ca-qc/schedule_k_spouse_premium_entered_line_97", AmountKind),
         ("ca-qc/schedule_k_pays_spouse_premium_line_97", CountKind),
     ],

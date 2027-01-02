@@ -45,6 +45,7 @@ capabilities:
     produces:
       output: ca-qc/schedule_k_spouse_premium_line_97
   - name: core/times_count
+    title: "Premium payable by the spouse"
     unit: ca/cad
     params:
       rounding: ca-qc/cent_rounding

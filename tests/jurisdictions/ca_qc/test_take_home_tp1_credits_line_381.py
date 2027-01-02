@@ -17,6 +17,8 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.kinds import AmountKind
+from tax_engine.jurisdictions.ca_qc.catalog import TP1_LINE_381
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_b_part_c_support import (
     FORM as PART_C_FORM,
@@ -44,8 +46,14 @@ def test_line_381_is_schedule_b_line_40(
     assert str(sheet.get(quebec_kinds().kind(IDENTIFIER)).value) == expected
 
 
-def test_the_part_is_one_record_total_over_the_part_c_line_40_export() -> None:
+def _part() -> dict[str, Any]:
     part = yaml.safe_load((QUEBEC_PARTS / PART).read_text(encoding="utf-8"))
+    assert isinstance(part, dict)
+    return part
+
+
+def test_the_part_is_one_record_total_over_the_part_c_line_40_export() -> None:
+    part = _part()
 
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM}
@@ -70,3 +78,11 @@ def test_no_part_declares_line_381_as_an_input_any_more() -> None:
         )
 
     assert IDENTIFIER not in declared
+
+
+def test_the_output_kind_is_a_registered_non_negative_amount() -> None:
+    kind = quebec_kinds().kind(IDENTIFIER)
+
+    assert kind is TP1_LINE_381
+    assert isinstance(kind, AmountKind)
+    assert kind.non_negative

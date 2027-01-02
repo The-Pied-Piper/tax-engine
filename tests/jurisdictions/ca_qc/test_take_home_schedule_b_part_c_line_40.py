@@ -23,6 +23,8 @@ import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
+from tax_engine.domain.kinds import AmountKind
+from tax_engine.jurisdictions.ca_qc.catalog import SCHEDULE_B_LINE_40
 from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.schedule_b_part_c_support import (
@@ -110,3 +112,11 @@ def test_the_form_is_schedule_bs_split_part_with_the_printed_title_exporting_lin
         },
         "capabilities": [],
     }
+
+
+def test_the_output_kind_is_a_registered_non_negative_amount() -> None:
+    kind = quebec_kinds().kind(LINE_40)
+
+    assert kind is SCHEDULE_B_LINE_40
+    assert isinstance(kind, AmountKind)
+    assert kind.non_negative
