@@ -10,6 +10,13 @@ filer chose to pay the spouse's premium (the checked optional answer, default 0)
 on December 31; `core/times_count` makes the figure 0 otherwise, as Schedule P line 49 counts its
 spouse column. Line 83 and the spouse's boxes 74 and 75 are given straight to the form. The
 expected figures are hand-computed, not an official example.
+
+A fourth step, `core/times_count` of the same entered figure by the spouse count alone
+(`ca-qc/schedule_k_spouse_on_december_31`), is the spouse's premium payable
+(`ca-qc/schedule_k_spouse_premium_payable`): line 97's spouse gate without the answer "If you wish
+to pay your spouse's premium". Schedule B Part C line 36 reads it (the guide, TP-1.G-V (2025-12),
+page 62, line 447: "The maximum premium for 2025 is $755 (per spouse, in the case of a couple)").
+The form exports it, and line 90, for that line.
 """
 
 from __future__ import annotations
@@ -36,6 +43,7 @@ PARTS = (PART_D[0], *PART_D[11:23])
 FILE = "tp1_schedule_k_line_97.yaml"
 PAYS_SPOUSE_PREMIUM_CHECKED = "ca-qc/schedule_k_pays_spouse_premium_checked"
 REMOVED_INPUT_PART = "tp1_schedule_k_line_97_input.yaml"
+PAYABLE = "ca-qc/schedule_k_spouse_premium_payable"
 
 
 @pytest.mark.parametrize("key", list(SPOUSE_COLUMNS))
@@ -56,6 +64,22 @@ def test_line_97_is_0_without_the_choice_to_pay_or_without_a_spouse(
     sheet = spouse_part_d(take_home_service, ("766.00", "6", "0"), PARTS, spouse=spouse, pays=pays)
 
     assert str(sheet.get(quebec_kinds().kind(LINE)).value) == "0.00"
+
+
+@pytest.mark.parametrize(("spouse", "pays", "expected"), [(1, 0, "434.47"), (0, 1, "0.00")])
+def test_the_spouse_premium_payable_needs_a_spouse_but_not_the_choice_to_pay(
+    take_home_service: TakeHomeService, spouse: int, pays: int, expected: str
+) -> None:
+    # Line 83 of 744.80 and the spouse's boxes 74 and 75 of 3 and 2 give line 97 of 434.47.
+    sheet = spouse_part_d(take_home_service, ("744.80", "3", "2"), PARTS, spouse=spouse, pays=pays)
+
+    assert str(sheet.get(quebec_kinds().kind(PAYABLE)).value) == expected
+
+
+def test_the_real_form_exports_line_90_and_the_spouse_premium_payable() -> None:
+    declaration = yaml.safe_load((QUEBEC_PARTS / "tp1_schedule_k.yaml").read_text("utf-8"))
+
+    assert {"ca-qc/schedule_k_premium_line_90", PAYABLE} <= set(declaration["form"]["exports"])
 
 
 def test_the_part_is_the_lesser_of_the_conditions_count_and_the_gated_line() -> None:
@@ -93,6 +117,16 @@ def test_the_part_is_the_lesser_of_the_conditions_count_and_the_gated_line() -> 
                 "count": "ca-qc/schedule_k_pays_spouse_premium_line_97",
             },
             "produces": {"output": LINE},
+        },
+        {
+            "name": "core/times_count",
+            "unit": "ca/cad",
+            "params": {"rounding": "ca-qc/cent_rounding"},
+            "consumes": {
+                "amount": "ca-qc/schedule_k_spouse_premium_entered_line_97",
+                "count": SPOUSE_FLAG,
+            },
+            "produces": {"output": PAYABLE},
         },
     ]
 

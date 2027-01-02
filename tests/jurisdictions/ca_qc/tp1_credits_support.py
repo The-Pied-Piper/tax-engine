@@ -21,6 +21,9 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tests.jurisdictions.ca_qc.conftest import TakeHomeService
+from tests.jurisdictions.ca_qc.schedule_b_part_c_support import (
+    LINE_381_PARTS as PART_C_AND_381_PARTS,
+)
 from tests.jurisdictions.ca_qc.schedule_b_support import LINE_31_PARTS, NET_INCOME_PARTS
 from tests.jurisdictions.ca_qc.tp1_net_income_support import (
     HEADER as CHAIN_HEADER,
@@ -67,7 +70,13 @@ LINE_377_PARTS = (
     "tp1_credits_line_377.yaml",
 )
 LINE_377_1_PARTS = (*LINE_377_PARTS, "tp1_credits_line_377_1.yaml")
-LINE_388_PARTS = ("tp1_credits_line_388_inputs.yaml", "tp1_credits_line_388.yaml")
+# Line 388 reads line 381, which copies Schedule B Part C line 40 (the split form of Schedule B),
+# which reads Schedule K lines 90 and the spouse's premium and Schedule B line 14.
+LINE_388_PARTS = (
+    *PART_C_AND_381_PARTS,
+    "tp1_credits_line_388_inputs.yaml",
+    "tp1_credits_line_388.yaml",
+)
 LINE_389_PARTS = (*LINE_388_PARTS, "tp1_credits_line_389.yaml")
 LINE_397_PARTS = ("tp1_credits_line_397_1_input.yaml", "tp1_credits_line_397.yaml")
 # TP-752.PC-V (its line 48 reads lines 359 and 361 of the split part above, line 47 reads Work

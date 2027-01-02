@@ -1,0 +1,16 @@
+# TP-1 (2025) line 381: "Medical expenses. Complete Schedule B." (TP-1.D-V, 2025-12, page 4,
+# Non-refundable tax credits). The figure is Schedule B Part C line 40, which the split form
+# ca-qc/schedule_b_part_c exports; another form reads an export only as a record list
+# (`ca-qc/schedule_b_part_c.schedule_b_line_40`), so the one step is core/record_total over those
+# records (as line 361 reads Schedule B line 34). Line 388 adds it.
+form:
+  name: ca-qc/tp1_credits
+capabilities:
+  - name: core/record_total
+    title: "Medical expenses"
+    reference: "381"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/schedule_b_part_c.schedule_b_line_40
+    produces:
+      output: ca-qc/tp1_line_381

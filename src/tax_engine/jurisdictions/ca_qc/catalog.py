@@ -4419,8 +4419,9 @@ line 388 adds, an optional input (form TP-752.0.13.1-V is not built), read as 0 
 (`tp1_credits_line_388_inputs.yaml`)."""
 
 TP1_LINE_381 = AmountKind.declare(CATALOG, "tp1_line_381", non_negative=True)
-"""TP-1 line 381 "Medical expenses": one of the lines that line 388 adds, an optional input
-(Schedule B Part C is not built), read as 0 when blank (`tp1_credits_line_388_inputs.yaml`)."""
+"""TP-1 line 381 "Medical expenses. Complete Schedule B.": one of the lines that line 388 adds, the
+figure of Schedule B Part C line 40, read through one core/record_total
+(`tp1_credits_line_381.yaml`)."""
 
 TP1_LINE_385 = AmountKind.declare(CATALOG, "tp1_line_385", non_negative=True)
 """TP-1 line 385 "Interest paid on a student loan": one of the lines that line 388 adds, an
@@ -6065,3 +6066,60 @@ MARGINAL_PPIP_UNDER_THRESHOLD_COUNT = CountKind.declare(
 )
 """The `ppip_premium` form's earnings test (1 while the PPIP insurable earnings are under $2,000),
 read into the return summary's own artifact, so the QPIP rate is 0 where line 91 is 0."""
+
+SCHEDULE_B_MEDICAL_EXPENSES_LINE_36 = AmountKind.declare(
+    CATALOG, "schedule_b_medical_expenses_line_36", non_negative=True
+)
+"""Schedule B Part C line 36, "Medical expenses (see line 381 in the guide)", the filer's other
+medical expenses: an optional input that excludes the prescription drug insurance premium, which
+line 36 adds itself from Schedule K. Read as 0 when blank
+(`schedule_b_part_c_line_36_input.yaml`)."""
+
+SCHEDULE_B_OWN_PREMIUM_LINE_36 = AmountKind.declare(
+    CATALOG, "schedule_b_own_premium_line_36", non_negative=True
+)
+"""Schedule B Part C line 36, "Medical expenses (see line 381 in the guide)", the filer's own
+premium: the Schedule K line 90 figure ("Enter the amount from line 86 or line 89, whichever is
+less"), read through one core/record_total (`schedule_b_part_c_line_36.yaml`); not a line of the
+form."""
+
+SCHEDULE_B_SPOUSE_PREMIUM_LINE_36 = AmountKind.declare(
+    CATALOG, "schedule_b_spouse_premium_line_36", non_negative=True
+)
+"""Schedule B Part C line 36, "Medical expenses (see line 381 in the guide)", the spouse's premium:
+the Schedule K spouse's premium payable, read through one core/record_total
+(`schedule_b_part_c_line_36.yaml`); not a line of the form.
+
+Not triggered without a spouse on December 31: the figure is 0."""
+
+SCHEDULE_B_LINE_36 = AmountKind.declare(CATALOG, "schedule_b_line_36", non_negative=True)
+"""Schedule B Part C line 36 "Medical expenses (see line 381 in the guide)": the typed expenses plus
+the filer's own premium and the spouse's premium, rounded half-up to the cent. One core/sum
+(`schedule_b_part_c_line_36.yaml`); line 40 subtracts line 39 from it."""
+
+SCHEDULE_B_LINE_37 = AmountKind.declare(CATALOG, "schedule_b_line_37", non_negative=False)
+"""Schedule B Part C line 37 "Family income (amount from line 14)": the figure of Schedule B line
+14, read through one core/record_total (`schedule_b_part_c_line_37.yaml`). The form prints no floor,
+so the figure is signed, as line 14 is."""
+
+SCHEDULE_B_LINE_39 = AmountKind.declare(CATALOG, "schedule_b_line_39", non_negative=True)
+"""Schedule B Part C line 39 "Multiply line 37 by 3%.": line 37 at the printed 3%, rounded half-up
+to the cent. One core/apply_rate (`schedule_b_part_c_line_39.yaml`)."""
+
+SCHEDULE_B_LINE_40 = AmountKind.declare(CATALOG, "schedule_b_line_40", non_negative=True)
+"""Schedule B Part C line 40 "Subtract line 39 from line 36. If the result is negative, enter 0.
+Carry this amount to line 381 of your return. Medical expenses": rounded half-up to the cent. One
+core/subtract_not_below_zero (`schedule_b_part_c_line_40.yaml`), exported by the form for TP-1
+line 381.
+
+Not triggered when line 39 is not below line 36: the figure is 0."""
+
+SCHEDULE_K_SPOUSE_PREMIUM_PAYABLE = AmountKind.declare(
+    CATALOG, "schedule_k_spouse_premium_payable", non_negative=True
+)
+"""Spouse's premium payable, Schedule K line 97 "Enter the amount from line 93 or line 96, whichever
+is less", counted by the spouse on December 31 alone: the entered figure when the filer had a spouse
+on December 31, 0 otherwise, whether or not the filer chose to pay it. One core/times_count
+(`tp1_schedule_k_line_97.yaml`); not a line of the form. Schedule B Part C line 36 reads it.
+
+Not triggered without a spouse on December 31: the figure is 0."""

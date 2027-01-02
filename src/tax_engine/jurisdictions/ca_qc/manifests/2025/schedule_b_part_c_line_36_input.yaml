@@ -1,0 +1,15 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part C line 36: "Medical expenses (see line 381 in the guide)".
+# The filer's other medical expenses, an optional input. The guide (TP-1.G-V, 2025-12, page 50, line
+# 381) lists "the premium payable under the Québec prescription drug insurance plan for 2025" among
+# the eligible expenses; the engine adds that premium itself from Schedule K, so this input
+# EXCLUDES it. A request that omits it is read as blank, and line 36 reads the blank as 0.
+form:
+  name: ca-qc/schedule_b_part_c
+inputs:
+  - name: ca-qc/schedule_b_medical_expenses_line_36
+    title: "Medical expenses (see line 381 in the guide)"
+    reference: "36"
+    unit: ca/cad
+    required: false
+    default: null
+    basis: "Medical expenses (see line 381 in the guide)"
