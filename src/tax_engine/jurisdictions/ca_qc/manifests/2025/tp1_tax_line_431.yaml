@@ -1,22 +1,20 @@
 # TP-1 (2025) line 431: "Credits transferred from one spouse to the other - 431" (page 4, Income tax
 # and contributions), TP-1.G-V line 431, "Positive amount on line 430": the negative amount on the
-# spouse's line 430. The spouse's own figure is a line of the spouse's return, so a caller who knows it
-# gives it as the optional input (`tp1_tax_line_431_input.yaml`); the form works out what it can from
-# the spouse's line 275 (`tp1_spouse_credits*.yaml`), a lower bound, as the spouse's real credits are at
-# least the basic personal amount. One core/greater_of: the more of the two, so a figure the caller
-# gives above the lower bound wins, and a blank input leaves the worked-out figure. Never rounded.
+# spouse's line 430. The spouse's line 430 is a line of the spouse's return, which this return does
+# not hold, so the figure is the one the spouse's form works out from the spouse's line 275
+# (`tp1_spouse_credits*.yaml`), a lower bound of what the spouse could transfer. It is the spouse
+# form's export, read as a record list, so the one step is core/record_total over it (as line 406
+# reads the credits form). It is always computed, 0 for a filer without a spouse, so there is no
+# blank rule. Not modelled: a spouse who must file a return, who was resident for part of the year,
+# who transfers an amount as a child 18 or over (Schedule S), or who has split income (TP-766.3.4).
 form:
   name: ca-qc/tp1_tax
 capabilities:
-  - name: core/greater_of
+  - name: core/record_total
     title: "Credits transferred from one spouse to the other"
     reference: "431"
     unit: ca/cad
     consumes:
-      amounts:
-        - ca-qc/tp1_credits_transferred_between_spouses_line_431
-        - ca-qc/tp1_spouse_unused_credits_read_line_431
-    blank:
-      amounts: "0"
+      records: ca-qc/tp1_spouse_credits.tp1_spouse_unused_credits_transferable
     produces:
       output: ca-qc/tp1_line_431

@@ -14,6 +14,6 @@ capabilities:
       rounding: ca-qc/cent_rounding
     consumes:
       amount: ca-qc/tp1_spouse_credits_basic_personal_amount_credit
-      less: ca-qc/tp1_spouse_credits_income_tax
+      less: ca-qc/tp1_spouse_credits_income_tax_to_the_cent
     produces:
       output: ca-qc/tp1_spouse_unused_credits

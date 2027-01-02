@@ -1,7 +1,7 @@
 """Revenu Quebec TP-1 (2025) line 432, "Subtract line 431 from line 430 ... If the result is
 negative, enter 0", as the Quebec take-home manifest wires it: one `core/subtract_not_below_zero`,
-rounded half-up to the cent by `ca-qc/cent_rounding`. Line 431 is an optional input, read as 0 when
-the caller leaves it out. The chain runs the real parts of lines 401 to 430 (see
+rounded half-up to the cent by `ca-qc/cent_rounding`. Line 431 is the spouse's unused credits, 0
+without a spouse. The chain runs the real parts of lines 401 to 430 (see
 `tp1_tax_support.py`). The expected figures are hand-computed from the printed lines, not a Revenu
 Quebec example.
 """
@@ -18,10 +18,10 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_B_LIVED_ALONE_LINE_20,
-    TP1_CREDITS_TRANSFERRED_BETWEEN_SPOUSES_LINE_431,
     TP1_LINE_430,
     TP1_LINE_432,
 )
+from tax_engine.registrations import artifact_kinds
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_tax_support import (
@@ -77,16 +77,23 @@ def test_line_432_for_a_person_living_alone_is_floored_at_zero(
     assert str(sheet.get(TP1_LINE_432).value) == expected
 
 
-def test_line_431_is_subtracted(take_home_service: TakeHomeService) -> None:
-    given = Artifact(TP1_CREDITS_TRANSFERRED_BETWEEN_SPOUSES_LINE_431, D("1000.50"))
-    sheet = tax_sheet(take_home_service, "70000", EXPORTS, PARTS, given)
+def _spouse_without_income() -> list[Artifact[Any]]:
+    kinds = artifact_kinds()
+    return [
+        Artifact(kinds.kind("ca/spouse_or_common_law_partner_on_december_31"), 1),
+        Artifact(kinds.kind("ca-qc/spouse_net_income_line_275"), D("0")),
+        Artifact(kinds.kind("ca/spouse_net_income_line_4"), D("0")),
+    ]
 
-    assert str(sheet.get(TP1_LINE_432).value) == "6640.66"
+
+def test_line_431_is_subtracted(take_home_service: TakeHomeService) -> None:
+    sheet = tax_sheet(take_home_service, "70000", EXPORTS, PARTS, *_spouse_without_income())
+
+    assert str(sheet.get(TP1_LINE_432).value) == "5041.22"
 
 
 def test_a_line_431_above_line_430_gives_zero(take_home_service: TakeHomeService) -> None:
-    given = Artifact(TP1_CREDITS_TRANSFERRED_BETWEEN_SPOUSES_LINE_431, D("9000"))
-    sheet = tax_sheet(take_home_service, "70000", EXPORTS, PARTS, given)
+    sheet = tax_sheet(take_home_service, "20000", EXPORTS, PARTS, *_spouse_without_income())
 
     assert str(sheet.get(TP1_LINE_432).value) == "0.00"
 

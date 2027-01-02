@@ -1,8 +1,8 @@
 # TP-1 (2025) line 432: "Subtract line 431 from line 430 or enter the amount from line 18 in Part B
 # of Schedule E. If the result is negative, enter 0. Carry this amount to page 5. = 432" (page 4,
 # Income tax and contributions). One step, core/subtract_not_below_zero. Part B of Schedule E is not
-# completed by a salary-only filer. Line 431 is always computed (`tp1_tax_line_431.yaml`), so there is no blank rule. Rounded
-# half-up to the cent through ca-qc/cent_rounding. The form exports line 432 for line 450.
+# completed by a salary-only filer. Line 431 is always computed (`tp1_tax_line_431.yaml`), so there is
+# no blank rule. Rounded half-up to the cent through ca-qc/cent_rounding. The form exports line 432 for line 450.
 form:
   name: ca-qc/tp1_tax
 capabilities:

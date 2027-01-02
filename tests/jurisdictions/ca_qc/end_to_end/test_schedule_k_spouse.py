@@ -53,25 +53,19 @@ less line 95, line 97 is the lesser of lines 93 and 96, line 98 is line 90 plus 
   lesser of 0.00 and 0.02 = 0.00, line 98 = 42.25 + 0.00 = 42.25.
 - Not choosing to pay (the answer left out) leaves returns A to D as above: line 98 is line 90.
 
-Return E, take-home and rates: deductions 3,601.36 of return A plus the premium 84.50 are 3,685.86,
-take-home 30,000 - 3,685.86 = 26,314.14, average rate 3,685.86 / 30,000 = 0.122862, so 0.1229. The
-marginal rate adds the premium row twice (line 90 and line 97 both grow with line 83, line 93 being
-the lesser): 0.22064 + 2 x 3.93% x 0.99 = 0.22064 + 0.077814 = 0.298454, so 0.2985. That marginal
-figure is derived like return B's and is to be confirmed on the first run.
+Return E, take-home and rates: the partner's line 275 of 5,000 gives the partner an unused credit of
+2,599.94 - 700.00 = 1,899.94 (TP-1 line 431), which takes the income tax after the abatement down to
+84.50 (the premium alone), so deductions are 84.50 plus the contributions, take-home 27,678.30,
+average rate 0.0774, and the marginal rate, whose Quebec tax term is 0 because line 431 absorbs the
+tax, is 0.1599.
 
 The take-home and the rates (the premium is a tax line, TP-1 line 447, so it changes both). The
-other figures are the engine's, which this ticket does not change: at $30,000 with a spouse the
-income tax after the abatement is 1,364.16 before the premium and the contributions are 1,431.00 +
-265.00 + 393.00 + 148.20 = 2,237.20; at $20,000 they are 128.01 and 891.00 + 165.00 + 262.00 + 98.80
-= 1,416.80. Deductions A: 1,364.16 + 2,237.20 = 3,601.36, take-home 26,398.64, average rate 3,601.36
-/ 30,000 = 0.12005, so 0.1200. B: the premium 42.25 makes it 3,643.61, take-home 26,356.39, 0.12145,
-so 0.1215. C: 128.01 + 573.17 + 1,416.80 = 2,117.98, take-home 17,882.02, 0.105899, so 0.1059. The
-marginal rate adds the premium row (the line 80 rate times the 0.99 of a salary dollar left in the
-taxable income at $30,000, 0.93 at $20,000) to the rest, which the engine gives as 0.22064 at
-$30,000 (Quebec 14% x 0.99 = 0.1386 and contributions 0.08204; no federal tax with a spouse) and
-0.323382 at $20,000 (federal 0.111142, Quebec 14% x 0.93 = 0.1302, contributions 0.08204). A: no
-premium income, 0.22064, so 0.2206. B: 0.22064 + 3.93% x 0.99 = 0.22064 + 0.038907 = 0.259547, so
-0.2595. C: 0.323382 + 5.89% x 0.93 = 0.323382 + 0.054777 = 0.378159, so 0.3782.
+partner's unused credits (line 431) absorb the filer's Quebec tax at these salaries, so the income
+tax after the abatement is 0.00 for a partner with no income (return A), 42.25 for B (the premium
+alone) and 0.00 for C before its premium 573.17 (at $20,000 the partner's 25,000 leaves no unused
+credit); the contributions are 1,431.00 + 265.00 + 393.00 + 148.20 = 2,237.20 at $30,000. Take-home
+A 27,762.80 (average rate 0.0746, marginal 0.0820), B 27,720.55 (0.0760, 0.1209), C 17,882.02
+(0.1059, 0.3782).
 """
 
 from __future__ import annotations

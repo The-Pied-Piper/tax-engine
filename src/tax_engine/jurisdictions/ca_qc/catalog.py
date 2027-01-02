@@ -5029,14 +5029,6 @@ TP1_LINE_430 = AmountKind.declare(CATALOG, "tp1_line_430")
 432 floors it). Rounded half-up to the cent. Produced by one core/subtract
 (`tp1_tax_line_430.yaml`)."""
 
-TP1_CREDITS_TRANSFERRED_BETWEEN_SPOUSES_LINE_431 = AmountKind.declare(
-    CATALOG, "tp1_credits_transferred_between_spouses_line_431", non_negative=True
-)
-"""TP-1 line 431 "Credits transferred from one spouse to the other", as a caller gives it: an
-optional input, the negative amount of the spouse's own line 430 (`tp1_tax_line_431_input.yaml`).
-Line 431 itself (`ca-qc/tp1_line_431`) takes the more of it and the amount worked out from the
-spouse's line 275."""
-
 TP1_SPOUSE_CREDITS_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
     CATALOG, "tp1_spouse_credits_spouse_on_december_31", non_negative=True
 )
@@ -5069,6 +5061,12 @@ TP1_SPOUSE_CREDITS_BASIC_PERSONAL_AMOUNT_CREDIT = AmountKind.declare(
 """The credit of that amount at the printed 14% of line 377.1, one core/apply_rate rounded half-up
 to the cent (`tp1_spouse_credits_line_377_1.yaml`). Not a line of the form."""
 
+TP1_SPOUSE_CREDITS_INCOME_TAX_TO_THE_CENT = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_income_tax_to_the_cent", non_negative=True
+)
+"""The spouse's income tax rounded half-up to the cent, as Work Chart 401 line 8 is: one core/sum
+(`tp1_spouse_credits_tax_line_8.yaml`). Not a line of the form."""
+
 TP1_SPOUSE_UNUSED_CREDITS = AmountKind.declare(
     CATALOG, "tp1_spouse_unused_credits", non_negative=True
 )
@@ -5082,16 +5080,10 @@ TP1_SPOUSE_UNUSED_CREDITS_TRANSFERABLE = AmountKind.declare(
 """The unused credits for a filer who had a spouse on December 31, 0 for one without
 (`tp1_spouse_credits_transferable.yaml`). The spouse's form exports it for line 431."""
 
-TP1_SPOUSE_UNUSED_CREDITS_READ_LINE_431 = AmountKind.declare(
-    CATALOG, "tp1_spouse_unused_credits_read_line_431", non_negative=True
-)
-"""The spouse form's export as line 431 reads it, one figure copied by core/record_total
-(`tp1_tax_line_431_spouse.yaml`). Not a line of the form."""
-
 TP1_LINE_431 = AmountKind.declare(CATALOG, "tp1_line_431", non_negative=True)
-"""TP-1 line 431 "Credits transferred from one spouse to the other": the more of the optional input
-and the amount worked out from the spouse's line 275. One core/greater_of (`tp1_tax_line_431.yaml`),
-never rounded; line 432 reads it."""
+"""TP-1 line 431 "Credits transferred from one spouse to the other": the spouse form's unused
+credits, worked out from the spouse's line 275. One core/record_total (`tp1_tax_line_431.yaml`);
+line 432 reads it."""
 
 TP1_LINE_432 = AmountKind.declare(CATALOG, "tp1_line_432", non_negative=True)
 """TP-1 line 432 "Subtract line 431 from line 430": the income tax after credits, floored at 0 as

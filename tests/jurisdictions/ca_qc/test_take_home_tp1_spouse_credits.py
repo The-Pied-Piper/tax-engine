@@ -64,6 +64,7 @@ def _transferable(sheet: Worksheet) -> str:
         ("0", "2599.94"),
         ("5000", "1899.94"),
         ("10000.50", "1199.87"),
+        ("1000.25", "2459.90"),
         ("18571", "0.00"),
         ("53255", "0.00"),
         ("-500", "2599.94"),
@@ -116,6 +117,7 @@ def test_the_parts_read_the_printed_datasets_and_never_a_figure_of_their_own() -
         "core/progressive_tax",
         "core/credit_amount",
         "core/apply_rate",
+        "core/sum",
         "core/subtract_not_below_zero",
         "core/times_count",
     }

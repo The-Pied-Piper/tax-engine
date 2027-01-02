@@ -67,24 +67,20 @@ LINE_406_CHAIN = (
 # Line 413 reads lines 401 and 406, so its chain is the two chains, each shared part once.
 LINE_413_CHAIN = tuple(dict.fromkeys((*LINE_401_CHAIN, *LINE_406_CHAIN)))
 # Line 431 reads the spouse's unused credits (the real `ca-qc/tp1_spouse_credits` form, which reads
-# Schedule B's spouse figure and the T1 spouse answer, both added by the test service), then takes
-# the more of them and the optional input.
+# Schedule B's spouse figure and the T1 spouse answer, both added by the test service), then copies
+# it.
 SPOUSE_CREDITS_PARTS = (
     "tp1_spouse_credits.yaml",
     "tp1_spouse_credits_spouse.yaml",
     "tp1_spouse_credits_net_income.yaml",
     "tp1_spouse_credits_tax.yaml",
+    "tp1_spouse_credits_tax_line_8.yaml",
     "tp1_spouse_credits_line_350.yaml",
     "tp1_spouse_credits_line_377_1.yaml",
     "tp1_spouse_credits_unused.yaml",
     "tp1_spouse_credits_transferable.yaml",
 )
-LINE_431_PARTS = (
-    *SPOUSE_CREDITS_PARTS,
-    "tp1_tax_line_431_spouse.yaml",
-    "tp1_tax_line_431_input.yaml",
-    "tp1_tax_line_431.yaml",
-)
+LINE_431_PARTS = (*SPOUSE_CREDITS_PARTS, "tp1_tax_line_431.yaml")
 # Lines 430 and 432 read line 413 (and the optional lines 425 and 431), so they take its chain and
 # its part.
 LINE_430_CHAIN = (
