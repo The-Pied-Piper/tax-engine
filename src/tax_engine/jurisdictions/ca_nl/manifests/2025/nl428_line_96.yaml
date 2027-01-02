@@ -1,38 +1,37 @@
 # NL428 (2025) line 96, the reduction for a spouse or common-law partner. Form NL428 (CRA 5001-C):
-# "Line 96 and line 61880: Reduction for spouse or common-law partner Claim $557".
+# "Line 96 and line 61880: Reduction for spouse or common-law partner Claim $557". The guide
+# (5001-PC): "Claim $557 if you had a spouse or common-law partner on December 31, 2025." The couple
+# decides who claims the reduction; the return computed here is the one that claims it.
 #
-# Step 1 reads the optional claim (1 when the reduction is claimed) and refuses a count above 1
-# through ca/yes_or_no_count; a blank claim is passed on blank. Step 2 produces the printed $557
-# from the `ca-nl/low_income_reduction_spouse` dataset through core/credit_amount; it is not a line
-# of the form, so it has no title and no reference. Step 3 multiplies that amount by the checked
-# claim, so line 96 is $557 when claimed, 0.00 for a claim of 0 and BLANK when the claim is left
-# blank: the paper form leaves the line empty when nothing is claimed.
+# Step 1 is a core/first_record_count that reads the T1's checked "spouse or common-law partner on
+# December 31" answer (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`,
+# 1 or 0, a blank read as 0; not a line of the form). Step 2 produces the printed $557 from the
+# `ca-nl/low_income_reduction_spouse` dataset through core/credit_amount; it is not a line of the
+# form either, so it has a plain-words title and no reference. Step 3 is core/amount_if_count: line 96 is $557
+# with a spouse or common-law partner and BLANK without, as the paper form leaves the line empty when
+# nothing is claimed.
 form:
   name: ca-nl/nl428
 capabilities:
-  - name: ca/yes_or_no_count
+  - name: core/first_record_count
+    title: "Spouse or common-law partner on December 31"
     consumes:
-      count: ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96
-    blank:
-      count: pass_on
+      records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
     produces:
-      output: ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_checked_line_96
+      output: ca-nl/nl428_spouse_or_common_law_partner_on_december_31
   - name: core/credit_amount
+    title: "Printed reduction for a spouse or common-law partner"
     unit: ca/cad
     params:
       amount: ca-nl/low_income_reduction_spouse
     produces:
       output: ca-nl/low_income_reduction_spouse
-  - name: core/times_count
+  - name: core/amount_if_count
     title: "Reduction for spouse or common-law partner"
     reference: "96"
     unit: ca/cad
-    params:
-      rounding: ca-nl/cent_rounding
     consumes:
       amount: ca-nl/low_income_reduction_spouse
-      count: ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_checked_line_96
-    blank:
-      count: pass_on
+      count: ca-nl/nl428_spouse_or_common_law_partner_on_december_31
     produces:
       output: ca-nl/nl428_reduction_for_spouse_or_common_law_partner_line_96

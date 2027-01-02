@@ -7,7 +7,7 @@ the amounts from line 92 of columns 1 and 2", line 99 is the amount from line 93
 $40,460 when line 96 or line 97 is claimed and line 101 is line 99 less line 100.
 
 Hand-computed at a salary of 42,000 with a partner net income of 8,000.00 (Schedule 5 line 4, asked
-once) and line 96 claimed. Column 1 is 41,615.00 (the salary less the CPP deduction of 385.00) and
+once) so line 96 is claimed. Column 1 is 41,615.00 (the salary less the CPP deduction of 385.00) and
 column 2 is 8,000.00, so line 93 is 49,615.00, line 101 is 49,615.00 - 40,460.00 = 9,155.00,
 line 103 is 16% of it, 1,464.80, line 104 is 1,554.00 - 1,464.80 = 89.20 and line 105 is the tax of
 2,262.48 less 89.20, 2,173.28. Without the partner line 93 is 41,615.00.
@@ -35,7 +35,6 @@ NEWFOUNDLAND = JurisdictionCode("CA-NL")
 PARTNER = {
     "ca/spouse_net_income_line_4": "8000",
     "ca/spouse_or_common_law_partner_on_december_31": "1",
-    "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96": "1",
 }
 COLUMN_2_INPUTS = {
     "ca-nl/nl428_uccb_repayment_line_21300_column_2": "100.00",
@@ -87,7 +86,6 @@ def test_the_marginal_rate_with_a_partner_is_what_a_hundred_dollar_raise_takes()
     inputs: dict[str, Decimal | int] = {
         "ca/spouse_net_income_line_4": D("8000"),
         "ca/spouse_or_common_law_partner_on_december_31": 1,
-        "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96": 1,
     }
     low = build_take_home().compute(
         TakeHomeRequest(NEWFOUNDLAND, 2025, D("42000"), include_rates=True, inputs=inputs)

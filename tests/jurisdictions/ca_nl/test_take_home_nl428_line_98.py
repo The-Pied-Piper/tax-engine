@@ -46,7 +46,15 @@ NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / 
 LINE_PART = NL_PARTS / "nl428_line_98.yaml"
 LINE_22 = "ca/eligible_dependant_net_income_line_4"
 IDENTIFIER = "ca-nl/nl428_low_income_reduction_line_98"
-LINE_96 = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96"
+SPOUSE_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER = {SPOUSE_ANSWER: "1", "ca/spouse_net_income_line_4": "0"}
+# A partner the filer did not live with, support or rely on: the only case in which Schedule 5 lets
+# line 30400 be claimed beside a partner, so that this form's own check is reached.
+APART = {
+    **PARTNER,
+    "ca/spouse_net_income_line_4": "40000",
+    "ca/partner_lived_with_supported_or_supported_by": "0",
+}
 FORM_NAME = "ca-nl/nl428"
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -106,7 +114,6 @@ NL_PART_NAMES = (
     "nl428_credits_line_60.yaml",
     "nl428_credits_line_61.yaml",
     "nl428_credits_line_62.yaml",
-    "nl428_line_96_input.yaml",
     "nl428_line_96.yaml",
     "nl428_line_97.yaml",
     "nl428_line_95.yaml",
@@ -217,7 +224,7 @@ def test_line_98_is_997_for_a_salary_only_filer(tmp_path: Path, salary: str) -> 
 
 
 def test_line_98_adds_the_spouse_reduction_on_line_96(tmp_path: Path) -> None:
-    assert _line_98(tmp_path, "70000", {LINE_96: "1"}).value == D("1554.00")
+    assert _line_98(tmp_path, "70000", PARTNER).value == D("1554.00")
 
 
 def test_line_98_adds_the_dependant_reduction_on_line_97(tmp_path: Path) -> None:
@@ -228,7 +235,7 @@ def test_a_return_claiming_lines_96_and_97_together_is_refused_at_line_97(
     tmp_path: Path,
 ) -> None:
     with pytest.raises(InputAboveBoundError):
-        _sheet(tmp_path, "70000", FORM_NAME, {LINE_96: "1", LINE_22: "0"})
+        _sheet(tmp_path, "70000", FORM_NAME, {**APART, LINE_22: "0"})
 
 
 def test_the_kinds_are_registered_non_negative_amount_kinds() -> None:

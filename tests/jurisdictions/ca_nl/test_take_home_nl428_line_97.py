@@ -46,7 +46,15 @@ D = Decimal
 NL_PARTS = Path(tax_engine.jurisdictions.ca_nl.__file__).parent / "manifests" / "2025"
 LINE_PART = NL_PARTS / "nl428_line_97.yaml"
 LINE_22 = "ca/eligible_dependant_net_income_line_4"
-LINE_96_CLAIM = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96"
+SPOUSE_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER = {SPOUSE_ANSWER: "1", "ca/spouse_net_income_line_4": "0"}
+# A partner the filer did not live with, support or rely on: the only case in which Schedule 5 lets
+# line 30400 be claimed beside a partner, so that this form's own check is reached.
+APART = {
+    **PARTNER,
+    "ca/spouse_net_income_line_4": "40000",
+    "ca/partner_lived_with_supported_or_supported_by": "0",
+}
 IDENTIFIER = "ca-nl/nl428_low_income_reduction_dependant_line_97"
 FORM_NAME = "ca-nl/nl428"
 FEDERAL_PARTS = form_part_names(
@@ -107,7 +115,6 @@ NL_PART_NAMES = (
     "nl428_credits_line_60.yaml",
     "nl428_credits_line_61.yaml",
     "nl428_credits_line_62.yaml",
-    "nl428_line_96_input.yaml",
     "nl428_line_96.yaml",
     "nl428_line_97.yaml",
 )
@@ -209,8 +216,8 @@ def _line_97(
     tmp_path: Path, salary: str, line_22: str | None = None, line_96: str | None = None
 ) -> Any:
     given = {} if line_22 is None else {LINE_22: line_22}
-    if line_96 is not None:
-        given[LINE_96_CLAIM] = line_96
+    if line_96 == "1":
+        given.update(PARTNER)
     return _sheet(tmp_path, salary, FORM_NAME, given).get(newfoundland_kinds().kind(IDENTIFIER))
 
 
@@ -232,13 +239,13 @@ def test_line_97_is_blank_when_only_line_96_is_claimed(tmp_path: Path) -> None:
     assert _line_97(tmp_path, "70000", None, "1").is_blank
 
 
-def test_line_97_is_557_when_the_line_96_claim_is_0(tmp_path: Path) -> None:
+def test_line_97_is_557_without_a_partner(tmp_path: Path) -> None:
     assert _line_97(tmp_path, "70000", "0", "0").value == D("557")
 
 
 def test_line_97_refuses_a_return_that_claims_line_96_and_a_dependant(tmp_path: Path) -> None:
     with pytest.raises(InputAboveBoundError):
-        _line_97(tmp_path, "70000", "0", "1")
+        _sheet(tmp_path, "70000", FORM_NAME, {**APART, LINE_22: "0"})
 
 
 def _part() -> dict[str, Any]:
