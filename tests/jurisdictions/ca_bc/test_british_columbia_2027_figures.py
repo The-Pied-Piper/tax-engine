@@ -20,6 +20,7 @@ import tax_engine.jurisdictions.ca_bc
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.credit import CREDIT
+from tax_engine.domain.parameters.rate import RATE, Rate
 from tests.jurisdictions.ca_bc.support import (
     british_columbia_packages,
     british_columbia_parameter_parsers,
@@ -84,7 +85,7 @@ def test_2027_paused_figure_is_the_printed_one(family: str, figures: dict[str, s
     sorted(
         {p.parent.name for p in ROOT.glob("*/2027.yaml")}
         - {family for family, _ in PAUSED}
-        - {"brackets_lines_2_to_8", "brackets_lines_9_to_15"}
+        - {"brackets_lines_2_to_8", "brackets_lines_9_to_15", "minimum_tax_rate"}
     ),
 )
 def test_2027_carried_figure_equals_2026(family: str) -> None:
@@ -108,3 +109,11 @@ def test_2027_brackets_are_the_t4127_table_8_1_thresholds_and_rates() -> None:
         (D("190405.00"), D("0.168")),
         (D("265545.00"), D("0.205")),
     ]
+
+
+def test_2027_minimum_tax_rate_is_the_lowest_bc_rate_over_the_lowest_federal_rate() -> None:
+    # Income Tax Act (British Columbia) s. 4.68: 5.6 / 14, rounded to the nearest one-thousandth.
+    data = SOURCE.get("ca-bc/minimum_tax_rate", 2027, RATE)
+
+    assert data.values == Rate(D("0.400"))
+    assert data.values.value == D("0.056") / D("0.14")

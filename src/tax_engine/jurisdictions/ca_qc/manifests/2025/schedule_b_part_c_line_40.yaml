@@ -1,0 +1,18 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part C line 40: "Subtract line 39 from line 36. If the result is
+# negative, enter 0. Carry this amount to line 381 of your return. Medical expenses = 40". One
+# core/subtract_not_below_zero, rounded half-up to the cent through ca-qc/cent_rounding. The title is
+# the printed label. The form exports the line for TP-1 line 381.
+form:
+  name: ca-qc/schedule_b_part_c
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Medical expenses"
+    reference: "40"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_b_line_36
+      less: ca-qc/schedule_b_line_39
+    produces:
+      output: ca-qc/schedule_b_line_40

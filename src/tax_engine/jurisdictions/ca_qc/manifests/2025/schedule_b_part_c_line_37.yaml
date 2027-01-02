@@ -1,0 +1,15 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part C line 37: "Family income (amount from line 14)". One
+# core/record_total over the line 14 export of ca-qc/schedule_b (another form's export is read only as
+# a record list, as TP-1 line 361 reads line 34). Line 14 is the filer's line 275 plus the spouse's
+# line 275 (guide, TP-1.G-V, page 50, line 381). The form prints no floor, so the figure is signed.
+form:
+  name: ca-qc/schedule_b_part_c
+capabilities:
+  - name: core/record_total
+    title: "Family income (amount from line 14)"
+    reference: "37"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/schedule_b.schedule_b_line_14
+    produces:
+      output: ca-qc/schedule_b_line_37

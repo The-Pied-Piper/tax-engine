@@ -21,7 +21,7 @@ from tax_engine.domain.parameters.amount_by_band import AMOUNT_BY_BAND
 from tax_engine.domain.parameters.brackets import BRACKETS
 from tax_engine.domain.parameters.credit import CREDIT, Credit
 from tax_engine.domain.parameters.kind import ParameterKind
-from tax_engine.domain.parameters.rate import RATE
+from tax_engine.domain.parameters.rate import RATE, Rate
 from tax_engine.domain.parameters.threshold_rate import THRESHOLD_RATE
 from tax_engine.domain.registry import Namespace
 from tests.jurisdictions.ca_nl.support import (
@@ -146,3 +146,11 @@ def test_every_2026_family_has_a_2027_file() -> None:
     assert sorted(p.parent.name for p in ROOT.glob("*/2027.yaml")) == sorted(
         p.parent.name for p in ROOT.glob("*/2026.yaml")
     )
+
+
+def test_2027_minimum_tax_rate_is_the_act_quotient_rounded_to_a_tenth_of_a_percent() -> None:
+    # Income Tax Act, 2000 s. 2 (f): 8.7 / 14 = 62.14...%, rounded to the nearest one tenth.
+    data = SOURCE.get("ca-nl/minimum_tax_rate", 2027, RATE)
+
+    assert data.values == Rate(D("0.621"))
+    assert (D("0.087") / D("0.14")).quantize(D("0.001")) == data.values.value

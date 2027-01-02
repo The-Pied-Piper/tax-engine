@@ -6,7 +6,11 @@
 # spouse on December 31 (`ca-qc/schedule_k_spouse_on_december_31`): step 2 is a ca/count_by_conditions
 # (`ca-qc/schedule_k_pays_spouse_premium_conditions`) that is 1 only then, and step 3 counts the
 # figure through core/times_count, so line 97 is 0 otherwise, as Schedule P line 49 counts its
-# spouse column (`schedule_p_line_49.yaml`). Only the last step prints the line's reference.
+# spouse column (`schedule_p_line_49.yaml`). Only step 3 prints the line's reference. Step 4 counts
+# the same entered figure by the spouse count alone, with no answer to pay the spouse's premium: the
+# spouse's premium payable, which Schedule B Part C line 36 reads (guide, TP-1.G-V, page 62, line 447:
+# "The maximum premium for 2025 is $755 (per spouse, in the case of a couple)"). It is not a line of
+# the form, so it prints no reference.
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
@@ -40,3 +44,13 @@ capabilities:
       count: ca-qc/schedule_k_pays_spouse_premium_line_97
     produces:
       output: ca-qc/schedule_k_spouse_premium_line_97
+  - name: core/times_count
+    title: "Premium payable by the spouse"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/schedule_k_spouse_premium_entered_line_97
+      count: ca-qc/schedule_k_spouse_on_december_31
+    produces:
+      output: ca-qc/schedule_k_spouse_premium_payable

@@ -21,13 +21,13 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.jurisdictions.ca_qc.catalog import (
     SCHEDULE_B_LIVED_ALONE_LINE_20,
     TP1_INCOME_REPLACEMENT_ADJUSTMENT_LINE_358,
-    TP1_LINE_381,
     TP1_LINE_390,
     TP1_LINE_398_1,
     TP1_NON_REFUNDABLE_TAX_CREDITS_LINE_399,
     TP1_UNION_DUES_LINE_397_1,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
+from tests.jurisdictions.ca_qc.schedule_b_part_c_support import LINE_36_TYPED
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.jurisdictions.ca_qc.tp1_credits_support import LINE_399_PARTS, chain_sheet
 
@@ -62,7 +62,8 @@ def test_line_399_for_a_person_living_alone(
 
 def test_line_399_adds_lines_389_397_390_and_398_1(take_home_service: TakeHomeService) -> None:
     given = (
-        Artifact(TP1_LINE_381, D("1000")),
+        # Line 36 of 2,282.45 plus the premium 755.00 less 3% of 67,915.00 (2,037.45) is line 381.
+        Artifact(quebec_kinds().kind(LINE_36_TYPED), D("2282.45")),
         Artifact(TP1_UNION_DUES_LINE_397_1, D("500")),
         Artifact(TP1_LINE_390, D("10.25")),
         Artifact(TP1_LINE_398_1, D("4.50")),

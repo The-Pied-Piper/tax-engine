@@ -18,7 +18,9 @@
 # (`tp1_schedule_k_months_and_situations_agree.yaml`), as the spouse's step reads lines 64 to 73
 # (`tp1_schedule_k_spouse_months_and_situations_agree.yaml`). The spouse's months (box 76) are exported
 # for the return summary's marginal rate, which scales the spouse's premium rate by the months not
-# checked.
+# checked. Line 90 (`ca-qc/schedule_k_premium_line_90`, the filer's own premium) and the spouse's
+# premium payable (`ca-qc/schedule_k_spouse_premium_payable`, line 97's figure without the answer to
+# pay it) are exported for Schedule B Part C line 36.
 form:
   name: ca-qc/tp1_schedule_k
   title: "Schedule K: Premium Payable Under the Québec Prescription Drug Insurance Plan"
@@ -37,4 +39,6 @@ form:
     - ca-qc/schedule_k_spouse_premium_remaining_line_96
     - ca-qc/schedule_k_pays_spouse_premium_line_97
     - ca-qc/schedule_k_premium_payable_line_98
+    - ca-qc/schedule_k_premium_line_90
+    - ca-qc/schedule_k_spouse_premium_payable
 capabilities: []

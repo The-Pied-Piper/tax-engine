@@ -9,13 +9,15 @@
 # over the threshold) and line 32 (the amount still claimed, before the spouse's line 33), and the
 # spouse's line 275 for the forms that ask for it too: line 12 (read by Schedule K line 37) and
 # the spouse's figure itself (`ca-qc/spouse_line_275`, blank without a spouse, read by Schedule P line 53
-# and the solidarity credit, which count it by their own spouse answers).
+# and the solidarity credit, which count it by their own spouse answers). Line 14, the family income,
+# is also exported, for Schedule B Part C line 37 (`schedule_b_part_c_line_37.yaml`).
 form:
   name: ca-qc/schedule_b
   title: "Schedule B: Tax Relief Measures"
   required: true
   exports:
     - ca-qc/schedule_b_line_34
+    - ca-qc/schedule_b_line_14
     - ca-qc/schedule_b_line_18
     - ca-qc/schedule_b_line_32
     - ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero

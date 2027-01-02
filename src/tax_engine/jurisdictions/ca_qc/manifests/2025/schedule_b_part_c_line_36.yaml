@@ -1,0 +1,41 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part C line 36: "Medical expenses (see line 381 in the guide)".
+# Steps 1 and 2 read the filer's own premium (Schedule K line 90) and the spouse's premium payable
+# (Schedule K, 0 with no spouse on December 31, whether or not the filer chooses to pay it on line
+# 97), each through core/record_total because another form's export is read only as a record list
+# (guide, TP-1.G-V, page 62, line 447: "The maximum premium for 2025 is $755 (per spouse, in the
+# case of a couple)"). Step 3 is one core/sum over the typed expenses (an optional input, a blank is
+# read as 0) and the two premiums, rounded half-up to the cent through ca-qc/cent_rounding. Steps 1
+# and 2 carry the engine's own titles (the form prints none for them); only the last step prints
+# the line's reference and title.
+form:
+  name: ca-qc/schedule_b_part_c
+capabilities:
+  - name: core/record_total
+    title: "Your premium under the Québec prescription drug insurance plan"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_premium_line_90
+    produces:
+      output: ca-qc/schedule_b_own_premium_line_36
+  - name: core/record_total
+    title: "Your spouse's premium under the Québec prescription drug insurance plan"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_premium_payable
+    produces:
+      output: ca-qc/schedule_b_spouse_premium_line_36
+  - name: core/sum
+    title: "Medical expenses (see line 381 in the guide)"
+    reference: "36"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/schedule_b_medical_expenses_line_36
+        - ca-qc/schedule_b_own_premium_line_36
+        - ca-qc/schedule_b_spouse_premium_line_36
+    blank:
+      ca-qc/schedule_b_medical_expenses_line_36: "0"
+    produces:
+      output: ca-qc/schedule_b_line_36
