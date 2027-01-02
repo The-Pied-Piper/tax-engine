@@ -1,7 +1,9 @@
-"""The 2026 `ca-bc/minimum_tax_rate` dataset, carried from 2025 (provisional).
+"""The 2026 `ca-bc/minimum_tax_rate` dataset, provisional.
 
-No 2026 source states a change and the 2026 British Columbia forms are not yet published, so the
-2026 file repeats the 2025 figure and rounding, cites the 2025 form text, and says so in its header.
+Income Tax Act (British Columbia) s. 4.68 multiplies the federal minimum tax carryover by the
+appropriate percentage (the lowest rate in s. 4.1 (1), 5.6%) divided by the federal one (14%),
+the quotient rounded to the nearest one-thousandth: 5.6 / 14 = 0.400. The 2025 figure 0.349 was
+5.06 / 14.5. The 2026 BC428 is not yet published, so the file is provisional.
 """
 
 from __future__ import annotations
@@ -23,19 +25,24 @@ SOURCE = YamlParameterSource(
 )
 FAMILY = "ca-bc/minimum_tax_rate"
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be confirmed against the "
-    "2026 form text when CRA publishes it."
+    "# Provisional: derived from the British Columbia Income Tax Act (current to "
+    "December 15, 2026) and T4127; to be confirmed against the 2026 form text when "
+    "CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; "
-    "the 2026 form is not yet published."
+    "# Derivation: Income Tax Act (British Columbia) s. 4.68 multiplies the federal "
+    "minimum tax carryover by the appropriate percentage (the lowest rate in s. 4.1 "
+    "(1), 5.6%) divided by the federal appropriate percentage (the lowest federal "
+    "rate, 14%), the quotient rounded to the nearest one-thousandth (s. 4.68 (2)): "
+    "5.6 / 14 = 0.400. It replaces the 2025 figure 0.349 (5.06 / 14.5)."
 )
 
 
-def test_2026_minimum_tax_rate_is_the_2025_rate() -> None:
+def test_2026_minimum_tax_rate_is_the_lowest_bc_rate_over_the_lowest_federal_rate() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
-    assert data.values == Rate(Decimal("0.349"))
+    assert data.values == Rate(Decimal("0.400"))
+    assert data.values.value == Decimal("0.056") / Decimal("0.14")
 
 
 def test_2026_minimum_tax_rate_rounds_half_up_to_the_cent() -> None:
@@ -44,11 +51,12 @@ def test_2026_minimum_tax_rate_rounds_half_up_to_the_cent() -> None:
     assert data.rounding == RoundTo(Decimal("0.01"), RoundingMode.HALF_UP)
 
 
-def test_2026_minimum_tax_rate_cites_the_2025_form_text() -> None:
+def test_2026_minimum_tax_rate_cites_the_act_and_t4127() -> None:
     data = SOURCE.get(FAMILY, 2026, RATE)
 
     assert data.sources == (
-        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-25e.txt",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01",
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
     )
 
 
@@ -58,11 +66,3 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
-
-
-def test_2026_is_carried_forward_unchanged_from_2025() -> None:
-    carried = SOURCE.get(FAMILY, 2026, RATE)
-    original = SOURCE.get(FAMILY, 2025, RATE)
-
-    assert carried.values == original.values
-    assert carried.rounding == original.rounding
