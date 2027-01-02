@@ -1,0 +1,22 @@
+# MB479 (2025) column 2's two optional answers, each a reason lines 1 to 5 of column 2 are not completed. Manitoba
+# guide 5007-PC, "Your spouse or common-law partner died in 2025": "When you calculate your family income (lines 1 to
+# 6 of Form MB479), do not complete lines 1 to 5 in column 2." Form MB479 (CRA 5007-TC), line 60890: "If you and your
+# spouse or common-law partner occupied separate principal residences for medical reasons at the end of the year, do
+# not complete lines 1 to 5 of column 2." Each is the filer's answer, a count: 1 for yes, 0 or blank for no. A request
+# that leaves one out is read as blank; the mb479_column_2_completed.yaml steps read that blank as 0 and refuse a
+# count above 1. The address line 60890 also asks for is not read.
+form:
+  name: ca-mb/mb479
+inputs:
+  - name: ca-mb/mb479_spouse_died_column_2
+    title: "Your spouse or common-law partner died in the year (1 for yes, 0 for no)"
+    reference: "5 (column 2)"
+    required: false
+    default: null
+    basis: 'When you calculate your family income (lines 1 to 6 of Form MB479), do not complete lines 1 to 5 in column 2'
+  - name: ca-mb/mb479_separate_residences_medical_line_60890
+    title: "You and your spouse or common-law partner occupied separate principal residences for medical reasons at the end of the year (1 for yes, 0 for no)"
+    reference: "60890"
+    required: false
+    default: null
+    basis: 'If you and your spouse or common-law partner occupied separate principal residences for medical reasons at the end of the year, do not complete lines 1 to 5 of column 2'

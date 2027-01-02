@@ -1,0 +1,21 @@
+# Higher net income claim of Schedule MB428-A line 9 and Form MB479 lines 15 and 16, 2025. Guide 5007-PC (2025): "If you have a spouse
+# or common-law partner, only the spouse or common-law partner with the higher net income can claim
+# this amount." The count is 0 when the net income compared with the filer's (amount 1, the
+# partner's, or the filer's own where none is needed) is above the filer's (amount 2), else 1. Both
+# are from line 23600 and signed. The Income Tax Act (Manitoba), C.C.S.M. c. I10, s. 4.6(16.2)(a), gives
+# the amount to "the individual with the greater income". Neither it nor the guide says who claims at
+# equal incomes; the engine computes one return and this return claims, as for ON428 line 75. It is a
+# count, so nothing is rounded.
+family: ca-mb/family_tax_benefit_higher_net_income_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+  - https://web2.gov.mb.ca/laws/statutes/ccsm/i010.php?lang=en
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: The net income compared with the filer's is above the filer's net income
+    parts:
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, against: "2"}

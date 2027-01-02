@@ -37,10 +37,14 @@ from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tax_engine.jurisdictions.ca_mb.catalog import (
     MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16,
     MB479_DISABILITY_CLAIMS_NUMBER_LINE_14,
@@ -61,7 +65,14 @@ D = Decimal
 MB_PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
 LINE_PART = MB_PARTS / "mb479_line_17.yaml"
 PARTS = (
-    *form_parts("t1_lines_copied_by_provinces"),
+    # Lines 15 and 16 read the filer's and the partner's net income, so the T1 and Schedule 5.
+    *form_parts(
+        "t1_lines_copied_by_provinces",
+        "schedule_5",
+        "schedule_8",
+        "t1_taxable_income",
+        "t1_employment_income",
+    ),
     # Line 7 reads line 26 and the aged-16 flag, so the lines 20 to 28 parts it needs come first.
     MB_PARTS / "mb479_lines_20_21_24_inputs.yaml",
     MB_PARTS / "mb479_line_22.yaml",
@@ -90,6 +101,7 @@ PARTS = (
         for n in ("14", "15", "16")
         for suffix in ("_inputs", "_amount", "")
     ),
+    MB_PARTS / "mb479_lines_15_and_16_higher_net_income.yaml",
     LINE_PART,
 )
 FORM_NAME = "ca-mb/mb479"
@@ -162,8 +174,13 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 
 def _sheet(tmp_path: Path, *artifacts: Artifact[Any]) -> Worksheet:
+    # Schedule 5 needs a partner's net income; 0 leaves the higher one with this filer.
+    if any(each.kind is SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 for each in artifacts):
+        artifacts = (*artifacts, Artifact(SPOUSE_NET_INCOME_LINE_4, D("0")))
     worksheets = _service(tmp_path).compute(
-        TaxCalculationRequest(JurisdictionCode("CA-MB"), 2025, tuple(artifacts))
+        TaxCalculationRequest(
+            JurisdictionCode("CA-MB"), 2025, (Artifact(EMPLOYMENT_INCOME, D("0")), *artifacts)
+        )
     )
     (sheet,) = worksheets[FORM_NAME]
     return sheet

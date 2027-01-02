@@ -6,14 +6,13 @@ headed "Family income", lines 1 to 5 each have a "Column 1 You" and a "Column 2 
 common-law partner" box, and line 6 is only referred to by later lines ("Amount from line 6 above"
 and the eligibility bullet "Your family income (line 6) is less than $63,500"). So no line 6
 wording is quoted here. Line 6 is one core/sum over line 5 of column 1 (the floored line 5 of the
-salary) and line 5 of column 2 (the spouse's family income), which is optional and blank for a
-salary-only single filer: the blank column 2 is read as 0 and the step prints its own "left blank,
-taken as 0" row.
+salary) and line 5 of column 2 (the partner's, calculated from the partner answers; 0 without a
+partner).
 
-The test composes the T1 employment income form, the real Schedule 8 parts, the real T1 taxable
-income parts, the real line 1, line 2 input, line 3, line 4 input and line 5 parts, the line 5
-column 2 input part and the line 6 part, and types in only the salary (and, in some tests, line 4
-or the column 2 figure). The MB479 form declaration is made up here, exporting only line 6.
+The test composes the T1 employment income form, the real Schedules 5, 6 and 8, the real T1
+taxable income parts, the real lines 1 to 5 of both columns, the parts that count the partner
+(lines 7 and 9 and what they read) and the line 6 part. The MB479 form declaration is made up here,
+exporting only line 6.
 
 The expected figures are computed here, not typed: net income is the salary less the enhanced CPP
 deduction, 1% of the pensionable earnings between the $3,500 basic exemption and the $71,300 year's
@@ -36,7 +35,6 @@ import yaml
 import tax_engine.jurisdictions.ca
 import tax_engine.jurisdictions.ca_mb
 import tax_engine.jurisdictions.ca_mb.catalog as mb_catalog
-from tax_engine.adapters.inbound.trace_english import EnglishTraceRenderer
 from tax_engine.adapters.outbound.yaml_jurisdictions import YamlJurisdictionSource
 from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
@@ -48,9 +46,10 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME, UCCB_INCOME
-from tax_engine.jurisdictions.ca_mb.catalog import (
-    MB479_FAMILY_INCOME_COLUMN_2_LINE_5,
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
@@ -86,6 +85,9 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-mb/mb479_family_income_line_6
+        - ca-mb/mb479_basic_credit_line_7
+        - ca-mb/mb479_basic_credit_spouse_line_9
+        - ca-mb/mb479_homeowners_affordability_credit_line_28
     capabilities: []
     """)
 
@@ -118,6 +120,7 @@ def docstring_of(identifier: str) -> str:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_6")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield MB_PARTS / "mb479_line_1.yaml"
@@ -125,7 +128,24 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_3.yaml"
     yield MB_PARTS / "mb479_line_4.yaml"
     yield MB_PARTS / "mb479_line_5.yaml"
-    yield MB_PARTS / "mb479_line_5_column_2_input.yaml"
+    yield MB_PARTS / "mb479_line_1_column_2.yaml"
+    yield MB_PARTS / "mb479_line_2_column_2.yaml"
+    yield MB_PARTS / "mb479_line_3_column_2.yaml"
+    yield MB_PARTS / "mb479_line_4_column_2.yaml"
+    yield MB_PARTS / "mb479_line_5_column_2.yaml"
+    yield MB_PARTS / "mb479_column_2_inputs.yaml"
+    yield MB_PARTS / "mb479_column_2_completed.yaml"
+    yield MB_PARTS / "mb479_lines_20_21_24_inputs.yaml"
+    yield MB_PARTS / "mb479_line_22.yaml"
+    yield MB_PARTS / "mb479_line_23.yaml"
+    yield MB_PARTS / "mb479_line_24.yaml"
+    yield MB_PARTS / "mb479_line_25.yaml"
+    yield MB_PARTS / "mb479_line_26.yaml"
+    yield MB_PARTS / "mb479_line_28.yaml"
+    yield MB_PARTS / "mb479_line_7_inputs.yaml"
+    yield MB_PARTS / "mb479_line_7.yaml"
+    yield MB_PARTS / "mb479_line_9_inputs.yaml"
+    yield MB_PARTS / "mb479_line_9.yaml"
     yield LINE_PART
 
 
@@ -157,6 +177,13 @@ def _sheet(tmp_path: Path, *artifacts: Artifact[Any]) -> Worksheet:
     return sheet
 
 
+def _partner(net_income: str) -> tuple[Artifact[Any], ...]:
+    return (
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D(net_income)),
+    )
+
+
 def _cent(amount: Decimal) -> Decimal:
     return amount.quantize(CENT, rounding=ROUND_HALF_UP)
 
@@ -170,7 +197,7 @@ def _net_income(salary: Decimal) -> Decimal:
 
 
 @pytest.mark.parametrize(("salary", "expected"), CASES)
-def test_line_6_is_line_5_column_1_when_column_2_is_blank(
+def test_line_6_is_line_5_column_1_without_a_partner(
     tmp_path: Path, salary: str, expected: str
 ) -> None:
     sheet = _sheet(tmp_path, Artifact(EMPLOYMENT_INCOME, D(salary)))
@@ -178,17 +205,6 @@ def test_line_6_is_line_5_column_1_when_column_2_is_blank(
     assert _net_income(D(salary)) == D(expected)
     assert sheet.get(manitoba_kinds().kind(KIND)).value == _net_income(D(salary))
     assert sheet.get(manitoba_kinds().kind(KIND)).value == D(expected)
-
-
-def test_line_6_adds_column_2_when_it_is_given(tmp_path: Path) -> None:
-    sheet = _sheet(
-        tmp_path,
-        Artifact(EMPLOYMENT_INCOME, D("70000")),
-        Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D("500")),
-    )
-
-    assert sheet.get(manitoba_kinds().kind(KIND)).value == _net_income(D("70000")) + D("500")
-    assert sheet.get(manitoba_kinds().kind(KIND)).value == D("69835.00")
 
 
 def test_line_6_adds_column_2_to_the_floored_column_1(tmp_path: Path) -> None:
@@ -201,35 +217,10 @@ def test_line_6_adds_column_2_to_the_floored_column_1(tmp_path: Path) -> None:
         Artifact(EMPLOYMENT_INCOME, D("10000")),
         Artifact(UCCB_INCOME, D("10000")),
         Artifact(kinds.kind("ca/social_benefits_repayment"), D("30000")),
-        Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D("500")),
+        *_partner("500"),
     )
 
     assert sheet.get(manitoba_kinds().kind(KIND)).value == D("500.00")
-
-
-def test_a_blank_column_2_prints_the_steps_own_left_blank_row(tmp_path: Path) -> None:
-    sheet = _sheet(tmp_path, Artifact(EMPLOYMENT_INCOME, D("70000")))
-
-    rows = EnglishTraceRenderer().render_all(sheet.trace)
-
-    blank_rows = [row for row in rows if "left blank, taken as 0" in row.lower()]
-    # Only this step's own blank column 2: lines 2 and 4 are sums of the T1 lines, so their blank
-    # reads are printed on the T1 UCCB and RDSP form, not here.
-    assert len(blank_rows) == 1
-
-
-def test_a_given_column_2_prints_no_left_blank_row_for_it(tmp_path: Path) -> None:
-    sheet = _sheet(
-        tmp_path,
-        Artifact(EMPLOYMENT_INCOME, D("70000")),
-        Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D("500")),
-    )
-
-    rows = EnglishTraceRenderer().render_all(sheet.trace)
-
-    blank_rows = [row for row in rows if "left blank, taken as 0" in row.lower()]
-    # Column 2 is given, so it prints no row, and lines 2 and 4 are never blank on this sheet.
-    assert not blank_rows
 
 
 def _part() -> dict[str, Any]:
@@ -244,7 +235,7 @@ def test_the_part_names_the_form_and_has_one_untitled_sum_step() -> None:
     assert list(part) == ["form", "capabilities"]
     assert part["form"] == {"name": FORM_NAME}
     (step,) = part["capabilities"]
-    assert list(step) == ["name", "reference", "unit", "params", "consumes", "blank", "produces"]
+    assert list(step) == ["name", "reference", "unit", "params", "consumes", "produces"]
     assert "title" not in step
     assert step == {
         "name": "core/sum",
@@ -252,7 +243,6 @@ def test_the_part_names_the_form_and_has_one_untitled_sum_step() -> None:
         "unit": "ca/cad",
         "params": {"rounding": "ca-mb/cent_rounding"},
         "consumes": {"parts": [COLUMN_1_LINE_5, COLUMN_2_LINE_5]},
-        "blank": {COLUMN_2_LINE_5: "0"},
         "produces": {"output": KIND},
     }
 

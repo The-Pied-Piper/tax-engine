@@ -2,9 +2,9 @@
 
 Form text (Form NT479, CRA 5012-TC): "Line 15 and line 62470: If you had a spouse or common-law
 partner on December 31, 2025, enter $350. If not, enter "0"." The input is the form's answer, a
-yes/no count (1 had a spouse or common-law partner, 0 or blank not); the printed 350 is a dataset,
-not an input. A salary-only single filer leaves it out, so it is read as blank and the line 15
-step reads that blank as 0.
+yes/no count (1 had a spouse or common-law partner, 0 not); the printed 350 is a dataset, not an
+input. Left out, it is read as blank and the line 15 step uses the shared partner answer; 0 says
+there was no partner on December 31.
 
 The real part is loaded under a test-local header and form, as the take-home header is another
 part's."""

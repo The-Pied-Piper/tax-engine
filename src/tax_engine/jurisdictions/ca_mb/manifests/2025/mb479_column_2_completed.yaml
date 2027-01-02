@@ -1,0 +1,38 @@
+# Form MB479 (2025, CRA 5007-TC): whether column 2 "Your spouse or common-law partner" of lines 1 to 5 is completed.
+# Not a line of the form. Lines 1, 2 and 4 of column 2 are multiplied by this count, so lines 3, 5 and column 2 of
+# line 6 follow. The partner count is step 1 of mb479_line_9.yaml. Three steps:
+# 1. ca/yes_or_no_count: the died answer, a blank read as 0, a count above 1 refused.
+# 2. ca/yes_or_no_count: the line 60890 answer, likewise.
+# 3. ca/count_by_conditions: 0 when either answer is 1 or the filer had no spouse or common-law partner, else 1;
+#    the `ca-mb/family_income_column_2_exclusions` dataset.
+form:
+  name: ca-mb/mb479
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Spouse or common-law partner died in the year"
+    consumes:
+      count: ca-mb/mb479_spouse_died_column_2
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_spouse_died_column_2_checked
+  - name: ca/yes_or_no_count
+    title: "Separate principal residences for medical reasons at the end of the year"
+    consumes:
+      count: ca-mb/mb479_separate_residences_medical_line_60890
+    blank:
+      count: "0"
+    produces:
+      output: ca-mb/mb479_separate_residences_medical_line_60890_checked
+  - name: ca/count_by_conditions
+    title: "Multiplier that is 0 when column 2 is not completed"
+    params:
+      conditions: ca-mb/family_income_column_2_exclusions
+    consumes:
+      counts:
+        - ca-mb/mb479_spouse_died_column_2_checked
+        - ca-mb/mb479_separate_residences_medical_line_60890_checked
+        - ca-mb/mb479_spouse_or_common_law_partner
+      amounts: []
+    produces:
+      output: ca-mb/mb479_column_2_completed_count

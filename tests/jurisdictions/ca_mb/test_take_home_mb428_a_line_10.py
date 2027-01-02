@@ -33,6 +33,7 @@ from tax_engine.application.services.tax_computation import TaxComputationServic
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.registry import Namespace
+from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tax_engine.jurisdictions.ca_mb.catalog import (
     MB428_A_LINE_10,
@@ -101,9 +102,16 @@ def _service(tmp_path: Path) -> TaxComputationService:
         MB428_S2_LINES_STUB,
         *(PARTS_PATH / name for name in LINES),
         LINE_PART,
-        *form_parts("t1_lines_copied_by_provinces"),
+        # Line 9 reads the filer's and the partner's net income, so the T1 and Schedule 5.
+        *form_parts(
+            "t1_lines_copied_by_provinces",
+            "schedule_5",
+            "schedule_8",
+            "t1_taxable_income",
+            "t1_employment_income",
+        ),
     ]
-    for number, part in enumerate(parts, start=2):
+    for number, part in enumerate(dict.fromkeys(parts), start=2):
         (folder / f"{number:02d}_{part.name}").write_text(
             part.read_text(encoding="utf-8"), encoding="utf-8"
         )
@@ -119,7 +127,9 @@ def _service(tmp_path: Path) -> TaxComputationService:
 
 def line_10(tmp_path: Path, *given: Artifact[Any]) -> Decimal:
     worksheets = _service(tmp_path).compute(
-        TaxCalculationRequest(JurisdictionCode("CA-MB"), 2025, given)
+        TaxCalculationRequest(
+            JurisdictionCode("CA-MB"), 2025, (Artifact(EMPLOYMENT_INCOME, D("0")), *given)
+        )
     )
     (sheet,) = worksheets["ca-mb/mb428_a"]
     return sheet.get(MB428_A_LINE_10).value

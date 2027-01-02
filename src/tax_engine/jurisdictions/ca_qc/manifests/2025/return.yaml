@@ -54,6 +54,17 @@
 # is under its printed maximum (as for the filer's own premium), while line 93 is under line 96 (the
 # maximum of line 94 not yet reached) and while line 93 is above 0.
 #
+# The medical expense claim (TP-1 line 381, Schedule B line 40, "Subtract line 39 from line 36"),
+# counted only while line 40 is above 0 and the Quebec tax after credits (line 432) is above zero. A
+# further dollar of salary changes the claim by the premium slopes in line 36 less 3% (line 39,
+# `ca/medical_net_income_rate`) of the part of the dollar left in line 275, and the rate changes by
+# the line 389 rate (`ca-qc/tp1_line_389_rate`) of that, with the sign reversed. The premium slopes
+# (`ca-qc/marginal_medical_claim_premium_rate_times_months_not_checked`) are the filer's own (line
+# 90) and the spouse's (line 93 or 96), the spouse's whether or not the filer pays it on line 97 and
+# only while the spouse's premium payable is above 0 (so not with no spouse). The part that lowers
+# the rate (the premiums) is subtracted and the part that raises it (the 3%) is added, each times
+# the months, before the one division by 12.
+#
 # The average tax rate (`ca-qc/average_tax_rate`, no form prints it, so its steps have no title or
 # line): the total payable above, the CPP (Schedule 8 lines 25 and 28, at the Quebec rate), the EI
 # premium (T2204 line 16) and the QPIP premium (the `ppip_premium` form's export) added by core/sum
@@ -822,6 +833,128 @@ capabilities:
       rate: ca-qc/marginal_taxable_income_rate
     produces:
       output: ca-qc/marginal_spouse_premium_rate_times_months_not_checked
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/schedule_b_part_c.schedule_b_line_40
+    produces:
+      output: ca-qc/marginal_medical_claim_line_40
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_medical_claim_line_40
+    produces:
+      output: ca-qc/marginal_medical_claim_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_gate
+      rate: ca-qc/marginal_tp1_gate
+    produces:
+      output: ca-qc/marginal_medical_claim_tp1_gate
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca-qc/tp1_line_389_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_credit_rate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_credit_rate
+      rate: ca-qc/marginal_medical_claim_tp1_gate
+    produces:
+      output: ca-qc/marginal_medical_claim_credit_gated_rate
+  - name: core/record_total
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_schedule_k.schedule_k_spouse_premium_payable
+    produces:
+      output: ca-qc/marginal_medical_claim_spouse_premium_payable
+  - name: core/amount_by_band_rate
+    unit: core/percent
+    params:
+      table: ca/marginal_rate_gate
+    consumes:
+      base: ca-qc/marginal_medical_claim_spouse_premium_payable
+    produces:
+      output: ca-qc/marginal_medical_claim_spouse_premium_gate
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_spouse_premium_rate_on_income_before_choice
+      rate: ca-qc/marginal_medical_claim_spouse_premium_gate
+    produces:
+      output: ca-qc/marginal_medical_claim_spouse_premium_rate_on_income
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_spouse_premium_rate_on_income
+      rate: ca-qc/marginal_taxable_income_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_spouse_premium_rate_times_months_not_checked
+  - name: core/sum
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      parts:
+        - ca-qc/marginal_premium_rate_times_months_not_checked
+        - ca-qc/marginal_medical_claim_spouse_premium_rate_times_months_not_checked
+    produces:
+      output: ca-qc/marginal_medical_claim_premium_rate_times_months_not_checked
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_premium_rate_times_months_not_checked
+      rate: ca-qc/marginal_medical_claim_credit_gated_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_premium_credit_rate_times_months
+  - name: core/rate_figure
+    unit: core/percent
+    params:
+      rate: ca/medical_net_income_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_net_income_rate_figure
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_net_income_rate_figure
+      rate: ca-qc/marginal_taxable_income_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_line_39_rate
+  - name: core/multiply
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      multiplicand: ca-qc/marginal_medical_claim_line_39_rate
+      multiplier: ca-qc/marginal_premium_months_in_year
+    produces:
+      output: ca-qc/marginal_medical_claim_line_39_rate_times_months_in_year
+  - name: core/multiply_by_rate
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      base: ca-qc/marginal_medical_claim_line_39_rate_times_months_in_year
+      rate: ca-qc/marginal_medical_claim_credit_gated_rate
+    produces:
+      output: ca-qc/marginal_medical_claim_line_39_credit_rate_times_months
   - name: core/sum
     unit: core/percent
     params:
@@ -861,6 +994,16 @@ capabilities:
         - ca-qc/marginal_rate_before_premium_terms_times_months_in_year
         - ca-qc/marginal_premium_rate_times_months_not_checked
         - ca-qc/marginal_spouse_premium_rate_times_months_not_checked
+        - ca-qc/marginal_medical_claim_line_39_credit_rate_times_months
+    produces:
+      output: ca-qc/marginal_tax_rate_before_claim_rise_times_months_in_year
+  - name: core/subtract
+    unit: core/percent
+    params:
+      rounding: ca-qc/exact_rounding
+    consumes:
+      amount: ca-qc/marginal_tax_rate_before_claim_rise_times_months_in_year
+      less: ca-qc/marginal_medical_claim_premium_credit_rate_times_months
     produces:
       output: ca-qc/marginal_tax_rate_times_months_in_year
   - name: core/divide

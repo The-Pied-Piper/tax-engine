@@ -61,6 +61,35 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
     counted = f"ca-mb/mb479_{stem}_counted_line_{line}"
     before = f"ca-mb/mb479_{out}_before_exclusions_line_{line}"
 
+    after_bars = f"ca-mb/mb479_{stem}_after_bars_line_{line}"
+    second_step: dict[str, Any] = {
+        "name": "ca-mb/subtract_counts",
+        "title": title,
+        "reference": f"{line} box A",
+        "consumes": {
+            "count": after_assistance,
+            "less": f"ca-mb/mb479_{stem}_confined_line_{line}",
+        },
+        "blank": {"less": "0"},
+        "produces": {"output": counted},
+    }
+    box_a_steps = [second_step]
+    if line != "14":  # Only the partner with the higher net income claims lines 15 and 16.
+        del second_step["reference"]
+        second_step["title"] = f"{title} less those confined"
+        second_step["produces"] = {"output": after_bars}
+        box_a_steps.append(
+            {
+                "name": "core/multiply_counts",
+                "title": title,
+                "reference": f"{line} box A",
+                "consumes": {
+                    "counts": [after_bars, "ca-mb/mb479_higher_income_claim_family_tax_benefit"]
+                },
+                "produces": {"output": counted},
+            }
+        )
+
     assert _load(f"mb479_line_{line}.yaml") == {
         "form": FORM,
         "capabilities": [
@@ -74,17 +103,7 @@ def test_the_product_reads_box_a_less_the_dependants_the_guide_bars(line: str) -
                 "blank": {"less": "0"},
                 "produces": {"output": after_assistance},
             },
-            {
-                "name": "ca-mb/subtract_counts",
-                "title": title,
-                "reference": f"{line} box A",
-                "consumes": {
-                    "count": after_assistance,
-                    "less": f"ca-mb/mb479_{stem}_confined_line_{line}",
-                },
-                "blank": {"less": "0"},
-                "produces": {"output": counted},
-            },
+            *box_a_steps,
             {
                 "name": "core/times_count",
                 "title": "Credit before the non-qualifying conditions",

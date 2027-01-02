@@ -786,6 +786,51 @@ MB428_A_DEPENDENT_CHILDREN_NUMBER_LINE_9 = CountKind.declare(
 multiplied by $2,752": the count on MB479 line 16, taken from that form's export by
 `core/first_record_count`; 0 when left out."""
 
+MB428_A_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_net_income_line_9", non_negative=False
+)
+"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
+income rule of Schedule MB428-A line 9. Signed; not a line of the form."""
+
+MB428_A_SPOUSE_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_spouse_net_income_line_9", non_negative=False
+)
+"""Spouse's or common-law partner's net income from line 23600 of their return, the figure of
+Schedule 5 line 4 read for the higher net income rule of Schedule MB428-A line 9. Signed; blank
+where no figure is given. Not a line of the form."""
+
+MB428_A_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_spouse_or_common_law_partner_line_9", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer for the higher net
+income rule of Schedule MB428-A line 9: 1 or 0. Not a line of the form."""
+
+MB428_A_PARTNER_FIGURE_NEEDED_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_partner_figure_needed_line_9", non_negative=True
+)
+"""Whether the partner's net income is needed for Schedule MB428-A line 9: 1 when the filer had a
+spouse or common-law partner on December 31 and has dependent children, else 0. Not a line of the
+form."""
+
+MB428_A_COMPARED_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_compared_net_income_line_9", non_negative=False
+)
+"""Net income to compare with the filer's for Schedule MB428-A line 9: the partner's when it is
+needed, else the filer's own, which is never above itself. Signed; not a line of the form."""
+
+MB428_A_HIGHER_INCOME_CLAIM_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_higher_income_claim_line_9", non_negative=True
+)
+"""Whether the filer may claim Schedule MB428-A line 9, guide 5007-PC: "If you have a spouse or
+common-law partner, only the spouse or common-law partner with the higher net income can claim this
+amount": 0 when the partner's net income is above the filer's, else 1."""
+
+MB428_A_DEPENDENT_CHILDREN_COUNTED_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_dependent_children_counted_line_9", non_negative=True
+)
+"""Number of dependent children the filer can claim on Schedule MB428-A line 9: the number of
+dependent children times the higher net income claim."""
+
 MB428_A_DISABILITY_AMOUNT_CLAIM_LINE_7 = AmountKind.declare(
     CATALOG, "mb428_a_disability_amount_claim_line_7", non_negative=True
 )
@@ -821,7 +866,8 @@ MB428_A_DEPENDENT_CHILDREN_AMOUNT_LINE_9 = AmountKind.declare(
     CATALOG, "mb428_a_dependent_children_amount_line_9", non_negative=True
 )
 """Amount for dependent children, Schedule MB428-A line 9 "Number of dependent children Line 60760
-multiplied by $2,752 =": the printed claim times the number of dependent children."""
+multiplied by $2,752 =": the printed claim times the number of dependent children the filer can
+claim."""
 
 MB428_A_LINE_10 = AmountKind.declare(CATALOG, "mb428_a_line_10", non_negative=True)
 """Sum of lines 1 to 9, Schedule MB428-A line 10 "Line 10: Add lines 1 to 9.": the basic amount of
@@ -841,12 +887,86 @@ MB479_UCCB_RDSP_INCOME_LINE_4 = AmountKind.declare(
 income (line 12500 of the return)": the total of the two incomes, a caller input that is read as
 blank when left out, column 1 (you) only."""
 
+MB479_SPOUSE_DIED_COLUMN_2 = CountKind.declare(
+    CATALOG, "mb479_spouse_died_column_2", non_negative=True
+)
+"""Whether your spouse or common-law partner died in the year, 1 for yes and 0 for no: the filer's
+optional answer. Lines 1 to 5 of column 2 of MB479 are then not completed. Not a line of the
+form."""
+
+MB479_SPOUSE_DIED_COLUMN_2_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_died_column_2_checked", non_negative=True
+)
+"""The died answer with a blank read as 0, a count above 1 refused. Not a line of the form."""
+
+MB479_SEPARATE_RESIDENCES_MEDICAL_LINE_60890 = CountKind.declare(
+    CATALOG, "mb479_separate_residences_medical_line_60890", non_negative=True
+)
+"""Separate principal residences, MB479 line 60890 "If you and your spouse or common-law partner
+occupied separate principal residences for medical reasons at the end of the year, do not complete
+lines 1 to 5 of column 2": the filer's optional answer, 1 for yes and 0 for no. The address the line
+also asks for is not read."""
+
+MB479_SEPARATE_RESIDENCES_MEDICAL_LINE_60890_CHECKED = CountKind.declare(
+    CATALOG, "mb479_separate_residences_medical_line_60890_checked", non_negative=True
+)
+"""The line 60890 answer with a blank read as 0, a count above 1 refused. Not a line of the form."""
+
+MB479_COLUMN_2_COMPLETED_COUNT = CountKind.declare(
+    CATALOG, "mb479_column_2_completed_count", non_negative=True
+)
+"""Whether column 2 of MB479 lines 1 to 5 is completed: 0 when the filer had no spouse or common-law
+partner, the partner died in the year or line 60890 applies, else 1. Lines 1, 2 and 4 of column 2
+are multiplied by it. Not a line of the form."""
+
+MB479_SPOUSE_NET_INCOME_ENTERED_LINE_1 = AmountKind.declare(
+    CATALOG, "mb479_spouse_net_income_entered_line_1", non_negative=False
+)
+"""MB479 line 1, column 2: the partner's net income as typed (the figure Schedule 5 line 4 asks
+for), 0 when none is typed. Not a line of the form."""
+
+MB479_SPOUSE_NET_INCOME_LINE_1_COLUMN_2 = AmountKind.declare(
+    CATALOG, "mb479_spouse_net_income_line_1_column_2", non_negative=False
+)
+"""Net income, MB479 line 1 column 2 "Your spouse or common-law partner": the partner's net income
+from line 23600 of their return when column 2 is completed, else 0. It is signed because the form
+asks for a negative net income shown in brackets."""
+
+MB479_SPOUSE_UCCB_RDSP_REPAYMENTS_ENTERED = AmountKind.declare(
+    CATALOG, "mb479_spouse_uccb_rdsp_repayments_entered", non_negative=True
+)
+"""MB479 line 2, column 2: the partner's UCCB and RDSP income repayments as typed (the figure
+Schedule 6 line 9, column 2, asks), 0 when none is typed. Not a line of the form."""
+
+MB479_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_2_COLUMN_2 = AmountKind.declare(
+    CATALOG, "mb479_spouse_uccb_rdsp_repayments_line_2_column_2", non_negative=True
+)
+"""UCCB and RDSP repayments, MB479 line 2 column 2 "Your spouse or common-law partner": the typed
+figure when column 2 is completed, else 0."""
+
+MB479_SPOUSE_INCOME_WITH_REPAYMENTS_LINE_3_COLUMN_2 = AmountKind.declare(
+    CATALOG, "mb479_spouse_income_with_repayments_line_3_column_2", non_negative=False
+)
+"""MB479 line 3 column 2 "Line 1 plus line 2": the partner's net income plus the repayments, signed
+as line 1 is."""
+
+MB479_SPOUSE_UCCB_RDSP_INCOME_ENTERED = AmountKind.declare(
+    CATALOG, "mb479_spouse_uccb_rdsp_income_entered", non_negative=True
+)
+"""MB479 line 4, column 2: the partner's UCCB and RDSP income as typed (the figure Schedule 6 line
+11, column 2, asks), 0 when none is typed. Not a line of the form."""
+
+MB479_SPOUSE_UCCB_RDSP_INCOME_LINE_4_COLUMN_2 = AmountKind.declare(
+    CATALOG, "mb479_spouse_uccb_rdsp_income_line_4_column_2", non_negative=True
+)
+"""UCCB and RDSP income, MB479 line 4 column 2 "Your spouse or common-law partner": the typed figure
+when column 2 is completed, else 0."""
+
 MB479_FAMILY_INCOME_COLUMN_2_LINE_5 = AmountKind.declare(
     CATALOG, "mb479_family_income_column_2_line_5", non_negative=True
 )
-"""Family income of your spouse or common-law partner, MB479 line 5 "Line 3 minus line 4 (if
-negative, enter "0")": column 2 (your spouse or common-law partner), taken as one figure because the
-spouse's own lines 1 to 4 are not modelled, a caller input that is read as blank when left out."""
+"""Family income, MB479 line 5 column 2 "Your spouse or common-law partner": the partner's line 3
+less line 4, floored at 0 as the form prints."""
 
 MB479_FAMILY_INCOME_BEFORE_BENEFITS_LINE_3 = AmountKind.declare(
     CATALOG, "mb479_family_income_before_benefits_line_3", non_negative=False
@@ -1420,7 +1540,8 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
 )
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
 multiplied by $62 =": the number counted (the line's box A, the filer's count
-less the dependants the guide bars) times $62, rounded to the cent; line 17 adds it."""
+less the dependants the guide bars, 0 for the partner with the lower net income) times $62,
+rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
@@ -1446,7 +1567,8 @@ MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
 )
 """Dependent children credit, MB479 line 16 box B "Number of dependent children Line 60999
 multiplied by $26 =": the number counted (the line's box A, the filer's count
-less the dependants the guide bars) times $26, rounded to the cent; line 17 adds it."""
+less the dependants the guide bars, 0 for the partner with the lower net income) times $26,
+rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13 = CountKind.declare(
     CATALOG, "mb479_dependant_social_assistance_line_13", non_negative=True
@@ -1537,8 +1659,8 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DISABLED_DEPENDANTS_COUNTED_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_counted_line_15", non_negative=True
 )
-"""Number of disabled dependants counted, MB479 line 15 box A: the number after social assistance
-less those confined, the figure the line prints and box B multiplies."""
+"""Number of disabled dependants counted, MB479 line 15 box A: the number after the bars times the
+higher net income claim, the figure the line prints and box B multiplies."""
 
 MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_social_assistance_line_16", non_negative=True
@@ -1568,8 +1690,60 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DEPENDENT_CHILDREN_COUNTED_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_counted_line_16", non_negative=True
 )
-"""Number of dependent children counted, MB479 line 16 box A: the number after social assistance
-less those confined, the figure the line prints and box B multiplies."""
+"""Number of dependent children counted, MB479 line 16 box A: the number after the bars times the
+higher net income claim, the figure the line prints and box B multiplies."""
+
+MB479_DISABLED_DEPENDANTS_AFTER_BARS_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_after_bars_line_15", non_negative=True
+)
+"""Number of disabled dependants, MB479 line 15, after taking off those on social assistance and
+those confined. Not a printed line."""
+
+MB479_DEPENDENT_CHILDREN_AFTER_BARS_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_after_bars_line_16", non_negative=True
+)
+"""Number of dependent children, MB479 line 16, after taking off those on social assistance and
+those confined. Not a printed line."""
+
+MB479_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_net_income_family_tax_benefit", non_negative=True
+)
+"""The filer's net income from line 23600 of their return, 0 if negative, read for the higher net
+income rule of Form MB479 lines 15 and 16. Not a line of the form."""
+
+MB479_SPOUSE_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_spouse_net_income_family_tax_benefit", non_negative=False
+)
+"""Spouse's or common-law partner's net income from line 23600 of their return, the figure of
+Schedule 5 line 4 read for the higher net income rule of Form MB479 lines 15 and 16. Signed; blank
+where no figure is given. Not a line of the form."""
+
+MB479_SPOUSE_OR_COMMON_LAW_PARTNER_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_spouse_or_common_law_partner_family_tax_benefit", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer for the higher net
+income rule of Form MB479 lines 15 and 16: 1 or 0. Not a line of the form."""
+
+MB479_PARTNER_FIGURE_NEEDED_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_partner_figure_needed_family_tax_benefit", non_negative=True
+)
+"""Whether the partner's net income is needed for Form MB479 lines 15 and 16: 1 when the filer had a
+spouse or common-law partner on December 31 and counts a disabled dependant or a dependent child,
+else 0. Not a line of the form."""
+
+MB479_COMPARED_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_compared_net_income_family_tax_benefit", non_negative=False
+)
+"""Net income to compare with the filer's for Form MB479 lines 15 and 16: the partner's when it is
+needed, else the filer's own, which is never above itself. Signed; not a line of the form."""
+
+MB479_HIGHER_INCOME_CLAIM_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_higher_income_claim_family_tax_benefit", non_negative=True
+)
+"""Whether the filer may claim the credits of Form MB479 lines 15 and 16, guide 5007-PC: "You can
+claim this credit for a dependant if you are entitled to claim the family tax benefit for that
+dependant on your Schedule MB428-A": 0 when the partner's net income is above the filer's, else
+1."""
 
 MB479_TOTAL_CREDITS_LINE_17 = AmountKind.declare(
     CATALOG, "mb479_total_credits_line_17", non_negative=True
@@ -2031,8 +2205,8 @@ MB479_FAMILY_INCOME_LINE_6 = AmountKind.declare(
     CATALOG, "mb479_family_income_line_6", non_negative=True
 )
 """Family income, MB479 line 6: line 5 of column 1 (you) plus line 5 of column 2 (your spouse or
-common-law partner), the amount that later lines refer to as "Amount from line 6". Column 2 is taken
-as 0 when left out."""
+common-law partner), the amount that later lines refer to as "Amount from line 6". Column 2 is built
+from the partner's figures and is 0 when it is not completed."""
 
 MB479_REDUCTION_LINE_18 = AmountKind.declare(CATALOG, "mb479_reduction_line_18", non_negative=True)
 """Reduction, MB479 line 18: the amount from line 6 multiplied by 1%, the printed rate held in the

@@ -20,8 +20,8 @@ the gate, and core/times_count by the age 65 flag (blank read as 0).
 The real parts of lines 1 to 8 and 20 to 26 are loaded under a test-local header and form
 declaration. Line 6 is the salary less the enhanced CPP deduction (1% of the earnings above
 $3,500, to the cent), so the salary cases are hand-computed from that; the limit cases give line 6
-exactly through the spouse's column 2 of line 5, whose line 6 adds it to the 9,935.00 of a 10,000
-salary. The figures are hand-computed from the printed form, not a CRA example.
+exactly through the partner's net income (column 2 of line 5), which line 6 adds to the
+9,935.00 of a 10,000 salary. The figures are hand-computed from the printed form, not a CRA example.
 """
 
 from __future__ import annotations
@@ -46,8 +46,13 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
-from tax_engine.jurisdictions.ca_mb.catalog import MB479_FAMILY_INCOME_COLUMN_2_LINE_5
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import (
+    BIRTH_YEAR,
+    SPOUSE_NET_INCOME_LINE_4,
+)
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
@@ -97,7 +102,13 @@ REAL_PARTS = (
     "mb479_line_3.yaml",
     "mb479_line_4.yaml",
     "mb479_line_5.yaml",
-    "mb479_line_5_column_2_input.yaml",
+    "mb479_line_1_column_2.yaml",
+    "mb479_line_2_column_2.yaml",
+    "mb479_line_3_column_2.yaml",
+    "mb479_line_4_column_2.yaml",
+    "mb479_line_5_column_2.yaml",
+    "mb479_column_2_inputs.yaml",
+    "mb479_column_2_completed.yaml",
     "mb479_line_6.yaml",
     "mb479_line_8.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
@@ -110,16 +121,21 @@ REAL_PARTS = (
     # Line 52 read line 7's checked "not a resident" answer, so line 7 and its answers are real too.
     "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
+    "mb479_line_9_inputs.yaml",
+    "mb479_line_9.yaml",
     *LINE_PARTS,
 )
 FEDERAL_FORM_NAMES = (
     "schedule_8",
+    "schedule_5",
+    "schedule_6",
     "t1_employment_income",
     "t1_taxable_income",
     "t1_lines_copied_by_provinces",
 )
 EXPORTED = (
     "ca-mb/mb479_basic_credit_line_7",
+    "ca-mb/mb479_basic_credit_spouse_line_9",
     "ca-mb/mb479_homeowners_affordability_credit_line_28",
     "ca-mb/mb479_age_credit_line_8",
     BEFORE_MAXIMUM_44,
@@ -176,7 +192,7 @@ def _sheet(
     tmp_path: Path,
     birth_year: int | None = 1960,
     salary: str = "30000",
-    column_2: str | None = None,
+    partner: str | None = None,
     **given: str,
 ) -> Worksheet:
     """The worksheet of the form with a 365-day stay unless `days` is given."""
@@ -184,8 +200,9 @@ def _sheet(
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if birth_year is not None:
         artifacts.append(Artifact(BIRTH_YEAR, birth_year))
-    if column_2 is not None:
-        artifacts.append(Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D(column_2)))
+    if partner is not None:
+        artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1))
+        artifacts.append(Artifact(SPOUSE_NET_INCOME_LINE_4, D(partner)))
     identifiers = {"school": SCHOOL_TAXES, "days": DAYS}
     given = {"days": "365"} | given
     artifacts += [Artifact(kinds.kind(identifiers[key]), D(value)) for key, value in given.items()]
@@ -209,7 +226,7 @@ def _figures(sheet: Worksheet) -> tuple[str, ...]:
 
 
 @pytest.mark.parametrize(
-    ("salary", "column_2", "school", "expected"),
+    ("salary", "partner", "school", "expected"),
     [
         # Line 6 is 30,000 - 265.00 = 29,735.00, under the base amount: lines 47 and 49 are 0.
         # School taxes 3,000 less line 26 (1,500) is 1,500, claimed as the maximum 235.
@@ -225,16 +242,16 @@ def _figures(sheet: Worksheet) -> tuple[str, ...]:
     ],
 )
 def test_lines_44_to_52_at_the_forms_figures(
-    tmp_path: Path, salary: str, column_2: str | None, school: str, expected: tuple[str, ...]
+    tmp_path: Path, salary: str, partner: str | None, school: str, expected: tuple[str, ...]
 ) -> None:
-    sheet = _sheet(tmp_path, salary=salary, column_2=column_2, school=school)
+    sheet = _sheet(tmp_path, salary=salary, partner=partner, school=school)
 
     assert _figures(sheet) == expected
 
 
 def test_the_income_gate_is_1_under_the_limit_and_0_at_the_limit(tmp_path: Path) -> None:
-    under = _sheet(tmp_path / "under", salary="10000", column_2="53564", school="3000")
-    at_limit = _sheet(tmp_path / "at", salary="10000", column_2="53565", school="3000")
+    under = _sheet(tmp_path / "under", salary="10000", partner="53564", school="3000")
+    at_limit = _sheet(tmp_path / "at", salary="10000", partner="53565", school="3000")
 
     assert _value(under, GATE) == D(1)
     assert _value(at_limit, GATE) == D(0)
