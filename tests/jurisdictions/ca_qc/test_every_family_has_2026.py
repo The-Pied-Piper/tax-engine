@@ -56,6 +56,7 @@ CARRIED_FORWARD_FAMILIES = [
     "solidarity_housing_single_amount",
     "solidarity_living_alone_amount",
     "solidarity_living_alone_or_with_spouse_maximum",
+    "solidarity_lived_with_spouse_conditions",
     "solidarity_occupants_conditions",
     "solidarity_qst_base_amount",
     "solidarity_qst_spouse_amount",
