@@ -3,8 +3,9 @@
 Source: Quebec Ministry of Finance, fiche 110201, Table C.9 (a web page, so the figures are a listed
 check): Schedule D (TP-1.D.D-V, 2025-12) line 40: "On December 31, 2025, were you living with your
 spouse?" The engine reads the form's own question, the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0, a blank read as 0), checked by
-`ca/yes_or_no_count`, then counted only when the filer had a spouse on December 31 (the T1 answer,
+`ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0), checked by
+`ca/yes_or_no_count`, a blank read as 1, then counted only when the filer had a spouse on
+December 31 (the T1 answer,
 `core/multiply_counts`), so line 40 typed without a spouse is ignored. The expected figures are
 hand-computed from the printed figures, not an official example."""
 
@@ -35,6 +36,8 @@ IDENTIFIER = "ca-qc/solidarity_spouse"
         # Line 40 typed without a spouse is ignored.
         ({"spouse": 1, "had_spouse": 0}, "0"),
         ({"spouse": 0, "had_spouse": 1}, "0"),
+        # Line 40 left blank with a spouse reads as yes.
+        ({"had_spouse": 1}, "1"),
     ],
 )
 def test_the_spouse_answer_is_checked(
@@ -59,7 +62,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
     assert steps["ca-qc/solidarity_lived_with_spouse_checked_line_40"] == {
         "name": "ca/yes_or_no_count",
         "consumes": {"count": "ca-qc/solidarity_lived_with_spouse_line_40"},
-        "blank": {"count": "0"},
+        "blank": {"count": "pass_on"},
         "produces": {"output": "ca-qc/solidarity_lived_with_spouse_checked_line_40"},
     }
     assert steps[IDENTIFIER] == {
@@ -70,6 +73,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
                 "ca-qc/solidarity_family_income_spouse",
             ]
         },
+        "blank": {"ca-qc/solidarity_lived_with_spouse_checked_line_40": "1"},
         "produces": {"output": IDENTIFIER},
     }
 

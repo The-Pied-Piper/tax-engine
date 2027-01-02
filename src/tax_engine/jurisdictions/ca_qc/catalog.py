@@ -5064,7 +5064,8 @@ SOLIDARITY_LIVED_WITH_SPOUSE_LINE_40 = CountKind.declare(
     CATALOG, "solidarity_lived_with_spouse_line_40", non_negative=True
 )
 """Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
-spouse?": 1 for yes, 0 for no, read as 0 when the caller gives no answer.
+spouse?": 1 for yes, 0 for no. Left blank, a filer who had a spouse on December 31 is read as having
+lived with them (`ca-qc/solidarity_spouse`).
 
 Not triggered: a spouse's own tenancy or ownership (Part B, lines 44 to 52) has no answer of its
 own, the tenant or owner answer covers either spouse."""
@@ -5158,13 +5159,13 @@ SOLIDARITY_LIVED_WITH_SPOUSE_CHECKED_LINE_40 = CountKind.declare(
 )
 """Solidarity tax credit answer, Schedule D line 40 "On December 31, 2025, were you living with your
 spouse?", checked: the answer, 1 or 0, produced by `ca/yes_or_no_count` from the optional input
-`ca-qc/solidarity_lived_with_spouse_line_40`, a blank read as 0, refused above 1."""
+`ca-qc/solidarity_lived_with_spouse_line_40`, refused above 1; a blank passes on."""
 
 SOLIDARITY_SPOUSE = CountKind.declare(CATALOG, "solidarity_spouse", non_negative=True)
 """Solidarity tax credit, Schedule D line 40 "On December 31, 2025, were you living with your
 spouse?": the checked answer times the filer having had a spouse on December 31
 (`ca-qc/solidarity_family_income_spouse`), 1 or 0, so an answer of yes without a spouse is
-ignored."""
+ignored. A blank answer reads as 1 here, so a filer with a spouse counts unless they answered no."""
 
 SOLIDARITY_LIVED_ALONE_CLAIMED_LINE_12 = CountKind.declare(
     CATALOG, "solidarity_lived_alone_claimed_line_12", non_negative=True

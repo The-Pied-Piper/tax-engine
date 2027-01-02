@@ -6,7 +6,8 @@
 # the child supplements, 158 per child and 79 per child in shared custody), added. A partner adds
 # the spouse amount (363) to the QST component, read from Schedule D line 40 "On December 31,
 # 2025, were you living with your spouse?" (its own optional answer, checked by
-# `ca/yes_or_no_count`); the couple alone, one or two owners or tenants, takes the couple amount,
+# `ca/yes_or_no_count`; left blank, a filer with a spouse on December 31 lived with them, so only an
+# answer of no removes the amounts); the couple alone, one or two owners or tenants, takes the couple amount,
 # a larger number shares the multiple amount twice (906 x 2), the quotient rounded once. The child
 # supplements belong to the housing component, so they are zero when it is not received. The
 # figures are a listed check: the fiche is a web page. The answers are read from
@@ -41,7 +42,7 @@ capabilities:
     consumes:
       count: ca-qc/solidarity_lived_with_spouse_line_40
     blank:
-      count: "0"
+      count: pass_on
     produces:
       output: ca-qc/solidarity_lived_with_spouse_checked_line_40
   - name: core/multiply_counts
@@ -49,6 +50,8 @@ capabilities:
       counts:
         - ca-qc/solidarity_lived_with_spouse_checked_line_40
         - ca-qc/solidarity_family_income_spouse
+    blank:
+      ca-qc/solidarity_lived_with_spouse_checked_line_40: "1"
     produces:
       output: ca-qc/solidarity_spouse
   - name: core/count_at_most_figure_with_others
