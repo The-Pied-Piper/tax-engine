@@ -18,20 +18,29 @@ PATH = (
     Path(ca_qc_package.__file__).parent / "parameters" / "schedule_k_line_41_amount" / "2026.yaml"
 )
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when Revenu Quebec publishes it."
+    "# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information "
+    "2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47, not printed "
+    "on a 2026 form; to be confirmed against the 2026 form text when Revenu Quebec "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is"
-    " not yet published."
+    "# Derivation: the 2025 printed figure 19890 is replaced by 20360, the printed 20,360 "
+    "for 1 adult, no child. Table 1 prints the 2026 exemptions: 1 adult no child 20,360; "
+    "1 adult 1 child 33,010; 1 adult 2 or more children 37,315; 2 adults no child 33,010; "
+    "2 adults 1 child 37,315; 2 adults 2 or more children 41,295. The 2026 form is not "
+    "yet published."
 )
 EXPECTED: dict[str, Any] = {
     "family": "ca-qc/schedule_k_line_41_amount",
     "tax_year": 2026,
     "kind": "credit",
-    "sources": ["Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A"],
+    "sources": [
+        "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A",
+        "Ministere des Finances du Quebec, Bulletin d'information 2026-9 "
+        "(10 December 2026), section 1.3.2, Table 1 and notes 46 and 47",
+    ],
     "rounding": {"increment": "0.01", "mode": "half_up"},
-    "amount": "19890",
+    "amount": "20360",
 }
 
 

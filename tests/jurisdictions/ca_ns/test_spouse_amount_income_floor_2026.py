@@ -1,6 +1,6 @@
 """The 2026 `ca-ns/spouse_amount_income_floor` dataset, Form NS428 (5003-c-25e.txt), Line 12 "$874",
-carried forward: claimed whole (the `credit` kind). Rounds half-up to the cent, the project's
-choice, as the form states no rounding rule. Provisional.
+indexed under s.22A of the Act to 888: claimed whole (the `credit` kind). Rounds half-up to the
+cent, the project's choice, as the form states no rounding rule. Provisional.
 """
 
 from __future__ import annotations
@@ -22,14 +22,17 @@ SOURCE = YamlParameterSource(
     nova_scotia_parameter_parsers(),
 )
 FAMILY = "ca-ns/spouse_amount_income_floor"
-SOURCES = ("https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt",)
+SOURCES = (
+    "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf",
+    "https://www.novascotia.ca/personal-income-tax-rates-and-indexation",
+)
 YEAR = 2026
 
 
-def test_2026_spouse_amount_income_floor_is_874() -> None:
+def test_2026_spouse_amount_income_floor_is_888() -> None:
     data = SOURCE.get(FAMILY, YEAR, CREDIT)
 
-    assert data.values == Credit(amount=D("874"))
+    assert data.values == Credit(amount=D("888"))
 
 
 def test_2026_spouse_amount_income_floor_rounds_half_up_to_the_cent() -> None:

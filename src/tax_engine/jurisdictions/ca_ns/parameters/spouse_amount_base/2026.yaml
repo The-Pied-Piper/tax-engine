@@ -1,11 +1,11 @@
-# Provisional: derived from the Nova Scotia Finance and Treasury Board notice "Personal Income Tax Indexation Update" (fetched 2026-12-09) and the 2025 form text; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: the 2025 line 11 base amount (12,618.00) is the 2025 line 13 maximum (11,744) plus the 2025 line 12 floor (874). The notice prints the 2026 spouse amount, 11,932, and no 2026 floor; the floor is carried forward unchanged (874), so the 2026 base is 11,932 plus 874.
+# Provisional: indexed under the Nova Scotia Income Tax Act s.22A from the amount printed in s.10C(1); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: s.10C(1) prints B = $12,618. Section 22A(2) indexes it each year from the prior year's unrounded amount by the consumer price index amount (1.6% for 2026, OIC 2025-274, per the Nova Scotia page), rounded to the nearest dollar, half up (s.22A(3)): 12,618 x 1.016 = 12,819.888 gives 12820. The published 2026 maximum 11,932 is this base less the indexed floor.
 # Nova Scotia spouse or common-law partner amount, base, 2026 (Form NS428 line 11): claimed whole: the credit kind. Rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-ns/spouse_amount_base
 tax_year: 2026
 kind: credit
 sources:
-  - https://notices.novascotia.ca/files/ftb-taxation/ftb-tn-personal-income-tax-indexation-update-2025-12-31.pdf
-  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.txt
+  - https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf
+  - https://www.novascotia.ca/personal-income-tax-rates-and-indexation
 rounding: {increment: "0.01", mode: half_up}
-amount: "12806.00"
+amount: "12820"
