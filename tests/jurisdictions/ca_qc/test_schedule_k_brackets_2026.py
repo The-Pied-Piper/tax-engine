@@ -16,22 +16,31 @@ import tax_engine.jurisdictions.ca_qc as ca_qc_package
 FAMILY = "ca-qc/schedule_k_brackets"
 PATH = Path(ca_qc_package.__file__).parent / "parameters" / "schedule_k_brackets" / "2026.yaml"
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when Revenu Quebec publishes it."
+    "# Provisional: taken from Ministere des Finances du Quebec, Bulletin d'information "
+    "2026-9 (10 December 2026), section 1.3.2, Table 1 and notes 46 and 47, not printed "
+    "on a 2026 form; to be confirmed against the 2026 form text when Revenu Quebec "
+    "publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: carried forward unchanged from the 2025 file; the 2026 form is"
-    " not yet published."
+    "# Derivation: the two contribution rates are the 2026 rates of the bulletin for a "
+    "single person (8.07% on the first $5,000, note 46, and 12.11% above, note 47); line "
+    "82 for column B is the first rate on $5,000 (0.0807 x 5,000 = 403.50), the same "
+    "relation the 2025 form prints (0.0784 x 5,000 = 392.00), because the 2026 form is "
+    "not yet published."
 )
 EXPECTED: dict[str, Any] = {
     "family": "ca-qc/schedule_k_brackets",
     "tax_year": 2026,
     "kind": "brackets",
-    "sources": ["Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C"],
+    "sources": [
+        "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part C",
+        "Ministere des Finances du Quebec, Bulletin d'information 2026-9 "
+        "(10 December 2026), section 1.3.2, Table 1 and notes 46 and 47",
+    ],
     "rounding": "none",
     "brackets": [
-        {"from": "0.00", "rate": "0.0784", "tax_at_start": "0.00"},
-        {"from": "5000.00", "rate": "0.1176", "tax_at_start": "392.00"},
+        {"from": "0.00", "rate": "0.0807", "tax_at_start": "0.00"},
+        {"from": "5000.00", "rate": "0.1211", "tax_at_start": "403.50"},
     ],
 }
 
