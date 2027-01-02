@@ -6038,6 +6038,105 @@ line 98) on a further dollar of salary, times the spouse's months not checked: t
 rate on the premium income times the part of a salary dollar left in the net income, times the
 months not checked. An exact product, not printed on any form."""
 
+MARGINAL_MEDICAL_CLAIM_LINE_40 = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_line_40", non_negative=True
+)
+"""Schedule B line 40, totalled into the return summary's own artifact."""
+
+MARGINAL_MEDICAL_CLAIM_GATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_gate", non_negative=True
+)
+"""Medical claim gate: 0 where Schedule B line 40 is 0.00 and 1 where it is at least one cent, from
+the `ca/marginal_rate_gate` dataset. A plain figure, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_TP1_GATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_tp1_gate", non_negative=True
+)
+"""1 while Schedule B line 40 and the TP-1 line 432 tax are both above 0, else 0. An exact product,
+not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_CREDIT_RATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_credit_rate", non_negative=True
+)
+"""TP-1 line 389 "20%", the `ca-qc/tp1_line_389_rate` dataset as it is: the rate at which the line
+381 claim is a credit. A rate, with the cent rounding of the printed box left off."""
+
+MARGINAL_MEDICAL_CLAIM_CREDIT_GATED_RATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_credit_gated_rate", non_negative=True
+)
+"""The line 389 rate, counted only while Schedule B line 40 and the line 432 tax are above 0. An
+exact product, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_PAYABLE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_spouse_premium_payable", non_negative=True
+)
+"""The spouse's premium payable, counted in Schedule B line 36, totalled into the return summary's
+own artifact."""
+
+MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_GATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_spouse_premium_gate", non_negative=True
+)
+"""1 where the spouse's premium payable is above 0, and 0 where it is 0.00 (no spouse on December
+31 among the cases), from the `ca/marginal_rate_gate` dataset. A plain figure, not printed on any
+form."""
+
+MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_spouse_premium_rate_on_income", non_negative=True
+)
+"""Spouse's premium rate on a further dollar of premium income as Schedule B line 36 counts it,
+whether or not the filer pays it, times the spouse's months not checked. An exact product, not
+printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_RATE_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG,
+    "marginal_medical_claim_spouse_premium_rate_times_months_not_checked",
+    non_negative=True,
+)
+"""Spouse's premium in Schedule B line 36 on a further dollar of salary, times the spouse's months
+not checked. An exact product, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_PREMIUM_RATE_TIMES_MONTHS_NOT_CHECKED = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_premium_rate_times_months_not_checked", non_negative=True
+)
+"""The filer's and the spouse's premiums on a further dollar of salary, each times its months not
+checked: twelve times the rise of Schedule B line 36. An exact sum, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_PREMIUM_CREDIT_RATE_TIMES_MONTHS = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_premium_credit_rate_times_months", non_negative=True
+)
+"""The credit on the rise of line 36 with the premiums, times the months of the year; it lowers the
+marginal rate. An exact product, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_NET_INCOME_RATE_FIGURE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_net_income_rate_figure", non_negative=True
+)
+"""Schedule B line 39 "3%", the `ca/medical_net_income_rate` dataset as it is: the fall of the claim
+per dollar of line 275. A rate, with the cent rounding of the printed box left off."""
+
+MARGINAL_MEDICAL_CLAIM_LINE_39_RATE = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_line_39_rate", non_negative=True
+)
+"""Schedule B line 39 on a further dollar of salary: 3% of the part of the dollar left in line 275.
+An exact product, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_LINE_39_RATE_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_line_39_rate_times_months_in_year", non_negative=True
+)
+"""The rise of line 39 on a further dollar of salary times the 12 months of the year. An exact
+product, not printed on any form."""
+
+MARGINAL_MEDICAL_CLAIM_LINE_39_CREDIT_RATE_TIMES_MONTHS = AmountKind.declare(
+    CATALOG, "marginal_medical_claim_line_39_credit_rate_times_months", non_negative=True
+)
+"""The credit lost as line 39 rises, times the months of the year; it raises the marginal rate. An
+exact product, not printed on any form."""
+
+MARGINAL_TAX_RATE_BEFORE_CLAIM_RISE_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
+    CATALOG, "marginal_tax_rate_before_claim_rise_times_months_in_year", non_negative=True
+)
+"""The marginal tax rate times the 12 months of the year before the credit on the rise of the
+medical claim is taken off. An exact sum, not printed on any form."""
+
 MARGINAL_CONTRIBUTION_RATE = AmountKind.declare(
     CATALOG, "marginal_contribution_rate", non_negative=True
 )
@@ -6048,7 +6147,8 @@ MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negativ
 """Marginal tax rate on the take-home basis: the change in the 5005-R line 43500 income tax, the
 TP-1 line 450 income tax and contributions, the QPP (Schedule 8 lines 25, 12 and 22), the EI (T2204
 line 16) and the QPIP premium (line 91) per further dollar of salary, the sum of the federal,
-Quebec, drug insurance premium and contribution rates, on the return summary, rounded once.
+Quebec, drug insurance premium, medical expense claim and contribution rates, on the return
+summary, rounded once.
 Calculated from the forms' rates, not printed on any form."""
 
 MARGINAL_PREMIUM_RATE_ON_INCOME_BEFORE_MAXIMUM = AmountKind.declare(
@@ -6099,7 +6199,8 @@ MARGINAL_TAX_RATE_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
     CATALOG, "marginal_tax_rate_times_months_in_year", non_negative=True
 )
 """The marginal tax rate times the 12 months of the year, before the one division by 12 that rounds
-it. An exact sum, not printed on any form."""
+it. An exact difference (the credit on the rise of the medical claim is taken off), not printed on
+any form."""
 
 MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_before_maximum", non_negative=True
