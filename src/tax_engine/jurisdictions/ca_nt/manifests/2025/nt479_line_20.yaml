@@ -12,7 +12,7 @@
 #    supplement; not a line of the form).
 # 3. ca/yes_or_no_count: the optional answer that the spouse or common-law partner claimed the
 #    supplement (`ca-nt/nt479_spouse_claimed_supplement`), a blank read as 0 and a count above 1
-#    refused, as line 15 is (not a line of the form).
+#    refused (not a line of the form).
 # 4. ca/count_by_conditions: 0 when either condition applies (under 18; the spouse or common-law
 #    partner claimed it), else 1, from the `ca-nt/nt479_line_20_conditions` dataset (not a line of
 #    the form). A blank flag is read as 1.

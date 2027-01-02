@@ -1,22 +1,36 @@
 # Form NT479 (2025, CRA 5012-TC) line 18. Line 18: "Line 18 and line 62480: If you had a spouse or
 # common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479. If
-# not, enter "0"." The amount entered (`nt479_line_18_input.yaml`, a blank read as 0) is the line
-# only when the line 15 answer says there was a spouse or common-law partner: core/times_count
-# multiplies it by the checked line 15 answer (1 or 0), so an amount given with the line 15 answer
-# blank or 0 is line 18 = 0.00 ("If not, enter 0").
+# not, enter "0"."
+# 1. core/times_count: the typed figure (`nt479_line_18_input.yaml`) times the partner answer (1 or
+#    0), so a figure typed with no partner is 0.00 ("If not, enter 0"). A blank is passed on. Not a
+#    line of the form.
+# 2. ca/given_or_maximum: line 18. Blank takes the figure worked out from the partner's net income
+#    (nt479_line_18_partner_basic_credit.yaml, 0.00 with no partner); a typed figure is used when it
+#    is at most that figure and refused above it, since the partner's adjusted net income cannot
+#    exceed their net income and the credit rises with it.
 form:
   name: ca-nt/nt479
 capabilities:
   - name: core/times_count
-    title: "Basic credit for self from the spouse's Form NT479"
-    reference: "18"
+    title: "Basic credit for self entered for your spouse or common-law partner"
     unit: ca/cad
     params:
       rounding: ca-nt/cent_rounding
     consumes:
       amount: ca-nt/nt479_spouse_basic_credit_entered
-      count: ca-nt/nt479_spouse_or_common_law_partner_checked_line_15
+      count: ca-nt/nt479_spouse_or_common_law_partner
     blank:
-      amount: "0"
+      amount: pass_on
+    produces:
+      output: ca-nt/nt479_spouse_basic_credit_entered_if_spouse
+  - name: ca/given_or_maximum
+    title: "Basic credit for self from the spouse's Form NT479"
+    reference: "18"
+    unit: ca/cad
+    consumes:
+      given: ca-nt/nt479_spouse_basic_credit_entered_if_spouse
+      maximum: ca-nt/nt479_partner_basic_credit
+    blank:
+      given: compute
     produces:
       output: ca-nt/nt479_spouse_basic_credit_line_18

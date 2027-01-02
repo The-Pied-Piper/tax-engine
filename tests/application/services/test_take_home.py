@@ -726,6 +726,33 @@ def test_an_under_19_filer_with_a_spouse_or_a_child_is_paid_the_canada_workers_b
     assert paid({BIRTH: 2007, **given}) == paid(given)
 
 
+# NT479 line 21, the cost of living tax credit with the family supplement, is T1 line 47900.
+@pytest.mark.parametrize(
+    ("salary", "partner_net_income", "credit"),
+    [("10000", "0", "700.00"), ("30000", "5000", "570.00"), ("10000", "50000", "258.31")],
+)
+def test_the_northwest_territories_credit_follows_the_partner_answer_and_net_income(
+    service: TakeHomeService, salary: str, partner_net_income: str, credit: str
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-NT"),
+        2025,
+        Decimal(salary),
+        inputs={
+            "ca/spouse_or_common_law_partner_on_december_31": 1,
+            "ca/spouse_net_income_line_4": Decimal(partner_net_income),
+        },
+    )
+    (got,) = (b for b in service.compute(request).return_benefits if b.reference == "47900")
+    assert str(got.amount) == credit
+
+
+def test_northwest_territories_asks_for_the_partner_once(service: TakeHomeService) -> None:
+    listed = _inputs_of(service, "NT")
+    assert "ca/spouse_or_common_law_partner_on_december_31" in listed
+    assert "ca-nt/nt479_spouse_or_common_law_partner_line_15" not in listed
+
+
 @pytest.mark.parametrize("code", ["ON", "QC"])
 def test_the_rrsp_and_fhsa_questions_are_listed_as_optional_inputs_with_the_form_titles(
     service: TakeHomeService, code: str

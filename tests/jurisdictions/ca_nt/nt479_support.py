@@ -2,10 +2,10 @@
 parts over a test-local form declaration, the figures the form prints and its arithmetic in
 Decimal.
 
-Each test composes the real Schedule 8, T1 and NT479 line parts and types in the salary and, where
-a test needs them, the optional T1 lines 24400, 25000 and 25600, the year of birth, the line 15
-answer and the line 18 amount. The form declaration is made up here, exporting the lines read,
-unless a test passes the real `nt479.yaml`.
+Each test composes the real Schedule 5, Schedule 8, T1 and NT479 line parts and types in the salary
+and, where a test needs them, the optional T1 lines 24400, 25000 and 25600, the year of birth, the
+spouse or common-law partner answer, the partner's net income and the line 18 amount. The form
+declaration is made up here, exporting the lines read, unless a test passes the real `nt479.yaml`.
 
 Form text (Form NT479, CRA 5012-TC, 2025, 5012-tc-25e.txt): "Line 1: Amount from line 23600 of
 your return", "Line 2: Enter the total of amounts claimed on line 24400 and line 25000 of your
@@ -79,11 +79,11 @@ LINE_11 = "ca-nt/nt479_bracket_credit_at_start_line_11"
 LINE_12 = "ca-nt/nt479_credit_line_12"
 LINE_13 = "ca-nt/nt479_basic_credit_line_13"
 LINE_14 = "ca-nt/nt479_basic_supplement_for_self_line_14"
-LINE_15_INPUT = "ca-nt/nt479_spouse_or_common_law_partner_line_15"
 LINE_15 = "ca-nt/nt479_supplement_for_spouse_line_15"
 LINE_16 = "ca-nt/nt479_supplement_line_16"
 LINE_18_INPUT = "ca-nt/nt479_spouse_basic_credit_entered"
 LINE_18 = "ca-nt/nt479_spouse_basic_credit_line_18"
+PARTNER_BASIC_CREDIT = "ca-nt/nt479_partner_basic_credit"
 LINE_19 = "ca-nt/nt479_basic_credits_line_19"
 LINE_20_INPUT = "ca-nt/nt479_spouse_claimed_supplement"
 LINE_20_CONDITIONS = "ca-nt/nt479_line_20_conditions"
@@ -120,6 +120,12 @@ COLUMNS = [
 ]
 MAXIMUM_CREDIT = D("942")
 SUPPLEMENT = D("350")
+PARTNER = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER_CHECKED = (
+    "ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked"
+)
+PARTNER_NET_INCOME = "ca/spouse_net_income_line_4"
+PARTNER_NET_INCOME_RECORDS = "ca/schedule_5.spouse_net_income_line_4_if_spouse"
 T1_LINE_24400 = "ca/t1_line_24400"
 T1_LINE_25000 = "ca/t1_line_25000"
 T1_LINE_25600 = "ca/t1_line_25600"
@@ -169,11 +175,17 @@ def column(line_5: Decimal) -> tuple[Decimal, Decimal, Decimal]:
     return chosen
 
 
+def basic_credit(line_5: Decimal) -> Decimal:
+    """Lines 7 to 13 for a line 5, by the form's arithmetic."""
+    lower, rate, line_11 = column(line_5)
+    return min(cent(max(line_5 - lower, ZERO) * rate) + line_11, MAXIMUM_CREDIT)
+
+
 def derived(
     salary: Decimal,
     *,
     spouse: bool = False,
-    line_18: Decimal = ZERO,
+    partner_net_income: Decimal = ZERO,
     aged_18_or_older: bool = True,
     spouse_claimed: bool = False,
 ) -> dict[str, Decimal]:
@@ -186,7 +198,7 @@ def derived(
     line_13 = min(line_12, MAXIMUM_CREDIT)
     line_15 = SUPPLEMENT if spouse else D(0)
     line_16 = SUPPLEMENT + line_15
-    line_18 = line_18 if spouse else D(0)
+    line_18 = basic_credit(max(partner_net_income, ZERO)) if spouse else D(0)
     line_19 = line_13 + line_18
     line_20 = max(line_16 - line_19, D(0)) if aged_18_or_older and not spouse_claimed else D(0)
     return {
@@ -237,7 +249,7 @@ def _form(exports: tuple[str, ...]) -> str:
 
 
 def _part_files(include_form: bool, federal: tuple[str, ...]) -> Iterator[Path]:
-    yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_8")
     for name in (*T1_PARTS, *federal):
         yield next(FEDERAL_FORMS.rglob(name))
     if include_form:
@@ -284,7 +296,8 @@ def worksheets(
     t1_25000: str | None = None,
     t1_25600: str | None = None,
     birth_year: int | None = None,
-    line_15: int | None = None,
+    spouse: int | None = None,
+    partner_net_income: str | None = None,
     line_18: str | None = None,
     spouse_claimed: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
@@ -303,8 +316,10 @@ def worksheets(
             given.append(Artifact(kinds.kind(identifier), D(value)))
     if birth_year is not None:
         given.append(Artifact(BIRTH_YEAR, birth_year))
-    if line_15 is not None:
-        given.append(Artifact(kinds.kind(LINE_15_INPUT), line_15))
+    if spouse is not None:
+        given.append(Artifact(kinds.kind(PARTNER), spouse))
+    if partner_net_income is not None:
+        given.append(Artifact(kinds.kind(PARTNER_NET_INCOME), D(partner_net_income)))
     if line_18 is not None:
         given.append(Artifact(kinds.kind(LINE_18_INPUT), D(line_18)))
     if spouse_claimed is not None:
@@ -322,7 +337,8 @@ def sheet(
     t1_25000: str | None = None,
     t1_25600: str | None = None,
     birth_year: int | None = None,
-    line_15: int | None = None,
+    spouse: int | None = None,
+    partner_net_income: str | None = None,
     line_18: str | None = None,
     spouse_claimed: int | None = None,
 ) -> Worksheet:
@@ -333,7 +349,8 @@ def sheet(
         t1_25000=t1_25000,
         t1_25600=t1_25600,
         birth_year=birth_year,
-        line_15=line_15,
+        spouse=spouse,
+        partner_net_income=partner_net_income,
         line_18=line_18,
         spouse_claimed=spouse_claimed,
     )[FORM_NAME]

@@ -3507,7 +3507,7 @@
    },
    {
     "form": "ca-nt/nt479",
-    "lines": 37
+    "lines": 46
    },
    {
     "form": "ca/schedule_9_allowable_donations",
@@ -3546,7 +3546,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "3d3f11e02b92215a776ebec6a8594c5b2d56bcb9951281d4bc1d37090a6688f9"
+  "trace_sha256": "8f08d70d14dec11d86c4b817b9b7980e57e3d9dd7b96c17f7fd0fa1436f13c2e"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3753,7 +3753,7 @@
    },
    {
     "form": "ca-nt/nt479",
-    "lines": 37
+    "lines": 46
    },
    {
     "form": "ca/schedule_9_allowable_donations",
@@ -3792,7 +3792,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "5380b66528f694cb26198b5929c8d922be1514ad03fe7e99e46bede83dae8092"
+  "trace_sha256": "9f154f1b0e3be016a30a35e5fa4fd413f8cde7ff13a5ef7ce429a48e083c2ba4"
  },
  {
   "jurisdiction": "CA-NT",
