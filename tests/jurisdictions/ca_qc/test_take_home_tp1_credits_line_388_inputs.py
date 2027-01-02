@@ -1,5 +1,6 @@
-"""TP-1 (2025) lines 378, 381 and 385: the lines that line 388 adds ("Add lines 378 through
-385."). Each is an optional input a salary-only caller does not give; line 388 reads a blank as 0.
+"""TP-1 (2025) lines 378 and 385: the two of the lines that line 388 adds ("Add lines 378 through
+385.") that are optional inputs a salary-only caller does not give; line 388 reads a blank as 0.
+Line 381 is no longer an input: it copies Schedule B Part C line 40 (`tp1_credits_line_381.yaml`).
 
 The real part is loaded under a test-local header and form declaration over the Quebec package list
 of `support.py`."""
@@ -18,11 +19,10 @@ from tests.kinds import non_negative
 from tests.manifest_support import input_named, inputs_of
 
 PART = "tp1_credits_line_388_inputs.yaml"
-LINES = ("378", "381", "385")
+LINES = ("378", "385")
 NAMES = {line: f"ca-qc/tp1_line_{line}" for line in LINES}
 BASES = {
     "378": "Expenses for medical services not available in your area",
-    "381": "Medical expenses",
     "385": "Interest paid on a student loan",
 }
 HEADER = """\
@@ -47,7 +47,7 @@ def _manifest(take_home_service: TakeHomeService, tmp_path: Path) -> Manifest:
     )
 
 
-def test_the_part_declares_exactly_the_printed_lines(
+def test_the_part_declares_exactly_the_printed_input_lines_and_not_line_381(
     take_home_service: TakeHomeService, tmp_path: Path
 ) -> None:
     inputs = inputs_of(_manifest(take_home_service, tmp_path))

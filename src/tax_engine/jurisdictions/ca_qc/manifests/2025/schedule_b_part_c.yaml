@@ -1,0 +1,10 @@
+# Schedule B (TP-1.D.B-V, 2025-12) Part C, "Medical expenses": lines 36, 37, 39 and 40, a split form
+# (as `tp1_credits_lines_350_to_361.yaml` is) whose lines live in the `schedule_b_part_c_line_*.yaml`
+# parts. The form exports line 40, "Carry this amount to line 381 of your return", for TP-1 line 381.
+form:
+  name: ca-qc/schedule_b_part_c
+  title: "Schedule B: Tax Relief Measures"
+  required: true
+  exports:
+    - ca-qc/schedule_b_line_40
+capabilities: []
