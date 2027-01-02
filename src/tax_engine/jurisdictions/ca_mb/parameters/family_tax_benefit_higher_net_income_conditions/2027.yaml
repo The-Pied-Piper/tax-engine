@@ -13,6 +13,7 @@ tax_year: 2027
 kind: conditions
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+  - https://web2.gov.mb.ca/laws/statutes/ccsm/i010.php?lang=en
 rounding: none
 count_when_any_applies: "0"
 conditions:

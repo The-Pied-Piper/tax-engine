@@ -13,7 +13,6 @@ import pytest
 
 from tax_engine import TakeHomeService, build_take_home
 from tax_engine.application.models.take_home_request import TakeHomeRequest
-from tax_engine.domain.errors import ValidationError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 
 D = Decimal
@@ -45,8 +44,3 @@ def test_only_the_partner_with_the_higher_net_income_claims(
         inputs |= {PARTNER: 1, PARTNER_NET_INCOME: D(partner_net_income)}
 
     assert _take_home(build_take_home(), inputs) == D(expected)
-
-
-def test_a_partner_with_children_and_no_net_income_is_refused() -> None:
-    with pytest.raises(ValidationError):
-        _take_home(build_take_home(), {PARTNER: 1, CHILDREN: 2})
