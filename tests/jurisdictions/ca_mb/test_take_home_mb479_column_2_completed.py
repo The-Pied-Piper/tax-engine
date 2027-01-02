@@ -53,7 +53,7 @@ def test_the_part_is_the_two_checks_and_the_conditions() -> None:
         ),
         {
             "name": "ca/count_by_conditions",
-            "title": "Multiplier that is 0 when column 2 of lines 1 to 5 is not completed",
+            "title": "Multiplier that is 0 when column 2 is not completed",
             "params": {"conditions": "ca-mb/family_income_column_2_exclusions"},
             "consumes": {
                 "counts": [
