@@ -2,8 +2,8 @@
 
 Form text (Form MB479, CRA 5007-TC, 5007-tc-25e.txt):
 "Line 15: Number of disabled dependants Line 60970 multiplied by $62 =".
-The count in box A comes in as an input of a header made up here, and the real
-`mb479_line_15_amount.yaml` and `mb479_line_15.yaml` are loaded beside it.
+The count in box A and the higher net income claim come in as inputs of a header made up here,
+and the real `mb479_line_15_amount.yaml` and `mb479_line_15.yaml` are loaded beside it.
 The hand figures are asserted (not a CRA example).
 """
 
@@ -22,6 +22,7 @@ from tests.jurisdictions.ca_mb.support import manitoba_kinds
 D = Decimal
 INPUT = "ca-mb/mb479_disabled_dependants_number_line_15"
 EXCLUSIONS = "ca-mb/mb479_basic_credit_exclusions_count_line_7"
+CLAIM = "ca-mb/mb479_higher_income_claim_family_tax_benefit"
 OUTPUT = "ca-mb/mb479_disabled_dependants_credit_line_15"
 
 
@@ -33,7 +34,7 @@ def test_line_15(tmp_path: Path, count: str, expected: str) -> None:
     value = compute_line(
         tmp_path,
         "mb479_line_15.yaml",
-        {INPUT: count, EXCLUSIONS: "1"},
+        {INPUT: count, EXCLUSIONS: "1", CLAIM: "1"},
         OUTPUT,
         extra_parts=(
             MB_PARTS / "mb479_line_15_amount.yaml",
@@ -49,7 +50,7 @@ def test_a_non_qualifying_condition_bars_the_line(tmp_path: Path) -> None:
     value = compute_line(
         tmp_path,
         "mb479_line_15.yaml",
-        {INPUT: "2", EXCLUSIONS: "0"},
+        {INPUT: "2", EXCLUSIONS: "0", CLAIM: "1"},
         OUTPUT,
         extra_parts=(
             MB_PARTS / "mb479_line_15_amount.yaml",

@@ -160,6 +160,7 @@ def _part_files() -> Iterator[Path]:
     for n in ("14", "15", "16"):
         for suffix in ("_inputs", "_amount", ""):
             yield MB_PARTS / f"mb479_line_{n}{suffix}.yaml"
+    yield MB_PARTS / "mb479_lines_15_and_16_higher_net_income.yaml"
     yield MB_PARTS / "mb479_line_17.yaml"
     yield MB_PARTS / "mb479_line_18.yaml"
     yield LINE_PART

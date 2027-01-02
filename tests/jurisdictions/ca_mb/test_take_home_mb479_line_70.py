@@ -102,6 +102,7 @@ MB479_PARTS = (
     "mb479_line_16_inputs.yaml",
     "mb479_line_16_amount.yaml",
     "mb479_line_16.yaml",
+    "mb479_lines_15_and_16_higher_net_income.yaml",
     "mb479_line_17.yaml",
     "mb479_line_18.yaml",
     "mb479_line_19.yaml",
