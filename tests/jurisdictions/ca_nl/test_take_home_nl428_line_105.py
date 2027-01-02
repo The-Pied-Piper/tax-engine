@@ -144,7 +144,6 @@ NL_PART_NAMES = (
     "nl428_line_85.yaml",
     "nl428_line_86_input.yaml",
     "nl428_line_87.yaml",
-    "nl428_line_96_input.yaml",
     "nl428_line_96.yaml",
     "nl428_line_97.yaml",
     "nl428_line_100.yaml",

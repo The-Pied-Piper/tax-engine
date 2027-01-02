@@ -52,7 +52,8 @@ LINE_92 = "ca-nl/nl428_family_income_less_uccb_rdsp_line_92"
 LINE_100 = "ca-nl/nl428_low_income_threshold_line_100"
 LINE_101 = "ca-nl/nl428_line_101"
 IDENTIFIER = "ca-nl/nl428_line_103"
-LINE_96 = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_claimed_line_96"
+SPOUSE_ANSWER = "ca/spouse_or_common_law_partner_on_december_31"
+PARTNER = {SPOUSE_ANSWER: "1", "ca/spouse_net_income_line_4": "0"}
 FORM_NAME = "ca-nl/nl428"
 FEDERAL_PARTS = form_part_names(
     "t1_taxable_income", "t1_employment_income", "t1_lines_copied_by_provinces"
@@ -112,7 +113,6 @@ NL_PART_NAMES = (
     "nl428_credits_line_60.yaml",
     "nl428_credits_line_61.yaml",
     "nl428_credits_line_62.yaml",
-    "nl428_line_96_input.yaml",
     "nl428_line_96.yaml",
     "nl428_line_97.yaml",
     "nl428_line_100.yaml",
@@ -243,7 +243,7 @@ def test_line_103_is_line_101_times_16_percent(
 
 
 def test_line_103_follows_line_101_when_line_96_is_claimed(tmp_path: Path) -> None:
-    sheet = _sheet(tmp_path, "70000", FORM_NAME, {LINE_96: "1"})
+    sheet = _sheet(tmp_path, "70000", FORM_NAME, PARTNER)
 
     assert _value(sheet, LINE_101) == D("28875.00")
     assert _value(sheet, IDENTIFIER) == D("4620.00")

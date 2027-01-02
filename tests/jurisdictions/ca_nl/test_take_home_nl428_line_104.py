@@ -120,7 +120,6 @@ NL_PART_NAMES = (
     "nl428_credits_line_61.yaml",
     "nl428_credits_line_62.yaml",
     "nl428_line_86_input.yaml",
-    "nl428_line_96_input.yaml",
     "nl428_line_96.yaml",
     "nl428_line_97.yaml",
     "nl428_line_100.yaml",
