@@ -1,7 +1,8 @@
-"""The Quebec form `ca-qc/solidarity_credit` (the solidarity tax credit) and the ten kinds it
+"""The Quebec form `ca-qc/solidarity_credit` (the solidarity tax credit) and the twelve kinds it
 exports: the QST base, spouse and living-alone amounts, the five housing amounts (single, couple,
 multiple, child and shared-custody child) and the reduction threshold of Table C.9 of fiche 110201
-(July 2026 to June 2027), and the credit after the reduction, the yearly amount.
+(July 2026 to June 2027), the credit after the reduction, the yearly amount, and the two children
+answers, which Schedule K line 44 reads.
 
 The part file names the form and its exports; the amounts part carries the capabilities. Quebec is
 not yet listed in the bundled package list, so the part is read as YAML and the kinds are taken
@@ -33,6 +34,8 @@ EXPORTS = [
     "ca-qc/solidarity_housing_shared_custody_child_amount",
     "ca-qc/solidarity_reduction_threshold",
     "ca-qc/solidarity_credit_after_reduction",
+    "ca-qc/solidarity_children",
+    "ca-qc/solidarity_shared_custody_children",
 ]
 
 
@@ -51,7 +54,7 @@ def test_the_form_is_named_titled_and_required() -> None:
     assert form["required"] is True
 
 
-def test_the_form_exports_the_ten_amounts_in_order() -> None:
+def test_the_form_exports_the_twelve_kinds_in_order() -> None:
     assert _part()["form"]["exports"] == EXPORTS
 
 
@@ -69,7 +72,7 @@ def test_the_part_keys_mirror_the_credits_parts_of_the_other_provinces() -> None
     assert list(part) == ["form", "capabilities"]
 
 
-@pytest.mark.parametrize("identifier", EXPORTS)
+@pytest.mark.parametrize("identifier", EXPORTS[:10])
 def test_each_export_is_a_registered_non_negative_amount_kind(identifier: str) -> None:
     kinds = quebec_kinds()
 

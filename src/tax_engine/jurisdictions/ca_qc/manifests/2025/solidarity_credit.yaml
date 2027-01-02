@@ -22,4 +22,6 @@ form:
     - ca-qc/solidarity_housing_shared_custody_child_amount
     - ca-qc/solidarity_reduction_threshold
     - ca-qc/solidarity_credit_after_reduction
+    - ca-qc/solidarity_children
+    - ca-qc/solidarity_shared_custody_children
 capabilities: []

@@ -41,13 +41,3 @@ inputs:
     required: false
     default: "0"
     basis: "On December 31, 2025, were you living with your spouse?"
-  - name: ca-qc/solidarity_children
-    title: "How many children under 18 are not in shared custody?"
-    required: false
-    default: "0"
-    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, not in shared custody"
-  - name: ca-qc/solidarity_shared_custody_children
-    title: "How many children under 18 are in shared custody?"
-    required: false
-    default: "0"
-    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, in shared custody"
