@@ -6044,7 +6044,8 @@ not printed on any form."""
 MARGINAL_MEDICAL_CLAIM_CREDIT_RATE = AmountKind.declare(
     CATALOG, "marginal_medical_claim_credit_rate", non_negative=True
 )
-"""The printed 20% of TP-1 line 389, the credit rate on the line 381 claim."""
+"""TP-1 line 389 "20%", the `ca-qc/tp1_line_389_rate` dataset as it is: the rate at which the line
+381 claim is a credit. A rate, with the cent rounding of the printed box left off."""
 
 MARGINAL_MEDICAL_CLAIM_CREDIT_GATED_RATE = AmountKind.declare(
     CATALOG, "marginal_medical_claim_credit_gated_rate", non_negative=True
@@ -6062,7 +6063,8 @@ MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_GATE = AmountKind.declare(
     CATALOG, "marginal_medical_claim_spouse_premium_gate", non_negative=True
 )
 """1 where the spouse's premium payable is above 0, and 0 where it is 0.00 (no spouse on December
-31 among the cases), from the `ca/marginal_rate_gate` dataset."""
+31 among the cases), from the `ca/marginal_rate_gate` dataset. A plain figure, not printed on any
+form."""
 
 MARGINAL_MEDICAL_CLAIM_SPOUSE_PREMIUM_RATE_ON_INCOME = AmountKind.declare(
     CATALOG, "marginal_medical_claim_spouse_premium_rate_on_income", non_negative=True
@@ -6094,7 +6096,8 @@ marginal rate. An exact product, not printed on any form."""
 MARGINAL_MEDICAL_CLAIM_NET_INCOME_RATE_FIGURE = AmountKind.declare(
     CATALOG, "marginal_medical_claim_net_income_rate_figure", non_negative=True
 )
-"""The printed 3% of Schedule B line 39."""
+"""Schedule B line 39 "3%", the `ca/medical_net_income_rate` dataset as it is: the fall of the claim
+per dollar of line 275. A rate, with the cent rounding of the printed box left off."""
 
 MARGINAL_MEDICAL_CLAIM_LINE_39_RATE = AmountKind.declare(
     CATALOG, "marginal_medical_claim_line_39_rate", non_negative=True
@@ -6130,7 +6133,8 @@ MARGINAL_TAX_RATE = AmountKind.declare(CATALOG, "marginal_tax_rate", non_negativ
 """Marginal tax rate on the take-home basis: the change in the 5005-R line 43500 income tax, the
 TP-1 line 450 income tax and contributions, the QPP (Schedule 8 lines 25, 12 and 22), the EI (T2204
 line 16) and the QPIP premium (line 91) per further dollar of salary, the sum of the federal,
-Quebec, drug insurance premium and contribution rates, on the return summary, rounded once.
+Quebec, drug insurance premium, medical expense claim and contribution rates, on the return
+summary, rounded once.
 Calculated from the forms' rates, not printed on any form."""
 
 MARGINAL_PREMIUM_RATE_ON_INCOME_BEFORE_MAXIMUM = AmountKind.declare(
@@ -6181,7 +6185,8 @@ MARGINAL_TAX_RATE_TIMES_MONTHS_IN_YEAR = AmountKind.declare(
     CATALOG, "marginal_tax_rate_times_months_in_year", non_negative=True
 )
 """The marginal tax rate times the 12 months of the year, before the one division by 12 that rounds
-it. An exact sum, not printed on any form."""
+it. An exact difference (the credit on the rise of the medical claim is taken off), not printed on
+any form."""
 
 MARGINAL_PREMIUM_BEFORE_MAXIMUM = AmountKind.declare(
     CATALOG, "marginal_premium_before_maximum", non_negative=True
