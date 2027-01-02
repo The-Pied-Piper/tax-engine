@@ -50,15 +50,19 @@ from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 PART = QUEBEC_PARTS / "solidarity_credit_answers.yaml"
+CHILDREN_PART = QUEBEC_PARTS / "solidarity_credit_children_inputs.yaml"
 FORM = "ca-qc/solidarity_credit"
 
 
-def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
+def test_the_parts_declare_the_six_answers_with_their_defaults() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
     assert part["form"] == {"name": FORM}
-    assert part["inputs"] == [
+    children = yaml.safe_load(CHILDREN_PART.read_text(encoding="utf-8"))
+    assert list(children) == ["form", "inputs"]
+    assert children["form"] == {"name": FORM}
+    assert part["inputs"] + children["inputs"] == [
         {
             "name": ALONE,
             "title": "Did you live alone in a dwelling throughout the year?",

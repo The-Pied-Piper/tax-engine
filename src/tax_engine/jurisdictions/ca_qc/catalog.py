@@ -4307,17 +4307,31 @@ but you had a dependent child (see line 447 in the guide for the definition), en
 had more than one dependent child, enter $16,570": the number of dependent children, read as 0 when
 the caller gives no answer. Line 42 reads the same answer for a filer with a spouse."""
 
+SCHEDULE_K_FAMILY_ALLOWANCE_CHILDREN = CountKind.declare(
+    CATALOG, "schedule_k_family_allowance_children", non_negative=True
+)
+"""Children not in shared custody for whom the Family Allowance was received (guide TP-1.G-V, line
+447, "Dependent child"), read by Schedule K from the solidarity credit's answer."""
+
+SCHEDULE_K_FAMILY_ALLOWANCE_SHARED_CUSTODY_CHILDREN = CountKind.declare(
+    CATALOG, "schedule_k_family_allowance_shared_custody_children", non_negative=True
+)
+"""Children in shared custody for whom the Family Allowance was received (guide TP-1.G-V, line 447,
+"Dependent child"), read by Schedule K from the solidarity credit's answer."""
+
 SCHEDULE_K_HAD_DEPENDENT_CHILD_LINE_44 = CountKind.declare(
     CATALOG, "schedule_k_had_dependent_child_line_44", non_negative=True
 )
-"""Schedule K line 44, "you had a dependent child": 1 when the number of dependent children is more
-than 0, 0 otherwise (`ca-qc/schedule_k_had_dependent_child_conditions`)."""
+"""Schedule K line 44, "you had a dependent child": 1 when the typed number of dependent children or
+either Family Allowance count is more than 0, 0 otherwise
+(`ca-qc/schedule_k_had_dependent_child_conditions`)."""
 
 SCHEDULE_K_MORE_THAN_ONE_DEPENDENT_CHILD_LINE_44 = CountKind.declare(
     CATALOG, "schedule_k_more_than_one_dependent_child_line_44", non_negative=True
 )
-"""Schedule K line 44, "you had more than one dependent child": 1 when the number of dependent
-children is more than 1, 0 otherwise
+"""Schedule K line 44, "you had more than one dependent child": 1 when the typed number of dependent
+children or either Family Allowance count is more than 1, or both Family Allowance counts are more
+than 0; 0 otherwise
 (`ca-qc/schedule_k_more_than_one_dependent_child_conditions`)."""
 
 SCHEDULE_K_LINE_44_ONE_CHILD_AMOUNT = AmountKind.declare(
