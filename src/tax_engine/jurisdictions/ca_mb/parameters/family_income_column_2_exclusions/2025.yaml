@@ -1,0 +1,29 @@
+# Manitoba family income: when column 2 of MB479 lines 1 to 5 is not completed
+# Manitoba guide 5007-PC, "Your spouse or common-law partner died in 2025": "When you calculate your family income
+# (lines 1 to 6 of Form MB479), do not complete lines 1 to 5 in column 2." Form MB479, line 60890: "If you and your
+# spouse or common-law partner occupied separate principal residences for medical reasons at the end of the year, do
+# not complete lines 1 to 5 of column 2." Column 2 is the spouse's or common-law partner's, so a filer without one
+# does not complete it either. Count 1 is the died answer and count 2 the medical reasons answer (1 for yes); count 3
+# is whether the filer had a spouse or common-law partner at the end of the year (0 for no). The count is 0 when any
+# applies, else 1; nothing is rounded.
+family: ca-mb/family_income_column_2_exclusions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-tc/5007-tc-25e.txt
+rounding: none
+count_when_any_applies: "0"
+conditions:
+  - text: Your spouse or common-law partner died in the year
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: You and your spouse or common-law partner occupied separate principal residences for medical reasons at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+  - text: You did not have a spouse or common-law partner at the end of the year
+    parts:
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "0"}
