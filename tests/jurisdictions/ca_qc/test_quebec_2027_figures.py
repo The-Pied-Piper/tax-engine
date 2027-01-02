@@ -11,7 +11,7 @@ thresholds; its reduction thresholds and the solidarity credit amounts are carri
 
 from __future__ import annotations
 
-from decimal import ROUND_CEILING, Decimal
+from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -92,6 +92,38 @@ def test_2027_single_figure(
     assert data.tax_year == 2027
     if source is not None:
         assert any(source in entry for entry in data.sources)
+
+
+@pytest.mark.parametrize("year", [2026, 2027])
+@pytest.mark.parametrize(
+    ("maximum", "rate", "threshold", "base"),
+    [
+        ("", "", "", ""),
+        ("_with_eligible_spouse", "", "_with_spouse", "_with_eligible_spouse"),
+        ("_with_eligible_dependant", "_with_eligible_dependant", "", ""),
+        (
+            "_with_eligible_spouse_and_dependant",
+            "_with_eligible_spouse_and_dependant",
+            "_with_spouse",
+            "_with_eligible_spouse",
+        ),
+    ],
+    ids=["single", "spouse", "dependant", "spouse-and-dependant"],
+)
+def test_the_cwb_maximum_is_the_rate_on_the_work_premium_threshold_less_the_base(
+    year: int, maximum: str, rate: str, threshold: str, base: str
+) -> None:
+    def credit(family: str) -> Decimal:
+        values = SOURCE.get(f"ca-qc/{family}", year, CREDIT).values
+        assert isinstance(values, Credit)
+        return values.amount
+
+    percentage = SOURCE.get(f"ca-qc/cwb_rate{rate}", year, RATE).values.value
+    over = credit(f"work_premium_reduction_threshold{threshold}") - credit(f"cwb_base_amount{base}")
+
+    assert credit(f"cwb_maximum{maximum}") == (percentage * over).quantize(
+        D("0.01"), rounding=ROUND_HALF_UP
+    )
 
 
 def test_2027_work_chart_401_brackets_are_the_published_thresholds_with_cumulative_tax() -> None:

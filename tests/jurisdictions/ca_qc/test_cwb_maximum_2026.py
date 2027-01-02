@@ -16,8 +16,9 @@ import tax_engine.jurisdictions.ca_qc as ca_qc_package
 FAMILY = "ca-qc/cwb_maximum"
 PATH = Path(ca_qc_package.__file__).parent / "parameters" / "cwb_maximum" / "2026.yaml"
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: derived from the 2025 form's line 21 rule and Quebec Finance's 2026 "
+    "work premium thresholds; to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: 37.3% x (12,808 - 2,400) = 3,882.184, to the cent 3,882.18; 12,808 is "

@@ -21,8 +21,9 @@ PATH = (
     / "2026.yaml"
 )
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+    "# Provisional: derived from the 2025 form's line 21 rule and Quebec Finance's 2026 "
+    "work premium thresholds; to be confirmed against the 2026 form text when CRA "
+    "publishes it."
 )
 DERIVATION_HEADER = (
     "# Derivation: 20% x (12,808 - 2,400) = 2,081.60; 12,808 is Quebec's 2026 general "
