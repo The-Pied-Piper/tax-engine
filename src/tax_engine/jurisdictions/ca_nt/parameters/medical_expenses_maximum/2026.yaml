@@ -1,5 +1,5 @@
-# Provisional: indexed from the 2025 form text by the T4127 (Jan 2026) Northwest Territories index rate; UNCONFIRMED, to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: UNCONFIRMED. The medical expenses dollar limit is in neither T4127 (Jan and Jul 2026) nor an indexation page we can read, so it is the 2025 figure 2,834 indexed by the T4127 Northwest Territories index rate 0.020: 2,834 x 1.02 = 2,890.68, nearest dollar half up = 2,891.
+# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 2890 as published for 2026 on the CRA page, row "Medical expense tax credit (3% of net income ceiling)" (page dated 2026-11-26, fetched 9 Dec 2026). The Northwest Territories Income Tax Act agrees: s.2.23(c) prints $1,813, the federal 2004 ceiling, and indexing it as s.2.13(2) does, on the unrounded amount, gives 2,890.48 for 2026, so 2,890 (s.2.13(5)); this also gives the figures printed on NT428 for 2019 to 2025. The 1,677.5109 in s.2.13(7)(b), tied to an earlier $1,678, would give a dollar more for 2019 to 2024. The 2026 form is not yet published, so it is unconfirmed.
 # Northwest Territories medical expenses dollar limit, 2026 tax year (2025 Form NT428 text, line 41): "Enter whichever is less: $2,834 or the amount on line 40." A plain cap, not a credit.
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-nt/medical_expenses_maximum
@@ -9,5 +9,7 @@ title: "medical expenses maximum"
 unit: ca/cad
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+  - https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/income-tax/income-tax.a.pdf
 rounding: {increment: "0.01", mode: half_up}
-amount: "2891"
+amount: "2890"
