@@ -5,7 +5,8 @@ derivation.
 The 2027 forms are not published. The figures are Quebec Finance's "Parametres du regime
 d'imposition des particuliers, annee d'imposition 2027" (Dec 2026, Table 3) and CRA's T4127
 (Jan 2027) Tables 8.2 to 8.8 for the QPP, QPIP and Quebec EI figures. The Canada workers benefit
-amounts of Quebec's own Schedule 6 and the solidarity credit amounts are carried from 2026.
+maximums of Quebec's own Schedule 6 follow its line 21 rule from the Table 3 work premium
+thresholds; its reduction thresholds and the solidarity credit amounts are carried from 2026.
 """
 
 from __future__ import annotations
@@ -72,6 +73,10 @@ SINGLE: list[tuple[str, ParameterKind[Any], str, str | None]] = [
     ("schedule_k_line_94_maximum", CREDIT, "789", None),
     ("schedule_k_monthly_amount_box_60", CREDIT, "65.75", None),
     ("schedule_k_monthly_amount_box_74", CREDIT, "65.75", None),
+    ("cwb_maximum", CREDIT, "4003.04", QF3),
+    ("cwb_maximum_with_eligible_dependant", CREDIT, "2146.40", QF3),
+    ("cwb_maximum_with_eligible_spouse", CREDIT, "6241.78", QF3),
+    ("cwb_maximum_with_eligible_spouse_and_dependant", CREDIT, "3999.43", QF3),
 ]
 
 
@@ -239,10 +244,6 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("schedule_u_line_13_personal_qpp_exemption", AMOUNT_BY_COUNT),
     ("schedule_u_line_15_rate", RATE),
     ("schedule_u_line_21_rate", RATE),
-    ("cwb_maximum", CREDIT),
-    ("cwb_maximum_with_eligible_dependant", CREDIT),
-    ("cwb_maximum_with_eligible_spouse", CREDIT),
-    ("cwb_maximum_with_eligible_spouse_and_dependant", CREDIT),
     ("cwb_reduction_threshold", CREDIT),
     ("cwb_reduction_threshold_with_eligible_dependant", CREDIT),
     ("cwb_reduction_threshold_with_eligible_spouse", CREDIT),

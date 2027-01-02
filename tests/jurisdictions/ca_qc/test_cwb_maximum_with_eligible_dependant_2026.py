@@ -25,16 +25,22 @@ PROVISIONAL_HEADER = (
     "confirmed against the 2026 form text when CRA publishes it."
 )
 DERIVATION_HEADER = (
-    "# Derivation: 2025 amount 2,044.00 x 1.02 (the federal 2026 factor) = "
-    "2,084.88, rounded to the nearest dollar, halves up, to 2,085."
+    "# Derivation: 20% x (12,808 - 2,400) = 2,081.60; 12,808 is Quebec's 2026 general "
+    "work premium reduction threshold, one adult."
 )
 EXPECTED: dict[str, Any] = {
     "family": "ca-qc/cwb_maximum_with_eligible_dependant",
     "tax_year": 2026,
     "kind": "credit",
-    "sources": ["https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt"],
+    "sources": [
+        "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt",
+        "Quebec Ministere des Finances, Parameters of the Personal Income Tax System "
+        "for 2026 (Nov 2025), Table 3, "
+        "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/"
+        "publications-adm/parametres/AUTEN_IncomeTax2026.pdf",
+    ],
     "rounding": {"increment": "0.01", "mode": "half_up"},
-    "amount": "2085",
+    "amount": "2081.60",
 }
 
 
