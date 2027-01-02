@@ -9,7 +9,8 @@ neither tenant nor owner, one owner or tenant (owner ruling 19 Nov 2026). The tw
 are checked by `ca/yes_or_no_count`, which refuses a count above 1.
 
 Line 40 asks "On December 31, 2025, were you living with your spouse?": its own optional answer,
-1 or 0, blank 0, checked by `ca/yes_or_no_count`; it drives the spouse amount and the couple
+1 or 0, blank read as yes for a filer with a spouse, checked by `ca/yes_or_no_count`; it drives
+the spouse amount and the couple
 housing amount. Part B (lines 44 to 52, the spouse as tenant or owner) has no lines of its own:
 only one spouse completes the schedule, so the tenant or owner answer and the number of owners or
 tenants cover either spouse, as their basis text says.
@@ -50,15 +51,19 @@ from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 PART = QUEBEC_PARTS / "solidarity_credit_answers.yaml"
+CHILDREN_PART = QUEBEC_PARTS / "solidarity_credit_children_inputs.yaml"
 FORM = "ca-qc/solidarity_credit"
 
 
-def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
+def test_the_parts_declare_the_six_answers_with_their_defaults() -> None:
     part = yaml.safe_load(PART.read_text(encoding="utf-8"))
 
     assert list(part) == ["form", "inputs"]
     assert part["form"] == {"name": FORM}
-    assert part["inputs"] == [
+    children = yaml.safe_load(CHILDREN_PART.read_text(encoding="utf-8"))
+    assert list(children) == ["form", "inputs"]
+    assert children["form"] == {"name": FORM}
+    assert part["inputs"] + children["inputs"] == [
         {
             "name": ALONE,
             "title": "Did you live alone in a dwelling throughout the year?",
@@ -95,7 +100,7 @@ def test_the_part_declares_the_six_answers_with_their_defaults() -> None:
             "title": "On December 31, were you living with your spouse?",
             "reference": "40",
             "required": False,
-            "default": "0",
+            "default": None,
             "basis": "On December 31, 2025, were you living with your spouse?",
         },
         {

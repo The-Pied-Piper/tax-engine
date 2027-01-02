@@ -4,9 +4,10 @@
 # supplements), the reduction threshold and the two reduction rates of Table C.9 of the Quebec
 # Ministry of Finance fiche 110201, held as datasets. This part names the form and its exports;
 # line parts carry capabilities. Exports: the printed amounts (`core/credit_amount` produces each
-# as an artifact so the reduction rule can read it) and the credit after the reduction, the yearly
-# amount shown next to the result, not inside the 2025 refund or balance. The title is the heading
-# printed on fiche 110201, "Crédit d'impôt remboursable pour la solidarité".
+# as an artifact so the reduction rule can read it), the credit after the reduction, the yearly
+# amount shown next to the result, not inside the 2025 refund or balance, and the two children
+# answers (`solidarity_credit_children_inputs.yaml`), which Schedule K line 44 reads. The title is
+# the heading printed on fiche 110201, "Crédit d'impôt remboursable pour la solidarité".
 form:
   name: ca-qc/solidarity_credit
   title: "Crédit d'impôt remboursable pour la solidarité"
@@ -22,4 +23,6 @@ form:
     - ca-qc/solidarity_housing_shared_custody_child_amount
     - ca-qc/solidarity_reduction_threshold
     - ca-qc/solidarity_credit_after_reduction
+    - ca-qc/solidarity_children
+    - ca-qc/solidarity_shared_custody_children
 capabilities: []
