@@ -10,9 +10,15 @@
 # dependant who: received social assistance payments in 2025 (other than your spouse or common-law partner) /
 # was confined to a prison or a similar institution at the end of the year for six months or more during the
 # year". The guide's "Enter on line ... the number ... you are claiming" is the number left once such dependants
-# are out, so box A, the number printed on the line and multiplied, is the last of two ca-mb/subtract_counts
-# steps: the filer's count (the input of mb479_line_15_inputs.yaml, no reference of its own) less each optional
-# answer of mb479_line_15_dependants_inputs.yaml (blank read as 0). The product of box B reads box A.
+# are out, so two ca-mb/subtract_counts steps take them off: the filer's count (the input of
+# mb479_line_15_inputs.yaml, no reference of its own) less each optional answer of
+# mb479_line_15_dependants_inputs.yaml (blank read as 0).
+#
+# Guide 5007-PC, line 15: "You can claim this credit for a dependant if you are entitled to claim the
+# family tax benefit for that dependant on your Schedule MB428-A and no one else has claimed the family
+# tax benefit for that dependant." So box A, the number printed on the line and multiplied, is the number
+# left after those bars times the higher net income claim of mb479_lines_15_and_16_higher_net_income.yaml
+# (a core/multiply_counts step). The product of box B reads box A.
 #
 # The guide's "Individuals who do not qualify" heads the whole personal tax credit, so a last core/times_count
 # step multiplies the product by the count of mb479_line_7.yaml
@@ -31,13 +37,21 @@ capabilities:
     produces:
       output: ca-mb/mb479_disabled_dependants_after_social_assistance_line_15
   - name: ca-mb/subtract_counts
-    title: "Number of disabled dependants"
-    reference: "15 box A"
+    title: "Number of disabled dependants less those confined"
     consumes:
       count: ca-mb/mb479_disabled_dependants_after_social_assistance_line_15
       less: ca-mb/mb479_disabled_dependants_confined_line_15
     blank:
       less: "0"
+    produces:
+      output: ca-mb/mb479_disabled_dependants_after_bars_line_15
+  - name: core/multiply_counts
+    title: "Number of disabled dependants"
+    reference: "15 box A"
+    consumes:
+      counts:
+        - ca-mb/mb479_disabled_dependants_after_bars_line_15
+        - ca-mb/mb479_higher_income_claim_family_tax_benefit
     produces:
       output: ca-mb/mb479_disabled_dependants_counted_line_15
   - name: core/times_count
