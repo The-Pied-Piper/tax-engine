@@ -3,7 +3,7 @@
 Source: Quebec Ministry of Finance, fiche 110201, Table C.9 (a web page, so the figures are a listed
 check): housing "pour un couple" 906. Schedule D (TP-1.D.D-V, 2025-12) line 40: "On December 31,
 2025, were you living with your spouse?" The engine reads the form's own question, the optional
-input `ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0, a blank read as 0), checked by
+input `ca-qc/solidarity_lived_with_spouse_line_40` (1 or 0), checked by
 `ca/yes_or_no_count`, not the T1 answer. The step is `core/choose_by_count`; the couple alone takes
 the couple amount. The expected figures are hand-computed from the printed figures, not an official
 example."""

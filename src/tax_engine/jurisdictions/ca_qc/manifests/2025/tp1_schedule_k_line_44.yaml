@@ -1,7 +1,14 @@
 # Schedule K (2025) line 44: "If you did not have a spouse on December 31, 2025, but you had a
 # dependent child (see line 447 in the guide for the definition), enter $12,350. If you had more than
-# one dependent child, enter $16,570." (Revenu Quebec TP-1.D.K-V (2025-12), Part A). The two
-# questions the line asks are read from the number of dependent children by two
+# one dependent child, enter $16,570." (Revenu Quebec TP-1.D.K-V (2025-12), Part A). Guide TP-1.G-V,
+# line 447: "Dependent child: A person for whom you or your spouse on December 31: received the Family
+# Allowance payment from Retraite Quebec for the month of December 2025 ..., or is claiming, on line 28
+# of Schedule A, an amount transferred by a child 18 or over enrolled in post-secondary studies." The
+# Family Allowance children are the solidarity credit's two answers (not in shared custody, and in
+# shared custody, which counts because the payment is received), read through its exports. The typed
+# count stays for a caller that gives the total (a child 18 or over, say); it is not added to the
+# other two, which may be the same children. The two
+# questions the line asks are read from these counts by two
 # ca/count_by_conditions (had a dependent child: more than 0; more than one: more than 1), as the
 # solidarity credit reads its occupants. core/choose_by_count picks $16,570 for more than one and
 # $12,350 otherwise; core/times_count makes it 0 when the filer had no dependent child. The count is
@@ -12,6 +19,18 @@
 form:
   name: ca-qc/tp1_schedule_k
 capabilities:
+  - name: core/first_record_count
+    title: "Family Allowance children not in shared custody"
+    consumes:
+      records: ca-qc/solidarity_credit.solidarity_children
+    produces:
+      output: ca-qc/schedule_k_family_allowance_children
+  - name: core/first_record_count
+    title: "Family Allowance children in shared custody"
+    consumes:
+      records: ca-qc/solidarity_credit.solidarity_shared_custody_children
+    produces:
+      output: ca-qc/schedule_k_family_allowance_shared_custody_children
   - name: ca/count_by_conditions
     title: "Had a dependent child"
     params:
@@ -19,6 +38,8 @@ capabilities:
     consumes:
       counts:
         - ca-qc/schedule_k_dependent_children_line_44
+        - ca-qc/schedule_k_family_allowance_children
+        - ca-qc/schedule_k_family_allowance_shared_custody_children
       amounts: []
     blank:
       counts: "0"
@@ -30,6 +51,8 @@ capabilities:
     consumes:
       counts:
         - ca-qc/schedule_k_dependent_children_line_44
+        - ca-qc/schedule_k_family_allowance_children
+        - ca-qc/schedule_k_family_allowance_shared_custody_children
       amounts: []
     blank:
       counts: "0"

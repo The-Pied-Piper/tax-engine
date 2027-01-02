@@ -13,8 +13,8 @@ above 1 refused); d is ca/count_by_conditions over the flag and the checked answ
 core/times_count of a and d, the printed line 20. By hand at a salary of 10,000: line 13 is 258.31,
 line 16 is 350.00, line 19 is 258.31, so line 20 is 91.69 for a filer 18 or older and 0.00 for one
 born in 2010. At 20,000 line 19 (409.94) exceeds line 16 (350.00) and line 20 is 0.00. With a
-spouse (line 15 answer 1, line 18 of 258.31): line 16 is 700.00, line 19 is 516.62, line 20 is
-183.38. If the spouse claimed it (answer 1) line 20 is 0.00 and line 21 is line 13.
+spouse (partner net income 9,935.00, so line 18 is 258.31): line 16 is 700.00, line 19 is 516.62,
+line 20 is 183.38. If the spouse claimed it (answer 1) line 20 is 0.00 and line 21 is line 13.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def test_line_20_is_0_when_line_19_exceeds_line_16(tmp_path: Path) -> None:
 
 
 def test_line_20_with_a_spouse_is_line_16_less_line_19(tmp_path: Path) -> None:
-    result = s.sheet(tmp_path, "10000", line_15=1, line_18="258.31")
+    result = s.sheet(tmp_path, "10000", spouse=1, partner_net_income="9935")
 
     assert s.figure(result, s.LINE_16) == D("700.00")
     assert s.figure(result, s.LINE_19) == D("516.62")
@@ -70,14 +70,14 @@ def test_line_20_with_a_spouse_is_line_16_less_line_19(tmp_path: Path) -> None:
 def test_line_20_is_unchanged_when_the_spouse_did_not_claim_it(
     tmp_path: Path, claimed: int | None
 ) -> None:
-    result = s.sheet(tmp_path, "10000", line_15=1, line_18="258.31", spouse_claimed=claimed)
+    result = s.sheet(tmp_path, "10000", spouse=1, partner_net_income="9935", spouse_claimed=claimed)
 
     assert s.figure(result, s.LINE_20) == D("183.38")
 
 
 def test_line_20_is_0_when_the_spouse_claimed_it_and_line_21_is_line_13(tmp_path: Path) -> None:
     assert s.derived(D("10000"), spouse=True, spouse_claimed=True)[s.LINE_20] == D("0.00")
-    result = s.sheet(tmp_path, "10000", line_15=1, line_18="258.31", spouse_claimed=1)
+    result = s.sheet(tmp_path, "10000", spouse=1, partner_net_income="9935", spouse_claimed=1)
 
     assert s.figure(result, s.LINE_16) == D("700.00")
     assert s.figure(result, s.LINE_19) == D("516.62")
@@ -96,13 +96,17 @@ def test_line_20_is_0_when_under_18_whether_or_not_the_spouse_claimed_it(tmp_pat
 
 def test_an_answer_of_2_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(InputAboveBoundError):
-        s.sheet(tmp_path, "10000", line_15=1, spouse_claimed=2)
+        s.sheet(tmp_path, "10000", spouse=1, partner_net_income="0", spouse_claimed=2)
 
 
 def test_the_part_subtracts_reads_the_flag_checks_the_answer_and_multiplies() -> None:
     before = s.steps(name="core/subtract_not_below_zero", reference=None)
     (subtract,) = [step for step in before if step["consumes"].get("amount") == s.LINE_16]
-    (flag,) = s.steps(name="core/first_record_count")
+    (flag,) = [
+        step
+        for step in s.steps(name="core/first_record_count")
+        if step["consumes"] != {"records": s.PARTNER_CHECKED}
+    ]
     (check,) = [
         step
         for step in s.steps(name="ca/yes_or_no_count")

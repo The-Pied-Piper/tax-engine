@@ -1,14 +1,16 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: 2025 amount 5,943.38 x 1.02 (the federal 2026 factor) = 6,062.2476, rounded to the nearest dollar, halves up, to 6,062.
+# Provisional: derived from the 2025 form's line 21 rule and Quebec Finance's 2026 work premium thresholds; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 37.3% x (19,828 - 3,600) = 6,053.044, to the cent 6,053.04; 19,828 is Quebec's 2026 general work premium reduction threshold, couple.
 # Quebec Schedule 6 (5005-S6, 2025 edition) line 21: Line 21: ... If you had an eligible spouse but did not have an eligible dependant, enter $5,943.38. ...
 # The printed $5,943.38 for a filer with an eligible spouse and no eligible dependant, claimed whole; line 21 chooses it when the filer had a spouse and the answer to line 38100 is no. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
-# The cent rounding of the file changes nothing on a whole-dollar figure.
 # The 2026 form is not yet published, so the figure is not yet confirmed against it.
+# The tie to the threshold is inferred, not published: the 2025 form prints 5,943.38 = 37.3% x (19,534 - 3,600).
+# The rate and base amount are carried unchanged.
 # MUST BE REPLACED from the printed figure when CRA posts the 2026 Quebec Schedule 6.
 family: ca-qc/cwb_maximum_with_eligible_spouse
 tax_year: 2026
 kind: credit
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
+  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2026 (Nov 2025), Table 3, https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf
 rounding: {increment: "0.01", mode: half_up}
-amount: "6062"
+amount: "6053.04"

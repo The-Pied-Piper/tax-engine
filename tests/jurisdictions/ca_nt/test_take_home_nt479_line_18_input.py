@@ -3,8 +3,8 @@
 Form text (Form NT479, CRA 5012-TC): "Line 18 and line 62480: If you had a spouse or common-law
 partner on December 31, 2025, enter the basic credit for self from their Form NT479. If not, enter
 "0"." The input is the spouse's NT479 line 13 in dollars, an optional amount, not a printed line;
-a single filer leaves it out, so it is read as blank, and line 18 (gated by the line 15 answer)
-reads that blank as 0.
+a request that leaves it out is read as blank, and line 18 then takes the figure worked out from
+the partner's net income (test_take_home_nt479_line_18.py).
 
 The real part is loaded under a test-local header and form, as the take-home header is another
 part's.
