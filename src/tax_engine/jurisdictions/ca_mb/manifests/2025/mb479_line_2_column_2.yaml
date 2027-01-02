@@ -4,8 +4,8 @@
 # return)". These are figures of the partner's return, the one figure Schedule 6 line 9, column 2,
 # already asks, so the input is Schedule 6's (`ca/cwb_spouse_uccb_and_rdsp_repayment_line_9`) and
 # this form never asks it again; a form reads another form's export only as a record list, so
-# core/record_total totals it (0 when left out), and core/times_count counts it only for a filer
-# who had a partner on December 31.
+# core/record_total totals it (0 when left out), and core/times_count counts it only when column
+# 2 is completed (mb479_column_2_completed.yaml).
 form:
   name: ca-mb/mb479
 capabilities:
@@ -27,6 +27,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb479_spouse_uccb_rdsp_repayments_entered
-      count: ca-mb/mb479_spouse_or_common_law_partner
+      count: ca-mb/mb479_column_2_completed_count
     produces:
       output: ca-mb/mb479_spouse_uccb_rdsp_repayments_line_2_column_2

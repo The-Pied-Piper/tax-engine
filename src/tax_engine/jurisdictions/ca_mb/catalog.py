@@ -841,24 +841,62 @@ MB479_UCCB_RDSP_INCOME_LINE_4 = AmountKind.declare(
 income (line 12500 of the return)": the total of the two incomes, a caller input that is read as
 blank when left out, column 1 (you) only."""
 
+MB479_SPOUSE_DIED_COLUMN_2 = CountKind.declare(
+    CATALOG, "mb479_spouse_died_column_2", non_negative=True
+)
+"""Whether your spouse or common-law partner died in the year, 1 for yes and 0 for no: the filer's
+optional answer. Lines 1 to 5 of column 2 of MB479 are then not completed. Not a line of the
+form."""
+
+MB479_SPOUSE_DIED_COLUMN_2_CHECKED = CountKind.declare(
+    CATALOG, "mb479_spouse_died_column_2_checked", non_negative=True
+)
+"""The died answer with a blank read as 0, a count above 1 refused. Not a line of the form."""
+
+MB479_SEPARATE_RESIDENCES_MEDICAL_LINE_60890 = CountKind.declare(
+    CATALOG, "mb479_separate_residences_medical_line_60890", non_negative=True
+)
+"""Separate principal residences, MB479 line 60890 "If you and your spouse or common-law partner
+occupied separate principal residences for medical reasons at the end of the year, do not complete
+lines 1 to 5 of column 2": the filer's optional answer, 1 for yes and 0 for no. The address the line
+also asks for is not read."""
+
+MB479_SEPARATE_RESIDENCES_MEDICAL_LINE_60890_CHECKED = CountKind.declare(
+    CATALOG, "mb479_separate_residences_medical_line_60890_checked", non_negative=True
+)
+"""The line 60890 answer with a blank read as 0, a count above 1 refused. Not a line of the form."""
+
+MB479_COLUMN_2_COMPLETED_COUNT = CountKind.declare(
+    CATALOG, "mb479_column_2_completed_count", non_negative=True
+)
+"""Whether column 2 of MB479 lines 1 to 5 is completed: 0 when the filer had no spouse or common-law
+partner, the partner died in the year or line 60890 applies, else 1. Lines 1, 2 and 4 of column 2
+are multiplied by it. Not a line of the form."""
+
+MB479_SPOUSE_NET_INCOME_ENTERED_LINE_1 = AmountKind.declare(
+    CATALOG, "mb479_spouse_net_income_entered_line_1", non_negative=False
+)
+"""MB479 line 1, column 2: the partner's net income as typed (the figure Schedule 5 line 4 asks
+for), 0 when none is typed. Not a line of the form."""
+
 MB479_SPOUSE_NET_INCOME_LINE_1_COLUMN_2 = AmountKind.declare(
     CATALOG, "mb479_spouse_net_income_line_1_column_2", non_negative=False
 )
 """Net income, MB479 line 1 column 2 "Your spouse or common-law partner": the partner's net income
-from line 23600 of their return, the figure Schedule 5 line 4 asks for, read as 0 when left out. It
-is signed because the form asks for a negative net income shown in brackets."""
+from line 23600 of their return when column 2 is completed, else 0. It is signed because the form
+asks for a negative net income shown in brackets."""
 
 MB479_SPOUSE_UCCB_RDSP_REPAYMENTS_ENTERED = AmountKind.declare(
     CATALOG, "mb479_spouse_uccb_rdsp_repayments_entered", non_negative=True
 )
 """MB479 line 2, column 2: the partner's UCCB and RDSP income repayments as typed (the figure
-Schedule 6 line 9, column 2, asks), read as 0 when left out. Not a line of the form."""
+Schedule 6 line 9, column 2, asks), 0 when none is typed. Not a line of the form."""
 
 MB479_SPOUSE_UCCB_RDSP_REPAYMENTS_LINE_2_COLUMN_2 = AmountKind.declare(
     CATALOG, "mb479_spouse_uccb_rdsp_repayments_line_2_column_2", non_negative=True
 )
 """UCCB and RDSP repayments, MB479 line 2 column 2 "Your spouse or common-law partner": the typed
-figure for a filer with a partner on December 31, 0 for one without."""
+figure when column 2 is completed, else 0."""
 
 MB479_SPOUSE_INCOME_WITH_REPAYMENTS_LINE_3_COLUMN_2 = AmountKind.declare(
     CATALOG, "mb479_spouse_income_with_repayments_line_3_column_2", non_negative=False
@@ -870,13 +908,13 @@ MB479_SPOUSE_UCCB_RDSP_INCOME_ENTERED = AmountKind.declare(
     CATALOG, "mb479_spouse_uccb_rdsp_income_entered", non_negative=True
 )
 """MB479 line 4, column 2: the partner's UCCB and RDSP income as typed (the figure Schedule 6 line
-11, column 2, asks), read as 0 when left out. Not a line of the form."""
+11, column 2, asks), 0 when none is typed. Not a line of the form."""
 
 MB479_SPOUSE_UCCB_RDSP_INCOME_LINE_4_COLUMN_2 = AmountKind.declare(
     CATALOG, "mb479_spouse_uccb_rdsp_income_line_4_column_2", non_negative=True
 )
 """UCCB and RDSP income, MB479 line 4 column 2 "Your spouse or common-law partner": the typed figure
-for a filer with a partner on December 31, 0 for one without."""
+when column 2 is completed, else 0."""
 
 MB479_FAMILY_INCOME_COLUMN_2_LINE_5 = AmountKind.declare(
     CATALOG, "mb479_family_income_column_2_line_5", non_negative=True
@@ -2068,7 +2106,7 @@ MB479_FAMILY_INCOME_LINE_6 = AmountKind.declare(
 )
 """Family income, MB479 line 6: line 5 of column 1 (you) plus line 5 of column 2 (your spouse or
 common-law partner), the amount that later lines refer to as "Amount from line 6". Column 2 is built
-from the partner's figures and is 0 for a filer who gives none."""
+from the partner's figures and is 0 when it is not completed."""
 
 MB479_REDUCTION_LINE_18 = AmountKind.declare(CATALOG, "mb479_reduction_line_18", non_negative=True)
 """Reduction, MB479 line 18: the amount from line 6 multiplied by 1%, the printed rate held in the

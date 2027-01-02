@@ -110,6 +110,8 @@ READ_PARTS = (
     "mb479_line_3_column_2.yaml",
     "mb479_line_4_column_2.yaml",
     "mb479_line_5_column_2.yaml",
+    "mb479_column_2_inputs.yaml",
+    "mb479_column_2_completed.yaml",
     "mb479_line_6.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
     "mb479_line_22.yaml",

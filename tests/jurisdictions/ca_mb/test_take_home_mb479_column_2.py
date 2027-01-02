@@ -3,8 +3,8 @@
 Form MB479 (CRA 5007-TC) prints a "Column 1 You" and a "Column 2 Your spouse or common-law partner"
 box for lines 1 to 5. Column 2 is calculated from the partner answers, as BC479 column 2 is: the
 partner's net income is Schedule 5's line 4, the UCCB and RDSP figures are Schedule 6's lines 9 and
-11, counted by line 9's partner count. The values are pinned by
-`end_to_end/test_return_manitoba_family_income.py`.
+11, each counted only when column 2 is completed. The values are pinned by
+`test_take_home_mb479_column_2_values.py` and `end_to_end/test_return_manitoba_family_income.py`.
 """
 
 from __future__ import annotations
@@ -19,7 +19,8 @@ import tax_engine.jurisdictions.ca_mb
 
 PARTS = Path(tax_engine.jurisdictions.ca_mb.__file__).parent / "manifests" / "2025"
 ROUNDING = {"rounding": "ca-mb/cent_rounding"}
-PARTNER = "ca-mb/mb479_spouse_or_common_law_partner"
+COMPLETED = "ca-mb/mb479_column_2_completed_count"
+NET_ENTERED = "ca-mb/mb479_spouse_net_income_entered_line_1"
 NET = "ca-mb/mb479_spouse_net_income_line_1_column_2"
 REPAYMENTS_ENTERED = "ca-mb/mb479_spouse_uccb_rdsp_repayments_entered"
 REPAYMENTS = "ca-mb/mb479_spouse_uccb_rdsp_repayments_line_2_column_2"
@@ -47,7 +48,7 @@ def _counted(title: str, reference: str, amount: str, output: str) -> dict[str, 
         "reference": reference,
         "unit": "ca/cad",
         "params": ROUNDING,
-        "consumes": {"amount": amount, "count": PARTNER},
+        "consumes": {"amount": amount, "count": COMPLETED},
         "produces": {"output": output},
     }
 
@@ -55,12 +56,17 @@ def _counted(title: str, reference: str, amount: str, output: str) -> dict[str, 
 EXPECTED = {
     1: [
         _total(
-            "Net income from line 23600 of the return, your spouse or common-law partner",
+            "Net income from line 23600 of the partner's return",
             "ca/schedule_5.spouse_net_income_line_4_if_spouse",
             "ca/spouse_net_income_line_4_if_spouse",
+            NET_ENTERED,
+        ),
+        _counted(
+            "Net income from line 23600 of the return, your spouse or common-law partner",
+            "1 column 2",
+            NET_ENTERED,
             NET,
-        )
-        | {"reference": "1 column 2"}
+        ),
     ],
     2: [
         _total(
