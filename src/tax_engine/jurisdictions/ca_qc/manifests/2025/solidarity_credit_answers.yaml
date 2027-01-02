@@ -12,10 +12,11 @@
 # line for it, so two answers without a reference are asked: the children not in shared custody
 # (158 each) and the children in shared custody (79 each), none counted twice. Line 40 asks "On
 # December 31, 2025, were you living with your spouse?": its own answer, 1 for yes and 0 for no,
-# checked by `ca/yes_or_no_count`, blank read as yes for a filer with a spouse. Part B (lines 44 to 52, the spouse as tenant or owner) has no
-# lines of its own: only one spouse completes the schedule, so the tenant or owner answer and the
-# number of owners or tenants cover either spouse. Lines 13 to 16, 32 (dwelling number) and 35
-# (roll number) are identifiers and are not built.
+# checked by `ca/yes_or_no_count`, blank read as yes for a filer with a spouse who did not answer yes
+# to line 12. Part B (lines 44 to 52, the spouse as tenant or owner) has no lines of its own: only
+# one spouse completes the schedule, so the tenant or owner answer and the number of owners or
+# tenants cover either spouse. Lines 13 to 16, 32 (dwelling number) and 35 (roll number) are
+# identifiers and are not built.
 form:
   name: ca-qc/solidarity_credit
 inputs:

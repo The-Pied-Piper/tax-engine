@@ -38,6 +38,8 @@ IDENTIFIER = "ca-qc/solidarity_spouse"
         ({"spouse": 0, "had_spouse": 1}, "0"),
         # Line 40 left blank with a spouse reads as yes.
         ({"had_spouse": 1}, "1"),
+        # Unless the filer lived alone, which leaves the blank line 40 as no.
+        ({"had_spouse": 1, "alone": 1}, "0"),
     ],
 )
 def test_the_spouse_answer_is_checked(
@@ -71,6 +73,7 @@ def test_the_part_names_the_form_and_the_step_produces_the_kind() -> None:
             "counts": [
                 "ca-qc/solidarity_lived_with_spouse_checked_line_40",
                 "ca-qc/solidarity_family_income_spouse",
+                "ca-qc/solidarity_lived_with_spouse_possible",
             ]
         },
         "blank": {"ca-qc/solidarity_lived_with_spouse_checked_line_40": "1"},

@@ -221,16 +221,20 @@ def test_a_spouse_who_does_not_live_with_the_filer_still_adds_the_partner_income
 
 
 @pytest.mark.parametrize(
-    ("spouse", "credit"),
+    ("alone", "spouse", "credit"),
     [
         # Line 40 left blank with a partner reads as yes: 363 + 363.
-        (None, "726.00"),
-        (0, "363.00"),
+        (None, None, "726.00"),
+        (None, 0, "363.00"),
+        # Lived alone with line 40 blank: line 40 is no, 363 + 172.
+        (1, None, "535.00"),
     ],
 )
 def test_a_partner_receives_the_spouse_amount_unless_line_40_is_no(
-    take_home_service: TakeHomeService, spouse: int | None, credit: str
+    take_home_service: TakeHomeService, alone: int | None, spouse: int | None, credit: str
 ) -> None:
-    worksheet = sheet(take_home_service, "20000", spouse=spouse, had_spouse=1, partner_income="0")
+    worksheet = sheet(
+        take_home_service, "20000", alone=alone, spouse=spouse, had_spouse=1, partner_income="0"
+    )
 
     assert str(worksheet.get(SOLIDARITY_CREDIT_AFTER_REDUCTION).value) == credit
