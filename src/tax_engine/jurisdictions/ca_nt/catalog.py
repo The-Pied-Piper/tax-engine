@@ -1003,13 +1003,26 @@ NT479_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_15 = CountKind.declare(
 )
 """Had a spouse or common-law partner, Form NT479 line 15 "Line 15 and line 62470: If you had a
 spouse or common-law partner on December 31, 2025, enter $350. If not, enter "0"": the filer's
-answer, 1 for yes and 0 for no, an optional input; read as blank when left out."""
+answer, 1 for yes and 0 for no, an optional input. Left out, the T1's shared partner answer is
+used; 0 says there was no partner on December 31."""
 
 NT479_SPOUSE_OR_COMMON_LAW_PARTNER_CHECKED_LINE_15 = CountKind.declare(
     CATALOG, "nt479_spouse_or_common_law_partner_checked_line_15", non_negative=True
 )
 """Had a spouse or common-law partner, checked, Form NT479 line 15: the answer with a blank read as
-0, refused above 1 so the amount cannot be claimed twice."""
+1, refused above 1 so the amount cannot be claimed twice."""
+
+NT479_PARTNER_ANSWER = CountKind.declare(CATALOG, "nt479_partner_answer", non_negative=True)
+"""Shared partner answer, Form NT479 line 15 "If you had a spouse or common-law partner on December
+31, 2025": 1 or 0 from the T1's checked answer, also 1 for a partner who died during the year. Not a
+printed line."""
+
+NT479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
+    CATALOG, "nt479_spouse_or_common_law_partner", non_negative=True
+)
+"""Had a spouse or common-law partner, Form NT479 line 15 "If you had a spouse or common-law partner
+on December 31, 2025": the shared answer times the checked line 15 answer, 1 or 0. Not a printed
+line."""
 
 NT479_SUPPLEMENT_FOR_SPOUSE_CLAIM_LINE_15 = AmountKind.declare(
     CATALOG, "nt479_supplement_for_spouse_claim_line_15", non_negative=True
@@ -1021,8 +1034,8 @@ NT479_SUPPLEMENT_FOR_SPOUSE_LINE_15 = AmountKind.declare(
     CATALOG, "nt479_supplement_for_spouse_line_15", non_negative=True
 )
 """Supplement for spouse or common-law partner, Form NT479 line 15 "If you had a spouse or
-common-law partner on December 31, 2025, enter $350. If not, enter "0"": the printed 350 when the
-answer is 1, 0.00 otherwise."""
+common-law partner on December 31, 2025, enter $350. If not, enter "0"": the printed 350 with a
+spouse or common-law partner, 0.00 otherwise."""
 
 NT479_SUPPLEMENT_LINE_16 = AmountKind.declare(
     CATALOG, "nt479_supplement_line_16", non_negative=True
@@ -1034,16 +1047,80 @@ NT479_SPOUSE_BASIC_CREDIT_ENTERED = AmountKind.declare(
     CATALOG, "nt479_spouse_basic_credit_entered", non_negative=True
 )
 """Basic credit for self from the spouse's Form NT479 as the filer enters it, Form NT479 line 18
-"Line 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025, enter the
-basic credit for self from their Form NT479. If not, enter "0"": an optional input, read as blank
-when left out. Not a printed line: line 18 is this amount only for a filer who answered line 15."""
+"Line 18 and line 62480: If you had a spouse or common-law partner on December 31, 2025, enter
+the basic credit for self from their Form NT479. If not, enter "0"": an optional input, read as
+blank when left out. Not a printed line."""
+
+NT479_SPOUSE_BASIC_CREDIT_ENTERED_IF_SPOUSE = AmountKind.declare(
+    CATALOG, "nt479_spouse_basic_credit_entered_if_spouse", non_negative=True
+)
+"""Entered basic credit with a partner, Form NT479 line 18 "enter the basic credit for self from
+their Form NT479": the figure entered for a filer with a spouse or common-law partner, 0.00
+without one, blank when none is entered. Not a printed line."""
+
+NT479_PARTNER_NET_INCOME = AmountKind.declare(CATALOG, "nt479_partner_net_income")
+"""Partner's net income, Form NT479 line 18 "enter the basic credit for self from their Form NT479":
+Schedule 5's figure, signed, 0 when blank. Not a printed line."""
+
+NT479_PARTNER_ADJUSTED_NET_INCOME = AmountKind.declare(
+    CATALOG, "nt479_partner_adjusted_net_income", non_negative=True
+)
+"""Partner's adjusted net income, Form NT479 line 18 "enter the basic credit for self from their
+Form NT479": their net income, not below zero (their line 5). Not a printed line."""
+
+NT479_PARTNER_BRACKET_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "nt479_partner_bracket_lower_bound", non_negative=True
+)
+"""Partner's lower bound, Form NT479 line 18 "enter the basic credit for self from their Form
+NT479": their line 7. Not a printed line."""
+
+NT479_PARTNER_ADJUSTED_NET_INCOME_OVER_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "nt479_partner_adjusted_net_income_over_lower_bound", non_negative=True
+)
+"""Partner's excess, Form NT479 line 18 "enter the basic credit for self from their Form NT479":
+their line 8. Not a printed line."""
+
+NT479_PARTNER_BRACKET_RATE = AmountKind.declare(
+    CATALOG, "nt479_partner_bracket_rate", non_negative=True
+)
+"""Partner's rate, Form NT479 line 18 "enter the basic credit for self from their Form NT479": their
+line 9. Not a printed line."""
+
+NT479_PARTNER_CREDIT_ON_EXCESS = AmountKind.declare(
+    CATALOG, "nt479_partner_credit_on_excess", non_negative=True
+)
+"""Partner's credit on the excess, Form NT479 line 18 "enter the basic credit for self from their
+Form NT479": their line 10. Not a printed line."""
+
+NT479_PARTNER_BRACKET_CREDIT_AT_START = AmountKind.declare(
+    CATALOG, "nt479_partner_bracket_credit_at_start", non_negative=True
+)
+"""Partner's credit at the start of the column, Form NT479 line 18 "enter the basic credit for self
+from their Form NT479": their line 11. Not a printed line."""
+
+NT479_PARTNER_CREDIT = AmountKind.declare(CATALOG, "nt479_partner_credit", non_negative=True)
+"""Partner's credit, Form NT479 line 18 "enter the basic credit for self from their Form NT479":
+their line 12. Not a printed line."""
+
+NT479_PARTNER_BASIC_CREDIT = AmountKind.declare(
+    CATALOG, "nt479_partner_basic_credit", non_negative=True
+)
+"""Partner's basic credit for self, Form NT479 line 18 "enter the basic credit for self from their
+Form NT479": their line 13, at most $942, worked out from their net income. Not a printed line."""
+
+NT479_PARTNER_BASIC_CREDIT_IF_SPOUSE = AmountKind.declare(
+    CATALOG, "nt479_partner_basic_credit_if_spouse", non_negative=True
+)
+"""Partner's basic credit with a partner on December 31, Form NT479 line 18 "enter the basic credit
+for self from their Form NT479": the worked-out figure, 0.00 without one. Not a printed line."""
 
 NT479_SPOUSE_BASIC_CREDIT_LINE_18 = AmountKind.declare(
     CATALOG, "nt479_spouse_basic_credit_line_18", non_negative=True
 )
 """Basic credit for self from the spouse's Form NT479, Form NT479 line 18 "If you had a spouse or
-common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479. If
-not, enter "0"": the amount entered when the line 15 answer is checked as 1, 0.00 otherwise."""
+common-law partner on December 31, 2025, enter the basic credit for self from their Form NT479.
+If not, enter "0"": the figure worked out from the partner's net income, or a lower one the filer
+enters; 0.00 without a partner."""
 
 NT479_BASIC_CREDITS_LINE_19 = AmountKind.declare(
     CATALOG, "nt479_basic_credits_line_19", non_negative=True

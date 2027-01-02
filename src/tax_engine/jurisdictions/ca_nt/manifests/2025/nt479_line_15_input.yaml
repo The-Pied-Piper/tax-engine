@@ -1,8 +1,9 @@
 # NT479 (2025) input a salary-only caller does not give.
 # Line 15: "Line 15 and line 62470: If you had a spouse or common-law partner on December 31, 2025,
 # enter $350. If not, enter "0"." (Form NT479, CRA 5012-TC). The input is the form's answer, a
-# count: 1 when the filer had a spouse or common-law partner, 0 or blank when not; the printed 350
-# is a dataset. A request that leaves it out is read as blank; the line 15 step reads that blank as 0.
+# count, and the printed 350 is a dataset. Left out, the T1's shared spouse or common-law partner
+# answer is used. 0 says there was no partner on December 31 (the shared answer is also yes for a
+# partner who died during the year); lines 15 and 18 are then 0.
 form:
   name: ca-nt/nt479
 inputs:

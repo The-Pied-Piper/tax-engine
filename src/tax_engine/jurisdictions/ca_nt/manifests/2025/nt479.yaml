@@ -9,7 +9,9 @@
 # the maximum on line 13: column 3 reaches 942.00 at exactly 66,000, so one cap gives the same figure.
 # Lines 6 and 17 are copies and have no step. Line 20 is 0 when the filer was under 18 (the year of
 # birth) or the optional answer says the spouse or common-law partner claimed the supplement for the
-# family (line 20 introduction).
+# family (line 20 introduction). Lines 15 and 18 follow the T1's spouse or common-law partner answer, unless the
+# optional line 15 answer says there was no partner on December 31;
+# line 18 is worked out from the partner's net income, or a lower figure the filer types.
 form:
   name: ca-nt/nt479
   title: "Form NT479: Northwest Territories Credit"
