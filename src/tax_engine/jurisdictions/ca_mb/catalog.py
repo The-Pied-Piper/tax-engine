@@ -1706,10 +1706,10 @@ MB479_DEPENDENT_CHILDREN_AFTER_BARS_LINE_16 = CountKind.declare(
 those confined. Not a printed line."""
 
 MB479_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
-    CATALOG, "mb479_net_income_family_tax_benefit", non_negative=False
+    CATALOG, "mb479_net_income_family_tax_benefit", non_negative=True
 )
-"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
-income rule of Form MB479 lines 15 and 16. Signed; not a line of the form."""
+"""The filer's net income from line 23600 of their return, 0 if negative, read for the higher net
+income rule of Form MB479 lines 15 and 16. Not a line of the form."""
 
 MB479_SPOUSE_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
     CATALOG, "mb479_spouse_net_income_family_tax_benefit", non_negative=False

@@ -14,6 +14,8 @@ from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.parameters.conditions import (
     CONDITIONS,
+    Condition,
+    ConditionList,
     ConditionPart,
     ConditionTest,
 )
@@ -37,15 +39,22 @@ NEEDED = CountKind("ex/needed")
 def test_2025_the_condition_is_a_partner_and_a_dependant_or_a_child() -> None:
     data = SOURCE.get(FAMILY, 2025, CONDITIONS)
 
-    assert data.values.count_when_any_applies == 1
-    (condition,) = data.values.conditions
-    assert condition.parts == (
-        ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),
-        ConditionPart(
-            (
-                ConditionTest("count", 2, "more_than", D(0), None),
-                ConditionTest("count", 3, "more_than", D(0), None),
-            )
+    assert data.values == ConditionList(
+        1,
+        (
+            Condition(
+                "Had a spouse or common-law partner and has a disabled dependant or a "
+                "dependent child",
+                (
+                    ConditionPart((ConditionTest("count", 1, "equal_to", D(1), None),)),
+                    ConditionPart(
+                        (
+                            ConditionTest("count", 2, "more_than", D(0), None),
+                            ConditionTest("count", 3, "more_than", D(0), None),
+                        )
+                    ),
+                ),
+            ),
         ),
     )
     assert data.sources == SOURCES

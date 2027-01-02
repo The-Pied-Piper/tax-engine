@@ -4,8 +4,10 @@
 # your Schedule MB428-A and no one else has claimed the family tax benefit for that dependant."
 # Guide 5007-PC, Schedule MB428-A: "If you have a spouse or common-law partner, only the spouse or
 # common-law partner with the higher net income can claim this amount." The claim is built as Schedule
-# MB428-A line 9's is (mb428_a_line_9.yaml), with the same higher net income dataset: the filer's net
-# income before its floor, the partner's and the T1's partner answer are copied; the partner's net
+# MB428-A line 9's is (mb428_a_line_9.yaml), with the same higher net income dataset, except that the
+# filer's net income is line 23600 itself, which prints "(if negative, enter "0")": two returns that
+# both show 0 are equal, and a partner's figure below 0 is never above the filer's. The filer's, the
+# partner's and the T1's partner answer are copied; the partner's net
 # income is compared only when there is a partner and a dependant counted on line 15 or 16 after the
 # bars (left blank there, it is refused), else the filer's own; the claim is 0 when that figure is
 # above the filer's, and equal net incomes claim. Box A of lines 15 and 16 is the number after the
@@ -14,10 +16,10 @@ form:
   name: ca-mb/mb479
 capabilities:
   - name: core/record_total
-    title: "Net income from line 23600 of your return before its floor"
+    title: "Net income from line 23600 of your return"
     unit: ca/cad
     consumes:
-      records: ca/t1_taxable_income.net_income_signed
+      records: ca/t1_taxable_income.net_income
     produces:
       output: ca-mb/mb479_net_income_family_tax_benefit
   - name: core/record_total

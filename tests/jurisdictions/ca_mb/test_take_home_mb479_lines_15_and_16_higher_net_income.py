@@ -22,7 +22,10 @@ from tax_engine import build_tax_computation
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.domain.artifact import Artifact
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
-from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.income import (
+    EMPLOYMENT_INCOME,
+    RDSP_INCOME_REPAYMENT,
+)
 from tax_engine.jurisdictions.ca.catalog.other_inputs import (
     SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
@@ -46,9 +49,9 @@ def test_the_part_is_the_net_incomes_the_partner_condition_and_the_claim() -> No
         "capabilities": [
             {
                 "name": "core/record_total",
-                "title": "Net income from line 23600 of your return before its floor",
+                "title": "Net income from line 23600 of your return",
                 "unit": "ca/cad",
-                "consumes": {"records": "ca/t1_taxable_income.net_income_signed"},
+                "consumes": {"records": "ca/t1_taxable_income.net_income"},
                 "produces": {"output": _figure("net_income")},
             },
             {
@@ -140,3 +143,19 @@ def test_only_the_partner_with_the_higher_net_income_claims(
 
     assert sheet.get(mb.MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15).value == D(line_15)
     assert sheet.get(mb.MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16).value == D(line_16)
+
+
+def test_a_net_income_below_zero_is_the_zero_of_line_23600_and_ties_a_partner_at_zero() -> None:
+    given: tuple[Artifact[Any], ...] = (
+        Artifact(EMPLOYMENT_INCOME, D("1000")),
+        Artifact(RDSP_INCOME_REPAYMENT, D("5000")),
+        Artifact(mb.MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16, 2),
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D("0")),
+    )
+
+    (sheet,) = build_tax_computation().compute(
+        TaxCalculationRequest(JurisdictionCode("CA-MB"), 2025, given)
+    )["ca-mb/mb479"]
+
+    assert sheet.get(mb.MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16).value == D("52.00")
