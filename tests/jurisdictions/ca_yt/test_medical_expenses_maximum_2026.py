@@ -1,6 +1,7 @@
 """The 2026 `ca-yt/medical_expenses_maximum` dataset, provisional.
 
-Pins the 2026 figure, rounding, sources, tax year and the two header comment lines of the file.
+Pins the 2026 figure, rounding, sources, tax year and the two header comment lines of the file,
+and that it equals the federal ceiling.
 """
 
 from __future__ import annotations
@@ -22,25 +23,26 @@ SOURCE = YamlParameterSource(yukon_packages().roots(), yukon_parameter_parsers()
 FAMILY = "ca-yt/medical_expenses_maximum"
 SOURCES = (
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt",
-    "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf",
+    "https://www.canada.ca/en/revenue-agency/services/tax/individuals/"
+    "frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+    "https://laws.yukon.ca/cms/images/LEGISLATION/acts/inta.pdf",
 )
 PROVISIONAL_HEADER = (
-    "# Provisional: taken from the 2025 form text named in sources; to be "
-    "confirmed against the 2026 form text when CRA publishes it."
+    '# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and '
+    'benefit amounts" (2026); to be confirmed against the 2026 form text when CRA publishes it.'
 )
 DERIVATION_HEADER = (
-    "# Derivation: UNCONFIRMED. The 2025 form prints $2,834 (line 39); no 2026 "
-    "source for this figure has been seen. Indexed by the Yukon factor 2.0% "
-    "(printed in T4127 Jan 2026): 2,834 x 1.02 = 2,890.68, rounded to the nearest"
-    " dollar, half up, 2,891. It has no effect on a salary-only take-home: line "
-    "40 floors at 0 while line 35 is blank."
+    '# Derivation: 2890 as published for 2026 on the CRA page, row "Medical expense tax credit '
+    '(3% of net income ceiling)"; Yukon indexes the same 2001 base as the federal ceiling (Yukon '
+    "Income Tax Act s.6(4), (6), (8)(g) and (29)). Indexation compounds the unrounded amount, so "
+    "2,834 x 1.02 is not the figure."
 )
 
 
 def test_2026_medical_expenses_maximum_value() -> None:
     data = SOURCE.get(FAMILY, 2026, AMOUNT)
 
-    assert data.values == Amount(D("2891"))
+    assert data.values == Amount(D("2890"))
     assert data.unit == yukon_units().unit("ca/cad")
 
 
@@ -71,9 +73,6 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
     assert lines[1] == DERIVATION_HEADER
 
 
-def test_2026_is_the_2025_printed_figure_indexed_by_2_percent_to_the_nearest_dollar() -> None:
-    printed_2025 = SOURCE.get(FAMILY, 2025, AMOUNT).values.value
-
-    assert printed_2025 == D("2834")
-    assert printed_2025 * D("1.02") == D("2890.68")
-    assert (printed_2025 * D("1.02")).quantize(D("1"), rounding="ROUND_HALF_UP") == D("2891")
+def test_2026_maximum_is_the_published_federal_ceiling() -> None:
+    federal = SOURCE.get("ca/medical_threshold_ceiling", 2026, AMOUNT)
+    assert SOURCE.get(FAMILY, 2026, AMOUNT).values == federal.values
