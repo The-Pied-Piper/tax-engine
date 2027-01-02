@@ -1,13 +1,12 @@
-"""Schedule MB428-A (2025) lines 7, 8 and 9, the amounts for each disability claim, disabled
-dependant and dependent child.
+"""Schedule MB428-A (2025) lines 7 and 8, the amounts for each disability claim and disabled
+dependant. Line 9 has the higher net income rule and its own test.
 
 Form text (CRA 5007-a-25e.txt): "Line 7: Number of disability claims Line 60720 multiplied by
-$2,752 =", "Line 8: Number of disabled dependants Line 60740 multiplied by $2,752 =" and "Line 9:
-Number of dependent children Line 60760 multiplied by $2,752 =". The schedule asks the same counts
-as MB479 lines 14, 15 and 16, so (the ticket's build plan) it reads those inputs and asks nothing
-new. Built as line 4 is: the count read from the MB479 form's export, the printed claim, and their
-product, which is the line. See the line 10 test for the sum and the end-to-end test for the whole
-return.
+$2,752 =" and "Line 8: Number of disabled dependants Line 60740 multiplied by $2,752 =".
+The schedule asks the same counts as MB479 lines 14, 15 and 16, so (the ticket's build plan) it
+reads those inputs and asks nothing new. Built as line 4 is: the count read from the MB479 form's
+export, the printed claim, and their product, which is the line. See the line 10 test for the sum
+and the end-to-end test for the whole return.
 
 The real part is composed beside a stand-in for the MB479 form that exports the three counts, and
 the real inputs of those counts. The figures are hand-computed.
@@ -34,7 +33,6 @@ LINES = {
         "disabled_dependants",
         "Number of disabled dependants",
     ),
-    "9": ("16", "dependent_children_number", "dependent_children", "Number of dependent children"),
 }
 COUNT_PARTS = tuple(MB_PARTS / f"mb479_line_{n}_inputs.yaml" for n in ("14", "15", "16"))
 
@@ -84,8 +82,7 @@ def test_the_part_is_the_count_the_claim_and_the_product(line: str) -> None:
     [
         ("7", "1", "2752.00"),
         ("8", "2", "5504.00"),
-        ("9", "3", "8256.00"),
-        ("9", None, "0.00"),
+        ("7", None, "0.00"),
     ],
 )
 def test_the_line_is_the_printed_claim_times_the_mb479_count(

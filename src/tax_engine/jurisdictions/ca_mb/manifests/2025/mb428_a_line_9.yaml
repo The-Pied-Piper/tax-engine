@@ -1,9 +1,14 @@
 # Schedule MB428-A (CRA 5007-A) line 9: "Number of dependent children Line 60760 multiplied by $2,752 =".
-# Built as line 4 is, three steps: a core/first_record_count step that reads the number the
-# credits form MB479 asks for on its line 16 (`ca-mb/mb479.mb479_dependent_children_number_line_16`, an
-# optional input of that form, 0 when left out; not a line of this form; this form asks nothing
-# new), a core/credit_amount step for the printed $2,752 (`ca-mb/family_tax_benefit_dependent_children_amount_line_9`),
-# and a core/times_count step of the claim by the count, which is line 9.
+# Guide 5007-PC, Schedule MB428-A, line 9: "If you have a spouse or common-law partner, only the spouse or
+# common-law partner with the higher net income can claim this amount."
+# The count is read from MB479 line 16 (`ca-mb/mb479.mb479_dependent_children_number_line_16`, an
+# optional input of that form, 0 when left out), and the printed $2,752 is a dataset
+# (`ca-mb/family_tax_benefit_dependent_children_amount_line_9`). The higher net income rule is built as
+# ON428 line 75's is: the filer's net income before its floor, the partner's and the T1's partner answer
+# are copied; the partner's net income is compared only when there is a partner and a child (left blank
+# there, it is refused), else the filer's own; the claim is 0 when that figure is above the filer's, and
+# equal net incomes claim. The number of children times that claim, times $2,752, is line 9. Only the
+# last step is a line of the form.
 form:
   name: ca-mb/mb428_a
 capabilities:
@@ -13,6 +18,70 @@ capabilities:
       records: ca-mb/mb479.mb479_dependent_children_number_line_16
     produces:
       output: ca-mb/mb428_a_dependent_children_number_line_9
+  - name: core/record_total
+    title: "Net income from line 23600 of your return before its floor"
+    unit: ca/cad
+    consumes:
+      records: ca/t1_taxable_income.net_income_signed
+    produces:
+      output: ca-mb/mb428_a_net_income_line_9
+  - name: core/record_total
+    title: "Spouse or common-law partner's net income from line 23600 of their return"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
+    blank:
+      records:
+        ca/spouse_net_income_line_4_if_spouse: pass_on
+    produces:
+      output: ca-mb/mb428_a_spouse_net_income_line_9
+  - name: core/first_record_count
+    title: "Spouse or common-law partner on December 31"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
+    produces:
+      output: ca-mb/mb428_a_spouse_or_common_law_partner_line_9
+  - name: ca/count_by_conditions
+    title: "Partner's net income needed for the amount for dependent children"
+    params:
+      conditions: ca-mb/family_tax_benefit_partner_figure_needed_conditions
+    consumes:
+      counts:
+        - ca-mb/mb428_a_spouse_or_common_law_partner_line_9
+        - ca-mb/mb428_a_dependent_children_number_line_9
+      amounts: []
+    produces:
+      output: ca-mb/mb428_a_partner_figure_needed_line_9
+  - name: core/choose_by_count
+    title: "Net income to compare with the filer's"
+    unit: ca/cad
+    consumes:
+      count: ca-mb/mb428_a_partner_figure_needed_line_9
+      when_none: ca-mb/mb428_a_net_income_line_9
+      when_any: ca-mb/mb428_a_spouse_net_income_line_9
+    blank:
+      when_any: compute
+    produces:
+      output: ca-mb/mb428_a_compared_net_income_line_9
+  - name: ca/count_by_conditions
+    title: "Individual with the higher net income may claim the amount for dependent children"
+    params:
+      conditions: ca-mb/family_tax_benefit_higher_net_income_conditions
+    consumes:
+      counts: []
+      amounts:
+        - ca-mb/mb428_a_compared_net_income_line_9
+        - ca-mb/mb428_a_net_income_line_9
+    produces:
+      output: ca-mb/mb428_a_higher_income_claim_line_9
+  - name: core/multiply_counts
+    title: "Number of dependent children claimed"
+    consumes:
+      counts:
+        - ca-mb/mb428_a_dependent_children_number_line_9
+        - ca-mb/mb428_a_higher_income_claim_line_9
+    produces:
+      output: ca-mb/mb428_a_dependent_children_counted_line_9
   - name: core/credit_amount
     title: "Number of dependent children claim"
     unit: ca/cad
@@ -28,6 +97,6 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       amount: ca-mb/mb428_a_dependent_children_amount_claim_line_9
-      count: ca-mb/mb428_a_dependent_children_number_line_9
+      count: ca-mb/mb428_a_dependent_children_counted_line_9
     produces:
       output: ca-mb/mb428_a_dependent_children_amount_line_9
