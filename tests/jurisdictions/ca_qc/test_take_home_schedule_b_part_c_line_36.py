@@ -22,6 +22,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+import pytest
 import yaml
 
 from tax_engine.domain.artifact import Artifact
@@ -152,9 +153,18 @@ def test_the_part_is_two_record_totals_and_one_sum_with_the_typed_blank_read_as_
     ]
 
 
-def test_the_output_kind_is_a_registered_non_negative_amount() -> None:
-    kind = quebec_kinds().kind(LINE_36)
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        LINE_36,
+        "ca-qc/schedule_b_own_premium_line_36",
+        "ca-qc/schedule_b_spouse_premium_line_36",
+    ],
+)
+def test_the_kinds_are_registered_non_negative_amounts(identifier: str) -> None:
+    kind = quebec_kinds().kind(identifier)
 
-    assert kind is SCHEDULE_B_LINE_36
     assert isinstance(kind, AmountKind)
     assert kind.non_negative
+    if identifier == LINE_36:
+        assert kind is SCHEDULE_B_LINE_36
