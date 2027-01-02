@@ -3,7 +3,7 @@
 Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A, line 44: "If you did not have a spouse on
 December 31, 2025, but you had a dependent child (see line 447 in the guide for the definition),
 enter $12,350. If you had more than one dependent child, enter $16,570." The dataset holds one
-condition, the number of dependent children (the first count) is more than 0. The count is 1 when
+condition over three counts of dependent children: any of them is more than 0. The count is 1 when
 it applies and 0 when it does not. It is a count, so nothing is rounded.
 """
 
@@ -35,6 +35,8 @@ SOURCE_FORM = "Revenu Quebec TP-1.D.K-V (2025-12), Schedule K, Part A"
 
 # Made up for this test and not registered: the number of children and the count it gives.
 CHILDREN = CountKind("ex/children")
+NOT_SHARED = CountKind("ex/children_not_shared")
+SHARED = CountKind("ex/children_shared")
 APPLIES = CountKind("ex/applies")
 
 
@@ -46,7 +48,11 @@ def test_2025_condition_is_at_least_one_dependent_child() -> None:
         (
             Condition(
                 "At least one dependent child",
-                (ConditionPart((ConditionTest("count", 1, "more_than", D(0), None),)),),
+                (
+                    ConditionPart(
+                        tuple(ConditionTest("count", n, "more_than", D(0), None) for n in (1, 2, 3))
+                    ),
+                ),
             ),
         ),
     )
@@ -60,10 +66,10 @@ def test_2025_condition_cites_the_form_and_does_not_round() -> None:
     assert data.rounding == NO_ROUNDING
 
 
-def test_2025_condition_reads_one_count_and_no_amount() -> None:
+def test_2025_condition_reads_three_counts_and_no_amount() -> None:
     values = SOURCE.get(FAMILY, 2025, CONDITIONS).values
 
-    assert values.count_positions_read == frozenset({1})
+    assert values.count_positions_read == frozenset({1, 2, 3})
     assert values.amount_positions_read == frozenset()
 
 
@@ -71,8 +77,12 @@ def test_2025_condition_reads_one_count_and_no_amount() -> None:
 def test_the_count_is_1_when_the_condition_applies_and_0_otherwise(
     children: int, count: int
 ) -> None:
-    capability = CountByConditions(SOURCE.get(FAMILY, 2025, CONDITIONS), (CHILDREN,), (), APPLIES)
+    capability = CountByConditions(
+        SOURCE.get(FAMILY, 2025, CONDITIONS), (CHILDREN, NOT_SHARED, SHARED), (), APPLIES
+    )
 
-    result = capability.compute((Artifact(CHILDREN, children),)).outputs
+    result = capability.compute(
+        (Artifact(CHILDREN, children), Artifact(NOT_SHARED, 0), Artifact(SHARED, 0))
+    ).outputs
 
     assert result == (Artifact(APPLIES, count),)

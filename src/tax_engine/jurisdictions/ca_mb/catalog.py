@@ -786,6 +786,51 @@ MB428_A_DEPENDENT_CHILDREN_NUMBER_LINE_9 = CountKind.declare(
 multiplied by $2,752": the count on MB479 line 16, taken from that form's export by
 `core/first_record_count`; 0 when left out."""
 
+MB428_A_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_net_income_line_9", non_negative=False
+)
+"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
+income rule of Schedule MB428-A line 9. Signed; not a line of the form."""
+
+MB428_A_SPOUSE_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_spouse_net_income_line_9", non_negative=False
+)
+"""Spouse's or common-law partner's net income from line 23600 of their return, the figure of
+Schedule 5 line 4 read for the higher net income rule of Schedule MB428-A line 9. Signed; blank
+where no figure is given. Not a line of the form."""
+
+MB428_A_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_spouse_or_common_law_partner_line_9", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer for the higher net
+income rule of Schedule MB428-A line 9: 1 or 0. Not a line of the form."""
+
+MB428_A_PARTNER_FIGURE_NEEDED_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_partner_figure_needed_line_9", non_negative=True
+)
+"""Whether the partner's net income is needed for Schedule MB428-A line 9: 1 when the filer had a
+spouse or common-law partner on December 31 and has dependent children, else 0. Not a line of the
+form."""
+
+MB428_A_COMPARED_NET_INCOME_LINE_9 = AmountKind.declare(
+    CATALOG, "mb428_a_compared_net_income_line_9", non_negative=False
+)
+"""Net income to compare with the filer's for Schedule MB428-A line 9: the partner's when it is
+needed, else the filer's own, which is never above itself. Signed; not a line of the form."""
+
+MB428_A_HIGHER_INCOME_CLAIM_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_higher_income_claim_line_9", non_negative=True
+)
+"""Whether the filer may claim Schedule MB428-A line 9, guide 5007-PC: "If you have a spouse or
+common-law partner, only the spouse or common-law partner with the higher net income can claim this
+amount": 0 when the partner's net income is above the filer's, else 1."""
+
+MB428_A_DEPENDENT_CHILDREN_COUNTED_LINE_9 = CountKind.declare(
+    CATALOG, "mb428_a_dependent_children_counted_line_9", non_negative=True
+)
+"""Number of dependent children the filer can claim on Schedule MB428-A line 9: the number of
+dependent children times the higher net income claim."""
+
 MB428_A_DISABILITY_AMOUNT_CLAIM_LINE_7 = AmountKind.declare(
     CATALOG, "mb428_a_disability_amount_claim_line_7", non_negative=True
 )
@@ -821,7 +866,8 @@ MB428_A_DEPENDENT_CHILDREN_AMOUNT_LINE_9 = AmountKind.declare(
     CATALOG, "mb428_a_dependent_children_amount_line_9", non_negative=True
 )
 """Amount for dependent children, Schedule MB428-A line 9 "Number of dependent children Line 60760
-multiplied by $2,752 =": the printed claim times the number of dependent children."""
+multiplied by $2,752 =": the printed claim times the number of dependent children the filer can
+claim."""
 
 MB428_A_LINE_10 = AmountKind.declare(CATALOG, "mb428_a_line_10", non_negative=True)
 """Sum of lines 1 to 9, Schedule MB428-A line 10 "Line 10: Add lines 1 to 9.": the basic amount of

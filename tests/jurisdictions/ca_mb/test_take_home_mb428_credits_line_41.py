@@ -103,6 +103,7 @@ CASES = [
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield MB428_LINES_13_AND_16_STUB

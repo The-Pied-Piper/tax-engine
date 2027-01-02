@@ -4,12 +4,14 @@ and every 2027 file marked provisional with a derivation.
 The 2027 forms are not published. The figures are the Government of Canada's: T4127 (Jan 2027)
 Table 8.1 (brackets), Table 8.2 (basic amount and the index rate 0.033) and the Newfoundland and
 Labrador change notice. The other indexed amounts are the 2026 figure times 1.033, rounded to the
-nearest dollar, a half going up (NL Income Tax Act, 2000 s.6.1(3)(c)).
+nearest dollar, a half going up (NL Income Tax Act, 2000 s.6.1(3)(c)). The age amount and its
+income threshold instead index the unrounded prior year amount (s.6.1(2)), chained from s.9(2).
 """
 
 from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
+from math import prod
 from pathlib import Path
 from typing import Any
 
@@ -40,8 +42,6 @@ INDEX_RATE = D("1.033")
 
 # (family, 2026 figure): indexed by 1.033 and rounded to the nearest dollar, a half going up.
 INDEXED = [
-    ("age_income_threshold", "39138.00", "40430.00"),
-    ("age_maximum", "7142.00", "7378.00"),
     ("disability_amount_self", "7549", "7798"),
     ("disability_self_base_amount", "7549.00", "7798.00"),
     ("disability_self_care_threshold", "3020.00", "3120.00"),
@@ -70,6 +70,22 @@ def test_2027_indexed_amount_is_the_2026_amount_times_1_033_to_the_nearest_dolla
     assert new_data.values == Credit(amount=D(new))
     assert new_data.tax_year == 2027
     assert T4127 in new_data.sources
+
+
+# The yearly index factors, 2021 to 2027 (T4032-NL; T4127 Table 8.2 for 2024 and 2027).
+FACTORS = [D(f) for f in ("1.004", "1.028", "1.059", "1.042", "1.023", "1.011", "1.033")]
+
+
+@pytest.mark.parametrize(
+    ("family", "base", "new"),
+    [("age_income_threshold", "33226", "40429.00"), ("age_maximum", "6063", "7377.00")],
+)
+def test_2027_age_figure_indexes_the_unrounded_chain(family: str, base: str, new: str) -> None:
+    data = SOURCE.get(f"ca-nl/{family}", 2027, CREDIT)
+
+    assert data.values == Credit(amount=D(new))
+    assert D(new) == prod(FACTORS, start=D(base)).quantize(D(1), ROUND_HALF_UP)
+    assert T4127 in data.sources
 
 
 def test_2027_medical_dollar_limit_is_the_2026_amount_indexed() -> None:

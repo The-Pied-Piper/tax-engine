@@ -35,7 +35,6 @@ CARRIED_FORWARD_FAMILIES = [
     "cwb_spouse_works_more_conditions",
     "cwb_reduction_rate",
     "exact_rounding",
-    "schedule_b_line_20_conditions",
     "schedule_b_line_31_rate",
     "schedule_k_had_dependent_child_conditions",
     "schedule_k_month_months",
