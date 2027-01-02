@@ -9,7 +9,8 @@ neither tenant nor owner, one owner or tenant (owner ruling 19 Nov 2026). The tw
 are checked by `ca/yes_or_no_count`, which refuses a count above 1.
 
 Line 40 asks "On December 31, 2025, were you living with your spouse?": its own optional answer,
-1 or 0, blank 0, checked by `ca/yes_or_no_count`; it drives the spouse amount and the couple
+1 or 0, blank read as yes for a filer with a spouse, checked by `ca/yes_or_no_count`; it drives
+the spouse amount and the couple
 housing amount. Part B (lines 44 to 52, the spouse as tenant or owner) has no lines of its own:
 only one spouse completes the schedule, so the tenant or owner answer and the number of owners or
 tenants cover either spouse, as their basis text says.
@@ -99,7 +100,7 @@ def test_the_parts_declare_the_six_answers_with_their_defaults() -> None:
             "title": "On December 31, were you living with your spouse?",
             "reference": "40",
             "required": False,
-            "default": "0",
+            "default": None,
             "basis": "On December 31, 2025, were you living with your spouse?",
         },
         {

@@ -209,6 +209,7 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("schedule_k_spouse_months_and_situations_conditions", CONDITIONS),
     ("schedule_k_spouse_other_situations_without_months_conditions", CONDITIONS),
     ("solidarity_living_alone_or_with_spouse_maximum", AMOUNT),
+    ("solidarity_lived_with_spouse_conditions", CONDITIONS),
     ("solidarity_occupants_conditions", CONDITIONS),
     ("solidarity_reduction_rate", RATE),
     ("solidarity_reduction_rate_one_component", RATE),

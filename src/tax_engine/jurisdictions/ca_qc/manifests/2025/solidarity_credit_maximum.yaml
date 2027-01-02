@@ -6,15 +6,17 @@
 # the child supplements, 158 per child and 79 per child in shared custody), added. A partner adds
 # the spouse amount (363) to the QST component, read from Schedule D line 40 "On December 31,
 # 2025, were you living with your spouse?" (its own optional answer, checked by
-# `ca/yes_or_no_count`); the couple alone, one or two owners or tenants, takes the couple amount,
-# a larger number shares the multiple amount twice (906 x 2), the quotient rounded once. The child
-# supplements belong to the housing component, so they are zero when it is not received. The
-# figures are a listed check: the fiche is a web page. The answers are read from
-# `solidarity_credit_answers.yaml`; the printed amounts from `solidarity_credit_amounts.yaml`. The
-# checks mirror NL428 line 40 (`ca/yes_or_no_count`, `core/times_count`, `core/choose_by_count`).
-# Every dollars-and-cents result is rounded half-up to the cent through ca-qc/cent_rounding; the
-# division by the number of owners or tenants is kept as an exact fraction and rounded once. The
-# form prints no line for these figures, so no step has a reference or a title.
+# `ca/yes_or_no_count`; left blank, a filer with a spouse on December 31 is read as living with
+# them, unless they answered yes to line 12, lived alone); the couple alone, one or two owners or
+# tenants, takes the couple amount, a larger number shares the multiple amount twice (906 x 2),
+# the quotient rounded once. The child supplements belong to the housing component, so they are
+# zero when it is not received. The figures are a listed check: the fiche is a web page. The
+# answers are read from `solidarity_credit_answers.yaml`; the printed amounts from
+# `solidarity_credit_amounts.yaml`. The checks mirror NL428 line 40 (`ca/yes_or_no_count`,
+# `core/times_count`, `core/choose_by_count`). Every dollars-and-cents result is rounded half-up
+# to the cent through ca-qc/cent_rounding; the division by the number of owners or tenants is kept
+# as an exact fraction and rounded once. The form prints no line for these figures, so no step has
+# a reference or a title.
 form:
   name: ca-qc/solidarity_credit
 capabilities:
@@ -41,14 +43,29 @@ capabilities:
     consumes:
       count: ca-qc/solidarity_lived_with_spouse_line_40
     blank:
-      count: "0"
+      count: pass_on
     produces:
       output: ca-qc/solidarity_lived_with_spouse_checked_line_40
+  - name: ca/count_by_conditions
+    params:
+      conditions: ca-qc/solidarity_lived_with_spouse_conditions
+    consumes:
+      counts:
+        - ca-qc/solidarity_lived_alone_checked_line_12
+        - ca-qc/solidarity_lived_with_spouse_line_40
+      amounts: []
+    blank:
+      counts: "0"
+    produces:
+      output: ca-qc/solidarity_lived_with_spouse_possible
   - name: core/multiply_counts
     consumes:
       counts:
         - ca-qc/solidarity_lived_with_spouse_checked_line_40
         - ca-qc/solidarity_family_income_spouse
+        - ca-qc/solidarity_lived_with_spouse_possible
+    blank:
+      ca-qc/solidarity_lived_with_spouse_checked_line_40: "1"
     produces:
       output: ca-qc/solidarity_spouse
   - name: core/count_at_most_figure_with_others
