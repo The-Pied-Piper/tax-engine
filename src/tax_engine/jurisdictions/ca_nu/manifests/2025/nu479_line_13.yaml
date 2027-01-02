@@ -12,8 +12,8 @@
 #    answer (1 or 0, a blank read as 0); not a line of the form.
 # 3. ca/yes_or_no_count checks the optional "single at any time in 2025" answer, a blank read as 0;
 #    not a line of the form.
-# 4. ca/count_by_conditions: 1 when the custody answer is yes and either the partner answer is not
-#    yes or the single at any time answer is yes, else 0, from the `ca-nu/single_parent_conditions`
+# 4. ca/count_by_conditions: 1 when the custody test holds (nu479_line_13_custody.yaml) and either
+#    the partner answer is not yes or the single at any time answer is yes, else 0, from the `ca-nu/single_parent_conditions`
 #    dataset (not a line of the form).
 # 5-6. core/apply_rate gives 2% of line 11, unrounded, and core/capped_amount takes the lesser of
 #    that and the `ca-nu/cost_of_living_supplement_maximum` dataset, a ceiling and not a refusal,
@@ -50,7 +50,7 @@ capabilities:
       conditions: ca-nu/single_parent_conditions
     consumes:
       counts:
-        - ca-nu/nu479_custody_of_a_child_checked
+        - ca-nu/nu479_custody_of_a_child_counted
         - ca-nu/nu479_spouse_or_common_law_partner
         - ca-nu/nu479_single_at_any_time_checked
       amounts: []

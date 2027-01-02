@@ -2,8 +2,8 @@
 # supplement for single parents": "You have custody of a child, for at least 50% of the time, who
 # is under 18 years of age, or who is 18 years of age or older and is dependent on you due to a
 # mental or physical impairment". One yes or no, 1 or 0, as the guide states the test; the T1's
-# parent answer is any child and is not used here. A request that leaves it out is read as no.
-# Line 13 reads it (nu479_line_13.yaml).
+# parent answer is any child and is not used here. A request that leaves it out is answered
+# by the eligible dependant claim of a parent (nu479_line_13_custody.yaml), which also reads it.
 form:
   name: ca-nu/nu479
 inputs:

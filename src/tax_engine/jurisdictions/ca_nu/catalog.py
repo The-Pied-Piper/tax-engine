@@ -104,6 +104,34 @@ NU479_CUSTODY_OF_A_CHILD_CHECKED = CountKind.declare(
 or 1 (`ca/yes_or_no_count`), a blank read as 0. A count of 2 or more is refused, not capped. Not a
 printed line."""
 
+NU479_CUSTODY_OF_A_CHILD_NOT_ANSWERED_NO = CountKind.declare(
+    CATALOG, "nu479_custody_of_a_child_not_answered_no", non_negative=True
+)
+"""The custody answer read with a blank as 1, so 0 only when it was answered no
+(`ca/yes_or_no_count`). Not a printed line."""
+
+NU479_PARENT_OF_A_CHILD = CountKind.declare(CATALOG, "nu479_parent_of_a_child", non_negative=True)
+"""Was a parent of a child: the T1's checked answer, 1 or 0, a blank read as 0. Not a printed
+line."""
+
+NU479_CUSTODY_OF_A_CHILD_COUNTED = CountKind.declare(
+    CATALOG, "nu479_custody_of_a_child_counted", non_negative=True
+)
+"""Custody of a child as line 13 counts it: 1 when the custody answer is yes, or a parent claims an
+eligible dependant and did not answer no, else 0 (`ca/count_by_conditions`). Not a printed line."""
+
+NU479_ELIGIBLE_DEPENDANT_NET_INCOME = AmountKind.declare(
+    CATALOG, "nu479_eligible_dependant_net_income", non_negative=False
+)
+"""The eligible dependant's net income (Schedule 5 line 30400 line 4), copied, blank when not given.
+Not a printed line."""
+
+NU479_ELIGIBLE_DEPENDANT_NET_INCOME_NOT_BELOW_ZERO = AmountKind.declare(
+    CATALOG, "nu479_eligible_dependant_net_income_not_below_zero", non_negative=False
+)
+"""That net income with a negative figure read as 0, blank when not given. Signed, as the custody
+count reads a blank one as -1, which is no claim. Not a printed line."""
+
 NU479_SPOUSE_OR_COMMON_LAW_PARTNER = CountKind.declare(
     CATALOG, "nu479_spouse_or_common_law_partner", non_negative=True
 )

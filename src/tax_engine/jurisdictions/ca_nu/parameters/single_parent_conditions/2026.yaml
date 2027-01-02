@@ -5,7 +5,7 @@
 # 2025". Guide 5014-PC, "Cost of living supplement for single parents": "You are considered a single
 # parent if, at any time in 2025, you met all of the following conditions: You are not married or
 # living in a common-law partnership ... You have custody of a child". Mapped to the answers: the
-# custody answer is yes (count 1, equal to 1) and either the partner answer is not yes (count 2,
+# custody test holds (count 1, equal to 1) and either the partner answer is not yes (count 2,
 # equal to 0) or the single at any time answer is yes (count 3, equal to 1); a blank answer is read
 # as 0. The count is 1 when it applies, else 0; nothing is rounded.
 family: ca-nu/single_parent_conditions

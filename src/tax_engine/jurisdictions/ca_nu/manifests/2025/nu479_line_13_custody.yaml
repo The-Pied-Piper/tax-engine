@@ -1,0 +1,66 @@
+# NU479 line 13's custody test, answered by either of two things the filer may give. Guide 5014-PC,
+# "Cost of living supplement for single parents": "You have custody of a child, for at least 50% of
+# the time, who is under 18 years of age". The custody answer (nu479_line_13_input.yaml) counts when
+# it is yes. Where it is left out, a parent (the T1's parent answer) who claims an eligible
+# dependant (gives the net income of Schedule 5 line 30400 line 4, the figure NU428 line 15 takes)
+# has that child in their custody. A custody answer of no is kept. None of these steps is a line of
+# the form:
+# 1. ca/yes_or_no_count reads the custody answer with a blank as 1, so 0 means it was answered no.
+# 2. core/first_record_count takes the T1's checked parent answer (1 or 0, a blank read as 0).
+# 3-4. core/record_total takes the dependant's net income and core/sum_not_below_zero reads a
+#    negative one as 0, a blank passed on by both.
+# 5. ca/count_by_conditions: 1 when either holds (`ca-nu/custody_of_a_child_conditions`), else 0.
+#    A blank dependant net income is read as -1, which is no claim.
+form:
+  name: ca-nu/nu479
+capabilities:
+  - name: ca/yes_or_no_count
+    title: "Custody of a child not answered no"
+    consumes:
+      count: ca-nu/nu479_custody_of_a_child
+    blank:
+      count: "1"
+    produces:
+      output: ca-nu/nu479_custody_of_a_child_not_answered_no
+  - name: core/first_record_count
+    title: "Was a parent of a child"
+    consumes:
+      records: ca/t1_lines_copied_by_provinces.parent_of_a_child_checked
+    produces:
+      output: ca-nu/nu479_parent_of_a_child
+  - name: core/record_total
+    title: "Eligible dependant's net income"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.eligible_dependant_net_income_line_4
+    blank:
+      records:
+        ca/eligible_dependant_net_income_line_4: pass_on
+    produces:
+      output: ca-nu/nu479_eligible_dependant_net_income
+  - name: core/sum_not_below_zero
+    title: "Eligible dependant's net income, not below zero"
+    unit: ca/cad
+    params:
+      rounding: ca-nu/cent_rounding
+    consumes:
+      parts: [ca-nu/nu479_eligible_dependant_net_income]
+    blank:
+      ca-nu/nu479_eligible_dependant_net_income: pass_on
+    produces:
+      output: ca-nu/nu479_eligible_dependant_net_income_not_below_zero
+  - name: ca/count_by_conditions
+    title: "Had custody of a child"
+    params:
+      conditions: ca-nu/custody_of_a_child_conditions
+    consumes:
+      counts:
+        - ca-nu/nu479_custody_of_a_child_checked
+        - ca-nu/nu479_custody_of_a_child_not_answered_no
+        - ca-nu/nu479_parent_of_a_child
+      amounts:
+        - ca-nu/nu479_eligible_dependant_net_income_not_below_zero
+    blank:
+      amounts: "-1"
+    produces:
+      output: ca-nu/nu479_custody_of_a_child_counted

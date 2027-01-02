@@ -1,0 +1,27 @@
+# Nunavut cost of living supplement for single parents: custody of a child (NU479 line 13)
+# Guide 5014-PC, "Cost of living supplement for single parents": "You have custody of a child, for
+# at least 50% of the time, who is under 18 years of age". Mapped to the answers: the custody answer
+# is yes (count 1, equal to 1), or it is not answered no (count 2, equal to 1), the filer is a parent
+# (count 3, equal to 1) and gives an eligible dependant's net income (amount 1, more than -1, which
+# a blank is read as). The count is 1 when either applies, else 0; nothing is rounded.
+family: ca-nu/custody_of_a_child_conditions
+tax_year: 2025
+kind: conditions
+sources:
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-tc/5014-tc-25e.txt
+  - https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-25e.txt
+rounding: none
+count_when_any_applies: "1"
+conditions:
+  - text: You answered that you had custody of a child
+    parts:
+      - tests:
+          - {reads: count, position: "1", relation: equal_to, than: "1"}
+  - text: You claim an eligible dependant as a parent and did not answer no to custody of a child
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: count, position: "3", relation: equal_to, than: "1"}
+      - tests:
+          - {reads: amount, position: "1", relation: more_than, than: "-1"}

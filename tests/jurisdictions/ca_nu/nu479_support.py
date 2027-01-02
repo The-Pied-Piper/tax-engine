@@ -70,6 +70,7 @@ LINE_11 = "ca-nu/nu479_adjusted_net_income_over_base_line_11"
 BEFORE_MAXIMUM = "ca-nu/nu479_supplement_before_maximum"
 CLAIM = "ca-nu/nu479_supplement_claim"
 CUSTODY = "ca-nu/nu479_custody_of_a_child_checked"
+CUSTODY_COUNTED = "ca-nu/nu479_custody_of_a_child_counted"
 PARTNER = "ca-nu/nu479_spouse_or_common_law_partner"
 SINGLE_PARENT = "ca-nu/nu479_single_parent"
 LINE_13 = "ca-nu/nu479_cost_of_living_supplement_line_13"
@@ -159,6 +160,7 @@ def _form(exports: tuple[str, ...]) -> str:
 
 def _part_files(include_form: bool, federal: tuple[str, ...]) -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5")
     for name in (*T1_PARTS, *federal):
         yield next(FEDERAL_FORMS.rglob(name))
     if include_form:
@@ -222,6 +224,9 @@ def worksheets(
     for identifier, answer in ((CUSTODY_INPUT, custody), (T1_PARTNER, partner)):
         if answer is not None:
             given.append(Artifact(kinds.kind(identifier), answer))
+    # Schedule 5 needs a partner's net income once there is a partner.
+    if partner == 1:
+        given.append(Artifact(kinds.kind("ca/spouse_net_income_line_4"), D("30000")))
     if single is not None:
         given.append(Artifact(kinds.kind(SINGLE_AT_ANY_TIME), single))
     return service(

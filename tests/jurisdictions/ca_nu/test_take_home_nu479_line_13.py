@@ -129,7 +129,7 @@ def test_the_part_is_the_two_answers_the_count_the_rate_the_cap_and_the_product(
             "title": "Was a single parent",
             "params": {"conditions": s.SINGLE_PARENT_CONDITIONS},
             "consumes": {
-                "counts": [s.CUSTODY, s.PARTNER, s.SINGLE_AT_ANY_TIME_CHECKED],
+                "counts": [s.CUSTODY_COUNTED, s.PARTNER, s.SINGLE_AT_ANY_TIME_CHECKED],
                 "amounts": [],
             },
             "produces": {"output": s.SINGLE_PARENT},
