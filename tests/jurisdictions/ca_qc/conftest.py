@@ -133,6 +133,36 @@ def _with_spouse_line_275(
     return tuple(extra), (*parts, *(part for part in needed if part not in parts))
 
 
+FAMILY_ALLOWANCE_CHILDREN_PARTS = (
+    "tp1_schedule_k_line_44.yaml",
+    "solidarity_credit.yaml",
+    "solidarity_credit_answers.yaml",
+    "solidarity_credit_maximum.yaml",
+    "solidarity_credit_amounts.yaml",
+)
+
+
+def _with_family_allowance_children(
+    form: str, parts: tuple[str, ...]
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """The solidarity credit owns the Family Allowance children, which its maximum and Schedule K
+    line 44 read, so a test that composes any of these gets the real children inputs part. One that
+    composes line 44 alone also gets a form declaration of the solidarity credit that exports
+    them."""
+    children = "solidarity_credit_children_inputs.yaml"
+    extra: tuple[str, ...] = ()
+    if "ca-qc/solidarity_credit" not in form and "solidarity_credit.yaml" not in parts:
+        if "tp1_schedule_k_line_44.yaml" in parts:
+            extra = (
+                _form_declaration(
+                    "ca-qc/solidarity_credit",
+                    "ca-qc/solidarity_children",
+                    "ca-qc/solidarity_shared_custody_children",
+                ),
+            )
+    return extra, (*parts, *(() if children in parts else (children,)))
+
+
 @pytest.fixture
 def take_home_service(tmp_path: Path) -> TakeHomeService:
     """A builder of services over a temporary Quebec take-home manifest.
@@ -166,6 +196,9 @@ def take_home_service(tmp_path: Path) -> TakeHomeService:
         extra_forms: tuple[str, ...] = ()
         if any(part in SPOUSE_LINE_275_READERS for part in parts):
             extra_forms, parts = _with_spouse_line_275(form, parts)
+        if any(part in FAMILY_ALLOWANCE_CHILDREN_PARTS for part in parts):
+            children_forms, parts = _with_family_allowance_children(form, parts)
+            extra_forms = (*extra_forms, *children_forms)
         folder = tmp_path / "manifests" / "2025"
         folder.mkdir(parents=True)
         (folder / "00_header.yaml").write_text(header, encoding="utf-8")
