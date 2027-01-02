@@ -1,15 +1,16 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2027 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2026 file; no 2027 figure is published.
+# Provisional: derived from the 2025 form's line 21 rule and Quebec Finance's 2027 work premium thresholds; to be confirmed against the 2027 form text when CRA publishes it.
+# Derivation: 20% x (13,132 - 2,400) = 2,146.40; 13,132 is Quebec's 2027 general work premium reduction threshold, one adult.
 # Quebec Schedule 6 (5005-S6, 2025 edition) line 21: "... If you had an eligible dependant but did not have an eligible spouse, enter $2,044.00. ..."
 # The printed $2,044.00 for a filer with an eligible dependant and no eligible spouse, claimed whole; line 21 chooses it when the answer to line 38100 is yes. A dollars-and-cents figure, so it rounds half-up to the cent, which changes nothing.
-# The cent rounding of the file changes nothing on a whole-dollar figure.
 # The 2027 form is not yet published, so the figure is not yet confirmed against it.
-# Doubt: the 2026 figure was derived with the federal 2.0% factor, which is not confirmed to be the one Quebec Schedule 6 uses (Quebec's own indexation is 2.05% for 2026 and 3.15% for 2027, and Quebec has a CWB reconfiguration agreement); no 2027 Quebec Schedule 6 figure is published, so the 2026 figure is carried unchanged.
+# The tie to the threshold is inferred, not published: the 2025 form prints 2,044.00 = 20% x (12,620 - 2,400).
+# The rate and base amount are carried unchanged.
 # MUST BE REPLACED from the printed figure when CRA posts the 2027 Quebec Schedule 6.
 family: ca-qc/cwb_maximum_with_eligible_dependant
 tax_year: 2027
 kind: credit
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.txt
+  - Quebec Ministere des Finances, Parameters of the Personal Income Tax System for 2027 (Dec 2026), Table 3, https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_RegimeImpot2027.pdf
 rounding: {increment: "0.01", mode: half_up}
-amount: "2085"
+amount: "2146.40"
