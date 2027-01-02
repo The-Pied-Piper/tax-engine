@@ -68,7 +68,6 @@ def test_2027_single_figure(family: str, kind: ParameterKind[Any], figure: str) 
         ("age_income_threshold", CREDIT),
         ("age_maximum", CREDIT),
         ("disability_amount_self", CREDIT),
-        ("medical_expenses_maximum", AMOUNT),
     ],
 )
 def test_2027_indexed_amount_is_the_2026_amount_times_1_026_to_the_nearest_dollar(
@@ -80,6 +79,14 @@ def test_2027_indexed_amount_is_the_2026_amount_times_1_026_to_the_nearest_dolla
         return values.value if isinstance(values, Amount) else values.amount
 
     assert figure(2027) == (figure(2026) * D("1.026")).quantize(D("1"), ROUND_HALF_UP)
+
+
+def test_2027_medical_expenses_maximum_is_indexed_from_the_unrounded_2026_amount() -> None:
+    federal = SOURCE.get("ca/medical_threshold_ceiling", 2027, AMOUNT)
+
+    unrounded_2026 = D("2890.48")
+    assert (unrounded_2026 * D("1.026")).quantize(D("1"), ROUND_HALF_UP) == D("2966")
+    assert SOURCE.get("ca-nt/medical_expenses_maximum", 2027, AMOUNT).values == federal.values
 
 
 def test_2027_brackets_are_the_t4127_table_8_1_thresholds_with_cumulative_tax() -> None:
