@@ -1,5 +1,6 @@
-# Provisional: taken from the 2025 form text named in sources; to be confirmed against the 2026 form text when CRA publishes it.
-# Derivation: carried forward unchanged from the 2025 file; neither T4127 (Jan and Jul 2026) nor an indexation page prints this figure and the 2026 form is not yet published, so it is unconfirmed. Not indexed by guesswork.
+# Provisional: taken from the CRA indexation page named in sources; to be confirmed against the 2026 form text when CRA publishes it.
+# Derivation: 2890 as published for 2026 on the CRA indexation page (row "Medical expense tax credit (3% of net income ceiling)"), replacing the 2025 figure 2834 carried forward. Nunavut Income Tax Act s. 2.23 applies federal s. 118.2 with the federal s. 117.1 adjustments, so the limit is the federal ceiling. The 2026 form is not yet published.
+# The comment below describes the 2025 form the 2025 figure came from.
 # Nunavut medical expenses dollar limit, 2026 tax year (Form NU428 line 42): "Enter whichever is less: $2,834 or the amount on line 41." A plain cap, not a credit.
 # The product is a dollars-and-cents line, so it rounds half-up to the cent, the project's choice, as the form states no rounding rule.
 family: ca-nu/medical_expenses_maximum
@@ -9,5 +10,7 @@ title: "medical expenses maximum"
 unit: ca/cad
 sources:
   - https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-25e.txt
+  - https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
+  - https://prod.gov.nu.ca/sites/default/files/documents/2021-10/income_tax_act-eng.pdf
 rounding: {increment: "0.01", mode: half_up}
-amount: "2834"
+amount: "2890"
