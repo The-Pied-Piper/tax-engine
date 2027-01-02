@@ -1540,7 +1540,8 @@ MB479_DISABLED_DEPENDANTS_CREDIT_LINE_15 = AmountKind.declare(
 )
 """Disabled dependants credit, MB479 line 15 box B "Number of disabled dependants Line 60970
 multiplied by $62 =": the number counted (the line's box A, the filer's count
-less the dependants the guide bars) times $62, rounded to the cent; line 17 adds it."""
+less the dependants the guide bars, 0 for the partner with the lower net income) times $62,
+rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDENT_CHILDREN_NUMBER_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_number_line_16", non_negative=True
@@ -1566,7 +1567,8 @@ MB479_DEPENDENT_CHILDREN_CREDIT_LINE_16 = AmountKind.declare(
 )
 """Dependent children credit, MB479 line 16 box B "Number of dependent children Line 60999
 multiplied by $26 =": the number counted (the line's box A, the filer's count
-less the dependants the guide bars) times $26, rounded to the cent; line 17 adds it."""
+less the dependants the guide bars, 0 for the partner with the lower net income) times $26,
+rounded to the cent; line 17 adds it."""
 
 MB479_DEPENDANT_SOCIAL_ASSISTANCE_LINE_13 = CountKind.declare(
     CATALOG, "mb479_dependant_social_assistance_line_13", non_negative=True
@@ -1657,8 +1659,8 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DISABLED_DEPENDANTS_COUNTED_LINE_15 = CountKind.declare(
     CATALOG, "mb479_disabled_dependants_counted_line_15", non_negative=True
 )
-"""Number of disabled dependants counted, MB479 line 15 box A: the number after social assistance
-less those confined, the figure the line prints and box B multiplies."""
+"""Number of disabled dependants counted, MB479 line 15 box A: the number after the bars times the
+higher net income claim, the figure the line prints and box B multiplies."""
 
 MB479_DEPENDENT_CHILDREN_SOCIAL_ASSISTANCE_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_social_assistance_line_16", non_negative=True
@@ -1688,8 +1690,60 @@ a dependant who is also on social assistance in the answer above only."""
 MB479_DEPENDENT_CHILDREN_COUNTED_LINE_16 = CountKind.declare(
     CATALOG, "mb479_dependent_children_counted_line_16", non_negative=True
 )
-"""Number of dependent children counted, MB479 line 16 box A: the number after social assistance
-less those confined, the figure the line prints and box B multiplies."""
+"""Number of dependent children counted, MB479 line 16 box A: the number after the bars times the
+higher net income claim, the figure the line prints and box B multiplies."""
+
+MB479_DISABLED_DEPENDANTS_AFTER_BARS_LINE_15 = CountKind.declare(
+    CATALOG, "mb479_disabled_dependants_after_bars_line_15", non_negative=True
+)
+"""Number of disabled dependants, MB479 line 15, after taking off those on social assistance and
+those confined. Not a printed line."""
+
+MB479_DEPENDENT_CHILDREN_AFTER_BARS_LINE_16 = CountKind.declare(
+    CATALOG, "mb479_dependent_children_after_bars_line_16", non_negative=True
+)
+"""Number of dependent children, MB479 line 16, after taking off those on social assistance and
+those confined. Not a printed line."""
+
+MB479_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_net_income_family_tax_benefit", non_negative=False
+)
+"""The filer's net income from line 23600 of their return, before its floor, read for the higher net
+income rule of Form MB479 lines 15 and 16. Signed; not a line of the form."""
+
+MB479_SPOUSE_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_spouse_net_income_family_tax_benefit", non_negative=False
+)
+"""Spouse's or common-law partner's net income from line 23600 of their return, the figure of
+Schedule 5 line 4 read for the higher net income rule of Form MB479 lines 15 and 16. Signed; blank
+where no figure is given. Not a line of the form."""
+
+MB479_SPOUSE_OR_COMMON_LAW_PARTNER_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_spouse_or_common_law_partner_family_tax_benefit", non_negative=True
+)
+"""Spouse or common-law partner on December 31, read from the T1's checked answer for the higher net
+income rule of Form MB479 lines 15 and 16: 1 or 0. Not a line of the form."""
+
+MB479_PARTNER_FIGURE_NEEDED_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_partner_figure_needed_family_tax_benefit", non_negative=True
+)
+"""Whether the partner's net income is needed for Form MB479 lines 15 and 16: 1 when the filer had a
+spouse or common-law partner on December 31 and counts a disabled dependant or a dependent child,
+else 0. Not a line of the form."""
+
+MB479_COMPARED_NET_INCOME_FAMILY_TAX_BENEFIT = AmountKind.declare(
+    CATALOG, "mb479_compared_net_income_family_tax_benefit", non_negative=False
+)
+"""Net income to compare with the filer's for Form MB479 lines 15 and 16: the partner's when it is
+needed, else the filer's own, which is never above itself. Signed; not a line of the form."""
+
+MB479_HIGHER_INCOME_CLAIM_FAMILY_TAX_BENEFIT = CountKind.declare(
+    CATALOG, "mb479_higher_income_claim_family_tax_benefit", non_negative=True
+)
+"""Whether the filer may claim the credits of Form MB479 lines 15 and 16, guide 5007-PC: "You can
+claim this credit for a dependant if you are entitled to claim the family tax benefit for that
+dependant on your Schedule MB428-A": 0 when the partner's net income is above the filer's, else
+1."""
 
 MB479_TOTAL_CREDITS_LINE_17 = AmountKind.declare(
     CATALOG, "mb479_total_credits_line_17", non_negative=True
