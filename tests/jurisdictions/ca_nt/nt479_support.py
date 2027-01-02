@@ -4,7 +4,8 @@ Decimal.
 
 Each test composes the real Schedule 5, Schedule 8, T1 and NT479 line parts and types in the salary
 and, where a test needs them, the optional T1 lines 24400, 25000 and 25600, the year of birth, the
-spouse or common-law partner answer, the partner's net income and the line 18 amount. The form
+spouse or common-law partner answer, the line 15 answer, the partner's net income and the line 18
+amount. The form
 declaration is made up here, exporting the lines read, unless a test passes the real `nt479.yaml`.
 
 Form text (Form NT479, CRA 5012-TC, 2025, 5012-tc-25e.txt): "Line 1: Amount from line 23600 of
@@ -79,6 +80,7 @@ LINE_11 = "ca-nt/nt479_bracket_credit_at_start_line_11"
 LINE_12 = "ca-nt/nt479_credit_line_12"
 LINE_13 = "ca-nt/nt479_basic_credit_line_13"
 LINE_14 = "ca-nt/nt479_basic_supplement_for_self_line_14"
+LINE_15_INPUT = "ca-nt/nt479_spouse_or_common_law_partner_line_15"
 LINE_15 = "ca-nt/nt479_supplement_for_spouse_line_15"
 LINE_16 = "ca-nt/nt479_supplement_line_16"
 LINE_18_INPUT = "ca-nt/nt479_spouse_basic_credit_entered"
@@ -298,6 +300,7 @@ def worksheets(
     birth_year: int | None = None,
     spouse: int | None = None,
     partner_net_income: str | None = None,
+    line_15: int | None = None,
     line_18: str | None = None,
     spouse_claimed: int | None = None,
     exports: tuple[str, ...] = ALL_LINES,
@@ -320,6 +323,8 @@ def worksheets(
         given.append(Artifact(kinds.kind(PARTNER), spouse))
     if partner_net_income is not None:
         given.append(Artifact(kinds.kind(PARTNER_NET_INCOME), D(partner_net_income)))
+    if line_15 is not None:
+        given.append(Artifact(kinds.kind(LINE_15_INPUT), line_15))
     if line_18 is not None:
         given.append(Artifact(kinds.kind(LINE_18_INPUT), D(line_18)))
     if spouse_claimed is not None:
@@ -339,6 +344,7 @@ def sheet(
     birth_year: int | None = None,
     spouse: int | None = None,
     partner_net_income: str | None = None,
+    line_15: int | None = None,
     line_18: str | None = None,
     spouse_claimed: int | None = None,
 ) -> Worksheet:
@@ -351,6 +357,7 @@ def sheet(
         birth_year=birth_year,
         spouse=spouse,
         partner_net_income=partner_net_income,
+        line_15=line_15,
         line_18=line_18,
         spouse_claimed=spouse_claimed,
     )[FORM_NAME]

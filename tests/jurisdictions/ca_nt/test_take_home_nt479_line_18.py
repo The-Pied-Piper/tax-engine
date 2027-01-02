@@ -68,11 +68,7 @@ def test_line_18_is_worked_from_schedule_5_by_the_filers_own_table_and_gated() -
         for step in s.steps(name="core/record_total")
         if step["consumes"] == {"records": s.PARTNER_NET_INCOME_RECORDS}
     ]
-    (count,) = [
-        step
-        for step in s.steps(name="core/first_record_count")
-        if step["consumes"] == {"records": s.PARTNER_CHECKED}
-    ]
+    (count,) = s.steps(name="core/multiply_counts")
     (entered,) = [
         step
         for step in s.steps(name="core/times_count")
@@ -82,6 +78,11 @@ def test_line_18_is_worked_from_schedule_5_by_the_filers_own_table_and_gated() -
         step
         for step in s.steps(name="core/capped_amount")
         if step["produces"]["output"] == s.PARTNER_BASIC_CREDIT
+    ]
+    (gated,) = [
+        step
+        for step in s.steps(name="core/times_count")
+        if step["consumes"]["amount"] == s.PARTNER_BASIC_CREDIT
     ]
     (line,) = s.steps(reference="18")
 
@@ -98,6 +99,13 @@ def test_line_18_is_worked_from_schedule_5_by_the_filers_own_table_and_gated() -
         consumes={"amount": s.LINE_18_INPUT, "count": count["produces"]["output"]},
         blank={"amount": "pass_on"},
     )
+    s.assert_step(
+        gated,
+        consumes={
+            "amount": maximum["produces"]["output"],
+            "count": count["produces"]["output"],
+        },
+    )
     assert line == {
         "name": "ca/given_or_maximum",
         "title": "Basic credit for self from the spouse's Form NT479",
@@ -105,7 +113,7 @@ def test_line_18_is_worked_from_schedule_5_by_the_filers_own_table_and_gated() -
         "unit": "ca/cad",
         "consumes": {
             "given": entered["produces"]["output"],
-            "maximum": maximum["produces"]["output"],
+            "maximum": gated["produces"]["output"],
         },
         "blank": {"given": "compute"},
         "produces": {"output": s.LINE_18},

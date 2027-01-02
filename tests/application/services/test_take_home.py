@@ -747,10 +747,29 @@ def test_the_northwest_territories_credit_follows_the_partner_answer_and_net_inc
     assert str(got.amount) == credit
 
 
-def test_northwest_territories_asks_for_the_partner_once(service: TakeHomeService) -> None:
+def test_a_line_15_answer_of_0_leaves_the_northwest_territories_credit_for_self_only(
+    service: TakeHomeService,
+) -> None:
+    request = TakeHomeRequest(
+        JurisdictionCode("CA-NT"),
+        2025,
+        Decimal("10000"),
+        inputs={
+            "ca/spouse_or_common_law_partner_on_december_31": 1,
+            "ca/spouse_net_income_line_4": Decimal("5000"),
+            "ca-nt/nt479_spouse_or_common_law_partner_line_15": 0,
+        },
+    )
+    (got,) = (b for b in service.compute(request).return_benefits if b.reference == "47900")
+    assert str(got.amount) == "350.00"
+
+
+def test_northwest_territories_lists_the_partner_answer_and_the_line_15_answer(
+    service: TakeHomeService,
+) -> None:
     listed = _inputs_of(service, "NT")
     assert "ca/spouse_or_common_law_partner_on_december_31" in listed
-    assert "ca-nt/nt479_spouse_or_common_law_partner_line_15" not in listed
+    assert "ca-nt/nt479_spouse_or_common_law_partner_line_15" in listed
 
 
 @pytest.mark.parametrize("code", ["ON", "QC"])

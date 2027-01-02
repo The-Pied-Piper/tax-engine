@@ -4,8 +4,10 @@
 # 1. core/times_count: the typed figure (`nt479_line_18_input.yaml`) times the partner answer (1 or
 #    0), so a figure typed with no partner is 0.00 ("If not, enter 0"). A blank is passed on. Not a
 #    line of the form.
-# 2. ca/given_or_maximum: line 18. Blank takes the figure worked out from the partner's net income
-#    (nt479_line_18_partner_basic_credit.yaml, 0.00 with no partner); a typed figure is used when it
+# 2. core/times_count: the figure worked out from the partner's net income
+#    (nt479_line_18_partner_basic_credit.yaml) times the same answer, so it is 0.00 with no partner
+#    on December 31 even where a net income is given. Not a line of the form.
+# 3. ca/given_or_maximum: line 18. Blank takes the figure of step 2; a typed figure is used when it
 #    is at most that figure and refused above it, since the partner's adjusted net income cannot
 #    exceed their net income and the credit rises with it.
 form:
@@ -23,13 +25,23 @@ capabilities:
       amount: pass_on
     produces:
       output: ca-nt/nt479_spouse_basic_credit_entered_if_spouse
+  - name: core/times_count
+    title: "Basic credit for self worked out for your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_partner_basic_credit
+      count: ca-nt/nt479_spouse_or_common_law_partner
+    produces:
+      output: ca-nt/nt479_partner_basic_credit_if_spouse
   - name: ca/given_or_maximum
     title: "Basic credit for self from the spouse's Form NT479"
     reference: "18"
     unit: ca/cad
     consumes:
       given: ca-nt/nt479_spouse_basic_credit_entered_if_spouse
-      maximum: ca-nt/nt479_partner_basic_credit
+      maximum: ca-nt/nt479_partner_basic_credit_if_spouse
     blank:
       given: compute
     produces:

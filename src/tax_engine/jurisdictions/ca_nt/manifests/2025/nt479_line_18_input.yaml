@@ -3,7 +3,8 @@
 # enter the basic credit for self from their Form NT479. If not, enter "0"." (Form NT479, CRA
 # 5012-TC). The amount is the spouse's NT479 line 13, a figure from another person's return. Left
 # out, line 18 (nt479_line_18.yaml) takes the figure worked out from the partner's net income; it is
-# typed only when the partner's own figure is lower (amounts on lines 24400, 25000 or 25600).
+# typed only when the partner's own figure is lower (amounts on lines 24400, 25000 or 25600,
+# non-residency, or income allocated on Form T2203).
 form:
   name: ca-nt/nt479
 inputs:

@@ -4,7 +4,8 @@
 # (`ca/schedule_5.spouse_net_income_line_4_if_spouse`), so this form never asks it again; blank (no
 # partner, or no net income given) is read as 0, and a net income below 0 gives an adjusted net
 # income of 0 ("if negative, enter "0""). Net income alone does not show the partner's amounts on
-# lines 24400, 25000 and 25600, so line 2 and line 4 are not taken off here; the filer may type the
+# lines 24400, 25000 and 25600, their non-residency or their income allocated on Form T2203, so none
+# of these lowers the figure here; the filer may type the
 # partner's lower figure (nt479_line_18.yaml). No step is a line of the filer's form, so none has a
 # reference.
 form:
