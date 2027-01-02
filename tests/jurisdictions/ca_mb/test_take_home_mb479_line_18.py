@@ -8,13 +8,13 @@ form prints no sentence for line 6 itself, so none is quoted, and it names no la
 the step has no title.
 
 The test composes the T1 employment income form, the real Schedule 8 parts, the real T1 taxable
-income parts, the real line 1, line 2 input, line 3, line 4 input, line 5, line 5 column 2 input and
-line 6 parts and the new line 18 part, and types in only the salary (and, in some tests, the column
-2 figure). The MB479 form declaration is made up here, exporting only line 18.
+income parts, the real line 1, line 2 input, line 3, line 4 input, line 5, the column 2 parts and
+line 6 parts and the new line 18 part, and types in only the salary (and, in some tests, the
+partner's net income). The MB479 form declaration is made up here, exporting only line 18.
 
 The expected figures are computed here, not typed: line 6 is the salary less the enhanced CPP
-deduction (plus column 2 when given), times 0.01, half-up to the cent. They are hand-computed from
-the printed forms, not a CRA example.
+deduction (plus the partner's net income when given), times 0.01, half-up to the
+cent. They are hand-computed from the printed forms, not a CRA example.
 """
 
 from __future__ import annotations
@@ -42,9 +42,10 @@ from tax_engine.domain.kinds import AmountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
-from tax_engine.jurisdictions.ca_mb.catalog import (
-    MB479_FAMILY_INCOME_COLUMN_2_LINE_5,
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
 )
+from tax_engine.jurisdictions.ca.catalog.personal_amounts import SPOUSE_NET_INCOME_LINE_4
 from tests.federal_forms import FEDERAL_FORMS, form_part_names, form_parts
 from tests.jurisdictions.ca_mb.support import (
     manitoba_capabilities,
@@ -78,6 +79,9 @@ FORM = dedent("""\
       required: true
       exports:
         - ca-mb/mb479_reduction_line_18
+        - ca-mb/mb479_basic_credit_line_7
+        - ca-mb/mb479_basic_credit_spouse_line_9
+        - ca-mb/mb479_homeowners_affordability_credit_line_28
     capabilities: []
     """)
 
@@ -111,6 +115,7 @@ def docstring_of(identifier: str) -> str:
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_6")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     yield MB_PARTS / "mb479_line_1.yaml"
@@ -118,8 +123,23 @@ def _part_files() -> Iterator[Path]:
     yield MB_PARTS / "mb479_line_3.yaml"
     yield MB_PARTS / "mb479_line_4.yaml"
     yield MB_PARTS / "mb479_line_5.yaml"
-    yield MB_PARTS / "mb479_line_5_column_2_input.yaml"
+    yield MB_PARTS / "mb479_line_1_column_2.yaml"
+    yield MB_PARTS / "mb479_line_2_column_2.yaml"
+    yield MB_PARTS / "mb479_line_3_column_2.yaml"
+    yield MB_PARTS / "mb479_line_4_column_2.yaml"
+    yield MB_PARTS / "mb479_line_5_column_2.yaml"
     yield MB_PARTS / "mb479_line_6.yaml"
+    yield MB_PARTS / "mb479_lines_20_21_24_inputs.yaml"
+    yield MB_PARTS / "mb479_line_22.yaml"
+    yield MB_PARTS / "mb479_line_23.yaml"
+    yield MB_PARTS / "mb479_line_24.yaml"
+    yield MB_PARTS / "mb479_line_25.yaml"
+    yield MB_PARTS / "mb479_line_26.yaml"
+    yield MB_PARTS / "mb479_line_28.yaml"
+    yield MB_PARTS / "mb479_line_7_inputs.yaml"
+    yield MB_PARTS / "mb479_line_7.yaml"
+    yield MB_PARTS / "mb479_line_9_inputs.yaml"
+    yield MB_PARTS / "mb479_line_9.yaml"
     yield LINE_PART
 
 
@@ -151,6 +171,13 @@ def _sheet(tmp_path: Path, *artifacts: Artifact[Any]) -> Worksheet:
     return sheet
 
 
+def _partner(net_income: str) -> tuple[Artifact[Any], ...]:
+    return (
+        Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1),
+        Artifact(SPOUSE_NET_INCOME_LINE_4, D(net_income)),
+    )
+
+
 def _cent(amount: Decimal) -> Decimal:
     return amount.quantize(CENT, rounding=ROUND_HALF_UP)
 
@@ -176,11 +203,11 @@ def test_line_18_is_line_6_times_1_percent(
     assert _line_18(tmp_path, Artifact(EMPLOYMENT_INCOME, D(salary))) == D(expected)
 
 
-def test_line_18_takes_line_6_with_column_2_when_it_is_given(tmp_path: Path) -> None:
+def test_line_18_takes_line_6_with_the_partner_net_income(tmp_path: Path) -> None:
     line_18 = _line_18(
         tmp_path,
         Artifact(EMPLOYMENT_INCOME, D("70000")),
-        Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D("500")),
+        *_partner("500"),
     )
 
     assert line_18 == _cent((_net_income(D("70000")) + D("500")) * D("0.01"))
@@ -192,7 +219,7 @@ def test_line_18_rounds_half_up_to_the_cent(tmp_path: Path) -> None:
     line_18 = _line_18(
         tmp_path,
         Artifact(EMPLOYMENT_INCOME, D("70000")),
-        Artifact(MB479_FAMILY_INCOME_COLUMN_2_LINE_5, D("0.50")),
+        *_partner("0.50"),
     )
 
     assert (_net_income(D("70000")) + D("0.50")) * D("0.01") == D("693.3550")

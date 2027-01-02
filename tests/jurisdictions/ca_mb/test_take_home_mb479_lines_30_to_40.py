@@ -43,6 +43,9 @@ from tax_engine.domain.kinds import AmountKind, CountKind
 from tax_engine.domain.registry import Namespace
 from tax_engine.domain.worksheet import Worksheet
 from tax_engine.jurisdictions.ca.catalog.income import EMPLOYMENT_INCOME
+from tax_engine.jurisdictions.ca.catalog.other_inputs import (
+    SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31,
+)
 from tax_engine.jurisdictions.ca.catalog.personal_amounts import BIRTH_YEAR
 from tests.federal_forms import form_parts
 from tests.jurisdictions.ca_mb.support import (
@@ -59,7 +62,7 @@ CODE = JurisdictionCode("CA-MB")
 FORM_NAME = "ca-mb/mb479"
 RENT = "ca-mb/mb479_rent_paid_line_30"
 MONTHS = "ca-mb/mb479_months_rented_line_37"
-PARTNER_INCOME = "ca-mb/mb479_family_income_column_2_line_5"
+PARTNER_INCOME = "ca/spouse_net_income_line_4"
 LINE_6 = "ca-mb/mb479_family_income_line_6"
 LINE_28 = "ca-mb/mb479_homeowners_affordability_credit_line_28"
 LINE_31 = "ca-mb/mb479_renters_base_amount_line_31"
@@ -93,7 +96,7 @@ LINE_PARTS = (
     "mb479_line_39.yaml",
     "mb479_line_40.yaml",
 )
-# Real parts these lines read: line 32 reads line 6 (lines 1 to 5 and the column 2 input feed it),
+# Real parts these lines read: line 32 reads line 6 (lines 1 to 5 of both columns feed it),
 # line 40 reads line 28 (lines 20 to 26 and their inputs feed it). The inputs part of lines 30 and
 # 37 is tested in `test_take_home_mb479_lines_30_37_inputs.py`.
 READ_PARTS = (
@@ -102,7 +105,11 @@ READ_PARTS = (
     "mb479_line_3.yaml",
     "mb479_line_4.yaml",
     "mb479_line_5.yaml",
-    "mb479_line_5_column_2_input.yaml",
+    "mb479_line_1_column_2.yaml",
+    "mb479_line_2_column_2.yaml",
+    "mb479_line_3_column_2.yaml",
+    "mb479_line_4_column_2.yaml",
+    "mb479_line_5_column_2.yaml",
     "mb479_line_6.yaml",
     "mb479_lines_20_21_24_inputs.yaml",
     "mb479_line_22.yaml",
@@ -114,10 +121,14 @@ READ_PARTS = (
     # Lines 28 and 39 read line 7's checked "not a resident" answer, so line 7 is real too.
     "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
+    "mb479_line_9_inputs.yaml",
+    "mb479_line_9.yaml",
 )
 CENT = "ca-mb/cent_rounding"
 FEDERAL_FORM_NAMES = (
     "schedule_8",
+    "schedule_5",
+    "schedule_6",
     "t1_employment_income",
     "t1_taxable_income",
     "t1_lines_copied_by_provinces",
@@ -137,6 +148,7 @@ FORM = dedent(f"""\
       exports:
         - {LINE_6}
         - ca-mb/mb479_basic_credit_line_7
+        - ca-mb/mb479_basic_credit_spouse_line_9
         - {LINE_28}
         - {LINE_32}
         - {LINE_35}
@@ -178,6 +190,8 @@ def _sheet(
     artifacts: list[Artifact[Any]] = [Artifact(EMPLOYMENT_INCOME, D(salary))]
     if birth_year is not None:
         artifacts.append(Artifact(BIRTH_YEAR, birth_year))
+    if "partner" in given:
+        artifacts.append(Artifact(SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31, 1))
     artifacts += [Artifact(kinds.kind(identifiers[key]), D(value)) for key, value in given.items()]
     (sheet,) = _service(tmp_path).compute(TaxCalculationRequest(CODE, 2025, tuple(artifacts)))[
         FORM_NAME

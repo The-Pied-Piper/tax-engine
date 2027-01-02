@@ -66,7 +66,11 @@ MB479_PARTS = (
     "mb479_line_3.yaml",
     "mb479_line_4.yaml",
     "mb479_line_5.yaml",
-    "mb479_line_5_column_2_input.yaml",
+    "mb479_line_1_column_2.yaml",
+    "mb479_line_2_column_2.yaml",
+    "mb479_line_3_column_2.yaml",
+    "mb479_line_4_column_2.yaml",
+    "mb479_line_5_column_2.yaml",
     "mb479_line_6.yaml",
     "mb479_line_7_inputs.yaml",
     "mb479_line_7.yaml",
@@ -150,6 +154,7 @@ CASES = [
 
 def _part_files() -> Iterator[Path]:
     yield from form_parts("schedule_8")
+    yield from form_parts("schedule_5", "schedule_6")
     for name in T1_PARTS:
         yield next(FEDERAL_FORMS.rglob(name))
     for name in MB479_PARTS:

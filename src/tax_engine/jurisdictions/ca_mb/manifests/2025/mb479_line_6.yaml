@@ -1,7 +1,8 @@
 # Form MB479 (2025, CRA 5007-TC) line 6. Line 6 is the family income: the sum of line 5 of column 1
 # (you, `ca-mb/mb479_family_income_column_1_line_5`) and line 5 of column 2 (your spouse or
-# common-law partner, `ca-mb/mb479_family_income_column_2_line_5`). Column 2 is an optional input
-# that a salary-only single filer leaves out, read as blank and then as 0 by the blank rule below.
+# common-law partner, `ca-mb/mb479_family_income_column_2_line_5`). Column 2 is built from the
+# partner's figures (`mb479_line_1_column_2.yaml` to `mb479_line_5_column_2.yaml`) and is 0 for a
+# filer who gives none.
 form:
   name: ca-mb/mb479
 capabilities:
@@ -12,7 +13,5 @@ capabilities:
       rounding: ca-mb/cent_rounding
     consumes:
       parts: [ca-mb/mb479_family_income_column_1_line_5, ca-mb/mb479_family_income_column_2_line_5]
-    blank:
-      ca-mb/mb479_family_income_column_2_line_5: "0"
     produces:
       output: ca-mb/mb479_family_income_line_6
