@@ -74,7 +74,6 @@ SPOUSE_CREDITS_PARTS = (
     "tp1_spouse_credits_spouse.yaml",
     "tp1_spouse_credits_net_income.yaml",
     "tp1_spouse_credits_tax.yaml",
-    "tp1_spouse_credits_tax_line_8.yaml",
     "tp1_spouse_credits_line_350.yaml",
     "tp1_spouse_credits_line_377_1.yaml",
     "tp1_spouse_credits_unused.yaml",

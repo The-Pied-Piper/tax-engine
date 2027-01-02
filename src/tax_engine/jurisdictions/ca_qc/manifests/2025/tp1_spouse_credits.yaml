@@ -6,8 +6,10 @@
 # spouse's line 430 is a line of the spouse's return, which this engine does not compute, so the form
 # works it out the way the spouse's return does for a spouse who has only the income this return knows
 # (their line 275): the tax on it (Work Chart 401) less the basic personal amount credit (lines 350
-# and 377.1). It is a lower bound of what the spouse could transfer: the spouse's own credits can only
-# be more than the basic personal amount, and their taxable income only less than their line 275.
+# and 377.1). It is meant as a lower bound of what the spouse could transfer: the spouse's own credits are
+# usually more than the basic personal amount, and their taxable income less than their line 275. It
+# can be too high for a spouse whose basic personal amount is reduced by the line 358 adjustment for
+# income replacement indemnities (line 359 is line 350 less line 358).
 # Not a form of the filer's return. Export: the amount that can be transferred, read by line 431.
 form:
   name: ca-qc/tp1_spouse_credits

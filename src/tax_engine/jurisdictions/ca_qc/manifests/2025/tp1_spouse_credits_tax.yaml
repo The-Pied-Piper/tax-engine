@@ -1,17 +1,67 @@
-# The spouse's income tax on their line 275, as Work Chart 401 works it out for a taxable income (the
-# brackets of TP-1.D.GR-V, 2025-12, the `ca-qc/brackets_work_chart_401` dataset, the same one the
-# filer's own line 401 reads): the rate of the bracket on the part over its lower bound, plus the
-# printed amount at its start. One core/progressive_tax, never rounded, as the dataset states no
-# rounding rule; the step that reads it rounds once to the cent. Not a line of the form.
+# The spouse's income tax on their line 275, worked as Work Chart 401 (TP-1.D.GR-V, 2025-12) works it
+# for a taxable income, step for step and over the same `ca-qc/brackets_work_chart_401` dataset the
+# filer's own chart reads: the lower bound of the column the income falls in (line 3), the income over
+# it (line 4), the column's rate (line 5), their product (line 6), the printed amount of the column
+# (line 7) and the sum (line 8), each dollars-and-cents line rounded half-up to the cent through
+# ca-qc/cent_rounding as the filer's chart does. The chart itself reads only the filer's line 299, so
+# these steps read the spouse's figure instead. Not lines of the form.
 form:
   name: ca-qc/tp1_spouse_credits
 capabilities:
-  - name: core/progressive_tax
-    title: "Spouse's income tax on that income"
+  - name: core/bracket_column_lower_bound
+    title: "Spouse's column lower bound"
     unit: ca/cad
     params:
       schedule: ca-qc/brackets_work_chart_401
     consumes:
       base: ca-qc/tp1_spouse_credits_net_income
+    produces:
+      output: ca-qc/tp1_spouse_credits_lower_bound
+  - name: core/subtract_not_below_zero
+    title: "Spouse's income over the lower bound"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/tp1_spouse_credits_net_income
+      less: ca-qc/tp1_spouse_credits_lower_bound
+    produces:
+      output: ca-qc/tp1_spouse_credits_income_over_lower_bound
+  - name: core/bracket_column_rate
+    title: "Spouse's column rate"
+    params:
+      schedule: ca-qc/brackets_work_chart_401
+    consumes:
+      base: ca-qc/tp1_spouse_credits_net_income
+    produces:
+      output: ca-qc/tp1_spouse_credits_column_rate
+  - name: core/multiply_by_rate
+    title: "Spouse's tax on the part over the lower bound"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      base: ca-qc/tp1_spouse_credits_income_over_lower_bound
+      rate: ca-qc/tp1_spouse_credits_column_rate
+    produces:
+      output: ca-qc/tp1_spouse_credits_tax_on_excess
+  - name: core/bracket_column_tax_at_start
+    title: "Spouse's tax at the start of the column"
+    unit: ca/cad
+    params:
+      schedule: ca-qc/brackets_work_chart_401
+    consumes:
+      base: ca-qc/tp1_spouse_credits_net_income
+    produces:
+      output: ca-qc/tp1_spouse_credits_tax_at_start
+  - name: core/sum
+    title: "Spouse's income tax on that income"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      parts:
+        - ca-qc/tp1_spouse_credits_tax_on_excess
+        - ca-qc/tp1_spouse_credits_tax_at_start
     produces:
       output: ca-qc/tp1_spouse_credits_income_tax

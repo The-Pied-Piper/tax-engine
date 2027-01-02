@@ -102,9 +102,11 @@ def test_the_parts_read_the_printed_datasets_and_never_a_figure_of_their_own() -
     }
     steps = {name: part["capabilities"][0] for name, part in parts.items() if part["capabilities"]}
 
-    assert steps["tp1_spouse_credits_tax.yaml"]["params"] == {
-        "schedule": "ca-qc/brackets_work_chart_401"
-    }
+    assert {
+        step["params"]["schedule"]
+        for step in parts["tp1_spouse_credits_tax.yaml"]["capabilities"]
+        if "schedule" in step.get("params", {})
+    } == {"ca-qc/brackets_work_chart_401"}
     assert steps["tp1_spouse_credits_line_350.yaml"]["params"] == {
         "amount": "ca-qc/tp1_basic_personal_amount_line_350"
     }
@@ -114,10 +116,9 @@ def test_the_parts_read_the_printed_datasets_and_never_a_figure_of_their_own() -
     assert {step["name"] for step in steps.values()} == {
         "core/first_record_count",
         "core/record_total",
-        "core/progressive_tax",
+        "core/bracket_column_lower_bound",
         "core/credit_amount",
         "core/apply_rate",
-        "core/sum",
         "core/subtract_not_below_zero",
         "core/times_count",
     }

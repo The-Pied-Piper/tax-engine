@@ -6,7 +6,9 @@
 # form's export, read as a record list, so the one step is core/record_total over it (as line 406
 # reads the credits form). It is always computed, 0 for a filer without a spouse, so there is no
 # blank rule. Not modelled: a spouse who must file a return, who was resident for part of the year,
-# who transfers an amount as a child 18 or over (Schedule S), or who has split income (TP-766.3.4).
+# who transfers an amount as a child 18 or over (Schedule S), who has split income (TP-766.3.4), or
+# who has an adjustment for income replacement indemnities on line 358 (the spouse's basic personal
+# amount is then lower, and so is the amount they could transfer).
 form:
   name: ca-qc/tp1_tax
 capabilities:

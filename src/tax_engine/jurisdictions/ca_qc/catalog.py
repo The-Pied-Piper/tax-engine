@@ -5043,11 +5043,41 @@ TP1_SPOUSE_CREDITS_NET_INCOME = AmountKind.declare(
 by core/record_total (`tp1_spouse_credits_net_income.yaml`); taken as the spouse's taxable income.
 Not a line of the form."""
 
+TP1_SPOUSE_CREDITS_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_lower_bound", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+lower bound of the column the spouse's income falls in (line 3). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_INCOME_OVER_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_income_over_lower_bound", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+spouse's income over that bound (line 4). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_COLUMN_RATE = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_column_rate", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+rate of that column (line 5). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_TAX_ON_EXCESS = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_tax_on_excess", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+tax on the part over the bound (line 6). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_TAX_AT_START = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_tax_at_start", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+printed amount of the column (line 7). Not a line of the form."""
+
 TP1_SPOUSE_CREDITS_INCOME_TAX = AmountKind.declare(
     CATALOG, "tp1_spouse_credits_income_tax", non_negative=True
 )
-"""The spouse's income tax on that figure by the brackets of Work Chart 401, never rounded: one
-core/progressive_tax (`tp1_spouse_credits_tax.yaml`). Not a line of the form."""
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+spouse's income tax on that income, rounded half-up to the cent (line 8). Not a line of the form."""
 
 TP1_SPOUSE_CREDITS_BASIC_PERSONAL_AMOUNT = AmountKind.declare(
     CATALOG, "tp1_spouse_credits_basic_personal_amount", non_negative=True
@@ -5060,12 +5090,6 @@ TP1_SPOUSE_CREDITS_BASIC_PERSONAL_AMOUNT_CREDIT = AmountKind.declare(
 )
 """The credit of that amount at the printed 14% of line 377.1, one core/apply_rate rounded half-up
 to the cent (`tp1_spouse_credits_line_377_1.yaml`). Not a line of the form."""
-
-TP1_SPOUSE_CREDITS_INCOME_TAX_TO_THE_CENT = AmountKind.declare(
-    CATALOG, "tp1_spouse_credits_income_tax_to_the_cent", non_negative=True
-)
-"""The spouse's income tax rounded half-up to the cent, as Work Chart 401 line 8 is: one core/sum
-(`tp1_spouse_credits_tax_line_8.yaml`). Not a line of the form."""
 
 TP1_SPOUSE_UNUSED_CREDITS = AmountKind.declare(
     CATALOG, "tp1_spouse_unused_credits", non_negative=True
