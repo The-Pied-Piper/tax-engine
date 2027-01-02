@@ -41,11 +41,19 @@ EXPECTED: dict[str, Any] = {
             "parts": [
                 {
                     "tests": [
-                        {"reads": "count", "position": "1", "relation": "more_than", "than": "1"}
+                        {"reads": "count", "position": n, "relation": "more_than", "than": "1"}
+                        for n in ("1", "2", "3")
                     ]
                 }
             ],
-        }
+        },
+        {
+            "text": "More than one dependent child, counting both custody arrangements",
+            "parts": [
+                {"tests": [{"reads": "count", "position": n, "relation": "more_than", "than": "0"}]}
+                for n in ("2", "3")
+            ],
+        },
     ],
 }
 

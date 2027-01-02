@@ -1591,11 +1591,11 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 214
+    "lines": 198
    },
    {
     "form": "ca-mb/mb428_a",
-    "lines": 43
+    "lines": 52
    },
    {
     "form": "ca-mb/mb428_credits_part_2",
@@ -1634,7 +1634,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "1ebd12757f57f8aea4f4c504b2f594e9575ea252184e2c13064fedfbd0f97365"
+  "trace_sha256": "2a06f55826af1221874af98fca54bf2cbd31ab5c26142c447f48b3362aebba74"
  },
  {
   "jurisdiction": "CA-MB",
@@ -1845,11 +1845,11 @@
    },
    {
     "form": "ca-mb/mb479",
-    "lines": 214
+    "lines": 198
    },
    {
     "form": "ca-mb/mb428_a",
-    "lines": 43
+    "lines": 52
    },
    {
     "form": "ca-mb/mb428_credits_part_2",
@@ -1888,7 +1888,7 @@
     "lines": 41
    }
   ],
-  "trace_sha256": "179dfcd1457639293307681a49f3ae2876ee975a90053550db9c3c4743912421"
+  "trace_sha256": "6a7bcc699892ebc1018ecd8b056c7e8ee4eb00c33192e0db6b761426fcf1eb66"
  },
  {
   "jurisdiction": "CA-MB",
@@ -3507,7 +3507,7 @@
    },
    {
     "form": "ca-nt/nt479",
-    "lines": 37
+    "lines": 50
    },
    {
     "form": "ca/schedule_9_allowable_donations",
@@ -3546,7 +3546,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "3d3f11e02b92215a776ebec6a8594c5b2d56bcb9951281d4bc1d37090a6688f9"
+  "trace_sha256": "78cba87f352f7721b084ce570baab7213edbd65af124534e59521634588e28b0"
  },
  {
   "jurisdiction": "CA-NT",
@@ -3753,7 +3753,7 @@
    },
    {
     "form": "ca-nt/nt479",
-    "lines": 37
+    "lines": 50
    },
    {
     "form": "ca/schedule_9_allowable_donations",
@@ -3792,7 +3792,7 @@
     "lines": 33
    }
   ],
-  "trace_sha256": "5380b66528f694cb26198b5929c8d922be1514ad03fe7e99e46bede83dae8092"
+  "trace_sha256": "b4863123ff5033ee045c032dd3a1b1c212e2951caa88c31343e13f39994e0f8b"
  },
  {
   "jurisdiction": "CA-NT",
@@ -5712,7 +5712,7 @@
     "lines": 43
    }
   ],
-  "trace_sha256": "a27ca99a3042ee1b0a85fd2e35b87b11cd7b6d8955f613dae34a3e9b10826e3b"
+  "trace_sha256": "9567dfa63d292d76a45e01e01fa7a8747328d02ebd6c68410be7eaf1b13b5abd"
  },
  {
   "jurisdiction": "CA-YT",

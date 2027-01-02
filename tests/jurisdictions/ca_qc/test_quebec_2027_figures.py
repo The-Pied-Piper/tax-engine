@@ -5,12 +5,13 @@ derivation.
 The 2027 forms are not published. The figures are Quebec Finance's "Parametres du regime
 d'imposition des particuliers, annee d'imposition 2027" (Dec 2026, Table 3) and CRA's T4127
 (Jan 2027) Tables 8.2 to 8.8 for the QPP, QPIP and Quebec EI figures. The Canada workers benefit
-amounts of Quebec's own Schedule 6 and the solidarity credit amounts are carried from 2026.
+maximums of Quebec's own Schedule 6 follow its line 21 rule from the Table 3 work premium
+thresholds; its reduction thresholds and the solidarity credit amounts are carried from 2026.
 """
 
 from __future__ import annotations
 
-from decimal import ROUND_CEILING, Decimal
+from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -72,6 +73,10 @@ SINGLE: list[tuple[str, ParameterKind[Any], str, str | None]] = [
     ("schedule_k_line_94_maximum", CREDIT, "789", None),
     ("schedule_k_monthly_amount_box_60", CREDIT, "65.75", None),
     ("schedule_k_monthly_amount_box_74", CREDIT, "65.75", None),
+    ("cwb_maximum", CREDIT, "4003.04", QF3),
+    ("cwb_maximum_with_eligible_dependant", CREDIT, "2146.40", QF3),
+    ("cwb_maximum_with_eligible_spouse", CREDIT, "6241.78", QF3),
+    ("cwb_maximum_with_eligible_spouse_and_dependant", CREDIT, "3999.43", QF3),
 ]
 
 
@@ -87,6 +92,37 @@ def test_2027_single_figure(
     assert data.tax_year == 2027
     if source is not None:
         assert any(source in entry for entry in data.sources)
+
+
+@pytest.mark.parametrize(
+    ("maximum", "rate", "threshold", "base"),
+    [
+        ("", "", "", ""),
+        ("_with_eligible_spouse", "", "_with_spouse", "_with_eligible_spouse"),
+        ("_with_eligible_dependant", "_with_eligible_dependant", "", ""),
+        (
+            "_with_eligible_spouse_and_dependant",
+            "_with_eligible_spouse_and_dependant",
+            "_with_spouse",
+            "_with_eligible_spouse",
+        ),
+    ],
+    ids=["single", "spouse", "dependant", "spouse-and-dependant"],
+)
+def test_2027_cwb_maximum_is_the_rate_on_the_work_premium_threshold_less_the_base(
+    maximum: str, rate: str, threshold: str, base: str
+) -> None:
+    def credit(family: str) -> Decimal:
+        values = SOURCE.get(f"ca-qc/{family}", 2027, CREDIT).values
+        assert isinstance(values, Credit)
+        return values.amount
+
+    percentage = SOURCE.get(f"ca-qc/cwb_rate{rate}", 2027, RATE).values.value
+    over = credit(f"work_premium_reduction_threshold{threshold}") - credit(f"cwb_base_amount{base}")
+
+    assert credit(f"cwb_maximum{maximum}") == (percentage * over).quantize(
+        D("0.01"), rounding=ROUND_HALF_UP
+    )
 
 
 def test_2027_work_chart_401_brackets_are_the_published_thresholds_with_cumulative_tax() -> None:
@@ -209,6 +245,7 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("schedule_k_spouse_months_and_situations_conditions", CONDITIONS),
     ("schedule_k_spouse_other_situations_without_months_conditions", CONDITIONS),
     ("solidarity_living_alone_or_with_spouse_maximum", AMOUNT),
+    ("solidarity_lived_with_spouse_conditions", CONDITIONS),
     ("solidarity_occupants_conditions", CONDITIONS),
     ("solidarity_reduction_rate", RATE),
     ("solidarity_reduction_rate_one_component", RATE),
@@ -239,10 +276,6 @@ CARRIED: list[tuple[str, ParameterKind[Any]]] = [
     ("schedule_u_line_13_personal_qpp_exemption", AMOUNT_BY_COUNT),
     ("schedule_u_line_15_rate", RATE),
     ("schedule_u_line_21_rate", RATE),
-    ("cwb_maximum", CREDIT),
-    ("cwb_maximum_with_eligible_dependant", CREDIT),
-    ("cwb_maximum_with_eligible_spouse", CREDIT),
-    ("cwb_maximum_with_eligible_spouse_and_dependant", CREDIT),
     ("cwb_reduction_threshold", CREDIT),
     ("cwb_reduction_threshold_with_eligible_dependant", CREDIT),
     ("cwb_reduction_threshold_with_eligible_spouse", CREDIT),

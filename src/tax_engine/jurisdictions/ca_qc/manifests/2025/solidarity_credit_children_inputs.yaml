@@ -1,0 +1,19 @@
+# The solidarity credit's two children answers (Schedule D, TP-1.D.D-V (2025-12), page 1: "In
+# calculating the amount of your tax credit, we will take into account the number of children under
+# 18 for whom you or your spouse received the Family Allowance"). The form prints no line for them, so
+# neither has a reference; `solidarity_credit_answers.yaml` describes them with the other answers.
+# They are their own part because Schedule K line 44 reads them too, through the solidarity credit's
+# exports: the drug premium's dependent child includes a child whose Family Allowance was received.
+form:
+  name: ca-qc/solidarity_credit
+inputs:
+  - name: ca-qc/solidarity_children
+    title: "How many children under 18 are not in shared custody?"
+    required: false
+    default: "0"
+    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, not in shared custody"
+  - name: ca-qc/solidarity_shared_custody_children
+    title: "How many children under 18 are in shared custody?"
+    required: false
+    default: "0"
+    basis: "Number of children under 18 for whom you or your spouse received the Family Allowance, in shared custody"

@@ -123,3 +123,14 @@ def test_two_situations_sharing_the_same_months_count_each_month_once() -> None:
 
     assert figure(sheet, "62") == D("6")
     assert figure(sheet, "98") == D("383.00")
+
+
+@pytest.mark.parametrize(
+    "answer", ["ca-qc/solidarity_children", "ca-qc/solidarity_shared_custody_children"]
+)
+def test_one_family_allowance_child_raises_the_income_where_the_premium_starts(
+    answer: str,
+) -> None:
+    sheet = schedule_k("40000", (answer,), ())
+
+    assert figure(sheet, "98") == D("506.66")

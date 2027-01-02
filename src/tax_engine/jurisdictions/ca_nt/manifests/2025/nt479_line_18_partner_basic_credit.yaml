@@ -1,0 +1,96 @@
+# Form NT479 (2025, CRA 5012-TC) line 18, the figure "from their Form NT479": lines 5 and 7 to 13 of
+# the same form over the spouse's or common-law partner's net income, by the same capabilities and
+# datasets as the filer's column. The net income is Schedule 5's
+# (`ca/schedule_5.spouse_net_income_line_4_if_spouse`), so this form never asks it again; blank (no
+# partner, or no net income given) is read as 0, and a net income below 0 gives an adjusted net
+# income of 0 ("if negative, enter "0""). Net income alone does not show the partner's amounts on
+# lines 24400, 25000 and 25600, their non-residency or their income allocated on Form T2203, so none
+# of these lowers the figure here; the filer may type the
+# partner's lower figure (nt479_line_18.yaml). No step is a line of the filer's form, so none has a
+# reference.
+form:
+  name: ca-nt/nt479
+capabilities:
+  - name: core/record_total
+    title: "Net income of your spouse or common-law partner"
+    unit: ca/cad
+    consumes:
+      records: ca/schedule_5.spouse_net_income_line_4_if_spouse
+    blank:
+      records:
+        ca/spouse_net_income_line_4_if_spouse: "0"
+    produces:
+      output: ca-nt/nt479_partner_net_income
+  - name: core/sum_not_below_zero
+    title: "Adjusted net income of your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts: [ca-nt/nt479_partner_net_income]
+    produces:
+      output: ca-nt/nt479_partner_adjusted_net_income
+  - name: core/bracket_column_lower_bound
+    title: "Lower bound of the column of your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_partner_adjusted_net_income
+    produces:
+      output: ca-nt/nt479_partner_bracket_lower_bound
+  - name: core/subtract_not_below_zero
+    title: "Adjusted net income over the lower bound, your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      amount: ca-nt/nt479_partner_adjusted_net_income
+      less: ca-nt/nt479_partner_bracket_lower_bound
+    produces:
+      output: ca-nt/nt479_partner_adjusted_net_income_over_lower_bound
+  - name: core/bracket_column_rate
+    title: "Rate of the column of your spouse or common-law partner"
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_partner_adjusted_net_income
+    produces:
+      output: ca-nt/nt479_partner_bracket_rate
+  - name: core/multiply_by_rate
+    title: "Credit on the excess of your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      base: ca-nt/nt479_partner_adjusted_net_income_over_lower_bound
+      rate: ca-nt/nt479_partner_bracket_rate
+    produces:
+      output: ca-nt/nt479_partner_credit_on_excess
+  - name: core/bracket_column_tax_at_start
+    title: "Credit at the start of the column of your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      schedule: ca-nt/cost_of_living_credit_brackets
+    consumes:
+      base: ca-nt/nt479_partner_adjusted_net_income
+    produces:
+      output: ca-nt/nt479_partner_bracket_credit_at_start
+  - name: core/sum
+    title: "Credit of your spouse or common-law partner before the maximum"
+    unit: ca/cad
+    params:
+      rounding: ca-nt/cent_rounding
+    consumes:
+      parts: [ca-nt/nt479_partner_credit_on_excess, ca-nt/nt479_partner_bracket_credit_at_start]
+    produces:
+      output: ca-nt/nt479_partner_credit
+  - name: core/capped_amount
+    title: "Basic credit for self of your spouse or common-law partner"
+    unit: ca/cad
+    params:
+      cap: ca-nt/cost_of_living_credit_maximum
+    consumes:
+      base: ca-nt/nt479_partner_credit
+    produces:
+      output: ca-nt/nt479_partner_basic_credit

@@ -1,7 +1,9 @@
 # Condition of Schedule K line 44 (Revenu Quebec TP-1.D.K-V (2025-12), Part A): "If you did not have
 # a spouse on December 31, 2025, but you had a dependent child (see line 447 in the guide for the
 # definition), enter $12,350. If you had more than one dependent child, enter $16,570." The condition
-# is that you had more than one dependent child: the number of dependent children (the first count) is more than 1. The
+# is that you had more than one dependent child: one of the counts (the typed number of dependent children,
+# the Family Allowance children not in shared custody, those in shared custody) is more than 1, or there is
+# at least one child of each custody. The
 # count is 1 when it applies and 0 when it does not. The result is a count, not a dollars-and-cents
 # box, so there is no rounding.
 family: ca-qc/schedule_k_more_than_one_dependent_child_conditions
@@ -16,3 +18,11 @@ conditions:
     parts:
       - tests:
           - {reads: count, position: "1", relation: more_than, than: "1"}
+          - {reads: count, position: "2", relation: more_than, than: "1"}
+          - {reads: count, position: "3", relation: more_than, than: "1"}
+  - text: More than one dependent child, counting both custody arrangements
+    parts:
+      - tests:
+          - {reads: count, position: "2", relation: more_than, than: "0"}
+      - tests:
+          - {reads: count, position: "3", relation: more_than, than: "0"}
