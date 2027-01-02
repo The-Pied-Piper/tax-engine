@@ -1,0 +1,17 @@
+# The spouse's income tax on their line 275, as Work Chart 401 works it out for a taxable income (the
+# brackets of TP-1.D.GR-V, 2025-12, the `ca-qc/brackets_work_chart_401` dataset, the same one the
+# filer's own line 401 reads): the rate of the bracket on the part over its lower bound, plus the
+# printed amount at its start. One core/progressive_tax, never rounded, as the dataset states no
+# rounding rule; the step that reads it rounds once to the cent. Not a line of the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/progressive_tax
+    title: "Spouse's income tax on that income"
+    unit: ca/cad
+    params:
+      schedule: ca-qc/brackets_work_chart_401
+    consumes:
+      base: ca-qc/tp1_spouse_credits_net_income
+    produces:
+      output: ca-qc/tp1_spouse_credits_income_tax

@@ -1,0 +1,19 @@
+# The negative amount on the spouse's line 430 ("Subtract line 425 from line 413"): the spouse's
+# credits less the spouse's tax, when the credits are more, read as a positive amount as line 431 is
+# entered; 0 when the spouse's tax is the more (line 430 is then positive and nothing transfers). One
+# core/subtract_not_below_zero, rounded half-up to the cent through ca-qc/cent_rounding. The spouse's
+# line 414 reduction, contributions, age and other credits are not known to this return, so they are
+# left out: the amount is a lower bound. Not a line of the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/subtract_not_below_zero
+    title: "Spouse's unused credits"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/tp1_spouse_credits_basic_personal_amount_credit
+      less: ca-qc/tp1_spouse_credits_income_tax
+    produces:
+      output: ca-qc/tp1_spouse_unused_credits

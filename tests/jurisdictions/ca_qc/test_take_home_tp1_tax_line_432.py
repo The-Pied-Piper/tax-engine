@@ -24,7 +24,12 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
 from tests.jurisdictions.ca_qc.support import quebec_kinds
-from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_414_PARTS, LINE_430_CHAIN, tax_sheet
+from tests.jurisdictions.ca_qc.tp1_tax_support import (
+    LINE_414_PARTS,
+    LINE_430_CHAIN,
+    LINE_431_PARTS,
+    tax_sheet,
+)
 
 D = Decimal
 FORM = "ca-qc/tp1_tax"
@@ -37,7 +42,7 @@ PARTS = (
     "tp1_tax_line_425_inputs.yaml",
     "tp1_tax_line_425.yaml",
     "tp1_tax_line_430.yaml",
-    "tp1_tax_line_431_input.yaml",
+    *LINE_431_PARTS,
     PART,
 )
 
@@ -105,9 +110,8 @@ def test_the_part_is_one_floored_subtract_of_line_431_from_line_430() -> None:
         "params": {"rounding": "ca-qc/cent_rounding"},
         "consumes": {
             "amount": "ca-qc/tp1_line_430",
-            "less": "ca-qc/tp1_credits_transferred_between_spouses_line_431",
+            "less": "ca-qc/tp1_line_431",
         },
-        "blank": {"less": "0"},
         "produces": {"output": IDENTIFIER},
     }
 

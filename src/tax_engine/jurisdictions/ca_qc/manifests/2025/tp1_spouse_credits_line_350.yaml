@@ -1,0 +1,14 @@
+# The spouse's basic personal amount, TP-1 line 350 "Basic personal amount ... 350 18,571 00": the
+# printed figure of the `ca-qc/tp1_basic_personal_amount_line_350` dataset, claimed whole through
+# core/credit_amount, as the filer's own line 350 is. Every resident has it; it is the one credit
+# the spouse has that this return can know. Not a line of the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/credit_amount
+    title: "Spouse's basic personal amount"
+    unit: ca/cad
+    params:
+      amount: ca-qc/tp1_basic_personal_amount_line_350
+    produces:
+      output: ca-qc/tp1_spouse_credits_basic_personal_amount

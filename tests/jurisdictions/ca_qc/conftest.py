@@ -95,6 +95,7 @@ SPOUSE_LINE_275_READERS = (
     "tp1_schedule_k_line_37.yaml",
     "schedule_p_line_53.yaml",
     "solidarity_credit_family_income.yaml",
+    "tp1_spouse_credits_net_income.yaml",
 )
 SPOUSE_LINE_275_PARTS = (
     "schedule_b_line_12_input.yaml",
@@ -118,11 +119,15 @@ def _with_spouse_line_275(
     itself or composes the real one. Returns the extra form declarations and the parts."""
     from tests.jurisdictions.ca_qc.support import T1_BIRTH_YEAR_PARTS
 
-    reads_line_12 = "tp1_schedule_k_line_37.yaml" in parts or "schedule_b_line_12.yaml" in parts
+    reads_line_12 = (
+        "tp1_schedule_k_line_37.yaml" in parts
+        or "schedule_b_line_12.yaml" in parts
+        or "tp1_spouse_credits_net_income.yaml" in parts
+    )
     extra: list[str] = []
     if "ca-qc/schedule_b" not in form and "schedule_b.yaml" not in parts:
         exports = ["ca-qc/spouse_line_275"]
-        if "tp1_schedule_k_line_37.yaml" in parts:
+        if reads_line_12:
             exports.append("ca-qc/schedule_b_spouse_net_income_line_12_not_below_zero")
         extra.append(_form_declaration("ca-qc/schedule_b", *exports))
     needed = (

@@ -1,0 +1,22 @@
+# TP-1 (2025) line 431: "Credits transferred from one spouse to the other - 431" (page 4, Income tax
+# and contributions), TP-1.G-V line 431, "Positive amount on line 430": the negative amount on the
+# spouse's line 430. The spouse's own figure is a line of the spouse's return, so a caller who knows it
+# gives it as the optional input (`tp1_tax_line_431_input.yaml`); the form works out what it can from
+# the spouse's line 275 (`tp1_spouse_credits*.yaml`), a lower bound, as the spouse's real credits are at
+# least the basic personal amount. One core/greater_of: the more of the two, so a figure the caller
+# gives above the lower bound wins, and a blank input leaves the worked-out figure. Never rounded.
+form:
+  name: ca-qc/tp1_tax
+capabilities:
+  - name: core/greater_of
+    title: "Credits transferred from one spouse to the other"
+    reference: "431"
+    unit: ca/cad
+    consumes:
+      amounts:
+        - ca-qc/tp1_credits_transferred_between_spouses_line_431
+        - ca-qc/tp1_spouse_unused_credits_read_line_431
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-qc/tp1_line_431

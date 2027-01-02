@@ -1,0 +1,16 @@
+# The credit of the spouse's basic personal amount, TP-1 line 377.1 "Multiply line 377 by 14%": the
+# printed 14% is the `ca-qc/tp1_line_377_1_rate` dataset, as the filer's own line 377.1 reads it, so
+# the step is one core/apply_rate, rounded half-up to the cent by the dataset's rule. Not a line of
+# the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/apply_rate
+    title: "Spouse's basic personal amount credit"
+    unit: ca/cad
+    params:
+      rate: ca-qc/tp1_line_377_1_rate
+    consumes:
+      base: ca-qc/tp1_spouse_credits_basic_personal_amount
+    produces:
+      output: ca-qc/tp1_spouse_credits_basic_personal_amount_credit

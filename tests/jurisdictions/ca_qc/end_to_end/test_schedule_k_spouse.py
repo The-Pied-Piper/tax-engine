@@ -282,18 +282,18 @@ def test_the_spouse_premium_reaches_tp1_line_447_the_take_home_and_both_rates() 
     )
 
     assert totals.get(TP1_DRUG_INSURANCE_PREMIUM_LINE_447).value == D("84.50")
-    assert answer.take_home == D("26314.14")
+    assert answer.take_home == D("27678.30")
     assert answer.average_tax_rate is not None
-    assert answer.average_tax_rate.value == D("0.1229")
+    assert answer.average_tax_rate.value == D("0.0774")
     assert answer.marginal_tax_rate is not None
-    assert answer.marginal_tax_rate.value == D("0.2985")
+    assert answer.marginal_tax_rate.value == D("0.1599")
 
 
 @pytest.mark.parametrize(
     ("salary", "partner", "line_447", "take_home", "average", "marginal"),
     [
-        ("30000", "0", "0.00", "26398.64", "0.1200", "0.2206"),
-        ("30000", "5000", "42.25", "26356.39", "0.1215", "0.2595"),
+        ("30000", "0", "0.00", "27762.80", "0.0746", "0.0820"),
+        ("30000", "5000", "42.25", "27720.55", "0.0760", "0.1209"),
         ("20000", "25000", "573.17", "17882.02", "0.1059", "0.3782"),
     ],
     ids=["A", "B", "C"],
