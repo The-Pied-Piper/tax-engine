@@ -1,15 +1,19 @@
 # NL428 (2025) line 96, the reduction for a spouse or common-law partner. Form NL428 (CRA 5001-C):
 # "Line 96 and line 61880: Reduction for spouse or common-law partner Claim $557". The guide
 # (5001-PC): "Claim $557 if you had a spouse or common-law partner on December 31, 2025." The couple
-# decides who claims the reduction; the return computed here is the one that claims it.
+# decides who claims the reduction; the return computed here is the one that claims it. Lines 96 and
+# 97 give one $557 between them, and line 97 is claimed only if line 96 is not (the guide, line 97),
+# so where an amount is claimed for an eligible dependant on line 58160, which Schedule 5 allows
+# beside a partner the filer did not live with, the reduction is claimed on line 97 instead.
 #
-# Step 1 is a core/first_record_count that reads the T1's checked "spouse or common-law partner on
-# December 31" answer (`ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked`,
-# 1 or 0, a blank read as 0; not a line of the form). Step 2 produces the printed $557 from the
-# `ca-nl/low_income_reduction_spouse` dataset through core/credit_amount; it is not a line of the
-# form either, so it has a plain-words title and no reference. Step 3 is core/amount_if_count: line 96 is $557
-# with a spouse or common-law partner and BLANK without, as the paper form leaves the line empty when
-# nothing is claimed.
+# Steps 1 to 3 are not lines of the form and have plain-words titles and no reference:
+# 1. core/first_record_count: the T1's checked "spouse or common-law partner on December 31" answer
+#    (1 or 0, a blank read as 0).
+# 2. ca/count_by_conditions (`ca-nl/low_income_reduction_spouse_claim_conditions`): 1 when there is a
+#    partner and nothing is claimed on line 58160 (a blank read as 0), else 0.
+# 3. core/credit_amount: the printed $557 from the `ca-nl/low_income_reduction_spouse` dataset.
+# Step 4 is core/amount_if_count: line 96 is $557 when the count is 1 and BLANK when it is 0, as the
+# paper form leaves the line empty when nothing is claimed.
 form:
   name: ca-nl/nl428
 capabilities:
@@ -19,6 +23,19 @@ capabilities:
       records: ca/t1_lines_copied_by_provinces.spouse_or_common_law_partner_on_december_31_checked
     produces:
       output: ca-nl/nl428_spouse_or_common_law_partner_on_december_31
+  - name: ca/count_by_conditions
+    title: "Spouse or common-law partner and nothing claimed for an eligible dependant"
+    params:
+      conditions: ca-nl/low_income_reduction_spouse_claim_conditions
+    consumes:
+      counts:
+        - ca-nl/nl428_spouse_or_common_law_partner_on_december_31
+      amounts:
+        - ca-nl/nl428_eligible_dependant_claimed_line_97
+    blank:
+      amounts: "0"
+    produces:
+      output: ca-nl/nl428_spouse_reduction_claimed_line_96
   - name: core/credit_amount
     title: "Printed reduction for a spouse or common-law partner"
     unit: ca/cad
@@ -32,6 +49,6 @@ capabilities:
     unit: ca/cad
     consumes:
       amount: ca-nl/low_income_reduction_spouse
-      count: ca-nl/nl428_spouse_or_common_law_partner_on_december_31
+      count: ca-nl/nl428_spouse_reduction_claimed_line_96
     produces:
       output: ca-nl/nl428_reduction_for_spouse_or_common_law_partner_line_96

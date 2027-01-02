@@ -25,7 +25,6 @@ from tax_engine.adapters.outbound.yaml_parameters import YamlParameterSource
 from tax_engine.application.models.calculation_request import TaxCalculationRequest
 from tax_engine.application.services.tax_computation import TaxComputationService
 from tax_engine.domain.artifact import Artifact
-from tax_engine.domain.errors import InputAboveBoundError
 from tax_engine.domain.jurisdiction_code import JurisdictionCode
 from tax_engine.domain.kinds import CountKind
 from tax_engine.domain.registry import Namespace
@@ -231,11 +230,8 @@ def test_line_98_adds_the_dependant_reduction_on_line_97(tmp_path: Path) -> None
     assert _line_98(tmp_path, "70000", {LINE_22: "0"}).value == D("1554.00")
 
 
-def test_a_return_claiming_lines_96_and_97_together_is_refused_at_line_97(
-    tmp_path: Path,
-) -> None:
-    with pytest.raises(InputAboveBoundError):
-        _sheet(tmp_path, "70000", FORM_NAME, {**APART, LINE_22: "0"})
+def test_a_dependant_beside_a_partner_counts_one_reduction(tmp_path: Path) -> None:
+    assert _line_98(tmp_path, "70000", {**APART, LINE_22: "0"}).value == D("1554.00")
 
 
 def test_the_kinds_are_registered_non_negative_amount_kinds() -> None:
