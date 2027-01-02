@@ -17,7 +17,7 @@ dependant, enter $22,007.75."
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
@@ -56,6 +56,23 @@ def test_the_credit_figures(family: str, printed: str, provisional: str) -> None
         if year == 2026 and family.startswith("cwb_maximum"):
             expected = (CRA_FORM_TEXT, QUEBEC_2026_PARAMETERS)
         assert data.sources == expected
+
+
+@pytest.mark.parametrize(
+    ("family", "rate"),
+    [
+        ("cwb_maximum_with_eligible_spouse", "0.373"),
+        ("cwb_maximum_with_eligible_spouse_and_dependant", "0.239"),
+    ],
+)
+def test_the_2026_maximum_is_the_rate_on_the_couple_threshold_less_the_base(
+    family: str, rate: str
+) -> None:
+    derived = D(rate) * (D("19828") - D("3600"))
+
+    assert SOURCE.get(f"ca-qc/{family}", 2026, CREDIT).values == Credit(
+        amount=derived.quantize(D("0.01"), rounding=ROUND_HALF_UP)
+    )
 
 
 def test_the_rate_with_an_eligible_spouse_and_dependant_is_23_9_percent() -> None:

@@ -94,7 +94,6 @@ def test_2027_single_figure(
         assert any(source in entry for entry in data.sources)
 
 
-@pytest.mark.parametrize("year", [2026, 2027])
 @pytest.mark.parametrize(
     ("maximum", "rate", "threshold", "base"),
     [
@@ -110,15 +109,15 @@ def test_2027_single_figure(
     ],
     ids=["single", "spouse", "dependant", "spouse-and-dependant"],
 )
-def test_the_cwb_maximum_is_the_rate_on_the_work_premium_threshold_less_the_base(
-    year: int, maximum: str, rate: str, threshold: str, base: str
+def test_2027_cwb_maximum_is_the_rate_on_the_work_premium_threshold_less_the_base(
+    maximum: str, rate: str, threshold: str, base: str
 ) -> None:
     def credit(family: str) -> Decimal:
-        values = SOURCE.get(f"ca-qc/{family}", year, CREDIT).values
+        values = SOURCE.get(f"ca-qc/{family}", 2027, CREDIT).values
         assert isinstance(values, Credit)
         return values.amount
 
-    percentage = SOURCE.get(f"ca-qc/cwb_rate{rate}", year, RATE).values.value
+    percentage = SOURCE.get(f"ca-qc/cwb_rate{rate}", 2027, RATE).values.value
     over = credit(f"work_premium_reduction_threshold{threshold}") - credit(f"cwb_base_amount{base}")
 
     assert credit(f"cwb_maximum{maximum}") == (percentage * over).quantize(

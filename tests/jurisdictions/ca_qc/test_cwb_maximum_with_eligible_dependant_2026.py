@@ -6,6 +6,7 @@ comment lines (the provisional line and the derivation line) that every 2026 fil
 
 from __future__ import annotations
 
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -61,3 +62,9 @@ def test_the_2026_file_is_provisional_and_states_its_derivation() -> None:
 
     assert lines[0] == PROVISIONAL_HEADER
     assert lines[1] == DERIVATION_HEADER
+
+
+def test_the_2026_maximum_is_20_percent_of_the_threshold_less_the_base() -> None:
+    derived = Decimal("0.2") * (Decimal("12808") - Decimal("2400"))
+
+    assert Decimal(EXPECTED["amount"]) == derived.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
