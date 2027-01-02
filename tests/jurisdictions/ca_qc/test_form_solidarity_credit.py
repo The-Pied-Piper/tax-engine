@@ -16,14 +16,14 @@ from typing import Any
 import pytest
 import yaml
 
-from tax_engine.domain.kinds import AmountKind
+from tax_engine.domain.kinds import AmountKind, CountKind
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS
 from tests.jurisdictions.ca_qc.support import quebec_kinds
 from tests.kinds import non_negative
 
 PART = QUEBEC_PARTS / "solidarity_credit.yaml"
 
-EXPORTS = [
+AMOUNT_EXPORTS = [
     "ca-qc/solidarity_qst_base_amount",
     "ca-qc/solidarity_qst_spouse_amount",
     "ca-qc/solidarity_living_alone_amount",
@@ -34,9 +34,12 @@ EXPORTS = [
     "ca-qc/solidarity_housing_shared_custody_child_amount",
     "ca-qc/solidarity_reduction_threshold",
     "ca-qc/solidarity_credit_after_reduction",
+]
+COUNT_EXPORTS = [
     "ca-qc/solidarity_children",
     "ca-qc/solidarity_shared_custody_children",
 ]
+EXPORTS = AMOUNT_EXPORTS + COUNT_EXPORTS
 
 
 def _part() -> dict[str, Any]:
@@ -72,11 +75,19 @@ def test_the_part_keys_mirror_the_credits_parts_of_the_other_provinces() -> None
     assert list(part) == ["form", "capabilities"]
 
 
-@pytest.mark.parametrize("identifier", EXPORTS[:10])
+@pytest.mark.parametrize("identifier", AMOUNT_EXPORTS)
 def test_each_export_is_a_registered_non_negative_amount_kind(identifier: str) -> None:
     kinds = quebec_kinds()
 
     assert identifier in kinds.identifiers()
     kind = kinds.kind(identifier)
     assert isinstance(kind, AmountKind)
+    assert non_negative(kind)
+
+
+@pytest.mark.parametrize("identifier", COUNT_EXPORTS)
+def test_each_children_export_is_a_registered_non_negative_count_kind(identifier: str) -> None:
+    kind = quebec_kinds().kind(identifier)
+
+    assert isinstance(kind, CountKind)
     assert non_negative(kind)
