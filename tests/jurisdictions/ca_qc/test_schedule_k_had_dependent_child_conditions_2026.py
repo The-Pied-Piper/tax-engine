@@ -41,11 +41,12 @@ EXPECTED: dict[str, Any] = {
             "parts": [
                 {
                     "tests": [
-                        {"reads": "count", "position": "1", "relation": "more_than", "than": "0"}
+                        {"reads": "count", "position": n, "relation": "more_than", "than": "0"}
+                        for n in ("1", "2", "3")
                     ]
                 }
             ],
-        }
+        },
     ],
 }
 
