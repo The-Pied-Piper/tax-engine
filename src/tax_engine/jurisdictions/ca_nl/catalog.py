@@ -706,12 +706,6 @@ NL428_SPOUSE_OR_COMMON_LAW_PARTNER_ON_DECEMBER_31 = CountKind.declare(
 """Spouse or common-law partner on December 31, read from the T1's checked answer
 (`ca/spouse_or_common_law_partner_on_december_31_checked`) for NL428 line 96: 1 or 0."""
 
-NL428_SPOUSE_REDUCTION_CLAIMED_LINE_96 = CountKind.declare(
-    CATALOG, "nl428_spouse_reduction_claimed_line_96", non_negative=True
-)
-"""Whether NL428 line 96 is claimed: 1 with a spouse or common-law partner and nothing claimed for
-an eligible dependant on line 58160, else 0."""
-
 LOW_INCOME_REDUCTION_SPOUSE = AmountKind.declare(
     CATALOG, "low_income_reduction_spouse", non_negative=True
 )
@@ -724,7 +718,7 @@ NL428_REDUCTION_FOR_SPOUSE_OR_COMMON_LAW_PARTNER_LINE_96 = AmountKind.declare(
 )
 """Reduction for spouse or common-law partner, NL428 line 96 "Line 96 and line 61880: Reduction for
 spouse or common-law partner Claim $557": the printed $557 with a spouse or common-law partner on
-December 31 and nothing claimed for an eligible dependant, else blank."""
+December 31, blank without."""
 
 NL428_NEWFOUNDLAND_AND_LABRADOR_TAX_LINE_105 = AmountKind.declare(
     CATALOG, "nl428_newfoundland_and_labrador_tax_line_105", non_negative=True
@@ -1126,8 +1120,9 @@ NL428_LOW_INCOME_REDUCTION_DEPENDANT_MOST_LINE_97 = AmountKind.declare(
     CATALOG, "nl428_low_income_reduction_dependant_most_line_97", non_negative=True
 )
 """The most NL428 line 97 may be: the printed $557 less line 96, so 557 where line 96 is 0 and 0
-where line 96 is 557. The spouse and the eligible dependant reductions are not both allowed
-(NL Income Tax Act, 2000, s. 9(1)(b) and s. 21.1(2.1)(b))."""
+where line 96 is 557, and line 97 takes nothing beside a line 96 claim. The spouse and the eligible
+dependant reductions are not both allowed (NL Income Tax Act, 2000, s. 9(1)(b) and
+s. 21.1(2.1)(b))."""
 
 LOW_INCOME_THRESHOLD = AmountKind.declare(CATALOG, "low_income_threshold", non_negative=True)
 """Low-income threshold, NL428 line 100 "Line 100: If you claimed an amount on line 96 or line 97,

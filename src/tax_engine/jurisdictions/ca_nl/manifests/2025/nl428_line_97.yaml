@@ -9,12 +9,14 @@
 # comes to nothing) still gives 0.00.
 # The spouse and the eligible dependant reductions are not both allowed: NL Income Tax Act, 2000,
 # s. 9(1)(b) gives the eligible dependant amount only to an individual who does not claim the spouse
-# amount, and s. 21.1(2.1)(b) gives one $557 for either. So line 97 reads line 96 (same form): the
-# gated figure above is unprinted, core/subtract takes line 96 off the $557 that line 96 itself
-# produces (line 97 prints the same $557) to give the most line 97 may be, and core/at_most is line
-# 97, passing the gated figure on or refusing the return when it is above that most (both claimed).
-# A blank line 96 is read as 0 by the subtract (no spouse claim), so the most is the whole $557; a
-# blank gated figure is passed on blank by the at_most.
+# amount, and s. 21.1(2.1)(b) gives one $557 for either. The guide (5001-PC), line 97: "Claim $557 if
+# you claimed the amount for an eligible dependant on line 58160 of your Form NL428 and you did not
+# claim a reduction for your spouse or common-law partner on line 96." So line 97 reads line 96 (same
+# form): the gated figure above is unprinted, core/subtract takes line 96 off the $557 that line 96
+# itself produces (line 97 prints the same $557) to give the most line 97 may be, and core/lesser_of
+# is line 97, the lesser of the two: 557 without a line 96 claim and 0.00 beside one. A blank line 96
+# is read as 0 by the subtract (no spouse claim); a blank gated figure is passed on blank by the
+# lesser.
 form:
   name: ca-nl/nl428
 capabilities:
@@ -48,14 +50,15 @@ capabilities:
       less: "0"
     produces:
       output: ca-nl/nl428_low_income_reduction_dependant_most_line_97
-  - name: core/at_most
+  - name: core/lesser_of
     title: "Reduction for an eligible dependant claimed on line 58160"
     reference: "97"
     unit: ca/cad
     consumes:
-      amount: ca-nl/nl428_low_income_reduction_dependant_before_check_line_97
-      bound: ca-nl/nl428_low_income_reduction_dependant_most_line_97
+      amounts:
+        - ca-nl/nl428_low_income_reduction_dependant_before_check_line_97
+        - ca-nl/nl428_low_income_reduction_dependant_most_line_97
     blank:
-      amount: pass_on
+      amounts: pass_on
     produces:
       output: ca-nl/nl428_low_income_reduction_dependant_line_97

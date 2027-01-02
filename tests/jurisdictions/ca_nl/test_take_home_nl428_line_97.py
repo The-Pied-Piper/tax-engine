@@ -242,14 +242,12 @@ def test_line_97_is_557_without_a_partner(tmp_path: Path) -> None:
     assert _line_97(tmp_path, "70000", "0", "0").value == D("557")
 
 
-def test_line_97_is_claimed_for_a_dependant_beside_a_partner_lived_apart_from(
+def test_line_97_is_0_beside_the_line_96_claim(
     tmp_path: Path,
 ) -> None:
     sheet = _sheet(tmp_path, "70000", FORM_NAME, {**APART, LINE_22: "0"})
 
-    assert sheet.get(newfoundland_kinds().kind(IDENTIFIER)).value == D("557")
-    line_96 = "ca-nl/nl428_reduction_for_spouse_or_common_law_partner_line_96"
-    assert sheet.get(newfoundland_kinds().kind(line_96)).is_blank
+    assert sheet.get(newfoundland_kinds().kind(IDENTIFIER)).value == D("0")
 
 
 def _part() -> dict[str, Any]:
@@ -258,7 +256,7 @@ def _part() -> dict[str, Any]:
     return part
 
 
-def test_the_part_is_a_record_total_a_gate_the_spouse_room_and_an_at_most() -> None:
+def test_the_part_is_a_record_total_a_gate_the_spouse_room_and_the_lesser() -> None:
     part = _part()
 
     assert part["form"] == {"name": FORM_NAME}
@@ -290,15 +288,17 @@ def test_the_part_is_a_record_total_a_gate_the_spouse_room_and_an_at_most() -> N
         "produces": {"output": "ca-nl/nl428_low_income_reduction_dependant_most_line_97"},
     }
     assert line == {
-        "name": "core/at_most",
+        "name": "core/lesser_of",
         "title": "Reduction for an eligible dependant claimed on line 58160",
         "reference": "97",
         "unit": "ca/cad",
         "consumes": {
-            "amount": "ca-nl/nl428_low_income_reduction_dependant_before_check_line_97",
-            "bound": "ca-nl/nl428_low_income_reduction_dependant_most_line_97",
+            "amounts": [
+                "ca-nl/nl428_low_income_reduction_dependant_before_check_line_97",
+                "ca-nl/nl428_low_income_reduction_dependant_most_line_97",
+            ]
         },
-        "blank": {"amount": "pass_on"},
+        "blank": {"amounts": "pass_on"},
         "produces": {"output": IDENTIFIER},
     }
 

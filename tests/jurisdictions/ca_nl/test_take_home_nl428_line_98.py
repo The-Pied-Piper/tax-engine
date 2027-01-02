@@ -230,7 +230,7 @@ def test_line_98_adds_the_dependant_reduction_on_line_97(tmp_path: Path) -> None
     assert _line_98(tmp_path, "70000", {LINE_22: "0"}).value == D("1554.00")
 
 
-def test_a_dependant_beside_a_partner_counts_one_reduction(tmp_path: Path) -> None:
+def test_a_dependant_beside_a_partner_adds_one_reduction(tmp_path: Path) -> None:
     assert _line_98(tmp_path, "70000", {**APART, LINE_22: "0"}).value == D("1554.00")
 
 
