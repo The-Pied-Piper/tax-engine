@@ -434,10 +434,8 @@ def _ontario_health_premium(annual_income: Decimal) -> Decimal:
     return min(Decimal(900), 750 + Decimal("0.25") * (a - 200000))
 
 
-def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> PayrollDeductions:
-    """Chapters 4, 6 and 7 of T4127 for `salary` paid once a year in `province` (T1 plus T2)."""
-    f = FIGURES[year]
-    # Chapter 6: C and C2 rounded to the cent; chapter 7: EI.
+def _contributions(f: Figures, salary: Decimal) -> tuple[Decimal, Decimal, Decimal]:
+    """Chapter 6 (C and C2, rounded to the cent) and chapter 7 (EI) for `salary`."""
     cpp = max(
         Decimal(0),
         min(_d(f.cpp_maximum), _cents(_d(f.cpp_rate) * (min(salary, _d(f.ympe)) - 3500))),
@@ -451,9 +449,14 @@ def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> Payr
     )
     ei_rate = _d(f.ei_rate)
     ei = min(_d(f.ei_maximum), _cents(ei_rate * min(salary, _d(f.ei_maximum) / ei_rate)))
+    return cpp, cpp2, ei
 
-    # Step 1: A = I - F5A - HD, F5 the enhanced part of the CPP and all of the second additional
-    # CPP. The Canada employment amount uses the gross salary.
+
+def _incomes(
+    f: Figures, province: str, salary: Decimal, cpp: Decimal, cpp2: Decimal
+) -> tuple[Decimal, Decimal]:
+    """Net income and annual taxable income A. Step 1: A = I - F5A - HD, F5 the enhanced part of
+    the CPP and all of the second additional CPP; NI = A + HD."""
     enhanced_cpp = cpp * (_d(f.cpp_rate) - _d(f.cpp_base_rate)) / _d(f.cpp_rate) + cpp2
     net_income = salary - enhanced_cpp
     hd = Decimal(0)
@@ -462,7 +465,15 @@ def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> Payr
             NORTHERN_RESIDENTS_DEDUCTION_PER_DAY * NORTHERN_RESIDENTS_DAYS,
             NORTHERN_RESIDENTS_SHARE_OF_NET_INCOME * net_income,
         )
-    a = net_income - hd
+    return net_income, net_income - hd
+
+
+def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> PayrollDeductions:
+    """Chapters 4, 6 and 7 of T4127 for `salary` paid once a year in `province` (T1 plus T2)."""
+    f = FIGURES[year]
+    cpp, cpp2, ei = _contributions(f, salary)
+    net_income, a = _incomes(f, province, salary, cpp, cpp2)
+    # The Canada employment amount uses the gross salary.
     base_cpp = min(cpp * _d(f.cpp_base_rate) / _d(f.cpp_rate), _d(f.cpp_base_maximum))
     cea = min(salary, _d(f.canada_employment_amount))
 
@@ -503,3 +514,49 @@ def annual_payroll_deductions(year: int, province: str, salary: Decimal) -> Payr
         s = max(Decimal(0), min(t4 + v1, 2 * _d(f.ontario_reduction) - (t4 + v1)))
     t2 = max(Decimal(0), t4 + v1 + v2 - s)
     return PayrollDeductions(cpp=cpp, cpp2=cpp2, ei=ei, federal_tax=t1, provincial_tax=t2)
+
+
+def _salary_reaching(year: int, province: str, target: Decimal, *, net: bool) -> Decimal:
+    """The salary, to the dollar, at which net income (`net`) or annual taxable income A reaches
+    `target`: both only grow with the salary."""
+    f = FIGURES[year]
+    low, high = Decimal(0), Decimal(5_000_000)
+    while high - low > 1:
+        middle = ((low + high) / 2).to_integral_value()
+        cpp, cpp2, _ = _contributions(f, middle)
+        reached = _incomes(f, province, middle, cpp, cpp2)[0 if net else 1]
+        if reached < target:
+            low = middle
+        else:
+            high = middle
+    return high
+
+
+def salaries_to_check(year: int, province: str) -> tuple[Decimal, ...]:
+    """Salaries that cover `province` in `year`: every $2,500 up to $150,000, every $20,000 up to
+    $300,000 and a few above, then, one dollar below, at and above, each edge of T4127's formulas:
+    the CPP, CPP2 and EI ceilings; the salary that reaches each federal and provincial bracket
+    threshold, the Ontario health premium steps and the British Columbia reduction thresholds (all
+    on annual taxable income A); and the salary that reaches the net income at which the federal
+    and Manitoba basic personal amounts phase out."""
+    f = FIGURES[year]
+    salary_edges = {Decimal(3500), _d(f.ympe), _d(f.yampe), _d(f.ei_maximum) / _d(f.ei_rate)}
+    taxable_edges = {
+        _d(t) for t in (*f.tables["CA"].thresholds[1:], *f.tables[province].thresholds[1:])
+    }
+    net_edges = {_d(t) for t in f.federal_phase_out}
+    if province == "MB":
+        net_edges.update((Decimal(200_000), Decimal(400_000)))
+    if province == "ON":
+        taxable_edges.update(Decimal(t) for t in (20_000, 36_000, 48_000, 72_000, 200_000))
+    if province == "BC":
+        taxable_edges.update(_d(t) for t in f.british_columbia_reduction[1:])
+    edges = {e.to_integral_value(ROUND_HALF_UP) for e in salary_edges}
+    edges.update(_salary_reaching(year, province, t, net=False) for t in taxable_edges)
+    edges.update(_salary_reaching(year, province, t, net=True) for t in net_edges)
+    grid = {Decimal(s) for s in range(2_500, 150_001, 2_500)}
+    grid.update(Decimal(s) for s in range(160_000, 300_001, 20_000))
+    grid.update(Decimal(s) for s in (400_000, 500_000, 750_000, 1_000_000))
+    for edge in edges:
+        grid.update(edge + step for step in (-1, 0, 1))
+    return tuple(sorted(s for s in grid if s > 0))
