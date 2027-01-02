@@ -22,7 +22,7 @@ from tests.jurisdictions.ca_qc.schedule_k_part_c_support import PART_A, PART_C
 from tests.jurisdictions.ca_qc.schedule_k_part_d_support import PART_B, PART_B2, PART_D
 from tests.jurisdictions.ca_qc.support import schedule_p_spouse_parts
 from tests.jurisdictions.ca_qc.tp1_net_income_support import HEADER, slip_artifacts
-from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_413_CHAIN, LINE_414_PARTS
+from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_413_CHAIN, LINE_414_PARTS, LINE_431_PARTS
 
 D = Decimal
 FORM = "ca-qc/tp1_totals"
@@ -37,7 +37,7 @@ TAX_PARTS = (
     "tp1_tax_line_425_inputs.yaml",
     "tp1_tax_line_425.yaml",
     "tp1_tax_line_430.yaml",
-    "tp1_tax_line_431_input.yaml",
+    *LINE_431_PARTS,
     "tp1_tax_line_432.yaml",
 )
 # The real Schedule F form (it exports line 82) and its parts: Part A lines 10 to 70, Part B lines

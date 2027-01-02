@@ -1,0 +1,16 @@
+# The spouse's line 275 as Schedule B reads it ("Amount from line 275 of your spouse's return"), the one
+# figure this return knows of the spouse's return, taken as the spouse's taxable income as Schedules B,
+# K and P already do. Schedule B owns the figure and exports it, a negative one read as 0 and 0 for a
+# filer without a spouse; another form reads an export only as a record list, so core/record_total
+# copies the one figure (as line 406 reads the credits form). A filer who had a spouse and gave no
+# figure is refused by Schedule B, naming the input. Not a line of the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/record_total
+    title: "Spouse's line 275, taken as their taxable income"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/schedule_b.schedule_b_spouse_net_income_line_12_not_below_zero
+    produces:
+      output: ca-qc/tp1_spouse_credits_net_income

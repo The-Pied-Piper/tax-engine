@@ -31,7 +31,12 @@ from tax_engine.jurisdictions.ca_qc.catalog import (
     WORK_CHART_414_CONTRIBUTIONS_INPUT_LINE_1,
 )
 from tests.jurisdictions.ca_qc.conftest import QUEBEC_PARTS, TakeHomeService
-from tests.jurisdictions.ca_qc.tp1_tax_support import LINE_413_CHAIN, LINE_414_PARTS, tax_sheet
+from tests.jurisdictions.ca_qc.tp1_tax_support import (
+    LINE_413_CHAIN,
+    LINE_414_PARTS,
+    LINE_431_PARTS,
+    tax_sheet,
+)
 
 D = Decimal
 FORM = (QUEBEC_PARTS / "tp1_tax.yaml").read_text(encoding="utf-8")
@@ -44,7 +49,7 @@ PARTS = (
     "tp1_tax_line_425_inputs.yaml",
     "tp1_tax_line_425.yaml",
     "tp1_tax_line_430.yaml",
-    "tp1_tax_line_431_input.yaml",
+    *LINE_431_PARTS,
     "tp1_tax_line_432.yaml",
 )
 # salary, lived alone: lines 401, 406 and 413 (also line 430) and line 432 as the printed

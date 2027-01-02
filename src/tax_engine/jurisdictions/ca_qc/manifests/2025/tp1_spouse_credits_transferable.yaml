@@ -1,0 +1,17 @@
+# The spouse's unused credits for a filer who had a spouse on December 31, 0 for one without
+# ("your spouse on December 31, 2025", TP-1.G-V line 431). One core/times_count of the amount by the
+# spouse answer, rounded half-up to the cent through ca-qc/cent_rounding. The form exports it for
+# line 431. Not a line of the form.
+form:
+  name: ca-qc/tp1_spouse_credits
+capabilities:
+  - name: core/times_count
+    title: "Spouse's unused credits, if you had a spouse"
+    unit: ca/cad
+    params:
+      rounding: ca-qc/cent_rounding
+    consumes:
+      amount: ca-qc/tp1_spouse_unused_credits
+      count: ca-qc/tp1_spouse_credits_spouse_on_december_31
+    produces:
+      output: ca-qc/tp1_spouse_unused_credits_transferable

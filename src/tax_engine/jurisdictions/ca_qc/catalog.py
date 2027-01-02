@@ -5029,11 +5029,85 @@ TP1_LINE_430 = AmountKind.declare(CATALOG, "tp1_line_430")
 432 floors it). Rounded half-up to the cent. Produced by one core/subtract
 (`tp1_tax_line_430.yaml`)."""
 
-TP1_CREDITS_TRANSFERRED_BETWEEN_SPOUSES_LINE_431 = AmountKind.declare(
-    CATALOG, "tp1_credits_transferred_between_spouses_line_431", non_negative=True
+TP1_SPOUSE_CREDITS_SPOUSE_ON_DECEMBER_31 = CountKind.declare(
+    CATALOG, "tp1_spouse_credits_spouse_on_december_31", non_negative=True
 )
-"""TP-1 line 431 "Credits transferred from one spouse to the other": an optional input a single
-salary-only caller does not give; line 432 reads a blank as 0 (`tp1_tax_line_431_input.yaml`)."""
+"""Had a spouse on December 31, as line 431 reads it: the T1 identification form's checked answer to
+the spouse or common-law partner on December 31 question, taken by core/first_record_count
+(`tp1_spouse_credits_spouse.yaml`)."""
+
+TP1_SPOUSE_CREDITS_NET_INCOME = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_net_income", non_negative=True
+)
+"""The spouse's line 275 as Schedule B reads it (a negative figure as 0, 0 without a spouse), copied
+by core/record_total (`tp1_spouse_credits_net_income.yaml`); taken as the spouse's taxable income.
+Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_lower_bound", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+lower bound of the column the spouse's income falls in (line 3). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_INCOME_OVER_LOWER_BOUND = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_income_over_lower_bound", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+spouse's income over that bound (line 4). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_COLUMN_RATE = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_column_rate", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+rate of that column (line 5). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_TAX_ON_EXCESS = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_tax_on_excess", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+tax on the part over the bound (line 6). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_TAX_AT_START = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_tax_at_start", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+printed amount of the column (line 7). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_INCOME_TAX = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_income_tax", non_negative=True
+)
+"""Work Chart 401 worked over the spouse's line 275 (`tp1_spouse_credits_tax.yaml`): the
+spouse's income tax on that income, rounded half-up to the cent (line 8). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_BASIC_PERSONAL_AMOUNT = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_basic_personal_amount", non_negative=True
+)
+"""The spouse's basic personal amount, the printed figure of line 350, claimed whole by one
+core/credit_amount (`tp1_spouse_credits_line_350.yaml`). Not a line of the form."""
+
+TP1_SPOUSE_CREDITS_BASIC_PERSONAL_AMOUNT_CREDIT = AmountKind.declare(
+    CATALOG, "tp1_spouse_credits_basic_personal_amount_credit", non_negative=True
+)
+"""The credit of that amount at the printed 14% of line 377.1, one core/apply_rate rounded half-up
+to the cent (`tp1_spouse_credits_line_377_1.yaml`). Not a line of the form."""
+
+TP1_SPOUSE_UNUSED_CREDITS = AmountKind.declare(
+    CATALOG, "tp1_spouse_unused_credits", non_negative=True
+)
+"""The negative amount on the spouse's line 430: their credits less their tax, 0 when the tax is the
+more, rounded half-up to the cent. One core/subtract_not_below_zero
+(`tp1_spouse_credits_unused.yaml`); a lower bound. Not a line of the form."""
+
+TP1_SPOUSE_UNUSED_CREDITS_TRANSFERABLE = AmountKind.declare(
+    CATALOG, "tp1_spouse_unused_credits_transferable", non_negative=True
+)
+"""The unused credits for a filer who had a spouse on December 31, 0 for one without
+(`tp1_spouse_credits_transferable.yaml`). The spouse's form exports it for line 431."""
+
+TP1_LINE_431 = AmountKind.declare(CATALOG, "tp1_line_431", non_negative=True)
+"""TP-1 line 431 "Credits transferred from one spouse to the other": the spouse form's unused
+credits, worked out from the spouse's line 275. One core/record_total (`tp1_tax_line_431.yaml`);
+line 432 reads it."""
 
 TP1_LINE_432 = AmountKind.declare(CATALOG, "tp1_line_432", non_negative=True)
 """TP-1 line 432 "Subtract line 431 from line 430": the income tax after credits, floored at 0 as

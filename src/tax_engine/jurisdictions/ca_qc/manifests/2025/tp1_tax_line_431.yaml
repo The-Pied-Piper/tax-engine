@@ -1,0 +1,22 @@
+# TP-1 (2025) line 431: "Credits transferred from one spouse to the other - 431" (page 4, Income tax
+# and contributions), TP-1.G-V line 431, "Positive amount on line 430": the negative amount on the
+# spouse's line 430. The spouse's line 430 is a line of the spouse's return, which this return does
+# not hold, so the figure is the one the spouse's form works out from the spouse's line 275
+# (`tp1_spouse_credits*.yaml`), a lower bound of what the spouse could transfer. It is the spouse
+# form's export, read as a record list, so the one step is core/record_total over it (as line 406
+# reads the credits form). It is always computed, 0 for a filer without a spouse, so there is no
+# blank rule. Not modelled: a spouse who must file a return, who was resident for part of the year,
+# who transfers an amount as a child 18 or over (Schedule S), who has split income (TP-766.3.4), or
+# who has an adjustment for income replacement indemnities on line 358 (the spouse's basic personal
+# amount is then lower, and so is the amount they could transfer).
+form:
+  name: ca-qc/tp1_tax
+capabilities:
+  - name: core/record_total
+    title: "Credits transferred from one spouse to the other"
+    reference: "431"
+    unit: ca/cad
+    consumes:
+      records: ca-qc/tp1_spouse_credits.tp1_spouse_unused_credits_transferable
+    produces:
+      output: ca-qc/tp1_line_431
