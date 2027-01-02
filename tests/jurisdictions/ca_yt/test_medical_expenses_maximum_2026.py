@@ -25,7 +25,7 @@ SOURCES = (
     "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.txt",
     "https://www.canada.ca/en/revenue-agency/services/tax/individuals/"
     "frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
-    "https://laws.yukon.ca/cms/images/LEGISLATION/acts/inta.pdf",
+    "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf",
 )
 PROVISIONAL_HEADER = (
     '# Provisional: taken from the CRA page "Indexation adjustment for personal income tax and '
@@ -33,9 +33,9 @@ PROVISIONAL_HEADER = (
 )
 DERIVATION_HEADER = (
     '# Derivation: 2890 as published for 2026 on the CRA page, row "Medical expense tax credit '
-    '(3% of net income ceiling)"; Yukon indexes the same 2001 base as the federal ceiling (Yukon '
-    "Income Tax Act s.6(4), (6), (8)(g) and (29)). Indexation compounds the unrounded amount, so "
-    "2,834 x 1.02 is not the figure."
+    '(3% of net income ceiling)" (page dated 2026-11-26, fetched 9 Dec 2026); Yukon follows the '
+    "federal ceiling, as its Income Tax Act s.6(29)(b) and (30) work from the federal s.118.2 "
+    "deduction; the 2026 form is not yet published, so it is unconfirmed."
 )
 
 
